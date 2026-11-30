@@ -12,6 +12,13 @@ Every release, newest first, with the opening words of each change. The full ent
 ## Releases
 
 <!-- spec:docs-index:begin -->
+### [1.8.0](https://github.com/modootoday/jekyll-theme-modootoday/releases/tag/v1.8.0) – 2026-11-30
+
+- **Added (1)**
+  - Guard llms.txt twin URLs against 404s
+- **Fixed (1)**
+  - Exclude utility layouts from /search.json, emit an H1 heading and Source delimiters in …
+
 ### [1.7.1](https://github.com/modootoday/jekyll-theme-modootoday/releases/tag/v1.7.1) – 2026-11-16
 
 - **Added (3)**

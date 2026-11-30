@@ -6,6 +6,12 @@ The content rules have their own version header (`md-components v1`) in [RULES.m
 
 ## [Unreleased]
 
+## [1.8.0] - 2026-11-30
+
+Visual: the only intended visual difference from 1.7.1 is the Configuration guide table, which adds the `llms` row, and the Agents guide copy; all starter demos (blog, docs, landing) and theme stylesheets are unchanged.
+
+1.8.0 hardens machine-readable agent outputs and adds three backward-compatible Liquid-only capabilities: `llms.txt` checks for an existing Markdown twin before linking (falling back to the canonical HTML URL) and `modootoday-check --twins` verifies every same-site link in `llms.txt`; `/search.json` omits error, redirect, twin, llms, and feed layouts; `llms-full.txt` emits a top-level H1, description, and `Source:` delimiters; relative directory links ending in `/` rewrite cleanly in Markdown outputs; YAML `{c: chart}` datasets serialize as GFM tables; `modootoday.llms` adds opt-in `group_by: nav` ordering and `## Optional` links; and `modootoday-check --links` accepts the HTML-standard `#top` anchor.
+
 ### Added
 
 - Guard llms.txt twin URLs against 404s (verified by modootoday-check --twins), rewrite relative directory links in Markdown outputs, serialize YAML charts as Markdown tables, and add modootoday.llms (group_by: nav and optional: links). (adr:modootoday/20261130030201)
@@ -562,7 +568,8 @@ Internal development milestones, never released. They are all part of 1.0.0.
 - Example: `sass.silence_deprecations: [import]` for Dart Sass; `llms.txt` per language generated instead of hand-written.
 - Raw `<name>.md` copies in `_site` on GitHub Pages: caused by content files without front matter (rendered by `jekyll-optional-front-matter` and also copied). Front matter is now required and checked.
 
-[Unreleased]: https://github.com/modootoday/jekyll-theme-modootoday/compare/v1.7.1...HEAD
+[Unreleased]: https://github.com/modootoday/jekyll-theme-modootoday/compare/v1.8.0...HEAD
+[1.8.0]: https://github.com/modootoday/jekyll-theme-modootoday/releases/tag/v1.8.0
 [1.7.1]: https://github.com/modootoday/jekyll-theme-modootoday/releases/tag/v1.7.1
 [1.7.0]: https://github.com/modootoday/jekyll-theme-modootoday/releases/tag/v1.7.0
 [1.6.0]: https://github.com/modootoday/jekyll-theme-modootoday/releases/tag/v1.6.0
