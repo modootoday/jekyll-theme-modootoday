@@ -1,7 +1,7 @@
 ---
 lang: ko
 permalink: /ko/guides/agents/
-source_rev: sha256:efe0f48ba86d
+source_rev: sha256:a834b22fdb2c
 nav_order: 60
 title: AI 에이전트
 description: 페이지마다 Markdown 버전, URL 별칭, llms.txt, llms-full.txt를 게시해 AI 에이전트가 사이트를 쓴 그대로 읽게 합니다.
@@ -19,7 +19,7 @@ sections:
 
 ## Markdown 버전
 
-`guide.md` 페이지는 `/guide/index.md`에서도 본문과 바이트 단위로 똑같이 제공됩니다. 단, `[Setup](setup.md)`처럼 소스 파일을 가리키는 링크는 대상의 Markdown 버전 사이트 URL(없으면 페이지나 파일의 URL)을 가리키므로 Markdown 버전의 URL에서도 이어집니다. Markdown 버전을 게시하는 세 가지 방법 중 하나를 고르세요. 방법을 바꿔도 페이지 본문은 바뀌지 않습니다.
+`guide.md` 페이지는 `/guide/index.md`에서도 제공되며 본문과 바이트 단위로 똑같습니다. 단, `[Setup](setup.md)`나 `[Limits](../limits/)`처럼 소스 파일이나 디렉터리 URL을 가리키는 상대 링크는 대상의 Markdown 버전 사이트 URL(없으면 페이지나 파일의 URL)로 바뀌고, `_data/charts/` 데이터를 쓰는 `c: chart` 섹션은 표를 Markdown으로 덧붙입니다. Markdown 버전을 게시하는 세 가지 방법 중 하나를 고르세요. 방법을 바꿔도 페이지 본문은 바뀌지 않습니다.
 
 - **스텁 파일** (기본, 기본 GitHub Pages): 페이지마다 작은 `<page>.md.txt` 하나. 아래에서 설명합니다.
 - **플러그인** (Jekyll 4 또는 GitHub Actions): `plugins: [jekyll-theme-modootoday]`가 스텁 없이 Markdown 버전과 `llms.txt`를 만듭니다.
@@ -78,7 +78,7 @@ modootoday:
 
 ## llms.txt
 
-`/llms.txt`는 [llmstxt.org](https://llmstxt.org) 형식으로 한 언어의 모든 페이지를 나열합니다. `/llms-full.txt`는 모든 페이지 본문을 Markdown 버전과 같은 링크로 이어 붙입니다. 플러그인이 둘 다 추가하고, 기본 GitHub Pages에서는 사이트 루트에 front matter만 담은 파일 두 개, `llms.txt`와 `llms-full.txt`로 만듭니다.
+`/llms.txt`는 [llmstxt.org](https://llmstxt.org) 형식으로 한 언어의 모든 페이지를 나열하며, 빌드에 Markdown 버전이 있으면 그 URL을, 없으면 HTML URL을 연결합니다. `/llms-full.txt`는 사이트 제목과 요약으로 시작해 `Source:` 구분자와 함께 모든 페이지 본문, 바뀐 링크, 차트 데이터 표를 이어 붙입니다. 플러그인이 둘 다 추가하고, 기본 GitHub Pages에서는 사이트 루트에 front matter만 담은 파일 두 개, `llms.txt`와 `llms-full.txt`로 만듭니다.
 
 ```yaml
 # llms.txt (llms-full.txt는 layout: llms-full로 같게)
@@ -87,6 +87,18 @@ layout: llms
 ---
 ```
 
-페이지가 있는 다른 언어마다 그 언어 폴더에 같은 두 파일을 두고 `lang:`을 적습니다. 예를 들어 `ko/llms.txt`에는 `layout: llms`와 `lang: ko`를 씁니다. 빠진 파일은 `modootoday-check --twins`가 알려 줍니다.
+페이지가 있는 다른 언어마다 그 언어 폴더에 같은 두 파일을 두고 `lang:`을 적습니다. 예를 들어 `ko/llms.txt`에는 `layout: llms`와 `lang: ko`를 씁니다. `modootoday-check --twins`는 빠진 파일을 알려 주고 `llms.txt` 안의 사이트 내부 링크가 모두 실존하는지 확인합니다.
+
+메뉴 파일 기준으로 `llms.txt`를 묶고 `llms-full.txt` 순서를 맞추거나, 기계 판독 부록을 `## Optional` 절에 두려면 `modootoday.llms`를 설정합니다.
+
+```yaml
+modootoday:
+  llms:
+    group_by: nav
+    optional:
+      - title: Full site Markdown
+        url: /llms-full.txt
+        description: Every page in one file.
+```
 
 이 사이트에서 확인해 보세요: [llms.txt](../generated/ko/llms.txt), [llms-full.txt](../generated/ko/llms-full.txt). 내 사이트에서 검사하는 법은 [설치 > 빌드 확인](install.ko.md)에 있습니다.

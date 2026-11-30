@@ -27,6 +27,9 @@ class SearchIndexTest < Minitest::Test
       write(src, "z.md", "---\ntitle: First by URL\npermalink: /a/\n---\nZ.\n")
       write(src, "_skills/rank.md", "---\ntitle: Rank tracker\n---\nTracks ranks.\n")
       write(src, "_notes/n.md", "---\ntitle: Note\n---\nHidden note.\n")
+      write(src, "404.md", "---\nlayout: error\ntitle: Not found\npermalink: /404.html\n---\nMissing.\n")
+      write(src, "old-path.md", "---\nlayout: redirect\ntitle: Moved\nredirect_to: /\npermalink: /old-path/\n---\n")
+      write(src, "feed.xml", "---\nlayout: feed\ntitle: Atom feed\npermalink: /feed.xml\n---\n")
       write(src, "search.json", "---\nlayout: null\n---\n{% include modootoday/search.json %}\n")
       cfg = Jekyll.configuration("source" => src, "destination" => File.join(dir, "_site"), "quiet" => true)
       Jekyll.logger.log_level = :error
@@ -51,6 +54,13 @@ class SearchIndexTest < Minitest::Test
     assert entry("", "Old")
     refute entry("", "Rank tracker")
     assert_equal %w[url lang text], home.keys - ["title"]
+  end
+
+  def test_error_redirect_and_feed_layouts_are_excluded_from_search
+    titles = index.map { _1["title"] }
+    refute_includes titles, "Not found"
+    refute_includes titles, "Moved"
+    refute_includes titles, "Atom feed"
   end
 
   # The body text starts with the page title (the # heading), then the 400 words.

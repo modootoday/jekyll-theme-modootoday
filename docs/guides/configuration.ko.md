@@ -1,7 +1,7 @@
 ---
 lang: ko
 permalink: /ko/guides/configuration/
-source_rev: sha256:6423b4b799ec
+source_rev: sha256:6b3fbd0d024e
 nav_order: 20
 title: 설정
 description: _config.yml의 modootoday 키 아래에 두는 사이트 전체 설정을 모두 정리하고, 각 설정의 기본값, 바뀌는 점, 자세히 설명하는 페이지를 알려 줍니다.
@@ -48,6 +48,7 @@ modootoday:
 | `scripts` | 없음 | 직접 만든 JavaScript 모듈입니다. `script:`로 이름을 적었거나 그 `element`(위젯)가 있는 페이지만 불러옵니다. [모듈 스크립트와 포스터](customize.ko.md#모듈-스크립트와-포스터), [위젯](../recipes/figures/widgets.ko.md) 참고. |
 | `search` | 없음 | 헤더 검색 설정입니다. 색인할 글의 양과 검색어를 맞추는 방식을 정합니다. [검색](../recipes/search.ko.md) 참고. |
 | `twins` | 스텁 | 페이지마다 Markdown 사본을 내는 방식입니다. `source`는 front matter 없는 페이지를 씁니다. [AI 에이전트](agents.ko.md) 참고. |
+| `llms` | 기본 | `llms.txt`와 `llms-full.txt` 설정입니다. `group_by: nav`는 메뉴 파일 기준으로 페이지를 묶고 정렬하며, `optional:`은 `## Optional` 절을 더합니다. `false`면 플러그인 생성을 끕니다. [llms.txt](agents.ko.md#llmstxt) 참고. |
 | `aliases` | 없음 | 에이전트용 추가 URL입니다. `md: true`는 `/<page>.md`를 더하고, `html: true`는 `/<page>.html`을 리다이렉트합니다. [URL 별칭](agents.ko.md#url-별칭) 참고. |
 | `records` | 없음 | `_data` 파일의 항목마다 페이지를 하나씩 만듭니다. [생성 페이지](../recipes/generated-pages.ko.md) 참고. |
 | `seo` | `true` | `false`면 내장 canonical, `hreflang`, Open Graph 태그를 뺍니다. |

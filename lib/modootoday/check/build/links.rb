@@ -62,7 +62,7 @@ module Modootoday
           return md_link(rel, url) if !target && !upath.start_with?("/") && upath.end_with?(".md")
           return "#{rel}: broken link #{url}" unless target
         end
-        return if frag.nil? || frag.empty? || !target.end_with?(".html")
+        return if frag.nil? || frag.empty? || frag.casecmp?("top") || !target.end_with?(".html")
         "#{rel}: missing anchor #{url}" unless ids[target].include?(CGI.unescape(frag))
       end
 

@@ -1,18 +1,23 @@
 {%- comment -%}md-components v1: the source body of include.file (path relative to the current page), front matter removed. Used by the twin and llms-full layouts.
-With include.page (the source page), links that name a source file point at their targets' site URLs (links/markdown.html), and
-a reference page's packages: table is added before the body, or after it with packages_position: after.{%- endcomment -%}
+With include.page (the source page), relative file and directory links point at their targets' site URLs (links/markdown.html),
+a reference page's packages: table is added before/after the body, and c: chart data: tables are appended as Markdown (adr:modootoday/20261130030201).{%- endcomment -%}
 {%- capture _raw -%}{% include_relative {{ include.file }} %}{%- endcapture -%}
 {%- assign _fm = _raw | split: "---" -%}
 {%- assign _front = "---" | append: _fm[1] | append: "---
 " -%}
 {%- assign _body = _raw | remove_first: _front -%}
 {%- if include.page.path -%}{%- if _body contains "](" or _body contains "]: " -%}
-{%- include modootoday/links/markdown.html text=_body path=include.page.path -%}{%- assign _body = mt_links_md -%}
+{%- include modootoday/links/markdown.html text=_body path=include.page.path url=include.page.url -%}{%- assign _body = mt_links_md -%}
 {%- endif -%}{%- endif -%}
 {%- capture _pkmd %}{% if include.page %}{% include modootoday/markdown/packages.html page=include.page %}{% endif %}{% endcapture -%}
-{%- if _pkmd == "" -%}{{- _body -}}
+{%- capture _chmd %}{% if include.page %}{% include modootoday/chart/markdown.html page=include.page %}{% endif %}{% endcapture -%}
+{%- capture _out -%}{%- if _pkmd == "" -%}{{- _body -}}
 {%- elsif include.page.packages_position == "after" -%}{{- _body }}
 {{ _pkmd -}}
 {%- else -%}{{- _pkmd }}
 {{ _body -}}
+{%- endif -%}{%- endcapture -%}
+{%- if _chmd == "" -%}{{- _out -}}
+{%- else -%}{{- _out }}
+{{ _chmd -}}
 {%- endif -%}

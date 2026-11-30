@@ -1,4 +1,4 @@
-{%- comment -%}md-components v1: assigns _llms_pages = Markdown pages in the current page's directory tree and language (twin: false, layout: error and README.md excluded), sorted by url.{%- endcomment -%}
+{%- comment -%}md-components v1: assigns _llms_pages = Markdown pages in the current page's directory tree and language (twin: false, layout: error/redirect and README.md excluded), sorted by url — or ordered by the active nav file when modootoday.llms.group_by is nav (adr:modootoday/20261130030201).{%- endcomment -%}
 {%- assign _llms_lang = page.lang | default: site.lang | default: "en" -%}
 {%- assign _llms_dir = page.path | split: "/" | pop | join: "/" -%}
 {%- if _llms_dir != "" -%}{%- assign _llms_dir = _llms_dir | append: "/" -%}{%- endif -%}
@@ -8,7 +8,54 @@
   {%- assign _pext = _p.path | split: "." | last -%}
   {%- assign _plang = _p.lang | default: site.lang | default: "en" -%}
   {%- assign _pstart = _p.path | slice: 0, _llms_dir.size -%}
-  {%- if _pext == "md" and _p.name != "README.md" and _p.twin != false and _p.layout != "error" and _plang == _llms_lang and _pstart == _llms_dir -%}
+  {%- if _pext == "md" and _p.name != "README.md" and _p.twin != false and _p.layout != "error" and _p.layout != "redirect" and _plang == _llms_lang and _pstart == _llms_dir -%}
     {%- assign _llms_pages = _llms_pages | push: _p -%}
   {%- endif -%}
 {%- endfor -%}
+{%- assign _llms_cfg = site.modootoday.llms -%}
+{%- assign _llms_nav = nil -%}
+{%- if _llms_cfg.group_by == "nav" -%}
+  {%- assign mt = site.modootoday -%}
+  {%- include modootoday/site/nav.html -%}
+  {%- if mt_nav and mt_nav.size > 0 -%}
+    {%- assign _llms_nav = mt_nav -%}
+    {%- assign _llms_ord = "" | split: "" -%}
+    {%- assign _llms_seen = "|" -%}
+    {%- for _it in _llms_nav -%}
+      {%- if _it.url -%}
+        {%- assign _uk = "|" | append: _it.url | append: "|" -%}
+        {%- unless _llms_seen contains _uk -%}
+          {%- assign _mp = _llms_pages | where: "url", _it.url | first -%}
+          {%- if _mp -%}{%- assign _llms_ord = _llms_ord | push: _mp -%}{%- assign _llms_seen = _llms_seen | append: _it.url | append: "|" -%}{%- endif -%}
+        {%- endunless -%}
+      {%- endif -%}
+      {%- if _it.items -%}
+        {%- for _sub in _it.items -%}
+          {%- if _sub.url -%}
+            {%- assign _uk = "|" | append: _sub.url | append: "|" -%}
+            {%- unless _llms_seen contains _uk -%}
+              {%- assign _mp = _llms_pages | where: "url", _sub.url | first -%}
+              {%- if _mp -%}{%- assign _llms_ord = _llms_ord | push: _mp -%}{%- assign _llms_seen = _llms_seen | append: _sub.url | append: "|" -%}{%- endif -%}
+            {%- endunless -%}
+          {%- endif -%}
+          {%- if _sub.items -%}
+            {%- for _lf in _sub.items -%}
+              {%- if _lf.url -%}
+                {%- assign _uk = "|" | append: _lf.url | append: "|" -%}
+                {%- unless _llms_seen contains _uk -%}
+                  {%- assign _mp = _llms_pages | where: "url", _lf.url | first -%}
+                  {%- if _mp -%}{%- assign _llms_ord = _llms_ord | push: _mp -%}{%- assign _llms_seen = _llms_seen | append: _lf.url | append: "|" -%}{%- endif -%}
+                {%- endunless -%}
+              {%- endif -%}
+            {%- endfor -%}
+          {%- endif -%}
+        {%- endfor -%}
+      {%- endif -%}
+    {%- endfor -%}
+    {%- for _p in _llms_pages -%}
+      {%- assign _uk = "|" | append: _p.url | append: "|" -%}
+      {%- unless _llms_seen contains _uk -%}{%- assign _llms_ord = _llms_ord | push: _p -%}{%- endunless -%}
+    {%- endfor -%}
+    {%- assign _llms_pages = _llms_ord -%}
+  {%- endif -%}
+{%- endif -%}

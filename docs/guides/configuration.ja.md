@@ -1,7 +1,7 @@
 ---
 lang: ja
 permalink: /ja/guides/configuration/
-source_rev: sha256:6423b4b799ec
+source_rev: sha256:6b3fbd0d024e
 nav_order: 20
 title: 設定
 description: _config.yml の modootoday キーに書くサイト全体の設定をすべてまとめ、それぞれの既定値、変わる点、詳しく説明しているページを示します。
@@ -48,6 +48,7 @@ modootoday:
 | `scripts` | なし | 独自の JavaScript モジュール。`script:` で名前を指定したページか、その `element`（ウィジェット）があるページだけが読み込む。[モジュールスクリプトとポスター](customize.ja.md#モジュールスクリプトとポスター)と[ウィジェット](../recipes/figures/widgets.ja.md)を参照。 |
 | `search` | なし | ヘッダー検索の設定。索引する本文の量と、検索語の照合方法を決める。[検索](../recipes/search.ja.md)を参照。 |
 | `twins` | スタブ | 各ページの Markdown 版の出し方。`source` は front matter のないページを使う。[AI エージェント](agents.ja.md)を参照。 |
+| `llms` | 既定 | `llms.txt` と `llms-full.txt` の設定。`group_by: nav` はメニューファイルに沿ってグループ化と並べ替えを行い、`optional:` は `## Optional` 節を加える。`false` でプラグイン生成を止める。[llms.txt](agents.ja.md#llmstxt)を参照。 |
 | `aliases` | なし | エージェント向けの追加 URL。`md: true` は `/<page>.md` を加え、`html: true` は `/<page>.html` をリダイレクトする。[URL エイリアス](agents.ja.md#url-エイリアス)を参照。 |
 | `records` | なし | `_data` ファイルの項目ごとにページを 1 つ作る。[生成ページ](../recipes/generated-pages.ja.md)を参照。 |
 | `seo` | `true` | `false` で組み込みの canonical、`hreflang`、Open Graph タグを出さない。 |

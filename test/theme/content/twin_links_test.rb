@@ -19,7 +19,7 @@ class TwinLinksTest < Minitest::Test
 
     ```` ```md ```` opens no fence, so [Again](upgrade.md#ok) is a link, and `` `[No](upgrade.md)` `` is code.
 
-    Kept: [URL](../upgrade/), [Root](/x/), [Ext](https://example.com/a.md), [Top](#top), [Missing](missing.md), `[Code](upgrade.md)`.
+    Kept: [URL](../upgrade/), [PlainDir](../plain/), [MissingDir](../missing/), [Root](/x/), [Ext](https://example.com/a.md), [Top](#top), [Missing](missing.md), `[Code](upgrade.md)`.
 
     ```md
     [Fenced](upgrade.md)
@@ -29,7 +29,7 @@ class TwinLinksTest < Minitest::Test
       "new-window"
   MD
   PAGES = {
-    "index.md" => "---\ntitle: Home\n---\n# Home\n\n[Install](guides/install.md#verify)\n",
+    "index.md" => "---\ntitle: Home\n---\n# Home\n\n[Install](guides/install.md#verify) [Dir](guides/install/#verify)\n",
     "guides/install.md" => "---\ntitle: Install\n---\n#{INSTALL}",
     "guides/install.ko.md" => "---\ntitle: 설치\nlang: ko\npermalink: /ko/guides/install/\n---\n# 설치\n\n[업그레이드](upgrade.ko.md#소개)와 [English](install.md).\n",
     "guides/upgrade.md" => "---\ntitle: Upgrade\n---\n# Upgrade\n",
@@ -74,6 +74,8 @@ class TwinLinksTest < Minitest::Test
                   .sub("(../img/logo.svg)", "(#{B}/img/logo.svg)")
                   .sub("(../_posts/2026-01-02-hello.md)", "(#{B}/2026/01/02/hello/)")
                   .sub("(upgrade.md#ok)", "(#{B}/guides/upgrade/index.md#ok)")
+                  .sub("(../upgrade/)", "(#{B}/guides/upgrade/index.md)")
+                  .sub("(../plain/)", "(#{B}/guides/plain/)")
                   .sub("[r]: upgrade.md", "[r]: #{B}/guides/upgrade/index.md")
     assert_equal want, out("guides/install/index.md")
   end
@@ -81,7 +83,7 @@ class TwinLinksTest < Minitest::Test
   def test_translation_and_subfolder_links
     assert_equal "# 설치\n\n[업그레이드](#{B}/ko/guides/upgrade/index.md#소개)와 [English](#{B}/guides/install/index.md).\n", out("ko/guides/install/index.md")
     assert_equal "# Deep\n\n[Back](#{B}/guides/install/index.md)\n", out("sub/deep/page/index.md")
-    assert_equal "# Home\n\n[Install](#{B}/guides/install/index.md#verify)\n", out("index.md")
+    assert_equal "# Home\n\n[Install](#{B}/guides/install/index.md#verify) [Dir](#{B}/guides/install/index.md#verify)\n", out("index.md")
   end
 
   def test_llms_full_carries_the_same_links

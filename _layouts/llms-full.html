@@ -1,8 +1,18 @@
-{%- comment -%}md-components v1 llms-full.txt: the source body of every page of this language under this directory, byte-for-byte except that links naming a source file point at site URLs (plus a reference page's packages: table as Markdown), separated by a blank line. Use from a stub: front matter `layout: llms-full` only.{%- endcomment -%}
+{%- comment -%}md-components v1 llms-full.txt: top-level H1 + summary, then each page of this language under this directory separated by a horizontal rule and canonical Source URL, with links pointed at site URLs and packages:/chart data: tables serialized as Markdown (adr:modootoday/20261130030201). Use from a stub: front matter `layout: llms-full` only.{%- endcomment -%}
 {%- include modootoday/markdown/llms-pages.html -%}
+{%- assign _t = site.data.i18n[_llms_lang] -%}
+{%- assign _desc = page.description | default: _t.description | default: site.description | strip_newlines -%}
+# {{ page.title | default: _t.title | default: site.title }}
+{%- if _desc and _desc != "" %}
+
+> {{ _desc }}
+{%- endif -%}
 {%- for _p in _llms_pages -%}
 {%- assign _rel = _p.path | remove_first: _llms_dir -%}
-{%- unless forloop.first %}
-{% endunless -%}
-{%- include modootoday/markdown/raw-body.html file=_rel page=_p -%}
+{%- if site.url and site.url != "" -%}{%- assign _href = _p.url | absolute_url -%}{%- else -%}{%- assign _href = _p.url | relative_url -%}{%- endif %}
+
+---
+Source: {{ _href }}
+
+{% include modootoday/markdown/raw-body.html file=_rel page=_p -%}
 {%- endfor -%}

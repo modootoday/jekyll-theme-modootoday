@@ -130,4 +130,20 @@ class CheckSiteConfigTest < CheckerCase
     assert_equal 1, code
     assert_includes o, "heading_anchors must be true or false"
   end
+
+  def test_llms_config_validation
+    ["llms: true", "llms: false", "llms: {group_by: nav, optional: [{title: Full, url: /llms-full.txt, description: All}, {title: Repo, url: https://github.com/o/r}]}"].each do |v|
+      page "_config.yml", "modootoday:\n  #{v}\n"
+      o, code = check("--strict")
+      assert_equal 0, code, "#{v}: #{o}"
+    end
+    page "_config.yml", "modootoday:\n  llms: {group_by: date, extra: 1, optional: [{title: '', url: ftp://bad, bogus: 1}]}\n"
+    o, code = check
+    assert_equal 1, code
+    assert_includes o, "llms.group_by must be nav or false"
+    assert_includes o, "llms: unknown key extra"
+    assert_includes o, "llms.optional[0].title must be a non-empty string"
+    assert_includes o, "llms.optional[0].url must be a site path"
+    assert_includes o, "llms.optional[0]: unknown key bogus"
+  end
 end

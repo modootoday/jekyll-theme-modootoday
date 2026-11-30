@@ -13,7 +13,7 @@ Every page is published twice: as HTML for people and as its original Markdown f
 
 ## Markdown twins
 
-A page `guide.md` is also served at `/guide/index.md`, byte-identical to its body except for one thing: a link that names a source file, such as `[Setup](setup.md)`, points at the site URL of its target's twin (or of the page or file when it has none), so it works from the twin's URL. Pick one of three ways to publish twins; switching between them does not change page bodies:
+A page `guide.md` is also served at `/guide/index.md`, byte-identical to its body except that relative links to source files or directory URLs (such as `[Setup](setup.md)` or `[Limits](../limits/)`) point at the site URL of their target's twin (or the page or file when it has none), and `c: chart` sections backed by `_data/charts/` append their data as Markdown tables. Pick one of three ways to publish twins; switching between them does not change page bodies:
 
 - **Stub files** (default, classic GitHub Pages): one small `<page>.md.txt` per page, shown below.
 - **Plugin** (Jekyll 4 or GitHub Actions): `plugins: [jekyll-theme-modootoday]` creates twins and `llms.txt` without stubs.
@@ -72,7 +72,7 @@ Then `modootoday-stubs . --aliases --write` adds up to two stubs for each page w
 
 ## llms.txt
 
-`/llms.txt` lists every page of a language, following [llmstxt.org](https://llmstxt.org). `/llms-full.txt` concatenates every page body, with the same links as the twins. The plugin adds both; on classic GitHub Pages they come from two files at the site root that hold only front matter, `llms.txt` and `llms-full.txt`:
+`/llms.txt` lists every page of a language, following [llmstxt.org](https://llmstxt.org), linking each page's Markdown twin when built or falling back to its HTML URL when a twin is absent. `/llms-full.txt` starts with the site title and summary and concatenates every page body with `Source:` delimiters, rewritten links and chart data tables. The plugin adds both; on classic GitHub Pages they come from two files at the site root that hold only front matter, `llms.txt` and `llms-full.txt`:
 
 ```yaml
 # llms.txt (llms-full.txt is the same with layout: llms-full)
@@ -81,6 +81,18 @@ layout: llms
 ---
 ```
 
-Each other language with pages needs the same two files in its folder with its `lang:`, such as `ko/llms.txt` with `layout: llms` and `lang: ko`. `modootoday-check --twins` names any that are missing.
+Each other language with pages needs the same two files in its folder with its `lang:`, such as `ko/llms.txt` with `layout: llms` and `lang: ko`. `modootoday-check --twins` names any missing files and verifies every same-site link inside `llms.txt`.
+
+To group `llms.txt` by your navigation file, order `llms-full.txt` to match, and add an `## Optional` section for machine-readable extras, configure `modootoday.llms`:
+
+```yaml
+modootoday:
+  llms:
+    group_by: nav
+    optional:
+      - title: Full site Markdown
+        url: /llms-full.txt
+        description: Every page in one file.
+```
 
 Try them on this site: [llms.txt](../generated/llms.txt) and [llms-full.txt](../generated/llms-full.txt). [Install > Verify the build](install.md#verify-the-build) runs the checks on your own site.

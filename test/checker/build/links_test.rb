@@ -44,7 +44,7 @@ class CheckLinksTest < CheckerCase
   end
 
   def test_query_strings_and_same_page_fragments
-    out "p/index.html", %(<html><body><h2 id="here">h</h2><a href="/site/guide/?q=1#old">x</a><a href="#here">y</a></body></html>)
+    out "p/index.html", %(<html><body><h2 id="here">h</h2><a href="/site/guide/?q=1#old">x</a><a href="#here">y</a><a href="#top">top</a></body></html>)
     refute_match(/broken|missing/, warnings)
   end
 

@@ -5,6 +5,7 @@
 require_relative "schema"
 require_relative "validate"
 require_relative "keys/pages/twins"
+require_relative "keys/pages/llms"
 require_relative "keys/appearance/color_scheme"
 require_relative "keys/serving/csp"
 require_relative "keys/pages/languages"

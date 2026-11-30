@@ -1,0 +1,9 @@
+{%- comment -%}md-components v1: one llms.txt bullet line for include.page, falling back to its canonical HTML URL when no Markdown twin exists in the build (adr:modootoday/20261130030201). Expects mt_page_urls and mt_static_paths from caller.{%- endcomment -%}
+{%- assign _lp = include.page -%}
+{%- assign _tw = _lp.url | append: "index.md" -%}{%- if _lp.url contains ".html" -%}{%- assign _tw = _lp.url | replace: ".html", ".md" -%}{%- endif -%}
+{%- assign _sp = "/" | append: _lp.path -%}{%- assign _spk = "|" | append: _sp | append: "|" -%}{%- assign _twk = "|" | append: _tw | append: "|" -%}
+{%- if mt_static_paths contains _spk -%}{%- assign _lu = _sp -%}
+{%- elsif mt_page_urls contains _twk -%}{%- assign _lu = _tw -%}
+{%- else -%}{%- assign _lu = _lp.url -%}{%- endif -%}
+{%- if site.url and site.url != "" -%}{%- assign _href = _lu | absolute_url -%}{%- else -%}{%- assign _href = _lu | relative_url -%}{%- endif -%}
+- [{{ _lp.title | default: _lp.name }}]({{ _href }}){% if _lp.description %}: {{ _lp.description | strip_newlines }}{% endif %}

@@ -1,7 +1,7 @@
 ---
 lang: ja
 permalink: /ja/guides/agents/
-source_rev: sha256:efe0f48ba86d
+source_rev: sha256:a834b22fdb2c
 nav_order: 60
 title: AI エージェント
 description: ページごとの Markdown 版、URL エイリアス、llms.txt、llms-full.txt を公開し、AI エージェントがサイトを書いたとおりに読めるようにします。
@@ -19,7 +19,7 @@ sections:
 
 ## Markdown 版
 
-`guide.md` というページは `/guide/index.md` でも配信され、その内容は本文とバイト単位で同一です。ただし `[Setup](setup.md)` のようにソースファイルを指すリンクは、リンク先の Markdown 版のサイト URL (ない場合はページかファイルの URL) を指すので、Markdown 版の URL からもたどれます。Markdown 版を公開する方法を三つから一つ選んでください。切り替えてもページ本文は変わりません。
+`guide.md` というページは `/guide/index.md` でも配信され、本文とバイト単位で同一です。ただし `[Setup](setup.md)` や `[Limits](../limits/)` のようにソースファイルやディレクトリ URL を指す相対リンクは、リンク先の Markdown 版のサイト URL（ない場合はページかファイルの URL）に書き換えられ、`_data/charts/` を使う `c: chart` セクションはデータ表を Markdown として末尾に添えます。Markdown 版を公開する方法を三つから一つ選んでください。切り替えてもページ本文は変わりません。
 
 - **スタブファイル** (既定、クラシックな GitHub Pages): ページごとに小さな `<page>.md.txt` を一つ。下で説明します。
 - **プラグイン** (Jekyll 4 または GitHub Actions): `plugins: [jekyll-theme-modootoday]` がスタブなしで Markdown 版と `llms.txt` を作ります。
@@ -78,7 +78,7 @@ modootoday:
 
 ## llms.txt
 
-`/llms.txt` は [llmstxt.org](https://llmstxt.org) に従って、ある言語のすべてのページを一覧にします。`/llms-full.txt` はすべてのページ本文を、Markdown 版と同じリンクのままつなげたものです。プラグインが両方を追加します。従来の GitHub Pages では、サイトのルートに front matter だけを書いた 2 つのファイル `llms.txt` と `llms-full.txt` から作ります。
+`/llms.txt` は [llmstxt.org](https://llmstxt.org) に従ってある言語のすべてのページを一覧にし、ビルドに Markdown 版があればその URL を、なければ HTML の URL をリンクします。`/llms-full.txt` はサイトのタイトルと概要から始まり、`Source:` 区切りとともに各ページ本文、書き換えたリンク、グラフのデータ表をつなげます。プラグインが両方を追加します。従来の GitHub Pages では、サイトのルートに front matter だけを書いた 2 つのファイル `llms.txt` と `llms-full.txt` から作ります。
 
 ```yaml
 # llms.txt（llms-full.txt は layout: llms-full にして同じように）
@@ -87,6 +87,18 @@ layout: llms
 ---
 ```
 
-ページのあるほかの言語ごとに、その言語のフォルダーに同じ 2 つのファイルを置き、`lang:` を書きます。たとえば `ko/llms.txt` には `layout: llms` と `lang: ko` を書きます。足りないファイルは `modootoday-check --twins` が知らせます。
+ページのあるほかの言語ごとに、その言語のフォルダーに同じ 2 つのファイルを置き、`lang:` を書きます。たとえば `ko/llms.txt` には `layout: llms` と `lang: ko` を書きます。`modootoday-check --twins` は足りないファイルを知らせ、`llms.txt` 内のサイト内リンクが実在するかも確認します。
+
+メニューファイルに沿って `llms.txt` をグループ化し、`llms-full.txt` の順序もそろえ、機械可読な追加リンクを `## Optional` に置くには `modootoday.llms` を設定します。
+
+```yaml
+modootoday:
+  llms:
+    group_by: nav
+    optional:
+      - title: Full site Markdown
+        url: /llms-full.txt
+        description: Every page in one file.
+```
 
 このサイトで試せます: [llms.txt](../generated/ja/llms.txt) と [llms-full.txt](../generated/ja/llms-full.txt)。自分のサイトでの確かめ方は[インストール > ビルドを確認する](install.ja.md)にあります。
