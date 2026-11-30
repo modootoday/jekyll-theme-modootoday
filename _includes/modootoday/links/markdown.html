@@ -6,6 +6,12 @@ page that has one, else the page, post or file. Other bytes, code spans and fenc
 " -%}
 {%- assign _ml_bt = "`" -%}
 {%- assign _ml_dir = include.path | split: "/" | pop -%}
+{%- assign _ml_udir = _ml_dir -%}
+{%- if include.url -%}
+{%- assign _ml_ue = include.url | slice: -1, 1 -%}
+{%- assign _ml_udir = include.url | remove_first: "/" | split: "/" -%}
+{%- if _ml_ue != "/" -%}{%- assign _ml_udir = _ml_udir | pop -%}{%- endif -%}
+{%- endif -%}
 {%- assign _ml_fence = "" -%}
 {%- assign _ml_lines = include.text | append: _ml_nl | append: "mt" | split: _ml_nl -%}
 {%- capture mt_links_md -%}
@@ -58,8 +64,25 @@ page that has one, else the page, post or file. Other bytes, code spans and fenc
 {%- assign _ml_tp = _ml_t | split: "#" | first -%}
 {%- assign _ml_e = _ml_tp | slice: -1, 1 -%}
 {%- assign _ml_u = "" -%}
-{%- if _ml_tp and _ml_c0 != " " and _ml_c0 != "<" and _ml_c0 != "/" and _ml_c0 != "#" and _ml_e != "/" -%}
+{%- if _ml_tp and _ml_c0 != " " and _ml_c0 != "<" and _ml_c0 != "/" and _ml_c0 != "#" -%}
 {%- unless _ml_tp contains ":" -%}
+{%- if _ml_e == "/" -%}
+{%- assign _ml_usegs = _ml_udir -%}
+{%- assign _ml_parts = _ml_tp | split: "/" -%}
+{%- for _ml_seg in _ml_parts -%}
+{%- if _ml_seg == ".." -%}{%- assign _ml_usegs = _ml_usegs | pop -%}
+{%- elsif _ml_seg != "." and _ml_seg != "" -%}{%- assign _ml_usegs = _ml_usegs | push: _ml_seg -%}{%- endif -%}
+{%- endfor -%}
+{%- assign _ml_up = _ml_usegs | join: "/" -%}
+{%- if _ml_up == "" -%}{%- assign _ml_cand = "/" -%}{%- else -%}{%- assign _ml_cand = "/" | append: _ml_up | append: "/" -%}{%- endif -%}
+{%- assign _ml_ck = "|" | append: _ml_cand | append: "|" -%}
+{%- if mt_page_urls contains _ml_ck -%}
+{%- assign _ml_u = _ml_cand -%}
+{%- assign _ml_tw = _ml_cand | append: "index.md" -%}
+{%- assign _ml_tk = "|" | append: _ml_tw | append: "|" -%}
+{%- if mt_page_urls contains _ml_tk -%}{%- assign _ml_u = _ml_tw -%}{%- endif -%}
+{%- endif -%}
+{%- else -%}
 {%- assign _ml_segs = _ml_dir -%}
 {%- assign _ml_parts = _ml_tp | split: "/" -%}
 {%- for _ml_seg in _ml_parts -%}
@@ -84,6 +107,7 @@ page that has one, else the page, post or file. Other bytes, code spans and fenc
 {%- assign _ml_dc = site.documents[_ml_i] -%}
 {%- if _ml_dc.relative_path != _ml_path -%}{%- assign _ml_dc = site.documents | where: "relative_path", _ml_path | first -%}{%- endif -%}
 {%- assign _ml_u = _ml_dc.url -%}
+{%- endif -%}
 {%- endif -%}
 {%- endunless -%}
 {%- endif -%}

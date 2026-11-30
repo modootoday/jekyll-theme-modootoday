@@ -108,4 +108,40 @@ class CheckBuildTest < CheckerCase
     page "a.md.txt", "---\nlayout: doc\n---\n"
     assert_match(/a\.md\.txt: stub must set layout: twin/, check("--twins")[0])
   end
+
+  def test_llms_txt_broken_same_site_link_fails_and_external_passes
+    page "_config.yml", "url: https://example.org\n"
+    page "index.md", "---\ntitle: T\n---\n# T\n"
+    out "index.md", "# T\n"
+    out "llms.txt", "# Site\n\n- [Home](https://example.org/index.md)\n- [Gone](https://example.org/gone/index.md)\n- [Ext](https://github.com/example/repo)\n"
+    out "llms-full.txt", "# T\n"
+    o, code = check("--twins")
+    assert_equal 1, code
+    assert_includes o, "llms.txt: link https://example.org/gone/index.md reaches no file in the site"
+    refute_includes o, "github.com"
+  end
+
+  def test_twin_with_chart_data_table
+    write File.join(@src, "_data/charts/m.yml"), "label: X\nlabels: [A]\nseries:\n  - {name: Speed, values: [10]}\n"
+    page "c.md", "---\nsections: [{c: chart, name: m, type: bar, data: m}]\n---\n# C\n\n## M\n\nBody.\n"
+    out "c/index.md", "# C\n\n## M\n\nBody.\n"
+    out "llms.txt", "# Site\n"
+    out "llms-full.txt", "# C\n\n## M\n\nBody.\n"
+    assert_match(/c\/index\.md: twin must be the body of c\.md with its chart data tables after it/, check("--twins")[0])
+    out "c/index.md", "# C\n\n## M\n\nBody.\n\n**m**\n\n| X | Speed |\n| --- | --- |\n| A | 10 |\n"
+    refute_match(/c\/index\.md/, check("--twins")[0])
+  end
+
+  def test_twin_links_detect_built_baseurl_from_index_html
+    page "_config.yml", "title: Demo\n"
+    page "index.md", "---\ntitle: Home\n---\n[Guide](guide/)\n"
+    page "guide.md", "---\ntitle: Guide\n---\nGuide body.\n"
+    out "index.html", '<link rel="canonical" href="https://example.github.io/demo/"><link rel="stylesheet" href="/demo/assets/css/modootoday.css">'
+    out "index.md", "[Guide](https://example.github.io/demo/guide/index.md)\n"
+    out "guide/index.md", "Guide body.\n"
+    out "llms.txt", "# Demo\n\n- [Home](https://example.github.io/demo/index.md)\n- [Guide](https://example.github.io/demo/guide/index.md)\n"
+    out "llms-full.txt", "[Guide](https://example.github.io/demo/guide/index.md)\n\nGuide body.\n"
+    o, code = check("--twins")
+    assert_equal 0, code, o
+  end
 end

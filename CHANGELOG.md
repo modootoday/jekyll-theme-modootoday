@@ -6,6 +6,14 @@ The content rules have their own version header (`md-components v1`) in [RULES.m
 
 ## [Unreleased]
 
+### Added
+
+- Guard llms.txt twin URLs against 404s (verified by modootoday-check --twins), rewrite relative directory links in Markdown outputs, serialize YAML charts as Markdown tables, and add modootoday.llms (group_by: nav and optional: links). (adr:modootoday/20261130030201)
+
+### Fixed
+
+- Exclude utility layouts from /search.json, emit an H1 heading and Source delimiters in llms-full.txt, and accept the HTML-standard #top fragment in modootoday-check --links.
+
 ## [1.7.1] - 2026-11-16
 
 Visual: the intended differences from 1.7.0 are the Components page and the kitchen sinks, whose components now run A-Z by English title inside each group, with the card sections named Cards and Cards in 3 or 4 columns and the example headings renamed so the Install section keeps its anchor; the Configuration page, whose key table marks the keys 1.7 added with a bold 1.7 under a legend above it and gains a github: map example; the Installable site recipe's longer Updates steps; the Install guide's Try the next release section and Jekyll 4 plugin line; the new Translate your site guide; and the home page's sentence about Markdown twins. The blog and landing demos do not change.

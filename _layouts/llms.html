@@ -1,35 +1,109 @@
-{%- comment -%}md-components v1 llms.txt (https://llmstxt.org): H1, summary, a Docs H2 link list of this language's pages (twin URLs) and, in the default language at the root, a Translations H2. Use from a stub whose front matter is only `layout: llms` (title/description optional; else _data/i18n/<lang>.yml title/description, else site).{%- endcomment -%}
+{%- comment -%}md-components v1 llms.txt (https://llmstxt.org): H1, summary, page links (twin URL when present in the build, else canonical HTML URL), optional nav grouping via modootoday.llms.group_by: nav, optional ## Optional links via modootoday.llms.optional, and root ## Translations (adr:modootoday/20261130030201).{%- endcomment -%}
 {%- include modootoday/markdown/llms-pages.html -%}
+{%- include modootoday/lookup/urls.html -%}
+{%- unless mt_static_paths -%}{%- assign mt_static_paths = site.static_files | map: "path" | join: "|" | prepend: "|" | append: "|" -%}{%- endunless -%}
 {%- assign _t = site.data.i18n[_llms_lang] -%}
+{%- assign _llms_def = site.lang | default: "en" -%}
 # {{ page.title | default: _t.title | default: site.title }}
 
 > {{ page.description | default: _t.description | default: site.description | strip_newlines }}
+{%- assign _has_grp = false -%}
+{%- if _llms_nav -%}{%- for _it in _llms_nav -%}{%- if _it.items -%}{%- assign _has_grp = true -%}{%- break -%}{%- endif -%}{%- endfor -%}{%- endif -%}
+{%- if _has_grp -%}
+  {%- assign _emitted = "|" -%}
+  {%- capture _top -%}{%- for _it in _llms_nav -%}{%- unless _it.items -%}{%- if _it.url -%}
+    {%- assign _uk = "|" | append: _it.url | append: "|" -%}
+    {%- unless _emitted contains _uk -%}
+      {%- assign _mp = _llms_pages | where: "url", _it.url | first -%}
+      {%- if _mp -%}{%- assign _emitted = _emitted | append: _mp.url | append: "|" -%}{% include modootoday/markdown/llms/line.html page=_mp %}{%- endif -%}
+    {%- endunless -%}
+  {%- endif -%}{%- endunless -%}{%- endfor -%}{%- endcapture -%}
+  {%- if _top != "" %}
 
 ## Docs
 
-{% for _p in _llms_pages -%}
-{%- assign _tw = _p.url | append: "index.md" -%}{%- if _p.url contains ".html" -%}{%- assign _tw = _p.url | replace: ".html", ".md" -%}{%- endif -%}
-{%- assign _sp = "/" | append: _p.path -%}{%- assign _sf = site.static_files | where: "path", _sp | first -%}{%- if _sf -%}{%- assign _tw = _sp -%}{%- endif -%}
-{%- if site.url and site.url != "" -%}{%- assign _href = _tw | absolute_url -%}{%- else -%}{%- assign _href = _tw | relative_url -%}{%- endif -%}
-- [{{ _p.title | default: _p.name }}]({{ _href }}){% if _p.description %}: {{ _p.description | strip_newlines }}{% endif %}
-{% endfor -%}
-{%- assign _llms_def = site.lang | default: "en" -%}
+{{ _top | rstrip }}{%- endif -%}
+  {%- for _it in _llms_nav -%}{%- if _it.items -%}
+    {%- capture _grp -%}
+      {%- if _it.url -%}
+        {%- assign _uk = "|" | append: _it.url | append: "|" -%}
+        {%- unless _emitted contains _uk -%}
+          {%- assign _mp = _llms_pages | where: "url", _it.url | first -%}
+          {%- if _mp -%}{%- assign _emitted = _emitted | append: _mp.url | append: "|" -%}{% include modootoday/markdown/llms/line.html page=_mp %}{%- endif -%}
+        {%- endunless -%}
+      {%- endif -%}
+      {%- for _sub in _it.items -%}
+        {%- if _sub.url -%}
+          {%- assign _uk = "|" | append: _sub.url | append: "|" -%}
+          {%- unless _emitted contains _uk -%}
+            {%- assign _mp = _llms_pages | where: "url", _sub.url | first -%}
+            {%- if _mp -%}{%- assign _emitted = _emitted | append: _mp.url | append: "|" -%}{% include modootoday/markdown/llms/line.html page=_mp %}{%- endif -%}
+          {%- endunless -%}
+        {%- endif -%}
+        {%- if _sub.items -%}{%- for _lf in _sub.items -%}{%- if _lf.url -%}
+          {%- assign _uk = "|" | append: _lf.url | append: "|" -%}
+          {%- unless _emitted contains _uk -%}
+            {%- assign _mp = _llms_pages | where: "url", _lf.url | first -%}
+            {%- if _mp -%}{%- assign _emitted = _emitted | append: _mp.url | append: "|" -%}{% include modootoday/markdown/llms/line.html page=_mp %}{%- endif -%}
+          {%- endunless -%}
+        {%- endif -%}{%- endfor -%}{%- endif -%}
+      {%- endfor -%}
+    {%- endcapture -%}
+    {%- if _grp != "" %}
+
+## {{ _it.title }}
+
+{{ _grp | rstrip }}{%- endif -%}
+  {%- endif -%}{%- endfor -%}
+  {%- capture _oth -%}{%- for _p in _llms_pages -%}
+    {%- assign _uk = "|" | append: _p.url | append: "|" -%}
+    {%- unless _emitted contains _uk -%}{%- assign _emitted = _emitted | append: _p.url | append: "|" -%}{% include modootoday/markdown/llms/line.html page=_p %}{%- endunless -%}
+  {%- endfor -%}{%- endcapture -%}
+  {%- if _oth != "" %}
+
+## Other
+
+{{ _oth | rstrip }}{%- endif -%}
+{%- else -%}
+  {%- capture _docs -%}{%- for _p in _llms_pages -%}{% include modootoday/markdown/llms/line.html page=_p %}{%- endfor -%}{%- endcapture %}
+
+## Docs
+{%- if _docs != "" %}
+
+{{ _docs | rstrip }}{%- endif -%}
+{%- endif -%}
+{%- if _llms_cfg.optional -%}
+  {%- capture _opt_out -%}{%- for _opt in _llms_cfg.optional -%}
+    {%- if _opt.lang == _llms_lang or _opt.lang == nil and _llms_dir == "" and _llms_lang == _llms_def -%}
+      {%- if _opt.url contains "://" -%}{%- assign _ohref = _opt.url -%}
+      {%- elsif site.url and site.url != "" -%}{%- assign _ohref = _opt.url | absolute_url -%}
+      {%- else -%}{%- assign _ohref = _opt.url | relative_url -%}{%- endif -%}
+- [{{ _opt.title }}]({{ _ohref }}){% if _opt.description %}: {{ _opt.description | strip_newlines }}{% endif %}
+{% endif -%}
+  {%- endfor -%}{%- endcapture -%}
+  {%- if _opt_out != "" %}
+
+## Optional
+
+{{ _opt_out | rstrip }}{%- endif -%}
+{%- endif -%}
 {%- if _llms_dir == "" and _llms_lang == _llms_def -%}
-{%- assign _tr = "" -%}
-{%- for _l in site.data.i18n -%}
-  {%- assign _code = _l[0] -%}
-  {%- assign _lurl = "/" | append: _code | append: "/llms.txt" -%}
-  {%- assign _lp = site.pages | where: "url", _lurl | first -%}
-  {%- if _lp and _code != _llms_lang -%}
-    {%- if site.url and site.url != "" -%}{%- assign _href = _lurl | absolute_url -%}{%- else -%}{%- assign _href = _lurl | relative_url -%}{%- endif -%}
-    {%- capture _lname -%}{%- include modootoday/i18n/name.html code=_code -%}{%- endcapture -%}
-    {%- assign _lname = _l[1].language | default: _lname -%}
-    {%- capture _tr %}{{ _tr }}- [{{ _lname }}]({{ _href }}): {{ _code }} pages
+  {%- assign _tr = "" -%}
+  {%- for _l in site.data.i18n -%}
+    {%- assign _code = _l[0] -%}
+    {%- assign _lurl = "/" | append: _code | append: "/llms.txt" -%}
+    {%- assign _lp = site.pages | where: "url", _lurl | first -%}
+    {%- if _lp and _code != _llms_lang -%}
+      {%- if site.url and site.url != "" -%}{%- assign _href = _lurl | absolute_url -%}{%- else -%}{%- assign _href = _lurl | relative_url -%}{%- endif -%}
+      {%- capture _lname -%}{%- include modootoday/i18n/name.html code=_code -%}{%- endcapture -%}
+      {%- assign _lname = _l[1].language | default: _lname -%}
+      {%- capture _tr %}{{ _tr }}- [{{ _lname }}]({{ _href }}): {{ _code }} pages
 {% endcapture -%}
-  {%- endif -%}
-{%- endfor -%}
-{%- if _tr != "" %}
+    {%- endif -%}
+  {%- endfor -%}
+  {%- if _tr != "" %}
+
 ## Translations
 
-{{ _tr }}{% endif -%}
-{%- endif -%}
+{{ _tr | rstrip }}{%- endif -%}
+{%- endif %}

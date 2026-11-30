@@ -1,18 +1,15 @@
 # frozen_string_literal: true
 
+require "yaml"
 require_relative "../../../stubs/page"
 
 module Modootoday
   module Check
     # 7. --twins: every Markdown page (except README.md, `twin: false` and `layout: error`) has /<page>/index.md
-    #    (/index.md for index.md), byte-identical to its source body except for the targets of links that name a
-    #    source file, which must reach a file in the site (TwinLinks). It comes from a stub <name>.md.txt
-    #    (layout: twin; works on GitHub Pages) or from the opt-in plugin (plugins: [jekyll-theme-modootoday]).
-    #    With modootoday.twins: source, a page without front matter is its own twin at /<path>.md.
-    #    A reference page's packages: table is added to its twin as Markdown, before the body (or after it with
-    #    packages_position: after); the body itself must still be there byte-for-byte.
-    #    llms.txt / llms-full.txt exist at / and at /<lang>/ for each language with pages; llms-full.txt contains
-    #    every page body of its language.
+    #    (/index.md for index.md), byte-identical to its source body except for rewritten relative links (TwinLinks).
+    #    A reference page's packages: table and any c: chart data: tables are included as Markdown (adr:modootoday/20261130030201).
+    #    llms.txt / llms-full.txt exist at / and at /<lang>/ for each language with pages; every same-site link in llms.txt
+    #    must reach a file in the built site, and llms-full.txt contains every page body of its language.
     module Twins
       HINT = "add a stub %s with front matter `layout: twin`, `twin_of: %s` and `permalink: %s` (`modootoday-stubs SRC --twins --write` " \
              "writes every missing stub) or enable `plugins: [jekyll-theme-modootoday]` (not on classic GitHub Pages); " \
@@ -30,7 +27,6 @@ module Modootoday
 
       def page(ctx, f, bodies)
         errs, site, rf = ctx.errs, ctx.site, ctx.rel(f)
-        # A stub sits next to its page, or under generated/ with path: set (the docs site).
         stub = ["#{f}.txt", "#{ctx.src}/generated/#{rf}.txt"].find { |s| File.exist?(s) } || "#{f}.txt"
         if File.exist?(stub)
           st = File.read(stub)
@@ -39,15 +35,14 @@ module Modootoday
           errs << "#{ctx.rel(stub)}: stub body must be empty" unless Markdown.body(st).strip.empty?
         end
         return if File.basename(f) == "README.md"
-        return if rf.split("/").include?("_posts") # posts: dated URLs, listed by the archive; no twin (documented limit)
+        return if rf.split("/").include?("_posts")
         src = File.read(f)
         fm = (Markdown.fm(src) rescue {})
         lang = ctx.lang_of(rf, fm)
-        bodies[lang] # a language with pages has llms files, even when none of them has a twin
+        bodies[lang]
         return unless Stubs::Page.new(rf, fm.is_a?(Hash) ? fm : {}).twin?
         r = rf.delete_suffix(".md")
         if ctx.source_mode? && src !~ Markdown::FM
-          # front-matter-less mode: rendered page + raw copy of the whole source at its own path
           errs << "#{rf}.txt: redundant stub in twins: source mode (the source is already the twin); delete it" if File.exist?(stub)
           raw = "#{site}/#{rf}"
           html = ["#{site}/#{r}.html", "#{site}/#{r}/index.html"]
@@ -63,26 +58,54 @@ module Modootoday
         return errs << "#{rf}: twin missing at #{out}: #{format(HINT, "#{rf}.txt", File.basename(rf), out.delete_prefix(site))}" unless File.exist?(out)
         tw = File.binread(out)
         pk = fm["layout"] == "reference" && fm["packages"].is_a?(Array) && !fm["packages"].empty? ? fm["packages"] : nil
-        return errs << "#{out}: twin is not byte-identical to the body of #{rf}" unless pk || TwinLinks.same?(tw, b.b)
+        charts = chart_datasets(ctx, fm)
+        return errs << "#{out}: twin is not byte-identical to the body of #{rf}" unless pk || !charts.empty? || TwinLinks.same?(tw, b.b)
         after = fm["packages_position"] == "after"
-        TwinLinks.broken(ctx, b.b, tw, table: pk && (after ? :after : :before)).each do |t|
+        tbl = pk ? (after ? :after : :before) : (!charts.empty? ? :after : nil)
+        TwinLinks.broken(ctx, b.b, tw, table: tbl).each do |t|
           errs << "#{out}: link #{t.dup.force_encoding('UTF-8')} (from #{rf}) reaches no file in the site"
         end
-        return unless pk
-        mt, mb = TwinLinks.mask(tw), TwinLinks.mask(b.b)
-        ok = after ? mt.start_with?(mb) : mt.end_with?(mb)
-        names = pk.map { |x| x.is_a?(Hash) ? x["name"].to_s : "" }
-        ok &&= names.all? { |n| tw.include?("`#{n}`".b) }
-        errs << "#{out}: twin must be the body of #{rf} with its packages: table #{after ? 'after' : 'before'} it" unless ok
+        verify_extras(errs, out, rf, tw, b.b, pk, after, charts)
       end
 
-      # A directory URL's twin is its index.md; a sibling translation (install.ko.md) has its URL in permalink:.
+      def verify_extras(errs, out, rf, tw, body, pk, after, charts)
+        return if pk.nil? && charts.empty?
+        mt, mb = TwinLinks.mask(tw), TwinLinks.mask(body)
+        if pk
+          ok = if charts.empty?
+                 after ? mt.start_with?(mb) : mt.end_with?(mb)
+               else
+                 after ? mt.start_with?(mb) : mt.include?(mb)
+               end
+          names = pk.map { |x| x.is_a?(Hash) ? x["name"].to_s : "" }
+          ok &&= names.all? { |n| tw.include?("`#{n}`".b) }
+          errs << "#{out}: twin must be the body of #{rf} with its packages: table #{after ? 'after' : 'before'} it" unless ok
+        end
+        return if charts.empty?
+        ok = (pk && !after ? mt.include?(mb) : mt.start_with?(mb))
+        ok &&= charts.all? { |c| Array(c["series"]).all? { |s| s.is_a?(Hash) && tw.include?(s["name"].to_s.b) } }
+        errs << "#{out}: twin must be the body of #{rf} with its chart data tables after it" unless ok
+      end
+
+      def chart_datasets(ctx, fm)
+        return [] unless fm.is_a?(Hash) && fm["sections"].is_a?(Array)
+        fm["sections"].filter_map do |s|
+          next unless s.is_a?(Hash) && s["c"] == "chart" && s["data"].is_a?(String) && !s["data"].empty?
+          f = %w[yml yaml json].map { |ext| File.join(ctx.src, "_data/charts", "#{s['data']}.#{ext}") }.find { |p| File.file?(p) }
+          next unless f
+          data = (YAML.safe_load(File.read(f)) rescue nil)
+          data if data.is_a?(Hash) && data["labels"].is_a?(Array) && data["series"].is_a?(Array)
+        end
+      end
+
       def twin_path(site, rf, r, fm)
         return "#{site}/#{r}.md" if File.basename(r) == "index"
         "#{site}#{Stubs::Page.new(rf, fm.is_a?(Hash) ? fm : {}).url}index.md"
       end
 
       def llms(ctx, bodies)
+        base = TwinLinks.base(ctx)
+        site_url = TwinLinks.site_url(ctx)
         langs = [""] + ctx.i18n.keys.select { |l| bodies.key?(l) }
         langs.each do |l|
           %w[llms.txt llms-full.txt].each do |n|
@@ -92,6 +115,10 @@ module Modootoday
             txt = File.read(p)
             if n == "llms.txt"
               ctx.errs << "#{p}: must start with an H1 (llmstxt.org)" unless txt.start_with?("# ")
+              TwinLinks.targets(txt).each do |t|
+                next unless TwinLinks.same_site?(t, site_url)
+                ctx.errs << "#{p}: link #{t} reaches no file in the site" unless TwinLinks.reaches?(ctx.site, base, t)
+              end
             else
               txt = TwinLinks.mask(txt)
               bodies[l].each { |(name, b)| ctx.errs << "#{p}: does not contain the body of #{name}" unless b.strip.empty? || txt.include?(TwinLinks.mask(b.strip)) }

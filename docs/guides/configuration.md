@@ -42,6 +42,7 @@ A description that starts with **1.7** marks a key, or the newest form of an old
 | `scripts` | none | Your own JavaScript modules, loaded only on pages that name them with `script:` or contain their `element` (a widget). See [Module scripts and posters](customize.md#module-scripts-and-posters) and [Widgets](../recipes/figures/widgets.md). |
 | `search` | none | Header search settings: how much text is indexed and how queries match. See [Search](../recipes/search.md). |
 | `twins` | stubs | How each page's Markdown copy is published; `source` uses pages without front matter. See [AI agents](agents.md). |
+| `llms` | default | `llms.txt` and `llms-full.txt` settings: `group_by: nav` groups and orders pages by the nav file, `optional:` adds an `## Optional` section, and `false` turns plugin generation off. See [llms.txt](agents.md#llmstxt). |
 | `aliases` | none | Extra URLs for agents: `md: true` adds `/<page>.md`, `html: true` redirects `/<page>.html`. See [URL aliases](agents.md#url-aliases). |
 | `records` | none | One page for each entry of a `_data` file. See [Generated pages](../recipes/generated-pages.md). |
 | `seo` | `true` | `false` removes the built-in canonical, `hreflang` and Open Graph tags. |

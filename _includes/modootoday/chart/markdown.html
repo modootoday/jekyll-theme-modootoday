@@ -1,0 +1,25 @@
+{%- comment -%}md-components v1: Markdown data tables for every c: chart section with data: on include.page, for the twin and llms-full layouts (adr:modootoday/20261130030201). Escapes pipes and newlines; ends with a newline when non-empty.{%- endcomment -%}
+{%- assign _cp = include.page -%}
+{%- if _cp.sections -%}
+{%- assign _cnl = "
+" -%}
+{%- assign _cfirst = true -%}
+{%- for _cs in _cp.sections -%}
+{%- if _cs.c == "chart" and _cs.data -%}
+{%- assign _cd = site.data.charts[_cs.data] -%}
+{%- if _cd and _cd.labels and _cd.series -%}
+{%- unless _cfirst %}
+{% endunless -%}{%- assign _cfirst = false -%}
+{%- assign _ct = _cd.title | default: _cs.name | default: _cs.data -%}
+{%- if _ct %}**{{ _ct | replace: _cnl, " " | replace: "|", "\|" }}**
+
+{% endif -%}
+| {{ _cd.label | default: "" | replace: _cnl, " " | replace: "|", "\|" }} |{% for _s in _cd.series %} {{ _s.name | replace: _cnl, " " | replace: "|", "\|" }} |{% endfor %}
+| --- |{% for _s in _cd.series %} --- |{% endfor %}
+{% for _l in _cd.labels -%}{%- assign _ci = forloop.index0 -%}
+| {{ _l | replace: _cnl, " " | replace: "|", "\|" }} |{% for _s in _cd.series %} {{ _s.values[_ci] | replace: _cnl, " " | replace: "|", "\|" }} |{% endfor %}
+{% endfor -%}
+{%- endif -%}
+{%- endif -%}
+{%- endfor -%}
+{%- endif -%}
