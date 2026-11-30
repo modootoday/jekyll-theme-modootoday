@@ -6,6 +6,10 @@ The content rules have their own version header (`md-components v1`) in [RULES.m
 
 ## [Unreleased]
 
+### Fixed
+
+- Scale dense horizontal charts, hydrate ?q= search, polish mobile
+
 ## [1.8.0] - 2026-11-30
 
 Visual: the only intended visual difference from 1.7.1 is the Configuration guide table, which adds the `llms` row, and the Agents guide copy; all starter demos (blog, docs, landing) and theme stylesheets are unchanged.
