@@ -12,6 +12,11 @@ Every release, newest first, with the opening words of each change. The full ent
 ## Releases
 
 <!-- spec:docs-index:begin -->
+### [1.8.1](https://github.com/modootoday/jekyll-theme-modootoday/releases/tag/v1.8.1) – 2026-11-30
+
+- **Fixed (1)**
+  - Scale dense horizontal charts, hydrate ?q= search, polish mobile
+
 ### [1.8.0](https://github.com/modootoday/jekyll-theme-modootoday/releases/tag/v1.8.0) – 2026-11-30
 
 - **Added (1)**

@@ -42,7 +42,7 @@ Gemfile なしの GitHub Pages で（`remote_theme:`）:
 
 ```yaml
 # _config.yml
-remote_theme: modootoday/jekyll-theme-modootoday@v1.8.0
+remote_theme: modootoday/jekyll-theme-modootoday@v1.8.1
 plugins: [jekyll-remote-theme]
 ```
 

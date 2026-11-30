@@ -6,6 +6,12 @@ The content rules have their own version header (`md-components v1`) in [RULES.m
 
 ## [Unreleased]
 
+## [1.8.1] - 2026-11-30
+
+Visual: the mobile header unfocused search button collapses cleanly to a square icon button with a centered magnifying glass; dense horizontal Chart.js figures (`> 8` rows) grow via CSP-strict `data-mt-size` tiers (`md`/`lg`/`xl`) without dropping Y-axis labels; inline `<code>` inside primary `.mt-actions` CTA buttons keeps WCAG AA contrast; all starter demos otherwise remain unchanged.
+
+1.8.1 fixes four UX defects discovered in production site audits: horizontal Chart.js figures with many rows now expand via CSP-strict `data-mt-size` classes (`24rem`/`34rem`/`44rem`) and disable Y-axis label `autoSkip` so every row label stays visible; `/search/?q=<term>` URL queries hydrate the search input and render live `/search.json` results inside `.mt-search-page-results` while preserving the no-JS fallback; mobile `< 48rem` unfocused `.mt-search` inputs remove excess horizontal padding and center `.mt-icon`; and `.mt-actions > a code` inherits readable pill contrast on primary CTA surfaces.
+
 ### Fixed
 
 - Scale dense horizontal charts, hydrate ?q= search, polish mobile
@@ -572,7 +578,8 @@ Internal development milestones, never released. They are all part of 1.0.0.
 - Example: `sass.silence_deprecations: [import]` for Dart Sass; `llms.txt` per language generated instead of hand-written.
 - Raw `<name>.md` copies in `_site` on GitHub Pages: caused by content files without front matter (rendered by `jekyll-optional-front-matter` and also copied). Front matter is now required and checked.
 
-[Unreleased]: https://github.com/modootoday/jekyll-theme-modootoday/compare/v1.8.0...HEAD
+[Unreleased]: https://github.com/modootoday/jekyll-theme-modootoday/compare/v1.8.1...HEAD
+[1.8.1]: https://github.com/modootoday/jekyll-theme-modootoday/releases/tag/v1.8.1
 [1.8.0]: https://github.com/modootoday/jekyll-theme-modootoday/releases/tag/v1.8.0
 [1.7.1]: https://github.com/modootoday/jekyll-theme-modootoday/releases/tag/v1.7.1
 [1.7.0]: https://github.com/modootoday/jekyll-theme-modootoday/releases/tag/v1.7.0
