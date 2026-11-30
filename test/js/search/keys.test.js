@@ -63,3 +63,19 @@ test("Tab out of the box closes the results, and focus back in shows them again"
   input.dispatchEvent(new w.FocusEvent("focusout", { bubbles: true, relatedTarget: null }));
   assert.strictEqual(out.hidden, false, "a click elsewhere leaves the list for a link that takes no focus");
 });
+
+test("?q= hydrates and renders live results on a search page form", async () => {
+  const html = '<!doctype html><html lang="en"><body><div class="mt-search" data-index="/search.json" hidden>' +
+    '<input type="search"><ul class="mt-search-results"></ul></div>' +
+    '<form class="mt-search-form" action="https://duckduckgo.com/"><input id="mt-search-q" type="search" name="q"></form></body></html>';
+  const w = new JSDOM(html, { url: "https://x.test/search/?q=install" }).window;
+  w.fetch = async () => ({ json: async () => JSON.parse(JSON.stringify(INDEX)) });
+  await run("chrome/search-keys.js", w);
+  await new Promise((r) => setTimeout(r, 40));
+  const formInput = w.document.getElementById("mt-search-q");
+  assert.strictEqual(formInput.value, "install");
+  assert.deepStrictEqual(
+    [...w.document.querySelectorAll(".mt-search-page-results .mt-search-title")].map((e) => e.textContent),
+    ["Install"],
+  );
+});

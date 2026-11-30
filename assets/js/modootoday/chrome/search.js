@@ -55,8 +55,8 @@ export function init(root) {
     span.append(text.slice(at));
     return span;
   };
-  const show = (d, q) => {
-    if (normalize(input.value.trim()) != q) {
+  const show = (d, q, field, list) => {
+    if (normalize(field.value.trim()) != q) {
       return;
     }
     const words = byTerms ? q.split(/\s+/) : [q];
@@ -87,25 +87,52 @@ export function init(root) {
         a.append(marked(el("span", "mt-search-snippet"), (i > 30 ? "…" : "") + txt.slice(Math.max(0, i - 30), i + 70).trim() + "…", words));
       }
       li.append(a);
-      out.append(li);
+      list.append(li);
     });
   };
   // One Han, kana or Hangul character is already a word (표, 表).
   const cjk = /[\p{sc=Han}\p{sc=Hiragana}\p{sc=Katakana}\p{sc=Hangul}]/u;
-  const render = (q) => {
-    q = normalize(q.trim());
-    out.textContent = "";
-    if (q.length > 1 || cjk.test(q)) {
-      load().then((d) => show(d, q));
-    }
+  const bind = (field, list) => {
+    const render = (q) => {
+      q = normalize(q.trim());
+      list.textContent = "";
+      if (q.length > 1 || cjk.test(q)) {
+        load().then((d) => show(d, q, field, list));
+      }
+    };
+    field.addEventListener("input", () => render(field.value));
+    return render;
   };
   box.hidden = false;
-  input.addEventListener("input", () => render(input.value));
+  const render = bind(input, out);
   box.mtRender = render;
   load();
+  const form = root.querySelector(".mt-search-form");
+  const formInput = form && form.querySelector('input[type="search"]');
+  let pageRender;
+  if (form && formInput) {
+    const pageList = el("ul", "mt-search-page-results");
+    form.after(pageList);
+    pageRender = bind(formInput, pageList);
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      pageRender(formInput.value);
+    });
+  }
+  const qParam = win?.location?.search ? new URLSearchParams(win.location.search).get("q") || "" : "";
+  if (qParam.trim()) {
+    const target = formInput || input;
+    if (!target.value) {
+      target.value = qParam;
+    }
+    (pageRender || render)(target.value);
+  }
   // Text typed before this module arrived.
-  if (input.value) {
+  if (input.value && !qParam.trim()) {
     render(input.value);
+  }
+  if (formInput && formInput.value && !qParam.trim()) {
+    pageRender(formInput.value);
   }
 }
 

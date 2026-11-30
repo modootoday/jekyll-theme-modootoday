@@ -31,8 +31,9 @@ export function chartConfig(fig, data, still) {
   // keys take the point's style, so the series' dash and width are put back on each key.
   const keys = (chart) => chart.constructor.defaults.plugins.legend.labels.generateLabels(chart).map((k) => ({ ...k, lineDash: DASH[k.datasetIndex % 4], lineWidth: 2 }));
   const labels = round || type == "bar" ? ticks : { ...ticks, usePointStyle: true, pointStyle: "line", pointStyleWidth: 28, generateLabels: keys };
-  const options = { maintainAspectRatio: false, indexAxis: opts.includes("horizontal") ? "y" : "x", plugins: { legend: { rtl, labels }, tooltip: { rtl } } };
-  options.scales = round ? {} : { x: axis, y: { ...axis } };
+  const horiz = opts.includes("horizontal");
+  const options = { maintainAspectRatio: false, indexAxis: horiz ? "y" : "x", plugins: { legend: { rtl, labels }, tooltip: { rtl } } };
+  options.scales = round ? {} : { x: axis, y: horiz ? { ...axis, ticks: { ...ticks, autoSkip: false } } : { ...axis } };
   if (still) {
     options.animation = false;
   }
@@ -64,6 +65,12 @@ export function init(root) {
     const data = table && tableData(table);
     if (!box || !data || !data.series.length) {
       continue;
+    }
+    if ((fig.dataset.opts || "").includes("horizontal")) {
+      const n = data.labels.length;
+      if (n > 20) box.dataset.mtSize = "xl";
+      else if (n > 13) box.dataset.mtSize = "lg";
+      else if (n > 8) box.dataset.mtSize = "md";
     }
     const canvas = doc.createElement("canvas");
     const cap = fig.querySelector("figcaption");
