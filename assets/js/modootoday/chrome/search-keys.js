@@ -1,12 +1,14 @@
 // Search keys: /, Ctrl/Cmd+K, arrows, Esc. Shows the box; the search itself (search.js) is imported on first use.
 export function init(root) {
   const doc = root.ownerDocument || root;
+  const win = doc.defaultView;
   const box = root.querySelector(".mt-search");
   if (!box) {
     return;
   }
   const input = box.querySelector("input");
   const out = box.querySelector("ul");
+  const form = root.querySelector(".mt-search-form");
   let search;
   const start = () => {
     search ||= import("./search.js").then((m) => m.init(root));
@@ -14,6 +16,16 @@ export function init(root) {
   };
   box.hidden = false;
   input.addEventListener("focus", start);
+  if (form) {
+    form.addEventListener("focusin", start, { once: true });
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      start();
+    });
+  }
+  if (win?.location?.search && new URLSearchParams(win.location.search).get("q")?.trim()) {
+    start();
+  }
   // The results close when Tab moves focus out of the box and come back with it. A click elsewhere has no
   // relatedTarget and leaves them, so a result link that takes no focus on click (Safari) still follows.
   box.addEventListener("focusout", (e) => {

@@ -27,6 +27,8 @@
   .mt-search-results a:hover, .mt-search-results a:focus { background: mt(accent); color: mt(accent-foreground); }
   // Below 48rem a 2.5rem icon field; while it has focus it covers the header row, and the results hang from it.
   @media (max-width: 47.99rem) {
+    .mt-search:not(:focus-within) input { padding: 0; cursor: pointer; }
+    .mt-search:not(:focus-within) > .mt-icon { inset-inline-start: 50%; translate: -50% -50%; }
     .mt-search:not(:focus-within) ::placeholder { color: transparent; }
     .mt-search:focus-within { position: absolute; z-index: 1; inset-inline: calc(var(--mt-gutter) + var(--mt-safe-left)); top: calc(var(--mt-safe-top) + (#{mt(header-height)} - 2.5rem) / 2); }
     .mt-search:focus-within input { width: 100%; }

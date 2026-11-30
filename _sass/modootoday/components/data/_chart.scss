@@ -18,6 +18,9 @@ $mt-chart-dark: #60a5fa, #fb923c, #34d399, #a78bfa, #facc15, #f472b6, #22d3ee, #
   @media (max-width: 39.99rem) { .mt-chart table[data-mt-labelled] :is(th, td) { text-align: start; } }
   // The chart script (data/chart.js) shows the canvas box and folds the table into details; Chart.js fills the box.
   .mt-chart-canvas { position: relative; height: 18rem; margin-bottom: .75rem; }
+  .mt-chart-canvas[data-mt-size="md"] { height: 24rem; }
+  .mt-chart-canvas[data-mt-size="lg"] { height: 34rem; }
+  .mt-chart-canvas[data-mt-size="xl"] { height: 44rem; }
   @media (forced-colors: active) { .mt-chart-canvas { display: none; } }
   .mt-chart-data > details > summary { width: fit-content; min-height: 1.5rem; color: mt(muted-foreground); font-size: mt-size(sm); line-height: 1.5rem; cursor: pointer; }
   .mt-chart-data > details[open] > summary { margin-bottom: .5rem; }

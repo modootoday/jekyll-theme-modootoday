@@ -132,3 +132,15 @@ test("with an IntersectionObserver a chart is drawn only once its box nears the 
   assert.deepStrictEqual(made.map((c) => c.config.type), ["line"]);
   assert.deepStrictEqual(seen.dropped, [seen.boxes[1]]);
 });
+
+test("dense horizontal bar charts disable y-axis autoSkip and step canvas size via data-mt-size", async () => {
+  const rows = (n) => Array.from({ length: n }, (_, i) => `<tr><th scope=row>Row ${i + 1}</th><td>${i + 1}</td></tr>`).join("");
+  const hfig = (n) => `<figure class="mt-chart" data-type="bar" data-opts="horizontal"><div class="mt-chart-canvas" hidden></div>` +
+    `<div class="mt-chart-data" data-label="Chart data"><div class="mt-table"><table><thead><tr><th>Item</th><th>Score</th></tr></thead><tbody>${rows(n)}</tbody></table></div></div></figure>`;
+  const { doc, made } = await page(hfig(5) + hfig(12) + hfig(19) + hfig(24));
+  const sizes = [...doc.querySelectorAll(".mt-chart-canvas")].map((b) => b.dataset.mtSize || "default");
+  assert.deepStrictEqual(sizes, ["default", "md", "lg", "xl"]);
+  for (const ch of made) {
+    assert.strictEqual(ch.config.options.scales.y.ticks.autoSkip, false);
+  }
+});

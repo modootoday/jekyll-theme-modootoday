@@ -6,6 +6,12 @@
     background: mt(background); border: 1px solid mt(border); border-radius: mt(radius); }
   .mt-search-form > input:focus-visible { outline: 2px solid mt(ring); outline-offset: 1px; }
   .mt-search-hint { flex-basis: 100%; margin: 0; font-size: .875rem; color: mt(muted-foreground); }
+  .mt-search-page-results { list-style: none; margin: 1.5rem 0 0; padding: 0; max-width: mt(narrow); display: grid; gap: .5rem; }
+  .mt-search-page-results:empty { display: none; }
+  .mt-search-page-results a { display: block; padding: .75rem 1rem; border: 1px solid mt(border); border-radius: mt(radius);
+    background: mt(card); color: mt(foreground); text-decoration: none; }
+  .mt-search-page-results a:hover, .mt-search-page-results a:focus-visible { background: mt(accent); color: mt(accent-foreground); }
+  .mt-search-page-results .mt-search-snippet { white-space: normal; }
 }
 // Search page text stops at the measure.
 @include mt-layer(components) { @include mt-kit-measure(".mt-main.mt-search-page"); }
