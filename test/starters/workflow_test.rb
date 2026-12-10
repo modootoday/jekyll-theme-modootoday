@@ -35,6 +35,15 @@ class StarterWorkflowTest < Minitest::Test
     assert_equal ["pages.yml"], rendered("jekyll4").keys, "the gem stack is not published"
   end
 
+  # actions/checkout keys the push credentials to the checkout's .git path, so the push runs where the starter was checked out.
+  def test_the_updater_pushes_from_the_starter_checkout_path
+    steps = YAML.safe_load(rendered("github-pages").fetch("theme-update.yml")).dig("jobs", "update", "steps")
+    own = steps.find { |s| s["uses"].to_s.start_with?("actions/checkout@") && !s.dig("with", "repository") }
+    push = steps.find { |s| s["run"].to_s.include?("git push") }
+    assert_equal own.dig("with", "path"), push["working-directory"]
+    assert_match(/^\s*mv theme\/\S+ #{own.dig("with", "path")}$/, steps.find { |s| s["name"] == "Render with the new release" }["run"])
+  end
+
   # GitHub refuses to start a caller that grants less than any job of the called workflow asks for, skipped or not.
   def test_the_updater_grants_every_permission_the_pages_jobs_ask_for
     wf = rendered("github-pages")

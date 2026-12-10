@@ -51,17 +51,18 @@ jobs:
         with:
           ruby-version: "3.3"
       # The theme renders a published starter in its own work tree, so this checkout takes the gitlink's place.
+      # It moves back afterwards: checkout keys the push credentials to the starter/.git path.
       - name: Render with the new release
         if: steps.release.outputs.newer == 'true'
         run: |
           rm -rf theme/<%= starter.path %>
           mv starter theme/<%= starter.path %>
-          cd theme
-          rake "starters:render[<%= starter.name %>,$RUNNER_TEMP/pkg]"
+          (cd theme && rake "starters:render[<%= starter.name %>,$RUNNER_TEMP/pkg]")
+          mv theme/<%= starter.path %> starter
       - name: Commit and push
         id: commit
         if: steps.release.outputs.newer == 'true'
-        working-directory: theme/<%= starter.path %>
+        working-directory: starter
         env:
           TAG: ${{ steps.release.outputs.tag }}
         run: |
