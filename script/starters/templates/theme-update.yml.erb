@@ -74,7 +74,10 @@ jobs:
   pages:
     needs: update
     if: needs.update.outputs.sha != ''
+    # A called workflow may not ask for more than its caller grants, even in a job that is skipped:
+    # without actions: write for pages.yml's release rebuild job, GitHub refuses to start this workflow.
     permissions:
+      actions: write
       contents: read
       pages: write
       id-token: write
