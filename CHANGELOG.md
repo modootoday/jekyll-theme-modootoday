@@ -6,6 +6,10 @@ The content rules have their own version header (`md-components v1`) in [RULES.m
 
 ## [Unreleased]
 
+### Fixed
+
+- The Theme update workflow can push its commit
+
 ## [1.8.2] - 2026-12-10
 
 Visual: none; no layout, include, Sass or script changed since 1.8.1.
