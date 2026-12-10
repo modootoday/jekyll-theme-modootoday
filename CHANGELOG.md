@@ -9,6 +9,8 @@ The content rules have their own version header (`md-components v1`) in [RULES.m
 ### Fixed
 
 - Name bigdecimal in the Jekyll 4 Gemfile for Ruby 3.4
+- The Theme update workflow starts again
+- Starter Gemfiles pin nokogiri 1.19.7 (adr:modootoday/20261210222333)
 
 ## [1.8.1] - 2026-11-30
 
