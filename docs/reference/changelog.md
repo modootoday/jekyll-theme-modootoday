@@ -12,6 +12,13 @@ Every release, newest first, with the opening words of each change. The full ent
 ## Releases
 
 <!-- spec:docs-index:begin -->
+### [1.8.2](https://github.com/modootoday/jekyll-theme-modootoday/releases/tag/v1.8.2) – 2026-12-10
+
+- **Fixed (3)**
+  - The Jekyll 4 Gemfile names bigdecimal, so sites on Ruby 3.4 load Liquid
+  - The Theme update workflow starts again
+  - Starter Gemfiles pin nokogiri 1.19.7
+
 ### [1.8.1](https://github.com/modootoday/jekyll-theme-modootoday/releases/tag/v1.8.1) – 2026-11-30
 
 - **Fixed (1)**
