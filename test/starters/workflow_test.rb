@@ -35,6 +35,18 @@ class StarterWorkflowTest < Minitest::Test
     assert_equal ["pages.yml"], rendered("jekyll4").keys, "the gem stack is not published"
   end
 
+  # GitHub refuses to start a caller that grants less than any job of the called workflow asks for, skipped or not.
+  def test_the_updater_grants_every_permission_the_pages_jobs_ask_for
+    wf = rendered("github-pages")
+    granted = YAML.safe_load(wf.fetch("theme-update.yml")).dig("jobs", "pages", "permissions")
+    pages = YAML.safe_load(wf.fetch("pages.yml"))
+    pages["jobs"].each do |name, job|
+      (job["permissions"] || pages["permissions"]).each do |scope, level|
+        assert_includes(level == "read" ? %w[read write] : ["write"], granted[scope], "pages.yml job #{name} asks for #{scope}: #{level}")
+      end
+    end
+  end
+
   def test_a_published_release_rebuilds_the_default_branch
     %w[github-pages jekyll4].each do |stack|
       text = rendered(stack).fetch("pages.yml")
