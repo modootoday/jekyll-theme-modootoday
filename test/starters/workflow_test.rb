@@ -30,6 +30,9 @@ class StarterWorkflowTest < Minitest::Test
     assert_equal "./.github/workflows/pages.yml", update.dig("jobs", "pages", "uses")
     assert_includes wf.fetch("theme-update.yml"), "https://api.github.com/repos/#{THEME.repo}/releases/latest"
     refute_match(/secrets\./, wf.fetch("theme-update.yml"), "no token beyond GITHUB_TOKEN")
+    compare = update.dig("jobs", "update", "steps").find { |s| s["id"] == "release" }
+    assert_equal "${{ github.token }}", compare.dig("env", "GH_TOKEN"), "the anonymous API limit is shared per runner IP"
+    assert_includes compare["run"], 'Authorization: Bearer $GH_TOKEN'
     pages = YAML.safe_load(wf.fetch("pages.yml"))
     assert_equal "string", pages.dig(true, "workflow_call", "inputs", "ref", "type"), "the updater calls Pages with its commit"
     assert_equal ["pages.yml"], rendered("jekyll4").keys, "the gem stack is not published"

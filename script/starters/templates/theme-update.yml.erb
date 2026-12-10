@@ -28,10 +28,13 @@ jobs:
       - uses: actions/checkout@v7
         with:
           path: starter
+      # The repository's own token lifts the anonymous API limit, which runners share per IP address.
       - name: Compare the pin with the latest theme release
         id: release
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
-          tag=$(curl -fsSL https://api.github.com/repos/<%= theme.repo %>/releases/latest | ruby -rjson -e 'puts JSON.parse($stdin.read)["tag_name"]')
+          tag=$(curl -fsSL --retry 3 -H "Authorization: Bearer $GH_TOKEN" https://api.github.com/repos/<%= theme.repo %>/releases/latest | ruby -rjson -e 'puts JSON.parse($stdin.read)["tag_name"]')
           pin=$(sed -n 's/^remote_theme: .*@\(v[0-9.]*\)$/\1/p' starter/_config.yml)
           echo "theme $tag, pinned $pin"
           echo "tag=$tag" >> "$GITHUB_OUTPUT"
