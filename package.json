@@ -9,7 +9,7 @@
     "qa:visual:update": "node test/system/visual/visual.mjs docs/_site --update"
   },
   "devDependencies": {
-    "@axe-core/playwright": "^4.14.0",
+    "@axe-core/playwright": "^4.14.1",
     "git-cliff": "2.14.2",
     "jsdom": "^31.0.1",
     "katex": "0.19.1",
