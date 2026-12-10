@@ -6,6 +6,10 @@ The content rules have their own version header (`md-components v1`) in [RULES.m
 
 ## [Unreleased]
 
+### Fixed
+
+- Name bigdecimal in the Jekyll 4 Gemfile for Ruby 3.4
+
 ## [1.8.1] - 2026-11-30
 
 Visual: the mobile header unfocused search button collapses cleanly to a square icon button with a centered magnifying glass; dense horizontal Chart.js figures (`> 8` rows) grow via CSP-strict `data-mt-size` tiers (`md`/`lg`/`xl`) without dropping Y-axis labels; inline `<code>` inside primary `.mt-actions` CTA buttons keeps WCAG AA contrast; all starter demos otherwise remain unchanged.
