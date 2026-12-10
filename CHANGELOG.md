@@ -9,6 +9,7 @@ The content rules have their own version header (`md-components v1`) in [RULES.m
 ### Fixed
 
 - The Theme update workflow can push its commit
+- Theme update reads the latest release with the repository token
 
 ## [1.8.2] - 2026-12-10
 
