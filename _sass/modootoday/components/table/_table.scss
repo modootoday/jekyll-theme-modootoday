@@ -3,8 +3,9 @@
 // Below 40rem table-stack.js stacks a table that does not fit (table-stack sheet).
 @include mt-layer(components) {
   // Local gradients cover the shades until the region scrolls, so a shade shows only on the side with more content.
+  // Positioned, so the region also clips absolute children such as screen-reader text in a cell.
   .mt-table { --mt-table-shade: color-mix(in srgb, #{mt(foreground)} 18%, transparent); overflow-x: auto; overscroll-behavior-inline: contain;
-    margin: 0 0 1.5rem;
+    position: relative; margin: 0 0 1.5rem;
     background: linear-gradient(to right, #{mt(background)} 40%, transparent) left / 1.5rem 100% no-repeat local,
       linear-gradient(to left, #{mt(background)} 40%, transparent) right / 1.5rem 100% no-repeat local,
       radial-gradient(farthest-side at 0 50%, var(--mt-table-shade), transparent) left / .5rem 100% no-repeat scroll,
