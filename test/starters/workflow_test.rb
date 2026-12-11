@@ -47,6 +47,11 @@ class StarterWorkflowTest < Minitest::Test
     assert_match(/^\s*mv theme\/\S+ #{own.dig("with", "path")}$/, steps.find { |s| s["name"] == "Render with the new release" }["run"])
   end
 
+  # GITHUB_TOKEN may not write workflow files, so a theme update must leave them unchanged: no theme version in them.
+  def test_the_published_workflows_name_no_theme_version
+    rendered("github-pages").each { |name, text| refute_includes text, THEME.version, "#{name} would change with each release" }
+  end
+
   # GitHub refuses to start a caller that grants less than any job of the called workflow asks for, skipped or not.
   def test_the_updater_grants_every_permission_the_pages_jobs_ask_for
     wf = rendered("github-pages")
