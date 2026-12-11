@@ -1,0 +1,6 @@
+---
+layout: twin
+twin_of: reference.md
+path: layouts/docs-extra/reference.md.txt
+permalink: /layouts/docs-extra/reference/index.md
+---

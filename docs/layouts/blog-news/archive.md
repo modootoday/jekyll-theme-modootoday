@@ -1,18 +1,12 @@
 ---
 nav_order: 5
-nav_title: "Archive demo"
-layout: archive
-twin: false
-sitemap: false
-search: false
-noindex: true
-title: "Yearly archive"
-description: Every post on this site grouped by year, newest first, with its date and title, so you can browse back through everything we have written.
-edit: false
-sidebar: false
-sections: []
-archive: years
+title: Archive demo
+description: "The blog starter's archive page, built with the archive layout: every post grouped by year, newest first."
+layout: layout-reference
+twin: true
 ---
-# Archive by year
+# Archive demo
 
-Every post, grouped by the year it was published.
+The live demo is the archive page of the blog starter, a `layout: archive` page with `archive: years` that lists every post under the year it was published, newest first, with its date and title. With `archive: tags` or `archive: categories` the same layout groups posts by tag or category instead.
+
+[Blog and news](index.md) lists the front matter of the archive layout and the settings it reads.

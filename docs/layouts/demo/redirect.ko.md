@@ -1,13 +1,12 @@
 ---
 lang: ko
 permalink: /ko/layouts/demo/redirect/
-source_rev: sha256:6a551114792b
-title: Redirect demo
-description: 스크립트 없이 레이아웃 페이지로 이동합니다.
+source_rev: sha256:05fc7809676c
+title: Redirect
+description: docs 스타터의 데모로 옮겼습니다.
 layout: redirect
-redirect_to: /ko/layouts/
+redirect_to: https://modootoday.github.io/jekyll-theme-modootoday-docs-starter/ko/getting-started/
 twin: false
 sitemap: false
-sections: []
 nav_exclude: true
 ---

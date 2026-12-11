@@ -1,7 +1,7 @@
 ---
 lang: ko
 permalink: /ko/layouts/blog-news/
-source_rev: sha256:ae9709e8e9cf
+source_rev: sha256:bb144376ce84
 nav_order: 50
 title: 블로그와 뉴스
 description: 블로그 목록, 뉴스 첫 화면, 글의 작성자 정보, 작성자 페이지, 언어별 Atom 피드를 만드는 레이아웃과 각 레이아웃의 front matter를 설명합니다.
@@ -21,7 +21,7 @@ description: 블로그 목록, 뉴스 첫 화면, 글의 작성자 정보, 작�
 
 ## 데모
 
-아래 데모는 문서 밖에서 레이아웃 하나로 만든 실제 페이지입니다. 여기서 열거나 새 창에서 열어 보세요. blog와 post 데모 페이지는 미리 보기를 보여 주고 blog 스타터의 라이브 데모로 연결합니다. 데모 안에서 예시 밖으로 나가는 링크는 `#`로 되어 있습니다.
+아래 데모는 문서 밖에서 레이아웃 하나로 만든 실제 페이지입니다. 여기서 열거나 새 창에서 열어 보세요. blog, post, archive 데모 페이지는 미리 보기를 보여 주고 blog 스타터의 라이브 데모로 연결합니다. 데모 안에서 예시 밖으로 나가는 링크는 `#`로 되어 있습니다.
 
 | 데모 | 레이아웃 | 새 창 |
 | --- | --- | --- |
@@ -29,7 +29,7 @@ description: 블로그 목록, 뉴스 첫 화면, 글의 작성자 정보, 작�
 | [블로그 글](post.ko.md) | `post` | [라이브 데모](https://modootoday.github.io/jekyll-theme-modootoday-blog-starter/notes/2026/10/20/hello-blog/ "new-window") |
 | [뉴스 첫 화면](news.ko.md) | `news` | [새 창에서 열기][news-demo] |
 | [뉴스 기사](article.ko.md) | `news-article` | [새 창에서 열기][article-demo] |
-| [연도별 아카이브](archive.ko.md) | `archive` | [새 창에서 열기][archive-demo] |
+| [연도별 아카이브](archive.ko.md) | `archive` | [라이브 데모](https://modootoday.github.io/jekyll-theme-modootoday-blog-starter/archive/ "new-window") |
 
 한국어 글의 Atom 피드는 [feed.xml](../../feed.ko.xml)에 있습니다. [영어](../../feed.xml)와 [일본어](../../feed.ja.xml) 피드도 따로 있습니다.
 
@@ -120,6 +120,4 @@ modootoday:
 [news-demo]: news.ko.md
   "new-window"
 [article-demo]: article.ko.md
-  "new-window"
-[archive-demo]: archive.ko.md
   "new-window"

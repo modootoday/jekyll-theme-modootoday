@@ -1,19 +1,15 @@
 ---
 lang: ko
 permalink: /ko/layouts/marketing/download/
-source_rev: sha256:5f1d59122065
+source_rev: sha256:803d218324ae
 nav_order: 3
 title: 다운로드 데모
-layout: download
-description: 사이트에 쓸 테마를 받으세요. 최신 릴리스를 RubyGems나 GitHub의 소스에서 고르고, 받기 전에 버전, 날짜, 크기를 먼저 확인하세요.
-twin: false
-edit: false
-version: 1.0.0
-date: 2026-10-30
-downloads:
-  - {label: RubyGems, url: "https://rubygems.org/gems/jekyll-theme-modootoday", size: 120 KB}
-  - {label: "소스 (GitHub)", url: "https://github.com/modootoday/jekyll-theme-modootoday", size: 300 KB}
+description: 다운로드 레이아웃으로 만든 랜딩 시작 사이트의 다운로드 페이지입니다. 버전과 날짜, 파일마다 크기가 붙은 링크를 보여 줍니다.
+layout: layout-reference
+twin: true
 ---
-## 설치
+# 다운로드 데모
 
-Gemfile에 `gem "jekyll-theme-modootoday"`를 추가하세요.
+라이브 데모는 랜딩 시작 사이트의 다운로드 페이지입니다. `layout: download` 페이지는 릴리스 `version`과 `date`를 보여 주고, `downloads:` 항목마다 이름, 링크, 크기와 (있으면) 체크섬을 한 줄씩 보여 줍니다. 그 아래에 본문이 이어지며, 이 데모에서는 설치 방법입니다.
+
+다운로드 레이아웃과 다른 마케팅 레이아웃의 front matter는 [마케팅 페이지](index.ko.md)에 있습니다.

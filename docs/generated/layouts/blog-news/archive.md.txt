@@ -1,0 +1,6 @@
+---
+layout: twin
+twin_of: archive.md
+path: layouts/blog-news/archive.md.txt
+permalink: /layouts/blog-news/archive/index.md
+---

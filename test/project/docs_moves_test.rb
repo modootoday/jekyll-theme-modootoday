@@ -30,11 +30,11 @@ class DocsMovesTest < Minitest::Test
     ["#{p}index.md", "#{p.chomp("/")}.md", "#{p}index.html"].any? { |f| File.file?("#{dir}/#{f.delete_prefix("/")}") }
   end
 
-  def test_the_map_has_every_row_and_wave_one_is_done
+  def test_the_map_has_every_row_and_waves_one_and_two_are_done
     assert_equal 46, moves.rows.size
     assert_equal 32, moves.rows.count { |r| r.keep == "ref" }
-    assert_equal [1], moves.done
-    assert_equal 8, moves.moved.size
+    assert_equal [1, 2], moves.done
+    assert_equal 19, moves.moved.size
   end
 
   def test_rows_of_unpublished_waves_name_a_docs_page
@@ -45,6 +45,8 @@ class DocsMovesTest < Minitest::Test
 
   def test_moved_rows_are_reference_pages_or_stubs_in_every_language
     moves.expanded.each do |r|
+      next inside(r) if r.inside?
+
       assert_equal r.starter, moves.starter(r.starter).name
       langs(r).each do |lang|
         path = file(r, lang)
@@ -58,6 +60,16 @@ class DocsMovesTest < Minitest::Test
     end
   end
 
+  # A row that moves inside the docs: its stub comes from the target page's moved_from: (script/docs/redirects.rb).
+  def inside(row)
+    target = map[/`#{Regexp.escape(row.source)}` .*?stub to `([^`]+)`/, 1]
+    langs(row).each do |lang|
+      fm = fm(file(row, lang))
+      assert_equal "redirect", fm["layout"], file(row, lang)
+      assert_equal "/#{lang ? "#{lang}/" : ""}#{target.delete_prefix("/")}", fm["redirect_to"], file(row, lang)
+    end
+  end
+
   def test_record_rows_expand_to_the_count_the_map_names
     row = moves.moved.find { |r| r.source.include?("<key>") }
     count = map[/`#{Regexp.escape(row.source)}` \(en, (\d+)\)/, 1].to_i
@@ -65,7 +77,7 @@ class DocsMovesTest < Minitest::Test
   end
 
   def test_moved_rows_point_to_pages_the_starter_has
-    moves.expanded.each do |r|
+    moves.expanded.reject(&:inside?).each do |r|
       s = moves.starter(r.starter)
       assert s.published, "#{r.source}: the #{s.name} starter is not published"
       assert page?(s.dir, r.page), "#{r.source}: the #{s.name} starter has no page #{r.page}"
@@ -99,7 +111,7 @@ class DocsMovesTest < Minitest::Test
 
   # A docs page may link a moved demo in plain Markdown (its body stays its twin); the address must be a moved row's.
   def test_docs_link_only_the_starter_pages_of_moved_rows
-    urls = moves.expanded.map { |r| moves.url(r) }
+    urls = moves.expanded.reject(&:inside?).map { |r| moves.url(r) }
     Dir.glob("#{DOCS}/**/*.md").reject { |f| f.include?("/_") || f.include?("/generated/") }.each do |f|
       next if fm(f)["layout"] == "redirect"
 

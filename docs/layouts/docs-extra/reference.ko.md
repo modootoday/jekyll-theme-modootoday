@@ -1,17 +1,15 @@
 ---
 lang: ko
 permalink: /ko/layouts/docs-extra/reference/
-source_rev: sha256:c3632f2ca43c
+source_rev: sha256:80600af93cf4
 nav_order: 1
-title: "레퍼런스 데모"
-layout: reference
-description: 명령줄 인터페이스를 명령마다 하나씩 설명합니다. 항목마다 시그니처, 짧은 설명, 알려진 경우 처음 들어간 버전이 있어 필요한 명령을 바로 찾습니다.
-twin: false
-edit: false
-sections: []
-members:
-  - {name: build, signature: "modootoday build [--drafts]", text: "사이트를 `_site`로 빌드합니다.", since: "3.0"}
-  - {name: serve, signature: "modootoday serve [--port N]", text: "사이트를 빌드해 띄우고 바뀌면 다시 빌드합니다."}
-  - {name: check, signature: "modootoday check [DIR]", text: "페이지를 레이아웃 계약과 대조해 검사합니다.", since: "3.2"}
+title: 레퍼런스 데모
+description: 레퍼런스 레이아웃으로 만든 문서 시작 사이트의 명령 레퍼런스입니다. 명령마다 시그니처, 설명, 버전이 있는 항목을 하나씩 둡니다.
+layout: layout-reference
+twin: true
 ---
-전체 옵션은 명령에 `--help`를 붙여 확인하세요.
+# 레퍼런스 데모
+
+라이브 데모는 문서 시작 사이트의 명령 레퍼런스입니다. `layout: reference` 페이지는 `members:` 항목마다 이름, 코드로 쓴 시그니처, 짧은 설명, 그리고 항목에 적혀 있으면 그 항목이 들어간 버전을 보여 줍니다. 항목마다 앵커가 있어 링크로 명령 하나를 가리킬 수 있습니다.
+
+레퍼런스 레이아웃과 다른 문서 확장 레이아웃의 front matter는 [문서 확장](index.ko.md)에 있습니다.

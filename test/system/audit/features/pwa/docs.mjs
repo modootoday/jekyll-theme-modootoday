@@ -5,7 +5,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { cachesOf, constants, controlled } from "./session.mjs";
 
-export const DOCS_PAGE = "layouts/demo/csp/"; // the strict CSP demo, which holds an install section
+export const DOCS_PAGE = "components/"; // the components page, which holds an install section
 export const PRECACHE_GUIDE = 150 * 1024;
 const PRIVATE = "in-incognito";
 

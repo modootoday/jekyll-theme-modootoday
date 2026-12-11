@@ -14,8 +14,10 @@ module DocsIndex
     PREVIEWS = "assets/images/layouts"
     # source: the English page under docs/; page: the path in the starter; en: the docs page has no translations.
     Row = Struct.new(:source, :shows, :starter, :page, :wave, :keep, :en, keyword_init: true) do
-      def stub? = keep.start_with?("stub")
+      def stub? = keep.start_with?("stub") && !inside?
       def ref? = keep == "ref"
+      # A row with no starter moves inside the docs: the target page's moved_from: writes its stub (redirects.rb).
+      def inside? = starter == "–"
       def key = source.delete_suffix(".md")
     end
 
@@ -86,15 +88,21 @@ module DocsIndex
       head = lang ? "lang: #{lang}\npermalink: #{@t.page_lang.url(Modootoday::Stubs::Page.new(row.source, {}).url, lang)}\n" \
                     "source_rev: #{Modootoday::I18n::SourceRev.of(source)}\n" : ""
       moved = format(MOVED.fetch(lang, "Moved to the demo of the %s starter."), row.starter)
-      "---\n#{head}title: #{row.shows.capitalize}\ndescription: #{moved}\nlayout: redirect\nredirect_to: #{url(row, lang)}\n" \
+      "---\n#{head}title: #{title(row)}\ndescription: #{moved}\nlayout: redirect\nredirect_to: #{url(row, lang)}\n" \
         "twin: false\nsitemap: false\nnav_exclude: true\n---\n"
+    end
+
+    # The map's "Shows" cell without code marks, first letter up, quoted when YAML would read it otherwise.
+    def title(row)
+      t = row.shows.delete("`").sub(/\A./, &:upcase)
+      t.match?(/[:#\[\]{},&*?|<>=!%@'"]/) ? t.inspect : t
     end
 
     # The reference pages' links, read by docs/_includes/live-demo.html through docs/_layouts/layout-reference.html.
     def data
       refs = moved.select(&:ref?).sort_by(&:key)
       body = refs.map do |r|
-        preview = "/#{PREVIEWS}/#{r.shows}.webp"
+        preview = "/#{PREVIEWS}/#{File.basename(r.key)}.webp"
         extra = File.file?("#{@t.root}#{preview}") ? ", preview: #{preview}" : ""
         "#{r.key}: {starter: #{r.starter}, url: \"#{url(r)}\"#{extra}}\n"
       end

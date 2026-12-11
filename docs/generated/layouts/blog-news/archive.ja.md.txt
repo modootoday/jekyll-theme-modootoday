@@ -1,0 +1,7 @@
+---
+layout: twin
+twin_of: archive.ja.md
+lang: ja
+path: layouts/blog-news/archive.ja.md.txt
+permalink: /ja/layouts/blog-news/archive/index.md
+---

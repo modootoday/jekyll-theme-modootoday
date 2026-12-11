@@ -1,7 +1,7 @@
 ---
 lang: ja
 permalink: /ja/guides/customize/
-source_rev: sha256:2912c4425db1
+source_rev: sha256:474fcac72c55
 nav_order: 50
 title: カスタマイズ
 description: トークンとトークンブリッジで色、角丸、フォントを変え、独自のスタイルシートを足したり Sass パーシャルを上書きしたりして、テーマをサイトに合わせる方法を説明します。
@@ -94,7 +94,7 @@ modootoday:
 
 ## コードの色
 
-コードブロックは `--mt-code-*` トークンから色を取ります。`modootoday.code_theme: github` を設定すると、GitHub のライトとダークのパレットに切り替わります（[デモ](../layouts/demo/code-github.ja.md)）。
+コードブロックは `--mt-code-*` トークンから色を取ります。`modootoday.code_theme: github` を設定すると、GitHub のライトとダークのパレットに切り替わります（[デモ](https://modootoday.github.io/jekyll-theme-modootoday-docs-starter/guide/ "new-window")）。
 
 ```yaml
 modootoday:

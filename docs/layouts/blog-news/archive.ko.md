@@ -1,21 +1,15 @@
 ---
 lang: ko
 permalink: /ko/layouts/blog-news/archive/
-layout: archive
-source_rev: sha256:a1243e9b71a3
+source_rev: sha256:704c2144f013
 nav_order: 5
-nav_title: "아카이브 데모"
-twin: false
-sitemap: false
-search: false
-noindex: true
-title: "연도별 아카이브"
-description: 이 사이트의 모든 글을 연도별로 묶어 최신순으로 모았어요. 날짜와 제목을 보면서 지금까지 쓴 글을 처음부터 끝까지 거슬러 볼 수 있어요.
-edit: false
-sidebar: false
-sections: []
-archive: years
+title: 아카이브 데모
+description: 아카이브 레이아웃으로 만든 블로그 시작 사이트의 아카이브 페이지입니다. 모든 글을 발행 연도별로 묶어 날짜, 제목과 함께 최신 글부터 보여 줍니다.
+layout: layout-reference
+twin: true
 ---
-# 연도별 아카이브
+# 아카이브 데모
 
-모든 글을 발행한 연도별로 모았어요.
+라이브 데모는 블로그 시작 사이트의 아카이브 페이지입니다. `archive: years`를 쓴 `layout: archive` 페이지는 모든 글을 발행 연도 아래에 날짜와 제목과 함께 최신 글부터 나열합니다. `archive: tags`나 `archive: categories`를 쓰면 같은 레이아웃이 글을 태그나 카테고리별로 묶습니다.
+
+아카이브 레이아웃의 front matter와 레이아웃이 읽는 설정은 [블로그와 뉴스](index.ko.md)에 있습니다.

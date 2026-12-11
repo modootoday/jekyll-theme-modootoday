@@ -1,0 +1,6 @@
+---
+layout: twin
+twin_of: download.md
+path: layouts/marketing/download.md.txt
+permalink: /layouts/marketing/download/index.md
+---

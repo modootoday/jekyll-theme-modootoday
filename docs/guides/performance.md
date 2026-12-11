@@ -72,4 +72,4 @@ The theme's CI fails a change that makes pages heavier than its budgets:
 
 - every theme stylesheet and script against its own cap, in gzip bytes: the measured size plus 10%, written on the file's row in the theme's asset table, so a feature that grows changes only its own cap;
 - the CSS and JavaScript one page of each type loads (docs page, landing page, blog page, components page, page with a module script visual, page with a list filter, record page, chart page), modules they import included: the theme's part against the sum of the caps of those files. Targets of 8 KiB CSS, 6 KiB JavaScript and six theme stylesheets per page are reported as warnings (the components pages load every component on purpose and the chart page carries Chart.js, about 70 KB gzip, so both are left out);
-- a [strict Content Security Policy](../recipes/csp.md) on sample pages, with zero violations ([demo](../layouts/demo/csp.md)).
+- a [strict Content Security Policy](../recipes/csp.md) on sample pages, with zero violations ([demo](https://modootoday.github.io/jekyll-theme-modootoday-docs-starter/ "new-window")).

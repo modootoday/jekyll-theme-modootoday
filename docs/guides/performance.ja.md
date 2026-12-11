@@ -1,7 +1,7 @@
 ---
 lang: ja
 permalink: /ja/guides/performance/
-source_rev: sha256:b13d2083923c
+source_rev: sha256:972e5e57dccc
 nav_order: 75
 title: パフォーマンス
 description: ページごとに読み込むファイル、CDN で長くキャッシュするためのバージョン付きアセット URL、CI が守るサイズ予算を説明し、サイトを軽く保つ方法を示します。
@@ -78,4 +78,4 @@ HTML の TTL は短くしておくと、デプロイ後に新しい `?v=` がす
 
 - テーマのスタイルシートとスクリプトを 1 つずつ、それぞれの上限と比べます (gzip バイト数)。上限は測った大きさに 10% を足した値で、テーマのアセット表のそのファイルの行に書いてあります。機能が大きくなっても、変わるのはその上限だけです。
 - ページの種類 (ドキュメント、ランディング、ブログ、コンポーネントのページ、モジュールスクリプトのビジュアルがあるページ、リストのフィルターがあるページ、レコードのページ、グラフのページ) ごとに、1 ページが読み込む CSS と JavaScript (インポートするモジュールを含む) のうちテーマの分を、それらのファイルの上限の合計と比べます。1 ページあたり CSS 8 KiB、JavaScript 6 KiB、テーマのスタイルシート 6 枚という目標は警告として知らせるだけです (すべてのコンポーネントをわざと読み込むコンポーネントのページと、gzip で約 70 KB の Chart.js を載せるグラフのページは除きます)。
-- サンプルページに[厳格な Content Security Policy](../recipes/csp.ja.md) をかけたときの違反 0 件 ([デモ](../layouts/demo/csp.ja.md))
+- サンプルページに[厳格な Content Security Policy](../recipes/csp.ja.md) をかけたときの違反 0 件 ([デモ](https://modootoday.github.io/jekyll-theme-modootoday-docs-starter/ "new-window"))

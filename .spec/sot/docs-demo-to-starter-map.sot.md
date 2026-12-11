@@ -79,12 +79,12 @@ The six group index pages (`layouts/<group>/index.md`) and `layouts/shells.md` a
 | `layouts/demo/wide.md` | wide | saas | `/` | 3 | stub |
 | `layouts/demo/error.md` | error | docs | `/404.html` | 2 | stub |
 | `layouts/demo/error-rtl.md` (en) | error, Arabic, right to left | help-center | `/ar/404.html` | 3 | stub |
-| `layouts/demo/redirect.md` | redirect | docs | an alias URL of a moved guide page | 2 | stub |
+| `layouts/demo/redirect.md` | redirect | docs | `/getting-started/`, the old URL of the guide | 2 | stub |
 | `layouts/demo/search.md` | search | docs | `/search/` | 2 | stub |
-| `layouts/demo/orbit.md` | hero script visual with poster | landing | `/` (product-scene layer) | 2 | stub |
+| `layouts/demo/orbit.md` | hero script visual with poster | landing | `/` (product-scene layer) | 3 | stub |
 | `layouts/demo/filter.md` | list and table filter | marketplace | `/plugins/` (facets) | 4 | stub |
-| `layouts/demo/csp.md` | every core component under a strict CSP | docs | the whole site (`csp: strict`) | 2 | stub to its home |
-| `layouts/demo/code-github.md` | `code_theme: github` | docs | `/guide/` | 2 | stub |
+| `layouts/demo/csp.md` | every core component under a strict CSP | docs | `/`, home of a site with `csp: strict` | 2 | stub to its home |
+| `layouts/demo/code-github.md` | GitHub code colors (`code_theme: github`) | docs | `/guide/` | 2 | stub |
 | `recipes/records/index.md` (en) | records list | docs | `/plugins/` | 1 | stub |
 | `recipes/records/<key>.md` (en, 5) | record pages | docs | `/plugins/<key>/` | 1 | stub |
 
@@ -93,8 +93,8 @@ The six group index pages (`layouts/<group>/index.md`) and `layouts/shells.md` a
 | Wave | Starters published or republished | Theme prerequisite | Rows that move | Status |
 |---|---|---|---|---|
 | 1 | docs, blog, landing, as they are today | the showcase (1.6.0) | 5 layout rows and 3 shell or record rows | done |
-| 2 | docs, blog, landing, reworked on the presets | registry, config and the `base`, `editorial` and `product` presets | 4 layout rows and 8 shell or feature rows | |
-| 3 | saas, help-center | the product features and sibling-language mode | 8 layout rows and 2 shell rows | |
+| 2 | docs, blog, landing | none ([[adr:modootoday/20261211025146]]) | 4 layout rows and 7 shell or feature rows | done |
+| 3 | saas, help-center, landing | the product features, sibling-language mode and the `product` preset's scene layer | 8 layout rows and 3 shell rows | |
 | 4 | portfolio, marketplace | the `studio` preset; the marketplace data shape | 4 layout rows and 1 feature row | |
 | 5 | company, oss, course, newsroom | the `terminal` preset | 8 layout rows | |
 | 6 | conference, podcast | the `stage` preset, schedule and audio | 3 layout rows | |

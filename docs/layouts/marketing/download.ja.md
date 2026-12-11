@@ -1,19 +1,15 @@
 ---
 lang: ja
 permalink: /ja/layouts/marketing/download/
-source_rev: sha256:5f1d59122065
+source_rev: sha256:803d218324ae
 nav_order: 3
 title: ダウンロードのデモ
-layout: download
-description: サイトで使うテーマを入手します。最新のリリースを RubyGems か GitHub のソースから選び、先にバージョン、日付、サイズを確認してください。
-twin: false
-edit: false
-version: 1.0.0
-date: 2026-10-30
-downloads:
-  - {label: RubyGems, url: "https://rubygems.org/gems/jekyll-theme-modootoday", size: 120 KB}
-  - {label: "ソース（GitHub）", url: "https://github.com/modootoday/jekyll-theme-modootoday", size: 300 KB}
+description: ダウンロードのレイアウトで作ったランディング用スターターのダウンロードページです。バージョン、日付、ファイルごとのサイズ付きリンクを表示します。
+layout: layout-reference
+twin: true
 ---
-## インストール
+# ダウンロードのデモ
 
-Gemfile に `gem "jekyll-theme-modootoday"` を追加します。
+ライブデモはランディング用スターターのダウンロードページです。`layout: download` のページはリリースの `version` と `date` を表示し、`downloads:` の項目ごとに名前、リンク、サイズと（あれば）チェックサムを 1 行ずつ表示します。その下に本文が続き、このデモではインストール手順です。
+
+ダウンロードのレイアウトとほかのマーケティング系レイアウトの front matter は[マーケティングページ](index.ja.md)にあります。

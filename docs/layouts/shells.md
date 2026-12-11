@@ -1,4 +1,5 @@
 ---
+moved_from: [layouts/demo/index.md]
 nav_order: 10
 title: Page shells
 description: Page shells for every kind of page, each with its own optional stylesheet.
@@ -9,13 +10,13 @@ Set `layout:` in a page's front matter. The page shells below load an extra styl
 
 | Layout | Use it for | Demo |
 |---|---|---|
-| `minimal` | Standalone notices, sign-in notes, link pages. No header, page meta or pagination. | [Minimal](demo/minimal.md) |
+| `minimal` | Standalone notices, sign-in notes, link pages. No header, page meta or pagination. | [Minimal](https://modootoday.github.io/jekyll-theme-modootoday-landing-starter/thanks/ "new-window") |
 | `wide` | Card grids, wide tables and galleries. Full header and footer, no reading-width cap. | [Wide](demo/wide.md) |
 | `home` | A landing page: hero from front matter, then the body, then the latest posts when there is no hero. Without a hero title or a `# ` heading in the body, the page title, else the site title, is the `h1`. Adds WebSite structured data. | [Home](https://modootoday.github.io/jekyll-theme-modootoday-landing-starter/ "new-window") |
 | `page` | The name Jekyll, minima and `jekyll new` use for a plain page. It is the `doc` layout under that name. Like every `doc` page, it prints `title:` as the `h1` when the body has no `# ` heading, as minima does. | none |
-| `error` | 404, 410 and 500 pages with localized title and text. | [Error](demo/error.md) |
-| `redirect` | A moved page. Sends visitors on without script, so it works under a strict CSP. | [Redirect](demo/redirect.md) |
-| `search` | A full search page with a form that also works without JavaScript. | [Search](demo/search.md) |
+| `error` | 404, 410 and 500 pages with localized title and text. | [Error](https://modootoday.github.io/jekyll-theme-modootoday-docs-starter/404.html "new-window") |
+| `redirect` | A moved page. Sends visitors on without script, so it works under a strict CSP. | [Redirect](https://modootoday.github.io/jekyll-theme-modootoday-docs-starter/getting-started/ "new-window") |
+| `search` | A full search page with a form that also works without JavaScript. | [Search](https://modootoday.github.io/jekyll-theme-modootoday-docs-starter/search/ "new-window") |
 
 Card lists for projects, people, jobs, events, sponsors and integrations are on [Directory layouts](directory/index.md).
 

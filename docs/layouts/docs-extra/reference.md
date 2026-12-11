@@ -1,14 +1,12 @@
 ---
 nav_order: 1
-title: "Reference demo"
-layout: reference
-description: The command-line interface, one entry per command with its signature, a short description and, where known, the version that added it.
-twin: false
-edit: false
-sections: []
-members:
-  - {name: build, signature: "modootoday build [--drafts]", text: "Builds the site into `_site`.", since: "3.0"}
-  - {name: serve, signature: "modootoday serve [--port N]", text: "Builds and serves the site, rebuilding on change."}
-  - {name: check, signature: "modootoday check [DIR]", text: "Checks pages against the layout contracts.", since: "3.2"}
+title: Reference demo
+description: "The docs starter's command reference, built with the reference layout: one entry per command with its signature, text and version."
+layout: layout-reference
+twin: true
 ---
-Run any command with `--help` for its full options.
+# Reference demo
+
+The live demo is the command reference of the docs starter, a `layout: reference` page with one entry per item of `members:`: its name, its signature in code, a short text and, when the entry names one, the version that added it. Each entry has its own anchor, so a link can point at one command.
+
+[Docs extras](index.md) lists the front matter of the reference layout and of the other Docs extras.

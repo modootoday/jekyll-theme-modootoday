@@ -21,7 +21,8 @@ wave ships, its layout pages keep their own demo in the docs.
 ## Steps
 
 1. **Wave 2 (existing starters):** archive, download, reference and the API page move into the blog, landing and docs
-   starters; the docs layout pages become reference pages with a Live demo link. No new repository.
+   starters; the docs layout pages become reference pages with a Live demo link. No new repository. Done without the
+   presets ([[adr:modootoday/20261211025146]]); the hero module demo moved to wave 3.
 2. **Wave 3 (saas, help-center):** case-study, feature, brand, contact, changelog, roadmap, glossary, hub. Two new
    repositories, each asked for before it is created.
 3. **Wave 4 (portfolio):** portfolio, project, links.
@@ -36,3 +37,4 @@ each old URL.
 ## Record
 
 - 2026-11-14: operator decision ("1.8 작업으로 차수별 진행"), from the check that found 5 of 31 layout demos linked.
+- 2026-12-11: wave 2 moved 11 rows into the docs, blog and landing starters; the presets stay planned work.
