@@ -12,7 +12,8 @@
   @media (scripting: enabled) {
     .mt-main pre { padding-inline-end: 3rem; }
     .mt-main .mt-code-title + div pre { padding-inline-end: 1rem; }
-    .mt-main div.highlight { container: mt-code / inline-size; font-family: mt(font-mono); font-size: mt-size(sm); }
+    .mt-main :is(div.highlight, div.mt-code-box:has(> pre[data-mt-line])) { container: mt-code / inline-size; font-family: mt(font-mono);
+      font-size: mt-size(sm); }
     .mt-main .mt-code-title + div div.highlight { container: none; }
     // Kept at or under the coarse-pointer rules' specificity, so the 44px button's taller strip wins below.
     pre[data-mt-line="x"] { padding-top: 2.5rem; }

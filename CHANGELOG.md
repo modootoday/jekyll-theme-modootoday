@@ -6,6 +6,8 @@ The content rules have their own version header (`md-components v1`) in [RULES.m
 
 ## [Unreleased]
 
+Visual: a reference signature longer than its block starts below the copy button
+
 ### Changed
 
 - Eleven more demos move into the docs, blog and landing starters (adr:modootoday/20261211025146)
@@ -14,6 +16,8 @@ The content rules have their own version header (`md-components v1`) in [RULES.m
 
 - The Theme update workflow can push its commit
 - Theme update reads the latest release with the repository token
+- A table with screen-reader text in its cells no longer widens a narrow page
+- The copy button no longer covers a long reference signature
 
 ## [1.8.2] - 2026-12-10
 

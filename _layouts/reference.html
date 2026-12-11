@@ -35,7 +35,10 @@ record's facts after the head and its Markdown body before the page body (modoot
 {%- for m in page.members %}{% assign _id = m.id | default: m.name | slugify %}
 <section class="mt-dx-member" id="{{ _id }}" aria-labelledby="{{ _id }}-h">
 <h2 id="{{ _id }}-h"><code>{{ m.name }}</code></h2>
-{%- if m.signature %}<pre class="mt-dx-sig"><code>{{ m.signature }}</code></pre>{% endif %}
+{%- if m.signature %}{% comment %}The first line's width in 8ch steps, as markdown/code.html gives code blocks, so the copy button keeps clear of it.{% endcomment %}
+{%- assign _w = 0 -%}{%- assign _cs = m.signature | split: "" -%}{%- for _ch in _cs limit: 130 -%}{%- if _ch > "~" %}{% assign _w = _w | plus: 2 %}{% else %}{% assign _w = _w | plus: 1 %}{% endif -%}{%- endfor -%}
+{%- assign _k = _w | plus: 7 | divided_by: 8 -%}{%- if _k > 16 %}{% assign _k = "x" %}{% endif %}
+<div class="mt-code-box"><pre class="mt-dx-sig" tabindex="0" data-mt-line="{{ _k }}"><code>{{ m.signature }}</code></pre></div>{% endif %}
 {%- if m.text %}{{ m.text | markdownify }}{% endif %}
 {%- if m.since or m.deprecated %}<p class="mt-dx-meta">{% if m.since %}{{ mt_t_layouts_version }} {{ m.since }}{% endif %}{% if m.deprecated %}{% if m.since %} · {% endif %}<strong class="mt-dx-warn">{{ m.deprecated }}</strong>{% endif %}</p>{% endif %}
 </section>
