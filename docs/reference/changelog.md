@@ -12,6 +12,18 @@ Every release, newest first, with the opening words of each change. The full ent
 ## Releases
 
 <!-- spec:docs-index:begin -->
+### [1.9.0](https://github.com/modootoday/jekyll-theme-modootoday/releases/tag/v1.9.0) – 2026-12-11
+
+- **Added (1)**
+  - Ten more demos move into the new saas and help-center starters
+- **Changed (1)**
+  - Eleven more demos move into the docs, blog and landing starters
+- **Fixed (4)**
+  - The Theme update workflow can push its commit
+  - Theme update reads the latest release with the repository token
+  - A table with screen-reader text in its cells no longer widens a narrow page
+  - The copy button no longer covers a long reference signature
+
 ### [1.8.2](https://github.com/modootoday/jekyll-theme-modootoday/releases/tag/v1.8.2) – 2026-12-10
 
 - **Fixed (3)**

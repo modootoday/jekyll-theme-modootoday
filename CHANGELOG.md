@@ -6,7 +6,11 @@ The content rules have their own version header (`md-components v1`) in [RULES.m
 
 ## [Unreleased]
 
-Visual: a reference signature longer than its block starts below the copy button
+## [1.9.0] - 2026-12-11
+
+Visual: a reference signature longer than its block starts below the copy button; on the docs site the moved layout demos are reference pages with a preview and a live demo link, the docs reference and API pages and the starter demos show their new pages, and each footer column lists the new links.
+
+1.9.0 publishes two more starters, saas and help-center, and moves 21 more demos from the docs site into the starter demos, where each one runs on a real site; their docs pages become reference pages that link the live demo, or redirects to it. The interface catalogs of all 23 languages name both new starters in the demo showcase. Two layout fixes ship with it: a table whose cells hold screen-reader text no longer widens a narrow page, and a long reference signature starts below its copy button. The starter Theme update workflow can push its commit again.
 
 ### Added
 
@@ -607,7 +611,8 @@ Internal development milestones, never released. They are all part of 1.0.0.
 - Example: `sass.silence_deprecations: [import]` for Dart Sass; `llms.txt` per language generated instead of hand-written.
 - Raw `<name>.md` copies in `_site` on GitHub Pages: caused by content files without front matter (rendered by `jekyll-optional-front-matter` and also copied). Front matter is now required and checked.
 
-[Unreleased]: https://github.com/modootoday/jekyll-theme-modootoday/compare/v1.8.2...HEAD
+[Unreleased]: https://github.com/modootoday/jekyll-theme-modootoday/compare/v1.9.0...HEAD
+[1.9.0]: https://github.com/modootoday/jekyll-theme-modootoday/releases/tag/v1.9.0
 [1.8.2]: https://github.com/modootoday/jekyll-theme-modootoday/releases/tag/v1.8.2
 [1.8.1]: https://github.com/modootoday/jekyll-theme-modootoday/releases/tag/v1.8.1
 [1.8.0]: https://github.com/modootoday/jekyll-theme-modootoday/releases/tag/v1.8.0
