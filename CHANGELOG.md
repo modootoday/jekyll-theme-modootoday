@@ -6,6 +6,10 @@ The content rules have their own version header (`md-components v1`) in [RULES.m
 
 ## [Unreleased]
 
+### Fixed
+
+- The starter Theme update workflow no longer fails on a release, which changed the Pages workflow it may not write
+
 ## [1.9.0] - 2026-12-11
 
 Visual: a reference signature longer than its block starts below the copy button; on the docs site the moved layout demos are reference pages with a preview and a live demo link, the docs reference and API pages and the starter demos show their new pages, and each footer column lists the new links.
