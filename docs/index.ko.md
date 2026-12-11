@@ -29,14 +29,14 @@ jekyll-theme-modootoday는 표준 GitHub Flavored Markdown을 깔끔한 문서 �
 ### remote_theme
 
 ```yaml
-remote_theme: modootoday/jekyll-theme-modootoday@v1.8.2
+remote_theme: modootoday/jekyll-theme-modootoday@v1.9.0
 plugins: [jekyll-remote-theme]
 ```
 
 ### Gemfile
 
 ```ruby
-gem "jekyll-theme-modootoday", "~> 1.8"
+gem "jekyll-theme-modootoday", "~> 1.9"
 ```
 
 ### _config.yml
