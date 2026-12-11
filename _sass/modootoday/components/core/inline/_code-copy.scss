@@ -14,6 +14,8 @@
     .mt-main .mt-code-title + div pre { padding-inline-end: 1rem; }
     .mt-main :is(div.highlight, div.mt-code-box:has(> pre[data-mt-line])) { container: mt-code / inline-size; font-family: mt(font-mono);
       font-size: mt-size(sm); }
+    // A container lays out on its own, so the pre's margin would add to the box's instead of collapsing into it.
+    .mt-main div.mt-code-box:has(> pre[data-mt-line]) > pre { margin-block-end: 0; }
     .mt-main .mt-code-title + div div.highlight { container: none; }
     // Kept at or under the coarse-pointer rules' specificity, so the 44px button's taller strip wins below.
     pre[data-mt-line="x"] { padding-top: 2.5rem; }
