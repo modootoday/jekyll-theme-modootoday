@@ -26,7 +26,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        starter: [docs, blog, landing]
+        starter: [docs, blog, landing, saas, help-center]
         stack: [github-pages, jekyll4]
         include:
           # GitHub Pages production (pages.github.com/versions.json): Ruby 3.3.4 + github-pages 232
@@ -101,7 +101,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        starter: [docs, blog, landing]
+        starter: [docs, blog, landing, saas, help-center]
     env:
       CLASSIC_TREE: pkg/starters/github-pages/${{ matrix.starter }}
     steps:
@@ -140,7 +140,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        starter: [docs, blog, landing]
+        starter: [docs, blog, landing, saas, help-center]
     env:
       BUNDLE_GEMFILE: ${{ github.workspace }}/gemfiles/github-pages.gemfile
     steps:

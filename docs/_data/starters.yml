@@ -2,9 +2,17 @@
 layouts/blog-news/archive: {starter: blog, url: "https://modootoday.github.io/jekyll-theme-modootoday-blog-starter/archive/", preview: /assets/images/layouts/archive.webp}
 layouts/blog-news/blog: {starter: blog, url: "https://modootoday.github.io/jekyll-theme-modootoday-blog-starter/", preview: /assets/images/layouts/blog.webp}
 layouts/blog-news/post: {starter: blog, url: "https://modootoday.github.io/jekyll-theme-modootoday-blog-starter/notes/2026/10/20/hello-blog/", preview: /assets/images/layouts/post.webp}
+layouts/detail/case-study: {starter: saas, url: "https://modootoday.github.io/jekyll-theme-modootoday-saas-starter/customers/northwind/", preview: /assets/images/layouts/case-study.webp}
 layouts/directory/integrations: {starter: docs, url: "https://modootoday.github.io/jekyll-theme-modootoday-docs-starter/plugins/", preview: /assets/images/layouts/integrations.webp}
 layouts/docs-extra/api: {starter: docs, url: "https://modootoday.github.io/jekyll-theme-modootoday-docs-starter/api/", preview: /assets/images/layouts/api.webp}
+layouts/docs-extra/changelog: {starter: saas, url: "https://modootoday.github.io/jekyll-theme-modootoday-saas-starter/changelog/", preview: /assets/images/layouts/changelog.webp}
+layouts/docs-extra/glossary: {starter: help-center, url: "https://modootoday.github.io/jekyll-theme-modootoday-help-center-starter/glossary/", preview: /assets/images/layouts/glossary.webp}
+layouts/docs-extra/hub: {starter: help-center, url: "https://modootoday.github.io/jekyll-theme-modootoday-help-center-starter/", preview: /assets/images/layouts/hub.webp}
 layouts/docs-extra/reference: {starter: docs, url: "https://modootoday.github.io/jekyll-theme-modootoday-docs-starter/reference/", preview: /assets/images/layouts/reference.webp}
+layouts/docs-extra/roadmap: {starter: saas, url: "https://modootoday.github.io/jekyll-theme-modootoday-saas-starter/roadmap/", preview: /assets/images/layouts/roadmap.webp}
 layouts/documents/legal: {starter: landing, url: "https://modootoday.github.io/jekyll-theme-modootoday-landing-starter/privacy/", preview: /assets/images/layouts/legal.webp}
+layouts/marketing/brand: {starter: saas, url: "https://modootoday.github.io/jekyll-theme-modootoday-saas-starter/brand/", preview: /assets/images/layouts/brand.webp}
+layouts/marketing/contact: {starter: saas, url: "https://modootoday.github.io/jekyll-theme-modootoday-saas-starter/contact/", preview: /assets/images/layouts/contact.webp}
 layouts/marketing/download: {starter: landing, url: "https://modootoday.github.io/jekyll-theme-modootoday-landing-starter/download/", preview: /assets/images/layouts/download.webp}
+layouts/marketing/feature: {starter: saas, url: "https://modootoday.github.io/jekyll-theme-modootoday-saas-starter/features/analytics/", preview: /assets/images/layouts/feature.webp}
 layouts/marketing/pricing: {starter: landing, url: "https://modootoday.github.io/jekyll-theme-modootoday-landing-starter/pricing/", preview: /assets/images/layouts/pricing.webp}

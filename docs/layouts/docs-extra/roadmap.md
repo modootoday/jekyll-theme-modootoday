@@ -1,14 +1,12 @@
 ---
 nav_order: 3
-title: "Roadmap demo"
-layout: roadmap
-description: What we are working on now, next and later. Plans change and the dates are not promises, so read it as the direction the work is heading.
-twin: false
-edit: false
-sections: []
-items:
-  - {title: "Search in more languages", status: now}
-  - {title: "Print styles for every layout", status: next}
-  - {title: "Offline docs", status: later}
+title: Roadmap demo
+description: "The SaaS starter's roadmap, built with the roadmap layout: what the team works on now, next and later, each item in its column."
+layout: layout-reference
+twin: true
 ---
-Plans change; dates are not promises.
+# Roadmap demo
+
+The live demo is the roadmap of the SaaS starter, a `layout: roadmap` page that sorts each item of `items:` into the now, next and later columns by its `status`.
+
+[Docs extras](index.md) lists the front matter of the `roadmap` layout and of the other docs extras.

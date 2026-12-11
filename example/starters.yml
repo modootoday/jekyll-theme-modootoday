@@ -37,3 +37,19 @@ starters:
     check: [--twins]
     showcase: {style: bar}
     qa: ["", pricing/, privacy/, download/, thanks/]
+  - name: saas
+    repo: modootoday/jekyll-theme-modootoday-saas-starter
+    description: A software-as-a-service site starter for jekyll-theme-modootoday, with features, pricing, customers, a changelog and a roadmap
+    languages: [en]
+    stacks: [github-pages, jekyll4]
+    check: [--twins]
+    showcase: {style: bar}
+    qa: ["", features/analytics/, pricing/, customers/northwind/, changelog/, roadmap/, contact/, brand/]
+  - name: help-center
+    repo: modootoday/jekyll-theme-modootoday-help-center-starter
+    description: A help center starter for jekyll-theme-modootoday, with topic hubs, articles, questions and a glossary in English, Korean and Japanese
+    languages: [en, ko, ja]
+    stacks: [github-pages, jekyll4]
+    check: [--twins]
+    showcase: {style: pill}
+    qa: ["", articles/getting-started/, faq/, glossary/, contact/, ko/, ja/glossary/, ar/404.html]

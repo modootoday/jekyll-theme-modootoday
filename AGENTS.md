@@ -4,7 +4,7 @@ Instructions for coding agents (and people) working on this repository. [CONTRIB
 
 ## Project
 
-`jekyll-theme-modootoday` is a Jekyll theme gem. Page bodies stay plain GitHub Flavored Markdown; layouts, includes, Sass and small scripts add the design. It must build unchanged on GitHub Pages (`github-pages` 232, Jekyll 3.10, `remote_theme`, no custom plugins) and on Jekyll 4. The repository also ships two executables (`modootoday-check`, `modootoday-stubs`), the docs site in `docs/` and three starter sites in `example/` (git submodules).
+`jekyll-theme-modootoday` is a Jekyll theme gem. Page bodies stay plain GitHub Flavored Markdown; layouts, includes, Sass and small scripts add the design. It must build unchanged on GitHub Pages (`github-pages` 232, Jekyll 3.10, `remote_theme`, no custom plugins) and on Jekyll 4. The repository also ships two executables (`modootoday-check`, `modootoday-stubs`), the docs site in `docs/` and five starter sites in `example/` (git submodules).
 
 ## Commands
 

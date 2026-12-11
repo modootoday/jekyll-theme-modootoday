@@ -1,21 +1,15 @@
 ---
 lang: ko
 permalink: /ko/layouts/marketing/feature/
-source_rev: sha256:175b356cdf9b
+source_rev: sha256:b3019e0675da
 nav_order: 1
 title: 기능 데모
-layout: feature
-description: Markdown으로 쓰고 빠른 사이트로 발행합니다. 페이지는 GitHub에서도 잘 읽히고, 가볍게 불러오며, JavaScript 없이도 동작하고, 검사기가 함께 옵니다.
-twin: false
-edit: false
-sections: []
-actions: [{label: 설치, url: /ko/guides/install/}]
-features:
-  - {title: 빌드 단계 없음, text: 기존 GitHub Pages에서 동작합니다.}
-  - {title: 접근성, text: 키보드, 스크린 리더, 인쇄를 지원합니다.}
-  - {title: 가벼움, text: 페이지 유형마다 스타일시트 하나.}
-cta: {label: 시작하기, url: /ko/guides/first-page/}
+description: 기능 레이아웃으로 만든 SaaS 시작 사이트의 기능 페이지입니다. 동작 버튼이 있는 머리글, 기능 격자, 마지막 행동 유도 버튼을 보여 줍니다.
+layout: layout-reference
+twin: true
 ---
-모든 기능이 JavaScript 없이 동작합니다.
+# 기능 데모
 
-![차트 대시보드를 보여 주는 휴대폰 세 대](../../assets/images/projects/app.webp)
+라이브 데모는 SaaS 시작 사이트의 기능 페이지입니다. `layout: feature` 페이지는 머리글에 제목, 설명, `actions`를 두고, `features:` 항목마다 카드를 하나씩 보여 준 다음 본문과 마지막 `cta`를 보여 줍니다.
+
+`feature` 레이아웃과 다른 레이아웃의 front matter는 [마케팅 페이지](index.ko.md)에 있습니다.

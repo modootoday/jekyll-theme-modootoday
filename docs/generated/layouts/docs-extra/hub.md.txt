@@ -1,0 +1,6 @@
+---
+layout: twin
+twin_of: hub.md
+path: layouts/docs-extra/hub.md.txt
+permalink: /layouts/docs-extra/hub/index.md
+---

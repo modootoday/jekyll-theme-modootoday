@@ -1,12 +1,9 @@
 ---
-lang: ar
-nav_exclude: true
-layout: error
-title: صفحة خطأ
-status: 410
+title: "Error, Arabic, right to left"
+description: Moved to the demo of the help-center starter.
+layout: redirect
+redirect_to: https://modootoday.github.io/jekyll-theme-modootoday-help-center-starter/ar/404.html
 twin: false
 sitemap: false
-edit: false
-sections: []
-description: عرض تخطيط الخطأ من اليمين إلى اليسار، مع العنوان والرسالة والروابط في الاتجاه الصحيح، لصفحة غير موجودة على موقع باللغة العربية.
+nav_exclude: true
 ---

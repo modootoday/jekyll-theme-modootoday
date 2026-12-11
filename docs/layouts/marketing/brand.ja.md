@@ -1,19 +1,15 @@
 ---
 lang: ja
 permalink: /ja/layouts/marketing/brand/
-source_rev: sha256:7ab6254164df
+source_rev: sha256:3ba2b7eceec8
 nav_order: 4
 title: ブランドのデモ
-layout: brand
-description: テーマを紹介するときに使う色とファイルです。コピーして使える色の値と、用意している形式ごとにダウンロードできるロゴのファイルをまとめました。
-twin: false
-edit: false
-sections: []
-colors:
-  - {name: インク, hex: "#18181b"}
-  - {name: 紙, hex: "#ffffff"}
-  - {name: 青, hex: "#2563eb"}
-assets:
-  - {label: ロゴ, url: /assets/images/demo/logo.svg, format: SVG}
+description: ブランドのレイアウトで作った SaaS 用スターターのブランドページです。コピーする色の値と、ダウンロードするロゴのファイルを形式ごとに示します。
+layout: layout-reference
+twin: true
 ---
-ロゴの周りに余白を取り、色を変えないでください。
+# ブランドのデモ
+
+ライブデモは SaaS 用スターターのブランドページです。`layout: brand` のページは `colors:` の項目ごとに名前と 16 進の値が付いた色見本を、`assets:` の項目ごとに形式が付いたダウンロードを表示します。
+
+`brand` のレイアウトとほかのレイアウトの front matter は[マーケティングページ](index.ja.md)にあります。

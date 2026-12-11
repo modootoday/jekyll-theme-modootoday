@@ -147,7 +147,7 @@ showcase:
   docs_short: "Dastavezat"
   use: "Yeh starter istemal karein"
   dismiss: "Is visit ke liye chhupayein"
-  starters: {docs: "Docs starter", blog: "Blog starter", landing: "Landing starter"}
+  starters: {docs: "Docs starter", blog: "Blog starter", landing: "Landing starter", saas: "SaaS starter", help-center: "Help center starter"}
 pwa:
   offline_title: "Aap offline hain"
   offline_text: "Yeh safha is device par mehfooz nahin hai. Apna connection check karein aur dobara koshish karein."

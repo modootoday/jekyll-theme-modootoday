@@ -1,0 +1,7 @@
+---
+layout: twin
+twin_of: case-study.ko.md
+lang: ko
+path: layouts/detail/case-study.ko.md.txt
+permalink: /ko/layouts/detail/case-study/index.md
+---

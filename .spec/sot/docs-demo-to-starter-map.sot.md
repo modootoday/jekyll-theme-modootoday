@@ -41,11 +41,11 @@ Where each demo page of the docs site goes when its starter is published, what t
 | `layouts/directory/sponsors.md` | sponsors | oss | `/sponsors/` | 5 | ref |
 | `layouts/directory/integrations.md` | integrations | docs | `/plugins/` | 1 | ref |
 | `layouts/detail/project.md` | project | portfolio | `/work/<project>/` | 4 | ref |
-| `layouts/detail/case-study.md` | case-study | saas | `/customers/<case>/` | 3 | ref |
+| `layouts/detail/case-study.md` | case-study | saas | `/customers/northwind/` | 3 | ref |
 | `layouts/detail/job.md` | job | company | `/careers/<job>/` | 5 | ref |
 | `layouts/detail/event.md` | event | conference | `/sessions/<id>/` | 6 | ref |
 | `layouts/detail/episode.md` | episode | podcast | `/episodes/<n>/` | 6 | ref |
-| `layouts/marketing/feature.md` | feature | saas | `/features/<name>/` | 3 | ref |
+| `layouts/marketing/feature.md` | feature | saas | `/features/analytics/` | 3 | ref |
 | `layouts/marketing/pricing.md` | pricing | landing | `/pricing/` | 1 | ref |
 | `layouts/marketing/download.md` | download | landing | `/download/` | 2 | ref |
 | `layouts/marketing/brand.md` | brand | saas | `/brand/` | 3 | ref |
@@ -81,7 +81,7 @@ The six group index pages (`layouts/<group>/index.md`) and `layouts/shells.md` a
 | `layouts/demo/error-rtl.md` (en) | error, Arabic, right to left | help-center | `/ar/404.html` | 3 | stub |
 | `layouts/demo/redirect.md` | redirect | docs | `/getting-started/`, the old URL of the guide | 2 | stub |
 | `layouts/demo/search.md` | search | docs | `/search/` | 2 | stub |
-| `layouts/demo/orbit.md` | hero script visual with poster | landing | `/` (product-scene layer) | 3 | stub |
+| `layouts/demo/orbit.md` | hero script visual with poster | landing | `/` (product-scene layer) | 7 | stub |
 | `layouts/demo/filter.md` | list and table filter | marketplace | `/plugins/` (facets) | 4 | stub |
 | `layouts/demo/csp.md` | every core component under a strict CSP | docs | `/`, home of a site with `csp: strict` | 2 | stub to its home |
 | `layouts/demo/code-github.md` | GitHub code colors (`code_theme: github`) | docs | `/guide/` | 2 | stub |
@@ -94,10 +94,11 @@ The six group index pages (`layouts/<group>/index.md`) and `layouts/shells.md` a
 |---|---|---|---|---|
 | 1 | docs, blog, landing, as they are today | the showcase (1.6.0) | 5 layout rows and 3 shell or record rows | done |
 | 2 | docs, blog, landing | none ([[adr:modootoday/20261211025146]]) | 4 layout rows and 7 shell or feature rows | done |
-| 3 | saas, help-center, landing | the product features, sibling-language mode and the `product` preset's scene layer | 8 layout rows and 3 shell rows | |
+| 3 | saas, help-center | none ([[adr:modootoday/20261211112443]]) | 8 layout rows and 2 shell rows | done |
 | 4 | portfolio, marketplace | the `studio` preset; the marketplace data shape | 4 layout rows and 1 feature row | |
 | 5 | company, oss, course, newsroom | the `terminal` preset | 8 layout rows | |
 | 6 | conference, podcast | the `stage` preset, schedule and audio | 3 layout rows | |
+| 7 | landing | the `product` preset's scene layer | 1 shell row | |
 
 Total: 32 layout rows and 14 shell, feature and record rows. The record row covers the records index and its five record pages.
 

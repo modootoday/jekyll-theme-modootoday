@@ -148,7 +148,7 @@ showcase:
   docs_short: "Docs"
   use: "Use this starter"
   dismiss: "Hide for this visit"
-  starters: {docs: "Docs starter", blog: "Blog starter", landing: "Landing starter"}
+  starters: {docs: "Docs starter", blog: "Blog starter", landing: "Landing starter", saas: "SaaS starter", help-center: "Help center starter"}
 pwa:
   offline_title: "You are offline"
   offline_text: "This page is not saved on this device. Check your connection and try again."

@@ -1,0 +1,6 @@
+---
+layout: twin
+twin_of: case-study.md
+path: layouts/detail/case-study.md.txt
+permalink: /layouts/detail/case-study/index.md
+---

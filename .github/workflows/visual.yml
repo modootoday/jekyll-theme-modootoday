@@ -94,7 +94,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        starter: [docs, blog, landing]
+        starter: [docs, blog, landing, saas, help-center]
     env:
       BUNDLE_GEMFILE: ${{ github.workspace }}/gemfiles/github-pages.gemfile
       BUNDLE_PATH: ${{ github.workspace }}/vendor/bundle
@@ -128,6 +128,7 @@ jobs:
           }
           git cat-file -e "$BASE_SHA^{commit}" 2>/dev/null || skip "$BASE_SHA is not a commit here"
           git worktree add -q "$RUNNER_TEMP/base" "$BASE_SHA"
+          grep -q "^  - name: ${{ matrix.starter }}$" "$RUNNER_TEMP/base/example/starters.yml" || skip "$BASE_SHA has no ${{ matrix.starter }} starter"
           git -C "$RUNNER_TEMP/base" submodule update --init --quiet
           export BUNDLE_GEMFILE="$RUNNER_TEMP/base/gemfiles/github-pages.gemfile"
           bundle install --quiet

@@ -9,7 +9,7 @@ class StarterSourcesTest < Minitest::Test
   def manifest = Starters::Sources.render.manifest
 
   def test_every_starter_is_listed_once_and_published_to_its_own_repo
-    assert_equal %w[docs blog landing], manifest.starters.map(&:name)
+    assert_equal %w[docs blog landing saas help-center], manifest.starters.map(&:name)
     assert_equal manifest.starters.size, manifest.starters.map(&:repo).uniq.size
     folders = Dir.children(File.dirname(manifest.path)).select { |f| File.directory?(File.join(File.dirname(manifest.path), f)) }
     assert_equal manifest.starters.map(&:name).sort, folders.sort, "every folder in example/ is a starter"
@@ -38,11 +38,13 @@ class StarterSourcesTest < Minitest::Test
     end
   end
 
-  def test_languages_are_the_config_default_and_language_folders
+  def test_languages_are_the_config_default_and_language_folders_or_siblings
     manifest.starters.each do |s|
       cfg = YAML.safe_load(File.read("#{s.dir}/_config.yml"))
       assert_equal s.languages.first, cfg["lang"], s.name
-      s.languages.drop(1).each { |l| assert File.directory?("#{s.dir}/#{l}"), "#{s.name}: #{l}/ folder (directory mode)" }
+      s.languages.drop(1).each do |l|
+        assert File.directory?("#{s.dir}/#{l}") || File.file?("#{s.dir}/index.#{l}.md"), "#{s.name}: #{l}/ folder or index.#{l}.md"
+      end
     end
   end
 

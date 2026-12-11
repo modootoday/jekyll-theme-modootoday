@@ -1,0 +1,7 @@
+---
+layout: twin
+twin_of: brand.ja.md
+lang: ja
+path: layouts/marketing/brand.ja.md.txt
+permalink: /ja/layouts/marketing/brand/index.md
+---

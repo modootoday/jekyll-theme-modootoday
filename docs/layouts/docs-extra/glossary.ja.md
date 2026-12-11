@@ -1,18 +1,15 @@
 ---
 lang: ja
 permalink: /ja/layouts/docs-extra/glossary/
-source_rev: sha256:9f78eccd0569
+source_rev: sha256:1a30df89e7fd
 nav_order: 4
-title: "用語集のデモ"
-layout: glossary
-description: このドキュメントで使う言葉と短い定義をまとめました。言葉ごとにアンカーがあるので、どのガイドからでも必要な用語の説明へ直接リンクを張れます。
-twin: false
-edit: false
-sections: []
-terms:
-  - {term: "レイアウト", text: "ページの内容を包むテンプレートです。"}
-  - {term: " front matter ", text: "ページ先頭の 2 本の `---` の間にある YAML です。"}
-  - {term: "バンドル", text: "必要なレイアウトだけが読み込む任意のスタイルシートです。"}
-  - {term: "コレクション", text: "独自の出力設定を持つ関連文書のフォルダーです。"}
+title: 用語集のデモ
+description: 用語集のレイアウトで作ったヘルプセンター用スターターの用語集です。用語を自動で並べ替えて頭文字ごとにまとめ、用語ごとに定義とアンカーを付けて表示します。
+layout: layout-reference
+twin: true
 ---
-用語は自動で並べ替えられます。
+# 用語集のデモ
+
+ライブデモはヘルプセンター用スターターの用語集です。`layout: glossary` のページは `terms:` の項目を並べ替えて頭文字ごとにまとめ、用語ごとにアンカーを付けるので、記事から用語に直接リンクできます。スターターには英語、韓国語、日本語の版があります。
+
+`glossary` のレイアウトとほかのレイアウトの front matter は[ドキュメント拡張](index.ja.md)にあります。

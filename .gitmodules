@@ -7,3 +7,9 @@
 [submodule "example/landing"]
 	path = example/landing
 	url = https://github.com/modootoday/jekyll-theme-modootoday-landing-starter.git
+[submodule "example/saas"]
+	path = example/saas
+	url = https://github.com/modootoday/jekyll-theme-modootoday-saas-starter.git
+[submodule "example/help-center"]
+	path = example/help-center
+	url = https://github.com/modootoday/jekyll-theme-modootoday-help-center-starter.git

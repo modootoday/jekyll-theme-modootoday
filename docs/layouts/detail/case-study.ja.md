@@ -1,23 +1,15 @@
 ---
 lang: ja
 permalink: /ja/layouts/detail/case-study/
-source_rev: sha256:e19254553e13
+source_rev: sha256:0c644a1243e0
 nav_order: 2
-image: {path: /assets/images/projects/data.webp, alt: "暗いダッシュボード上の棒グラフと折れ線グラフのタイル", width: 800, height: 600}
 title: 事例のデモ
-layout: case-study
-description: あるチームがドキュメントのビルド時間を 8 分から 4 分へと半分にした方法です。クライアント、担当した役割、年、得られた成果を 1 ページにまとめました。
-twin: false
-edit: false
-date: 2026-09-01
-client: ACME
-role: ドキュメント基盤
-year: 2026
+description: 事例のレイアウトで作った SaaS 用スターターの顧客事例です。ヘッダーに顧客、役割、年、画像を並べ、その後に課題と結果を普通の文章で示します。
+layout: layout-reference
+twin: true
 ---
-## 課題
+# 事例のデモ
 
-ビルドに8分かかっていました。
+ライブデモは SaaS 用スターターの顧客事例です。`layout: case-study` のページのヘッダーは `image` の横に `client`、`role`、`year` を表示し、その後に課題と結果が普通の Markdown のセクションで続きます。
 
-## 結果
-
-今は4分でビルドが終わります。
+`case-study` のレイアウトとほかのレイアウトの front matter は[詳細ページ](index.ja.md)にあります。

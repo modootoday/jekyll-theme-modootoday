@@ -1,7 +1,7 @@
 ---
 lang: ko
 permalink: /ko/guides/install/
-source_rev: sha256:352c5cd40b93
+source_rev: sha256:4ad0e1d2264b
 nav_order: 10
 title: 설치
 description: 기본 GitHub Pages 사이트나 Jekyll 4 사이트에 테마를 추가하고, 시작 사이트 템플릿에서 출발하며, 테마의 검사기로 빌드 결과를 확인합니다.
@@ -120,7 +120,7 @@ GitHub Actions에서는 빌드 다음 단계에 같은 두 줄을 넣습니다. 
 
 ## 시작 사이트
 
-테마에는 시작 사이트 세 개가 있고, 각각 라이브 데모가 딸린 GitHub 템플릿 저장소입니다. [docs](https://github.com/modootoday/jekyll-theme-modootoday-docs-starter)(가이드, 데이터에서 만드는 페이지, `ko/`와 `ja/`의 한국어·일본어), [blog](https://github.com/modootoday/jekyll-theme-modootoday-blog-starter)(글, 뉴스 기사, 작성자 페이지, 피드), [landing](https://github.com/modootoday/jekyll-theme-modootoday-landing-starter)(히어로, 요금제, 약관 페이지)입니다. 하나로 시작하려면 그 저장소에서 **Use this template**을 고르고, GitHub Pages의 소스를 GitHub Actions로 켭니다. 복사본은 `remote_theme`으로 테마를 불러오고, `Gemfile`, `README.md`, 스텁, 그리고 사이트를 빌드하고 `modootoday-check`를 실행한 뒤 배포하는 Pages 워크플로가 들어 있습니다. `_config.demo.yml`도 함께 들어 있는데, 그 스타터 자체 라이브 데모의 설정([쇼케이스](../reference/showcase.ko.md) 바나 필, `noindex`)입니다. 워크플로는 스타터 자신의 저장소에서만 이 설정을 빌드에 합치므로 복사본은 이 설정 없이 빌드되고, 파일을 지워도 됩니다. 테마 gem을 쓰는 Jekyll 4로 시작하려면 테마 저장소를 `--recurse-submodules`로 복제한 곳에서 `bundle exec rake starters:render`를 실행하고 `pkg/starters/jekyll4/<name>/`을 복사합니다.
+테마에는 시작 사이트 다섯 개가 있고, 각각 라이브 데모가 딸린 GitHub 템플릿 저장소입니다. [docs](https://github.com/modootoday/jekyll-theme-modootoday-docs-starter)(가이드, 데이터에서 만드는 페이지, `ko/`와 `ja/`의 한국어·일본어), [blog](https://github.com/modootoday/jekyll-theme-modootoday-blog-starter)(글, 뉴스 기사, 작성자 페이지, 피드), [landing](https://github.com/modootoday/jekyll-theme-modootoday-landing-starter)(히어로, 요금제, 약관 페이지), [saas](https://github.com/modootoday/jekyll-theme-modootoday-saas-starter)(기능, 요금제, 고객 사례, 변경 이력, 로드맵), [help-center](https://github.com/modootoday/jekyll-theme-modootoday-help-center-starter)(주제 허브, 글, 자주 묻는 질문, 영어·한국어·일본어 용어집)입니다. 하나로 시작하려면 그 저장소에서 **Use this template**을 고르고, GitHub Pages의 소스를 GitHub Actions로 켭니다. 복사본은 `remote_theme`으로 테마를 불러오고, `Gemfile`, `README.md`, 스텁, 그리고 사이트를 빌드하고 `modootoday-check`를 실행한 뒤 배포하는 Pages 워크플로가 들어 있습니다. `_config.demo.yml`도 함께 들어 있는데, 그 스타터 자체 라이브 데모의 설정([쇼케이스](../reference/showcase.ko.md) 바나 필, `noindex`)입니다. 워크플로는 스타터 자신의 저장소에서만 이 설정을 빌드에 합치므로 복사본은 이 설정 없이 빌드되고, 파일을 지워도 됩니다. 테마 gem을 쓰는 Jekyll 4로 시작하려면 테마 저장소를 `--recurse-submodules`로 복제한 곳에서 `bundle exec rake starters:render`를 실행하고 `pkg/starters/jekyll4/<name>/`을 복사합니다.
 
 ## 다음 릴리스 미리 써 보기
 

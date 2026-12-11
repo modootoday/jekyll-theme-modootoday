@@ -1,20 +1,12 @@
 ---
 nav_order: 2
-image: {path: /assets/images/projects/data.webp, alt: "Tiles of bar and line charts on a dark dashboard", width: 800, height: 600}
 title: Case study demo
-layout: case-study
-description: How a team cut their docs build time in half, from eight minutes to four, with the client, their role, the year and the result.
-twin: false
-edit: false
-date: 2026-09-01
-client: ACME
-role: Docs platform
-year: 2026
+description: "The SaaS starter's customer story, built with the case-study layout: the client, their role, the year, a picture and the result."
+layout: layout-reference
+twin: true
 ---
-## Problem
+# Case study demo
 
-Builds took eight minutes.
+The live demo is a customer story of the SaaS starter, a `layout: case-study` page whose header shows the `client`, the `role` and the `year` beside its `image`, followed by the problem and the result in plain Markdown sections.
 
-## Result
-
-Builds now take four minutes.
+[Detail pages](index.md) lists the front matter of the `case-study` layout and of the other detail pages.

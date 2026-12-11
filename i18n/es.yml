@@ -147,7 +147,7 @@ showcase:
   docs_short: "Docs"
   use: "Usar esta plantilla"
   dismiss: "Ocultar durante esta visita"
-  starters: {docs: "Plantilla de documentación", blog: "Plantilla de blog", landing: "Plantilla de landing page"}
+  starters: {docs: "Plantilla de documentación", blog: "Plantilla de blog", landing: "Plantilla de landing page", saas: "Plantilla de SaaS", help-center: "Plantilla de centro de ayuda"}
 pwa:
   offline_title: "Estás sin conexión"
   offline_text: "Esta página no está guardada en este dispositivo. Comprueba tu conexión e inténtalo de nuevo."

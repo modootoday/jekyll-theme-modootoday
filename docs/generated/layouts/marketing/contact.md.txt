@@ -1,0 +1,6 @@
+---
+layout: twin
+twin_of: contact.md
+path: layouts/marketing/contact.md.txt
+permalink: /layouts/marketing/contact/index.md
+---

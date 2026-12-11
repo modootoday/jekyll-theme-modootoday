@@ -1,17 +1,15 @@
 ---
 lang: ja
 permalink: /ja/layouts/docs-extra/hub/
-source_rev: sha256:0f13cee4ae06
+source_rev: sha256:1db1bc700378
 nav_order: 5
-title: "ハブのデモ"
-layout: hub
-description: ここから始めて道を選んでください。下のカードはガイド、レイアウト、レシピなどドキュメントの一部を開き、そこに何があるかを 1 行で示します。
-twin: false
-edit: false
-sections: []
-cards:
-  - {title: "ガイド", text: "テーマを順を追って学びます。", url: /ja/guides/}
-  - {title: "レイアウト", text: "すべてのページ種別と front matter です。", url: /ja/layouts/}
-  - {title: "レシピ", text: "1 つの作業への短い答えです。", url: /ja/recipes/}
+title: ハブのデモ
+description: ハブのレイアウトで作ったヘルプセンター用スターターのトップページです。トピックごとにカードを置き、そこに何があるかを短い 1 行の説明で読む人に伝えます。
+layout: layout-reference
+twin: true
 ---
-各カードが 1 つのセクションに通じます。
+# ハブのデモ
+
+ライブデモはヘルプセンター用スターターのトップページです。`layout: hub` のページは本文の前に、`cards:` の項目ごとにタイトル、短い説明、リンクのあるカードを 1 枚ずつ表示します。
+
+`hub` のレイアウトとほかのレイアウトの front matter は[ドキュメント拡張](index.ja.md)にあります。

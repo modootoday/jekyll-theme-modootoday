@@ -8,6 +8,10 @@ The content rules have their own version header (`md-components v1`) in [RULES.m
 
 Visual: a reference signature longer than its block starts below the copy button
 
+### Added
+
+- Ten more demos move into the new saas and help-center starters (adr:modootoday/20261211112443)
+
 ### Changed
 
 - Eleven more demos move into the docs, blog and landing starters (adr:modootoday/20261211025146)

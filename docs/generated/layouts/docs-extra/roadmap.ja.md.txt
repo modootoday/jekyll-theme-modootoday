@@ -1,0 +1,7 @@
+---
+layout: twin
+twin_of: roadmap.ja.md
+lang: ja
+path: layouts/docs-extra/roadmap.ja.md.txt
+permalink: /ja/layouts/docs-extra/roadmap/index.md
+---

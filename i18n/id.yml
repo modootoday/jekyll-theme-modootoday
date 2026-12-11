@@ -147,7 +147,7 @@ showcase:
   docs_short: "Dok"
   use: "Gunakan templat ini"
   dismiss: "Sembunyikan selama kunjungan ini"
-  starters: {docs: "Templat dokumentasi", blog: "Templat blog", landing: "Templat halaman arahan"}
+  starters: {docs: "Templat dokumentasi", blog: "Templat blog", landing: "Templat halaman arahan", saas: "Templat SaaS", help-center: "Templat pusat bantuan"}
 pwa:
   offline_title: "Anda sedang offline"
   offline_text: "Halaman ini tidak tersimpan di perangkat ini. Silakan periksa koneksi Anda, lalu coba lagi."
