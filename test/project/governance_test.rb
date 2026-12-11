@@ -8,7 +8,7 @@ require "json"
 class GovernanceTest < Minitest::Test
   ROOT = File.expand_path("../..", __dir__)
   PVR = "https://github.com/modootoday/jekyll-theme-modootoday/security/advisories/new"
-  AGENTS_BUDGET = 8 * 1024 # bytes: past this, agents skim instead of following it; move detail to CONTRIBUTING.md
+  AGENTS_BUDGET = 4 * 1024 # bytes: past this, agents skim instead of following it; move detail to CONTRIBUTING.md
   EXTERNAL = %w[git gem bundle jekyll spec npx].freeze # tools this repository does not define
   def read(f) = File.read(File.join(ROOT, f))
 
