@@ -1,13 +1,14 @@
 // The starter demo builds of rake starters:demo: DIR/<name>/ built at its Pages base path, described by DIR/<name>.json
 // ({name, base, qa}). Each runs audit/features/showcase.mjs on its first two qa: pages, then the docs audit's page checks
-// (shots, overflow, axe and the lists of config.mjs STARTERS) on every qa: page in both schemes, the budgets of its page
-// types and, for a starter with csp, the CSP audit on every qa: page.
+// (shots, overflow, axe and the lists of config.mjs STARTERS) on every qa: page in both schemes, token contrast on its
+// contrast: pages, the budgets of its page types and, for a starter with csp, the CSP audit on every qa: page.
 import fs from "node:fs";
 import path from "node:path";
 import { serveSite } from "./server.mjs";
 import { checkShowcase } from "../audit/features/showcase.mjs";
 import { checkPage } from "../audit/pages.mjs";
 import { checkCsp } from "../audit/csp.mjs";
+import { checkContrast } from "../audit/contrast.mjs";
 import { readRegistry } from "../audit/budgets/registry.mjs";
 import { checkModules } from "../audit/budgets/modules.mjs";
 import { checkTypes } from "../audit/budgets/types.mjs";
@@ -25,6 +26,10 @@ async function checkPages(browser, origin, demo, env) {
     for (const p of demo.qa) {
       await checkPage(page, env, { scheme, lang: "", p });
     }
+    for (const p of env.lists.contrast || []) {
+      await page.goto(origin + p);
+      await checkContrast(page, `${scheme} /${p}`, env.report.contrast, env.fails);
+    }
     await ctx.close();
   }
 }
@@ -41,13 +46,13 @@ export async function checkDemos(browser, dir, fails, { serve = (d) => serveSite
       if (!out) {
         continue;
       }
-      const report = { axe: [], shots: 0 };
+      const report = { axe: [], shots: 0, contrast: [] };
       await checkPages(browser, origin, demo, { origin, out: path.join(out, demo.name), report, fails, lists });
       const modules = checkModules(demo.site, readRegistry(), fails, warns);
       const pageTypes = Object.fromEntries(Object.entries(lists.types || {}).map(([type, pages]) => [type, { pages }]));
       const types = checkTypes(demo.site, modules, fails, warns, pageTypes);
       const csp = lists.csp ? await checkCsp(browser, demo.site, fails, demo.qa, demo.base) : [];
-      rows[demo.name] = { ...rows[demo.name], axe: report.axe, shots: report.shots, types, csp };
+      rows[demo.name] = { ...rows[demo.name], axe: report.axe, shots: report.shots, contrast: report.contrast, types, csp };
     } finally {
       close();
     }

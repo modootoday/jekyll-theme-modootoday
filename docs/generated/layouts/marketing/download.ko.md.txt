@@ -1,0 +1,7 @@
+---
+layout: twin
+twin_of: download.ko.md
+lang: ko
+path: layouts/marketing/download.ko.md.txt
+permalink: /ko/layouts/marketing/download/index.md
+---

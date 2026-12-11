@@ -18,7 +18,7 @@ Five layouts turn the theme into a blog or a newsroom. They are Liquid only, so 
 
 ## Demos
 
-Each demo below is a real page built with one layout, outside the docs. Open it here or in a new window; the blog and post demo pages here show a preview and link the live demo in the blog starter. Links inside the demos that would leave the sample point to `#`.
+Each demo below is a real page built with one layout, outside the docs. Open it here or in a new window; the blog, post and archive demo pages here show a preview and link the live demo in the blog starter. Links inside the demos that would leave the sample point to `#`.
 
 | Demo | Layout | New window |
 | --- | --- | --- |
@@ -26,7 +26,7 @@ Each demo below is a real page built with one layout, outside the docs. Open it 
 | [Blog post](post.md) | `post` | [Live demo](https://modootoday.github.io/jekyll-theme-modootoday-blog-starter/notes/2026/10/20/hello-blog/ "new-window") |
 | [News front page](news.md) | `news` | [Open in new window][news-demo] |
 | [News article](article.md) | `news-article` | [Open in new window][article-demo] |
-| [Yearly archive](archive.md) | `archive` | [Open in new window][archive-demo] |
+| [Yearly archive](archive.md) | `archive` | [Live demo](https://modootoday.github.io/jekyll-theme-modootoday-blog-starter/archive/ "new-window") |
 
 The Atom feed for English posts is at [feed.xml](../../feed.xml); [Korean](../../feed.ko.xml) and [Japanese](../../feed.ja.xml) have their own.
 
@@ -143,6 +143,4 @@ modootoday:
 [news-demo]: news.md
   "new-window"
 [article-demo]: article.md
-  "new-window"
-[archive-demo]: archive.md
   "new-window"

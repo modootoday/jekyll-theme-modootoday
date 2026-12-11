@@ -1,14 +1,12 @@
 ---
 lang: ja
 permalink: /ja/layouts/demo/error/
-source_rev: sha256:cacfb2552c20
-nav_exclude: true
-title: エラーレイアウトのデモ
-layout: error
+source_rev: sha256:99fbaed40ee3
+title: Error
+description: docs スターターのデモに移りました。
+layout: redirect
+redirect_to: https://modootoday.github.io/jekyll-theme-modootoday-docs-starter/ja/404.html
 twin: false
 sitemap: false
-edit: false
-sections: []
-status: 404
-description: error レイアウトで作った 404 ページです。短いメッセージと戻り道を示し、Markdown 版は持たず、サイトマップにも載らないようにしています。
+nav_exclude: true
 ---

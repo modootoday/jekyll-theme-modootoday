@@ -1,7 +1,7 @@
 ---
 lang: ja
 permalink: /ja/layouts/shells/
-source_rev: sha256:86ecda8e15e8
+source_rev: sha256:704f478f641f
 nav_order: 10
 title: ページシェル
 description: ホーム、エラー、リダイレクト、検索など、ページの種類ごとのシェルと、各レイアウトが必要なページだけで読み込む任意のスタイルシートを説明します。
@@ -12,13 +12,13 @@ description: ホーム、エラー、リダイレクト、検索など、ペー�
 
 | レイアウト | 用途 | デモ |
 |---|---|---|
-| `minimal` | 単独のお知らせ、サインイン案内、リンク集。ヘッダー、ページ情報、ページ送りはありません。 | [ミニマル](demo/minimal.ja.md) |
+| `minimal` | 単独のお知らせ、サインイン案内、リンク集。ヘッダー、ページ情報、ページ送りはありません。 | [ミニマル](https://modootoday.github.io/jekyll-theme-modootoday-landing-starter/thanks/ "new-window") |
 | `wide` | カードグリッド、幅の広い表、ギャラリー。ヘッダーとフッターはあり、読みやすさのための幅制限はありません。 | [ワイド](demo/wide.ja.md) |
 | `home` | ランディングページ。front matter のヒーローの後に本文が続き、ヒーローがないときは最新の記事一覧が続きます。ヒーローのタイトルも本文の `# ` 見出しもなければ、ページのタイトル（なければサイト名）が `h1` になります。WebSite の構造化データを追加します。 | [ホーム](https://modootoday.github.io/jekyll-theme-modootoday-landing-starter/ "new-window") |
 | `page` | Jekyll、minima、`jekyll new` が通常のページに使う名前です。名前が違うだけの `doc` レイアウトです。ほかの `doc` ページと同じく、本文に `# ` の見出しがなければ minima と同じように `title:` を `h1` として表示します。 | なし |
-| `error` | タイトルと説明が翻訳された 404、410、500 ページ。 | [エラー](demo/error.ja.md) |
-| `redirect` | 移動したページ。スクリプトを使わずに移動するため、厳しい CSP でも動きます。 | [リダイレクト](demo/redirect.ja.md) |
-| `search` | JavaScript なしでも使えるフォームを備えた検索ページ。 | [検索](demo/search.ja.md) |
+| `error` | タイトルと説明が翻訳された 404、410、500 ページ。 | [エラー](https://modootoday.github.io/jekyll-theme-modootoday-docs-starter/404.html "new-window") |
+| `redirect` | 移動したページ。スクリプトを使わずに移動するため、厳しい CSP でも動きます。 | [リダイレクト](https://modootoday.github.io/jekyll-theme-modootoday-docs-starter/getting-started/ "new-window") |
+| `search` | JavaScript なしでも使えるフォームを備えた検索ページ。 | [検索](https://modootoday.github.io/jekyll-theme-modootoday-docs-starter/search/ "new-window") |
 
 プロジェクト、メンバー、求人、イベント、スポンサー、連携のカード一覧は[ディレクトリレイアウト](directory/index.ja.md)にあります。
 

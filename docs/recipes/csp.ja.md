@@ -1,7 +1,7 @@
 ---
 lang: ja
 permalink: /ja/recipes/csp/
-source_rev: sha256:42b0e13b1b33
+source_rev: sha256:257652f8e5b8
 nav_order: 20
 nav_title: CSP
 title: Content Security Policy
@@ -29,7 +29,7 @@ Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self'
 
 GitHub Pages はレスポンスヘッダーを送れません。これらのディレクティブなら、`_includes/head-custom.html` に置いた `<meta http-equiv="Content-Security-Policy">` タグで機能します。インラインスクリプトを残す場合は、代わりにハッシュで許可してください。ハッシュはスクリプトが変わったときだけ変わり、その際は `CHANGELOG.md` で告知します。
 
-テーマのドキュメント QA は、[厳格な CSP のデモ](../layouts/demo/csp.ja.md)をはじめとするサンプルページをこのポリシーをレスポンスヘッダーに付けて返し、違反が 1 件でもあれば失敗します。
+テーマのドキュメント QA は、[厳格な CSP のデモ](https://modootoday.github.io/jekyll-theme-modootoday-docs-starter/ "new-window")をはじめとするサンプルページをこのポリシーをレスポンスヘッダーに付けて返し、違反が 1 件でもあれば失敗します。
 
 このポリシーのもとで数式や図を追加するには、[数式と図](figures/math-diagrams.ja.md)を参照してください。[静的な Mermaid の図](figures/math-diagrams.ja.md#静的な-mermaid-の図)と、MathML で書いた[静的な数式](figures/math-diagrams.ja.md#静的な数式)は追加するものがありません。ページは各図をサイトの画像として、各数式を MathML として表示するので、スクリプトもインラインスタイルもありません。KaTeX HTML で書いた静的な数式は、KaTeX が `style` 属性を使うので `style-src 'unsafe-inline'` が必要です。[グラフ](figures/charts.ja.md)も、Chart.js がサイト上のファイルなら追加するものはありません。Chart.js は CSSOM で canvas の大きさを決め、`style-src 'self'` はそれを許可します。ドキュメント QA はこのポリシーのもとでグラフのページを開き、グラフにポインターを重ね、凡例をクリックして、違反が 0 件であることを確かめます。
 

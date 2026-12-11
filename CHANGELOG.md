@@ -6,6 +6,10 @@ The content rules have their own version header (`md-components v1`) in [RULES.m
 
 ## [Unreleased]
 
+### Changed
+
+- Eleven more demos move into the docs, blog and landing starters (adr:modootoday/20261211025146)
+
 ### Fixed
 
 - The Theme update workflow can push its commit

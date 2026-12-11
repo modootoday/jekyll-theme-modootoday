@@ -1,7 +1,7 @@
 ---
 lang: ko
 permalink: /ko/guides/performance/
-source_rev: sha256:b13d2083923c
+source_rev: sha256:972e5e57dccc
 nav_order: 75
 title: 성능
 description: 페이지마다 불러오는 파일, CDN에 오래 캐시해 두기 위한 버전 붙은 자산 URL, CI가 지키는 크기 예산을 설명하고 사이트를 가볍게 유지하는 방법을 알려 줍니다.
@@ -78,4 +78,4 @@ HTML은 TTL을 짧게 두어야 배포 뒤 새 `?v=`가 빨리 퍼집니다.
 
 - 테마의 스타일시트와 스크립트 하나하나를 각자의 상한과 비교합니다(gzip 바이트). 상한은 잰 크기에 10%를 더한 값으로, 테마 자산 표에서 그 파일의 행에 적혀 있습니다. 그래서 기능이 커져도 자기 상한만 바뀝니다.
 - 페이지 유형(문서, 랜딩, 블로그, 컴포넌트 페이지, 모듈 스크립트 비주얼이 있는 페이지, 목록 필터가 있는 페이지, 레코드 페이지, 차트 페이지)마다 한 페이지가 불러오는 CSS와 JavaScript(가져오는 모듈 포함) 중 테마 몫을 그 파일들의 상한 합계와 비교합니다. 한 페이지에 CSS 8 KiB, JavaScript 6 KiB, 테마 스타일시트 6개라는 목표는 경고로만 알려 줍니다(모든 컴포넌트를 일부러 불러오는 컴포넌트 페이지와, gzip 약 70 KB인 Chart.js를 싣는 차트 페이지는 빼고요).
-- 예시 페이지에 [엄격한 콘텐츠 보안 정책](../recipes/csp.ko.md)을 걸었을 때 위반 0건([데모](../layouts/demo/csp.ko.md))
+- 예시 페이지에 [엄격한 콘텐츠 보안 정책](../recipes/csp.ko.md)을 걸었을 때 위반 0건([데모](https://modootoday.github.io/jekyll-theme-modootoday-docs-starter/ "new-window"))

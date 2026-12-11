@@ -88,7 +88,7 @@ A worked example with a palette, a self-hosted font and the contrast checks is i
 
 ## Code colors
 
-Code blocks take their colors from `--mt-code-*` tokens. `modootoday.code_theme: github` switches them to GitHub's light and dark palettes ([demo](../layouts/demo/code-github.md)):
+Code blocks take their colors from `--mt-code-*` tokens. `modootoday.code_theme: github` switches them to GitHub's light and dark palettes ([demo](https://modootoday.github.io/jekyll-theme-modootoday-docs-starter/guide/ "new-window")):
 
 ```yaml
 modootoday:

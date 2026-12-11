@@ -1,7 +1,7 @@
 ---
 lang: ja
 permalink: /ja/layouts/blog-news/
-source_rev: sha256:ae9709e8e9cf
+source_rev: sha256:bb144376ce84
 nav_order: 50
 title: ブログとニュース
 description: ブログ一覧、ニュースのトップページ、記事の署名、著者ページ、言語ごとの Atom フィードを作るレイアウトと、それぞれの front matter を説明します。
@@ -21,7 +21,7 @@ description: ブログ一覧、ニュースのトップページ、記事の署�
 
 ## デモ
 
-以下のデモは、ドキュメントの外でレイアウトをひとつ使って作った実際のページです。ここで開くか、新しいウィンドウで開いてください。blog と post のデモページはプレビューを表示し、blog スターターのライブデモにリンクします。デモ内でサンプルの外に出てしまうリンクは `#` にしてあります。
+以下のデモは、ドキュメントの外でレイアウトをひとつ使って作った実際のページです。ここで開くか、新しいウィンドウで開いてください。blog、post、archive のデモページはプレビューを表示し、blog スターターのライブデモにリンクします。デモ内でサンプルの外に出てしまうリンクは `#` にしてあります。
 
 | デモ | レイアウト | 新しいウィンドウ |
 | --- | --- | --- |
@@ -29,7 +29,7 @@ description: ブログ一覧、ニュースのトップページ、記事の署�
 | [ブログ記事](post.ja.md) | `post` | [ライブデモ](https://modootoday.github.io/jekyll-theme-modootoday-blog-starter/notes/2026/10/20/hello-blog/ "new-window") |
 | [ニューストップ](news.ja.md) | `news` | [新しいウィンドウで開く][news-demo] |
 | [ニュース記事](article.ja.md) | `news-article` | [新しいウィンドウで開く][article-demo] |
-| [年別アーカイブ](archive.ja.md) | `archive` | [新しいウィンドウで開く][archive-demo] |
+| [年別アーカイブ](archive.ja.md) | `archive` | [ライブデモ](https://modootoday.github.io/jekyll-theme-modootoday-blog-starter/archive/ "new-window") |
 
 日本語の記事の Atom フィードは [feed.xml](../../feed.ja.xml) にあります。[英語](../../feed.xml)と[韓国語](../../feed.ko.xml)のフィードも別にあります。
 
@@ -120,6 +120,4 @@ modootoday:
 [news-demo]: news.ja.md
   "new-window"
 [article-demo]: article.ja.md
-  "new-window"
-[archive-demo]: archive.ja.md
   "new-window"

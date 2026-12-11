@@ -1,21 +1,15 @@
 ---
 lang: ja
 permalink: /ja/layouts/blog-news/archive/
-layout: archive
-source_rev: sha256:a1243e9b71a3
+source_rev: sha256:704c2144f013
 nav_order: 5
-nav_title: "アーカイブデモ"
-twin: false
-sitemap: false
-search: false
-noindex: true
-title: "年別アーカイブ"
-description: このサイトのすべての記事を年ごとに新しい順でまとめました。日付とタイトルを見ながら、これまでに書いてきた記事を最初までさかのぼって読めます。
-edit: false
-sidebar: false
-sections: []
-archive: years
+title: アーカイブのデモ
+description: アーカイブのレイアウトで作ったブログ用スターターのアーカイブページです。すべての記事を公開した年ごとにまとめ、日付とタイトル付きで新しい順に並べます。
+layout: layout-reference
+twin: true
 ---
-# 年別アーカイブ
+# アーカイブのデモ
 
-すべての記事を公開した年ごとにまとめています。
+ライブデモはブログ用スターターのアーカイブページです。`archive: years` を指定した `layout: archive` のページは、すべての記事を公開した年の下に日付とタイトル付きで新しい順に並べます。`archive: tags` や `archive: categories` にすると、同じレイアウトが記事をタグやカテゴリーごとにまとめます。
+
+アーカイブのレイアウトの front matter と、レイアウトが読む設定は[ブログとニュース](index.ja.md)にあります。

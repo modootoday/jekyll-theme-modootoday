@@ -1,7 +1,7 @@
 ---
 lang: ko
 permalink: /ko/guides/customize/
-source_rev: sha256:2912c4425db1
+source_rev: sha256:474fcac72c55
 nav_order: 50
 title: 커스터마이즈
 description: 토큰과 토큰 브리지로 색, 모서리, 글꼴을 바꾸고, 직접 만든 스타일시트를 더하거나 Sass 파셜을 덮어써서 테마를 사이트에 맞추는 방법을 설명합니다.
@@ -94,7 +94,7 @@ modootoday:
 
 ## 코드 색
 
-코드 블록은 `--mt-code-*` 토큰에서 색을 가져옵니다. `modootoday.code_theme: github`를 설정하면 GitHub의 라이트·다크 팔레트로 바뀝니다([데모](../layouts/demo/code-github.ko.md)).
+코드 블록은 `--mt-code-*` 토큰에서 색을 가져옵니다. `modootoday.code_theme: github`를 설정하면 GitHub의 라이트·다크 팔레트로 바뀝니다([데모](https://modootoday.github.io/jekyll-theme-modootoday-docs-starter/guide/ "new-window")).
 
 ```yaml
 modootoday:

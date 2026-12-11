@@ -1,16 +1,12 @@
 ---
 nav_order: 3
 title: Download demo
-layout: download
-description: Get the theme for your site. Pick the latest release from RubyGems or the source on GitHub, and check its version, date and size first.
-twin: false
-edit: false
-version: 1.0.0
-date: 2026-10-30
-downloads:
-  - {label: RubyGems, url: "https://rubygems.org/gems/jekyll-theme-modootoday", size: 120 KB}
-  - {label: "Source (GitHub)", url: "https://github.com/modootoday/jekyll-theme-modootoday", size: 300 KB}
+description: "The landing starter's download page, built with the download layout: the version, its date and one link per file with its size."
+layout: layout-reference
+twin: true
 ---
-## Install
+# Download demo
 
-Add `gem "jekyll-theme-modootoday"` to your Gemfile.
+The live demo is the download page of the landing starter, a `layout: download` page that shows the release `version` and `date` and one row per entry of `downloads:` with its label, link, size and, when given, checksum. The body below follows, here the install steps.
+
+[Marketing pages](index.md) lists the front matter of the download layout and of the other marketing layouts.

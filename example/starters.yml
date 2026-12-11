@@ -20,7 +20,7 @@ starters:
     stacks: [github-pages, jekyll4]
     check: [--twins, --byte-exact=api]
     showcase: {style: bar}
-    qa: ["", guide/, ko/, ja/, plugins/, plugins/lantern/]
+    qa: ["", guide/, ko/, ja/, plugins/, plugins/lantern/, reference/, api/, search/, 404.html]
   - name: blog
     repo: modootoday/jekyll-theme-modootoday-blog-starter
     description: A blog starter for jekyll-theme-modootoday, with posts, an author page and a feed
@@ -28,7 +28,7 @@ starters:
     stacks: [github-pages, jekyll4]
     check: [--twins]
     showcase: {style: pill}
-    qa: ["", authors/alex/, notes/2026/10/20/hello-blog/]
+    qa: ["", authors/alex/, notes/2026/10/20/hello-blog/, archive/]
   - name: landing
     repo: modootoday/jekyll-theme-modootoday-landing-starter
     description: A product landing page starter for jekyll-theme-modootoday, with pricing and a legal page
@@ -36,4 +36,4 @@ starters:
     stacks: [github-pages, jekyll4]
     check: [--twins]
     showcase: {style: bar}
-    qa: ["", pricing/, privacy/]
+    qa: ["", pricing/, privacy/, download/, thanks/]

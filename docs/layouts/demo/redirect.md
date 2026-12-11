@@ -1,10 +1,9 @@
 ---
-title: Redirect demo
-description: Sends visitors on to the Layouts page without script.
+title: Redirect
+description: Moved to the demo of the docs starter.
 layout: redirect
-redirect_to: /layouts/
+redirect_to: https://modootoday.github.io/jekyll-theme-modootoday-docs-starter/getting-started/
 twin: false
 sitemap: false
-sections: []
 nav_exclude: true
 ---

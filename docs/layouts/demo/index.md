@@ -1,20 +1,9 @@
 ---
-nav_exclude: true
-title: Layout demos
-description: Live sample pages for the page shell layouts, minimal, wide, error, search and redirect, each built with the layout it shows and nothing else.
+title: Page shells
+description: Moved to the Page shells page.
+layout: redirect
+redirect_to: /layouts/shells/
 twin: false
+sitemap: false
+nav_exclude: true
 ---
-# Layout demos
-
-Each page below uses one layout so you can see it as a visitor would. See [Page shells](../shells.md) for how to use them.
-
-- [Minimal](minimal.md)
-- [Wide](wide.md)
-- [Home](home.md)
-- [Error](error.md)
-- [Redirect](redirect.md)
-- [Search](search.md)
-- [Strict CSP](csp.md)
-- [GitHub code colors](code-github.md)
-- [Hero module](orbit.md)
-- [Filter](filter.md)
