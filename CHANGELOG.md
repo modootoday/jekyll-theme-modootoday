@@ -6,6 +6,23 @@ The content rules have their own version header (`md-components v1`) in [RULES.m
 
 ## [Unreleased]
 
+### Fixed
+
+- The Theme update workflow can push its commit
+- Theme update reads the latest release with the repository token
+
+## [1.8.2] - 2026-12-10
+
+Visual: none; no layout, include, Sass or script changed since 1.8.1.
+
+1.8.2 repairs the published starters and their tooling; the theme's own output is unchanged. Each starter's daily Theme update workflow had stopped starting when the Pages workflow gained its release rebuild job, because the call did not grant `actions: write`, so the starters stayed on 1.6.0; the call now grants it and a test checks the grant. The starters' github-pages Gemfile pins nokogiri 1.19.7, outside the advisories of 1.16.7, while the theme's CI keeps the version GitHub Pages runs (adr:modootoday/20261210222333). The Jekyll 4 Gemfile names bigdecimal, which Liquid 4.0.4 needs and Ruby 3.4 no longer ships as a default gem.
+
+### Fixed
+
+- The Jekyll 4 Gemfile names bigdecimal, so sites on Ruby 3.4 load Liquid
+- The Theme update workflow starts again
+- Starter Gemfiles pin nokogiri 1.19.7 (adr:modootoday/20261210222333)
+
 ## [1.8.1] - 2026-11-30
 
 Visual: the mobile header unfocused search button collapses cleanly to a square icon button with a centered magnifying glass; dense horizontal Chart.js figures (`> 8` rows) grow via CSP-strict `data-mt-size` tiers (`md`/`lg`/`xl`) without dropping Y-axis labels; inline `<code>` inside primary `.mt-actions` CTA buttons keeps WCAG AA contrast; all starter demos otherwise remain unchanged.
@@ -578,7 +595,8 @@ Internal development milestones, never released. They are all part of 1.0.0.
 - Example: `sass.silence_deprecations: [import]` for Dart Sass; `llms.txt` per language generated instead of hand-written.
 - Raw `<name>.md` copies in `_site` on GitHub Pages: caused by content files without front matter (rendered by `jekyll-optional-front-matter` and also copied). Front matter is now required and checked.
 
-[Unreleased]: https://github.com/modootoday/jekyll-theme-modootoday/compare/v1.8.1...HEAD
+[Unreleased]: https://github.com/modootoday/jekyll-theme-modootoday/compare/v1.8.2...HEAD
+[1.8.2]: https://github.com/modootoday/jekyll-theme-modootoday/releases/tag/v1.8.2
 [1.8.1]: https://github.com/modootoday/jekyll-theme-modootoday/releases/tag/v1.8.1
 [1.8.0]: https://github.com/modootoday/jekyll-theme-modootoday/releases/tag/v1.8.0
 [1.7.1]: https://github.com/modootoday/jekyll-theme-modootoday/releases/tag/v1.7.1

@@ -11,6 +11,9 @@ module Starters
     STACKS = { "github-pages" => { remote: true }, "jekyll4" => { remote: false } }.freeze
     # Gems the theme's own test suite needs; a site does not.
     DEV_GEMS = %w[minitest rake].freeze
+    # A starter's Gemfile serves local builds only, so it takes a patched nokogiri where the CI bundle keeps the one
+    # GitHub Pages runs (adr:modootoday/20261210222333).
+    STARTER_PINS = { "nokogiri" => "1.19.7" }.freeze
 
     # A released version is a dated CHANGELOG heading: ## [X.Y.Z] - YYYY-MM-DD.
     RELEASED = /^## \[(\d+\.\d+\.\d+)\] - \d{4}-\d{2}-\d{2}$/
@@ -33,9 +36,13 @@ module Starters
     def languages = @languages ||= YAML.safe_load(File.read(File.join(root, "i18n/languages.yml"))).map { |l| l["code"] }
     def gemfile(stack) = File.join(root, "gemfiles", "#{stack}.gemfile")
 
-    # The gem lines of a stack's bundle, minus the theme's own test tools.
+    # The gem lines of a stack's bundle, minus the theme's own test tools, with the starter pins applied.
     def gem_lines(stack)
-      File.readlines(gemfile(stack), chomp: true).grep(/\Agem "/).reject { |l| DEV_GEMS.include?(l[/\Agem "([^"]+)"/, 1]) }
+      File.readlines(gemfile(stack), chomp: true).grep(/\Agem "/).filter_map do |l|
+        gem = l[/\Agem "([^"]+)"/, 1]
+        next if DEV_GEMS.include?(gem)
+        STARTER_PINS.key?(gem) ? l.sub(/\Agem "#{gem}", "[^"]*"/, %(gem "#{gem}", "#{STARTER_PINS[gem]}")) : l
+      end
     end
   end
 end

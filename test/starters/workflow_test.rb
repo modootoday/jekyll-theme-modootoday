@@ -30,9 +30,33 @@ class StarterWorkflowTest < Minitest::Test
     assert_equal "./.github/workflows/pages.yml", update.dig("jobs", "pages", "uses")
     assert_includes wf.fetch("theme-update.yml"), "https://api.github.com/repos/#{THEME.repo}/releases/latest"
     refute_match(/secrets\./, wf.fetch("theme-update.yml"), "no token beyond GITHUB_TOKEN")
+    compare = update.dig("jobs", "update", "steps").find { |s| s["id"] == "release" }
+    assert_equal "${{ github.token }}", compare.dig("env", "GH_TOKEN"), "the anonymous API limit is shared per runner IP"
+    assert_includes compare["run"], 'Authorization: Bearer $GH_TOKEN'
     pages = YAML.safe_load(wf.fetch("pages.yml"))
     assert_equal "string", pages.dig(true, "workflow_call", "inputs", "ref", "type"), "the updater calls Pages with its commit"
     assert_equal ["pages.yml"], rendered("jekyll4").keys, "the gem stack is not published"
+  end
+
+  # actions/checkout keys the push credentials to the checkout's .git path, so the push runs where the starter was checked out.
+  def test_the_updater_pushes_from_the_starter_checkout_path
+    steps = YAML.safe_load(rendered("github-pages").fetch("theme-update.yml")).dig("jobs", "update", "steps")
+    own = steps.find { |s| s["uses"].to_s.start_with?("actions/checkout@") && !s.dig("with", "repository") }
+    push = steps.find { |s| s["run"].to_s.include?("git push") }
+    assert_equal own.dig("with", "path"), push["working-directory"]
+    assert_match(/^\s*mv theme\/\S+ #{own.dig("with", "path")}$/, steps.find { |s| s["name"] == "Render with the new release" }["run"])
+  end
+
+  # GitHub refuses to start a caller that grants less than any job of the called workflow asks for, skipped or not.
+  def test_the_updater_grants_every_permission_the_pages_jobs_ask_for
+    wf = rendered("github-pages")
+    granted = YAML.safe_load(wf.fetch("theme-update.yml")).dig("jobs", "pages", "permissions")
+    pages = YAML.safe_load(wf.fetch("pages.yml"))
+    pages["jobs"].each do |name, job|
+      (job["permissions"] || pages["permissions"]).each do |scope, level|
+        assert_includes(level == "read" ? %w[read write] : ["write"], granted[scope], "pages.yml job #{name} asks for #{scope}: #{level}")
+      end
+    end
   end
 
   def test_a_published_release_rebuilds_the_default_branch

@@ -42,8 +42,12 @@ class StarterRenderTest < Minitest::Test
       %w[github-pages jekyll4].each do |stack|
         gems = read(d, stack, "Gemfile").lines(chomp: true).grep(/\Agem /)
         want = File.readlines(File.join(ROOT, "gemfiles/#{stack}.gemfile"), chomp: true).grep(/\Agem /).reject { |l| l.match?(/"(minitest|rake)"/) }
+        want = want.map { |l| l.sub(/\Agem "nokogiri", "[^"]*"/, %(gem "nokogiri", "#{Starters::Theme::STARTER_PINS['nokogiri']}")) }
         assert_equal [%(gem "jekyll-theme-modootoday", "#{THEME.version}"), *want], gems, stack
       end
+      # adr:modootoday/20261210222333: the starters take a patched nokogiri, the CI bundle keeps the Pages one.
+      assert_includes read(d, "github-pages", "Gemfile"), %(gem "nokogiri", "1.19.7")
+      assert_includes File.read(File.join(ROOT, "gemfiles/github-pages.gemfile")), %(gem "nokogiri", "1.16.7")
     end
   end
 
