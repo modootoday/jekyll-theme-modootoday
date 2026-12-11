@@ -1,21 +1,15 @@
 ---
 lang: ja
 permalink: /ja/layouts/marketing/feature/
-source_rev: sha256:175b356cdf9b
+source_rev: sha256:b3019e0675da
 nav_order: 1
 title: 機能のデモ
-layout: feature
-description: Markdown で書いて、速いサイトとして公開します。ページは GitHub でも読みやすく、軽く読み込まれ、JavaScript なしでも動き、チェッカーも付いてきます。
-twin: false
-edit: false
-sections: []
-actions: [{label: インストール, url: /ja/guides/install/}]
-features:
-  - {title: ビルド手順なし, text: 従来の GitHub Pages で動きます。}
-  - {title: アクセシブル, text: キーボード、スクリーンリーダー、印刷に対応。}
-  - {title: 軽量, text: ページの種類ごとにスタイルシート1つ。}
-cta: {label: はじめる, url: /ja/guides/first-page/}
+description: 機能のレイアウトで作った SaaS 用スターターの機能ページです。アクション付きのヘッダー、機能を並べたグリッド、本文、最後の行動喚起のボタンを表示します。
+layout: layout-reference
+twin: true
 ---
-すべての機能が JavaScript なしで動きます。
+# 機能のデモ
 
-![チャートのダッシュボードを表示する3台のスマートフォン](../../assets/images/projects/app.webp)
+ライブデモは SaaS 用スターターの機能ページです。`layout: feature` のページはヘッダーにタイトル、説明、`actions` を置き、`features:` の項目ごとにカードを 1 枚表示して、本文と最後の `cta` を続けます。
+
+`feature` のレイアウトとほかのレイアウトの front matter は[マーケティングページ](index.ja.md)にあります。

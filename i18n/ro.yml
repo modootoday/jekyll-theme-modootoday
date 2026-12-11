@@ -147,7 +147,7 @@ showcase:
   docs_short: "Docs"
   use: "Folosește acest șablon"
   dismiss: "Ascunde pentru această vizită"
-  starters: {docs: "Șablon de documentație", blog: "Șablon de blog", landing: "Șablon de pagină de prezentare"}
+  starters: {docs: "Șablon de documentație", blog: "Șablon de blog", landing: "Șablon de pagină de prezentare", saas: "Șablon SaaS", help-center: "Șablon de centru de ajutor"}
 pwa:
   offline_title: "Sunteți offline"
   offline_text: "Această pagină nu este salvată pe acest dispozitiv. Verificați conexiunea și încercați din nou."

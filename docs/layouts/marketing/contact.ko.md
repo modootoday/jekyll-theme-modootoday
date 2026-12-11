@@ -1,17 +1,15 @@
 ---
 lang: ko
 permalink: /ko/layouts/marketing/contact/
-source_rev: sha256:769b5a2589b7
+source_rev: sha256:dfff6ab61acf
 nav_order: 6
 title: 문의 데모
-layout: contact
-description: 테마에 대해 궁금한 점이 있으면 알려 주세요. 이메일, GitHub 이슈, 아래 양식 중 편한 방법으로 보내 주시면 보통 영업일 이틀 안에 답장 드립니다.
-twin: false
-edit: false
-sections: []
-contacts:
-  - {label: 이메일, value: hello@example.com, url: "mailto:hello@example.com"}
-  - {label: 이슈, value: GitHub, url: "https://github.com/modootoday/jekyll-theme-modootoday/issues"}
-form: {action: "https://forms.example.com/demo"}
+description: 문의 레이아웃으로 만든 SaaS 시작 사이트의 문의 페이지입니다. 팀에 연락하는 방법과 지정한 주소로 보내는 양식을 함께 보여 줍니다.
+layout: layout-reference
+twin: true
 ---
-보통 영업일 기준 이틀 안에 답장합니다. 이 데모 폼은 아무 곳에도 전송되지 않습니다.
+# 문의 데모
+
+라이브 데모는 SaaS 시작 사이트의 문의 페이지입니다. `layout: contact` 페이지는 `contacts:` 항목마다 이름과 링크를 나열하고, 그 아래에 직접 고른 서비스인 `form.action`으로 보내는 양식을 보여 줍니다.
+
+`contact` 레이아웃과 다른 레이아웃의 front matter는 [마케팅 페이지](index.ko.md)에 있습니다.

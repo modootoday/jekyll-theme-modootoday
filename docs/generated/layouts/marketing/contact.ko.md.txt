@@ -1,0 +1,7 @@
+---
+layout: twin
+twin_of: contact.ko.md
+lang: ko
+path: layouts/marketing/contact.ko.md.txt
+permalink: /ko/layouts/marketing/contact/index.md
+---

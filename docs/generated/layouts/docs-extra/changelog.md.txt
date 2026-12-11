@@ -1,0 +1,6 @@
+---
+layout: twin
+twin_of: changelog.md
+path: layouts/docs-extra/changelog.md.txt
+permalink: /layouts/docs-extra/changelog/index.md
+---

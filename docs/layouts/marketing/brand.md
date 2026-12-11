@@ -1,16 +1,12 @@
 ---
 nav_order: 4
 title: Brand demo
-layout: brand
-description: Colors and files for writing about the theme, with the color values to copy and the logo files to download in each format we provide.
-twin: false
-edit: false
-sections: []
-colors:
-  - {name: Ink, hex: "#18181b"}
-  - {name: Paper, hex: "#ffffff"}
-  - {name: Blue, hex: "#2563eb"}
-assets:
-  - {label: Logo, url: /assets/images/demo/logo.svg, format: SVG}
+description: "The SaaS starter's brand page, built with the brand layout: the colors with their values to copy and the logo files to download."
+layout: layout-reference
+twin: true
 ---
-Keep space around the logo and do not change its colors.
+# Brand demo
+
+The live demo is the brand page of the SaaS starter, a `layout: brand` page with one swatch per entry of `colors:`, its name and hex value, and one download per entry of `assets:` with its format.
+
+[Marketing pages](index.md) lists the front matter of the `brand` layout and of the other marketing pages.

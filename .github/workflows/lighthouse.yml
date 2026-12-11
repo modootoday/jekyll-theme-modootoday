@@ -56,7 +56,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        starter: [docs, blog, landing]
+        starter: [docs, blog, landing, saas, help-center]
     env:
       BUNDLE_GEMFILE: ${{ github.workspace }}/gemfiles/github-pages.gemfile
       RUNS: "3"

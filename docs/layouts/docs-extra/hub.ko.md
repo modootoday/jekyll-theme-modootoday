@@ -1,17 +1,15 @@
 ---
 lang: ko
 permalink: /ko/layouts/docs-extra/hub/
-source_rev: sha256:0f13cee4ae06
+source_rev: sha256:1db1bc700378
 nav_order: 5
-title: "허브 데모"
-layout: hub
-description: 여기서 시작해 길을 고르세요. 아래 카드마다 가이드, 레이아웃, 레시피 같은 문서의 한 부분이 열리며, 무엇이 들어 있는지 한 줄로 알려 줍니다.
-twin: false
-edit: false
-sections: []
-cards:
-  - {title: "가이드", text: "테마를 차근차근 배웁니다.", url: /ko/guides/}
-  - {title: "레이아웃", text: "모든 페이지 유형과 프런트 매터입니다.", url: /ko/layouts/}
-  - {title: "레시피", text: "한 가지 작업에 대한 짧은 답입니다.", url: /ko/recipes/}
+title: 허브 데모
+description: 허브 레이아웃으로 만든 도움말 센터 시작 사이트의 첫 페이지입니다. 주제마다 카드를 하나씩 두고 무엇이 있는지 한 줄로 알려 줍니다.
+layout: layout-reference
+twin: true
 ---
-카드마다 한 섹션으로 이어집니다.
+# 허브 데모
+
+라이브 데모는 도움말 센터 시작 사이트의 첫 페이지입니다. `layout: hub` 페이지는 본문 앞에 `cards:` 항목마다 제목, 짧은 설명, 링크가 있는 카드를 하나씩 보여 줍니다.
+
+`hub` 레이아웃과 다른 레이아웃의 front matter는 [문서 확장](index.ko.md)에 있습니다.

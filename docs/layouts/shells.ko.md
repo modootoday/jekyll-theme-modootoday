@@ -1,7 +1,7 @@
 ---
 lang: ko
 permalink: /ko/layouts/shells/
-source_rev: sha256:704f478f641f
+source_rev: sha256:0d88b83644b6
 nav_order: 10
 title: 페이지 셸
 description: 홈, 오류, 리디렉션, 검색처럼 페이지 종류마다 쓰는 셸과, 각 레이아웃이 필요한 페이지에서만 따로 불러오는 선택 스타일시트를 설명합니다.
@@ -13,7 +13,7 @@ description: 홈, 오류, 리디렉션, 검색처럼 페이지 종류마다 쓰�
 | 레이아웃 | 용도 | 데모 |
 |---|---|---|
 | `minimal` | 단독 공지, 로그인 안내, 링크 모음. 헤더·페이지 정보·페이지 이동이 없습니다. | [미니멀](https://modootoday.github.io/jekyll-theme-modootoday-landing-starter/thanks/ "new-window") |
-| `wide` | 카드 그리드, 넓은 표, 갤러리. 헤더와 푸터는 있고 읽기 폭 제한이 없습니다. | [와이드](demo/wide.ko.md) |
+| `wide` | 카드 그리드, 넓은 표, 갤러리. 헤더와 푸터는 있고 읽기 폭 제한이 없습니다. | [와이드](https://modootoday.github.io/jekyll-theme-modootoday-saas-starter/ "new-window") |
 | `home` | 랜딩 페이지. front matter의 히어로 다음에 본문이 오고, 히어로가 없으면 최근 글 목록이 이어집니다. 히어로 제목도 본문의 `# ` 제목도 없으면 페이지 제목(없으면 사이트 제목)이 `h1`이 됩니다. WebSite 구조화 데이터를 추가합니다. | [홈](https://modootoday.github.io/jekyll-theme-modootoday-landing-starter/ "new-window") |
 | `page` | Jekyll, minima, `jekyll new`가 일반 페이지에 쓰는 이름입니다. 이름만 다른 `doc` 레이아웃입니다. 다른 `doc` 페이지처럼, 본문에 `# ` 제목이 없으면 minima처럼 `title:`을 `h1`로 표시합니다. | 없음 |
 | `error` | 제목과 설명이 번역된 404, 410, 500 페이지. | [오류](https://modootoday.github.io/jekyll-theme-modootoday-docs-starter/404.html "new-window") |

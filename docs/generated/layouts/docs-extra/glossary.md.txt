@@ -1,0 +1,6 @@
+---
+layout: twin
+twin_of: glossary.md
+path: layouts/docs-extra/glossary.md.txt
+permalink: /layouts/docs-extra/glossary/index.md
+---

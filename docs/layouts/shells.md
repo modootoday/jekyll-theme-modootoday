@@ -11,7 +11,7 @@ Set `layout:` in a page's front matter. The page shells below load an extra styl
 | Layout | Use it for | Demo |
 |---|---|---|
 | `minimal` | Standalone notices, sign-in notes, link pages. No header, page meta or pagination. | [Minimal](https://modootoday.github.io/jekyll-theme-modootoday-landing-starter/thanks/ "new-window") |
-| `wide` | Card grids, wide tables and galleries. Full header and footer, no reading-width cap. | [Wide](demo/wide.md) |
+| `wide` | Card grids, wide tables and galleries. Full header and footer, no reading-width cap. | [Wide](https://modootoday.github.io/jekyll-theme-modootoday-saas-starter/ "new-window") |
 | `home` | A landing page: hero from front matter, then the body, then the latest posts when there is no hero. Without a hero title or a `# ` heading in the body, the page title, else the site title, is the `h1`. Adds WebSite structured data. | [Home](https://modootoday.github.io/jekyll-theme-modootoday-landing-starter/ "new-window") |
 | `page` | The name Jekyll, minima and `jekyll new` use for a plain page. It is the `doc` layout under that name. Like every `doc` page, it prints `title:` as the `h1` when the body has no `# ` heading, as minima does. | none |
 | `error` | 404, 410 and 500 pages with localized title and text. | [Error](https://modootoday.github.io/jekyll-theme-modootoday-docs-starter/404.html "new-window") |

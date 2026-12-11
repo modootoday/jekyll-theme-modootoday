@@ -19,6 +19,7 @@ class LayoutTest < Minitest::Test
     "docs/_data/i18n" => "Jekyll data: one interface catalog per language code",
     "_layouts" => "theme layout API: file names are the documented layout: values",
     "_includes/modootoday" => "theme include API: paths are documented include names",
+    "docs/assets/images/layouts" => "adr:modootoday/20261109150907: one preview per moved layout, named by the layout",
   }.freeze
 
   MAX_LINES = 150 # code files under lib/, exe/, script/, assets/js/ and test/ (system audits, helpers)

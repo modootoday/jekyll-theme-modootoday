@@ -1,0 +1,7 @@
+---
+layout: twin
+twin_of: glossary.ko.md
+lang: ko
+path: layouts/docs-extra/glossary.ko.md.txt
+permalink: /ko/layouts/docs-extra/glossary/index.md
+---

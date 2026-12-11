@@ -1,0 +1,7 @@
+---
+layout: twin
+twin_of: changelog.ko.md
+lang: ko
+path: layouts/docs-extra/changelog.ko.md.txt
+permalink: /ko/layouts/docs-extra/changelog/index.md
+---

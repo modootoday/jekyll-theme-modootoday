@@ -147,7 +147,7 @@ showcase:
   docs_short: "Docs"
   use: "Usa questo modello"
   dismiss: "Nascondi per questa visita"
-  starters: {docs: "Modello di documentazione", blog: "Modello di blog", landing: "Modello di landing page"}
+  starters: {docs: "Modello di documentazione", blog: "Modello di blog", landing: "Modello di landing page", saas: "Modello SaaS", help-center: "Modello di centro assistenza"}
 pwa:
   offline_title: "Sei offline"
   offline_text: "Questa pagina non è salvata su questo dispositivo. Controlla la connessione e riprova."

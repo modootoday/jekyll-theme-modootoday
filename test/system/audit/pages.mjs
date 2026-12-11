@@ -36,7 +36,7 @@ async function checkRtl(page, scheme, url, fails) {
 }
 
 export async function checkPage(page, { origin, out, report, fails, lists = {} }, { scheme, lang, p }) {
-  const { header = HEADER_PAGES, anchor = ANCHOR_PAGES, measure = MEASURE_PAGES, code = ["guides/agents/"] } = lists;
+  const { header = HEADER_PAGES, anchor = ANCHOR_PAGES, measure = MEASURE_PAGES, align = ALIGN_PAGES, code = ["guides/agents/"] } = lists;
   const url = origin + lang + p;
   const resp = await page.goto(url, { waitUntil: "networkidle" });
   if (!resp || resp.status() !== 200) { if (lang === "ja/") return; fails.push(`HTTP ${resp && resp.status()} ${url}`); return; }
@@ -62,7 +62,7 @@ export async function checkPage(page, { origin, out, report, fails, lists = {} }
   if (p === "" && (lang === "ko/" || lang === "ja/")) await checkCjkClip(page, scheme, url, fails);
   if (!lang && header.includes(p)) await checkHeaderHeight(page, scheme, url, fails);
   if (!lang && anchor.includes(p)) await checkAnchorOffset(page, scheme, url, fails);
-  if (!lang && ALIGN_PAGES.includes(p)) await checkColumnAlign(page, scheme, url, fails);
+  if (!lang && align.includes(p)) await checkColumnAlign(page, scheme, url, fails);
   if (!lang && measure.includes(p)) await checkMeasure(page, scheme, url, fails);
   if (await page.$(".mt-code-copy")) await checkCodeCopy(page, scheme, url, fails);
   if (REFLOW_PAGES.includes(p)) {

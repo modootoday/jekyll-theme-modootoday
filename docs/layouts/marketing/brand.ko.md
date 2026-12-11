@@ -1,19 +1,15 @@
 ---
 lang: ko
 permalink: /ko/layouts/marketing/brand/
-source_rev: sha256:7ab6254164df
+source_rev: sha256:3ba2b7eceec8
 nav_order: 4
 title: 브랜드 데모
-layout: brand
-description: 테마를 소개할 때 쓰는 색상과 파일입니다. 복사해 쓸 색상 값과, 제공하는 형식마다 내려받을 수 있는 로고 파일을 모았습니다.
-twin: false
-edit: false
-sections: []
-colors:
-  - {name: 잉크, hex: "#18181b"}
-  - {name: 종이, hex: "#ffffff"}
-  - {name: 파랑, hex: "#2563eb"}
-assets:
-  - {label: 로고, url: /assets/images/demo/logo.svg, format: SVG}
+description: 브랜드 레이아웃으로 만든 SaaS 시작 사이트의 브랜드 페이지입니다. 복사할 색상 값과 내려받을 로고 파일을 형식별로 보여 줍니다.
+layout: layout-reference
+twin: true
 ---
-로고 주변에 여백을 두고 색을 바꾸지 마세요.
+# 브랜드 데모
+
+라이브 데모는 SaaS 시작 사이트의 브랜드 페이지입니다. `layout: brand` 페이지는 `colors:` 항목마다 이름과 16진수 값이 붙은 색 견본을, `assets:` 항목마다 형식이 붙은 내려받기 링크를 보여 줍니다.
+
+`brand` 레이아웃과 다른 레이아웃의 front matter는 [마케팅 페이지](index.ko.md)에 있습니다.

@@ -1,14 +1,12 @@
 ---
 nav_order: 5
-title: "Hub demo"
-layout: hub
-description: Start here and pick a path. Each card below opens one part of the docs, the guides, the layouts or the recipes, with a line on what it holds.
-twin: false
-edit: false
-sections: []
-cards:
-  - {title: "Guides", text: "Learn the theme step by step.", url: /guides/}
-  - {title: "Layouts", text: "Every page type and its front matter.", url: /layouts/}
-  - {title: "Recipes", text: "Short answers for one task.", url: /recipes/}
+title: Hub demo
+description: "The help center starter's home page, built with the hub layout: one card per topic, each with a line on what it holds."
+layout: layout-reference
+twin: true
 ---
-Each card opens a section.
+# Hub demo
+
+The live demo is the home page of the help center starter, a `layout: hub` page with one card per item of `cards:`, its title, a short text and its link, before the body.
+
+[Docs extras](index.md) lists the front matter of the `hub` layout and of the other docs extras.

@@ -1,0 +1,7 @@
+---
+layout: twin
+twin_of: brand.ko.md
+lang: ko
+path: layouts/marketing/brand.ko.md.txt
+permalink: /ko/layouts/marketing/brand/index.md
+---

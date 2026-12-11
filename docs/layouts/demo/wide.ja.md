@@ -1,22 +1,12 @@
 ---
 lang: ja
 permalink: /ja/layouts/demo/wide/
-source_rev: sha256:6c61fc6a0312
-nav_exclude: true
-title: ワイドレイアウトのデモ
-layout: wide
+source_rev: sha256:e1d975108b23
+title: Wide
+description: saas スターターのデモに移りました。
+layout: redirect
+redirect_to: https://modootoday.github.io/jekyll-theme-modootoday-saas-starter/
 twin: false
 sitemap: false
-edit: false
-sections: []
-description: サイトのヘッダー、サイドバー、フッターはそのままに、読みやすさのための幅制限だけを外したレイアウトです。広い表やダッシュボード、並べたコードに使います。
+nav_exclude: true
 ---
-# ワイド
-
-このページは `layout: wide` を使います。ヘッダーとフッターはそのままで、カードグリッド、表、ギャラリーのためにコンテナ幅いっぱいを使います。
-
-| レイアウト | ヘッダー | 幅 |
-|---|---|---|
-| minimal | なし | 狭い |
-| wide | あり | コンテナ |
-| home | あり | コンテナ |

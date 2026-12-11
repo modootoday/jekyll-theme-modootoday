@@ -1,15 +1,12 @@
 ---
 nav_order: 4
-title: "Glossary demo"
-layout: glossary
-description: Words used in these docs, each with a short definition and an anchor, so any guide can link straight to the term it relies on.
-twin: false
-edit: false
-sections: []
-terms:
-  - {term: "Layout", text: "A template that wraps page content."}
-  - {term: "Front matter", text: "YAML at the top of a page between two `---` lines."}
-  - {term: "Bundle", text: "An optional stylesheet loaded only by the layouts that need it."}
-  - {term: "Collection", text: "A folder of related documents with its own output settings."}
+title: Glossary demo
+description: "The help center starter's glossary, built with the glossary layout: terms sorted for you, each with a definition and its own anchor."
+layout: layout-reference
+twin: true
 ---
-Terms are sorted for you.
+# Glossary demo
+
+The live demo is the glossary of the help center starter, a `layout: glossary` page that sorts the items of `terms:`, groups them by first letter and gives each term an anchor, so an article can link straight to it. The starter has it in English, Korean and Japanese.
+
+[Docs extras](index.md) lists the front matter of the `glossary` layout and of the other docs extras.

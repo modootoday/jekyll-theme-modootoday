@@ -1,18 +1,12 @@
 ---
 nav_order: 1
 title: Feature demo
-layout: feature
-description: Write in Markdown, publish a fast site. Pages stay readable on GitHub, load little, work without JavaScript and come with a checker.
-twin: false
-edit: false
-sections: []
-actions: [{label: Install, url: /guides/install/}]
-features:
-  - {title: No build step, text: Works on classic GitHub Pages.}
-  - {title: Accessible, text: Keyboard, screen reader and print ready.}
-  - {title: Small, text: One stylesheet per page type.}
-cta: {label: Get started, url: /guides/first-page/}
+description: "The SaaS starter's feature page, built with the feature layout: a header with actions, a grid of features and a closing call to action."
+layout: layout-reference
+twin: true
 ---
-Every feature works without JavaScript.
+# Feature demo
 
-![Three phones showing chart dashboards](../../assets/images/projects/app.webp)
+The live demo is a feature page of the SaaS starter, a `layout: feature` page with its title, description and `actions` in the header, one card per item of `features:`, the body, and a closing `cta`.
+
+[Marketing pages](index.md) lists the front matter of the `feature` layout and of the other marketing pages.

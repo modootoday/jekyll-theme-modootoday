@@ -1,14 +1,12 @@
 ---
 nav_order: 6
 title: Contact demo
-layout: contact
-description: Questions about the theme? Write to us by email, open an issue on GitHub or send the form below; we usually reply within two working days.
-twin: false
-edit: false
-sections: []
-contacts:
-  - {label: Email, value: hello@example.com, url: "mailto:hello@example.com"}
-  - {label: Issues, value: GitHub, url: "https://github.com/modootoday/jekyll-theme-modootoday/issues"}
-form: {action: "https://forms.example.com/demo"}
+description: "The SaaS starter's contact page, built with the contact layout: ways to reach the team and a form that posts to the address you set."
+layout: layout-reference
+twin: true
 ---
-We usually reply within two working days. This demo form goes nowhere.
+# Contact demo
+
+The live demo is the contact page of the SaaS starter, a `layout: contact` page that lists each entry of `contacts:` with its label and link, then a form that posts to `form.action`, a service of your choice.
+
+[Marketing pages](index.md) lists the front matter of the `contact` layout and of the other marketing pages.

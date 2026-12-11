@@ -1,15 +1,12 @@
 ---
 nav_order: 2
-title: "Changelog demo"
-layout: changelog
-feed: /layouts/docs-extra/changelog.xml
-releases_feed: https://github.com/modootoday/jekyll-theme-modootoday/releases.atom
-description: What changed in each release, newest first, with the additions, changes and fixes listed separately for every version and its date.
-twin: false
-edit: false
-sections: []
-releases:
-  - {version: 1.3.0, date: 2026-10-30, added: ["`docs-extra` layouts"], fixed: ["Glossary letters skip empty groups", "Course totals ignore missing minutes"]}
-  - {version: 1.2.1, date: 2026-09-01, changed: ["Checks pages against the layout contracts."]}
+title: Changelog demo
+description: "The SaaS starter's changelog, built with the changelog layout: each release with its date and its additions, changes and fixes."
+layout: layout-reference
+twin: true
 ---
-Releases follow semantic versioning.
+# Changelog demo
+
+The live demo is the changelog of the SaaS starter, a `layout: changelog` page with one entry per item of `releases:`, newest first, its version and date and the lists of what was added, changed and fixed. Its `feed:` names the Atom feed the starter publishes.
+
+[Docs extras](index.md) lists the front matter of the `changelog` layout and of the other docs extras.

@@ -1,7 +1,7 @@
 // Column alignment and measure: the page meta line and the pager start where the text column (.mt-doc-main) starts, with and
 // without the doc sidebar, at 1024 and 1440px (the inline start edge: left in LTR, right in RTL).
 export const ALIGN_WIDTHS = [1024, 1440];
-export const ALIGN_PAGES = ["guides/configuration/", "components/kitchen-sink/", "layouts/demo/wide/"];
+export const ALIGN_PAGES = ["guides/configuration/", "components/kitchen-sink/"];
 export function columnOffsets() {
   const main = document.querySelector(".mt-doc-main");
   if (!main) {

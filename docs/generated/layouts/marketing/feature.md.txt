@@ -1,0 +1,6 @@
+---
+layout: twin
+twin_of: feature.md
+path: layouts/marketing/feature.md.txt
+permalink: /layouts/marketing/feature/index.md
+---
