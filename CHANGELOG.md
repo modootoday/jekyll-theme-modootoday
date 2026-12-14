@@ -18,6 +18,7 @@ The content rules have their own version header (`md-components v1`) in [RULES.m
 ### Fixed
 
 - The starter Theme update workflow no longer fails on a release, which changed the Pages workflow it may not write
+- An episode's kicker reads Season 1, not Season [n] 1
 
 ## [1.9.0] - 2026-12-11
 
