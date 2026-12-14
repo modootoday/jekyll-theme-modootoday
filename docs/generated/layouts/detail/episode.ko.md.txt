@@ -1,0 +1,7 @@
+---
+layout: twin
+twin_of: episode.ko.md
+lang: ko
+path: layouts/detail/episode.ko.md.txt
+permalink: /ko/layouts/detail/episode/index.md
+---

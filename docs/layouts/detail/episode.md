@@ -1,15 +1,12 @@
 ---
 nav_order: 5
-image: {path: /assets/images/episodes/mic.webp, alt: "A studio microphone in soft light", width: 512, height: 512}
 title: Episode demo
-layout: episode
-description: Why the theme ships without a JavaScript framework, and what that choice means for page weight and accessibility, in one podcast episode.
-twin: false
-edit: false
-sections: []
-date: 2026-10-10
-season: 1
-episode: 3
-duration: 42
+description: "The podcast starter's episode page, built with the episode layout: season and episode number, the length, an audio player and the show notes."
+layout: layout-reference
+twin: true
 ---
-In this episode we talk about page weight and accessibility.
+# Episode demo
+
+The live demo is an episode page of the podcast starter, a `layout: episode` page with `season`, `episode` and `duration` above the title, a player for the `audio` file (and a `transcript` link when there is one), then the show notes. Search engines read it as a schema.org PodcastEpisode.
+
+[Detail pages](index.md) lists the front matter of the `episode` layout and of the other detail pages.

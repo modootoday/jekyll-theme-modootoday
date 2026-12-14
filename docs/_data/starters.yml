@@ -5,8 +5,11 @@ layouts/blog-news/blog: {starter: blog, url: "https://modootoday.github.io/jekyl
 layouts/blog-news/news: {starter: newsroom, url: "https://modootoday.github.io/jekyll-theme-modootoday-newsroom-starter/", preview: /assets/images/layouts/news.webp}
 layouts/blog-news/post: {starter: blog, url: "https://modootoday.github.io/jekyll-theme-modootoday-blog-starter/notes/2026/10/20/hello-blog/", preview: /assets/images/layouts/post.webp}
 layouts/detail/case-study: {starter: saas, url: "https://modootoday.github.io/jekyll-theme-modootoday-saas-starter/customers/northwind/", preview: /assets/images/layouts/case-study.webp}
+layouts/detail/episode: {starter: podcast, url: "https://modootoday.github.io/jekyll-theme-modootoday-podcast-starter/episodes/3/", preview: /assets/images/layouts/episode.webp}
+layouts/detail/event: {starter: conference, url: "https://modootoday.github.io/jekyll-theme-modootoday-conference-starter/sessions/opening-talk/", preview: /assets/images/layouts/event.webp}
 layouts/detail/job: {starter: company, url: "https://modootoday.github.io/jekyll-theme-modootoday-company-starter/careers/technical-writer/", preview: /assets/images/layouts/job.webp}
 layouts/detail/project: {starter: portfolio, url: "https://modootoday.github.io/jekyll-theme-modootoday-portfolio-starter/work/harbor-app/", preview: /assets/images/layouts/project.webp}
+layouts/directory/events: {starter: conference, url: "https://modootoday.github.io/jekyll-theme-modootoday-conference-starter/schedule/", preview: /assets/images/layouts/events.webp}
 layouts/directory/integrations: {starter: docs, url: "https://modootoday.github.io/jekyll-theme-modootoday-docs-starter/plugins/", preview: /assets/images/layouts/integrations.webp}
 layouts/directory/jobs: {starter: company, url: "https://modootoday.github.io/jekyll-theme-modootoday-company-starter/careers/", preview: /assets/images/layouts/jobs.webp}
 layouts/directory/portfolio: {starter: portfolio, url: "https://modootoday.github.io/jekyll-theme-modootoday-portfolio-starter/work/", preview: /assets/images/layouts/portfolio.webp}

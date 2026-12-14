@@ -1,0 +1,6 @@
+---
+layout: twin
+twin_of: episode.md
+path: layouts/detail/episode.md.txt
+permalink: /layouts/detail/episode/index.md
+---

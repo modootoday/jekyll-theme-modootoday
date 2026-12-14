@@ -36,7 +36,7 @@
         - {title: 프로젝트 데모, url: /ko/layouts/detail/project/}
         - {title: 사례 연구 데모, url: /ko/layouts/detail/case-study/}
         - {title: 채용 공고 데모, url: /ko/layouts/detail/job/}
-        - {title: 행사 데모, url: /ko/layouts/detail/event/}
+        - {title: 행사 상세 데모, url: /ko/layouts/detail/event/}
         - {title: 에피소드 데모, url: /ko/layouts/detail/episode/}
     - title: 마케팅 페이지
       url: /ko/layouts/marketing/
