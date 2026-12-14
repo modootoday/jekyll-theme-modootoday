@@ -43,7 +43,29 @@ module Modootoday
       out.join
     end
 
-    def strip_code(t) = strip_fences(t).gsub(/(`+)(?!`).+?(?<!`)\1(?!`)/) { "``" }
+    def strip_code(t) = strip_fences(t).each_line.map { |l| strip_spans(l) }.join
+
+    # A backtick run opens a code span closed by the next run of the same length on its line (CommonMark). One pass over
+    # the runs, so a long line of unmatched backticks stays linear where a backtracking regex was quadratic.
+    def strip_spans(line)
+      runs = line.to_enum(:scan, /`+/).map { [$~.begin(0), $~.end(0)] }
+      return line if runs.size < 2
+      by_len = Hash.new { |h, k| h[k] = [] }
+      runs.each_with_index { |(a, b), i| by_len[b - a] << i }
+      out = +""
+      pos = i = 0
+      while i < runs.size
+        q = by_len[runs[i][1] - runs[i][0]]
+        q.shift while q.any? && q.first <= i
+        if (j = q.first)
+          out << line[pos...runs[i][0]] << "``"
+          pos, i = runs[j][1], j + 1
+        else
+          i += 1
+        end
+      end
+      out << line[pos..]
+    end
     def strip_comments(t) = t.gsub(/<!--.*?-->/m) { |m| "\n" * m.count("\n") }
   end
 end

@@ -10,6 +10,10 @@ The content rules have their own version header (`md-components v1`) in [RULES.m
 
 - Four more demos move into the new portfolio starter (adr:modootoday/20261214184105)
 
+### Changed
+
+- Code spans are found in one pass over a line's backtick runs
+
 ### Fixed
 
 - The starter Theme update workflow no longer fails on a release, which changed the Pages workflow it may not write
