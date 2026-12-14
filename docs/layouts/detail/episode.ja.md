@@ -1,18 +1,15 @@
 ---
 lang: ja
 permalink: /ja/layouts/detail/episode/
-source_rev: sha256:476a8bc4c897
+source_rev: sha256:9075a49345ad
 nav_order: 5
-image: {path: /assets/images/episodes/mic.webp, alt: "柔らかな光の中のスタジオマイク", width: 512, height: 512}
 title: エピソードのデモ
-layout: episode
-description: このテーマが JavaScript フレームワークなしで提供される理由と、その選択がページの重さとアクセシビリティに何をもたらすかを、1 回のエピソードで話します。
-twin: false
-edit: false
-sections: []
-date: 2026-10-10
-season: 1
-episode: 3
-duration: 42
+description: エピソードのレイアウトで作ったポッドキャスト用スターターのエピソードページです。シーズンと回、長さ、音声のプレーヤー、番組のノートを順に表示します。
+layout: layout-reference
+twin: true
 ---
-今回はページの重さとアクセシビリティについて話します。
+# エピソードのデモ
+
+ライブデモはポッドキャスト用スターターのエピソードページです。`layout: episode` のページはタイトルの上に `season`、`episode`、`duration` を置き、`audio` ファイルのプレーヤー（あれば `transcript` のリンクも）と番組ノートを表示します。検索エンジンはこのページを schema.org の PodcastEpisode として読みます。
+
+`episode` のレイアウトとほかのレイアウトの front matter は[詳細ページ](index.ja.md)にあります。

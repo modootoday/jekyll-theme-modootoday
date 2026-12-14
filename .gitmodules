@@ -28,3 +28,9 @@
 [submodule "example/newsroom"]
 	path = example/newsroom
 	url = https://github.com/modootoday/jekyll-theme-modootoday-newsroom-starter.git
+[submodule "example/conference"]
+	path = example/conference
+	url = https://github.com/modootoday/jekyll-theme-modootoday-conference-starter.git
+[submodule "example/podcast"]
+	path = example/podcast
+	url = https://github.com/modootoday/jekyll-theme-modootoday-podcast-starter.git

@@ -1,21 +1,15 @@
 ---
 lang: ko
 permalink: /ko/layouts/directory/events/
-source_rev: sha256:080b79474981
+source_rev: sha256:a653733f6cec
 nav_order: 4
-title: "행사 데모"
-layout: events
-sitemap: false
-edit: false
-sections: []
-items:
-  - {"title": "테마 밋업", "image": "/assets/images/events/stage.webp", "width": 800, "height": 600, "alt": "", "date": "2026-11-20 19:00", "end": "2026-11-20 21:00", "location": "서울", "text": "발표와 사례 공유.", "url": "#"}
-  - {"title": "문서 스프린트", "image": "/assets/images/events/workshop.webp", "width": 800, "height": 600, "alt": "", "date": "2026-12-05 10:00", "end": "2026-12-05 17:00", "location": "온라인", "online": true, "url": "#"}
-description: 다가오는 행사를 날짜 타일, 장소나 온라인 링크와 함께 카드로 보여 주고, 서버 없이 동작하는 캘린더 추가 파일을 붙인 목록입니다.
-twin: false
+title: 행사 데모
+description: 행사 목록 레이아웃으로 만든 콘퍼런스 시작 사이트의 일정입니다. 날짜 타일, 장소나 온라인 링크, 캘린더에 추가하는 파일이 있는 세션을 보여 줍니다.
+layout: layout-reference
+twin: true
 ---
 # 행사 데모
 
-이 페이지는 `layout: events`를 씁니다. 각 행사는 .ics 파일을 제공하고 schema.org Event가 됩니다.
+라이브 데모는 콘퍼런스 시작 사이트의 일정입니다. `layout: events` 페이지는 `items:` 항목마다 제목, 그림, `date`, `end`, `location` 또는 `online`, 글이 있는 카드를 하나씩 보여 줍니다. 카드마다 서버 없이 만든 .ics 캘린더 파일을 주고, schema.org Event가 됩니다.
 
-[디렉터리 레이아웃으로 돌아가기](index.ko.md)
+`events` 레이아웃과 다른 레이아웃의 front matter는 [디렉터리 레이아웃](index.ko.md)에 있습니다.

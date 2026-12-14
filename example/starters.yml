@@ -93,3 +93,19 @@ starters:
     check: [--twins]
     showcase: {style: bar}
     qa: ["", city/, energy/2026/12/08/winter-heating-bills/, authors/mina/]
+  - name: conference
+    repo: modootoday/jekyll-theme-modootoday-conference-starter
+    description: A conference site starter for jekyll-theme-modootoday, with a schedule, session pages and a venue page
+    languages: [en]
+    stacks: [github-pages, jekyll4]
+    check: [--twins]
+    showcase: {style: bar}
+    qa: ["", schedule/, sessions/opening-talk/, venue/]
+  - name: podcast
+    repo: modootoday/jekyll-theme-modootoday-podcast-starter
+    description: A podcast site starter for jekyll-theme-modootoday, with episode pages, show notes, audio and a subscribe page
+    languages: [en]
+    stacks: [github-pages, jekyll4]
+    check: [--twins]
+    showcase: {style: pill}
+    qa: ["", episodes/, episodes/3/, subscribe/]

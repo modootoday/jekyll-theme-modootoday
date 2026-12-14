@@ -49,6 +49,8 @@ export const STARTERS = {
   oss: { header: ["releases/"] },
   course: { header: ["course/"] },
   newsroom: { header: ["city/"] },
+  conference: { header: ["schedule/"], measure: ["schedule/"] },
+  podcast: { header: ["episodes/"], measure: ["episodes/3/"] },
 };
 export const JOBS = Math.max(1, +process.env.QA_JOBS || 4); // pages checked concurrently per colour scheme
 export const langsOf = (site) => ["", "ko/", "ja/"].filter((l) => fs.existsSync(path.join(site, l, "index.html")));

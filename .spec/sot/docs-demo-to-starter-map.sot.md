@@ -43,8 +43,8 @@ Where each demo page of the docs site goes when its starter is published, what t
 | `layouts/detail/project.md` | project | portfolio | `/work/harbor-app/` | 4 | ref |
 | `layouts/detail/case-study.md` | case-study | saas | `/customers/northwind/` | 3 | ref |
 | `layouts/detail/job.md` | job | company | `/careers/technical-writer/` | 5 | ref |
-| `layouts/detail/event.md` | event | conference | `/sessions/<id>/` | 6 | ref |
-| `layouts/detail/episode.md` | episode | podcast | `/episodes/<n>/` | 6 | ref |
+| `layouts/detail/event.md` | event | conference | `/sessions/opening-talk/` | 6 | ref |
+| `layouts/detail/episode.md` | episode | podcast | `/episodes/3/` | 6 | ref |
 | `layouts/marketing/feature.md` | feature | saas | `/features/analytics/` | 3 | ref |
 | `layouts/marketing/pricing.md` | pricing | landing | `/pricing/` | 1 | ref |
 | `layouts/marketing/download.md` | download | landing | `/download/` | 2 | ref |
@@ -97,7 +97,7 @@ The six group index pages (`layouts/<group>/index.md`) and `layouts/shells.md` a
 | 3 | saas, help-center | none ([[adr:modootoday/20261211112443]]) | 8 layout rows and 2 shell rows | done |
 | 4 | portfolio | none ([[adr:modootoday/20261214184105]]) | 4 layout rows | done |
 | 5 | company, oss, course, newsroom | none ([[adr:modootoday/20261214213631]]) | 8 layout rows | done |
-| 6 | conference, podcast | the `stage` preset, schedule and audio | 3 layout rows | |
+| 6 | conference, podcast | none ([[adr:modootoday/20261214230412]]) | 3 layout rows | done |
 | 7 | landing | the `product` preset's scene layer | 1 shell row | |
 | 8 | marketplace | the marketplace data shape | 1 feature row | |
 
