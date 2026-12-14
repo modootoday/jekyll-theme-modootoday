@@ -1,20 +1,15 @@
 ---
 lang: ja
 permalink: /ja/layouts/blog-news/news/
-layout: news
-source_rev: sha256:31a43ac00ed6
+source_rev: sha256:d0facc12ac90
 nav_order: 3
-nav_title: "ニュースデモ"
-twin: false
-sitemap: false
-search: false
-noindex: true
-title: "ニューストップ"
-description: トップ記事、サブ記事、新着一覧、カテゴリーごとのセクションがあるニュースのトップページです。今日いちばん大事なニュースから順番に読んでいけます。
-edit: false
-sections: []
-news_sections: [releases, guides]
+title: ニュースデモ
+description: ニュースのレイアウトで作ったニュースサイト用スターターのトップページです。トップ記事、サブ記事、最新の一覧、カテゴリーごとのセクションを順に表示します。
+layout: layout-reference
+twin: true
 ---
-# ニュースルーム
+# ニュースデモ
 
-modoo.today テーマ プロジェクトの最新リリースとガイドです。
+ライブデモはニュースサイト用スターターのトップページです。`layout: news` のページは本文を題字として使い、トップ記事、サブ記事、最新の一覧、`news_sections` のカテゴリーごとのセクションを表示します。`category:` のあるページは、スターターのセクションページのように 1 つのセクションだけを表示します。
+
+`news` のレイアウトとほかのレイアウトの front matter は[ブログとニュース](index.ja.md)にあります。

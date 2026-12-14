@@ -1,19 +1,12 @@
 ---
 nav_order: 5
-title: "Sponsors demo"
-layout: sponsors
-twin: false
-sitemap: false
-edit: false
-sections: []
-items:
-  - {"name": "Northpine", "tier": "Gold", "url": "#", "image": "/assets/images/logos/northwind.svg", "width": 96, "height": 96, "alt": ""}
-  - {"name": "Lumen", "tier": "Gold", "url": "#", "image": "/assets/images/logos/lumen.svg", "width": 96, "height": 96, "alt": ""}
-  - {"name": "Quill", "tier": "Silver", "url": "#", "image": "/assets/images/logos/quill.svg", "width": 96, "height": 96, "alt": ""}
-description: Sponsor logos grouped by tier, each with its name and a link, and a tier filter that shows only the sponsors of the tier you pick.
+title: Sponsors demo
+description: "The open source starter's sponsors page, built with the sponsors layout: logos grouped by tier, each with a name and a link, and a tier filter."
+layout: layout-reference
+twin: true
 ---
 # Sponsors demo
 
-This page uses `layout: sponsors`. Pick a tier to show only those sponsors.
+The live demo is the sponsors page of the open source starter, a `layout: sponsors` page with one logo per item of `items:` (name, tier, link) and a button per `tier` that shows only the sponsors of that tier.
 
-[Back to directory layouts](index.md)
+[Directory layouts](index.md) lists the front matter of the `sponsors` layout and of the other directory pages.

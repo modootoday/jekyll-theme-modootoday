@@ -1,36 +1,12 @@
 ---
 nav_order: 4
-image: {path: /assets/images/news/tech.webp, alt: "A laptop surrounded by floating charts and spheres", width: 1024, height: 576}
-nav_title: "News article demo"
-layout: news-article
-twin: false
-sitemap: false
-search: false
-noindex: true
-title: "News article"
-description: A news article with a deck under the headline, a live badge, a correction note and its sources, the way a newsroom publishes a developing story.
-edit: false
-sidebar: false
-date: "2026-10-29 14:30:00 +0900"
-author: modootoday
-categories: [releases]
-tags: [release, components]
-deck: "The update fixes keyboard focus in the sidebar and adds a localized hint to links that open a new window."
-live: true
-correction: "An earlier version of this article gave the wrong release date. It was corrected on 29 October."
-sources: ["Release checklist", "Accessibility audit, October 2026"]
-credits: "Reporting by the docs team."
+title: News article demo
+description: "The newsroom starter's article, built with the news article layout: a deck under the headline, a live badge, a correction note and the sources of the story."
+layout: layout-reference
+twin: true
 ---
-# Theme update improves keyboard access
+# News article demo
 
-**Seoul, 29 October.** A maintenance release of the modoo.today theme is rolling out today. It changes no settings, so most sites only need to rebuild.
+The live demo is an article of the newsroom starter, a post with `layout: news-article`: the `dateline` and `deck` under the headline, the `live` badge, the `correction` note and the `sources` list, with the byline from `author`.
 
-## What is new
-
-- The sidebar keeps focus visible while you move through long sections.
-- Links that open a new window now say so to screen readers, in 23 languages.
-- Sample links in demo pages no longer navigate away.
-
-## What comes next
-
-The team will publish the full audit in the coming weeks. This article will be updated as the release reaches more sites.
+[Blog and news](index.md) lists the front matter of the `news-article` layout and of the other blog and news pages.

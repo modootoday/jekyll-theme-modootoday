@@ -1,14 +1,12 @@
 ---
 nav_order: 6
-title: "Course demo"
-layout: course
-description: Build and publish a site in an afternoon, in short modules of lessons with the time each one takes, from setup to your first release.
-twin: false
-edit: false
-sections: []
-level: "Beginner"
-modules:
-  - {title: "Set up", lessons: [{title: "Install Ruby", minutes: 15}, {title: "Create a site", minutes: 20}]}
-  - {title: "Publish", lessons: [{title: "Push to GitHub", minutes: 10}, {title: "Turn on Pages", minutes: 5}]}
+title: Course demo
+description: "The course starter's syllabus, built with the course layout: the level, the total time and numbered modules of lessons, each lesson with a link and its minutes."
+layout: layout-reference
+twin: true
 ---
-No prior Jekyll experience is needed.
+# Course demo
+
+The live demo is the syllabus of the course starter, a `layout: course` page with the `level`, the total time added up from the lessons, and the `modules`, each a numbered list of lessons with a link and their minutes. Search engines read it as a schema.org Course.
+
+[Docs extras](index.md) lists the front matter of the `course` layout and of the other docs extras.

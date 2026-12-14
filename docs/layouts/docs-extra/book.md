@@ -1,18 +1,12 @@
 ---
 nav_order: 7
-title: "Book demo"
-layout: book
-image: /assets/images/site/book.webp
-description: A short guide to writing documentation people finish, in chapters you can read in order or one at a time, with the author and an ISBN.
-twin: false
-edit: false
-sections: []
-author: Ada Example
-isbn: 978-0-306-40615-7
-pages: 96
-chapters:
-  - {title: "Why docs go unread"}
-  - {title: "Write the task first"}
-  - {title: "Cut, then cut again"}
+title: Book demo
+description: "The course starter's handbook, built with the book layout: a cover, the author, the ISBN, the page count and the chapters as a numbered table of contents."
+layout: layout-reference
+twin: true
 ---
-Read online, one chapter at a time.
+# Book demo
+
+The live demo is the handbook of the course starter, a `layout: book` page with the cover from `image:`, the `author`, `isbn` and `pages`, and the `chapters` as a numbered contents list, then the body. Search engines read it as a schema.org Book.
+
+[Docs extras](index.md) lists the front matter of the `book` layout and of the other docs extras.

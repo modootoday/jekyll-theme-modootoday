@@ -1,22 +1,15 @@
 ---
 lang: ja
 permalink: /ja/layouts/detail/job/
-source_rev: sha256:5989972d294c
+source_rev: sha256:2b9380fdd913
 nav_order: 3
-title: 求人のデモ
-layout: job
-description: ガイドからリファレンスのページまで製品のドキュメントを執筆・管理し、製品を作るエンジニアと一緒に文書の変更をレビューする、リモート勤務の仕事です。
-twin: false
-edit: false
-date: 2026-10-01
-deadline: 2026-12-01
-employment: full-time
-location: リモート
-remote: Japan
-salary: {min: 6000000, max: 8000000, currency: JPY, unit: year}
-apply: mailto:jobs@example.com
+title: 求人票のデモ
+description: 求人票のレイアウトで作った企業サイト用スターターの求人です。職種、勤務地、給与の範囲、締め切り、応募の方法を表示し、JobPosting のデータを入れます。
+layout: layout-reference
+twin: true
 ---
-## 仕事内容
+# 求人票のデモ
 
-- ガイドとリファレンスを書きます。
-- エンジニアと変更をレビューします。
+ライブデモは企業サイト用スターターの求人票です。`layout: job` のページはタイトルと説明、`employment`、`location` または `remote`、`salary` の範囲、`deadline`、`apply` のリンク、続いて本文を表示します。検索エンジンはこのページを schema.org の JobPosting として読みます。
+
+`job` のレイアウトとほかのレイアウトの front matter は[詳細ページ](index.ja.md)にあります。

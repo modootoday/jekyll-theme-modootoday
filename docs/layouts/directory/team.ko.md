@@ -1,25 +1,15 @@
 ---
 lang: ko
 permalink: /ko/layouts/directory/team/
-source_rev: sha256:df44cc5bcaf5
+source_rev: sha256:810e3c9adc27
 nav_order: 2
-title: "팀 데모"
-layout: team
-twin: false
-sitemap: false
-edit: false
-sections: []
-items:
-  - {"name": "Ada Kim", "role": "창업자", "group": "경영", "image": "/assets/images/people/ada.webp", "width": 256, "height": 256, "alt": ""}
-  - {"name": "Ben Ito", "role": "디자이너", "group": "디자인", "image": "/assets/images/people/ben.webp", "width": 256, "height": 256, "alt": ""}
-  - {"name": "Chloé Martin", "role": "엔지니어", "group": "개발", "image": "/assets/images/people/chloe.webp", "width": 256, "height": 256, "alt": ""}
-  - {"name": "Eun Park", "role": "자문", "group": "경영", "image": "/assets/images/people/eun.webp", "width": 256, "height": 256, "alt": ""}
-  - {"name": "Farid Haddad", "role": "엔지니어", "group": "개발", "image": "/assets/images/people/farid.webp", "width": 256, "height": 256, "alt": ""}
-  - {"name": "Hana Sato", "role": "일러스트레이터", "group": "디자인", "image": "/assets/images/people/hana.webp", "width": 256, "height": 256, "alt": ""}
-description: 프로젝트를 만드는 사람들을 둥근 사진, 이름, 역할이 있는 카드로 보여 주고, JavaScript 없이 동작하는 그룹 필터를 단 구성원 목록입니다.
+title: 팀 데모
+description: 팀 레이아웃으로 만든 회사 시작 사이트의 팀 페이지입니다. 이름과 역할이 있는 둥근 사진을 하는 일에 따라 묶어 보여 주고, 그룹 필터를 둡니다.
+layout: layout-reference
+twin: true
 ---
 # 팀 데모
 
-이 페이지는 `layout: team`을 씁니다. 각 구성원은 구조화 데이터에서 schema.org Person이 됩니다.
+라이브 데모는 회사 시작 사이트의 팀 페이지입니다. `layout: team` 페이지는 `items:` 항목마다 사진, 이름, 역할이 있는 카드를 하나씩 보여 주고, `group`마다 버튼을 두어 그 사람들만 보이게 합니다. 사람마다 페이지의 구조화 데이터에 schema.org Person이 하나씩 들어갑니다.
 
-[디렉터리 레이아웃으로 돌아가기](index.ko.md)
+`team` 레이아웃과 다른 레이아웃의 front matter는 [디렉터리 레이아웃](index.ko.md)에 있습니다.

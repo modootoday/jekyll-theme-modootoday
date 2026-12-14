@@ -1,17 +1,15 @@
 ---
 lang: ja
 permalink: /ja/layouts/docs-extra/course/
-source_rev: sha256:62bba60820e5
+source_rev: sha256:d0dc6cc4be4a
 nav_order: 6
-title: "コースのデモ"
-layout: course
-description: 午後のうちにサイトを作って公開します。準備から最初の公開まで、それぞれの所要時間が書かれた短いレッスンを、モジュールごとに順に進めていきます。
-twin: false
-edit: false
-sections: []
-level: "入門"
-modules:
-  - {title: "準備", lessons: [{title: "Ruby をインストール", minutes: 15}, {title: "サイトを作成", minutes: 20}]}
-  - {title: "公開", lessons: [{title: "GitHub にプッシュ", minutes: 10}, {title: "Pages を有効にする", minutes: 5}]}
+title: コースのデモ
+description: コースのレイアウトで作った講座用スターターのシラバスです。レベル、合計時間、番号付きのモジュールとレッスンを表示し、レッスンごとにリンクと時間を付けます。
+layout: layout-reference
+twin: true
 ---
-Jekyll の経験は不要です。
+# コースのデモ
+
+ライブデモは講座用スターターのシラバスです。`layout: course` のページは `level`、レッスンの時間を足した合計時間、`modules` を表示し、モジュールごとにリンクと時間のあるレッスンを番号付きの一覧で表示します。検索エンジンはこのページを schema.org の Course として読みます。
+
+`course` のレイアウトとほかのレイアウトの front matter は[ドキュメント拡張](index.ja.md)にあります。

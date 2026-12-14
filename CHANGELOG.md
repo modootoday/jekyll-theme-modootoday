@@ -9,6 +9,7 @@ The content rules have their own version header (`md-components v1`) in [RULES.m
 ### Added
 
 - Four more demos move into the new portfolio starter (adr:modootoday/20261214184105)
+- Eight more demos move into the new company, oss, course and newsroom starters (adr:modootoday/20261214213631)
 
 ### Changed
 

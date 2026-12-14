@@ -42,7 +42,7 @@ Where each demo page of the docs site goes when its starter is published, what t
 | `layouts/directory/integrations.md` | integrations | docs | `/plugins/` | 1 | ref |
 | `layouts/detail/project.md` | project | portfolio | `/work/harbor-app/` | 4 | ref |
 | `layouts/detail/case-study.md` | case-study | saas | `/customers/northwind/` | 3 | ref |
-| `layouts/detail/job.md` | job | company | `/careers/<job>/` | 5 | ref |
+| `layouts/detail/job.md` | job | company | `/careers/technical-writer/` | 5 | ref |
 | `layouts/detail/event.md` | event | conference | `/sessions/<id>/` | 6 | ref |
 | `layouts/detail/episode.md` | episode | podcast | `/episodes/<n>/` | 6 | ref |
 | `layouts/marketing/feature.md` | feature | saas | `/features/analytics/` | 3 | ref |
@@ -54,7 +54,7 @@ Where each demo page of the docs site goes when its starter is published, what t
 | `layouts/blog-news/blog.md` | blog | blog | `/` | 1 | ref |
 | `layouts/blog-news/post.md` | post | blog | `/notes/2026/10/20/hello-blog/` | 1 | ref |
 | `layouts/blog-news/news.md` | news | newsroom | `/` | 5 | ref |
-| `layouts/blog-news/article.md` | news-article | newsroom | an article page | 5 | ref |
+| `layouts/blog-news/article.md` | news-article | newsroom | `/energy/2026/12/08/winter-heating-bills/` | 5 | ref |
 | `layouts/blog-news/archive.md` | archive | blog | `/archive/` | 2 | ref |
 | `layouts/docs-extra/reference.md` | reference | docs | `/reference/` | 2 | ref |
 | `layouts/docs-extra/changelog.md` | changelog | saas | `/changelog/` | 3 | ref |
@@ -96,7 +96,7 @@ The six group index pages (`layouts/<group>/index.md`) and `layouts/shells.md` a
 | 2 | docs, blog, landing | none ([[adr:modootoday/20261211025146]]) | 4 layout rows and 7 shell or feature rows | done |
 | 3 | saas, help-center | none ([[adr:modootoday/20261211112443]]) | 8 layout rows and 2 shell rows | done |
 | 4 | portfolio | none ([[adr:modootoday/20261214184105]]) | 4 layout rows | done |
-| 5 | company, oss, course, newsroom | the `terminal` preset | 8 layout rows | |
+| 5 | company, oss, course, newsroom | none ([[adr:modootoday/20261214213631]]) | 8 layout rows | done |
 | 6 | conference, podcast | the `stage` preset, schedule and audio | 3 layout rows | |
 | 7 | landing | the `product` preset's scene layer | 1 shell row | |
 | 8 | marketplace | the marketplace data shape | 1 feature row | |

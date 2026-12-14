@@ -1,0 +1,7 @@
+---
+layout: twin
+twin_of: team.ja.md
+lang: ja
+path: layouts/directory/team.ja.md.txt
+permalink: /ja/layouts/directory/team/index.md
+---

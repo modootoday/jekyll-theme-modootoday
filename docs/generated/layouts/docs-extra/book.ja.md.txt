@@ -1,0 +1,7 @@
+---
+layout: twin
+twin_of: book.ja.md
+lang: ja
+path: layouts/docs-extra/book.ja.md.txt
+permalink: /ja/layouts/docs-extra/book/index.md
+---

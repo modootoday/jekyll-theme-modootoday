@@ -1,0 +1,6 @@
+---
+layout: twin
+twin_of: course.md
+path: layouts/docs-extra/course.md.txt
+permalink: /layouts/docs-extra/course/index.md
+---

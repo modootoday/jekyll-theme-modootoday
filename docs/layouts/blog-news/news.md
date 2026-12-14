@@ -1,17 +1,12 @@
 ---
 nav_order: 3
-nav_title: "News demo"
-layout: news
-twin: false
-sitemap: false
-search: false
-noindex: true
-title: "News front page"
-description: "A newsroom front page: lead story, secondary stories, latest list and sections."
-edit: false
-sections: []
-news_sections: [releases, guides]
+title: News demo
+description: "The newsroom starter's front page, built with the news layout: a lead story, secondary stories, the latest list and one section for each category."
+layout: layout-reference
+twin: true
 ---
-# Newsroom
+# News demo
 
-The latest releases and guides from the modoo.today theme project.
+The live demo is the front page of the newsroom starter, a `layout: news` page whose body is the masthead, then the lead story, the secondary stories, the latest list and one section per category in `news_sections`. A page with `category:` shows one section, as the starter's section pages do.
+
+[Blog and news](index.md) lists the front matter of the `news` layout and of the other blog and news pages.

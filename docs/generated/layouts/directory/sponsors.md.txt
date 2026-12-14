@@ -1,0 +1,6 @@
+---
+layout: twin
+twin_of: sponsors.md
+path: layouts/directory/sponsors.md.txt
+permalink: /layouts/directory/sponsors/index.md
+---

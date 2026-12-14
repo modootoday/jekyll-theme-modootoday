@@ -45,6 +45,10 @@ export const STARTERS = {
   saas: { align: [""], header: [""] },
   "help-center": { header: ["faq/"], anchor: ["glossary/"] },
   portfolio: { header: ["work/"], measure: ["work/harbor-app/"] },
+  company: { header: ["careers/"], measure: ["team/"] },
+  oss: { header: ["releases/"] },
+  course: { header: ["course/"] },
+  newsroom: { header: ["city/"] },
 };
 export const JOBS = Math.max(1, +process.env.QA_JOBS || 4); // pages checked concurrently per colour scheme
 export const langsOf = (site) => ["", "ko/", "ja/"].filter((l) => fs.existsSync(path.join(site, l, "index.html")));

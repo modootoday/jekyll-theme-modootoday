@@ -1,0 +1,7 @@
+---
+layout: twin
+twin_of: sponsors.ko.md
+lang: ko
+path: layouts/directory/sponsors.ko.md.txt
+permalink: /ko/layouts/directory/sponsors/index.md
+---

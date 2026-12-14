@@ -1,0 +1,6 @@
+---
+layout: twin
+twin_of: jobs.md
+path: layouts/directory/jobs.md.txt
+permalink: /layouts/directory/jobs/index.md
+---

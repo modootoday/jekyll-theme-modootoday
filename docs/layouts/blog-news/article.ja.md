@@ -1,39 +1,15 @@
 ---
 lang: ja
-image: {path: /assets/images/news/tech.webp, alt: "浮かぶグラフと球体に囲まれたノートパソコン", width: 1024, height: 576}
 permalink: /ja/layouts/blog-news/article/
-layout: news-article
-source_rev: sha256:aeee8f137b6c
+source_rev: sha256:301b029b0a91
 nav_order: 4
-nav_title: "ニュース記事デモ"
-twin: false
-sitemap: false
-search: false
-noindex: true
-title: "ニュース記事"
-description: 見出しの下のリード文、ライブバッジ、訂正のお知らせ、出典が付いたニュース記事です。進行中のニュースを報道機関が公開するときの形をそのまま示します。
-edit: false
-sidebar: false
-date: "2026-10-29 14:30:00 +0900"
-author: modootoday
-categories: [releases]
-tags: [リリース, コンポーネント]
-deck: "サイドバーのキーボードフォーカスを修正し、新しいウィンドウで開くリンクに案内文を付けました。"
-live: true
-correction: "当初の記事ではリリース日に誤りがありました。10月29日に訂正しました。"
-sources: ["リリースチェックリスト", "2026年10月のアクセシビリティ監査"]
-credits: "取材：ドキュメントチーム"
+title: ニュース記事デモ
+description: ニュース記事のレイアウトで作ったニュースサイト用スターターの記事です。見出しの下のリード文、ライブのバッジ、訂正のお知らせ、記事の出典を表示します。
+layout: layout-reference
+twin: true
 ---
-# テーマの更新でキーボード操作が改善
+# ニュース記事デモ
 
-**ソウル、10月29日。** modootoday のメンテナンスリリースが本日から配信されています。設定の変更はないため、ほとんどのサイトは再ビルドするだけです。
+ライブデモはニュースサイト用スターターの記事です。`layout: news-article` の投稿は見出しの下に `dateline` と `deck`、`live` のバッジ、`correction` のお知らせ、`sources` の一覧を表示し、`author` で署名を付けます。
 
-## 変更点
-
-- 長いサイドバーを移動しても、フォーカスが見えたままになります。
-- 新しいウィンドウで開くリンクを、スクリーンリーダーが 23 言語で知らせます。
-- デモページのサンプルリンクを押しても、別の場所へ移動しなくなりました。
-
-## 今後の予定
-
-監査の全結果は数週間以内に公開します。リリースが広がるにつれて、この記事を更新します。
+`news-article` のレイアウトとほかのレイアウトの front matter は[ブログとニュース](index.ja.md)にあります。

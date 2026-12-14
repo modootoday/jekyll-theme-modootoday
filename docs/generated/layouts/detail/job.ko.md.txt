@@ -1,0 +1,7 @@
+---
+layout: twin
+twin_of: job.ko.md
+lang: ko
+path: layouts/detail/job.ko.md.txt
+permalink: /ko/layouts/detail/job/index.md
+---
