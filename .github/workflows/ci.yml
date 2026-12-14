@@ -173,12 +173,12 @@ jobs:
       - name: Build the PWA fixture site six times
         run: test/system/site/build-pwa.sh
       - name: Install Chromium
-        run: npx playwright install --with-deps chromium
+        run: test/system/site/install-browser.sh chromium
       - name: Screenshots, axe, contrast, budgets, CSP, PWA flows
         run: npm run qa
       # WebKit is a smoke test of offline reading only: registration, a kept page and the offline page.
       - name: Install WebKit
-        run: npx playwright install --with-deps webkit
+        run: test/system/site/install-browser.sh webkit
       - name: PWA offline smoke (WebKit)
         run: node test/system/audit/features/pwa.mjs pkg/pwa --browser=webkit --only=offline --smoke
       - uses: actions/upload-artifact@v7

@@ -160,7 +160,7 @@ jobs:
       - name: Demo build
         run: bundle exec rake "starters:demo[${{ matrix.starter }},$RUNNER_TEMP/demo]"
       - name: Install Chromium
-        run: npx playwright install --with-deps chromium
+        run: test/system/site/install-browser.sh chromium
       - name: Starter audit
         run: node test/system/starters.mjs "$RUNNER_TEMP/demo" "qa-out/starters-${{ matrix.starter }}"
       - uses: actions/upload-artifact@v7
