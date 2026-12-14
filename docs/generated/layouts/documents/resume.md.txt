@@ -1,0 +1,6 @@
+---
+layout: twin
+twin_of: resume.md
+path: layouts/documents/resume.md.txt
+permalink: /layouts/documents/resume/index.md
+---

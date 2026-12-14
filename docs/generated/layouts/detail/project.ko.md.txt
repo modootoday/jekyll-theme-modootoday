@@ -1,0 +1,7 @@
+---
+layout: twin
+twin_of: project.ko.md
+lang: ko
+path: layouts/detail/project.ko.md.txt
+permalink: /ko/layouts/detail/project/index.md
+---

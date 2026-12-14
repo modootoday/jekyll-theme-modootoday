@@ -19,16 +19,16 @@ class CheckShowcaseTest < CheckerCase
   end
 
   def test_enabled_without_docs_url_and_an_unlabelled_starter
-    page "_config.demo.yml", "modootoday:\n  showcase: {enabled: true, starter: portfolio}\n"
+    page "_config.demo.yml", "modootoday:\n  showcase: {enabled: true, starter: marketplace}\n"
     o, code = check
     assert_equal 1, code
     assert_includes o, "docs_url is required when enabled is true"
-    assert_includes o, "warning: _config.demo.yml: modootoday.showcase.starter 'portfolio' has no showcase.starters.portfolio label"
+    assert_includes o, "warning: _config.demo.yml: modootoday.showcase.starter 'marketplace' has no showcase.starters.marketplace label"
   end
 
   def test_a_site_catalog_can_label_its_own_starter
-    page "_config.demo.yml", "modootoday:\n  showcase: {enabled: true, starter: portfolio, docs_url: #{DOCS}}\n"
-    page "_data/i18n/en.yml", "showcase:\n  starters: {portfolio: Portfolio starter}\n"
+    page "_config.demo.yml", "modootoday:\n  showcase: {enabled: true, starter: marketplace, docs_url: #{DOCS}}\n"
+    page "_data/i18n/en.yml", "showcase:\n  starters: {marketplace: Marketplace starter}\n"
     o, code = check("--strict")
     assert_equal 0, code, o
   end

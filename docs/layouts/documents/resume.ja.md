@@ -1,27 +1,15 @@
 ---
 lang: ja
 permalink: /ja/layouts/documents/resume/
-source_rev: sha256:05bb6ba7a17e
+source_rev: sha256:b26930537f3d
 nav_order: 2
-title: "履歴書のデモ"
-layout: resume
-description: 経歴、学歴、スキルをまとめた 1 ページの履歴書です。A4 やレターの用紙にきれいに印刷でき、スマートフォンの画面では幅に合わせて並び直します。
-twin: false
-edit: false
-sections: []
-display_name: Ada Example
-headline: "ドキュメントエンジニア"
-email: ada@example.com
-location: Seoul
-links:
-  - {label: GitHub, url: "#"}
-experience:
-  - {role: "リードエンジニア", org: Example Docs, start: 2024-03-01}
-  - {role: "エンジニア", org: Old Press, start: 2020-01-01, end: 2024-02-01}
-education:
-  - {degree: "コンピューターサイエンス学士", school: Example University, start: 2015-03-01, end: 2019-02-01}
-skills:
-  - {group: "言語", items: [Ruby, JavaScript, Liquid]}
-  - {group: "ツール", items: [Jekyll, Sass, Git]}
+title: 履歴書のデモ
+description: 履歴書のレイアウトで作ったポートフォリオ用スターターの履歴書です。職歴、学歴、スキルを 1 ページにまとめ、A4 や Letter の用紙に印刷でき、スマートフォンの画面にも合わせます。
+layout: layout-reference
+twin: true
 ---
-ドキュメントツールと、それを使うサイトを作っています。
+# 履歴書のデモ
+
+ライブデモはポートフォリオ用スターターの履歴書です。`layout: resume` のページは `display_name`、`headline`、連絡先の行、要約としての本文、続いて `experience`、`education`、`skills` を表示します。1 枚に印刷できます。
+
+`resume` のレイアウトとほかの文書の front matter は[文書](index.ja.md)にあります。

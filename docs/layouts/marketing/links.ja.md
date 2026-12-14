@@ -1,19 +1,15 @@
 ---
 lang: ja
 permalink: /ja/layouts/marketing/links/
-source_rev: sha256:9b494e10e28b
+source_rev: sha256:38860223f2cb
 nav_order: 5
 title: リンクのデモ
-layout: links
-description: すべてのリンクをひとつに。ドキュメント、GitHub のソースコード、RubyGems の gem に、どのスマートフォンでも開ける 1 ページからすぐ移動できます。
-twin: false
-edit: false
-sections: []
-display_name: modoo.today テーマ
-profile: organization
-image: /assets/images/people/grace.webp
-links:
-  - {label: ドキュメント, url: /ja/}
-  - {label: GitHub, url: "https://github.com/modootoday/jekyll-theme-modootoday"}
-  - {label: RubyGems, url: "https://rubygems.org/gems/jekyll-theme-modootoday"}
+description: リンクのレイアウトで作ったポートフォリオ用スターターのリンクページです。サイトのヘッダーなしで、画像、名前、一行の紹介と、ほかの場所へ行く大きなボタンを表示します。
+layout: layout-reference
+twin: true
 ---
+# リンクのデモ
+
+ライブデモはポートフォリオ用スターターのリンクページです。`layout: links` のページは `image:` の画像、タイトルと説明、`links:` の項目ごとの大きなボタンを表示します。サイトのヘッダーがないので、スマートフォンのプロフィールのリンクに向いています。
+
+`links` のレイアウトとほかのマーケティングページの front matter は[マーケティングページ](index.ja.md)にあります。

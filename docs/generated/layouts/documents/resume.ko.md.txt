@@ -1,0 +1,7 @@
+---
+layout: twin
+twin_of: resume.ko.md
+lang: ko
+path: layouts/documents/resume.ko.md.txt
+permalink: /ko/layouts/documents/resume/index.md
+---

@@ -1,24 +1,12 @@
 ---
 nav_order: 2
-title: "Resume demo"
-layout: resume
-description: A one-page CV with experience, education and skills that prints cleanly on A4 or Letter paper and reflows to fit a phone screen.
-twin: false
-edit: false
-sections: []
-display_name: Ada Example
-headline: "Documentation engineer"
-email: ada@example.com
-location: Seoul
-links:
-  - {label: GitHub, url: "#"}
-experience:
-  - {role: "Lead engineer", org: Example Docs, start: 2024-03-01}
-  - {role: "Engineer", org: Old Press, start: 2020-01-01, end: 2024-02-01}
-education:
-  - {degree: "BSc Computer Science", school: Example University, start: 2015-03-01, end: 2019-02-01}
-skills:
-  - {group: "Languages", items: [Ruby, JavaScript, Liquid]}
-  - {group: "Tools", items: [Jekyll, Sass, Git]}
+title: Resume demo
+description: "The portfolio starter's resume, built with the resume layout: experience, education and skills on one page that prints on A4 or Letter and fits a phone."
+layout: layout-reference
+twin: true
 ---
-I build documentation tools and the sites that use them.
+# Resume demo
+
+The live demo is the resume of the portfolio starter, a `layout: resume` page with `display_name`, `headline`, the contact line, the body as a summary, then `experience`, `education` and `skills`. It prints on one sheet.
+
+[Documents](index.md) lists the front matter of the `resume` layout and of the other documents.

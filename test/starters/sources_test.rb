@@ -9,7 +9,7 @@ class StarterSourcesTest < Minitest::Test
   def manifest = Starters::Sources.render.manifest
 
   def test_every_starter_is_listed_once_and_published_to_its_own_repo
-    assert_equal %w[docs blog landing saas help-center], manifest.starters.map(&:name)
+    assert_equal %w[docs blog landing saas help-center portfolio], manifest.starters.map(&:name)
     assert_equal manifest.starters.size, manifest.starters.map(&:repo).uniq.size
     folders = Dir.children(File.dirname(manifest.path)).select { |f| File.directory?(File.join(File.dirname(manifest.path), f)) }
     assert_equal manifest.starters.map(&:name).sort, folders.sort, "every folder in example/ is a starter"

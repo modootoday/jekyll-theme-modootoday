@@ -44,6 +44,7 @@ export const STARTERS = {
   landing: { header: ["pricing/"], anchor: ["privacy/"], measure: ["privacy/"], types: { landing: [""] } },
   saas: { align: [""], header: [""] },
   "help-center": { header: ["faq/"], anchor: ["glossary/"] },
+  portfolio: { header: ["work/"], measure: ["work/harbor-app/"] },
 };
 export const JOBS = Math.max(1, +process.env.QA_JOBS || 4); // pages checked concurrently per colour scheme
 export const langsOf = (site) => ["", "ko/", "ja/"].filter((l) => fs.existsSync(path.join(site, l, "index.html")));

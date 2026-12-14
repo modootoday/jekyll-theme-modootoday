@@ -1,0 +1,6 @@
+---
+layout: twin
+twin_of: project.md
+path: layouts/detail/project.md.txt
+permalink: /layouts/detail/project/index.md
+---

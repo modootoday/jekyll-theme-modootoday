@@ -1,19 +1,15 @@
 ---
 lang: ko
 permalink: /ko/layouts/marketing/links/
-source_rev: sha256:9b494e10e28b
+source_rev: sha256:38860223f2cb
 nav_order: 5
 title: 링크 데모
-layout: links
-description: 모든 링크를 한곳에. 문서, GitHub의 소스 코드, RubyGems의 gem을 어떤 휴대폰에서도 열리는 한 페이지에서 한 번에 찾아갈 수 있습니다.
-twin: false
-edit: false
-sections: []
-display_name: 모두의오늘 테마
-profile: organization
-image: /assets/images/people/grace.webp
-links:
-  - {label: 문서, url: /ko/}
-  - {label: GitHub, url: "https://github.com/modootoday/jekyll-theme-modootoday"}
-  - {label: RubyGems, url: "https://rubygems.org/gems/jekyll-theme-modootoday"}
+description: 링크 레이아웃으로 만든 포트폴리오 시작 사이트의 링크 페이지입니다. 사이트 머리글 없이 그림, 이름, 한 줄 소개와 다른 곳으로 가는 큰 버튼을 보여 줍니다.
+layout: layout-reference
+twin: true
 ---
+# 링크 데모
+
+라이브 데모는 포트폴리오 시작 사이트의 링크 페이지입니다. `layout: links` 페이지는 `image:`의 그림, 제목과 설명, `links:` 항목마다 큰 버튼을 하나씩 보여 줍니다. 사이트 머리글이 없어 휴대폰의 프로필 링크로 쓰기 좋습니다.
+
+`links` 레이아웃과 다른 마케팅 페이지의 front matter는 [마케팅 페이지](index.ko.md)에 있습니다.

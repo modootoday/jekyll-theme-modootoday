@@ -1,21 +1,15 @@
 ---
 lang: ja
 permalink: /ja/layouts/detail/project/
-source_rev: sha256:c3d573caf684
+source_rev: sha256:d5c9af22ca4a
 nav_order: 1
-image: {path: /assets/images/projects/network.webp, alt: "つながった点のネットワークに包まれた光る地球儀", width: 800, height: 600}
 title: プロジェクトのデモ
-layout: project
-description: クライアント、担当した役割、年、使った技術、リポジトリへのリンクがある完了したプロジェクトです。どんな仕事だったかの概要を一目で確認できます。
-twin: false
-edit: false
-sections: []
-client: ACME
-role: デザインと開発
-year: 2026
-stack: [Jekyll, Sass, Liquid]
-links:
-  - {label: リポジトリ, url: "https://github.com/modootoday/jekyll-theme-modootoday"}
-cta: {label: すべてのレイアウト, url: /ja/layouts/}
+description: プロジェクトのレイアウトで作ったポートフォリオ用スターターのプロジェクトページです。画像、クライアント、担当、年、使った道具と、作品一覧へ戻るリンクを表示します。
+layout: layout-reference
+twin: true
 ---
-2週間でドキュメントサイトをこのテーマで作り直しました。各ページはスタイルシートを1つだけ読み込み、スクリプトは追加しません。
+# プロジェクトのデモ
+
+ライブデモはポートフォリオ用スターターのプロジェクトページです。`layout: project` のページはタイトルと説明、`image:` の画像、`client`、`role`、`year`、`stack` の行、本文、最後の `cta` を表示します。
+
+`project` のレイアウトとほかの詳細ページの front matter は[詳細ページ](index.ja.md)にあります。
