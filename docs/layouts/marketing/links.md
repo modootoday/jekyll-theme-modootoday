@@ -1,16 +1,12 @@
 ---
 nav_order: 5
 title: Links demo
-layout: links
-description: Everything in one place. The documentation, the source code on GitHub and the gem on RubyGems, each a tap away on one page that works on any phone.
-twin: false
-edit: false
-sections: []
-display_name: modoo.today theme
-profile: organization
-image: /assets/images/people/grace.webp
-links:
-  - {label: Documentation, url: /}
-  - {label: GitHub, url: "https://github.com/modootoday/jekyll-theme-modootoday"}
-  - {label: RubyGems, url: "https://rubygems.org/gems/jekyll-theme-modootoday"}
+description: "The portfolio starter's link page, built with the links layout: a picture, a name, one line and large buttons to every other place, without the site header."
+layout: layout-reference
+twin: true
 ---
+# Links demo
+
+The live demo is the link page of the portfolio starter, a `layout: links` page with the picture from `image:`, the title and description, and one large button per item of `links:`. It has no site header, so it fits a profile link on a phone.
+
+[Marketing pages](index.md) lists the front matter of the `links` layout and of the other marketing pages.

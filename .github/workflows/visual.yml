@@ -94,7 +94,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        starter: [docs, blog, landing, saas, help-center]
+        starter: [docs, blog, landing, saas, help-center, portfolio]
     env:
       BUNDLE_GEMFILE: ${{ github.workspace }}/gemfiles/github-pages.gemfile
       BUNDLE_PATH: ${{ github.workspace }}/vendor/bundle

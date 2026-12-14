@@ -32,11 +32,11 @@ class DocsMovesTest < Minitest::Test
     ["#{p}index.md", "#{p.chomp("/")}.md", "#{p}index.html"].any? { |f| File.file?("#{dir}/#{f.delete_prefix("/")}") }
   end
 
-  def test_the_map_has_every_row_and_waves_one_to_three_are_done
+  def test_the_map_has_every_row_and_waves_one_to_four_are_done
     assert_equal 46, moves.rows.size
     assert_equal 32, moves.rows.count { |r| r.keep == "ref" }
-    assert_equal [1, 2, 3], moves.done
-    assert_equal 29, moves.moved.size
+    assert_equal [1, 2, 3, 4], moves.done
+    assert_equal 33, moves.moved.size
   end
 
   def test_rows_of_unpublished_waves_name_a_docs_page

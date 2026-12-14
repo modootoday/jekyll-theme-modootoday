@@ -1,18 +1,12 @@
 ---
 nav_order: 1
-image: {path: /assets/images/projects/network.webp, alt: "A glowing globe wrapped in a network of linked points", width: 800, height: 600}
 title: Project demo
-layout: project
-description: A finished project with its client, the role we played, the year, the stack it was built with and a link to its repository.
-twin: false
-edit: false
-sections: []
-client: ACME
-role: Design and build
-year: 2026
-stack: [Jekyll, Sass, Liquid]
-links:
-  - {label: Repository, url: "https://github.com/modootoday/jekyll-theme-modootoday"}
-cta: {label: All layouts, url: /layouts/}
+description: "The portfolio starter's project page, built with the project layout: a picture, the client, the role, the year, the tools used and a link back to all work."
+layout: layout-reference
+twin: true
 ---
-We rebuilt the documentation site on the theme in two weeks. Pages load one stylesheet and no extra script.
+# Project demo
+
+The live demo is a project page of the portfolio starter, a `layout: project` page with its title and description, a picture from `image:`, a row of `client`, `role`, `year` and `stack`, the body, and a closing `cta`.
+
+[Detail pages](index.md) lists the front matter of the `project` layout and of the other detail pages.

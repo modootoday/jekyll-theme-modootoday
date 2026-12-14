@@ -13,3 +13,6 @@
 [submodule "example/help-center"]
 	path = example/help-center
 	url = https://github.com/modootoday/jekyll-theme-modootoday-help-center-starter.git
+[submodule "example/portfolio"]
+	path = example/portfolio
+	url = https://github.com/modootoday/jekyll-theme-modootoday-portfolio-starter.git

@@ -1,0 +1,6 @@
+---
+layout: twin
+twin_of: portfolio.md
+path: layouts/directory/portfolio.md.txt
+permalink: /layouts/directory/portfolio/index.md
+---
