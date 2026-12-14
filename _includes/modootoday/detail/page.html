@@ -6,7 +6,7 @@ per include.kind), the body, then one call to action. A record page (record: set
 <article class="mt-detail-page mt-detail-{{ _k }}" aria-labelledby="mt-detail-title">
 <header class="mt-detail-head">
 {%- assign _kick = page.kicker -%}
-{%- if _k == "episode" and page.episode -%}{%- assign _kick = mt_t_layouts_episode | replace: "[n]", page.episode -%}{%- if page.season %}{%- assign _kick = mt_t_layouts_season | append: " " | append: page.season | append: " · " | append: _kick -%}{%- endif -%}{%- endif -%}
+{%- if _k == "episode" and page.episode -%}{%- assign _kick = mt_t_layouts_episode | replace: "[n]", page.episode -%}{%- if page.season %}{%- assign _kick = mt_t_layouts_season | replace: "[n]", page.season | append: " · " | append: _kick -%}{%- endif -%}{%- endif -%}
 {%- if _kick %}
 <p class="mt-detail-kicker">{{ _kick }}</p>
 {%- endif %}

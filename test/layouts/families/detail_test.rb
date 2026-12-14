@@ -33,6 +33,7 @@ class DetailLayoutsTest < Minitest::Test
       assert_equal [3, 1, "PT42M"], [ep["episodeNumber"], ep["partOfSeason"]["seasonNumber"], ep["associatedMedia"]["duration"]]
       assert_includes html(s, "e.md"), 'class="mt-ics"'
       assert_includes html(s, "ep.md"), "<audio controls"
+      assert_includes html(s, "ep.md"), "Season 1 · Episode 3"
       assert_match(/<dl class="mt-detail-facts">.*Jekyll/m, html(s, "p.md"))
       out, st = check(src, s)
       assert st.success?, out
