@@ -57,7 +57,7 @@ jobs:
         if: steps.list.outputs.stale == '1'
         run: |
           npm ci
-          npx playwright install --with-deps chromium
+          test/system/site/install-browser.sh chromium
           node script/figures/diagrams.mjs docs "$RUNNER_TEMP/diagrams.json"
           ruby exe/modootoday-check docs --diagrams
       - uses: actions/upload-artifact@v7
