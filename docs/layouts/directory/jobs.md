@@ -1,19 +1,12 @@
 ---
 nav_order: 3
-title: "Jobs demo"
-layout: jobs
-twin: false
-sitemap: false
-edit: false
-sections: []
-items:
-  - {"title": "Frontend engineer", "department": "Engineering", "location": "Seoul", "type": "Full-time", "url": "#"}
-  - {"title": "Product designer", "department": "Design", "location": "Remote", "type": "Full-time", "url": "#"}
-  - {"title": "Support lead", "department": "Support", "location": "Tokyo", "type": "Contract", "url": "#"}
-description: Open positions as cards with the title, the location and the type of work, and a department filter that needs no JavaScript.
+title: Jobs demo
+description: "The company starter's careers page, built with the jobs layout: open positions with the place and the kind of contract, and a department filter."
+layout: layout-reference
+twin: true
 ---
 # Jobs demo
 
-This page uses `layout: jobs`. Link each row to a page with `layout: job` for the full posting.
+The live demo is the careers page of the company starter, a `layout: jobs` page with one card per item of `items:` (title, department, location, type) and a button per department. Each card links to a page with `layout: job`.
 
-[Back to directory layouts](index.md)
+[Directory layouts](index.md) lists the front matter of the `jobs` layout and of the other directory pages.

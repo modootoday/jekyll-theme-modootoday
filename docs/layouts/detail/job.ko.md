@@ -1,22 +1,15 @@
 ---
 lang: ko
 permalink: /ko/layouts/detail/job/
-source_rev: sha256:5989972d294c
+source_rev: sha256:2b9380fdd913
 nav_order: 3
-title: 채용 데모
-layout: job
-description: 가이드부터 레퍼런스 페이지까지 제품 문서를 쓰고 관리하며, 제품을 만드는 엔지니어와 함께 문서의 변경 사항을 검토하는 원격 근무 자리입니다.
-twin: false
-edit: false
-date: 2026-10-01
-deadline: 2026-12-01
-employment: full-time
-location: 원격
-remote: South Korea
-salary: {min: 50000000, max: 70000000, currency: KRW, unit: year}
-apply: mailto:jobs@example.com
+title: 채용 공고 데모
+description: 채용 공고 레이아웃으로 만든 회사 시작 사이트의 공고입니다. 직무, 근무지, 급여 범위, 마감일, 지원 방법을 보여 주고 JobPosting 데이터를 넣습니다.
+layout: layout-reference
+twin: true
 ---
-## 하는 일
+# 채용 공고 데모
 
-- 가이드와 레퍼런스 페이지를 씁니다.
-- 엔지니어와 함께 변경 사항을 검토합니다.
+라이브 데모는 회사 시작 사이트의 채용 공고입니다. `layout: job` 페이지는 제목과 설명, `employment`, `location` 또는 `remote`, `salary` 범위, `deadline`, `apply` 링크, 그다음 본문을 보여 줍니다. 검색 엔진은 이 페이지를 schema.org JobPosting으로 읽습니다.
+
+`job` 레이아웃과 다른 레이아웃의 front matter는 [상세 페이지](index.ko.md)에 있습니다.

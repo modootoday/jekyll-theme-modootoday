@@ -1,22 +1,15 @@
 ---
 lang: ja
 permalink: /ja/layouts/directory/sponsors/
-source_rev: sha256:4436f54a1a8a
+source_rev: sha256:0b50f21d63d4
 nav_order: 5
-title: "スポンサーのデモ"
-layout: sponsors
-twin: false
-sitemap: false
-edit: false
-sections: []
-items:
-  - {"name": "Northpine", "tier": "Gold", "url": "#", "image": "/assets/images/logos/northwind.svg", "width": 96, "height": 96, "alt": ""}
-  - {"name": "Lumen", "tier": "Gold", "url": "#", "image": "/assets/images/logos/lumen.svg", "width": 96, "height": 96, "alt": ""}
-  - {"name": "Quill", "tier": "Silver", "url": "#", "image": "/assets/images/logos/quill.svg", "width": 96, "height": 96, "alt": ""}
-description: スポンサーのロゴをランク別にまとめて名前とリンクを添え、選んだランクのスポンサーだけを画面に残す、JavaScript なしの絞り込みを付けた一覧です。
+title: スポンサーのデモ
+description: スポンサーのレイアウトで作ったオープンソース用スターターのスポンサーページです。ランクごとにまとめたロゴに名前とリンクを付け、ランクのフィルターを置きます。
+layout: layout-reference
+twin: true
 ---
 # スポンサーのデモ
 
-このページは `layout: sponsors` を使います。ランクを選ぶとそのスポンサーだけが表示されます。
+ライブデモはオープンソース用スターターのスポンサーページです。`layout: sponsors` のページは `items:` の項目ごとに名前、ランク、リンクのあるロゴを表示し、`tier` ごとのボタンでそのランクのスポンサーだけを表示します。
 
-[ディレクトリレイアウトに戻る](index.ja.md)
+`sponsors` のレイアウトとほかのレイアウトの front matter は[ディレクトリレイアウト](index.ja.md)にあります。

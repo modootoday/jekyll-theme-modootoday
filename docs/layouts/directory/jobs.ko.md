@@ -1,22 +1,15 @@
 ---
 lang: ko
 permalink: /ko/layouts/directory/jobs/
-source_rev: sha256:eb3a8af67a8c
+source_rev: sha256:9b352a9b1cac
 nav_order: 3
-title: "채용 데모"
-layout: jobs
-twin: false
-sitemap: false
-edit: false
-sections: []
-items:
-  - {"title": "프런트엔드 엔지니어", "department": "개발", "location": "서울", "type": "정규직", "url": "#"}
-  - {"title": "프로덕트 디자이너", "department": "디자인", "location": "원격", "type": "정규직", "url": "#"}
-  - {"title": "고객지원 리드", "department": "고객지원", "location": "도쿄", "type": "계약직", "url": "#"}
-description: 직무, 근무지, 고용 형태가 보이는 카드로 채용 공고를 나열하고, JavaScript 없이 동작하는 부서 필터로 원하는 공고만 골라 봅니다.
+title: 채용 데모
+description: 채용 목록 레이아웃으로 만든 회사 시작 사이트의 채용 페이지입니다. 근무지와 계약 형태가 있는 공고를 보여 주고, JavaScript 없이 동작하는 부서 필터를 둡니다.
+layout: layout-reference
+twin: true
 ---
 # 채용 데모
 
-이 페이지는 `layout: jobs`를 씁니다. 각 줄을 `layout: job` 페이지로 연결하면 상세 공고가 됩니다.
+라이브 데모는 회사 시작 사이트의 채용 페이지입니다. `layout: jobs` 페이지는 `items:` 항목마다 직무, 부서, 근무지, 형태가 있는 카드를 하나씩 보여 주고 부서마다 버튼을 둡니다. 카드마다 `layout: job` 페이지로 이어집니다.
 
-[디렉터리 레이아웃으로 돌아가기](index.ko.md)
+`jobs` 레이아웃과 다른 레이아웃의 front matter는 [디렉터리 레이아웃](index.ko.md)에 있습니다.

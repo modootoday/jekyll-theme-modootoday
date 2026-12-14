@@ -1,22 +1,15 @@
 ---
 lang: ko
 permalink: /ko/layouts/directory/sponsors/
-source_rev: sha256:4436f54a1a8a
+source_rev: sha256:0b50f21d63d4
 nav_order: 5
-title: "후원사 데모"
-layout: sponsors
-twin: false
-sitemap: false
-edit: false
-sections: []
-items:
-  - {"name": "Northpine", "tier": "Gold", "url": "#", "image": "/assets/images/logos/northwind.svg", "width": 96, "height": 96, "alt": ""}
-  - {"name": "Lumen", "tier": "Gold", "url": "#", "image": "/assets/images/logos/lumen.svg", "width": 96, "height": 96, "alt": ""}
-  - {"name": "Quill", "tier": "Silver", "url": "#", "image": "/assets/images/logos/quill.svg", "width": 96, "height": 96, "alt": ""}
-description: 후원사 로고를 등급별로 묶어 이름과 링크를 함께 보여 주고, 고른 등급의 후원사만 화면에 남기는 등급 필터를 단 후원사 목록입니다.
+title: 후원사 데모
+description: 후원사 레이아웃으로 만든 오픈 소스 시작 사이트의 후원사 페이지입니다. 등급별로 묶은 로고에 이름과 링크를 달고, 등급 필터를 둡니다.
+layout: layout-reference
+twin: true
 ---
 # 후원사 데모
 
-이 페이지는 `layout: sponsors`를 씁니다. 등급을 고르면 해당 후원사만 보입니다.
+라이브 데모는 오픈 소스 시작 사이트의 후원사 페이지입니다. `layout: sponsors` 페이지는 `items:` 항목마다 이름, 등급, 링크가 있는 로고를 하나씩 보여 주고, `tier`마다 버튼을 두어 그 등급의 후원사만 보이게 합니다.
 
-[디렉터리 레이아웃으로 돌아가기](index.ko.md)
+`sponsors` 레이아웃과 다른 레이아웃의 front matter는 [디렉터리 레이아웃](index.ko.md)에 있습니다.

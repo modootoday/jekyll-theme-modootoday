@@ -1,19 +1,12 @@
 ---
 nav_order: 3
 title: Job demo
-layout: job
-description: Write and maintain the product documentation, from guides to reference pages, and review changes with the engineers who build the product.
-twin: false
-edit: false
-date: 2026-10-01
-deadline: 2026-12-01
-employment: full-time
-location: Remote
-remote: South Korea
-salary: {min: 50000, max: 70000, currency: USD, unit: year}
-apply: mailto:jobs@example.com
+description: "The company starter's job posting, built with the job layout: the role, the place, the salary range, the closing date and a way to apply, with JobPosting data."
+layout: layout-reference
+twin: true
 ---
-## What you will do
+# Job demo
 
-- Write guides and reference pages.
-- Review changes with engineers.
+The live demo is a job posting of the company starter, a `layout: job` page with its title and description, `employment`, `location` or `remote`, a `salary` range, the `deadline` and an `apply` link, then the body. Search engines read it as a schema.org JobPosting.
+
+[Detail pages](index.md) lists the front matter of the `job` layout and of the other detail pages.

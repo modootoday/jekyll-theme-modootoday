@@ -1,0 +1,7 @@
+---
+layout: twin
+twin_of: article.ko.md
+lang: ko
+path: layouts/blog-news/article.ko.md.txt
+permalink: /ko/layouts/blog-news/article/index.md
+---

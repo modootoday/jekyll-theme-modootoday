@@ -1,21 +1,15 @@
 ---
 lang: ja
 permalink: /ja/layouts/docs-extra/book/
-source_rev: sha256:0dac52857e86
+source_rev: sha256:8d8572cbe153
 nav_order: 7
-title: "書籍のデモ"
-layout: book
-image: /assets/images/site/book.webp
-description: 最後まで読まれるドキュメントを書くための短いガイドです。章を順に読んでも、1 章ずつ選んで読んでもよく、著者名と ISBN もあわせて表示します。
-twin: false
-edit: false
-sections: []
-author: Ada Example
-isbn: 978-0-306-40615-7
-pages: 96
-chapters:
-  - {title: "ドキュメントが読まれない理由"}
-  - {title: "まず作業を書く"}
-  - {title: "削って、さらに削る"}
+title: 書籍のデモ
+description: 書籍のレイアウトで作った講座用スターターのハンドブックです。表紙、著者、ISBN、ページ数を表示し、各章を番号付きの目次として一覧で表示します。
+layout: layout-reference
+twin: true
 ---
-オンラインで 1 章ずつ読めます。
+# 書籍のデモ
+
+ライブデモは講座用スターターのハンドブックです。`layout: book` のページは `image:` の表紙、`author`、`isbn`、`pages` を表示し、`chapters` を番号付きの目次として表示してから本文を続けます。検索エンジンはこのページを schema.org の Book として読みます。
+
+`book` のレイアウトとほかのレイアウトの front matter は[ドキュメント拡張](index.ja.md)にあります。

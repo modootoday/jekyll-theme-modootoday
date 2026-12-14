@@ -1,0 +1,7 @@
+---
+layout: twin
+twin_of: job.ja.md
+lang: ja
+path: layouts/detail/job.ja.md.txt
+permalink: /ja/layouts/detail/job/index.md
+---

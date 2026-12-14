@@ -1,0 +1,6 @@
+---
+layout: twin
+twin_of: team.md
+path: layouts/directory/team.md.txt
+permalink: /layouts/directory/team/index.md
+---

@@ -1,20 +1,15 @@
 ---
 lang: ko
 permalink: /ko/layouts/blog-news/news/
-layout: news
-source_rev: sha256:31a43ac00ed6
+source_rev: sha256:d0facc12ac90
 nav_order: 3
-nav_title: "뉴스 데모"
-twin: false
-sitemap: false
-search: false
-noindex: true
-title: "뉴스 첫 화면"
-description: 머리기사, 보조 기사, 최신 목록, 카테고리별 섹션이 있는 뉴스 첫 화면이에요. 오늘 가장 중요한 소식부터 차례로 읽을 수 있어요.
-edit: false
-sections: []
-news_sections: [releases, guides]
+title: 뉴스 데모
+description: 뉴스 레이아웃으로 만든 뉴스룸 시작 사이트의 첫 화면입니다. 머리기사, 보조 기사, 최신 목록, 분류마다 하나씩 있는 섹션을 차례로 보여 줍니다.
+layout: layout-reference
+twin: true
 ---
-# 뉴스룸
+# 뉴스 데모
 
-모두의오늘 테마 프로젝트의 최신 릴리스와 안내예요.
+라이브 데모는 뉴스룸 시작 사이트의 첫 화면입니다. `layout: news` 페이지는 본문을 제호로 쓰고, 머리기사, 보조 기사, 최신 목록, `news_sections`의 분류마다 섹션 하나를 보여 줍니다. `category:`가 있는 페이지는 시작 사이트의 섹션 페이지처럼 섹션 하나만 보여 줍니다.
+
+`news` 레이아웃과 다른 레이아웃의 front matter는 [블로그와 뉴스](index.ko.md)에 있습니다.

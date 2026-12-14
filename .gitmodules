@@ -16,3 +16,15 @@
 [submodule "example/portfolio"]
 	path = example/portfolio
 	url = https://github.com/modootoday/jekyll-theme-modootoday-portfolio-starter.git
+[submodule "example/company"]
+	path = example/company
+	url = https://github.com/modootoday/jekyll-theme-modootoday-company-starter.git
+[submodule "example/oss"]
+	path = example/oss
+	url = https://github.com/modootoday/jekyll-theme-modootoday-oss-starter.git
+[submodule "example/course"]
+	path = example/course
+	url = https://github.com/modootoday/jekyll-theme-modootoday-course-starter.git
+[submodule "example/newsroom"]
+	path = example/newsroom
+	url = https://github.com/modootoday/jekyll-theme-modootoday-newsroom-starter.git
