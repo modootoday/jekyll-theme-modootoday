@@ -59,6 +59,8 @@ for (const scheme of SCHEMES) {
       await page.goto(origin + p, { waitUntil: "networkidle" });
       await page.addStyleTag({ content: FREEZE });
       await page.evaluate(() => document.fonts.ready);
+      // A full-page shot is taller than the viewport: pictures below it would load and decode or not by timing.
+      await page.evaluate(() => Promise.all([...document.images].map((i) => { i.loading = "eager"; return i.decode().catch(() => null); })));
       const buf = await page.screenshot({ fullPage: true, animations: "disabled", caret: "hide" });
       if (update) { fs.writeFileSync(path.join(baseline, name + ".png"), buf); rows.push({ name, status: "updated" }); continue; }
       const bp = path.join(baseline, name + ".png");
