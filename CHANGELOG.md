@@ -8,7 +8,7 @@ The content rules have their own version header (`md-components v1`) in [RULES.m
 
 ### Added
 
-- Modootoday.embed_consent: true shows each embed as a link naming the other site, and the frame loads only when the reader selects it
+- Modootoday.preset: studio gives a site square corners, larger lighter headings, a narrower measure and a text-link primary button, from one extra stylesheet
 
 ## [1.10.0] - 2026-12-15
 

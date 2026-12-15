@@ -14,6 +14,8 @@ module Modootoday
           end
         end
       end
+      # A preset is a sheet of token values and a few rules linked after the component sheets (one row per preset).
+      Schema.register(Key.new(name: "preset", type: :enum, enum: %w[studio], message: "must be studio (got %{got})"))
       %w[tokens tokens_dark].each { |name| Schema.register(Key.new(name: name, type: :map, check: css_values)) }
 
       # A code preset colours Rouge's classes only; another highlighter leaves the blocks plain.

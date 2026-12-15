@@ -35,12 +35,13 @@ class CssOrderTest < Minitest::Test
   end
 
   # Sheets linked on their own in both modes, never part of the bundle: the PWA notice sheet by its script
-  # (adr:modootoday/20261110165219), the print sheet with media="print" (adr:modootoday/20261112153723).
+  # (adr:modootoday/20261110165219), the print sheet with media="print" (adr:modootoday/20261112153723), and the
+  # preset sheets, which a site's preset: links after the theme's sheets (adr:modootoday/20261215225612).
   ON_DEMAND = %w[chrome/toast.css chrome/print.css].freeze
 
   def theme_css(site, bundle:)
     files = bundle ? ["#{site}/assets/css/modootoday.css"] : Dir.glob("#{site}/assets/css/modootoday{.css,/**/*.css}")
-    files = files.reject { |f| ON_DEMAND.any? { |o| f.end_with?("/#{o}") } }
+    files = files.reject { |f| ON_DEMAND.any? { |o| f.end_with?("/#{o}") } || f.include?("/modootoday/presets/") }
     files.sum("") { |f| "#{File.read(f)}\n" }
   end
 
