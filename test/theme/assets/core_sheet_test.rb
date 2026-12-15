@@ -8,7 +8,7 @@ class CoreSheetTest < Minitest::Test
   CORE_IMPORTS = %w[
     modootoday/site settings tools/functions tools/mixins
     tokens/primitive tokens/semantic tokens/scale registry/hooks tokens/code-presets tokens/inputs tokens/merge tokens/emit tokens/fonts
-    base/reset base/prose base/bidi base/interaction
+    base/reset base/prose base/bidi base/interaction base/transitions
     layout/shell modootoday/components/core/chrome/header layout/safe-area
   ].freeze
   CORE_COMPONENTS = %w[core/chrome/nav core/chrome/theme-toggle].freeze

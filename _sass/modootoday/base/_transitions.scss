@@ -1,0 +1,9 @@
+// Cross-document view transitions (adr:modootoday/20261215181618): a same-origin link crossfades the page while the header and
+// the doc sidebar stay put; readers who ask for less motion get none. @view-transition stays outside @layer blocks.
+@if $mt-view-transitions {
+  @media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }
+  @include mt-layer(base) {
+    .mt-header { view-transition-name: mt-header; }
+    .mt-doc-nav { view-transition-name: mt-doc-nav; }
+  }
+}
