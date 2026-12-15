@@ -36,6 +36,7 @@ A description that starts with **1.7** marks a key, or the newest form of an old
 | `nav` | `main` | The menu file in `_data/nav/`. An entry with `items:` becomes a group. |
 | `sidebar` | `auto` | Side menu on `doc` pages: `auto` when the menu has groups, `true` always, `false` never. |
 | `page_actions` | `true` | A menu to copy the page or view it as Markdown. `false` turns it off. |
+| `view_transitions` | `true` | Crossfades between pages of the site in browsers that support it, keeping the header and the sidebar in place. Readers who ask for less motion get none. `false` turns it off. |
 | `tokens` | theme values | Changes theme colors and other design tokens. On a strict CSP site, use the [token bridge](customize.md#token-bridge). |
 | `tokens_dark` | theme values | The same for dark mode only. |
 | `site_css` | none | Your own stylesheets, such as `[/assets/css/site.css]`, loaded after the theme's. See [Brand tokens](../recipes/brand-tokens.md). |

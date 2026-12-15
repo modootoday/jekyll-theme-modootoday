@@ -8,7 +8,7 @@ The content rules have their own version header (`md-components v1`) in [RULES.m
 
 ### Added
 
-- The focus ring reads --mt-focus-color, --mt-focus-width and --mt-focus-offset, and widens to 3px in the more-contrast scheme
+- Pages crossfade with a cross-document view transition, the header and the doc sidebar held in place; readers who ask for less motion get none, and modootoday.view_transitions: false turns it off
 
 ## [1.10.0] - 2026-12-15
 

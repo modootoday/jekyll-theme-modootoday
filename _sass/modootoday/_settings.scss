@@ -5,5 +5,6 @@ $mt-overrides-base: () !default;     // partial overrides of $mt-base (fonts, si
 $mt-overrides: () !default;          // partial semantic overrides, light: (primary: #c2410c)
 $mt-overrides-dark: () !default;     // partial semantic overrides, dark
 $mt-color: () !default;             // color inputs: (accent: #0f766e, neutral: warm, contrast: more) (tokens/_inputs.scss)
+$mt-view-transitions: true !default; // false: no cross-document view transitions (base/_transitions.scss)
 $mt-code-theme: theme !default;      // code colors: theme | github (tokens/_code-presets.scss)
 $mt-font-langs: () !default;        // languages that get their own font-sans stack (tokens/_fonts.scss): (ko, ja)
