@@ -1,7 +1,7 @@
 ---
 lang: ko
 permalink: /ko/recipes/search/
-source_rev: sha256:0139e8930923
+source_rev: sha256:8345550651c2
 nav_order: 25
 title: 검색
 description: 헤더 검색을 켜고, 색인에 담을 내용과 검색어를 맞추는 방식을 정하며, 독자가 긴 목록이나 표를 입력해서 거를 수 있게 하는 방법을 설명합니다.
@@ -58,4 +58,4 @@ sections:
   - {name: plans, filter: {facet: 3}}
 ```
 
-그 섹션의 첫 목록이나 표 위에 필드가 생기고, 입력한 단어가 모두 들어 있는 항목만 보이며 몇 개가 보이는지 알려 줍니다. 비교 방식은 `compact: true`와 같습니다. `facet: 3`은 표의 세 번째 열 값마다 버튼을 추가합니다. 디렉터리 페이지에서는 `filter_text: true`로 카드 위에 같은 필드를 둡니다. JavaScript가 없으면 모든 항목이 보입니다. [필터 데모](../layouts/demo/filter.ko.md)를 보세요.
+그 섹션의 첫 목록이나 표 위에 필드가 생기고, 입력한 단어가 모두 들어 있는 항목만 보이며 몇 개가 보이는지 알려 줍니다. 비교 방식은 `compact: true`와 같습니다. `facet: 3`은 표의 세 번째 열 값마다 버튼을 추가합니다. 디렉터리 페이지에서는 `filter_text: true`로 카드 위에 같은 필드를 둡니다. JavaScript가 없으면 모든 항목이 보입니다. `filter:` 옵션은 [컴포넌트 페이지](../components/index.ko.md)에 모두 있고, 두 필터는 [마켓플레이스 스타터의 등록 안내 페이지](https://modootoday.github.io/jekyll-theme-modootoday-marketplace-starter/submit/)에서 볼 수 있습니다.

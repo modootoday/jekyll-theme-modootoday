@@ -109,3 +109,11 @@ starters:
     check: [--twins]
     showcase: {style: pill}
     qa: ["", episodes/, episodes/3/, subscribe/]
+  - name: marketplace
+    repo: modootoday/jekyll-theme-modootoday-marketplace-starter
+    description: A marketplace starter for jekyll-theme-modootoday, with plugin and skill listings, category filters, publishers and a catalog file
+    languages: [en]
+    stacks: [github-pages, jekyll4]
+    check: [--twins, --byte-exact=api]
+    showcase: {style: bar}
+    qa: ["", plugins/, plugins/lantern/, skills/, publishers/, submit/, policy/, search/]

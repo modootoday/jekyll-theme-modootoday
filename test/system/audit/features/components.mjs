@@ -14,7 +14,7 @@ export const EXAMPLE_PAGES = [
   ["components/", "components/index", ALL], ["components/kitchen-sink/", "components/kitchen-sink", ALL],
   ["components/kitchen-sink-rtl/", "components/kitchen-sink-rtl", [""]], ["recipes/figures/charts/", "recipes/figures/charts", ALL],
   ["recipes/figures/widgets/", "recipes/figures/widgets", ALL], ["recipes/figures/math-diagrams/", "recipes/figures/math-diagrams", ALL],
-  ["layouts/demo/filter/", "layouts/demo/filter", [""]], ["layouts/demo/orbit/", "layouts/demo/orbit", [""]],
+  ["layouts/demo/orbit/", "layouts/demo/orbit", [""]],
 ];
 // Views per language: English in both schemes at both ends, the other languages light at the narrow end.
 export const VIEWS = { "": [["light", 360], ["light", 1440], ["dark", 360], ["dark", 1440]], "ko/": [["light", 360]], "ja/": [["light", 360]] };

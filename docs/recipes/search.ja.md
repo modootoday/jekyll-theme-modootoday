@@ -1,7 +1,7 @@
 ---
 lang: ja
 permalink: /ja/recipes/search/
-source_rev: sha256:0139e8930923
+source_rev: sha256:8345550651c2
 nav_order: 25
 title: 検索
 description: ヘッダーの検索を有効にし、インデックスに入れる内容と検索語の照合方法を決め、長いリストや表を読者が入力して絞り込めるようにする方法を説明します。
@@ -58,4 +58,4 @@ sections:
   - {name: plans, filter: {facet: 3}}
 ```
 
-そのセクションの最初のリストか表の上に入力欄ができ、入力した語をすべて含む項目だけを表示して、表示中の件数を知らせます。照合方法は `compact: true` と同じです。`facet: 3` は表の 3 列目の値ごとにボタンを追加します。ディレクトリページでは `filter_text: true` でカードの上に同じ入力欄を置きます。JavaScript がなければすべての項目が表示されます。[絞り込みデモ](../layouts/demo/filter.ja.md)を参照してください。
+そのセクションの最初のリストか表の上に入力欄ができ、入力した語をすべて含む項目だけを表示して、表示中の件数を知らせます。照合方法は `compact: true` と同じです。`facet: 3` は表の 3 列目の値ごとにボタンを追加します。ディレクトリページでは `filter_text: true` でカードの上に同じ入力欄を置きます。JavaScript がなければすべての項目が表示されます。`filter:` のオプションはすべて[コンポーネントのページ](../components/index.ja.md)にあり、両方の絞り込みは[マーケットプレイス用スターターの登録案内ページ](https://modootoday.github.io/jekyll-theme-modootoday-marketplace-starter/submit/)で確認できます。
