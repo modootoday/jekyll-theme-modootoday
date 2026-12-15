@@ -34,7 +34,7 @@ $_mt-tint: map-get((warm: 55, cool: 250), map-get($mt-color, neutral));
   :root:not([data-contrast="standard"]) {
     --mt-muted-foreground: color-mix(in oklab, var(--mt-foreground) 75%, var(--mt-background));
     --mt-border: color-mix(in oklab, var(--mt-foreground) 55%, var(--mt-background));
-    --mt-border-input: color-mix(in oklab, var(--mt-foreground) 55%, var(--mt-background));
+    --mt-focus-width: 3px; --mt-border-input: color-mix(in oklab, var(--mt-foreground) 55%, var(--mt-background));
   }
   :root:not([data-contrast="standard"]) a { text-decoration-thickness: 2px; }
 }

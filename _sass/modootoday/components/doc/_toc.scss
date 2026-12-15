@@ -14,7 +14,7 @@
   .mt-toc a[aria-current] { border-inline-start-color: mt(primary); }
   @media (forced-colors: active) { .mt-toc a[aria-current] { border-inline-start-color: Highlight; } }
   // The column scrolls (overflow-y: auto), which would clip an outer ring.
-  .mt-toc a:focus-visible { outline-offset: -2px; }
+  .mt-toc a:focus-visible { --mt-focus-offset: calc(var(--mt-focus-width, 2px) * -1); }
   .mt-toc-mobile { margin: 0 0 1.5rem; border: 1px solid mt(border); border-radius: mt(radius); background: mt(muted); font-size: .875rem; }
   .mt-toc-mobile > summary { cursor: pointer; padding: .55rem .85rem; font-weight: 600; }
   .mt-toc-mobile > ol { padding: 0 .5rem .6rem 0; max-height: 50vh; overflow-y: auto; }

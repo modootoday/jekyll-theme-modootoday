@@ -11,6 +11,6 @@
   .mt-bill-m:checked ~ .mt-mk-billing label[for="mt-bill-m"], .mt-bill-y:checked ~ .mt-mk-billing label[for="mt-bill-y"] {
     background: mt(foreground); color: mt(background); }
   .mt-bill-m:focus-visible ~ .mt-mk-billing label[for="mt-bill-m"], .mt-bill-y:focus-visible ~ .mt-mk-billing label[for="mt-bill-y"] {
-    outline: 2px solid mt(ring); outline-offset: 2px; }
+    @include mt-focus-ring; }
   @media (forced-colors: active) { .mt-bill-m:checked ~ .mt-mk-billing label[for="mt-bill-m"], .mt-bill-y:checked ~ .mt-mk-billing label[for="mt-bill-y"] { outline: 2px solid; } }
 }

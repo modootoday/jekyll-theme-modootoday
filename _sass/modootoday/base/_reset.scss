@@ -9,6 +9,6 @@
   }
   img { max-width: 100%; height: auto; }
   ::selection { background: color-mix(in srgb, #{mt(primary)} 22%, transparent); }
-  :focus-visible { outline: 2px solid mt(ring); outline-offset: 2px; border-radius: 2px; }
+  :focus-visible { @include mt-focus-ring; border-radius: 2px; }
   @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; animation: none !important; } }
 }

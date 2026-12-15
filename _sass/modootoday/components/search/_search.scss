@@ -9,7 +9,7 @@
     background: mt(muted); color: mt(foreground); width: 2.5rem; transition: border-color .15s, background-color .15s; }
   .mt-search input::placeholder { color: mt(muted-foreground); }
   .mt-search input:hover { border-color: mt(muted-foreground); }
-  .mt-search input:focus-visible { outline-offset: 1px; background: mt(background); }
+  .mt-search input:focus-visible { --mt-focus-offset: 1px; background: mt(background); }
   .mt-search-results { position: absolute; inset-inline-end: 0; top: 100%; z-index: 30; list-style: none; margin: .4rem 0 0; padding: .35rem; width: 22rem; max-width: calc(100vw - 2rem);
     background: mt(card); color: mt(card-foreground); border: 1px solid mt(border); border-radius: mt(radius-lg); box-shadow: mt(shadow); }
   .mt-search-results:empty { display: none; }

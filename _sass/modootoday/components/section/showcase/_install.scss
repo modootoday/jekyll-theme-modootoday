@@ -6,7 +6,6 @@
     border: 1px solid transparent; border-radius: mt(radius); background: mt(primary); color: mt(primary-foreground);
     font: inherit; font-weight: 600; cursor: pointer; }
   .mt-install[hidden] { display: none; }
-  .mt-install:focus-visible { outline: 2px solid mt(ring); outline-offset: 2px; }
   .mt-install-hint { margin: 1rem 0 0; color: mt(muted-foreground); font-size: .875rem; }
   @media (display-mode: standalone), (display-mode: minimal-ui) {
     .mt-c-install { display: none; }

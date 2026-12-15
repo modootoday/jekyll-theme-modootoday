@@ -7,5 +7,5 @@
   .mt-mk-form label { display: block; margin-bottom: .375rem; font-weight: 600; }
   .mt-mk-form input, .mt-mk-form textarea { box-sizing: border-box; width: 100%; min-height: 2.75rem; padding: .5rem .75rem;
     border: 1px solid mt(border); border-radius: mt(radius); background: mt(background); color: mt(foreground); font: inherit; font-size: 1rem; }
-  .mt-mk-form :focus-visible { outline: 2px solid mt(ring); outline-offset: 1px; }
+  .mt-mk-form :focus-visible { --mt-focus-offset: 1px; }
 }
