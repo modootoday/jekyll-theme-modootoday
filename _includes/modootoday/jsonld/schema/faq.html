@@ -5,10 +5,11 @@ so the structured data cannot drift from it. No question prints an empty list, w
 ,"mainEntity":[
 {%- assign _fq_secs = content | split: '<section class="mt-section mt-c-faq' -%}
 {%- for _fs in _fq_secs offset: 1 -%}
-{%- assign _fq_qs = _fs | split: "</section>" | first | split: '<details class="mt-details"><summary>' -%}
-{%- for _q in _fq_qs offset: 1 -%}
-{%- assign _fq_h = _q | split: "</summary>" | first -%}
-{%- assign _fq_a = _q | remove_first: _fq_h | remove_first: "</summary>" | split: "</details>" | first -%}
+{%- assign _fq_qs = _fs | split: "</section>" | first | split: '<details class="mt-details"' -%}
+{%- for _q in _fq_qs offset: 1 -%}{%- comment -%}the opening tag may carry name= (exclusive: true){%- endcomment -%}
+{%- assign _fq_o = _q | split: "<summary>" | first -%}{%- assign _fq_q = _q | remove_first: _fq_o | remove_first: "<summary>" -%}
+{%- assign _fq_h = _fq_q | split: "</summary>" | first -%}
+{%- assign _fq_a = _fq_q | remove_first: _fq_h | remove_first: "</summary>" | split: "</details>" | first -%}
 {%- assign _fq_ps = _fq_a | split: "<pre" -%}{%- assign _fq_a = _fq_ps[0] -%}
 {%- for _p in _fq_ps offset: 1 -%}{%- assign _fq_c = _p | split: "</pre>" | first -%}{%- assign _fq_r = _p | remove_first: _fq_c | remove_first: "</pre>" -%}{%- assign _fq_a = _fq_a | append: " " | append: _fq_r -%}{%- endfor -%}
 {%- assign _fq_h = _fq_h | strip_html | normalize_whitespace | replace: "&lt;", "<" | replace: "&gt;", ">" | replace: "&quot;", '"' | replace: "&#39;", "'" | replace: "&amp;", "&" -%}

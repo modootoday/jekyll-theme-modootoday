@@ -42,7 +42,7 @@ class JsonldTypesTest < Minitest::Test
 
     A details section is not FAQ content.
   MD
-  FAQ_SECTIONS = "sections: [{c: faq, name: faq}, {c: details, name: more}]\n"
+  FAQ_SECTIONS = "sections: [{c: faq, name: faq, exclusive: true}, {c: details, name: more}]\n"
   EMPTY_FAQ = "---\ntitle: Empty\nsections: [{c: faq, name: faq}]\n---\n# Empty\n\n## Questions\n\nNo question yet.\n"
 
   def build(dir, cfg, pages)
@@ -63,7 +63,7 @@ class JsonldTypesTest < Minitest::Test
   # What a reader sees in each FAQ details, as textContent: summary, then the answer without code blocks.
   def visible_faq(page)
     page.scan(%r{<section class="mt-section mt-c-faq.*?</section>}m).flat_map do |sec|
-      sec.scan(%r{<details class="mt-details"><summary>(.*?)</summary>(.*?)</details>}m).map { |q, a| [text(q), text(a.gsub(%r{<pre.*?</pre>}m, " "))] }
+      sec.scan(%r{<details class="mt-details"[^>]*><summary>(.*?)</summary>(.*?)</details>}m).map { |q, a| [text(q), text(a.gsub(%r{<pre.*?</pre>}m, " "))] }
     end
   end
 

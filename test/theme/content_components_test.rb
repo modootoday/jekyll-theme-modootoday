@@ -12,7 +12,7 @@ class ContentComponentsTest < Minitest::Test
     ---
     title: Probe
     hero: {c: split, visual: pic, ratio: "5:7", scene: 9}
-    sections: [{c: filetree, name: ft}, {c: faq, name: faq}, {c: params, name: p}, {c: quote, name: q}, {c: gallery, name: g}, {c: pricing, name: pr, recommended: 2}, {c: subscribe, name: sub}, {c: split, name: sp, visual: pic, side: start, ratio: "5:7", scene: 3}, {c: split, name: sc, visual: code, chrome: terminal}]
+    sections: [{c: filetree, name: ft}, {c: faq, name: faq, exclusive: true}, {c: params, name: p}, {c: quote, name: q}, {c: gallery, name: g}, {c: pricing, name: pr, recommended: 2}, {c: subscribe, name: sub}, {c: split, name: sp, visual: pic, side: start, ratio: "5:7", scene: 3}, {c: split, name: sc, visual: code, chrome: terminal}]
     ---
     # Probe
 
@@ -121,6 +121,7 @@ class ContentComponentsTest < Minitest::Test
   def test_sections
     assert_match(/<ul aria-label="[^"]+"/, h)
     assert_includes h, "mt-c-faq"
+    assert_includes h, '<details class="mt-details" name="mt-x-faq">'
     refute_includes h, "\"@type\":\"FAQPage\""
     assert_includes h, "mt-param-required"
     assert_match(/<figure class="mt-quote">.*<figcaption>/m, h)

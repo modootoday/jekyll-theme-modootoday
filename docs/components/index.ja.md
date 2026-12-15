@@ -1,7 +1,7 @@
 ---
 lang: ja
 permalink: /ja/components/
-source_rev: sha256:ab3c28cd8b80
+source_rev: sha256:912c6bada186
 nav_order: 0
 layout: examples
 title: コンポーネント
@@ -37,7 +37,7 @@ sections:
   - group-disclosure
   - {c: accordion, name: accordion}
   - {c: details, name: details}
-  - {c: faq, name: faq}
+  - {c: faq, name: faq, exclusive: true}
   - {c: steps, name: steps}
   - {c: steps, name: steps-headings}
   - {c: tabs, name: tabs}
@@ -319,7 +319,7 @@ bundle exec jekyll serve
 
 ## 詳細
 
-`status:available` `c: details` セクションでは、各 `###` 見出しがブラウザー標準の開閉要素になります。JavaScript なしで開閉します。
+`status:available` `c: details` セクションでは、各 `###` 見出しがブラウザー標準の開閉要素になります。JavaScript なしで開閉します。セクションに `exclusive: true` を指定すると項目が同じ名前を共有し、一つを開くと開いていた項目が閉じます。下のよくある質問がこの設定を使っています。自動の高さへアニメーションできるブラウザーでは項目が滑らかに開き、視差効果を減らす設定の読者にはすぐに開きます。
 
 ### 何が必要ですか？
 

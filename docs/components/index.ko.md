@@ -1,7 +1,7 @@
 ---
 lang: ko
 permalink: /ko/components/
-source_rev: sha256:ab3c28cd8b80
+source_rev: sha256:912c6bada186
 nav_order: 0
 layout: examples
 title: 컴포넌트
@@ -37,7 +37,7 @@ sections:
   - group-disclosure
   - {c: accordion, name: accordion}
   - {c: details, name: details}
-  - {c: faq, name: faq}
+  - {c: faq, name: faq, exclusive: true}
   - {c: steps, name: steps}
   - {c: steps, name: steps-headings}
   - {c: tabs, name: tabs}
@@ -319,7 +319,7 @@ bundle exec jekyll serve
 
 ## 세부 정보
 
-`status:available` `c: details` 섹션에서는 각 `###` 제목이 브라우저 기본 펼침 요소가 됩니다. JavaScript 없이 열고 닫힙니다.
+`status:available` `c: details` 섹션에서는 각 `###` 제목이 브라우저 기본 펼침 요소가 됩니다. JavaScript 없이 열고 닫힙니다. 섹션에 `exclusive: true`를 주면 항목들이 같은 이름을 나눠 가져서, 하나를 열면 열려 있던 항목이 닫힙니다. 아래 자주 묻는 질문이 이 설정을 씁니다. 자동 높이로 애니메이션할 수 있는 브라우저에서는 항목이 부드럽게 열리고, 동작 줄이기를 켠 독자에게는 바로 열립니다.
 
 ### 무엇이 필요한가요?
 
