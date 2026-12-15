@@ -38,7 +38,7 @@ A description that starts with **1.7** marks a key, or the newest form of an old
 | `page_actions` | `true` | A menu to copy the page or view it as Markdown. `false` turns it off. |
 | `view_transitions` | `true` | Crossfades between pages of the site in browsers that support it, keeping the header and the sidebar in place. Readers who ask for less motion get none. `false` turns it off. |
 | `embed_consent` | `false` | `true` shows each embed as a link that names the other site. The frame, and anything that site sets, loads only when the reader selects it; without JavaScript the link opens the source. |
-| `preset` | none | `studio` gives the site square corners, larger and lighter headings, a narrower text column and a text-link primary button. It is one extra stylesheet; the site's own `tokens` and sheets still win. |
+| `preset` | none | One of four looks. `studio`: square corners, larger and lighter headings, a narrower text column and a text-link primary button. `editorial`: serif headings for Latin scripts, a paper background and an underlined primary link. `product`: rounder corners, heavier headings and a brand-colored primary button. `terminal`: monospace headings and a faint gray page. It is one extra stylesheet; the site's own `tokens` and sheets still win. |
 | `tokens` | theme values | Changes theme colors and other design tokens. On a strict CSP site, use the [token bridge](customize.md#token-bridge). |
 | `tokens_dark` | theme values | The same for dark mode only. |
 | `site_css` | none | Your own stylesheets, such as `[/assets/css/site.css]`, loaded after the theme's. See [Brand tokens](../recipes/brand-tokens.md). |
