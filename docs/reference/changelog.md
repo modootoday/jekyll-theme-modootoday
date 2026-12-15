@@ -12,6 +12,19 @@ Every release, newest first, with the opening words of each change. The full ent
 ## Releases
 
 <!-- spec:docs-index:begin -->
+### [1.10.0](https://github.com/modootoday/jekyll-theme-modootoday/releases/tag/v1.10.0) – 2026-12-15
+
+- **Added (4)**
+  - Four more demos move into the new portfolio starter
+  - Eight more demos move into the new company, oss, course and newsroom starters
+  - The last three layout demos move into the new conference and podcast starters
+  - The filter demo moves into the new marketplace starter
+- **Changed (1)**
+  - Code spans are found in one pass over a line's backtick runs
+- **Fixed (2)**
+  - The starter Theme update workflow no longer fails on a release, which changed the Pages …
+  - An episode's kicker reads Season 1, not Season [n] 1
+
 ### [1.9.0](https://github.com/modootoday/jekyll-theme-modootoday/releases/tag/v1.9.0) – 2026-12-11
 
 - **Added (1)**

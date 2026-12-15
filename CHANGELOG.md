@@ -6,6 +6,12 @@ The content rules have their own version header (`md-components v1`) in [RULES.m
 
 ## [Unreleased]
 
+## [1.10.0] - 2026-12-15
+
+Visual: an episode's kicker reads Season 1; on the docs site the moved layout and filter demos are reference pages with a preview and a live demo link, or redirects to it, the components index and the search recipe link the marketplace submit page, the starter demos show their new pages, and each footer column lists the new links.
+
+1.10.0 publishes the last eight starters, portfolio, company, oss, course, newsroom, conference, podcast and marketplace, so all thirteen planned starters now run as their own template repositories with a live demo. Sixteen more demos move from the docs site into those demos, where each one runs on a real site; their docs pages become reference pages that link the live demo, or redirects to it. The interface catalogs of all 23 languages name the new starters in the demo showcase. The checker finds code spans in one pass, an episode's kicker shows its season number, and the starter Theme update workflow no longer fails on a release.
+
 ### Added
 
 - Four more demos move into the new portfolio starter (adr:modootoday/20261214184105)
@@ -627,7 +633,8 @@ Internal development milestones, never released. They are all part of 1.0.0.
 - Example: `sass.silence_deprecations: [import]` for Dart Sass; `llms.txt` per language generated instead of hand-written.
 - Raw `<name>.md` copies in `_site` on GitHub Pages: caused by content files without front matter (rendered by `jekyll-optional-front-matter` and also copied). Front matter is now required and checked.
 
-[Unreleased]: https://github.com/modootoday/jekyll-theme-modootoday/compare/v1.9.0...HEAD
+[Unreleased]: https://github.com/modootoday/jekyll-theme-modootoday/compare/v1.10.0...HEAD
+[1.10.0]: https://github.com/modootoday/jekyll-theme-modootoday/releases/tag/v1.10.0
 [1.9.0]: https://github.com/modootoday/jekyll-theme-modootoday/releases/tag/v1.9.0
 [1.8.2]: https://github.com/modootoday/jekyll-theme-modootoday/releases/tag/v1.8.2
 [1.8.1]: https://github.com/modootoday/jekyll-theme-modootoday/releases/tag/v1.8.1
