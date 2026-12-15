@@ -1,7 +1,7 @@
 // Studio preset (portfolio, company; adr:modootoday/20261215225612): square corners, a narrower measure, large
 // light headings and a primary action drawn as a ruled text link. Only what differs from base; site tokens still win.
 @include mt-layer(tokens) {
-  :root { --mt-radius: 0; --mt-radius-lg: 0; --mt-heading-weight: 500; --mt-measure: 40rem; --mt-hero-title-size: clamp(2.5rem, 1.5rem + 4vw, 4.5rem); }
+  :root { --mt-radius: 0; --mt-radius-lg: 0; --mt-heading-weight: 500; --mt-measure: 40rem; }
 }
 @include mt-layer(base) {
   h1, h2, h3 { letter-spacing: -0.035em; } // the CJK rule in base keeps 0 for ko, ja and zh (higher specificity)
@@ -9,7 +9,7 @@
   h2 { font-size: calc(#{mt-size(2xl)} * 1.3); }
 }
 @include mt-layer(components) {
-  .mt-hero h1 { font-weight: mt(heading-weight); letter-spacing: -0.035em; }
+  .mt-hero h1 { font-weight: mt(heading-weight); letter-spacing: -0.035em; } // size stays the hero-title-size hook
   .mt-actions > a:first-child, .mt-actions > a:first-child:hover { height: auto; padding: 0 0 .125rem; background: none; border: 0;
     border-bottom: 1px solid currentColor; border-radius: 0; color: mt(foreground); }
   .mt-actions > a:first-child:hover { border-bottom-width: 2px; padding-bottom: 0; }

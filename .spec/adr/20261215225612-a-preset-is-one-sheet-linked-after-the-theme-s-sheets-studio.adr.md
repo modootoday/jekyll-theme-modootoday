@@ -20,7 +20,7 @@ A preset could have gone into the core sheet, but the core sheet has 43 B left u
 
 - **`modootoday.preset: <name>`** links `assets/css/modootoday/presets/<name>.css` after every theme sheet, in both `css` modes, and before the site's own sheets and inline `tokens`. A site's choices therefore still win over the preset's. `modootoday-check` accepts only the names that have a sheet.
 - **A preset sheet holds only what differs from base**: custom property values in the tokens layer, then the few rules a token cannot express, in the base and components layers. It is a fixed registry row with its own gzip cap.
-- **studio**: square corners (`radius` and `radius-lg` 0), heading weight 500 with -0.035em tracking (the base CJK rule keeps 0 for Korean, Japanese and Chinese), h1 and h2 at 1.3 times the base size, a larger hero title, a 40rem measure, and a primary action drawn as a ruled text link in the foreground color.
+- **studio**: square corners (`radius` and `radius-lg` 0), heading weight 500 with -0.035em tracking (the base CJK rule keeps 0 for Korean, Japanese and Chinese), h1 and h2 at 1.3 times the base size (the hero title keeps its `hero-title-size` hook, which only a site sets), a 40rem measure, and a primary action drawn as a ruled text link in the foreground color.
 - The other presets follow in this order: editorial, product, stage, terminal. Each adds one partial, one sheet and one registry row, and widens the checker's list.
 
 ## Consequences
