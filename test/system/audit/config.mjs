@@ -4,7 +4,7 @@ import path from "node:path";
 
 export const WIDTHS = [360, 768, 1024, 1440];
 export const SCHEMES = ["light", "dark"];
-export const PAGES = ["", "guides/install/", "guides/first-page/", "components/", "components/kitchen-sink/", "guides/configuration/", "guides/customize/", "guides/agents/", "reference/changelog/", "reference/api/", "tags/", "categories/", "blog/", "news/", "authors/modootoday/", "layouts/directory/", "layouts/directory/portfolio/", "layouts/directory/team/", "layouts/directory/jobs/", "layouts/directory/events/", "layouts/directory/sponsors/", "layouts/directory/integrations/", "layouts/detail/", "layouts/detail/project/", "layouts/detail/job/", "layouts/detail/event/", "layouts/detail/episode/", "layouts/marketing/", "layouts/marketing/feature/", "layouts/marketing/pricing/", "layouts/marketing/brand/", "layouts/marketing/links/", "layouts/marketing/contact/", "layouts/docs-extra/", "layouts/docs-extra/reference/", "layouts/docs-extra/changelog/", "layouts/docs-extra/roadmap/", "layouts/docs-extra/glossary/", "layouts/docs-extra/hub/", "layouts/docs-extra/course/", "layouts/docs-extra/book/", "layouts/docs-extra/api/", "layouts/documents/", "layouts/documents/legal/", "layouts/documents/resume/", "layouts/blog-news/", "layouts/blog-news/blog/", "layouts/blog-news/post/", "layouts/blog-news/news/", "layouts/blog-news/article/", "layouts/blog-news/archive/", "recipes/site-types/", "recipes/brand-tokens/", "layouts/demo/orbit/", "layouts/demo/filter/", "recipes/figures/math-diagrams/", "recipes/figures/charts/", "recipes/figures/widgets/", "recipes/pwa/", "offline/"];
+export const PAGES = ["", "guides/install/", "guides/first-page/", "components/", "components/kitchen-sink/", "guides/configuration/", "guides/customize/", "guides/agents/", "reference/changelog/", "reference/api/", "tags/", "categories/", "blog/", "news/", "authors/modootoday/", "layouts/directory/", "layouts/directory/portfolio/", "layouts/directory/team/", "layouts/directory/jobs/", "layouts/directory/events/", "layouts/directory/sponsors/", "layouts/directory/integrations/", "layouts/detail/", "layouts/detail/project/", "layouts/detail/job/", "layouts/detail/event/", "layouts/detail/episode/", "layouts/marketing/", "layouts/marketing/feature/", "layouts/marketing/pricing/", "layouts/marketing/brand/", "layouts/marketing/links/", "layouts/marketing/contact/", "layouts/docs-extra/", "layouts/docs-extra/reference/", "layouts/docs-extra/changelog/", "layouts/docs-extra/roadmap/", "layouts/docs-extra/glossary/", "layouts/docs-extra/hub/", "layouts/docs-extra/course/", "layouts/docs-extra/book/", "layouts/docs-extra/api/", "layouts/documents/", "layouts/documents/legal/", "layouts/documents/resume/", "layouts/blog-news/", "layouts/blog-news/blog/", "layouts/blog-news/post/", "layouts/blog-news/news/", "layouts/blog-news/article/", "layouts/blog-news/archive/", "recipes/site-types/", "recipes/brand-tokens/", "layouts/demo/orbit/", "recipes/figures/math-diagrams/", "recipes/figures/charts/", "recipes/figures/widgets/", "recipes/pwa/", "offline/"];
 export const RTL_PAGES = ["components/kitchen-sink-rtl/"]; // English tree only: dir="rtl" mirroring checks
 export const EN_ONLY = ["guides/2026/10/28/archives/"]; // a sample post (post layout + footer term links), URLs differ per language
 // Page types: the pages whose loaded CSS and JS (gzip) test/system/audit/budgets/types.mjs reports. Each page's limit is the sum of
@@ -17,8 +17,6 @@ export const PAGE_TYPES = {
   components: { pages: ["components/", "components/kitchen-sink/"] },
   // A doc page with a script: visual: its site module and the theme helpers it imports.
   visual: { pages: ["layouts/demo/orbit/"] },
-  // Pages with filter: on a list and a table: filter.js and its imports. The records list and a record page are typed in the docs starter's build (STARTERS).
-  filter: { pages: ["layouts/demo/filter/"] },
   // A chart page: the site's Chart.js (about 70 KB gzip) counts in its total but not in a theme limit, so no GUIDE target.
   chart: { pages: ["recipes/figures/charts/"] },
   // The page the service worker shows offline (layout pages/offline): the pages bundle and pwa/offline.js.
@@ -27,7 +25,7 @@ export const PAGE_TYPES = {
 export const GUIDE = { css: 8 * 1024, js: 6 * 1024, sheets: 6, skip: ["components", "chart"] };
 // Pages the CSP audit (csp.mjs) opens under a strict Content-Security-Policy header; a feature with a demo page adds it here.
 // The kitchen sink stays out: it embeds a third-party frame and aligned table columns (kramdown writes style attributes).
-export const CSP_PAGES = ["components/", "", "guides/configuration/", "blog/", "recipes/brand-tokens/", "layouts/demo/orbit/", "layouts/demo/filter/", "recipes/figures/math-diagrams/", "recipes/figures/charts/", "recipes/figures/widgets/", "recipes/pwa/", "offline/"];
+export const CSP_PAGES = ["components/", "", "guides/configuration/", "blog/", "recipes/brand-tokens/", "layouts/demo/orbit/", "recipes/figures/math-diagrams/", "recipes/figures/charts/", "recipes/figures/widgets/", "recipes/pwa/", "offline/"];
 // Pages whose token palette the contrast check (contrast.mjs) measures in each scheme: the theme default, the brand tokens recipe,
 // the GitHub code colours (code_theme: github) and the chart series colours.
 export const CONTRAST_PAGES = ["", "recipes/brand-tokens/", "recipes/figures/charts/"];
@@ -51,6 +49,8 @@ export const STARTERS = {
   newsroom: { header: ["city/"] },
   conference: { header: ["schedule/"], measure: ["schedule/"] },
   podcast: { header: ["episodes/"], measure: ["episodes/3/"] },
+  // The submit page has filter: on a list and a table (filter.js and its imports).
+  marketplace: { csp: true, header: ["plugins/"], measure: ["plugins/lantern/"], types: { filter: ["submit/"] } },
 };
 export const JOBS = Math.max(1, +process.env.QA_JOBS || 4); // pages checked concurrently per colour scheme
 export const langsOf = (site) => ["", "ko/", "ja/"].filter((l) => fs.existsSync(path.join(site, l, "index.html")));

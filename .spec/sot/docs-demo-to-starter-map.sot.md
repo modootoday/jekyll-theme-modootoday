@@ -82,7 +82,7 @@ The six group index pages (`layouts/<group>/index.md`) and `layouts/shells.md` a
 | `layouts/demo/redirect.md` | redirect | docs | `/getting-started/`, the old URL of the guide | 2 | stub |
 | `layouts/demo/search.md` | search | docs | `/search/` | 2 | stub |
 | `layouts/demo/orbit.md` | hero script visual with poster | landing | `/` (product-scene layer) | 7 | stub |
-| `layouts/demo/filter.md` | list and table filter | marketplace | `/plugins/` (facets) | 8 | stub |
+| `layouts/demo/filter.md` | list and table filter | marketplace | `/submit/` | 8 | stub |
 | `layouts/demo/csp.md` | every core component under a strict CSP | docs | `/`, home of a site with `csp: strict` | 2 | stub to its home |
 | `layouts/demo/code-github.md` | GitHub code colors (`code_theme: github`) | docs | `/guide/` | 2 | stub |
 | `recipes/records/index.md` (en) | records list | docs | `/plugins/` | 1 | stub |
@@ -99,7 +99,7 @@ The six group index pages (`layouts/<group>/index.md`) and `layouts/shells.md` a
 | 5 | company, oss, course, newsroom | none ([[adr:modootoday/20261214213631]]) | 8 layout rows | done |
 | 6 | conference, podcast | none ([[adr:modootoday/20261214230412]]) | 3 layout rows | done |
 | 7 | landing | the `product` preset's scene layer | 1 shell row | |
-| 8 | marketplace | the marketplace data shape | 1 feature row | |
+| 8 | marketplace | none ([[adr:modootoday/20261215002214]]) | 1 feature row | done |
 
 Total: 32 layout rows and 14 shell, feature and record rows. The record row covers the records index and its five record pages.
 

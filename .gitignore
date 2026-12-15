@@ -4,7 +4,7 @@ _site/
 .sass-cache/
 .bundle/
 vendor/
-node_modules/
+node_modules
 *.gem
 Gemfile.lock
 gemfiles/*.lock

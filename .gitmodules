@@ -34,3 +34,6 @@
 [submodule "example/podcast"]
 	path = example/podcast
 	url = https://github.com/modootoday/jekyll-theme-modootoday-podcast-starter.git
+[submodule "example/marketplace"]
+	path = example/marketplace
+	url = https://github.com/modootoday/jekyll-theme-modootoday-marketplace-starter.git

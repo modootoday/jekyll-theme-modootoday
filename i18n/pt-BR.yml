@@ -147,7 +147,7 @@ showcase:
   docs_short: "Docs"
   use: "Usar este modelo"
   dismiss: "Ocultar nesta visita"
-  starters: {docs: "Modelo de documentação", blog: "Modelo de blog", landing: "Modelo de landing page", saas: "Modelo de SaaS", help-center: "Modelo de central de ajuda", portfolio: "Modelo de portfólio", company: "Modelo de empresa", oss: "Modelo de projeto de código aberto", course: "Modelo de curso", newsroom: "Modelo de redação", conference: "Modelo de conferência", podcast: "Modelo de podcast"}
+  starters: {docs: "Modelo de documentação", blog: "Modelo de blog", landing: "Modelo de landing page", saas: "Modelo de SaaS", help-center: "Modelo de central de ajuda", portfolio: "Modelo de portfólio", company: "Modelo de empresa", oss: "Modelo de projeto de código aberto", course: "Modelo de curso", newsroom: "Modelo de redação", conference: "Modelo de conferência", podcast: "Modelo de podcast", marketplace: "Modelo de marketplace"}
 pwa:
   offline_title: "Você está off-line"
   offline_text: "Esta página não está salva neste dispositivo. Verifique sua conexão e tente novamente."
