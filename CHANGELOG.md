@@ -8,7 +8,7 @@ The content rules have their own version header (`md-components v1`) in [RULES.m
 
 ## [1.10.0] - 2026-12-15
 
-Visual: an episode's kicker reads Season 1; on the docs site the moved layout and filter demos are reference pages with a preview and a live demo link, or redirects to it, the components index and the search recipe link the marketplace submit page, the starter demos show their new pages, and each footer column lists the new links.
+Visual: every blog demo page is one footer line shorter and its main navigation one link shorter, because the news page moved to the new newsroom starter; the docs site and the other starter demos with a 1.9.0 baseline show no difference. The eight new starter demos have no baseline.
 
 1.10.0 publishes the last eight starters, portfolio, company, oss, course, newsroom, conference, podcast and marketplace, so all thirteen planned starters now run as their own template repositories with a live demo. Sixteen more demos move from the docs site into those demos, where each one runs on a real site; their docs pages become reference pages that link the live demo, or redirects to it. The interface catalogs of all 23 languages name the new starters in the demo showcase. The checker finds code spans in one pass, an episode's kicker shows its season number, and the starter Theme update workflow no longer fails on a release.
 
