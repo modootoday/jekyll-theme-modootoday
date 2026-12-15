@@ -55,7 +55,7 @@ blog:
   authors: "എഴുത്തുകാർ"
 filetree: {label: ഫയൽ ഘടന}
 gallery: {close: അടയ്ക്കുക}
-embed: {title: ഉൾച്ചേർത്ത ഉള്ളടക്കം}
+embed: {title: ഉൾച്ചേർത്ത ഉള്ളടക്കം, notice: "തിരഞ്ഞെടുക്കുമ്പോൾ മാത്രം ലോഡ് ചെയ്യും. ഉറവിടം:"}
 pricing: {recommended: ശുപാർശ ചെയ്യുന്നത്}
 banner: {label: അറിയിപ്പ്, release: "[version] പുറത്തിറങ്ങി.", release_link: "പുതിയതെന്ത്"}
 footnote: {back: സൂചനയിലേക്ക് മടങ്ങുക}

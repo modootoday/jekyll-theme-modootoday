@@ -55,7 +55,7 @@ blog:
   authors: "Autores"
 filetree: {label: Estrutura de arquivos}
 gallery: {close: Fechar}
-embed: {title: Conteúdo incorporado}
+embed: {title: Conteúdo incorporado, notice: "Só carrega quando você seleciona. Origem:"}
 pricing: {recommended: Recomendado}
 banner: {label: Aviso, release: "[version] foi lançada.", release_link: "Novidades"}
 footnote: {back: Voltar à referência}

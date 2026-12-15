@@ -55,7 +55,7 @@ blog:
   authors: "Автори"
 filetree: {label: Структура файлів}
 gallery: {close: Закрити}
-embed: {title: Вбудований вміст}
+embed: {title: Вбудований вміст, notice: "Завантажується, лише коли ви його виберете. Джерело:"}
 pricing: {recommended: Рекомендовано}
 banner: {label: Оголошення, release: "Вийшла версія [version].", release_link: "Що нового"}
 footnote: {back: Назад до посилання}

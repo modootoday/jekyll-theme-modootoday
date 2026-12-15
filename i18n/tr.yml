@@ -55,7 +55,7 @@ blog:
   authors: "Yazarlar"
 filetree: {label: Dosya yapısı}
 gallery: {close: Kapat}
-embed: {title: Gömülü içerik}
+embed: {title: Gömülü içerik, notice: "Yalnızca seçtiğinizde yüklenir. Kaynak:"}
 pricing: {recommended: Önerilen}
 banner: {label: Duyuru, release: "[version] çıktı.", release_link: "Yenilikler"}
 footnote: {back: Göndermeye dön}

@@ -2,7 +2,7 @@
   `file:<name>` alone in a paragraph right before a fenced block → div.mt-code > p.mt-code-title + the block.
   `progress:<0-100>` → span.mt-progress > progress[max=100] labelled progress.label, plus "N%" as text.
   `embed:https://… Title` alone in a paragraph → div.mt-embed > iframe (lazy; title = the words after the URL,
-  else embed.title). `loading:spinner|bar` and `skeleton:text|card|image|avatar|row` → role=status
+  else embed.title); with embed_consent: true a link to the URL instead, which content/embed.js swaps for the frame. `loading:spinner|bar` and `skeleton:text|card|image|avatar|row` → role=status
   placeholders labelled loading.label (optional loading sheet). Footnote back-links get aria-label footnote.back. modootoday-check validates the values.
   With modootoday.chart.enabled, `chart:<type>` alone before a table → figure.mt-chart (inline/chart.html).
   `widget:<element>` alone in a paragraph, for an element: of modootoday.scripts → that custom element (inline/widget.html).{%- endcomment -%}
@@ -33,7 +33,9 @@
 {%- assign _v = _b | split: "</code></p>" | first -%}
 {%- if _v contains "<" or _v contains '"' or _v == _b -%}{{ _key }}{{ _b }}
 {%- else -%}{%- assign _u = _v | split: " " | first -%}{%- assign _t = _v | remove_first: _u | strip | default: mt_t_embed_title -%}
-<div class="mt-embed"><iframe src="https://{{ _u }}" title="{{ _t }}" loading="lazy" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>{{ _b | remove_first: _v | remove_first: "</code></p>" }}
+{%- if site.modootoday.embed_consent == true -%}{%- assign _h = _u | split: "/" | first -%}
+<div class="mt-embed mt-embed-consent"><a class="mt-embed-load" href="https://{{ _u }}" data-title="{{ _t }}"><strong>{{ _t }}</strong><span>{{ mt_t_embed_notice }} {{ _h }}</span></a></div>
+{%- else -%}<div class="mt-embed"><iframe src="https://{{ _u }}" title="{{ _t }}" loading="lazy" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>{%- endif -%}{{ _b | remove_first: _v | remove_first: "</code></p>" }}
 {%- endif -%}{%- endfor -%}{%- endcapture -%}{%- endif -%}
 {%- assign _key = _o | append: "loading:" -%}
 {%- capture _ld %}<span class="mt-sr-only">{{ mt_t_loading_label }}</span>{% endcapture -%}

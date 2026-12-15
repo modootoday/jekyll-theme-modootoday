@@ -1,4 +1,4 @@
-// jsdom tests for the theme modules structure/accordion.js, chrome/theme-toggle.js, content/code-copy.js and chrome/menu.js. Run: npm test
+// jsdom tests for the theme modules structure/accordion.js, chrome/theme-toggle.js, content/code-copy.js, content/embed.js and chrome/menu.js. Run: npm test
 const test = require("node:test");
 const assert = require("node:assert");
 const { JSDOM } = require("jsdom");
@@ -84,4 +84,17 @@ test("menu: arrows move between items, Esc closes and returns focus, outside cli
   d.open = true;
   w.document.getElementById("out").dispatchEvent(new w.MouseEvent("click", { bubbles: true }));
   assert.strictEqual(d.open, false);
+});
+
+test("embed consent: the link becomes the frame only on click", async () => {
+  const w = dom('<div class="mt-embed mt-embed-consent"><a class="mt-embed-load" href="https://video.example/e/1" data-title="A talk"><strong>A talk</strong></a></div>').window;
+  await run("content/embed.js", w);
+  const d = w.document;
+  assert.strictEqual(d.querySelector("iframe"), null);
+  d.querySelector(".mt-embed-load").click();
+  const f = d.querySelector(".mt-embed > iframe");
+  assert.strictEqual(f.src, "https://video.example/e/1");
+  assert.strictEqual(f.title, "A talk");
+  assert.strictEqual(d.querySelector(".mt-embed-load"), null);
+  assert.strictEqual(d.activeElement, f);
 });

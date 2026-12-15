@@ -55,7 +55,7 @@ blog:
   authors: "作者"
 filetree: {label: 文件结构}
 gallery: {close: 关闭}
-embed: {title: 嵌入内容}
+embed: {title: 嵌入内容, notice: "仅在选择后加载。来源："}
 pricing: {recommended: 推荐}
 banner: {label: 公告, release: "[version] 已发布。", release_link: "新功能"}
 footnote: {back: 返回正文}

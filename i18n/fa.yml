@@ -55,7 +55,7 @@ blog:
   authors: "نویسندگان"
 filetree: {label: ساختار پرونده‌ها}
 gallery: {close: بستن}
-embed: {title: محتوای جاسازی‌شده}
+embed: {title: محتوای جاسازی‌شده, notice: "فقط وقتی انتخابش کنید بارگیری می‌شود. منبع:"}
 pricing: {recommended: پیشنهادی}
 banner: {label: اطلاعیه, release: "[version] منتشر شد.", release_link: "تازه‌ها"}
 footnote: {back: بازگشت به ارجاع}

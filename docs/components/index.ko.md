@@ -1,7 +1,7 @@
 ---
 lang: ko
 permalink: /ko/components/
-source_rev: sha256:912c6bada186
+source_rev: sha256:40673f63d0dd
 nav_order: 0
 layout: examples
 title: 컴포넌트
@@ -220,7 +220,7 @@ theme: jekyll-theme-modootoday
 
 ## 임베드
 
-`status:available` embed와 콜론, https URL, 선택 제목으로 된 코드 스팬만 있는 문단은 지연 로드되는 16:9 프레임이 되며, 로드되는 동안에도 자리를 유지합니다.
+`status:available` embed와 콜론, https URL, 선택 제목으로 된 코드 스팬만 있는 문단은 지연 로드되는 16:9 프레임이 되며, 로드되는 동안에도 자리를 유지합니다. 사이트 설정에서 `embed_consent: true`로 하면 대신 다른 사이트 이름을 밝힌 링크가 보이고, 프레임은 독자가 선택할 때만 불러옵니다([설정](../guides/configuration.ko.md) 참고).
 
 `embed:https://modootoday.github.io/jekyll-theme-modootoday/assets/images/sample.svg 샘플 페이지 그림`
 

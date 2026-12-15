@@ -55,7 +55,7 @@ blog:
   authors: "Tác giả"
 filetree: {label: Cây thư mục}
 gallery: {close: Đóng}
-embed: {title: Nội dung nhúng}
+embed: {title: Nội dung nhúng, notice: "Chỉ tải khi bạn chọn. Nguồn:"}
 pricing: {recommended: Đề xuất}
 banner: {label: Thông báo, release: "Đã phát hành [version].", release_link: "Có gì mới"}
 footnote: {back: Quay lại chỗ tham chiếu}

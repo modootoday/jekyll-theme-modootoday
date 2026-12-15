@@ -55,7 +55,7 @@ blog:
   authors: "Autoren"
 filetree: {label: Dateistruktur}
 gallery: {close: Schließen}
-embed: {title: Eingebetteter Inhalt}
+embed: {title: Eingebetteter Inhalt, notice: "Wird erst geladen, wenn du es auswählst. Quelle:"}
 pricing: {recommended: Empfohlen}
 banner: {label: Ankündigung, release: "[version] ist erschienen.", release_link: "Was ist neu"}
 footnote: {back: Zurück zum Verweis}

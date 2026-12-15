@@ -55,7 +55,7 @@ blog:
   authors: "著者一覧"
 filetree: {label: ファイル構成}
 gallery: {close: 閉じる}
-embed: {title: 埋め込みコンテンツ}
+embed: {title: 埋め込みコンテンツ, notice: "選択したときだけ読み込みます。読み込み元:"}
 pricing: {recommended: おすすめ}
 banner: {label: お知らせ, release: "[version] を公開しました。", release_link: "新機能"}
 footnote: {back: 本文に戻る}

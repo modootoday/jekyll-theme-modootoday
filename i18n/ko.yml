@@ -55,7 +55,7 @@ blog:
   authors: "필자"
 filetree: {label: 파일 구조}
 gallery: {close: 닫기}
-embed: {title: 삽입된 콘텐츠}
+embed: {title: 삽입된 콘텐츠, notice: "선택할 때만 불러옵니다. 출처:"}
 pricing: {recommended: 추천}
 banner: {label: 공지, release: "[version] 버전이 나왔어요.", release_link: "새 기능 보기"}
 footnote: {back: 본문으로 돌아가기}
