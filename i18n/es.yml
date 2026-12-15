@@ -55,7 +55,7 @@ blog:
   authors: "Autores"
 filetree: {label: Árbol de archivos}
 gallery: {close: Cerrar}
-embed: {title: Contenido incrustado}
+embed: {title: Contenido incrustado, notice: "Solo se carga cuando lo seleccionas. Origen:"}
 pricing: {recommended: Recomendado}
 banner: {label: Aviso, release: "Ya está disponible [version].", release_link: "Novedades"}
 footnote: {back: Volver a la referencia}

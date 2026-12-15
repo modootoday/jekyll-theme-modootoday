@@ -214,7 +214,7 @@ Images, figures, diagrams, embedded frames and widgets.
 
 ## Embeds
 
-`status:available` A paragraph holding only a code span that starts with embed and a colon, then an https URL and an optional title, becomes a lazy 16:9 frame that keeps its space while it loads.
+`status:available` A paragraph holding only a code span that starts with embed and a colon, then an https URL and an optional title, becomes a lazy 16:9 frame that keeps its space while it loads. With `embed_consent: true` in the site settings, it shows a link naming the other site instead, and the frame loads only when the reader selects it (see [Configuration](../guides/configuration.md)).
 
 `embed:https://modootoday.github.io/jekyll-theme-modootoday/assets/images/sample.svg Sample page drawing`
 

@@ -1,7 +1,7 @@
 ---
 lang: ja
 permalink: /ja/components/
-source_rev: sha256:912c6bada186
+source_rev: sha256:40673f63d0dd
 nav_order: 0
 layout: examples
 title: コンポーネント
@@ -220,7 +220,7 @@ theme: jekyll-theme-modootoday
 
 ## 埋め込み
 
-`status:available` embed とコロン、https の URL、任意のタイトルからなるコードスパンだけの段落は、遅延読み込みされる 16:9 のフレームになり、読み込み中も領域を確保します。
+`status:available` embed とコロン、https の URL、任意のタイトルからなるコードスパンだけの段落は、遅延読み込みされる 16:9 のフレームになり、読み込み中も領域を確保します。サイト設定で `embed_consent: true` にすると、代わりに相手のサイト名を示すリンクが表示され、フレームは読者が選択したときだけ読み込みます（[設定](../guides/configuration.ja.md) を参照）。
 
 `embed:https://modootoday.github.io/jekyll-theme-modootoday/assets/images/sample.svg サンプルページの図`
 

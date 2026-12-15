@@ -56,7 +56,7 @@ blog:
   authors: "Authors"
 filetree: {label: File tree}
 gallery: {close: Close}
-embed: {title: Embedded content}
+embed: {title: Embedded content, notice: "Loads only when you select it. Source:"}
 pricing: {recommended: Recommended}
 banner: {label: Announcement, release: "[version] is out.", release_link: "What's new"}
 footnote: {back: Back to reference}

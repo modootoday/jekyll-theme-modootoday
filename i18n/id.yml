@@ -55,7 +55,7 @@ blog:
   authors: "Penulis"
 filetree: {label: Struktur berkas}
 gallery: {close: Tutup}
-embed: {title: Konten sematan}
+embed: {title: Konten sematan, notice: "Dimuat hanya saat Anda memilihnya. Sumber:"}
 pricing: {recommended: Direkomendasikan}
 banner: {label: Pengumuman, release: "[version] sudah rilis.", release_link: "Yang baru"}
 footnote: {back: Kembali ke rujukan}

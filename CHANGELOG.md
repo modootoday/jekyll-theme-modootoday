@@ -8,7 +8,7 @@ The content rules have their own version header (`md-components v1`) in [RULES.m
 
 ### Added
 
-- C: details and c: faq take exclusive: true, which keeps one item open without a script, and their panels ease open where the browser can animate to an automatic height
+- Modootoday.embed_consent: true shows each embed as a link naming the other site, and the frame loads only when the reader selects it
 
 ## [1.10.0] - 2026-12-15
 
