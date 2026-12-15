@@ -1,7 +1,7 @@
 ---
 lang: ja
 permalink: /ja/guides/configuration/
-source_rev: sha256:4296f53a19e9
+source_rev: sha256:6469ccba7dbb
 nav_order: 20
 title: 設定
 description: _config.yml の modootoday キーに書くサイト全体の設定をすべてまとめ、それぞれの既定値、変わる点、詳しく説明しているページを示します。
@@ -43,7 +43,7 @@ modootoday:
 | `sidebar` | `auto` | `doc` ページのサイドメニュー。`auto` はメニューにグループがあるとき、`true` は常に表示、`false` は表示しない。 |
 | `page_actions` | `true` | ページのコピーや Markdown 表示ができるメニュー。`false` で消える。 |
 | `view_transitions` | `true` | 対応するブラウザーでサイト内のページを移るとき画面をなめらかに切り替え、ヘッダーとサイドバーはそのまま残す。動きを減らす設定の読者には使わない。`false` で無効にする。 |
-| `embed_consent` | `false` | `true` にすると、各 `embed:` が相手のサイト名を示すリンクとして表示される。フレームとそのサイトが残すものは、読者が選択したときだけ読み込む。JavaScript がなければリンクが元の URL を開く。 |
+| `embed_consent` | `false` | `true` にすると、各埋め込みが相手のサイト名を示すリンクとして表示される。フレームとそのサイトが残すものは、読者が選択したときだけ読み込む。JavaScript がなければリンクが元の URL を開く。 |
 | `tokens` | テーマの値 | テーマの色などのデザイントークンを変える。厳格な CSP のサイトでは[トークンブリッジ](customize.ja.md#トークンブリッジ)を使う。 |
 | `tokens_dark` | テーマの値 | 同じことをダークモードだけで行う。 |
 | `site_css` | なし | `[/assets/css/site.css]` のような独自のスタイルシートを、テーマのシートの後に読み込む。[ブランドトークン](../recipes/brand-tokens.ja.md)を参照。 |
