@@ -31,6 +31,7 @@ class ViewTransitionsTest < Minitest::Test
     assert_match(/@media ?\(prefers-reduced-motion: ?no-preference\) ?\{ ?@view-transition ?\{ ?navigation: ?auto;? ?\}/, css)
     assert_match(/\.mt-header ?\{ ?view-transition-name: ?mt-header;? ?\}/, css)
     assert_match(/\.mt-doc-nav ?\{ ?view-transition-name: ?mt-doc-nav;? ?\}/, css)
+    assert_match(/::view-transition-old\(mt-header\), ?::view-transition-old\(mt-doc-nav\) ?\{ ?display: ?none;? ?\}/, css)
   end
 
   def test_off_by_config

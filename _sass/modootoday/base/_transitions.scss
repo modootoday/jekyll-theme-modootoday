@@ -1,7 +1,12 @@
 // Cross-document view transitions (adr:modootoday/20261215181618): a same-origin link crossfades the page while the header and
 // the doc sidebar stay put; readers who ask for less motion get none. @view-transition stays outside @layer blocks.
 @if $mt-view-transitions {
-  @media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }
+  @media (prefers-reduced-motion: no-preference) {
+    @view-transition { navigation: auto; }
+    // The chrome switches at once: only the page between it crossfades, so no frame shows two headers blended.
+    ::view-transition-old(mt-header), ::view-transition-old(mt-doc-nav) { display: none; }
+    ::view-transition-new(mt-header), ::view-transition-new(mt-doc-nav), ::view-transition-group(mt-header), ::view-transition-group(mt-doc-nav) { animation: none; }
+  }
   @include mt-layer(base) {
     .mt-header { view-transition-name: mt-header; }
     .mt-doc-nav { view-transition-name: mt-doc-nav; }
