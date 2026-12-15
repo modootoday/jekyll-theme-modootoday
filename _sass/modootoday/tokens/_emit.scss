@@ -6,10 +6,13 @@
     @include mt-emit($mt-primitive, "mt-p-");
     @include mt-emit($mt-base);
     @include mt-emit($mt-light);
+    @include mt-color-foreground;
   }
   @media (prefers-color-scheme: dark) {
-    :root:not([data-theme="light"]) { @include mt-emit($mt-dark); }
+    :root:not([data-theme="light"]) { @include mt-emit($mt-dark); @include mt-color-foreground; }
   }
-  :root[data-theme="dark"] { color-scheme: dark; @include mt-emit($mt-dark); }
+  :root[data-theme="dark"] { color-scheme: dark; @include mt-emit($mt-dark); @include mt-color-foreground; }
   :root[data-theme="light"] { color-scheme: light; }
+  // After the dark blocks, with their specificity, so it holds in both schemes.
+  @if map-get($mt-color, contrast) == more { @include mt-contrast-more; } @else { @media (prefers-contrast: more) { @include mt-contrast-more; } }
 }

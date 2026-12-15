@@ -10,6 +10,22 @@ preload:
 
 This page wears a made-up teal brand with a self-hosted heading font. Switch between light and dark to see both palettes; the rest of the docs keep the default look.
 
+## Three color inputs
+
+Most brands need one color. Set it, and the theme derives the rest:
+
+```yaml
+modootoday:
+  color:
+    accent: "#0f766e"   # your brand color
+    neutral: warm       # neutral | warm | cool: tints the grays
+    contrast: standard  # standard | more
+```
+
+The accent becomes `brand`, and `primary`, `link` and `ring` are the accent mixed with the page text, in light and dark mode alike, so you set no dark values. The text on a primary fill follows the accent where the browser has `contrast-color()`; elsewhere it stays the theme's, and `modootoday-check` fails if that pair is below 4.5:1. Set `accent_foreground` to choose it yourself.
+
+Every site also gets a more-contrast scheme: readers who ask their system for more contrast see stronger borders and secondary text. `contrast: more` turns it on for everyone. The maps below still apply after the inputs, so any token you set there wins.
+
 ## The token bridge
 
 Create `_sass/modootoday/_site.scss` in your site. The theme imports it before its own settings, so the maps you set there change the tokens in the core sheet and in every optional stylesheet. Nothing is inline, and you do not shadow `assets/css/modootoday.scss`.

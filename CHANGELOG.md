@@ -6,6 +6,10 @@ The content rules have their own version header (`md-components v1`) in [RULES.m
 
 ## [Unreleased]
 
+### Added
+
+- A site sets its color with modootoday.color (accent, neutral, contrast), and every site follows the reader's more-contrast setting
+
 ## [1.10.0] - 2026-12-15
 
 Visual: every blog demo page is one footer line shorter and its main navigation one link shorter, because the news page moved to the new newsroom starter; the docs site and the other starter demos with a 1.9.0 baseline show no difference. The eight new starter demos have no baseline.

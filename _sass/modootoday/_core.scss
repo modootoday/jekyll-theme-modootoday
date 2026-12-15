@@ -10,6 +10,7 @@
 @import "tokens/scale";
 @import "registry/hooks";
 @import "tokens/code-presets";
+@import "tokens/inputs";
 @import "tokens/merge";
 @if $mt-css-layers { @layer mt.tokens, mt.base, mt.layout, mt.components; }
 @import "tokens/emit";

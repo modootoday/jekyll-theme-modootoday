@@ -1,7 +1,7 @@
 ---
 lang: ko
 permalink: /ko/recipes/brand-tokens/
-source_rev: sha256:3d1eb13a0aa7
+source_rev: sha256:fd3161945194
 nav_order: 15
 title: 브랜드 토큰
 description: 토큰 브리지로 브랜드의 색과 글꼴을 테마에 입히고, 사이트 스타일시트와 미리 불러오는 글꼴까지 엄격한 CSP 아래에서 함께 쓰는 방법을 설명합니다.
@@ -15,6 +15,22 @@ preload:
 > 이 페이지는 [영어 원문](brand-tokens.md)의 번역입니다. 내용이 다르면 영어 문서가 우선합니다.
 
 이 페이지에는 가상의 청록색 브랜드와 자체 호스팅한 제목 글꼴을 입혔습니다. 라이트와 다크를 바꿔 가며 두 팔레트를 확인해 보세요. 나머지 문서는 기본 모습을 그대로 유지합니다.
+
+## 색 입력 세 가지
+
+브랜드 색은 대개 하나면 됩니다. 그 색만 정하면 나머지는 테마가 만듭니다.
+
+```yaml
+modootoday:
+  color:
+    accent: "#0f766e"   # 브랜드 색
+    neutral: warm       # neutral | warm | cool: 회색에 색감을 더함
+    contrast: standard  # standard | more
+```
+
+강조색은 `brand`가 되고, `primary`, `link`, `ring`은 강조색에 본문 글자색을 섞어 만듭니다. 라이트와 다크에서 같은 방식으로 만들기 때문에 다크 값을 따로 적지 않아도 됩니다. primary 위의 글자색은 브라우저에 `contrast-color()`가 있으면 강조색에 맞춰 정해지고, 없으면 테마 기본값을 씁니다. 그 조합이 4.5:1에 못 미치면 `modootoday-check`가 실패합니다. 직접 고르려면 `accent_foreground`를 적습니다.
+
+모든 사이트에 대비를 높인 모습도 생깁니다. 시스템에서 대비를 높여 달라고 설정한 독자에게는 테두리와 보조 글자가 더 진하게 보입니다. `contrast: more`로 두면 모든 독자에게 이 모습을 보여 줍니다. 아래 맵은 입력보다 나중에 적용되므로 거기서 정한 토큰이 이깁니다.
 
 ## 토큰 브리지
 
