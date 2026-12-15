@@ -8,7 +8,7 @@ The content rules have their own version header (`md-components v1`) in [RULES.m
 
 ### Added
 
-- Pages crossfade with a cross-document view transition, the header and the doc sidebar held in place; readers who ask for less motion get none, and modootoday.view_transitions: false turns it off
+- C: details and c: faq take exclusive: true, which keeps one item open without a script, and their panels ease open where the browser can animate to an automatic height
 
 ## [1.10.0] - 2026-12-15
 

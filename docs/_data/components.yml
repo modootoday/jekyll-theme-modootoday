@@ -5,8 +5,8 @@
 accordion: {slots: {panels: {min: 1}}, parts: [section.mt-c-accordion, 'h3 > button[aria-expanded]']}
 chart: {i18n: [chart.data], params: {type: {allowed: [bar, line, area, pie, doughnut], required: true}, data: {required: false}, stacked: {allowed: [true, false], required: false}, horizontal: {allowed: [true, false], required: false}}, parts: [figure.mt-chart, .mt-chart-canvas, .mt-chart-data, 'figure.mt-chart table']}
 cta: {slots: {actions: {required: true}}, parts: [.mt-cta]}
-details: {slots: {panels: {min: 1}}, parts: [section.mt-c-details, details.mt-details, summary > h3]}
-faq: {slots: {panels: {min: 1}}, parts: [section.mt-c-faq, details.mt-details]}
+details: {params: {exclusive: {allowed: [true, false], required: false}}, slots: {panels: {min: 1}}, parts: [section.mt-c-details, details.mt-details, summary > h3]}
+faq: {params: {exclusive: {allowed: [true, false], required: false}}, slots: {panels: {min: 1}}, parts: [section.mt-c-faq, details.mt-details]}
 features: {params: {cols: {allowed: [2, 3, 4], required: false}, badge: {allowed: [bottom], required: false}}, slots: {items: {min: 1}}, parts: [ul > li, .mt-cols-2, .mt-cols-3, .mt-cols-4, .mt-badge-bottom]}
 filetree: {i18n: [filetree.label], slots: {items: {min: 1}}, parts: [section.mt-c-filetree, 'ul[aria-label]']}
 gallery: {i18n: [gallery.close], slots: {items: {min: 1}}, parts: [a.mt-gallery-thumb, a.mt-lightbox, .mt-lightbox-close]}

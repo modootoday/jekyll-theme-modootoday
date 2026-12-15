@@ -34,7 +34,7 @@ sections:
   - group-disclosure
   - {c: accordion, name: accordion}
   - {c: details, name: details}
-  - {c: faq, name: faq}
+  - {c: faq, name: faq, exclusive: true}
   - {c: steps, name: steps}
   - {c: steps, name: steps-headings}
   - {c: tabs, name: tabs}
@@ -313,7 +313,7 @@ bundle exec jekyll serve
 
 ## Details
 
-`status:available` In a `c: details` section, each `###` heading becomes a native disclosure. It opens and closes without JavaScript.
+`status:available` In a `c: details` section, each `###` heading becomes a native disclosure. It opens and closes without JavaScript. With `exclusive: true` on the section, its items share one name, so opening one closes the one that was open; the FAQ below uses it. Where the browser can animate to an automatic height, an item eases open, unless the reader asks for reduced motion.
 
 ### What does it need?
 
