@@ -1,7 +1,7 @@
 ---
 lang: ja
 permalink: /ja/guides/configuration/
-source_rev: sha256:6469ccba7dbb
+source_rev: sha256:53ce1e02b262
 nav_order: 20
 title: 設定
 description: _config.yml の modootoday キーに書くサイト全体の設定をすべてまとめ、それぞれの既定値、変わる点、詳しく説明しているページを示します。
@@ -44,6 +44,7 @@ modootoday:
 | `page_actions` | `true` | ページのコピーや Markdown 表示ができるメニュー。`false` で消える。 |
 | `view_transitions` | `true` | 対応するブラウザーでサイト内のページを移るとき画面をなめらかに切り替え、ヘッダーとサイドバーはそのまま残す。動きを減らす設定の読者には使わない。`false` で無効にする。 |
 | `embed_consent` | `false` | `true` にすると、各埋め込みが相手のサイト名を示すリンクとして表示される。フレームとそのサイトが残すものは、読者が選択したときだけ読み込む。JavaScript がなければリンクが元の URL を開く。 |
+| `preset` | なし | `studio` にすると、角が四角くなり、見出しが大きく細くなり、本文の幅が狭まり、主ボタンが下線付きのリンクになる。スタイルシートが一つ増えるだけで、サイトの `tokens` と独自のシートが引き続き優先される。 |
 | `tokens` | テーマの値 | テーマの色などのデザイントークンを変える。厳格な CSP のサイトでは[トークンブリッジ](customize.ja.md#トークンブリッジ)を使う。 |
 | `tokens_dark` | テーマの値 | 同じことをダークモードだけで行う。 |
 | `site_css` | なし | `[/assets/css/site.css]` のような独自のスタイルシートを、テーマのシートの後に読み込む。[ブランドトークン](../recipes/brand-tokens.ja.md)を参照。 |

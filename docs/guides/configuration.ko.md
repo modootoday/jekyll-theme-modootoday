@@ -1,7 +1,7 @@
 ---
 lang: ko
 permalink: /ko/guides/configuration/
-source_rev: sha256:6469ccba7dbb
+source_rev: sha256:53ce1e02b262
 nav_order: 20
 title: 설정
 description: _config.yml의 modootoday 키 아래에 두는 사이트 전체 설정을 모두 정리하고, 각 설정의 기본값, 바뀌는 점, 자세히 설명하는 페이지를 알려 줍니다.
@@ -44,6 +44,7 @@ modootoday:
 | `page_actions` | `true` | 페이지를 복사하거나 Markdown으로 보는 메뉴입니다. `false`면 끕니다. |
 | `view_transitions` | `true` | 지원하는 브라우저에서 사이트 안 페이지를 옮길 때 화면을 부드럽게 바꾸고, 헤더와 사이드바는 그대로 둡니다. 움직임 줄이기를 켠 독자에게는 쓰지 않습니다. `false`로 끕니다. |
 | `embed_consent` | `false` | `true`로 하면 각 임베드가 다른 사이트 이름을 밝힌 링크로 보입니다. 프레임과 그 사이트가 남기는 것은 독자가 선택할 때만 불러옵니다. JavaScript가 없으면 링크가 원래 주소를 엽니다. |
+| `preset` | 없음 | `studio`로 하면 모서리가 각지고, 제목이 더 크고 가늘어지며, 본문 폭이 좁아지고, 주 버튼이 밑줄 링크로 바뀝니다. 스타일시트 하나가 더 붙을 뿐이고, 사이트의 `tokens`와 자체 시트가 여전히 우선합니다. |
 | `tokens` | 테마 값 | 테마 색 같은 디자인 토큰을 바꿉니다. 엄격한 CSP 사이트는 [토큰 브리지](customize.ko.md#토큰-브리지)를 씁니다. |
 | `tokens_dark` | 테마 값 | 같은 일을 다크 모드에서만 합니다. |
 | `site_css` | 없음 | `[/assets/css/site.css]`처럼 직접 만든 스타일시트를 테마 시트 뒤에 불러옵니다. [브랜드 토큰](../recipes/brand-tokens.ko.md) 참고. |
