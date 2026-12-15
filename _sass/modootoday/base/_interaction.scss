@@ -2,5 +2,5 @@
 // Overrides of component sizes (touch targets, forced colors) live in modootoday/_access.scss.
 @include mt-layer(base) {
   .mt-main:focus { outline: none; }
-  [tabindex="0"]:focus-visible { outline-offset: -2px; } // tabs, panels, scroll regions: ring inside the box
+  [tabindex="0"]:focus-visible { --mt-focus-offset: calc(var(--mt-focus-width, 2px) * -1); } // tabs, panels, scroll regions: ring inside the box
 }

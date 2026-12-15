@@ -8,7 +8,7 @@ The content rules have their own version header (`md-components v1`) in [RULES.m
 
 ### Added
 
-- A site sets its color with modootoday.color (accent, neutral, contrast), and every site follows the reader's more-contrast setting
+- The focus ring reads --mt-focus-color, --mt-focus-width and --mt-focus-offset, and widens to 3px in the more-contrast scheme
 
 ## [1.10.0] - 2026-12-15
 

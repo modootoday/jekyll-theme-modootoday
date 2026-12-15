@@ -29,7 +29,6 @@
   .mt-mk-linklist a { display: block; padding: .875rem 1rem; border: 1px solid mt(border); border-radius: mt(radius-lg);
     background: mt(card); color: mt(card-foreground); font-weight: 600; text-decoration: none; }
   .mt-mk-linklist a:hover { border-color: mt(border-input); }
-  .mt-mk-linklist a:focus-visible { outline: 2px solid mt(ring); outline-offset: 2px; }
 }
 // Marketing page text stops at the measure; the link page is one narrow centred column.
 @include mt-layer(components) { @include mt-kit-measure(".mt-main.mt-mk"); }

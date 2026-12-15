@@ -4,7 +4,7 @@
   .mt-search-form > label { flex-basis: 100%; font-weight: 600; }
   .mt-search-form > input { flex: 1 1 14rem; min-height: 2.75rem; padding: 0 .875rem; font-size: 1rem; color: mt(foreground);
     background: mt(background); border: 1px solid mt(border); border-radius: mt(radius); }
-  .mt-search-form > input:focus-visible { outline: 2px solid mt(ring); outline-offset: 1px; }
+  .mt-search-form > input:focus-visible { --mt-focus-offset: 1px; }
   .mt-search-hint { flex-basis: 100%; margin: 0; font-size: .875rem; color: mt(muted-foreground); }
   .mt-search-page-results { list-style: none; margin: 1.5rem 0 0; padding: 0; max-width: mt(narrow); display: grid; gap: .5rem; }
   .mt-search-page-results:empty { display: none; }

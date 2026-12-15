@@ -14,7 +14,7 @@
   .mt-card-post-title a { color: inherit; text-decoration: none; }
   .mt-card-post-title a::after { content: ""; position: absolute; inset: 0; }
   .mt-card-post-title a:focus-visible { outline: none; }
-  .mt-card-post:has(.mt-card-post-title a:focus-visible) { outline: 2px solid mt(ring); outline-offset: 4px; border-radius: mt(radius); }
+  .mt-card-post:has(.mt-card-post-title a:focus-visible) { @include mt-focus-ring; outline-offset: calc(var(--mt-focus-offset, 2px) + 2px); border-radius: mt(radius); }
   .mt-card-post-excerpt { display: -webkit-box; margin: 0; overflow: hidden; color: mt(muted-foreground); font-size: mt-size(sm); line-height: mt-leading(sm);
     -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; }
   .mt-post-list[data-variant="list"] .mt-card-post-cover { display: none; }

@@ -13,7 +13,7 @@
   .mt-menu summary::-webkit-details-marker { display: none; }
   .mt-nav-group summary > .mt-icon { margin-inline-start: .3em; }
   .mt-nav a > .mt-icon { margin-inline-start: .25em; opacity: .7; }
-  .mt-nav a:focus-visible, .mt-menu a:focus-visible, .mt-menu summary:focus-visible { outline-offset: -2px; } // inside the box: menus scroll
+  .mt-nav a:focus-visible, .mt-menu a:focus-visible, .mt-menu summary:focus-visible { --mt-focus-offset: calc(var(--mt-focus-width, 2px) * -1); } // inside the box: menus scroll
   .mt-menu > ul { list-style: none; margin: 0; position: absolute; top: calc(100% + .4rem); inset-inline-start: 0; z-index: 30; display: block; min-width: 12rem; padding: .35rem;
     background: mt(card); border: 1px solid mt(border); border-radius: mt(radius-lg); box-shadow: mt(shadow);
     max-height: calc(100dvh - #{mt(header-height)} - var(--mt-safe-top) - 1rem); overflow-y: auto; overscroll-behavior: contain; }

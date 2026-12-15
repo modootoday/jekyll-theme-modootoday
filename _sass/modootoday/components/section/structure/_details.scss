@@ -6,7 +6,6 @@
   .mt-details > summary::-webkit-details-marker { display: none; }
   .mt-details > summary h3 { margin: 0; font-size: 1rem; }
   .mt-details > summary:hover { color: mt(primary); }
-  .mt-details > summary:focus-visible { outline: 2px solid mt(ring); outline-offset: 2px; }
   .mt-details > summary::after { content: ""; flex: none; width: .5rem; height: .5rem; margin-inline-end: .25rem; border: solid mt(muted-foreground);
     border-width: 0 2px 2px 0; transform: translateY(-25%) rotate(45deg); transition: transform .2s; }
   .mt-details[open] > summary::after { transform: translateY(25%) rotate(-135deg); }

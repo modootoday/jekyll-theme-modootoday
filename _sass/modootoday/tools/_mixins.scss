@@ -6,3 +6,7 @@
 @mixin mt-layer($name) {
   @if $mt-css-layers { @layer mt.#{$name} { @content; } } @else { @content; }
 }
+
+// The focus ring (adr:modootoday/20261215173622): one outline read from three custom properties, so a component or a
+// site changes only what differs (--mt-focus-color, --mt-focus-width, --mt-focus-offset) and the contrast scheme widens all.
+@mixin mt-focus-ring { outline: var(--mt-focus-width, 2px) solid var(--mt-focus-color, #{mt(ring)}); outline-offset: var(--mt-focus-offset, 2px); }

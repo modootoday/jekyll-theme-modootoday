@@ -24,7 +24,7 @@ modootoday:
 
 The accent becomes `brand`, and `primary`, `link` and `ring` are the accent mixed with the page text, in light and dark mode alike, so you set no dark values. The text on a primary fill follows the accent where the browser has `contrast-color()`; elsewhere it stays the theme's, and `modootoday-check` fails if that pair is below 4.5:1. Set `accent_foreground` to choose it yourself.
 
-Every site also gets a more-contrast scheme: readers who ask their system for more contrast see stronger borders and secondary text. `contrast: more` turns it on for everyone. The maps below still apply after the inputs, so any token you set there wins.
+Every site also gets a more-contrast scheme: readers who ask their system for more contrast see stronger borders and secondary text. `contrast: more` turns it on for everyone. That scheme also widens the focus ring to 3px; your own stylesheet can set the ring with `--mt-focus-color`, `--mt-focus-width` and `--mt-focus-offset`. The maps below still apply after the inputs, so any token you set there wins.
 
 ## The token bridge
 
