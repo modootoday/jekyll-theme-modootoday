@@ -1,0 +1,40 @@
+// Site color inputs (adr:modootoday/20261215152921): accent, neutral (neutral | warm | cool), contrast
+// (standard | more), accent-foreground. With none set the maps are untouched and the output is unchanged.
+$mt-color: map-merge((neutral: neutral, contrast: standard), $mt-color);
+$_mt-tint: map-get((warm: 55, cool: 250), map-get($mt-color, neutral));
+@if $_mt-tint {
+  $_p: ();
+  @each $k, $v in $mt-primitive {
+    @if str-index("#{$k}", "gray-") == 1 { $v: unquote("color-mix(in oklab, #{$v} 97%, oklch(0.6 0.1 #{$_mt-tint}))"); }
+    $_p: map-merge($_p, ($k: $v));
+  }
+  $mt-primitive: $_p;
+}
+@if map-has-key($mt-color, accent) {
+  $mt-base: map-merge($mt-base, (color-accent: map-get($mt-color, accent)));
+  // Mixed against each scheme's own surfaces, so one list serves light and dark.
+  $_a: (
+    brand: var(--mt-color-accent),
+    primary: unquote("color-mix(in oklab, var(--mt-color-accent) 85%, var(--mt-foreground))"),
+    link: var(--mt-primary), ring: var(--mt-primary),
+    accent: unquote("color-mix(in oklab, var(--mt-color-accent) 6%, var(--mt-background))")
+  );
+  @if map-has-key($mt-color, accent-foreground) { $_a: map-merge($_a, (primary-foreground: map-get($mt-color, accent-foreground))); }
+  $mt-light: map-merge($mt-light, $_a);
+  $mt-dark: map-merge($mt-dark, $_a);
+}
+// Text on primary follows the accent where contrast-color() exists; the checker vouches for the fallback.
+@mixin mt-color-foreground {
+  @if map-has-key($mt-color, accent) and not map-has-key($mt-color, accent-foreground) {
+    @supports (color: contrast-color(red)) { --mt-primary-foreground: contrast-color(var(--mt-primary)); }
+  }
+}
+// More contrast: mixes of foreground into background, so the same values hold in both schemes.
+@mixin mt-contrast-more {
+  :root:not([data-contrast="standard"]) {
+    --mt-muted-foreground: color-mix(in oklab, var(--mt-foreground) 75%, var(--mt-background));
+    --mt-border: color-mix(in oklab, var(--mt-foreground) 55%, var(--mt-background));
+    --mt-border-input: color-mix(in oklab, var(--mt-foreground) 55%, var(--mt-background));
+  }
+  :root:not([data-contrast="standard"]) a { text-decoration-thickness: 2px; }
+}

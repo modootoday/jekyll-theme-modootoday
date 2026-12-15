@@ -1,7 +1,7 @@
 ---
 lang: ko
 permalink: /ko/guides/configuration/
-source_rev: sha256:6b3fbd0d024e
+source_rev: sha256:c87a47fdc9e9
 nav_order: 20
 title: 설정
 description: _config.yml의 modootoday 키 아래에 두는 사이트 전체 설정을 모두 정리하고, 각 설정의 기본값, 바뀌는 점, 자세히 설명하는 페이지를 알려 줍니다.
@@ -35,6 +35,7 @@ modootoday:
 |---|---|---|
 | `badges` | `true` | 상태 코드 스팬을 배지로 보여 줍니다. `false`면 코드 그대로 둡니다. |
 | `code_theme` | `theme` | 코드 블록 색입니다. 테마 색(`theme`)이나 GitHub 색(`github`)을 고릅니다. [코드 색](customize.ko.md#코드-색) 참고. |
+| `color` | 없음 | 색 입력 세 가지입니다. `accent`(`#hex` 색), `neutral`(`neutral`, `warm`, `cool`), `contrast`(`standard`, `more`). [브랜드 토큰](../recipes/brand-tokens.ko.md#색-입력-세-가지) 참고. |
 | `color_scheme` | `auto` | 라이트·다크 모드입니다. `auto`는 기기를 따르고, `auto-dark`·`auto-light`는 시작 모드를, `light`·`dark`는 고정 모드를 정합니다. |
 | `components` | 전체 | 사이트가 내보낼 컴포넌트 CSS와 JS를 줄입니다. |
 | `css_layers` | `false` | 테마 CSS를 `@layer mt.*`로 감쌉니다. |

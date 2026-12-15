@@ -7,7 +7,7 @@ class CoreSheetTest < Minitest::Test
   ROOT = File.expand_path("../../..", __dir__)
   CORE_IMPORTS = %w[
     modootoday/site settings tools/functions tools/mixins
-    tokens/primitive tokens/semantic tokens/scale registry/hooks tokens/code-presets tokens/merge tokens/emit tokens/fonts
+    tokens/primitive tokens/semantic tokens/scale registry/hooks tokens/code-presets tokens/inputs tokens/merge tokens/emit tokens/fonts
     base/reset base/prose base/bidi base/interaction
     layout/shell modootoday/components/core/chrome/header layout/safe-area
   ].freeze

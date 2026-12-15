@@ -29,6 +29,7 @@ A description that starts with **1.7** marks a key, or the newest form of an old
 |---|---|---|
 | `badges` | `true` | Shows status code spans as badges. `false` keeps them as code. |
 | `code_theme` | `theme` | Code block colors: the theme's (`theme`) or GitHub's (`github`). See [Code colors](customize.md#code-colors). |
+| `color` | none | Three color inputs: `accent` (a `#hex` color), `neutral` (`neutral`, `warm` or `cool`) and `contrast` (`standard` or `more`). See [Brand tokens](../recipes/brand-tokens.md#three-color-inputs). |
 | `color_scheme` | `auto` | Light or dark mode. `auto` follows the device; `auto-dark` and `auto-light` pick a start; `light` and `dark` fix one. |
 | `components` | all | Limits which component CSS and JS the site ships. |
 | `css_layers` | `false` | Wraps the theme CSS in `@layer mt.*`. |

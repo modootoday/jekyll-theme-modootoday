@@ -1,7 +1,7 @@
 ---
 lang: ja
 permalink: /ja/guides/configuration/
-source_rev: sha256:6b3fbd0d024e
+source_rev: sha256:c87a47fdc9e9
 nav_order: 20
 title: 設定
 description: _config.yml の modootoday キーに書くサイト全体の設定をすべてまとめ、それぞれの既定値、変わる点、詳しく説明しているページを示します。
@@ -35,6 +35,7 @@ modootoday:
 |---|---|---|
 | `badges` | `true` | ステータスのコードスパンをバッジで表示する。`false` ならコードのまま。 |
 | `code_theme` | `theme` | コードブロックの色。テーマの色(`theme`)か GitHub の色(`github`)を選ぶ。[コードの色](customize.ja.md#コードの色)を参照。 |
+| `color` | なし | 三つの色の入力。`accent`(`#hex` の色)、`neutral`(`neutral`、`warm`、`cool`)、`contrast`(`standard`、`more`)。[ブランドトークン](../recipes/brand-tokens.ja.md#三つの色の入力)を参照。 |
 | `color_scheme` | `auto` | ライト・ダークの表示。`auto` は端末に合わせ、`auto-dark`・`auto-light` は開始時の表示を、`light`・`dark` は固定の表示を決める。 |
 | `components` | すべて | サイトが配信するコンポーネントの CSS と JS を絞る。 |
 | `css_layers` | `false` | テーマの CSS を `@layer mt.*` で包む。 |
