@@ -3,6 +3,8 @@
 
 # Prints the CHANGELOG.md entry for one version (the body under `## [X.Y.Z]`, without the heading),
 # used as the GitHub Release notes. Usage: script/release-notes vX.Y.Z|X.Y.Z [CHANGELOG.md]
+# The entry's `Visual:` paragraph is QA wording for the visual run, so the notes open with the summary
+# and keep it at the end in a collapsed details block.
 # Exits 1 when the version has no entry or the entry is empty.
 version = ARGV.fetch(0) { abort "usage: script/release-notes vX.Y.Z [CHANGELOG.md]" }.delete_prefix("v")
 file = ARGV[1] || File.expand_path("../CHANGELOG.md", __dir__)
@@ -11,4 +13,13 @@ start = lines.index { |l| l.match?(/^## \[#{Regexp.escape(version)}\]/) } or abo
 body = lines[(start + 1)..].take_while { |l| !l.start_with?("## ") && !l.match?(/^\[[^\]]+\]: /) }
 notes = body.join("\n").strip
 abort "#{file}: `## [#{version}]` entry is empty" if notes.empty?
+at = body.index { |l| l.start_with?("Visual: ") }
+if at
+  visual = body.delete_at(at)
+  body.delete_at(at) if body[at] == ""
+  rest = body.join("\n").strip
+  text = visual.delete_prefix("Visual: ").sub(/\A[a-z]/, &:upcase)
+  details = "<details>\n<summary>Visual regression review</summary>\n\n#{text}\n\n</details>"
+  notes = rest.empty? ? details : "#{rest}\n\n#{details}"
+end
 puts notes

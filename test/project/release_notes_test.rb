@@ -30,4 +30,20 @@ class ReleaseNotesTest < Minitest::Test
       refute run_script("Unreleased", f)[2].success?, "empty entry fails"
     end
   end
+
+  # The Visual line is QA wording: the notes open with the summary and keep it last, collapsed.
+  def test_visual_line_moves_into_a_closing_details_block
+    Dir.mktmpdir do |d|
+      f = File.join(d, "CHANGELOG.md")
+      File.write(f, "## [3.0.0] - 2026-01-03\n\nVisual: the home page is taller.\n\nSummary.\n\n### Fixed\n\n- a\n\n## [2.9.0] - 2026-01-02\n\nVisual: none.\n")
+      out, _, st = run_script("3.0.0", f)
+      assert st.success?
+      assert_equal "Summary.\n\n### Fixed\n\n- a\n\n<details>\n<summary>Visual regression review</summary>\n\n" \
+                   "The home page is taller.\n\n</details>\n", out
+      assert_match(/\A<details>\n.*\nNone\.\n\n<\/details>\n\z/m, run_script("2.9.0", f)[0])
+    end
+    out = run_script("v1.12.0")[0]
+    refute_match(/^Visual: /, out)
+    assert_match(/\A1\.12\.0 puts/, out)
+  end
 end
