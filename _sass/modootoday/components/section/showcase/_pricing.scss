@@ -13,7 +13,11 @@
   .mt-plan li { padding-block: .375rem; margin: 0; }
   .mt-plan .mt-actions { margin-top: auto; }
   .mt-plan .mt-actions > a { flex: 1; justify-content: center; }
-  .mt-plan-recommended { background: mt(card); }
+  .mt-plan-recommended { background: mt(card); outline: 2px solid mt(primary); outline-offset: -2px; }
+  // One primary per grid: only the recommended plan's link keeps the primary look (a preset's too); the others are secondary.
+  .mt-plan:not(.mt-plan-recommended) .mt-actions > a:first-child { &, &:hover { height: 2.5rem; min-height: 0; padding: 0 1rem;
+    border: 1px solid mt(border); border-radius: mt(radius); background: mt(background); color: mt(foreground); text-decoration: none; } }
+  .mt-plan:not(.mt-plan-recommended) .mt-actions > a:first-child:hover { background: mt(accent); }
   .mt-plan-recommended > :is(h2, h3) { padding-inline-end: 7rem; }
   .mt-plan-flag { position: absolute; inset-block-start: 1.5rem; inset-inline-end: 1.5rem; margin: 0; padding: .125rem .5rem; border-radius: mt(radius-pill);
     background: mt(accent); color: mt(foreground); font-size: mt-size(xs); line-height: mt-leading(xs); font-weight: 500; }

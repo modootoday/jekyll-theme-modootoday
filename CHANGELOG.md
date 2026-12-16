@@ -6,6 +6,12 @@ The content rules have their own version header (`md-components v1`) in [RULES.m
 
 ## [Unreleased]
 
+Visual: studio, editorial and terminal starters: filter chips, tags, badges and the brand mark take the preset's corners. studio and editorial marketing and detail pages: the primary action is a text link; product and stage: those actions and form submits are brand-filled; editorial h1 and h2 slightly larger. marketing layouts: the page title is smaller (h1 size) and takes the preset's weight and tracking. wide pages (company home and similar): intro paragraphs wrap at the measure. pricing pages and sections: only the recommended plan's button is filled, and that plan is ringed.
+
+### Added
+
+- New tokens `radius-pill` (default 999px) and `radius-mark` (default .4rem) shape pills, chips, tags, badges, the plan flag, the billing switch and the header brand mark; studio sets them to 0, editorial to 2px and 4px, terminal to 4px and 6px. (adr:modootoday/20261216231716)
+
 ### Changed
 
 - The RubyGems page links the documentation site
@@ -13,6 +19,10 @@ The content rules have their own version header (`md-components v1`) in [RULES.m
 ### Fixed
 
 - The twenty translated docs home pages show the current install pin
+- With a preset, every primary action follows it: marketing page actions, a detail page's call to action and the search button, not only the first CTA link; studio and editorial keep form buttons filled, and editorial h1 and h2 are a step larger (1.05 times). (adr:modootoday/20261216231716)
+- Marketing page titles (brand, contact, download, feature, links and pricing layouts) are sized and weighted like every other h1, so they follow the preset; the hero size is kept for heroes. (adr:modootoday/20261216231716) Upgrade: a site that set --mt-hero-title-size to size marketing page titles sets .mt-mk-head h1 in its own stylesheet instead.
+- On `layout: wide` pages, paragraphs, quotes and plain lists stop at the reading measure; tables, grids and sections keep the full width. (adr:modootoday/20261216231716)
+- Pricing grids (`layout: pricing` and `c: pricing`) show one primary button, on the recommended plan, which also gets a 2px ring in the primary color; the other plans' links are outlined. (adr:modootoday/20261216231716)
 
 ## [1.12.0] - 2026-12-16
 
