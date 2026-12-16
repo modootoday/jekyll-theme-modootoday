@@ -1,7 +1,7 @@
 ---
 lang: ko
 permalink: /ko/recipes/figures/charts/
-source_rev: sha256:bfc6e3dda3e6
+source_rev: sha256:f4f8d8428aa4
 nav_order: 26
 title: 차트
 description: Markdown 표를 차트 figure로 바꾸거나 데이터 파일을 차트로 보여 주고, 표는 모든 독자가 받는 텍스트로 남깁니다.
@@ -98,6 +98,8 @@ figure에는 색 구성마다 시리즈 색 8개가 있고, 모두 페이지 배
 ```
 
 `--mt-chart-1`부터 `--mt-chart-8`까지는 시리즈, `--mt-chart-grid`는 격자선, `--mt-chart-text`는 축 텍스트입니다. 테마는 이 값을 설정하지 않으므로 설정한 값은 두 색 구성에 모두 적용됩니다. 다크 구성만 바꾸려면 사이트의 다크 구성 선택자 아래에서 한 번 더 설정합니다.
+
+사이트 강조색(`modootoday.color.accent`, [설정](../../guides/configuration.ko.md) 참고)을 정하면 훅을 설정하지 않아도 차트가 그 색을 따릅니다. 시리즈 1은 주 색, 시리즈 8은 흐린 텍스트 색이 되고, 강조색과 가장 가까운 기본 색은 시리즈 2~7에서 빠집니다. 직접 설정한 훅은 그대로 우선합니다.
 
 ## Chart.js 직접 호스팅
 

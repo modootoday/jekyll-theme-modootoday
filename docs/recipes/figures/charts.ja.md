@@ -1,7 +1,7 @@
 ---
 lang: ja
 permalink: /ja/recipes/figures/charts/
-source_rev: sha256:bfc6e3dda3e6
+source_rev: sha256:f4f8d8428aa4
 nav_order: 26
 title: グラフ
 description: Markdown の表をグラフの figure にしたり、データファイルをグラフとして表示したりします。表はすべての読者が受け取るテキストとして残ります。
@@ -98,6 +98,8 @@ figure には配色ごとに 8 つの系列の色があり、どれもページ�
 ```
 
 `--mt-chart-1` から `--mt-chart-8` は系列、`--mt-chart-grid` はグリッド線、`--mt-chart-text` は軸のテキストです。テーマはこれらを設定しないので、設定した値は両方の配色に適用されます。ダークの配色だけを変えるには、サイトのダーク配色のセレクターの下でもう一度設定します。
+
+サイトのアクセント色（`modootoday.color.accent`、[設定](../../guides/configuration.ja.md)を参照）を決めると、フックを設定しなくてもグラフがその色に従います。系列 1 は主要色、系列 8 は控えめなテキストの色になり、アクセント色にいちばん近い既定の色は系列 2〜7 から外れます。設定したフックは引き続き優先されます。
 
 ## Chart.js を自分でホストする
 

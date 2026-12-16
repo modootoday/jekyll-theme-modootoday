@@ -6,6 +6,10 @@ The content rules have their own version header (`md-components v1`) in [RULES.m
 
 ## [Unreleased]
 
+### Added
+
+- With modootoday.color.accent set, charts draw series 1 in the primary color and series 8 in the muted text color, and the default color nearest the accent leaves series 2 to 7; the chart module reads every series, grid and text hook back as #rrggbb, so color-mix() values work and area fills stay translucent; modootoday-check warns when accent_foreground leaves series 1 below 3:1 on the page (adr:modootoday/20261216135932)
+
 ## [1.11.0] - 2026-12-16
 
 Visual: the docs Configuration page is taller in every width and scheme, from the new rows for color, embed_consent, preset and view_transitions; the other docs pages and the thirteen starter demos show no difference.
