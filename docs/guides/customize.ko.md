@@ -1,11 +1,12 @@
 ---
 lang: ko
 permalink: /ko/guides/customize/
-source_rev: sha256:474fcac72c55
+source_rev: sha256:6af9f4e01b85
 nav_order: 50
 title: 커스터마이즈
 description: 토큰과 토큰 브리지로 색, 모서리, 글꼴을 바꾸고, 직접 만든 스타일시트를 더하거나 Sass 파셜을 덮어써서 테마를 사이트에 맞추는 방법을 설명합니다.
 sections:
+  - presets
   - tokens
   - bridge
   - code
@@ -19,6 +20,23 @@ sections:
 
 > [!NOTE]
 > 이 페이지는 [영어 원문](customize.md)의 번역입니다. 내용이 다르면 영어 문서가 우선합니다.
+
+## 프리셋
+
+프리셋은 테마 모양을 몇 군데 바꾸는 스타일시트 한 장입니다. `modootoday.preset`으로 하나를 고르고, 기본 모양을 쓰려면 키를 빼세요. 사이트의 토큰과 스타일시트는 프리셋보다 우선합니다.
+
+```yaml
+modootoday:
+  preset: studio
+```
+
+| 프리셋 | 바뀌는 점 | 이 프리셋을 쓰는 스타터 |
+| --- | --- | --- |
+| `studio` | 모서리가 각지고, 제목이 더 크고 가늘어지며, 본문 폭이 좁아지고, 주 동작이 밑줄 텍스트 링크로 바뀝니다. | [Portfolio](https://modootoday.github.io/jekyll-theme-modootoday-portfolio-starter/work/), [Company](https://modootoday.github.io/jekyll-theme-modootoday-company-starter/team/) |
+| `editorial` | 라틴 문자 제목이 세리프로 바뀌고(한국어·일본어·중국어 제목은 산세리프 유지), 배경이 종이색이 되며, 주 링크에 밑줄이 붙습니다. | [Blog](https://modootoday.github.io/jekyll-theme-modootoday-blog-starter/), [Newsroom](https://modootoday.github.io/jekyll-theme-modootoday-newsroom-starter/) |
+| `product` | 모서리가 더 둥글어지고, 제목이 한 단계 커지면서 굵고 촘촘해지며, 주 버튼이 브랜드 색으로 채워집니다. | [SaaS](https://modootoday.github.io/jekyll-theme-modootoday-saas-starter/brand/), [Landing](https://modootoday.github.io/jekyll-theme-modootoday-landing-starter/privacy/), [Marketplace](https://modootoday.github.io/jekyll-theme-modootoday-marketplace-starter/submit/) |
+| `terminal` | 라틴 문자 제목이 고정폭 글꼴로 바뀌고, 모서리가 작아지며, 본문 폭이 넓어지고, 바탕이 회색 계열이 됩니다. | [Docs](https://modootoday.github.io/jekyll-theme-modootoday-docs-starter/api/), [OSS](https://modootoday.github.io/jekyll-theme-modootoday-oss-starter/sponsors/) |
+| `stage` | `color_scheme`을 정하지 않으면 다크 모드로 시작하고(독자의 전환 버튼은 그대로 동작), 모서리가 둥글며, 제목이 굵은 대문자가 되고, 주 버튼이 브랜드 색으로 채워집니다. | [Conference](https://modootoday.github.io/jekyll-theme-modootoday-conference-starter/schedule/), [Podcast](https://modootoday.github.io/jekyll-theme-modootoday-podcast-starter/episodes/3/) |
 
 ## 디자인 토큰
 

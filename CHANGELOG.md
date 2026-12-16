@@ -6,6 +6,10 @@ The content rules have their own version header (`md-components v1`) in [RULES.m
 
 ## [Unreleased]
 
+### Changed
+
+- The Customize guide opens with a Presets section: what each of the five presets changes and the starter demos that use it
+
 ### Fixed
 
 - The studio, editorial, product and stage presets now style the first action on home pages and minimal shells too, where the base primary button used to win
