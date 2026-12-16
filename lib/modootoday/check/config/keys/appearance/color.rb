@@ -52,6 +52,15 @@ module Modootoday
             [scheme, r.round(2)] if r < 4.5
           end
         end
+
+        # [scheme, ratio] where primary, chart series 1 (adr:modootoday/20261216135932), is below 3:1 on the page;
+        # only reachable with accent_foreground, since the default text on primary is the page background itself.
+        def weak_series(accent)
+          SCHEMES.filter_map do |scheme, (fg, page)|
+            r = ratio(mix(accent, fg, 0.85), rgb(page))
+            [scheme, r.round(2)] if r < 3
+          end
+        end
       end
 
       color = lambda do |ctx, path, v|
@@ -67,6 +76,11 @@ module Modootoday
 
         ColorInputs.weak_pairs(v["accent"].to_s, v["accent_foreground"]&.to_s).each do |scheme, r|
           ctx.errs << "_config.yml: #{path}: text on primary is #{r}:1 in #{scheme} mode, below 4.5:1; set accent_foreground or pick another accent"
+        end
+        next unless v.key?("accent_foreground")
+
+        ColorInputs.weak_series(v["accent"].to_s).each do |scheme, r|
+          ctx.warns << "_config.yml: #{path}: chart series 1 (primary) is #{r}:1 on the #{scheme} page, below 3:1; set --mt-chart-1"
         end
       end
       Schema.register(Key.new(name: "color", type: :any, check: color))

@@ -3,5 +3,6 @@
 ---
 {%- include modootoday/config.html -%}
 $mt-css-layers: {{ mt_css_layers }};
+$mt-color: ({{ mt_color }});
 @import "modootoday/sheet";
 {% include modootoday/assets/imports.html row="chart" %}

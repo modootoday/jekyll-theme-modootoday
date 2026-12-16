@@ -94,6 +94,8 @@ The figure carries eight series colors for each scheme, and every one has at lea
 
 `--mt-chart-1` to `--mt-chart-8` are the series, `--mt-chart-grid` the grid lines and `--mt-chart-text` the axis text. The theme never sets them, so a value you set applies in both schemes; set it again under your dark-scheme selector to change only the dark one.
 
+With a site accent (`modootoday.color.accent`, see [Configuration](../../guides/configuration.md)), the charts follow it without any hook: series 1 is the primary color, series 8 the muted text color, and the default color nearest the accent drops out of series 2 to 7. A hook you set still wins.
+
 ## Self-host Chart.js
 
 The theme does not ship Chart.js. Put one pinned copy on your site, so a strict Content Security Policy needs nothing added and no reader request goes to a CDN:

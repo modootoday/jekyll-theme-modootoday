@@ -6,10 +6,21 @@ import { onThemeChange } from "../theme/current.js";
 const DASH = [[], [6, 3], [2, 2], [8, 3, 2, 3]];
 const fill = (s, v) => s.replace(/\[(\w+)\]/g, (m, k) => v[k] ?? m);
 
+// Any CSS color (color-mix() too) reads back as #rrggbb from one canvas pixel; without a 2D context (jsdom) it passes.
+let px;
+const hex = (c) => {
+  px ??= document.createElement("canvas").getContext?.("2d", { willReadFrequently: true });
+  if (!px || !c) return c;
+  px.clearRect(0, 0, 1, 1);
+  px.fillStyle = c;
+  px.fillRect(0, 0, 1, 1);
+  return "#" + [...px.getImageData(0, 0, 1, 1).data.slice(0, 3)].map((v) => v.toString(16).padStart(2, "0")).join("");
+};
+
 // Colours are the hooks chart.css resolves on the figure for the current scheme; area fills a #rrggbb hook at 20%.
 export function chartConfig(fig, data, still) {
   const cs = getComputedStyle(fig);
-  const hook = (n) => cs.getPropertyValue(`--mt-chart-s${n}`).trim();
+  const hook = (n) => hex(cs.getPropertyValue(`--mt-chart-s${n}`).trim());
   const color = (i) => hook((i % 8) + 1);
   const type = fig.dataset.type;
   const opts = fig.dataset.opts || "";
