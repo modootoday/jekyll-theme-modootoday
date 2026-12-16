@@ -18,6 +18,8 @@ module LayoutSite
     src = "#{dir}/src"
     FileUtils.cp_r(from || Starters::Sources.path(starter), src)
     FileUtils.rm_rf(["#{src}/_site", "#{src}/.jekyll-cache"])
+    # A starter's preset would add its sheet to every build; these tests probe the base theme (a config: may set one).
+    File.write("#{src}/_config.yml", File.read("#{src}/_config.yml").gsub(/^  # The look on top of the theme:.*\n|^  preset: \S+\n/, ""))
     pages.to_h { |n, (fm, body)| [n, "---\n#{fm}---\n#{body || "Body text.\n"}"] }.merge(files).each do |n, text|
       FileUtils.mkdir_p(File.dirname("#{src}/#{n}"))
       File.write("#{src}/#{n}", text)
