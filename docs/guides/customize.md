@@ -3,6 +3,7 @@ nav_order: 50
 title: Customize
 description: Change colors, radius and fonts with tokens and the token bridge, add your own stylesheets, or override Sass partials.
 sections:
+  - presets
   - tokens
   - bridge
   - code
@@ -13,6 +14,23 @@ sections:
 # Customize
 
 Start with tokens. Reach for Sass partials only when tokens are not enough.
+
+## Presets
+
+A preset is one extra stylesheet that changes the theme's look in a few places. Pick one with `modootoday.preset`, or leave the key out for the base look. Your tokens and stylesheets still win over the preset.
+
+```yaml
+modootoday:
+  preset: studio
+```
+
+| Preset | What changes | Starters that use it |
+| --- | --- | --- |
+| `studio` | Square corners, larger and lighter headings, a narrower text column, and the primary action drawn as an underlined text link. | [Portfolio](https://modootoday.github.io/jekyll-theme-modootoday-portfolio-starter/), [Company](https://modootoday.github.io/jekyll-theme-modootoday-company-starter/) |
+| `editorial` | Serif headings for Latin scripts (Korean, Japanese and Chinese headings stay sans), a paper background and an underlined primary link. | [Blog](https://modootoday.github.io/jekyll-theme-modootoday-blog-starter/), [Newsroom](https://modootoday.github.io/jekyll-theme-modootoday-newsroom-starter/) |
+| `product` | Rounder corners, heavier and tighter headings a step larger, and a primary button filled with the brand color. | [SaaS](https://modootoday.github.io/jekyll-theme-modootoday-saas-starter/), [Landing](https://modootoday.github.io/jekyll-theme-modootoday-landing-starter/), [Marketplace](https://modootoday.github.io/jekyll-theme-modootoday-marketplace-starter/) |
+| `terminal` | Monospace headings for Latin scripts, small corners, a wider text column and gray surfaces. | [Docs](https://modootoday.github.io/jekyll-theme-modootoday-docs-starter/), [OSS](https://modootoday.github.io/jekyll-theme-modootoday-oss-starter/) |
+| `stage` | Starts dark unless you set `color_scheme` (the reader's toggle still works), round corners, heavy uppercase headings and a brand-filled primary button. | [Conference](https://modootoday.github.io/jekyll-theme-modootoday-conference-starter/), [Podcast](https://modootoday.github.io/jekyll-theme-modootoday-podcast-starter/) |
 
 ## Design tokens
 

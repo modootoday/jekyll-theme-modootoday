@@ -1,11 +1,12 @@
 ---
 lang: ja
 permalink: /ja/guides/customize/
-source_rev: sha256:474fcac72c55
+source_rev: sha256:788f1f4bf705
 nav_order: 50
 title: カスタマイズ
 description: トークンとトークンブリッジで色、角丸、フォントを変え、独自のスタイルシートを足したり Sass パーシャルを上書きしたりして、テーマをサイトに合わせる方法を説明します。
 sections:
+  - presets
   - tokens
   - bridge
   - code
@@ -19,6 +20,23 @@ sections:
 
 > [!NOTE]
 > このページは[英語の原文](customize.md)の翻訳です。内容が異なる場合は英語版が優先されます。
+
+## プリセット
+
+プリセットは、テーマの見た目を数か所だけ変えるスタイルシート 1 枚です。`modootoday.preset` で 1 つ選び、基本の見た目にするならキーを省きます。サイトのトークンとスタイルシートはプリセットより優先されます。
+
+```yaml
+modootoday:
+  preset: studio
+```
+
+| プリセット | 変わる点 | 使っているスターター |
+| --- | --- | --- |
+| `studio` | 角が四角になり、見出しが大きく細くなり、本文の幅が狭まり、主な操作が下線付きのテキストリンクになります。 | [Portfolio](https://modootoday.github.io/jekyll-theme-modootoday-portfolio-starter/), [Company](https://modootoday.github.io/jekyll-theme-modootoday-company-starter/) |
+| `editorial` | ラテン文字の見出しがセリフ体になり(韓国語・日本語・中国語の見出しはサンセリフのまま)、背景が紙の色になり、主なリンクに下線が付きます。 | [Blog](https://modootoday.github.io/jekyll-theme-modootoday-blog-starter/), [Newsroom](https://modootoday.github.io/jekyll-theme-modootoday-newsroom-starter/) |
+| `product` | 角がより丸くなり、見出しが一段大きく太く詰まり、主なボタンがブランドの色で塗られます。 | [SaaS](https://modootoday.github.io/jekyll-theme-modootoday-saas-starter/), [Landing](https://modootoday.github.io/jekyll-theme-modootoday-landing-starter/), [Marketplace](https://modootoday.github.io/jekyll-theme-modootoday-marketplace-starter/) |
+| `terminal` | ラテン文字の見出しが等幅フォントになり、角が小さくなり、本文の幅が広がり、面がグレー系になります。 | [Docs](https://modootoday.github.io/jekyll-theme-modootoday-docs-starter/), [OSS](https://modootoday.github.io/jekyll-theme-modootoday-oss-starter/) |
+| `stage` | `color_scheme` を設定しなければダークで始まり(読者の切り替えはそのまま使えます)、角が丸く、見出しが太い大文字になり、主なボタンがブランドの色で塗られます。 | [Conference](https://modootoday.github.io/jekyll-theme-modootoday-conference-starter/), [Podcast](https://modootoday.github.io/jekyll-theme-modootoday-podcast-starter/) |
 
 ## デザイントークン
 
