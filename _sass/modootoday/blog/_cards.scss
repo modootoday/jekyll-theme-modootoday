@@ -11,6 +11,9 @@
   .mt-card-post-meta { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem .75rem; margin: 0; font-size: .8125rem; color: mt(muted-foreground); }
   .mt-card-post-kicker { color: mt(primary); font-weight: 600; text-transform: uppercase; letter-spacing: .04em; }
   .mt-card-post-title { margin: 0; font-size: mt-size(lg); line-height: mt-leading(lg); font-weight: 600; overflow-wrap: anywhere; }
+  // Inside .mt-doc (related posts) the document h2/h3 rules would add a rule and a 2em gap above the title.
+  .mt-card-post .mt-card-post-title { margin: 0; padding: 0; border: 0; }
+  .mt-card-post-meta :is(time, .mt-card-post-rt) { white-space: nowrap; }
   .mt-card-post-title a { color: inherit; text-decoration: none; }
   .mt-card-post-title a::after { content: ""; position: absolute; inset: 0; }
   .mt-card-post-title a:focus-visible { outline: none; }
@@ -18,6 +21,9 @@
   .mt-card-post-excerpt { display: -webkit-box; margin: 0; overflow: hidden; color: mt(muted-foreground); font-size: mt-size(sm); line-height: mt-leading(sm);
     -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; }
   .mt-post-list[data-variant="list"] .mt-card-post-cover { display: none; }
+  // A grid with any cover reserves the 16:9 box on cards without one, so titles and meta line up across the row.
+  .mt-post-list:is([data-variant="grid"], [data-variant="magazine"]):has(.mt-card-post-cover) > .mt-card-post:not(.mt-card-post-featured):not(:has(.mt-card-post-cover))::before {
+    content: ""; display: block; aspect-ratio: 16 / 9; border: 1px solid mt(border); border-radius: mt(radius); background: mt(muted); }
   .mt-card-post-featured .mt-card-post-title { font-size: 1.5rem; }
   @media (min-width: 48rem) {
     .mt-post-list[data-variant="list"] > .mt-card-post:has(.mt-card-post-cover) { flex-direction: row; gap: 1.5rem; }

@@ -21,7 +21,8 @@
   .mt-share-button:hover { background: mt(accent); }
   .mt-share-button[data-state="copied"] { border-color: mt(tip); color: mt(tip); }
   .mt-related { margin-block-start: 3rem; padding-block-start: 1.5rem; border-block-start: 1px solid mt(border); }
-  .mt-related h2 { margin: 0; font-size: 1.25rem; }
+  // One divider: the section's rule; the title drops the document h2 rule (.mt-doc h2) it would add 25px lower.
+  .mt-related h2 { margin: 0; padding-block-start: 0; border-block-start: 0; font-size: 1.25rem; }
   .mt-post-nav { margin-block-start: 2rem; }
   // Post body: 18/28 (CJK 18/32) on the narrow measure; the title one step up from h1. The post header marks a post page.
   .mt-doc:has(> .mt-post-header) { max-inline-size: mt(narrow); font-size: mt-size(lg); line-height: mt-leading(lg); }

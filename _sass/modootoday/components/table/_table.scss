@@ -57,7 +57,9 @@
       @keyframes mt-table-edge-rtl { from { mask-position: 0 0, 0 0; } to { mask-position: -2rem 0, 0 0; } }
       .mt-table { mask: linear-gradient(to right, transparent, #000 2rem) -2rem 0 / calc(100% + 2rem) 100% no-repeat,
           linear-gradient(to left, transparent, #000 2rem) 0 0 / calc(100% + 2rem) 100% no-repeat;
-        mask-composite: intersect; animation: mt-table-edge linear both; animation-timeline: scroll(self inline); }
+        mask-composite: intersect; animation: mt-table-edge linear both; animation-timeline: scroll(self inline);
+        // The mask is the hint here; the shades above would leave a 1px sliver beside a table that does not scroll.
+        background: none; }
       .mt-table:has(> table th:nth-child(4)) { animation-name: mt-table-edge-end; }
       .mt-table:dir(rtl) { animation-direction: reverse; }
       .mt-table:dir(rtl):has(> table th:nth-child(4)) { animation-name: mt-table-edge-rtl; animation-direction: normal; }
