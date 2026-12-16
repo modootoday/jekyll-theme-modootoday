@@ -8,7 +8,7 @@ The content rules have their own version header (`md-components v1`) in [RULES.m
 
 ## [1.12.0] - 2026-12-16
 
-Visual: the docs Customize and Charts pages are taller in every width and scheme, from the new Presets section and the paragraph on charts following the accent; the eleven starter demos that now set a preset take that preset's look (help-center and course show no difference).
+Visual: the docs Charts page is taller in every width and scheme, from the paragraph on charts following the accent, and the other docs pages show no difference; the eleven starter demos that now set a preset take that preset's look on every page shot, and the help-center and course demos show no difference.
 
 1.12.0 puts the five presets to work: eleven of the thirteen starters now set one, and the Customize guide opens with a Presets section that compares them and links the demos that use each. The studio, editorial, product and stage presets now style the first action on home pages and minimal shells, where the base primary button used to win. With an accent color set, charts take their series colors from it, and the checker warns when the first series falls below 3:1 on the page. The core sheet's size cap is measured again at 5,120 bytes gzip. Code line marks and script-free tabs stay out of 1.x, as an ADR records.
 
