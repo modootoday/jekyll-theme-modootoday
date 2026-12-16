@@ -33,6 +33,15 @@ class CheckColorConfigTest < CheckerCase
     refute_match(/text on primary is/, o)
   end
 
+  # With dark text on a light accent the pair passes, but the primary is chart series 1 and too faint on a white page.
+  def test_a_light_accent_with_dark_text_warns_about_chart_series_one
+    config "accent: '#facc15'\naccent_foreground: '#000000'\n"
+    o, code = check
+    assert_equal 0, code, o
+    assert_match(/modootoday\.color: chart series 1 \(primary\) is [\d.]+:1 on the light page, below 3:1/, o)
+    refute_match(/on the dark page/, o)
+  end
+
   def test_the_theme_brand_passes
     config "accent: '#d94925'\n"
     o, code = check("--strict")
