@@ -101,7 +101,15 @@ class PresetsTest < Minitest::Test
     refute_match(/font-size|font-weight|letter-spacing/, head)
     plans = css["modootoday/showcase/pricing.css"]
     assert_match(/\.mt-plan-recommended \{[^}]*outline: 2px solid var\(--mt-primary\)/, plans)
-    assert_match(/\.mt-plan:not\(\.mt-plan-recommended\) \.mt-actions > a:first-child[^{]*\{[^}]*background: var\(--mt-background\)/, plans)
+    assert_match(/\.mt-plans > \.mt-plan:not\(\.mt-plan-recommended\) \.mt-actions > a:first-child \{[^}]*background: var\(--mt-background\)/, plans)
+    # The ring follows the group's outer corners only: one row (first and last plan), then stacked.
+    r = "calc(var(--mt-radius-lg) - 1px)"
+    assert_includes plans, ".mt-plan-recommended:first-child { border-start-start-radius: #{r}; border-end-start-radius: #{r}"
+    assert_includes plans, ".mt-plan-recommended:last-child { border-start-end-radius: #{r}; border-end-end-radius: #{r}"
+    stacked = plans[/@container \(max-width: 44rem\) \{.*\} \}/]
+    assert_includes stacked, ".mt-plan-recommended:first-child { border-end-start-radius: 0; border-start-end-radius: #{r}"
+    assert_includes stacked, ".mt-plan-recommended:only-child { border-radius: #{r}"
+    refute_match(/\.mt-plan-recommended \{[^}]*border-radius/, plans, "inner corners stay square")
     assert_includes css["modootoday-pages.css"], ".mt-main.mt-shell-wide > :is(p, blockquote, dl, ul:not([class]), ol:not([class])) { max-inline-size: var(--mt-measure)"
     assert_match(/border-radius: var\(--mt-radius-mark\)/, css["modootoday.css"])
   end
