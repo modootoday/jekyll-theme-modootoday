@@ -27,6 +27,22 @@ class VersionTest < Minitest::Test
     assert_includes read("README.md"), "@v#{version}"
   end
 
+  # Any tracked README or docs page with an install snippet is a pin file, and none names an older release:
+  # the twenty localized homes stayed at 1.6 while FILES listed only en/ko/ja.
+  def test_every_install_snippet_is_a_pin_and_current
+    tracked = IO.popen(%w[git ls-files -z -- README*.md docs/*.md], chdir: ROOT, &:read).split("\x0")
+    skip "not a git checkout" if tracked.empty?
+    current = Gem::Version.new(version)
+    tracked.each do |f|
+      text = read(f)
+      next unless Release::Pins::PATTERNS.values.any? { |re, _| text.match?(re) }
+
+      assert_includes Release::Pins::FILES, f, "#{f} has an install snippet: add it to Release::Pins::FILES"
+      old = Release::Pins.mismatches(text, version).select { |_, v| Gem::Version.new(v) < current }
+      assert_empty old, "#{f} pins an older version than #{version}: run script/release-prep"
+    end
+  end
+
   def test_pins_are_rewritten_to_a_new_version
     text = %(gem "jekyll-theme-modootoday", "~> 1.6"\nremote_theme: o/jekyll-theme-modootoday@v1.6.0\n) +
            %(gem install jekyll-theme-modootoday -v '~> 1.6'\n/archive/refs/tags/v1.6.0.tar.gz\njekyll-theme-modootoday-1.6.0/exe/x\n)

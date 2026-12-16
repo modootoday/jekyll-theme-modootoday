@@ -6,8 +6,9 @@ module Release
   module Pins
     ROOT = File.expand_path("../..", __dir__)
     GEMSPEC = "jekyll-theme-modootoday.gemspec"
-    FILES = %w[README.md README.ko.md README.ja.md docs/guides/install.md docs/guides/install.ko.md docs/guides/install.ja.md
-               docs/index.md docs/index.ko.md docs/index.ja.md].freeze
+    # The localized homes are globbed so a new language joins the bump and the check without an edit here.
+    FILES = (%w[README.md README.ko.md README.ja.md docs/guides/install.md docs/guides/install.ko.md docs/guides/install.ja.md
+                docs/index.md docs/index.ko.md docs/index.ja.md] + Dir.glob("docs/home/index.*.md", base: ROOT).sort).freeze
     # label => [pattern with the pinned value in group 2, :minor (X.Y) or :version (X.Y.Z)]
     PATTERNS = {
       "gem constraint" => [/(jekyll-theme-modootoday", "~> )([\d.]+)(")/, :minor],

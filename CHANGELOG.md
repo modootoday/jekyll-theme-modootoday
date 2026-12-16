@@ -6,6 +6,10 @@ The content rules have their own version header (`md-components v1`) in [RULES.m
 
 ## [Unreleased]
 
+### Fixed
+
+- The twenty translated docs home pages show the current install pin
+
 ## [1.12.0] - 2026-12-16
 
 Visual: the docs Charts page is taller in every width and scheme, from the paragraph on charts following the accent, and the other docs pages show no difference; the eleven starter demos that now set a preset take that preset's look on every page shot, and the help-center and course demos show no difference.
