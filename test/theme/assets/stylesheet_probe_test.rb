@@ -59,7 +59,7 @@ class StylesheetProbeTest < Minitest::Test
                      "structure/tabs.js #{CHROME} structure/accordion.js structure/toc-spy.js #{SEARCH}",
     "pr/split" => "css/modootoday.css content/code.css chrome/doc-nav.css marketing/hero.css chrome/footer.css docs/doc.css chrome/search.css chrome/terminal.css structure/split.css #{CHROME} #{SEARCH}",
     "pr/css" => "css/modootoday.css chrome/doc-nav.css media/figure.css chrome/footer.css css/modootoday-hero.css docs/doc.css chrome/search.css content/lists.css structure/bleed.css #{PLAIN} #{SEARCH}",
-    "pr/bare" => "css/modootoday.css chrome/doc-nav.css chrome/footer.css docs/doc.css chrome/search.css chrome/theme-toggle.js #{SEARCH}",
+    "pr/bare" => "css/modootoday.css chrome/doc-nav.css docs/doc.css chrome/search.css chrome/theme-toggle.js #{SEARCH}",
     "pr/blog" => "css/modootoday.css chrome/doc-nav.css chrome/footer.css css/modootoday-blog.css docs/doc.css chrome/search.css #{PLAIN} blog/share.js #{SEARCH}",
     "." => "css/modootoday.css content/code.css chrome/doc-nav.css content/inline.css marketing/hero.css chrome/footer.css css/modootoday-hero.css docs/doc.css chrome/search.css structure/bleed.css showcase/cta.css showcase/card.css " \
            "structure/tabs.css structure/tabs.js #{CHROME} structure/toc-spy.js #{SEARCH}",

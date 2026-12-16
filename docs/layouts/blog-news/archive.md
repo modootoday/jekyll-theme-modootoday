@@ -7,6 +7,6 @@ twin: true
 ---
 # Archive demo
 
-The live demo is the archive page of the blog starter, a `layout: archive` page with `archive: years` that lists every post under the year it was published, newest first, with its date and title. With `archive: tags` or `archive: categories` the same layout groups posts by tag or category instead.
+The live demo is the archive page of the blog starter, a `layout: archive` page with `archive: years` that lists every post under the year it was published, newest first, with its date and title. With `archive: tags` or `archive: categories` the same layout groups posts by tag or category instead. An archive page has no page actions, contents list or previous/next links; `toc: true`, `page_actions: true` or `pagination: true` in its front matter brings one back.
 
 [Blog and news](index.md) lists the front matter of the archive layout and the settings it reads.

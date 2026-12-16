@@ -1,7 +1,8 @@
 {%- comment -%}Page actions menu for pages with a Markdown twin (needs modootoday/config.html): view the twin, and with
 code-copy.js copy it ("Copy page") or copy it with its source URL ("Copy for AI"). Hidden with front matter
 page_actions: false. Labels: i18n keys page_actions.*.{%- endcomment -%}
-{%- if mt_components contains "page-actions" and page.page_actions != false and site.modootoday.page_actions != false -%}
+{%- assign _paon = page.page_actions -%}{%- if _paon == nil and layout.mt_doc_extras == false -%}{%- assign _paon = false -%}{%- endif -%}
+{%- if mt_components contains "page-actions" and _paon != false and site.modootoday.page_actions != false -%}
 {%- include modootoday/doc/twin.html -%}
 {%- if mt_twin -%}
 {%- assign _lang = page.lang | default: site.lang | default: "en" -%}

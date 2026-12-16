@@ -1,7 +1,7 @@
 ---
 lang: ja
 permalink: /ja/layouts/blog-news/archive/
-source_rev: sha256:704c2144f013
+source_rev: sha256:5218da2c65e8
 nav_order: 5
 title: アーカイブのデモ
 description: アーカイブのレイアウトで作ったブログ用スターターのアーカイブページです。すべての記事を公開した年ごとにまとめ、日付とタイトル付きで新しい順に並べます。
@@ -10,6 +10,6 @@ twin: true
 ---
 # アーカイブのデモ
 
-ライブデモはブログ用スターターのアーカイブページです。`archive: years` を指定した `layout: archive` のページは、すべての記事を公開した年の下に日付とタイトル付きで新しい順に並べます。`archive: tags` や `archive: categories` にすると、同じレイアウトが記事をタグやカテゴリーごとにまとめます。
+ライブデモはブログ用スターターのアーカイブページです。`archive: years` を指定した `layout: archive` のページは、すべての記事を公開した年の下に日付とタイトル付きで新しい順に並べます。`archive: tags` や `archive: categories` にすると、同じレイアウトが記事をタグやカテゴリーごとにまとめます。アーカイブページにはページツール、目次、前後のページへのリンクがありません。front matter に `toc: true`、`page_actions: true`、`pagination: true` を書くと、その項目が戻ります。
 
 アーカイブのレイアウトの front matter と、レイアウトが読む設定は[ブログとニュース](index.ja.md)にあります。
