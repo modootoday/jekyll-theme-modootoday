@@ -6,6 +6,12 @@ The content rules have their own version header (`md-components v1`) in [RULES.m
 
 ## [Unreleased]
 
+## [1.12.0] - 2026-12-16
+
+Visual: the docs Customize and Charts pages are taller in every width and scheme, from the new Presets section and the paragraph on charts following the accent; the eleven starter demos that now set a preset take that preset's look (help-center and course show no difference).
+
+1.12.0 puts the five presets to work: eleven of the thirteen starters now set one, and the Customize guide opens with a Presets section that compares them and links the demos that use each. The studio, editorial, product and stage presets now style the first action on home pages and minimal shells, where the base primary button used to win. With an accent color set, charts take their series colors from it, and the checker warns when the first series falls below 3:1 on the page. The core sheet's size cap is measured again at 5,120 bytes gzip. Code line marks and script-free tabs stay out of 1.x, as an ADR records.
+
 ### Added
 
 - With modootoday.color.accent set, charts draw series 1 in the primary color and series 8 in the muted text color, and the default color nearest the accent leaves series 2 to 7; the chart module reads every series, grid and text hook back as #rrggbb, so color-mix() values work and area fills stay translucent; modootoday-check warns when accent_foreground leaves series 1 below 3:1 on the page (adr:modootoday/20261216135932)
@@ -663,7 +669,8 @@ Internal development milestones, never released. They are all part of 1.0.0.
 - Example: `sass.silence_deprecations: [import]` for Dart Sass; `llms.txt` per language generated instead of hand-written.
 - Raw `<name>.md` copies in `_site` on GitHub Pages: caused by content files without front matter (rendered by `jekyll-optional-front-matter` and also copied). Front matter is now required and checked.
 
-[Unreleased]: https://github.com/modootoday/jekyll-theme-modootoday/compare/v1.11.0...HEAD
+[Unreleased]: https://github.com/modootoday/jekyll-theme-modootoday/compare/v1.12.0...HEAD
+[1.12.0]: https://github.com/modootoday/jekyll-theme-modootoday/releases/tag/v1.12.0
 [1.11.0]: https://github.com/modootoday/jekyll-theme-modootoday/releases/tag/v1.11.0
 [1.10.0]: https://github.com/modootoday/jekyll-theme-modootoday/releases/tag/v1.10.0
 [1.9.0]: https://github.com/modootoday/jekyll-theme-modootoday/releases/tag/v1.9.0

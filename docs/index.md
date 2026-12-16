@@ -26,14 +26,14 @@ jekyll-theme-modootoday turns standard GitHub Flavored Markdown into a clean doc
 ### remote_theme
 
 ```yaml
-remote_theme: modootoday/jekyll-theme-modootoday@v1.11.0
+remote_theme: modootoday/jekyll-theme-modootoday@v1.12.0
 plugins: [jekyll-remote-theme]
 ```
 
 ### Gemfile
 
 ```ruby
-gem "jekyll-theme-modootoday", "~> 1.11"
+gem "jekyll-theme-modootoday", "~> 1.12"
 ```
 
 ### _config.yml
