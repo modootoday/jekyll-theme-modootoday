@@ -6,9 +6,22 @@ The content rules have their own version header (`md-components v1`) in [RULES.m
 
 ## [Unreleased]
 
+## [1.11.0] - 2026-12-16
+
+Visual: the docs pages that describe the new settings (configuration, components, the FAQ example) are taller; sites that set none of the new settings look the same.
+
+1.11.0 adds five presets, studio, editorial, product, terminal and stage, each one extra stylesheet a site picks with `modootoday.preset`. A site can also set its color from three inputs, and every site follows the reader's more-contrast setting. The focus ring is one outline set by three custom properties. Pages crossfade with a cross-document view transition. Details and FAQ items can keep only one item open without a script. Embeds can wait behind a link until the reader selects them.
+
 ### Added
 
-- Modootoday.preset: stage starts the site dark (unless color_scheme is set), with heavy uppercase headings and a brand-filled primary button
+- A site sets its color with `modootoday.color` (accent, neutral, contrast), and every site follows the reader's more-contrast setting
+- The focus ring reads --mt-focus-color, --mt-focus-width and --mt-focus-offset, and widens to 3px in the more-contrast scheme
+- Pages crossfade with a cross-document view transition, the header and the doc sidebar held in place; readers who ask for less motion get none, and `modootoday.view_transitions: false` turns it off
+- `c: details` and `c: faq` take `exclusive: true`, which keeps one item open without a script, and their panels ease open where the browser can animate to an automatic height
+- `modootoday.embed_consent: true` shows each embed as a link naming the other site, and the frame loads only when the reader selects it
+- `modootoday.preset: studio` gives a site square corners, larger lighter headings, a narrower measure and a text-link primary button, from one extra stylesheet
+- `modootoday.preset` also takes editorial (serif headings, paper background), product (brand-filled button, heavier headings) and terminal (monospace headings); studio gets a larger hero title that the site's hook still overrides
+- `modootoday.preset: stage` starts the site dark (unless `color_scheme` is set), with heavy uppercase headings and a brand-filled primary button
 
 ## [1.10.0] - 2026-12-15
 
@@ -637,7 +650,8 @@ Internal development milestones, never released. They are all part of 1.0.0.
 - Example: `sass.silence_deprecations: [import]` for Dart Sass; `llms.txt` per language generated instead of hand-written.
 - Raw `<name>.md` copies in `_site` on GitHub Pages: caused by content files without front matter (rendered by `jekyll-optional-front-matter` and also copied). Front matter is now required and checked.
 
-[Unreleased]: https://github.com/modootoday/jekyll-theme-modootoday/compare/v1.10.0...HEAD
+[Unreleased]: https://github.com/modootoday/jekyll-theme-modootoday/compare/v1.11.0...HEAD
+[1.11.0]: https://github.com/modootoday/jekyll-theme-modootoday/releases/tag/v1.11.0
 [1.10.0]: https://github.com/modootoday/jekyll-theme-modootoday/releases/tag/v1.10.0
 [1.9.0]: https://github.com/modootoday/jekyll-theme-modootoday/releases/tag/v1.9.0
 [1.8.2]: https://github.com/modootoday/jekyll-theme-modootoday/releases/tag/v1.8.2
