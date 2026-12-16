@@ -20,6 +20,8 @@
 // row is too narrow (320px, 200% text), so no card is wider than the page.
 @include mt-layer(components) {
   @include mt-kit-measure(".mt-main.mt-dir-page");
+  // The lede (first paragraph under the title) is muted, as on marketing, detail and hero pages.
+  .mt-main.mt-dir-page > h1 + p { color: mt(muted-foreground); }
   .mt-dir-events .mt-dir-item, .mt-dir-jobs .mt-dir-item { flex-wrap: wrap; }
   :is(.mt-dir-events, .mt-dir-jobs) .mt-dir-item > * { min-inline-size: 0; }
 }

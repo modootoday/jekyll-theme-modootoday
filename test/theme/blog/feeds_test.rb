@@ -49,7 +49,8 @@ class FeedsTest < Minitest::Test
     h = read("blog/index.html")
     assert_equal 1, h.scan(ATOM).size, "the page feed equals the site feed, so it is linked once"
     assert_includes h, %(<link #{ATOM} title="Site" href="/feed.xml">)
-    assert_match %r{<a href="/feed\.xml" type="application/atom\+xml"><svg class="mt-icon mt-icon-rss"[^>]*>.*?</svg> Subscribe \(Atom\)</a>}m, subscribe(h)
+    # The icon and its space sit before the link, so the underline covers the label only.
+    assert_match %r{<svg class="mt-icon mt-icon-rss"[^>]*>.*?</svg> <a href="/feed\.xml" type="application/atom\+xml">Subscribe \(Atom\)</a>}m, subscribe(h)
     k = read("ko/blog/index.html")
     assert_includes k, %(href="/ko/feed.xml")
     assert_includes subscribe(k), "구독 (Atom)"

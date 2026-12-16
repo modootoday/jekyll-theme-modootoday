@@ -9,5 +9,5 @@
 {%- include modootoday/blog/subscribe.html -%}
 {%- include modootoday/meta/releases-feed.html -%}
 {%- if mt_releases_feed != "" %}
-<p class="mt-feed-subscribe"><a href="{{ mt_releases_feed }}" type="application/atom+xml">{% include modootoday/brand/icon.html name="rss" size=14 %} {{ mt_t_layouts_releases_feed }}</a></p>
+<p class="mt-feed-subscribe">{% include modootoday/brand/icon.html name="rss" size=14 %} <a href="{{ mt_releases_feed }}" type="application/atom+xml">{{ mt_t_layouts_releases_feed }}</a></p>
 {%- endif -%}

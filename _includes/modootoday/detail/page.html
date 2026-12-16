@@ -20,7 +20,7 @@ per include.kind), the body, then one call to action. A record page (record: set
 {%- include modootoday/detail/facts.html kind=_k %}
 {%- if page.record %}{% include modootoday/records/lookup.html %}{% include modootoday/records/facts.html %}{% endif %}
 {%- if _k == "episode" and page.audio %}
-<figure class="mt-detail-media"><audio controls preload="none" src="{{ page.audio | relative_url }}" aria-label="{{ mt_t_layouts_listen }}: {{ page.title | escape }}"></audio>{% if page.transcript %}<figcaption><a href="{{ page.transcript | relative_url }}">{{ mt_t_layouts_transcript }}</a></figcaption>{% endif %}</figure>
+<figure class="mt-detail-media"><audio controls preload="metadata" src="{{ page.audio | relative_url }}" aria-label="{{ mt_t_layouts_listen }}: {{ page.title | escape }}"></audio>{% if page.transcript %}<figcaption><a href="{{ page.transcript | relative_url }}">{{ mt_t_layouts_transcript }}</a></figcaption>{% endif %}</figure>
 {%- endif %}
 <div class="mt-detail-body">{%- if page.record %}{% include modootoday/records/body.html %}{% endif %}
 {{ content }}
