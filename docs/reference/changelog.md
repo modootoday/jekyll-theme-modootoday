@@ -12,6 +12,18 @@ Every release, newest first, with the opening words of each change. The full ent
 ## Releases
 
 <!-- spec:docs-index:begin -->
+### [1.11.0](https://github.com/modootoday/jekyll-theme-modootoday/releases/tag/v1.11.0) – 2026-12-16
+
+- **Added (8)**
+  - A site sets its color with `modootoday.color`
+  - The focus ring reads --mt-focus-color, --mt-focus-width and --mt-focus-offset, and widens …
+  - Pages crossfade with a cross-document view transition, the header and the doc sidebar …
+  - `c: details` and `c: faq` take `exclusive: true`, which keeps one item open without a …
+  - `modootoday.embed_consent: true` shows each embed as a link naming the other site, and …
+  - `modootoday.preset: studio` gives a site square corners, larger lighter headings, a …
+  - `modootoday.preset` also takes editorial
+  - `modootoday.preset: stage` starts the site dark
+
 ### [1.10.0](https://github.com/modootoday/jekyll-theme-modootoday/releases/tag/v1.10.0) – 2026-12-15
 
 - **Added (4)**
