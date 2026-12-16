@@ -16,7 +16,7 @@
   .mt-series ol { margin: 0; padding-inline-start: 1.25rem; }
   .mt-series [aria-current] { font-weight: 600; }
   .mt-share { margin-block: 2rem 0; }
-  .mt-share-button { display: inline-flex; align-items: center; gap: .5rem; min-block-size: 44px; padding: .5rem 1rem; border: 1px solid mt(border); border-radius: 999px;
+  .mt-share-button { display: inline-flex; align-items: center; gap: .5rem; min-block-size: 44px; padding: .5rem 1rem; border: 1px solid mt(border); border-radius: mt(radius-pill);
     background: mt(background); color: mt(foreground); font: inherit; font-size: .875rem; cursor: pointer; }
   .mt-share-button:hover { background: mt(accent); }
   .mt-share-button[data-state="copied"] { border-color: mt(tip); color: mt(tip); }

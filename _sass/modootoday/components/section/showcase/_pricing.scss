@@ -15,7 +15,7 @@
   .mt-plan .mt-actions > a { flex: 1; justify-content: center; }
   .mt-plan-recommended { background: mt(card); }
   .mt-plan-recommended > :is(h2, h3) { padding-inline-end: 7rem; }
-  .mt-plan-flag { position: absolute; inset-block-start: 1.5rem; inset-inline-end: 1.5rem; margin: 0; padding: .125rem .5rem; border-radius: 999px;
+  .mt-plan-flag { position: absolute; inset-block-start: 1.5rem; inset-inline-end: 1.5rem; margin: 0; padding: .125rem .5rem; border-radius: mt(radius-pill);
     background: mt(accent); color: mt(foreground); font-size: mt-size(xs); line-height: mt-leading(xs); font-weight: 500; }
   .mt-plans + p { margin-top: 1.5rem; }
   @container (max-width: 44rem) { .mt-plans { grid-template-columns: minmax(0, 1fr); } }

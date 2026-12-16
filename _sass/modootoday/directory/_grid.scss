@@ -13,7 +13,7 @@
   .mt-dir-meta { margin: .25rem 0 0; font-size: .875rem; color: mt(muted-foreground); }
   .mt-dir-text { margin: .5rem 0 0; font-size: .9375rem; }
   .mt-dir-tags { display: flex; flex-wrap: wrap; gap: .375rem; margin: .75rem 0 0; }
-  .mt-dir-tags > span { font-size: .75rem; padding: .125rem .5rem; border-radius: 999px; background: mt(muted); color: mt(muted-foreground); }
+  .mt-dir-tags > span { font-size: .75rem; padding: .125rem .5rem; border-radius: mt(radius-pill); background: mt(muted); color: mt(muted-foreground); }
   .mt-ics { position: relative; z-index: 1; display: inline-block; margin-top: .75rem; font-size: .875rem; font-weight: 600; }
 }
 // Directory intro text stops at the measure. Event and job rows wrap their body under the tile and image when the

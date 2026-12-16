@@ -40,7 +40,7 @@ class PresetsTest < Minitest::Test
 
   def test_studio_sheet_sets_only_what_differs
     css = self.class.build("modootoday: {preset: studio}\n")[1]["studio"].gsub(/\s+/, " ")
-    assert_match(/:root \{ --mt-radius: 0; --mt-radius-lg: 0; --mt-heading-weight: 500; --mt-measure: 40rem;/, css)
+    assert_match(/:root \{ --mt-radius: 0; --mt-radius-lg: 0; --mt-radius-pill: 0; --mt-radius-mark: 0; --mt-heading-weight: 500; --mt-measure: 40rem;/, css)
     assert_includes css, "letter-spacing: -0.035em"
     assert_match(/\.mt-actions > a:first-child[^{]*\{[^}]*border-bottom: 1px solid currentColor/, css)
     refute_includes css, "--mt-primary:"
@@ -49,9 +49,10 @@ class PresetsTest < Minitest::Test
   # Each preset sets its own values, keeps CJK headings sans where it changes the heading font, and never redefines colors
   # the dark blocks own except the light background.
   EXPECT = {
-    "editorial" => [/\.mt-home \.mt-actions > a:first-child/, /--mt-font-heading: ui-serif/, /--mt-background: #fbfaf6/, /:lang\(ko\)[^{]*\{ font-family: var\(--mt-font-sans\)/, /text-decoration: underline/],
+    "editorial" => [/\.mt-home \.mt-actions > a:first-child/, /--mt-font-heading: ui-serif/, /--mt-background: #fbfaf6/, /:lang\(ko\)[^{]*\{ font-family: var\(--mt-font-sans\)/, /text-decoration: underline/,
+                    /--mt-radius-pill: 2px; --mt-radius-mark: 4px/],
     "product" => [/\.mt-home \.mt-actions > a:first-child/, /--mt-radius: 12px/, /--mt-heading-weight: 700/, /background: var\(--mt-button-primary-bg, var\(--mt-primary\)\)/],
-    "terminal" => [/--mt-font-heading: var\(--mt-font-mono\)/, /--mt-measure: 48rem/, /:lang\(ko\)[^{]*\{ font-family: var\(--mt-font-sans\)/],
+    "terminal" => [/--mt-font-heading: var\(--mt-font-mono\)/, /--mt-measure: 48rem/, /--mt-radius-pill: 4px; --mt-radius-mark: 6px/, /:lang\(ko\)[^{]*\{ font-family: var\(--mt-font-sans\)/],
     "stage" => [/\.mt-home \.mt-actions > a:first-child/, /--mt-heading-weight: 800/, /text-transform: uppercase/, /background: var\(--mt-button-primary-bg, var\(--mt-primary\)\)/],
     "studio" => [/\.mt-home \.mt-actions > a:first-child/, /font-size: var\(--mt-hero-title-size, clamp\(/],
   }.freeze

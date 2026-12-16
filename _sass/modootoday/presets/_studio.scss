@@ -1,7 +1,7 @@
 // Studio preset (portfolio, company; adr:modootoday/20261215225612): square corners, a narrower measure, large
 // light headings and a primary action drawn as a ruled text link. Only what differs from base; site tokens still win.
 @include mt-layer(tokens) {
-  :root { --mt-radius: 0; --mt-radius-lg: 0; --mt-heading-weight: 500; --mt-measure: 40rem; }
+  :root { --mt-radius: 0; --mt-radius-lg: 0; --mt-radius-pill: 0; --mt-radius-mark: 0; --mt-heading-weight: 500; --mt-measure: 40rem; }
 }
 @include mt-layer(base) {
   h1, h2, h3 { letter-spacing: -0.035em; } // the CJK rule in base keeps 0 for ko, ja and zh (higher specificity)
