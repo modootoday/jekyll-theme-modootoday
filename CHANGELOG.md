@@ -6,6 +6,10 @@ The content rules have their own version header (`md-components v1`) in [RULES.m
 
 ## [Unreleased]
 
+### Changed
+
+- The RubyGems page links the documentation site
+
 ### Fixed
 
 - The twenty translated docs home pages show the current install pin

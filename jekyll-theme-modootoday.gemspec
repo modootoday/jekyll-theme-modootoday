@@ -11,6 +11,7 @@ Gem::Specification.new do |spec|
   spec.required_ruby_version = ">= 3.3" # oldest Ruby in CI (3.2 is end-of-life); sass-embedded needs 3.2; exe uses endless methods
 
   spec.metadata = {
+    "documentation_uri" => "https://modootoday.github.io/jekyll-theme-modootoday/",
     "source_code_uri" => spec.homepage,
     "changelog_uri" => "#{spec.homepage}/blob/main/CHANGELOG.md",
     "bug_tracker_uri" => "#{spec.homepage}/issues",

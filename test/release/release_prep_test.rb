@@ -44,6 +44,14 @@ class ReleasePrepTest < Minitest::Test
     assert_equal %w[ci.yml lighthouse.yml visual.yml], Release::Checks::WORKFLOWS
   end
 
+  # RubyGems shows these as the gem page links; the docs site is the Documentation link.
+  def test_gemspec_metadata_links
+    meta = Dir.chdir(ROOT) { Gem::Specification.load("jekyll-theme-modootoday.gemspec") }.metadata
+    assert_equal "https://modootoday.github.io/jekyll-theme-modootoday/", meta["documentation_uri"]
+    %w[source_code_uri changelog_uri bug_tracker_uri].each { |k| assert_match %r{\Ahttps://github\.com/}, meta[k], k }
+    assert_equal "true", meta["rubygems_mfa_required"]
+  end
+
   def test_repository_comes_from_the_gemspec_outside_actions
     skip "GITHUB_REPOSITORY is set" if ENV["GITHUB_REPOSITORY"]
     assert_equal Release::Changelog.repo_url, "https://github.com/#{Release::Checks.repo}"
