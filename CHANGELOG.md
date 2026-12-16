@@ -6,6 +6,10 @@ The content rules have their own version header (`md-components v1`) in [RULES.m
 
 ## [Unreleased]
 
+### Changed
+
+- The core sheet's gzip cap is measured again after 1.11.0 (4,551 bytes plus 10%, rounded up to 128): 5,120 bytes, with nothing moved out of core (adr:modootoday/20261216141644)
+
 ## [1.11.0] - 2026-12-16
 
 Visual: the docs Configuration page is taller in every width and scheme, from the new rows for color, embed_consent, preset and view_transitions; the other docs pages and the thirteen starter demos show no difference.
