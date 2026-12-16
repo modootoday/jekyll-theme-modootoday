@@ -1,4 +1,4 @@
-// Terminal preset (oss; adr:modootoday/20261215235712): monospace headings for Latin scripts a step smaller, a faint gray page in light
+// Terminal preset (docs, oss; adr:modootoday/20261215235712): monospace headings for Latin scripts a step smaller, a faint gray page in light
 // mode with code panels a shade darker, small corners and a wider measure for code.
 @include mt-layer(tokens) {
   :root { --mt-font-heading: var(--mt-font-mono); --mt-radius: 4px; --mt-radius-lg: 6px; --mt-radius-pill: 4px; --mt-radius-mark: 6px; --mt-measure: 48rem;

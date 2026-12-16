@@ -32,6 +32,8 @@ modootoday:
 | `terminal` | Monospace headings for Latin scripts, small corners, a wider text column and gray surfaces. | [Docs](https://modootoday.github.io/jekyll-theme-modootoday-docs-starter/api/), [OSS](https://modootoday.github.io/jekyll-theme-modootoday-oss-starter/sponsors/) |
 | `stage` | Starts dark unless you set `color_scheme` (the reader's toggle still works), round corners, heavy uppercase headings and a brand-filled primary button. | [Conference](https://modootoday.github.io/jekyll-theme-modootoday-conference-starter/schedule/), [Podcast](https://modootoday.github.io/jekyll-theme-modootoday-podcast-starter/episodes/3/) |
 
+The primary action is the first link of a button row, a marketing page's first action and a detail page's call to action; a preset changes all of them. Form buttons such as Send and Search stay filled buttons in the preset's shape, so they still look pressable. Studio, editorial and terminal also set the pill and brand-mark corners (`radius-pill`, `radius-mark`).
+
 ## Design tokens
 
 The theme exposes CSS custom properties. Override them in your own stylesheet or with `modootoday.tokens`:
@@ -85,7 +87,7 @@ $mt-overrides-dark: (primary: #2dd4bf, link: #5eead4);
 
 | Map | Tokens | Printed on |
 |---|---|---|
-| `$mt-overrides-base` | `font-sans`, `font-mono`, `font-heading`, `heading-weight`, `font-size`, `line-height`, `measure`, `narrow`, `radius` and the other scheme-free tokens | `:root` |
+| `$mt-overrides-base` | `font-sans`, `font-mono`, `font-heading`, `heading-weight`, `font-size`, `line-height`, `measure`, `narrow`, `radius`, `radius-pill`, `radius-mark` and the other scheme-free tokens | `:root` |
 | `$mt-overrides` | color tokens such as `primary`, `link`, `link-hover`, `background`, `foreground`, `border` | `:root` (light) |
 | `$mt-overrides-dark` | the same color tokens for dark mode | the dark-scheme selectors |
 

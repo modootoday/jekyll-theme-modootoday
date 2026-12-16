@@ -1,17 +1,18 @@
-// Editorial preset (blog, course, newsroom; adr:modootoday/20261215235712): serif headings for Latin scripts, a paper background in
-// light mode, slight corners, a narrower measure and an underlined primary link. Body text stays sans.
+// Editorial preset (blog, newsroom; adr:modootoday/20261215235712): serif headings for Latin scripts a step larger, a paper
+// background in light mode, slight corners, a narrower measure and an underlined primary link. Body text stays sans.
+@import "modootoday/presets/primary";
 @include mt-layer(tokens) {
   :root { --mt-font-heading: ui-serif, "Iowan Old Style", "Palatino Linotype", Georgia, "Noto Serif", serif; --mt-radius: 2px; --mt-radius-lg: 4px;
     --mt-radius-pill: 2px; --mt-radius-mark: 4px; --mt-measure: 38rem; --mt-background: #fbfaf6; } // the dark blocks are more specific, so dark keeps its own background
 }
 @include mt-layer(base) {
+  h1 { font-size: calc(#{mt-size(3xl)} * 1.05); }
+  h2 { font-size: calc(#{mt-size(2xl)} * 1.05); }
   :is(h1, h2, h3, h4):is(:lang(ko), :lang(ja), :lang(zh)) { font-family: var(--mt-font-sans); } // system CJK serifs read poorly
 }
 @include mt-layer(components) {
-  // .mt-home and .mt-shell-minimal repeat here: their primary-button rule outranks a bare .mt-actions selector.
-  .mt-actions, .mt-home .mt-actions, .mt-shell-minimal .mt-actions {
-    > a:first-child, > a:first-child:hover { height: auto; min-height: 0; padding: 0; background: none; border: 0; border-radius: 0;
-      color: mt(foreground); text-decoration: underline; text-underline-offset: 4px; }
-    > a:first-child:hover { text-decoration-thickness: 2px; }
+  @include mt-preset-primary-text {
+    text-decoration: underline; text-underline-offset: 4px;
+    &:hover { text-decoration-thickness: 2px; }
   }
 }

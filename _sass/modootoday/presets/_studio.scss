@@ -1,5 +1,6 @@
 // Studio preset (portfolio, company; adr:modootoday/20261215225612): square corners, a narrower measure, large
 // light headings and a primary action drawn as a ruled text link. Only what differs from base; site tokens still win.
+@import "modootoday/presets/primary";
 @include mt-layer(tokens) {
   :root { --mt-radius: 0; --mt-radius-lg: 0; --mt-radius-pill: 0; --mt-radius-mark: 0; --mt-heading-weight: 500; --mt-measure: 40rem; }
 }
@@ -10,10 +11,8 @@
 }
 @include mt-layer(components) {
   .mt-hero h1 { font-size: var(--mt-hero-title-size, #{unquote("clamp(2.5rem, 1.5rem + 4vw, 4.5rem)")}); font-weight: mt(heading-weight); letter-spacing: -0.035em; }
-  // .mt-home and .mt-shell-minimal repeat here: their primary-button rule outranks a bare .mt-actions selector.
-  .mt-actions, .mt-home .mt-actions, .mt-shell-minimal .mt-actions {
-    > a:first-child, > a:first-child:hover { height: auto; min-height: 0; padding: 0 0 .125rem; background: none; border: 0;
-      border-bottom: 1px solid currentColor; border-radius: 0; color: mt(foreground); }
-    > a:first-child:hover { border-bottom-width: 2px; padding-bottom: 0; }
+  @include mt-preset-primary-text {
+    &, &:hover { padding-bottom: .125rem; border-bottom: 1px solid currentColor; }
+    &:hover { border-bottom-width: 2px; padding-bottom: 0; }
   }
 }
