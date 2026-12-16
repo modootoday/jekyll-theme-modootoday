@@ -27,6 +27,7 @@ class NavigationTest < Minitest::Test
       File.write(File.join(src, "_config.yml"), "title: Site\nurl: https://example.org\npermalink: pretty\n" \
                                                 "defaults: [{scope: {path: ''}, values: {layout: doc}}]\n#{extra}")
       %w[start one two end].each { |p| File.write(File.join(src, "#{p}.md"), "---\ntitle: #{p.capitalize}\n---\n# #{p}\n") }
+      %w[start/deep two/deep].each { |p| FileUtils.mkdir_p(File.join(src, File.dirname(p))); File.write(File.join(src, "#{p}.md"), "---\ntitle: Deep\n---\n# Deep\n") }
       File.write(File.join(src, "one.md.txt"), "---\nlayout: twin\ntwin_of: one.md\npermalink: /one/index.md\n---\n")
       cfg = Jekyll.configuration("source" => src, "destination" => File.join(dir, "_site"), "quiet" => true)
       Jekyll.logger.log_level = :error
@@ -83,6 +84,27 @@ class NavigationTest < Minitest::Test
     assert_includes one, "code-copy.js"
     refute_includes s.call("two"), "mt-page-actions"
     refute_includes self.class.site("modootoday: {page_actions: false}\n").call("one"), "mt-page-actions"
+  end
+
+  # A page under a nav item's path marks that item (and its group) as the section with aria-current="true".
+  def test_header_nav_marks_the_section_of_a_child_page
+    s = self.class.site
+    nav = ->(h) { h[%r{<nav class="mt-nav".*?</nav>}m] }
+    d = nav.(s.call("start/deep"))
+    assert_includes d, '<a href="/start/" aria-current="true">Start</a>'
+    refute_includes d, 'aria-current="page"'
+    g = nav.(s.call("two/deep"))
+    assert_includes g, '<summary class="mt-nav-current">Guides'
+    assert_equal 2, g.scan('<a href="/two/" aria-current="true">Two</a>').size, "row menu and sheet"
+    refute_includes nav.(s.call("end")), 'aria-current="true"'
+    assert_includes nav.(s.call("start")), '<a href="/start/" aria-current="page">Start</a>'
+  end
+
+  # The breadcrumb and the page-actions menu share one row above the article (no float beside the title).
+  def test_page_actions_share_the_breadcrumb_row
+    one = self.class.site.call("one")
+    assert_match(%r{<div class="mt-doc-bar"><nav class="mt-breadcrumb".*?</nav><details class="mt-menu mt-page-actions"}m, one)
+    refute_includes self.class.site.call("two"), "mt-doc-bar"
   end
 
   def test_labels_come_from_the_theme_catalog

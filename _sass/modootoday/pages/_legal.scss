@@ -3,11 +3,12 @@
   .mt-legal-head { margin: 1rem 0 1.5rem; }
   .mt-legal-head h1 { margin: 0; }
   .mt-legal-meta { margin: .5rem 0 0; color: mt(muted-foreground); font-size: .875rem; }
-  .mt-legal-lead { font-size: 1.0625rem; }
+  .mt-legal-meta time { white-space: nowrap; }
+  .mt-legal-lead { margin-block-start: 1rem; font-size: 1.0625rem; }
   .mt-legal .mt-toc { margin-bottom: 2rem; padding: 1rem 1.25rem; border: 1px solid mt(border); border-radius: mt(radius-lg); }
   .mt-legal .mt-toc ol { margin: 0; }
-  // One narrow column, centred: title, dates, contents and body.
-  .mt-main.mt-legal > article { max-inline-size: mt(narrow); margin-inline: auto; }
+  // One narrow column at the container's start edge, under the logo: title, dates, contents and body.
+  .mt-main.mt-legal > article { max-inline-size: mt(narrow); }
   @media print {
     .mt-legal .mt-toc { display: none; }
     .mt-main.mt-legal > article { max-inline-size: none; }

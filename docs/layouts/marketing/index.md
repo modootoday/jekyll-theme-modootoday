@@ -34,7 +34,7 @@ Plan cards use the pricing component styles. When plans have `yearly`, a Monthly
 
 ## Links
 
-A link page has no site header. `links:` become large buttons; their full URLs become `sameAs` of the Person (or `profile: organization`) in the ProfilePage data, named by `display_name` (the title when it is missing).
+A link page has no site header or footer. `links:` become large buttons; their full URLs become `sameAs` of the Person (or `profile: organization`) in the ProfilePage data, named by `display_name` (the title when it is missing).
 
 ## Contact
 

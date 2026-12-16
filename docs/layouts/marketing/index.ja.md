@@ -1,7 +1,7 @@
 ---
 lang: ja
 permalink: /ja/layouts/marketing/
-source_rev: sha256:bb4bc2e5e041
+source_rev: sha256:298817148f93
 nav_order: 40
 title: マーケティングページ
 description: 機能、料金、ダウンロード、ブランド、リンク、お問い合わせのページを共通の任意スタイルシートで作るレイアウトと、それぞれの front matter を説明します。
@@ -37,7 +37,7 @@ plans:
 
 ## リンク
 
-リンクページにはサイトのヘッダーがありません。`links:` は大きなボタンになり、完全な URL は ProfilePage データの Person（または `profile: organization`）の `sameAs` に入り、その名前は `display_name`（ない場合はページのタイトル）です。
+リンクページにはサイトのヘッダーとフッターがありません。`links:` は大きなボタンになり、完全な URL は ProfilePage データの Person（または `profile: organization`）の `sameAs` に入り、その名前は `display_name`（ない場合はページのタイトル）です。
 
 ## お問い合わせ
 

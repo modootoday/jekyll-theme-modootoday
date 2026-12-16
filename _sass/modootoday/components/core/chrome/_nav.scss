@@ -7,7 +7,7 @@
   .mt-nav a, .mt-nav summary, .mt-menu a, .mt-menu summary { display: flex; align-items: center; min-height: 2rem; padding: .35rem .6rem; border-radius: mt(radius); font-size: .9rem; font-weight: 500;
     color: mt(muted-foreground); text-decoration: none; white-space: nowrap; transition: color .15s, background-color .15s; }
   .mt-nav a:hover, .mt-nav summary:hover, .mt-menu a:hover, .mt-menu[open] > summary { color: mt(foreground); background: mt(accent); }
-  .mt-nav a[aria-current="page"], .mt-nav .mt-nav-current, .mt-menu a[aria-current] { color: mt(foreground); background: mt(accent); font-weight: 600; }
+  .mt-nav a[aria-current], .mt-nav .mt-nav-current, .mt-menu a[aria-current] { color: mt(foreground); background: mt(accent); font-weight: 600; }
   .mt-nav-group { position: relative; }
   .mt-menu summary { cursor: pointer; list-style: none; }
   .mt-menu summary::-webkit-details-marker { display: none; }

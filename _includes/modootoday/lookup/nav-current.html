@@ -1,0 +1,9 @@
+{%- comment -%}Sets mt_nc for a header nav url (include.url): "page" when it is this page, "true" when it is a section above
+it (a site path ending in "/" that starts page.url, never the home or a language home), else "". nav.html and
+chrome/nav-sheet.html print it as aria-current, so a post or detail page shows the section it belongs to.{%- endcomment -%}
+{%- assign mt_nc = "" -%}{%- assign _ncu = include.url | default: "" -%}
+{%- if _ncu == page.url -%}{%- assign mt_nc = "page" -%}
+{%- elsif _ncu.size > 1 and _ncu != mt_home -%}
+{%- assign _ncf = _ncu | slice: 0, 1 -%}{%- assign _ncl = _ncu | slice: -1, 1 -%}{%- assign _ncp = page.url | slice: 0, _ncu.size -%}
+{%- if _ncf == "/" and _ncl == "/" and _ncp == _ncu -%}{%- assign mt_nc = "true" -%}{%- endif -%}
+{%- endif -%}

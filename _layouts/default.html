@@ -62,7 +62,7 @@ the header, so the header has its width in the first frame even when the HTML st
 {%- endif %}
 {%- endif %}
 </main>
-{%- include footer-custom.html %}
+{%- if _chrome %}{% include footer-custom.html %}{% endif %}
 <span id="mt-new-window-hint" hidden>{{ mt_t_new_window_hint }}</span>
 {%- include modootoday/assets/scripts.html %}
 </body>

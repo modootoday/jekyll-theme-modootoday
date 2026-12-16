@@ -16,9 +16,13 @@ layout: default
 {%- include modootoday/doc/sidebar.html part="aside" %}
 <div class="mt-doc-main"{% if mt_sidebar %} id="mt-content" tabindex="-1"{% endif %}>
 {%- include modootoday/doc/sidebar.html part="mobile" -%}
-{%- include modootoday/breadcrumb.html -%}
+{%- comment -%}The breadcrumb and the page-actions menu share one row above the article, so the menu never floats into the title.{%- endcomment -%}
+{%- capture _crumb %}{% include modootoday/breadcrumb.html %}{% endcapture -%}{%- capture _acts %}{% include modootoday/doc/page-actions.html %}{% endcapture -%}
+{%- assign _crumb = _crumb | strip -%}{%- assign _acts = _acts | strip -%}
+{%- if _acts != "" %}
+<div class="mt-doc-bar">{{ _crumb }}{{ _acts }}</div>
+{%- else %}{{ _crumb }}{% endif -%}
 {%- if _toc != "" %}{{ _toc | replace: '<nav class="mt-toc" aria-labelledby="mt-toc-title">', '<details class="mt-toc-mobile"><summary>' | replace: '<p class="mt-toc-title" id="mt-toc-title">', '' | replace: '</p><ol>', '</summary><ol>' | replace: '</nav>', '</details>' }}{% endif %}
-{%- include modootoday/doc/page-actions.html %}
 <article class="mt-doc">
 {% include modootoday/markdown/sections.html content=html sections=page.sections hero=page.hero lang=page.lang filter=page.filter %}
 </article>

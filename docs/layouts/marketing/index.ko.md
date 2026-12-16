@@ -1,7 +1,7 @@
 ---
 lang: ko
 permalink: /ko/layouts/marketing/
-source_rev: sha256:bb4bc2e5e041
+source_rev: sha256:298817148f93
 nav_order: 40
 title: 마케팅 페이지
 description: 기능, 요금, 다운로드, 브랜드, 링크, 문의 페이지를 공유 선택 스타일시트 하나로 만드는 레이아웃과 각 레이아웃의 front matter를 설명합니다.
@@ -37,7 +37,7 @@ plans:
 
 ## 링크
 
-링크 페이지에는 사이트 머리글이 없습니다. `links:`는 큰 버튼이 되고, 전체 URL은 ProfilePage 데이터의 Person(또는 `profile: organization`)에 `sameAs`로 들어가고, 그 이름은 `display_name`(없으면 페이지 제목)입니다.
+링크 페이지에는 사이트 머리글과 바닥글이 없습니다. `links:`는 큰 버튼이 되고, 전체 URL은 ProfilePage 데이터의 Person(또는 `profile: organization`)에 `sameAs`로 들어가고, 그 이름은 `display_name`(없으면 페이지 제목)입니다.
 
 ## 문의
 
