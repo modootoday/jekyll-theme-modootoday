@@ -8,7 +8,7 @@ The content rules have their own version header (`md-components v1`) in [RULES.m
 
 ## [1.11.0] - 2026-12-16
 
-Visual: the docs pages that describe the new settings (configuration, components, the FAQ example) are taller; sites that set none of the new settings look the same.
+Visual: the docs Configuration page is taller in every width and scheme, from the new rows for color, embed_consent, preset and view_transitions; the other docs pages and the thirteen starter demos show no difference.
 
 1.11.0 adds five presets, studio, editorial, product, terminal and stage, each one extra stylesheet a site picks with `modootoday.preset`. A site can also set its color from three inputs, and every site follows the reader's more-contrast setting. The focus ring is one outline set by three custom properties. Pages crossfade with a cross-document view transition. Details and FAQ items can keep only one item open without a script. Embeds can wait behind a link until the reader selects them.
 
