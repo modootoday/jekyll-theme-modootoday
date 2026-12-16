@@ -29,7 +29,7 @@ Jekyll 3.10 / GitHub Pages, so every default lives here (Liquid). Sets mt_* vari
 {%- assign mt_components = mt_all_components -%}
 {%- if mt.components -%}{%- assign _mt_optin = "lists,bleed,terminal,visual,filter,table,table-stack,showcase" | split: "," -%}{%- assign mt_components = mt.components | concat: _mt_optin | uniq -%}{%- endif -%}
 {%- assign mt_showcase = false -%}{%- assign mt_showcase_style = "bar" -%}{%- if mt.showcase.enabled == true -%}{%- assign mt_showcase = mt.showcase -%}{%- if mt.showcase.style == "pill" -%}{%- assign mt_showcase_style = "pill" -%}{%- endif -%}{%- endif -%}
-{%- assign mt_color_scheme = "auto" -%}
+{%- assign mt_color_scheme = "auto" -%}{%- if mt.preset == "stage" and mt.color_scheme == nil -%}{%- assign mt_color_scheme = "auto-dark" -%}{%- endif -%}
 {%- assign _mt_cs = "light dark auto-dark auto-light" | split: " " -%}
 {%- if _mt_cs contains mt.color_scheme -%}{%- assign mt_color_scheme = mt.color_scheme -%}{%- endif -%}
 {%- comment -%}mt_theme_toggle: the visitor can switch; mt_theme_start: data-theme printed on <html> (none for auto).{%- endcomment -%}

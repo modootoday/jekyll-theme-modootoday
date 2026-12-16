@@ -1,0 +1,16 @@
+// Stage preset (conference, podcast; adr:modootoday/20261216001414): starts dark (config.html picks color_scheme auto-dark unless the site
+// sets one, and the reader's toggle still wins), round corners, heavy uppercase display headings, a brand-filled button.
+@include mt-layer(tokens) {
+  :root { --mt-radius: 16px; --mt-radius-lg: 24px; --mt-heading-weight: 800; }
+}
+@include mt-layer(base) {
+  h1, h2 { text-transform: uppercase; letter-spacing: -0.01em; } // the CJK rule in base keeps 0 for ko, ja and zh
+  h1 { font-size: calc(#{mt-size(3xl)} * 1.15); }
+  h2 { font-size: calc(#{mt-size(2xl)} * 1.15); }
+}
+@include mt-layer(components) {
+  .mt-hero h1 { font-weight: mt(heading-weight); text-transform: uppercase; }
+  .mt-actions > a:first-child { background: var(--mt-button-primary-bg, #{mt(primary)}); border-color: var(--mt-button-primary-bg, #{mt(primary)});
+    color: var(--mt-button-primary-fg, #{mt(primary-foreground)}); }
+  .mt-actions > a:first-child:hover { background: color-mix(in srgb, var(--mt-button-primary-bg, #{mt(primary)}) 90%, #{mt(background)}); }
+}

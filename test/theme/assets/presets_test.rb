@@ -52,6 +52,7 @@ class PresetsTest < Minitest::Test
     "editorial" => [/--mt-font-heading: ui-serif/, /--mt-background: #fbfaf6/, /:lang\(ko\)[^{]*\{ font-family: var\(--mt-font-sans\)/, /text-decoration: underline/],
     "product" => [/--mt-radius: 12px/, /--mt-heading-weight: 700/, /background: var\(--mt-button-primary-bg, var\(--mt-primary\)\)/],
     "terminal" => [/--mt-font-heading: var\(--mt-font-mono\)/, /--mt-measure: 48rem/, /:lang\(ko\)[^{]*\{ font-family: var\(--mt-font-sans\)/],
+    "stage" => [/--mt-heading-weight: 800/, /text-transform: uppercase/, /background: var\(--mt-button-primary-bg, var\(--mt-primary\)\)/],
     "studio" => [/font-size: var\(--mt-hero-title-size, clamp\(/],
   }.freeze
 
@@ -63,5 +64,11 @@ class PresetsTest < Minitest::Test
       pats.each { |re| assert_match re, css, name }
       refute_match(/--mt-(primary|foreground|link):/, css, "#{name} leaves the color pairs to the scheme")
     end
+  end
+
+  # Stage starts dark with the toggle (color_scheme auto-dark); a site's own color_scheme still wins.
+  def test_stage_starts_dark_unless_the_site_picks_a_scheme
+    assert_match(/<html[^>]* data-theme="dark"/, self.class.build("modootoday: {preset: stage}\n")[0])
+    refute_match(/<html[^>]* data-theme=/, self.class.build("modootoday: {preset: stage, color_scheme: auto}\n")[0])
   end
 end

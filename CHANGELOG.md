@@ -8,7 +8,7 @@ The content rules have their own version header (`md-components v1`) in [RULES.m
 
 ### Added
 
-- Modootoday.preset also takes editorial (serif headings, paper background), product (brand-filled button, heavier headings) and terminal (monospace headings); studio gets a larger hero title that the site's hook still overrides
+- Modootoday.preset: stage starts the site dark (unless color_scheme is set), with heavy uppercase headings and a brand-filled primary button
 
 ## [1.10.0] - 2026-12-15
 
