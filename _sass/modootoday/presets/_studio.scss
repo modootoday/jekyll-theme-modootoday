@@ -10,7 +10,10 @@
 }
 @include mt-layer(components) {
   .mt-hero h1 { font-size: var(--mt-hero-title-size, #{unquote("clamp(2.5rem, 1.5rem + 4vw, 4.5rem)")}); font-weight: mt(heading-weight); letter-spacing: -0.035em; }
-  .mt-actions > a:first-child, .mt-actions > a:first-child:hover { height: auto; padding: 0 0 .125rem; background: none; border: 0;
-    border-bottom: 1px solid currentColor; border-radius: 0; color: mt(foreground); }
-  .mt-actions > a:first-child:hover { border-bottom-width: 2px; padding-bottom: 0; }
+  // .mt-home and .mt-shell-minimal repeat here: their primary-button rule outranks a bare .mt-actions selector.
+  .mt-actions, .mt-home .mt-actions, .mt-shell-minimal .mt-actions {
+    > a:first-child, > a:first-child:hover { height: auto; min-height: 0; padding: 0 0 .125rem; background: none; border: 0;
+      border-bottom: 1px solid currentColor; border-radius: 0; color: mt(foreground); }
+    > a:first-child:hover { border-bottom-width: 2px; padding-bottom: 0; }
+  }
 }

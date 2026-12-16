@@ -6,6 +6,10 @@ The content rules have their own version header (`md-components v1`) in [RULES.m
 
 ## [Unreleased]
 
+### Fixed
+
+- The studio, editorial, product and stage presets now style the first action on home pages and minimal shells too, where the base primary button used to win
+
 ## [1.11.0] - 2026-12-16
 
 Visual: the docs Configuration page is taller in every width and scheme, from the new rows for color, embed_consent, preset and view_transitions; the other docs pages and the thirteen starter demos show no difference.

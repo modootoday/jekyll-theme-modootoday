@@ -49,11 +49,11 @@ class PresetsTest < Minitest::Test
   # Each preset sets its own values, keeps CJK headings sans where it changes the heading font, and never redefines colors
   # the dark blocks own except the light background.
   EXPECT = {
-    "editorial" => [/--mt-font-heading: ui-serif/, /--mt-background: #fbfaf6/, /:lang\(ko\)[^{]*\{ font-family: var\(--mt-font-sans\)/, /text-decoration: underline/],
-    "product" => [/--mt-radius: 12px/, /--mt-heading-weight: 700/, /background: var\(--mt-button-primary-bg, var\(--mt-primary\)\)/],
+    "editorial" => [/\.mt-home \.mt-actions > a:first-child/, /--mt-font-heading: ui-serif/, /--mt-background: #fbfaf6/, /:lang\(ko\)[^{]*\{ font-family: var\(--mt-font-sans\)/, /text-decoration: underline/],
+    "product" => [/\.mt-home \.mt-actions > a:first-child/, /--mt-radius: 12px/, /--mt-heading-weight: 700/, /background: var\(--mt-button-primary-bg, var\(--mt-primary\)\)/],
     "terminal" => [/--mt-font-heading: var\(--mt-font-mono\)/, /--mt-measure: 48rem/, /:lang\(ko\)[^{]*\{ font-family: var\(--mt-font-sans\)/],
-    "stage" => [/--mt-heading-weight: 800/, /text-transform: uppercase/, /background: var\(--mt-button-primary-bg, var\(--mt-primary\)\)/],
-    "studio" => [/font-size: var\(--mt-hero-title-size, clamp\(/],
+    "stage" => [/\.mt-home \.mt-actions > a:first-child/, /--mt-heading-weight: 800/, /text-transform: uppercase/, /background: var\(--mt-button-primary-bg, var\(--mt-primary\)\)/],
+    "studio" => [/\.mt-home \.mt-actions > a:first-child/, /font-size: var\(--mt-hero-title-size, clamp\(/],
   }.freeze
 
   def test_every_preset_sheet_has_its_values
