@@ -12,6 +12,16 @@ Every release, newest first, with the opening words of each change. The full ent
 ## Releases
 
 <!-- spec:docs-index:begin -->
+### [1.12.0](https://github.com/modootoday/jekyll-theme-modootoday/releases/tag/v1.12.0) – 2026-12-16
+
+- **Added (1)**
+  - With modootoday.color.accent set, charts draw series 1 in the primary color and series 8 …
+- **Changed (2)**
+  - The Customize guide opens with a Presets section
+  - The core sheet's gzip cap is measured again after 1.11.0
+- **Fixed (1)**
+  - The studio, editorial, product and stage presets now style the first action on home pages …
+
 ### [1.11.0](https://github.com/modootoday/jekyll-theme-modootoday/releases/tag/v1.11.0) – 2026-12-16
 
 - **Added (8)**
