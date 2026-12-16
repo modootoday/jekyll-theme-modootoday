@@ -35,7 +35,8 @@ jobs:
           if git diff --quiet -- example; then
             echo "The starter gitlinks are current."
           else
-            git diff --submodule=log -- example
+            # actions/checkout clones submodules shallow, so the log may lack parents; the short form never fails.
+            git diff --submodule=log -- example || git diff --submodule=short -- example
             echo "moved=true" >> "$GITHUB_OUTPUT"
           fi
       - uses: ruby/setup-ruby@v1
