@@ -3,6 +3,8 @@
   .mt-main.mt-shell-minimal { max-width: 36rem; display: flex; flex-direction: column; justify-content: center;
     min-height: 100vh; min-height: 100dvh; padding-block: unquote("max(2.5rem, env(safe-area-inset-top))") unquote("max(2.5rem, env(safe-area-inset-bottom))"); }
   .mt-main.mt-shell-wide { max-width: mt(container); }
+  // Running text directly in a wide page stops at the measure; tables, grids and sections keep the container.
+  .mt-main.mt-shell-wide > :is(p, blockquote, dl, ul:not([class]), ol:not([class])) { max-inline-size: mt(measure); }
   .mt-home > .mt-hero { padding: 3rem 0 2rem; text-align: center; }
   .mt-home > .mt-hero > .mt-hero-text { margin-inline: auto; max-width: 40rem; font-size: 1.2rem; line-height: 1.6; color: mt(muted-foreground); }
   .mt-home > .mt-hero > .mt-actions { justify-content: center; }
