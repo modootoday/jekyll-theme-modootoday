@@ -9,8 +9,8 @@ module Modootoday
       SEMANTIC = %w[background foreground muted muted-foreground card card-foreground primary primary-foreground brand accent
                     accent-foreground border border-input ring note tip important warning caution status-available status-partial
                     status-planned link link-hover font-sans font-mono font-heading heading-weight font-size line-height
-                    measure narrow space radius code-background code-foreground code-keyword code-string code-comment
-                    code-function code-constant code-variable code-type code-number code-operator code-tag
+                    measure narrow space radius radius-pill radius-mark code-background code-foreground code-keyword code-string
+                    code-comment code-function code-constant code-variable code-type code-number code-operator code-tag
                     code-attribute code-inserted code-deleted].freeze
 
       module_function

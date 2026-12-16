@@ -6,8 +6,8 @@
     font-weight: 600; letter-spacing: -.02em; }
   .mt-price-y, .mt-bill-y:checked ~ .mt-plans .mt-price-m { display: none; }
   .mt-bill-y:checked ~ .mt-plans .mt-price-y { display: inline; }
-  .mt-mk-billing { display: inline-flex; padding: .25rem; border: 1px solid mt(border); border-radius: 999px; }
-  .mt-mk-billing label { padding: .375rem 1rem; border-radius: 999px; cursor: pointer; font-size: mt-size(sm); line-height: mt-leading(sm); font-weight: 500; }
+  .mt-mk-billing { display: inline-flex; padding: .25rem; border: 1px solid mt(border); border-radius: mt(radius-pill); }
+  .mt-mk-billing label { padding: .375rem 1rem; border-radius: mt(radius-pill); cursor: pointer; font-size: mt-size(sm); line-height: mt-leading(sm); font-weight: 500; }
   .mt-bill-m:checked ~ .mt-mk-billing label[for="mt-bill-m"], .mt-bill-y:checked ~ .mt-mk-billing label[for="mt-bill-y"] {
     background: mt(foreground); color: mt(background); }
   .mt-bill-m:focus-visible ~ .mt-mk-billing label[for="mt-bill-m"], .mt-bill-y:focus-visible ~ .mt-mk-billing label[for="mt-bill-y"] {

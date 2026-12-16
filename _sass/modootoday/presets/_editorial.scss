@@ -2,7 +2,7 @@
 // light mode, slight corners, a narrower measure and an underlined primary link. Body text stays sans.
 @include mt-layer(tokens) {
   :root { --mt-font-heading: ui-serif, "Iowan Old Style", "Palatino Linotype", Georgia, "Noto Serif", serif; --mt-radius: 2px; --mt-radius-lg: 4px;
-    --mt-measure: 38rem; --mt-background: #fbfaf6; } // the dark blocks are more specific, so dark keeps its own background
+    --mt-radius-pill: 2px; --mt-radius-mark: 4px; --mt-measure: 38rem; --mt-background: #fbfaf6; } // the dark blocks are more specific, so dark keeps its own background
 }
 @include mt-layer(base) {
   :is(h1, h2, h3, h4):is(:lang(ko), :lang(ja), :lang(zh)) { font-family: var(--mt-font-sans); } // system CJK serifs read poorly

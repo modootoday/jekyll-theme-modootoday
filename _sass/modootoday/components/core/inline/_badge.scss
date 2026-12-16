@@ -2,7 +2,7 @@
 // The dot is a border, and the transparent outline becomes the chip edge, so both survive forced colours.
 $mt-badge-variants: (available: status-available, partial: status-partial, planned: status-planned) !default;
 @include mt-layer(components) {
-  .mt-badge { --mt-badge-color: #{mt(status-planned)}; --mt-badge-radius: var(--mt-p-radius-full);
+  .mt-badge { --mt-badge-color: #{mt(status-planned)}; --mt-badge-radius: #{mt(radius-pill)};
     display: inline-flex; gap: .375rem; align-items: center; vertical-align: .1em; padding: .125rem .5rem;
     font-size: mt-size(xs); line-height: mt-leading(xs); font-weight: 500; border-radius: var(--mt-badge-radius);
     outline: 1px solid transparent; outline-offset: -1px; color: mt(foreground); background: mt(accent); white-space: nowrap; text-decoration: none; }
