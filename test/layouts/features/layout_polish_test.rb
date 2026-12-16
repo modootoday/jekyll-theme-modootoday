@@ -66,4 +66,22 @@ class LayoutPolishTest < Minitest::Test
     assert_match(/max-width: 39\.99rem\) ?\{ ?\.mt-site-name ?\{ ?display: block; min-width: 0; white-space: nowrap/, css)
     assert_match(/\.mt-nav a\[aria-current\], \.mt-nav \.mt-nav-current/, css)
   end
+
+  def test_brand_swatch_fills_its_box_and_audio_reads_its_duration
+    assert_includes html(built, "x/brand.md"), 'viewBox="0 0 1 1" preserveAspectRatio="none"'
+    assert_includes html(built, "x/ep.md"), '<audio controls preload="metadata"'
+  end
+
+  def test_marketing_sheet_stacks_downloads_and_spaces_the_pricing_body
+    mk = css("modootoday-marketing.css")
+    assert_match(/max-width: 39\.99rem.*\.mt-mk-table tr ?\{ ?display: grid/, mk)
+    assert_match(/\.mt-mk-pricing-box ?\+ ?\.mt-mk-body ?\{ ?margin-block-start: 1\.5rem/, mk)
+  end
+
+  def test_search_and_directory_ledes_are_muted_and_the_search_row_shares_one_height
+    pages = css("modootoday-pages.css")
+    assert_match(/\.mt-search-form ?\{[^}]*align-items: stretch/, pages)
+    assert_match(/\.mt-main\.mt-search-page > h1 ?\+ ?p ?\{ ?color: var\(--mt-muted-foreground\)/, pages)
+    assert_match(/\.mt-main\.mt-dir-page > h1 ?\+ ?p ?\{ ?color: var\(--mt-muted-foreground\)/, css("modootoday-directory.css"))
+  end
 end

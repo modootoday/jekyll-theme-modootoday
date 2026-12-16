@@ -1,6 +1,8 @@
 // Pricing layout on top of the pricing component sheet: h2 plan names and the CSS-only Monthly/Yearly switch.
 @include mt-layer(components) {
   .mt-mk-pricing .mt-plan h2 { margin: 0 0 .5rem; font-size: mt-size(base); line-height: 1.5rem; }
+  // The body after the plans (tax notes, terms) keeps the gap the pricing section gives its closing paragraph.
+  .mt-mk-pricing-box + .mt-mk-body { margin-block-start: 1.5rem; }
   .mt-mk-price { margin: 0 0 1rem; color: mt(muted-foreground); font-family: mt(font-mono); font-size: mt-size(sm); }
   .mt-mk-price strong { color: mt(card-foreground); font-family: mt(font-sans); font-size: mt-size(4xl); line-height: mt-leading(4xl);
     font-weight: 600; letter-spacing: -.02em; }
