@@ -94,6 +94,18 @@ class PresetsTest < Minitest::Test
     end
   end
 
+  # The marketing title is an h1 (base and preset scale); one primary per pricing grid; wide pages keep a reading measure.
+  def test_marketing_title_pricing_and_wide_measure
+    css = self.class.build("modootoday: {preset: studio}\n")[2].transform_values { |c| c.gsub(/\s+/, " ") }
+    head = css["modootoday-marketing.css"][/\.mt-mk-head h1 \{([^}]*)\}/, 1]
+    refute_match(/font-size|font-weight|letter-spacing/, head)
+    plans = css["modootoday/showcase/pricing.css"]
+    assert_match(/\.mt-plan-recommended \{[^}]*outline: 2px solid var\(--mt-primary\)/, plans)
+    assert_match(/\.mt-plan:not\(\.mt-plan-recommended\) \.mt-actions > a:first-child[^{]*\{[^}]*background: var\(--mt-background\)/, plans)
+    assert_includes css["modootoday-pages.css"], ".mt-main.mt-shell-wide > :is(p, blockquote, dl, ul:not([class]), ol:not([class])) { max-inline-size: var(--mt-measure)"
+    assert_match(/border-radius: var\(--mt-radius-mark\)/, css["modootoday.css"])
+  end
+
   # Stage starts dark with the toggle (color_scheme auto-dark); a site's own color_scheme still wins.
   def test_stage_starts_dark_unless_the_site_picks_a_scheme
     assert_match(/<html[^>]* data-theme="dark"/, self.class.build("modootoday: {preset: stage}\n")[0])
