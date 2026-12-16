@@ -1,0 +1,22 @@
+// Primary actions a preset restyles (adr:modootoday/20261216231716). Links: the first CTA link (.mt-home and .mt-shell-minimal
+// repeat because their rule outranks a bare .mt-actions) and the marketing and detail kit links. Form submits stay buttons, so
+// a text-link preset leaves them filled in its own shape; a brand-fill preset fills them too.
+$mt-primary-links: ".mt-actions > a:first-child, .mt-home .mt-actions > a:first-child, .mt-shell-minimal .mt-actions > a:first-child, a.mt-mk-btn:first-child, a.mt-detail-btn:first-child";
+$mt-primary-all: "#{$mt-primary-links}, button.mt-mk-btn:first-child, .mt-search-submit";
+
+// Text-link look; the preset's @content adds its rule or underline.
+@mixin mt-preset-primary-text {
+  #{$mt-primary-links} {
+    &, &:hover { height: auto; min-height: 0; padding: 0; background: none; border: 0; border-radius: 0; color: mt(foreground); }
+    @content;
+  }
+}
+
+// Brand fill; the site's button hooks still win.
+@mixin mt-preset-primary-brand {
+  #{$mt-primary-all} {
+    background: var(--mt-button-primary-bg, #{mt(primary)}); border-color: var(--mt-button-primary-bg, #{mt(primary)});
+    color: var(--mt-button-primary-fg, #{mt(primary-foreground)});
+    &:hover { background: color-mix(in srgb, var(--mt-button-primary-bg, #{mt(primary)}) 90%, #{mt(background)}); }
+  }
+}

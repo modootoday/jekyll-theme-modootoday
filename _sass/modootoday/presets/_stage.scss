@@ -1,5 +1,6 @@
 // Stage preset (conference, podcast; adr:modootoday/20261216001414): starts dark (config.html picks color_scheme auto-dark unless the site
-// sets one, and the reader's toggle still wins), round corners, heavy uppercase display headings, a brand-filled button.
+// sets one, and the reader's toggle still wins), round corners, heavy uppercase display headings, brand-filled primary actions.
+@import "modootoday/presets/primary";
 @include mt-layer(tokens) {
   :root { --mt-radius: 16px; --mt-radius-lg: 24px; --mt-heading-weight: 800; }
 }
@@ -10,10 +11,5 @@
 }
 @include mt-layer(components) {
   .mt-hero h1 { font-weight: mt(heading-weight); text-transform: uppercase; }
-  // .mt-home and .mt-shell-minimal repeat here: their primary-button rule outranks a bare .mt-actions selector.
-  .mt-actions, .mt-home .mt-actions, .mt-shell-minimal .mt-actions {
-    > a:first-child { background: var(--mt-button-primary-bg, #{mt(primary)}); border-color: var(--mt-button-primary-bg, #{mt(primary)});
-      color: var(--mt-button-primary-fg, #{mt(primary-foreground)}); }
-    > a:first-child:hover { background: color-mix(in srgb, var(--mt-button-primary-bg, #{mt(primary)}) 90%, #{mt(background)}); }
-  }
+  @include mt-preset-primary-brand;
 }

@@ -23,7 +23,8 @@ class PresetsTest < Minitest::Test
       Jekyll.logger.log_level = :error
       Dir.chdir(src) { Jekyll::Site.new(cfg).process }
       sheets = Dir[File.join(dir, "_site/assets/css/modootoday/presets/*.css")].to_h { |f| [File.basename(f, ".css"), File.read(f)] }
-      [File.read(File.join(dir, "_site/probe/index.html")), sheets]
+      css = Dir[File.join(dir, "_site/assets/css/**/*.css")].to_h { |f| [f.delete_prefix("#{dir}/_site/assets/css/"), File.read(f)] }
+      [File.read(File.join(dir, "_site/probe/index.html")), sheets, css]
     end
   end
 
@@ -50,7 +51,7 @@ class PresetsTest < Minitest::Test
   # the dark blocks own except the light background.
   EXPECT = {
     "editorial" => [/\.mt-home \.mt-actions > a:first-child/, /--mt-font-heading: ui-serif/, /--mt-background: #fbfaf6/, /:lang\(ko\)[^{]*\{ font-family: var\(--mt-font-sans\)/, /text-decoration: underline/,
-                    /--mt-radius-pill: 2px; --mt-radius-mark: 4px/],
+                    /--mt-radius-pill: 2px; --mt-radius-mark: 4px/, /h1 \{ font-size: calc\(2rem \* 1\.05\)/],
     "product" => [/\.mt-home \.mt-actions > a:first-child/, /--mt-radius: 12px/, /--mt-heading-weight: 700/, /background: var\(--mt-button-primary-bg, var\(--mt-primary\)\)/],
     "terminal" => [/--mt-font-heading: var\(--mt-font-mono\)/, /--mt-measure: 48rem/, /--mt-radius-pill: 4px; --mt-radius-mark: 6px/, /:lang\(ko\)[^{]*\{ font-family: var\(--mt-font-sans\)/],
     "stage" => [/\.mt-home \.mt-actions > a:first-child/, /--mt-heading-weight: 800/, /text-transform: uppercase/, /background: var\(--mt-button-primary-bg, var\(--mt-primary\)\)/],
@@ -64,6 +65,32 @@ class PresetsTest < Minitest::Test
       css = sheets[name].gsub(/\s+/, " ")
       pats.each { |re| assert_match re, css, name }
       refute_match(/--mt-(primary|foreground|link):/, css, "#{name} leaves the color pairs to the scheme")
+    end
+  end
+
+  # Every primary action takes the preset's look (adr:modootoday/20261216231716): the CTA link and the marketing and detail
+  # kit links; a text-link preset leaves form submits filled, a brand preset fills them too.
+  LINKS = ["a.mt-mk-btn:first-child", "a.mt-detail-btn:first-child", ".mt-home .mt-actions > a:first-child"].freeze
+  SUBMITS = ["button.mt-mk-btn:first-child", ".mt-search-submit"].freeze
+
+  def rule_selectors(css, decl)
+    css.gsub(/\s+/, " ").scan(/([^{}]+)\{([^}]*)\}/).select { |_, b| b.include?(decl) }.flat_map { |sel, _| sel.split(",").map(&:strip) }
+  end
+
+  def test_text_presets_draw_every_primary_link_and_keep_submits_filled
+    sheets = self.class.build("modootoday: {preset: studio}\n")[1]
+    { "studio" => "border-bottom: 1px solid currentColor", "editorial" => "text-decoration: underline" }.each do |name, decl|
+      sels = rule_selectors(sheets[name], decl) + rule_selectors(sheets[name], "background: none")
+      LINKS.each { |s| assert_includes sels, s, name }
+      SUBMITS.each { |s| refute_includes sels, s, "#{name}: a form submit stays a filled button" }
+    end
+  end
+
+  def test_brand_presets_fill_every_primary_action
+    sheets = self.class.build("modootoday: {preset: studio}\n")[1]
+    %w[product stage].each do |name|
+      sels = rule_selectors(sheets[name], "background: var(--mt-button-primary-bg, var(--mt-primary))")
+      (LINKS + SUBMITS).each { |s| assert_includes sels, s, name }
     end
   end
 

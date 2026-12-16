@@ -1,7 +1,7 @@
 ---
 lang: ja
 permalink: /ja/guides/customize/
-source_rev: sha256:6af9f4e01b85
+source_rev: sha256:d465a83f6802
 nav_order: 50
 title: カスタマイズ
 description: トークンとトークンブリッジで色、角丸、フォントを変え、独自のスタイルシートを足したり Sass パーシャルを上書きしたりして、テーマをサイトに合わせる方法を説明します。
@@ -37,6 +37,8 @@ modootoday:
 | `product` | 角がより丸くなり、見出しが一段大きく太く詰まり、主なボタンがブランドの色で塗られます。 | [SaaS](https://modootoday.github.io/jekyll-theme-modootoday-saas-starter/brand/), [Landing](https://modootoday.github.io/jekyll-theme-modootoday-landing-starter/privacy/), [Marketplace](https://modootoday.github.io/jekyll-theme-modootoday-marketplace-starter/submit/) |
 | `terminal` | ラテン文字の見出しが等幅フォントになり、角が小さくなり、本文の幅が広がり、面がグレー系になります。 | [Docs](https://modootoday.github.io/jekyll-theme-modootoday-docs-starter/api/), [OSS](https://modootoday.github.io/jekyll-theme-modootoday-oss-starter/sponsors/) |
 | `stage` | `color_scheme` を設定しなければダークで始まり(読者の切り替えはそのまま使えます)、角が丸く、見出しが太い大文字になり、主なボタンがブランドの色で塗られます。 | [Conference](https://modootoday.github.io/jekyll-theme-modootoday-conference-starter/schedule/), [Podcast](https://modootoday.github.io/jekyll-theme-modootoday-podcast-starter/episodes/3/) |
+
+主な操作とは、ボタン列の最初のリンク、マーケティングページの最初の操作、詳細ページの行動を促すリンクのことで、プリセットはそのすべてを変えます。送信や検索のようなフォームのボタンは、押せることが分かるように、プリセットの形に合わせた塗りのボタンのままです。studio、editorial、terminal はピル形とブランドマークの角(`radius-pill`、`radius-mark`)も設定します。
 
 ## デザイントークン
 
@@ -91,7 +93,7 @@ $mt-overrides-dark: (primary: #2dd4bf, link: #5eead4);
 
 | マップ | トークン | 出力先 |
 |---|---|---|
-| `$mt-overrides-base` | `font-sans`、`font-mono`、`font-heading`、`heading-weight`、`font-size`、`line-height`、`measure`、`narrow`、`radius` などカラースキームに依存しないトークン | `:root` |
+| `$mt-overrides-base` | `font-sans`、`font-mono`、`font-heading`、`heading-weight`、`font-size`、`line-height`、`measure`、`narrow`、`radius`、`radius-pill`、`radius-mark` などカラースキームに依存しないトークン | `:root` |
 | `$mt-overrides` | `primary`、`link`、`link-hover`、`background`、`foreground`、`border` などの色トークン | `:root` (ライト) |
 | `$mt-overrides-dark` | ダークモードの同じ色トークン | ダークスキームのセレクター |
 
