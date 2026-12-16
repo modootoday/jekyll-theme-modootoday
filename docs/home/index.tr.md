@@ -1,7 +1,7 @@
 ---
 lang: tr
 permalink: /tr/
-source_rev: sha256:553827506a0a
+source_rev: sha256:819c86ebc0b1
 toc: false
 hero: {visual: showcase}
 title: Ana sayfa
@@ -29,14 +29,14 @@ jekyll-theme-modootoday, standart GitHub Flavored Markdown dosyalarını sade bi
 ### remote_theme
 
 ```yaml
-remote_theme: modootoday/jekyll-theme-modootoday@v1.6.0
+remote_theme: modootoday/jekyll-theme-modootoday@v1.12.0
 plugins: [jekyll-remote-theme]
 ```
 
 ### Gemfile
 
 ```ruby
-gem "jekyll-theme-modootoday", "~> 1.6"
+gem "jekyll-theme-modootoday", "~> 1.12"
 ```
 
 ### _config.yml
