@@ -8,7 +8,7 @@ The content rules have their own version header (`md-components v1`) in [RULES.m
 
 ### Added
 
-- Modootoday.preset: studio gives a site square corners, larger lighter headings, a narrower measure and a text-link primary button, from one extra stylesheet
+- Modootoday.preset also takes editorial (serif headings, paper background), product (brand-filled button, heavier headings) and terminal (monospace headings); studio gets a larger hero title that the site's hook still overrides
 
 ## [1.10.0] - 2026-12-15
 

@@ -22,8 +22,8 @@ class PresetsTest < Minitest::Test
       cfg = Jekyll.configuration("source" => src, "destination" => File.join(dir, "_site"), "quiet" => true)
       Jekyll.logger.log_level = :error
       Dir.chdir(src) { Jekyll::Site.new(cfg).process }
-      css = File.join(dir, "_site/assets/css/modootoday/presets/studio.css")
-      [File.read(File.join(dir, "_site/probe/index.html")), File.exist?(css) ? File.read(css) : ""]
+      sheets = Dir[File.join(dir, "_site/assets/css/modootoday/presets/*.css")].to_h { |f| [File.basename(f, ".css"), File.read(f)] }
+      [File.read(File.join(dir, "_site/probe/index.html")), sheets]
     end
   end
 
@@ -39,10 +39,29 @@ class PresetsTest < Minitest::Test
   end
 
   def test_studio_sheet_sets_only_what_differs
-    css = self.class.build("modootoday: {preset: studio}\n")[1].gsub(/\s+/, " ")
+    css = self.class.build("modootoday: {preset: studio}\n")[1]["studio"].gsub(/\s+/, " ")
     assert_match(/:root \{ --mt-radius: 0; --mt-radius-lg: 0; --mt-heading-weight: 500; --mt-measure: 40rem;/, css)
     assert_includes css, "letter-spacing: -0.035em"
     assert_match(/\.mt-actions > a:first-child[^{]*\{[^}]*border-bottom: 1px solid currentColor/, css)
     refute_includes css, "--mt-primary:"
+  end
+
+  # Each preset sets its own values, keeps CJK headings sans where it changes the heading font, and never redefines colors
+  # the dark blocks own except the light background.
+  EXPECT = {
+    "editorial" => [/--mt-font-heading: ui-serif/, /--mt-background: #fbfaf6/, /:lang\(ko\)[^{]*\{ font-family: var\(--mt-font-sans\)/, /text-decoration: underline/],
+    "product" => [/--mt-radius: 12px/, /--mt-heading-weight: 700/, /background: var\(--mt-button-primary-bg, var\(--mt-primary\)\)/],
+    "terminal" => [/--mt-font-heading: var\(--mt-font-mono\)/, /--mt-measure: 48rem/, /:lang\(ko\)[^{]*\{ font-family: var\(--mt-font-sans\)/],
+    "studio" => [/font-size: var\(--mt-hero-title-size, clamp\(/],
+  }.freeze
+
+  def test_every_preset_sheet_has_its_values
+    sheets = self.class.build("modootoday: {preset: studio}\n")[1]
+    assert_equal EXPECT.keys.sort, sheets.keys.sort
+    EXPECT.each do |name, pats|
+      css = sheets[name].gsub(/\s+/, " ")
+      pats.each { |re| assert_match re, css, name }
+      refute_match(/--mt-(primary|foreground|link):/, css, "#{name} leaves the color pairs to the scheme")
+    end
   end
 end

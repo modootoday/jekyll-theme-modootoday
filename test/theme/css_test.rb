@@ -67,9 +67,11 @@ class CssTest < Minitest::Test
     refute_empty hooks
     core, _, sheets = self.class.build("all")
     css = core + sheets.values.join
+    # A preset may give a hook its own fallback (adr:modootoday/20261215235712); it still never declares one.
+    base = core + sheets.reject { |k, _| k.start_with?("presets/") }.values.join
     hooks.each do |name, default|
       refute_match(/--mt-#{name}\s*:/, css, "the theme declares the hook --mt-#{name}")
-      uses = css.scan(/var\(--mt-#{name}\s*,\s*([\w-]+\([^)]*\)|[^)]+)\)/).flatten.map(&:strip).uniq
+      uses = base.scan(/var\(--mt-#{name}\s*,\s*([\w-]+\([^)]*\)|[^)]+)\)/).flatten.map(&:strip).uniq
       assert_equal [default], uses, "--mt-#{name} fallbacks"
     end
     %w[customize customize.ko customize.ja].each do |doc|
