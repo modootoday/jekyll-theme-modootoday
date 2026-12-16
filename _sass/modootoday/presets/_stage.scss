@@ -10,7 +10,10 @@
 }
 @include mt-layer(components) {
   .mt-hero h1 { font-weight: mt(heading-weight); text-transform: uppercase; }
-  .mt-actions > a:first-child { background: var(--mt-button-primary-bg, #{mt(primary)}); border-color: var(--mt-button-primary-bg, #{mt(primary)});
-    color: var(--mt-button-primary-fg, #{mt(primary-foreground)}); }
-  .mt-actions > a:first-child:hover { background: color-mix(in srgb, var(--mt-button-primary-bg, #{mt(primary)}) 90%, #{mt(background)}); }
+  // .mt-home and .mt-shell-minimal repeat here: their primary-button rule outranks a bare .mt-actions selector.
+  .mt-actions, .mt-home .mt-actions, .mt-shell-minimal .mt-actions {
+    > a:first-child { background: var(--mt-button-primary-bg, #{mt(primary)}); border-color: var(--mt-button-primary-bg, #{mt(primary)});
+      color: var(--mt-button-primary-fg, #{mt(primary-foreground)}); }
+    > a:first-child:hover { background: color-mix(in srgb, var(--mt-button-primary-bg, #{mt(primary)}) 90%, #{mt(background)}); }
+  }
 }
