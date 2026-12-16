@@ -1,9 +1,8 @@
 // Shared header, feature grid, download table, brand swatches and the link page.
 @include mt-layer(components) {
   .mt-mk-head { margin: 1rem 0 2rem; }
-  .mt-mk-head h1 { margin: 0; font-size: mt-hook(hero-title-size); line-height: calc(1em + .5rem); letter-spacing: -.04em; font-weight: 600;
-    overflow-wrap: break-word; }
-  .mt-mk-head h1:is(:lang(ko), :lang(ja), :lang(zh)) { letter-spacing: 0; }
+  // The page title is an h1 (size, weight and tracking from base and the preset); hero-title-size is for heroes only.
+  .mt-mk-head h1 { margin: 0; overflow-wrap: break-word; }
   .mt-mk-lead { margin: .75rem 0 0; max-width: 36rem; font-size: mt-size(lg); line-height: mt-leading(lg); color: mt(muted-foreground); }
   .mt-mk-actions { display: flex; flex-wrap: wrap; gap: .75rem; margin: 1.5rem 0 0; }
   .mt-mk-end { margin-top: 2.5rem; }
