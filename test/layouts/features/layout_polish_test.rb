@@ -93,4 +93,10 @@ class LayoutPolishTest < Minitest::Test
     assert_match(/animation-timeline: scroll\(self inline\); background: none/, css, "no shade beside a table that does not scroll")
     assert_match(/\.mt-subscribe input ?\{[^}]*border: 1px solid var\(--mt-border-input\)/, css)
   end
+
+  def test_cjk_stacks_name_the_linux_noto_families
+    css = all_css
+    assert_match(/Noto Sans KR, Noto Sans CJK KR, Malgun Gothic/, css)
+    assert_match(/Noto Sans JP, Noto Sans CJK JP, BIZ UDPGothic/, css)
+  end
 end
