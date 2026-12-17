@@ -5,16 +5,21 @@ const ROLES = { THEAD: "rowgroup", TBODY: "rowgroup", TFOOT: "rowgroup", TR: "ro
 const PHONE = "(max-width: 39.99rem)";
 
 const label = (t) => {
-  const heads = t.tHead ? [...t.tHead.rows[0].cells].map((c) => c.textContent.trim()) : [];
+  // One entry per column, so a header spanning two columns labels both and later cells stay aligned.
+  const heads = t.tHead ? [...t.tHead.rows[0].cells].flatMap((c) => Array(c.colSpan || 1).fill(c.textContent.trim())) : [];
   t.setAttribute("role", "table");
   t.querySelectorAll("thead, tbody, tfoot, tr, th, td").forEach((e) => {
     const head = e.tagName == "TH" && e.parentElement.parentElement.tagName != "THEAD";
     e.setAttribute("role", head ? "rowheader" : ROLES[e.tagName]);
   });
-  t.querySelectorAll("tbody td").forEach((c) => {
-    if (heads[c.cellIndex]) {
-      c.dataset.label = heads[c.cellIndex];
-    }
+  t.querySelectorAll("tbody tr").forEach((r) => {
+    let at = 0;
+    [...r.cells].forEach((c) => {
+      if (c.tagName == "TD" && heads[at]) {
+        c.dataset.label = heads[at];
+      }
+      at += c.colSpan || 1;
+    });
   });
   t.dataset.mtLabelled = "";
 };
