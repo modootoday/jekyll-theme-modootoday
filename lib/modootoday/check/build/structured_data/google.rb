@@ -7,9 +7,18 @@ module Modootoday
       # page without a rich result is still valid markup (adr:modootoday/20261217004557).
       module Google
         RETIRED = {
-          "FAQPage" => "FAQ rich results are no longer shown in Google Search (government and health sites only from 2023, retired in 2026); the markup stays as semantics",
+          "FAQPage" => "FAQ rich results were limited to government and health sites since 2023 and are no longer shown in Google Search (2026); the markup stays as semantics",
           "HowTo" => "HowTo rich results were retired from Google Search in 2023; the markup stays as semantics",
           "Course" => "the Course info rich result was retired from Google Search in 2025; a Course list (an ItemList of courses on a summary page) remains",
+        }.freeze
+        # Rich results Google phased out in June 2025, keyed by the node that carried them (adr:modootoday/20261217004557).
+        PHASED_OUT = {
+          "ClaimReview" => ["ClaimReview", ->(_) { true }],
+          "SpecialAnnouncement" => ["SpecialAnnouncement", ->(_) { true }],
+          "Occupation" => ["estimated salary", ->(n) { n.key?("estimatedSalary") }],
+          "Car" => ["vehicle listing", ->(n) { n.key?("offers") }],
+          "VideoObject" => ["learning video", ->(n) { n.key?("learningResourceType") || n.key?("educationalAlignment") }],
+          "Book" => ["Book Actions", ->(n) { n.key?("potentialAction") }],
         }.freeze
         SEARCH_BOX = "the sitelinks search box was retired from Google Search in 2024; its SearchAction is harmless but shows nothing"
         APPS = %w[SoftwareApplication MobileApplication WebApplication VideoGame].freeze
@@ -30,7 +39,9 @@ module Modootoday
         def type(ctx, f, n, t, ids)
           say = ->(msg) { ctx.warns << "#{f}: rich results: #{t} #{n['@id'] || n['name']}: #{msg}" }
           say.(RETIRED[t]) if RETIRED[t]
-          say.(SEARCH_BOX) if t == "WebSite" && list(n["potentialAction"]).any? { |a| a.is_a?(Hash) && a["@type"] == "SearchAction" }
+          say.(SEARCH_BOX) if t == "WebSite" && list(n["potentialAction"]).any? { |a| a.is_a?(Hash) && Array(a["@type"]).include?("SearchAction") }
+          name, on = PHASED_OUT[t]
+          say.("the #{name} rich result was retired from Google Search in 2025; the markup stays as semantics") if on&.call(n)
           missing(n, t, ids).each { |p| say.("lacks #{p}, which Google requires for this rich result") }
         end
 
@@ -51,7 +62,7 @@ module Modootoday
           out = need(n, %w[title description datePosted hiringOrganization])
           org = deref(n["hiringOrganization"], ids)
           out << "hiringOrganization.name" if org.is_a?(Hash) && !set?(org["name"])
-          return out + need(n, %w[applicantLocationRequirements]) if n["jobLocationType"] == "TELECOMMUTE" && !set?(n["jobLocation"])
+          return out + need(n, %w[applicantLocationRequirements]) if Array(n["jobLocationType"]).include?("TELECOMMUTE") && !set?(n["jobLocation"])
 
           places = list(n["jobLocation"]).map { |p| deref(p, ids) }
           return out << "jobLocation (a Place with a PostalAddress), or jobLocationType TELECOMMUTE" if places.empty?
@@ -63,7 +74,7 @@ module Modootoday
         def event(n, ids)
           out = need(n, %w[name startDate location])
           list(n["location"]).map { |l| deref(l, ids) }.each do |l|
-            next unless l.is_a?(Hash)
+            next out << "location.address as a PostalAddress (not plain text)" unless l.is_a?(Hash)
             next out << "location.url (VirtualLocation)" if l["@type"] == "VirtualLocation" && !set?(l["url"])
             next if l["@type"] == "VirtualLocation"
 

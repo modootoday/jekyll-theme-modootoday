@@ -69,10 +69,34 @@ class RichResultsTest < Minitest::Test
 
   def test_retired_rich_results
     faq = { "@type" => "FAQPage", "@id" => "https://e.org/f/#webpage", "name" => "F", "url" => "https://e.org/f/", "mainEntity" => [] }
-    assert_match(/FAQ rich results are no longer shown/, warns(faq).join)
+    assert_match(/FAQ rich results .* no longer shown in Google Search/, warns(faq).join)
     assert_match(/HowTo rich results were retired/, warns({ "@type" => "HowTo", "name" => "H" }).join)
     site = { "@type" => "WebSite", "@id" => "https://e.org/#website", "name" => "S", "url" => "https://e.org/",
              "potentialAction" => { "@type" => "SearchAction", "target" => "https://e.org/s?q={q}", "query-input" => "required name=q" } }
     assert_match(/sitelinks search box was retired/, warns(site).join)
+  end
+
+  def test_array_types_and_plain_text_locations
+    remote = JOB.merge("jobLocationType" => ["TELECOMMUTE"], "applicantLocationRequirements" => { "@type" => "Country", "name" => "KR" })
+    assert_empty warns(ORG, remote)
+    ev = { "@type" => "Event", "@id" => "https://e.org/e/#main", "name" => "E", "startDate" => "2027-01-01", "location" => "Seoul" }
+    assert_match(/location\.address as a PostalAddress/, warns(ev).join)
+    site = { "@type" => "WebSite", "@id" => "https://e.org/#website", "name" => "S", "url" => "https://e.org/",
+             "potentialAction" => { "@type" => %w[SearchAction], "target" => "https://e.org/s?q={q}", "query-input" => "required name=q" } }
+    assert_match(/sitelinks search box was retired/, warns(site).join)
+  end
+
+  def test_the_2025_phase_outs_and_the_faq_wording
+    faq = { "@type" => "FAQPage", "@id" => "https://e.org/f/#webpage", "name" => "F", "url" => "https://e.org/f/", "mainEntity" => [] }
+    assert_match(/limited to government and health sites since 2023/, warns(faq).join)
+    {
+      { "@type" => "ClaimReview", "claimReviewed" => "x" } => "ClaimReview",
+      { "@type" => "SpecialAnnouncement", "name" => "x" } => "SpecialAnnouncement",
+      { "@type" => "Occupation", "name" => "x", "estimatedSalary" => [] } => "estimated salary",
+      { "@type" => "Car", "name" => "x", "offers" => { "@type" => "Offer", "price" => 1, "priceCurrency" => "USD" } } => "vehicle listing",
+      { "@type" => "VideoObject", "name" => "x", "learningResourceType" => "lecture" } => "learning video",
+      { "@type" => "Book", "name" => "x", "potentialAction" => { "@type" => "ReadAction" } } => "Book Actions",
+    }.each { |node, word| assert_match(/#{word}.*retired from Google Search in 2025/i, warns(node).join, word) }
+    assert_empty warns({ "@type" => "VideoObject", "name" => "x" }), "a plain video keeps its rich result"
   end
 end
