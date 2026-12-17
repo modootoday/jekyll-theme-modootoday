@@ -5,6 +5,7 @@ layout: default
 ---
 {%- comment -%}md-components v1 — doc layout: alerts/badges, then optional sections.{%- endcomment -%}
 {%- include modootoday/config.html -%}
+{%- if layout.mt_sidebar == false -%}{%- assign mt_sidebar = false -%}{%- endif -%}
 {%- assign _badges = mt_badges -%}{%- if page.badges == false -%}{%- assign _badges = false -%}{%- endif -%}{%- unless mt_components contains "badge" -%}{%- assign _badges = false -%}{%- endunless -%}
 {%- assign _fig = false -%}{%- if mt_components contains "figure" -%}{%- assign _fig = true -%}{%- endif -%}
 {%- assign _kbd = false -%}{%- if mt_components contains "kbd" -%}{%- assign _kbd = true -%}{%- endif -%}
