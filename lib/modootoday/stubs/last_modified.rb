@@ -2,6 +2,7 @@
 
 require "open3"
 require "time"
+require_relative "git_paths"
 
 module Modootoday
   module Stubs
@@ -104,29 +105,13 @@ module Modootoday
         lines.slice_before { |l| l.start_with?("diff --git ") }.each do |part|
           head = part.take_while { |l| !l.start_with?("@@") }
           moved = head.find { |l| l.start_with?("rename to ", "copy to ") }
-          path = moved ? self.class.unquote(moved.chomp.sub(/\A(?:rename|copy) to /, "")) : self.class.target(head)
+          path = moved ? GitPaths.unquote(moved.chomp.sub(/\A(?:rename|copy) to /, "")) : GitPaths.target(head)
           next if path.nil? || !path.start_with?(prefix) || found.key?(rel = path.delete_prefix(prefix))
 
           if edit?(part[head.size..]) then found[rel] = self.class.iso(date.strip)
           elsif moved then found[rel] = :follow
           end
         end
-      end
-
-      # The new path of a file header "+++ b/<path>": git ends a name with a space by a tab and C-quotes unusual names.
-      def self.target(head)
-        line = head.reverse.find { |l| l.start_with?("+++ ") } or return
-        name = unquote(line.chomp.delete_prefix("+++ ").delete_suffix("\t"))
-        name.start_with?("b/") ? name.delete_prefix("b/") : nil
-      end
-
-      ESCAPES = { "a" => "\a", "b" => "\b", "t" => "\t", "n" => "\n", "v" => "\v", "f" => "\f", "r" => "\r" }.freeze
-
-      # git's C-quoted name ("...", with \", \\, \t and octal bytes) as UTF-8 text; an unquoted name is returned as is.
-      def self.unquote(name)
-        return name unless name.start_with?('"') && name.end_with?('"') && name.size > 1
-
-        name[1...-1].b.gsub(/\\([0-7]{3}|.)/n) { (c = ::Regexp.last_match(1)).size == 3 ? c.to_i(8).chr : ESCAPES.fetch(c, c) }.force_encoding(Encoding::UTF_8)
       end
 
       # Each commit's diff, newest first, following renames; the first one that touches a line other than the stamp
