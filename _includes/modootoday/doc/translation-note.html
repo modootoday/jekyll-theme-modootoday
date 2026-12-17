@@ -1,16 +1,26 @@
-{%- comment -%}The note that a page is a translation, printed under its h1 when front matter sets translation_of (adr:modootoday/TS).
-  true: the original is the default-language page, the one sharing page.ref, else this URL without its /<lang> prefix;
-  a site path names the original. Text: translation.note with [original] as a link labelled translation.original.
-  Nothing prints on a default-language page or when the original is not found. Needs modootoday/i18n.html first.{%- endcomment -%}
-{%- assign _tn = page.translation_of -%}{%- assign _tn_def = site.lang | default: "en" -%}
-{%- assign _tn_l = page.lang | default: _tn_def -%}
+{%- comment -%}The note that a page is a translation, printed under its h1 when front matter sets translation_of (adr:modootoday/20261217024902).
+  true (or "true"): the original is the default-language page, post or document sharing page.ref, else this URL without
+  its leading /<lang>/; a site path names the original. Text: translation.note with [original] as a link labelled translation.original.
+  Nothing prints on a default-language page, when the original is not found or is this page. Needs modootoday/i18n.html first.{%- endcomment -%}
+{%- assign _tn = page.translation_of -%}{%- assign _tn_def = site.lang | default: "en" -%}{%- assign _tn_u = nil -%}
+{%- assign _tn_l = page.lang | default: _tn_def -%}{%- if _tn == "true" -%}{%- assign _tn = true -%}{%- endif -%}
 {%- if _tn and _tn_l != _tn_def -%}
 {%- if _tn == true -%}
-{%- if page.ref -%}{%- include modootoday/ref-url.html ref=page.ref lang=_tn_def exact=true -%}{%- assign _tn = mt_ref_url -%}
-{%- else -%}{%- assign _tn_pre = "/" | append: _tn_l -%}{%- assign _tn = page.url | remove_first: _tn_pre -%}
-{%- include modootoday/lookup/urls.html -%}{%- assign _tn_k = "|" | append: _tn | append: "|" -%}
-{%- unless mt_page_urls contains _tn_k -%}{%- assign _tn = nil -%}{%- endunless -%}{%- endif -%}
+{%- if page.ref -%}{%- include modootoday/ref-url.html ref=page.ref lang=_tn_def exact=true -%}{%- assign _tn_u = mt_ref_url -%}
+{%- unless _tn_u -%}{%- for _d in site.documents -%}{%- if _d.ref == page.ref -%}{%- assign _tn_dl = _d.lang | default: _tn_def -%}
+{%- if _tn_dl == _tn_def -%}{%- assign _tn_u = _d.url -%}{%- break -%}{%- endif -%}{%- endif -%}{%- endfor -%}{%- endunless -%}
+{%- else -%}
+{%- comment -%}Only a leading /<lang>/, in any case (pt-BR pages often live under /pt-br/).{%- endcomment -%}
+{%- assign _tn_pre = "/" | append: _tn_l | append: "/" | downcase -%}{%- assign _tn_head = page.url | slice: 0, _tn_pre.size | downcase -%}
+{%- if _tn_head == _tn_pre -%}{%- assign _tn_at = _tn_pre.size | minus: 1 -%}{%- assign _tn_c = page.url | slice: _tn_at, page.url.size -%}
+{%- include modootoday/lookup/urls.html -%}{%- assign _tn_k = "|" | append: _tn_c | append: "|" -%}
+{%- if mt_page_urls contains _tn_k -%}{%- assign _tn_u = _tn_c -%}
+{%- else -%}{%- assign _tn_d = site.documents | where: "url", _tn_c | first -%}{%- if _tn_d -%}{%- assign _tn_u = _tn_c -%}{%- endif -%}{%- endif -%}
 {%- endif -%}
+{%- endif -%}
+{%- assign _tn = _tn_u -%}
+{%- endif -%}
+{%- if _tn == page.url -%}{%- assign _tn = nil -%}{%- endif -%}
 {%- if _tn and _tn != "" -%}
 {%- capture _tn_a %}<a href="{{ _tn | relative_url }}" hreflang="{{ _tn_def }}">{{ mt_t_translation_original }}</a>{% endcapture -%}
 <blockquote class="mt-callout mt-callout-note" data-variant="note" data-part="translation" role="note">
