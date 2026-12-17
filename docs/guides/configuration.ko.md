@@ -1,7 +1,7 @@
 ---
 lang: ko
 permalink: /ko/guides/configuration/
-source_rev: sha256:93942e6caa95
+source_rev: sha256:f1e9e73b6322
 nav_order: 20
 title: 설정
 description: _config.yml의 modootoday 키 아래에 두는 사이트 전체 설정을 모두 정리하고, 각 설정의 기본값, 바뀌는 점, 자세히 설명하는 페이지를 알려 줍니다.
@@ -29,22 +29,22 @@ modootoday:
   nav: main
 ```
 
-설명이 **1.7**로 시작하는 행은 릴리스 1.7이 추가한 키, 또는 기존 키의 새 형식(`edit_url: auto` 등)입니다. 더 오래된 gem에 고정한 사이트에는 아직 없습니다. **1.7** 표시가 있는 키는 `heading_anchors`, `og_image`, `feed`, `pwa`, `edit_url`, `feedback`, `build_link`, `banner`, `print`입니다. 릴리스마다 추가된 내용은 [마이그레이션과 업그레이드](upgrade.ko.md#업그레이드)에 있습니다.
+설명이 굵은 릴리스 번호로 시작하는 행은 그 번호의 릴리스가 추가한 키, 또는 기존 키의 새 형식(`edit_url: auto` 등)입니다. 더 오래된 gem에 고정한 사이트에는 아직 없습니다. **1.7** 표시가 있는 키는 `heading_anchors`, `og_image`, `feed`, `pwa`, `edit_url`, `feedback`, `build_link`, `banner`, `print`이고, **1.11** 표시가 있는 키는 `color`, `view_transitions`, `embed_consent`, `preset`입니다. 릴리스마다 추가된 내용은 [마이그레이션과 업그레이드](upgrade.ko.md#업그레이드)에 있습니다.
 
 | 키 | 기본값 | 하는 일 |
 |---|---|---|
 | `badges` | `true` | 상태 코드 스팬을 배지로 보여 줍니다. `false`면 코드 그대로 둡니다. |
 | `code_theme` | `theme` | 코드 블록 색입니다. 테마 색(`theme`)이나 GitHub 색(`github`)을 고릅니다. [코드 색](customize.ko.md#코드-색) 참고. |
-| `color` | 없음 | 색 입력 세 가지입니다. `accent`(`#hex` 색), `neutral`(`neutral`, `warm`, `cool`), `contrast`(`standard`, `more`). [브랜드 토큰](../recipes/brand-tokens.ko.md#색-입력-세-가지) 참고. |
+| `color` | 없음 | **1.11** 색 입력 세 가지입니다. `accent`(`#hex` 색), `neutral`(`neutral`, `warm`, `cool`), `contrast`(`standard`, `more`). [브랜드 토큰](../recipes/brand-tokens.ko.md#색-입력-세-가지) 참고. |
 | `color_scheme` | `auto` | 라이트·다크 모드입니다. `auto`는 기기를 따르고, `auto-dark`·`auto-light`는 시작 모드를, `light`·`dark`는 고정 모드를 정합니다. |
 | `components` | 전체 | 사이트가 내보낼 컴포넌트 CSS와 JS를 줄입니다. |
 | `css_layers` | `false` | 테마 CSS를 `@layer mt.*`로 감쌉니다. |
 | `nav` | `main` | 메뉴를 만드는 `_data/nav/`의 파일입니다. `items:`가 있는 항목은 그룹이 됩니다. |
 | `sidebar` | `auto` | `doc` 페이지의 사이드 메뉴입니다. `auto`는 메뉴에 그룹이 있을 때, `true`는 항상, `false`는 표시하지 않습니다. |
 | `page_actions` | `true` | 페이지를 복사하거나 Markdown으로 보는 메뉴입니다. `false`면 끕니다. |
-| `view_transitions` | `true` | 지원하는 브라우저에서 사이트 안 페이지를 옮길 때 화면을 부드럽게 바꾸고, 헤더와 사이드바는 그대로 둡니다. 움직임 줄이기를 켠 독자에게는 쓰지 않습니다. `false`로 끕니다. |
-| `embed_consent` | `false` | `true`로 하면 각 임베드가 다른 사이트 이름을 밝힌 링크로 보입니다. 프레임과 그 사이트가 남기는 것은 독자가 선택할 때만 불러옵니다. JavaScript가 없으면 링크가 원래 주소를 엽니다. |
-| `preset` | 없음 | 다섯 가지 모양 중 하나를 고릅니다. `stage`: `color_scheme`을 정하지 않았다면 다크 모드로 시작하고, 제목이 굵은 대문자가 되며, 주 버튼이 브랜드 색으로 채워집니다. `studio`: 모서리가 각지고, 제목이 더 크고 가늘어지며, 본문 폭이 좁아지고, 주 버튼이 밑줄 링크가 됩니다. `editorial`: 라틴 문자 제목이 세리프가 되고, 종이색 배경에 주 버튼이 밑줄 링크가 됩니다. `product`: 모서리가 더 둥글고, 제목이 굵어지며, 주 버튼이 브랜드 색으로 채워집니다. `terminal`: 제목이 고정폭 글꼴이 되고 페이지가 옅은 회색이 됩니다. 스타일시트 하나가 더 붙을 뿐이고, 사이트의 `tokens`와 자체 시트가 여전히 우선합니다. |
+| `view_transitions` | `true` | **1.11** 지원하는 브라우저에서 사이트 안 페이지를 옮길 때 화면을 부드럽게 바꾸고, 헤더와 사이드바는 그대로 둡니다. 움직임 줄이기를 켠 독자에게는 쓰지 않습니다. `false`로 끕니다. |
+| `embed_consent` | `false` | **1.11** `true`로 하면 각 임베드가 다른 사이트 이름을 밝힌 링크로 보입니다. 프레임과 그 사이트가 남기는 것은 독자가 선택할 때만 불러옵니다. JavaScript가 없으면 링크가 원래 주소를 엽니다. |
+| `preset` | 없음 | **1.11** 다섯 가지 모습 중 하나를 고릅니다. 각각 스타일시트 하나가 더 붙을 뿐이고, 사이트의 `tokens`와 자체 시트가 여전히 우선합니다. [프리셋](customize.ko.md#프리셋)에서 비교하고 각 프리셋을 쓰는 스타터 데모를 볼 수 있습니다. `studio`: 각진 모서리, 더 크고 가는 제목, 좁은 본문 폭, 텍스트 링크인 주요 동작. `editorial`: 라틴 문자의 세리프 제목, 종이색 배경, 밑줄 친 주요 링크. `product`: 더 둥근 모서리, 한 단계 크고 굵고 촘촘한 제목, 브랜드 색으로 채운 주 버튼. `terminal`: 라틴 문자의 고정폭 제목, 작은 모서리, 넓은 본문 폭, 회색 면. `stage`: `color_scheme`을 정하지 않았다면 다크 모드로 시작, 굵은 대문자 제목, 브랜드 색으로 채운 주 버튼. `layout: directory` 페이지의 front matter `preset:`과는 다르며, 그쪽은 디렉터리 종류를 고릅니다. |
 | `tokens` | 테마 값 | 테마 색 같은 디자인 토큰을 바꿉니다. 엄격한 CSP 사이트는 [토큰 브리지](customize.ko.md#토큰-브리지)를 씁니다. |
 | `tokens_dark` | 테마 값 | 같은 일을 다크 모드에서만 합니다. |
 | `site_css` | 없음 | `[/assets/css/site.css]`처럼 직접 만든 스타일시트를 테마 시트 뒤에 불러옵니다. [브랜드 토큰](../recipes/brand-tokens.ko.md) 참고. |

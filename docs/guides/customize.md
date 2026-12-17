@@ -1,7 +1,7 @@
 ---
 nav_order: 50
 title: Customize
-description: Change colors, radius and fonts with tokens and the token bridge, add your own stylesheets, or override Sass partials.
+description: Pick one of five presets, change colors, radius and fonts with tokens and the token bridge, add your own stylesheets, or override Sass partials.
 sections:
   - presets
   - tokens
@@ -31,6 +31,7 @@ modootoday:
 | `product` | Rounder corners, heavier and tighter headings a step larger, and a primary button filled with the brand color. | [SaaS](https://modootoday.github.io/jekyll-theme-modootoday-saas-starter/brand/), [Landing](https://modootoday.github.io/jekyll-theme-modootoday-landing-starter/privacy/), [Marketplace](https://modootoday.github.io/jekyll-theme-modootoday-marketplace-starter/submit/) |
 | `terminal` | Monospace headings for Latin scripts, small corners, a wider text column and gray surfaces. | [Docs](https://modootoday.github.io/jekyll-theme-modootoday-docs-starter/api/), [OSS](https://modootoday.github.io/jekyll-theme-modootoday-oss-starter/sponsors/) |
 | `stage` | Starts dark unless you set `color_scheme` (the reader's toggle still works), round corners, heavy uppercase headings and a brand-filled primary button. | [Conference](https://modootoday.github.io/jekyll-theme-modootoday-conference-starter/schedule/), [Podcast](https://modootoday.github.io/jekyll-theme-modootoday-podcast-starter/episodes/3/) |
+| none (base look) | Nothing: the neutral base look, with every token at its default. | [Help center](https://modootoday.github.io/jekyll-theme-modootoday-help-center-starter/), [Course](https://modootoday.github.io/jekyll-theme-modootoday-course-starter/) |
 
 The primary action is the first link of a button row, a marketing page's first action and a detail page's call to action; a preset changes all of them. Form buttons such as Send and Search stay filled buttons in the preset's shape, so they still look pressable. Studio, editorial and terminal also set the pill and brand-mark corners (`radius-pill`, `radius-mark`).
 

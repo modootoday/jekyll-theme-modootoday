@@ -27,7 +27,7 @@ Sites from other themes often give a collection the layout named like it in `def
 | `items` | The cards: `title` or `name`, `url`, `text`, `image`, `alt`, `width`, `height`, and the preset fields below |
 | `data` | The name of a `_data` file to read the cards from instead of `items` |
 | `records` | A record set from `modootoday.records`; each card links to its record page |
-| `preset` | On `layout: directory`, one of the layout names above |
+| `preset` | On `layout: directory`, one of the layout names above. Not the site-wide `modootoday.preset`, which picks a look (see [Presets](../../guides/customize.md#presets)) |
 | `filter` | `false` hides the filter buttons; another field name filters by that field |
 | `filter_text` | `true` adds a search field that narrows the cards as you type |
 

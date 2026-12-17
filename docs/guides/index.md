@@ -12,7 +12,7 @@ Start with the first three: Install, Configuration, and Migrate and upgrade get 
 - [Configuration](configuration.md) — Every site-wide setting under the modootoday key in _config.yml, with its default value, what it changes and the page that explains it in full.
 - [Migrate and upgrade](upgrade.md) — Move a site from another Jekyll theme, adopt the theme in an existing project, and upgrade between versions.
 - [First page](first-page.md) — Write a page with front matter, sections and alerts that reads the same on github.com and on your site, and learn the few Markdown rules it follows.
-- [Customize](customize.md) — Change colors, radius and fonts with tokens and the token bridge, add your own stylesheets, or override Sass partials.
+- [Customize](customize.md) — Pick one of five presets, change colors, radius and fonts with tokens and the token bridge, add your own stylesheets, or override Sass partials.
 - [AI agents](agents.md) — Publish each page's Markdown twin, URL aliases, llms.txt and llms-full.txt so AI agents read your site as written.
 - [Accessibility](accessibility.md) — Keyboard use, screen readers, safe areas, touch targets, high contrast and reduced motion.
 - [Performance](performance.md) — What each page loads, versioned asset URLs for long CDN caching, and the size budgets CI keeps.
