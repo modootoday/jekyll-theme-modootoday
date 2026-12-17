@@ -51,10 +51,12 @@ class StarterFollowupsTest < Minitest::Test
     assert_match(/min-width: 48rem\) ?\{ ?\.mt-post-list\[data-variant="?magazine"?\] > \.mt-card-post-featured ?\{ ?grid-template-rows: none/, sub)
   end
 
-  # N7: inline code stays inline (no block-like chip) and a wrapped span keeps its padding on each line.
+  # N7: inline code stays inline (no block-like chip) and breaks anywhere; no cloned box edges, which Chromium lets run
+  # past the column at each break (the reflow audit caught stacked table cells that scrolled sideways).
   def test_inline_code_wraps_as_text
     code = css("modootoday/content/code.css")
-    assert_match(/:not\(pre\) > code ?\{[^}]*overflow-wrap: anywhere;[^}]*box-decoration-break: clone/, code)
+    assert_match(/:not\(pre\) > code ?\{[^}]*overflow-wrap: anywhere/, code)
+    refute_match(/box-decoration-break: ?clone/, code)
     refute_match(/> code ?\{ ?display: inline-block/, code)
   end
 
