@@ -3,13 +3,14 @@
 require "json"
 require_relative "../../schema/rules"
 require_relative "structured_data/nested"
+require_relative "structured_data/google"
 
 module Modootoday
   module Check
     # 6. Built site: schema.org JSON-LD. At most one application/ld+json block per page; valid JSON with the
     #    schema.org @context; every @type and property in the vocabulary; required properties per type
     #    (recommended ones are warnings with --schema-recommended); absolute URLs; ISO 8601 dates; unique @id; the page node agrees
-    #    with og:url, og:title and og:image; inLanguage matches <html lang>.
+    #    with og:url, og:title and og:image; inLanguage matches <html lang>. --rich-results adds Google's rules (Google).
     module StructuredData
       BLOCK = %r{<script type="application/ld\+json">(.*?)</script>}m
       CONTEXT = %r{\Ahttps?://schema\.org/?\z}
@@ -49,6 +50,7 @@ module Modootoday
           ids = nodes.filter_map { |n| n["@id"] if n.is_a?(Hash) }
           ids.tally.each { |id, c| ctx.errs << "#{f}: JSON-LD @id #{id} used by #{c} nodes" if c > 1 }
           nodes.each { |n| node(ctx, f, n, "@graph") }
+          Google.call(ctx, f, nodes)
           meta(ctx, f, html, nodes)
         end
       end
