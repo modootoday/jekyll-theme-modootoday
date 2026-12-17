@@ -69,7 +69,8 @@ class ChromeRulesTest < Minitest::Test
   def test_split_ratio_hook_and_fallback
     split = css("modootoday/structure/split.css")
     assert_match(/\}\.mt-split-5-7\{--mt-split-body:5fr;--mt-split-visual:7fr\}@container/, split)
-    assert_includes split, ".mt-hero.mt-c-split h1{font-size:clamp(2rem,1rem+3cqi,var(--mt-hero-title-size,clamp(2.25rem,1.5rem+3vw,3.5rem)))}".delete(" ")
+    hook = "var(--mt-hero-title-size,clamp(2.25rem,1.5rem+3vw,3.5rem))" # a hook below the 2rem floor still caps the title
+    assert_includes split, ".mt-hero.mt-c-split h1{font-size:clamp(min(2rem,#{hook}),1rem+3cqi,#{hook})}"
     assert_match(/@supportsnot\(container-type:inline-size\)\{@media\(min-width:48rem\)\{\.mt-c-split>\.mt-section-in\{/, split)
     assert_match(/\.mt-hero-plain\+\[data-part="?translation"?\]\+\.mt-section/, css("modootoday/marketing/hero.css"))
   end
