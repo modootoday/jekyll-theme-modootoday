@@ -7,8 +7,8 @@
 {%- if _tn and _tn_l != _tn_def -%}
 {%- if _tn == true -%}
 {%- if page.ref -%}{%- include modootoday/ref-url.html ref=page.ref lang=_tn_def exact=true -%}{%- assign _tn_u = mt_ref_url -%}
-{%- unless _tn_u -%}{%- for _d in site.documents -%}{%- if _d.ref == page.ref -%}{%- assign _tn_dl = _d.lang | default: _tn_def -%}
-{%- if _tn_dl == _tn_def -%}{%- assign _tn_u = _d.url -%}{%- break -%}{%- endif -%}{%- endif -%}{%- endfor -%}{%- endunless -%}
+{%- unless _tn_u -%}{%- assign _tn_ds = site.documents | where: "ref", page.ref -%}{%- for _d in _tn_ds -%}{%- assign _tn_dl = _d.lang | default: _tn_def -%}
+{%- if _tn_dl == _tn_def -%}{%- assign _tn_u = _d.url -%}{%- break -%}{%- endif -%}{%- endfor -%}{%- endunless -%}
 {%- else -%}
 {%- comment -%}Only a leading /<lang>/, in any case (pt-BR pages often live under /pt-br/).{%- endcomment -%}
 {%- assign _tn_pre = "/" | append: _tn_l | append: "/" | downcase -%}{%- assign _tn_head = page.url | slice: 0, _tn_pre.size | downcase -%}
