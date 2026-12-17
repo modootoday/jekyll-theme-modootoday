@@ -24,6 +24,19 @@
   // A grid with any cover reserves the 16:9 box on cards without one, so titles and meta line up across the row.
   .mt-post-list:is([data-variant="grid"], [data-variant="magazine"]):has(.mt-card-post-cover) > .mt-card-post:not(.mt-card-post-featured):not(:has(.mt-card-post-cover))::before {
     content: ""; display: block; aspect-ratio: 16 / 9; border: 1px solid mt(border); border-radius: mt(radius); background: mt(muted); }
+  // Grid cards share the list's rows (subgrid), so a meta line that wraps on one card moves every title in its row down with
+  // it. Fixed rows: cover, meta, title, excerpt; an absent part leaves an empty track. Without subgrid each card stacks alone.
+  @supports (grid-template-rows: subgrid) {
+    .mt-post-list:is([data-variant="grid"], [data-variant="magazine"]) > .mt-card-post:not(.mt-card-post-featured) {
+      display: grid; grid-row: span 4; grid-template-rows: subgrid; row-gap: 0; }
+    .mt-post-list:is([data-variant="grid"], [data-variant="magazine"]) > .mt-card-post:not(.mt-card-post-featured) {
+      > .mt-card-post-body { display: contents; }
+      > .mt-card-post-cover, &::before { grid-row: 1; }
+      .mt-card-post-meta { grid-row: 2; padding-block-start: .75rem; }
+      .mt-card-post-title { grid-row: 3; margin-block-start: .5rem; }
+      .mt-card-post-excerpt { grid-row: 4; margin-block-start: .5rem; }
+    }
+  }
   .mt-card-post-featured .mt-card-post-title { font-size: 1.5rem; }
   @media (min-width: 48rem) {
     .mt-post-list[data-variant="list"] > .mt-card-post:has(.mt-card-post-cover) { flex-direction: row; gap: 1.5rem; }

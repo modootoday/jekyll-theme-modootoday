@@ -17,6 +17,27 @@ class StarterFollowupsTest < Minitest::Test
 
   def css(rel) = File.read("#{built}/assets/css/#{rel}").gsub(/\s+/, " ")
 
+  # S10: a trailing callout's margin no longer adds a gap below the hero.
+  def test_hero_last_child_has_no_bottom_margin
+    assert_match(/\.mt-hero > :last-child ?\{ ?margin-bottom: 0;? ?\}/, css("modootoday/marketing/hero.css"))
+  end
+
+  # S15: tag chips under the byline get a gap; contacts share the form's column.
+  def test_post_terms_gap_and_contacts_column
+    assert_match(/\.mt-post-header > \[data-part=["']?terms["']?\] ?\{ ?margin-block: 0?\.75rem 0;? ?\}/, css("modootoday-blog.css"))
+    assert_match(/\.mt-mk-contacts ?\{[^}]*max-width: 36rem/, css("modootoday-marketing.css"))
+  end
+
+  # L10: grid cards line titles up through subgrid rows, only where subgrid is supported.
+  def test_grid_cards_share_rows_through_subgrid
+    blog = css("modootoday-blog.css")
+    sub = blog[/@supports \(grid-template-rows: ?subgrid\) ?\{.*?\} ?\}/]
+    assert sub, "a subgrid block behind @supports"
+    assert_match(/> \.mt-card-post:not\(\.mt-card-post-featured\) ?\{ ?display: grid; grid-row: span 4; grid-template-rows: subgrid; row-gap: 0/, sub)
+    assert_match(/> \.mt-card-post-body ?\{ ?display: contents/, sub)
+    assert_match(/\.mt-card-post-title ?\{ ?grid-row: 3/, sub)
+  end
+
   # N7: inline code stays inline (no block-like chip) and a wrapped span keeps its padding on each line.
   def test_inline_code_wraps_as_text
     code = css("modootoday/content/code.css")
@@ -29,5 +50,10 @@ class StarterFollowupsTest < Minitest::Test
     %w[studio editorial].each do |p|
       assert_match(/\.mt-main :is\(\.mt-actions, \.mt-mk-actions\) ?\{ ?column-gap: 1\.5rem; align-items: baseline/, css("modootoday/presets/#{p}.css"), p)
     end
+  end
+
+  # S5: the course start action sits between the facts and the body.
+  def test_course_start_spacing
+    assert_match(/\.mt-actions\.mt-dx-start ?\{ ?margin: 0 0 2rem/, css("modootoday-docs-extra.css"))
   end
 end
