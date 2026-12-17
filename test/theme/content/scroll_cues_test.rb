@@ -24,6 +24,8 @@ class ScrollCuesTest < Minitest::Test
     code = css("modootoday/content/code.css")
     assert_match(/pre\{[^}]*var\(--mt-code-background\)40%,transparent\)left\/1\.5rem100%no-repeatlocal/, code)
     assert_includes code, ".language-diffprecode{display:grid}"
+    # The plain fill comes first, so a browser without color-mix() keeps the code background.
+    assert_match(/pre\{[^}]*background:var\(--mt-code-background\);background:linear-gradient/, code)
   end
 
   def test_figures_shade_and_illustrations_scale
@@ -37,6 +39,11 @@ class ScrollCuesTest < Minitest::Test
     assert_match(/\.mt-doc-aside\.mt-toc,\.mt-doc-nav\.mt-sidebar\{[^}]*totop[^}]*local/, core)
     assert_match(/\[role="?tablist"?\]\{[^}]*no-repeatlocal/, css("modootoday/structure/tabs.css"))
     assert_includes css("modootoday/structure/bleed.css"), "--mt-scroll-bg:var(--mt-bleed-bg)"
+    # A strip with no fill of its own paints no colour, so a card's or a callout's fill shows through.
+    strip = css("modootoday/structure/tabs.css")[/\[role="?tablist"?\]\{[^}]*\}/]
+    assert_match(/no-repeatscroll\}\z/, strip)
+    refute_match(/background:var\(--mt-scroll-bg/, strip)
+    assert_includes css("modootoday/showcase/card.css"), "--mt-scroll-bg:var(--mt-card)"
   end
 
   def test_table_cells_never_break_mid_word_to_fit

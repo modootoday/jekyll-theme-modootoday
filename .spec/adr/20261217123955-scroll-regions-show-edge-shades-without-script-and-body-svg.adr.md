@@ -17,7 +17,8 @@ The post-1.12 audit found clipped scroll regions with no cue: long code lines (L
 ## Decision
 
 - One Sass mixin, `mt-scroll-shade` (`tools/_mixins.scss`), draws the table's cue on any scroll region with CSS only (CSP-safe): two covers in the region's fill scroll with the content and hide two shades fixed at the edges, so a shade shows only on a side with more to scroll. `pre` (its fill is `code-background`), `.mt-figure-scroll`, the tab strip and, from 64rem, the sticky table of contents and sidebar use it; the last two run top to bottom.
-- The covers take `--mt-scroll-bg` (default the page background); a bleed band sets it to its own fill, so a strip inside a band has no light patches.
+- The covers take `--mt-scroll-bg` (default the page background); a bleed band, feature and link cards, pricing plans, marketing grid cards and docs-extra columns set it to their own fill, so a strip inside them has no page-coloured patches.
+- Only a filled region (`pre`) paints a background colour, written first as a plain `background` so it stays where `color-mix()` is unknown; the other regions stay transparent and show their container's fill.
 - An SVG image in a page body (`figure.mt-figure-svg` that is not a `diagrams:` entry) scales to the column (`min-width: 0`); a diagram keeps `--mt-figure-min-width` or its `min_width` step and scrolls.
 - In a ```diff block `pre code` is a grid, so every line box takes the widest line and a tint runs to the scroll end.
 

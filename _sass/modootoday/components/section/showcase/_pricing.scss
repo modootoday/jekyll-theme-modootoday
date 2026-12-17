@@ -5,7 +5,7 @@ $mt-plan-corner: calc(#{mt(radius-lg)} - 1px); // the group's inner corner (1px 
   .mt-plans { display: grid; gap: 1px; margin-top: 1.5rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
     align-items: stretch; background: mt(border); border: 1px solid mt(border); border-radius: mt(radius-lg); overflow: hidden; }
   .mt-c-pricing, .mt-mk-pricing-box { container-type: inline-size; }
-  .mt-plan { position: relative; display: flex; flex-direction: column; padding: 1.5rem; background: mt(muted); }
+  .mt-plan { position: relative; display: flex; flex-direction: column; padding: 1.5rem; background: mt(muted); --mt-scroll-bg: #{mt(muted)}; }
   .mt-plan h3 { margin: 0 0 .5rem; font-size: mt-size(base); line-height: 1.5rem; }
   .mt-plan h3 + p { margin: 0 0 1rem; color: mt(muted-foreground); font-family: mt(font-mono); font-size: mt-size(sm); }
   .mt-plan h3 + p strong { color: mt(card-foreground); font-family: mt(font-sans); font-size: mt-size(4xl); line-height: mt-leading(4xl);
@@ -14,7 +14,7 @@ $mt-plan-corner: calc(#{mt(radius-lg)} - 1px); // the group's inner corner (1px 
   .mt-plan li { padding-block: .375rem; margin: 0; }
   .mt-plan .mt-actions { margin-top: auto; }
   .mt-plan .mt-actions > a { flex: 1; justify-content: center; }
-  .mt-plan-recommended { background: mt(card); outline: 2px solid mt(primary); outline-offset: -2px; }
+  .mt-plan-recommended { background: mt(card); --mt-scroll-bg: #{mt(card)}; outline: 2px solid mt(primary); outline-offset: -2px; }
   // The ring follows the group's rounded outer corners only (one row; stacked below), so no grey shows outside it.
   .mt-plan-recommended:first-child { border-start-start-radius: $mt-plan-corner; border-end-start-radius: $mt-plan-corner; }
   .mt-plan-recommended:last-child { border-start-end-radius: $mt-plan-corner; border-end-end-radius: $mt-plan-corner; }
