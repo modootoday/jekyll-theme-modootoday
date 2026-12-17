@@ -47,6 +47,8 @@ class StarterFollowupsTest < Minitest::Test
     assert_match(/\.#{l}:has\(\.mt-card-post-cover\):has\(\.mt-card-post-excerpt\) > \.mt-card-post ?\{ ?grid-row: span 4/, sub)
     assert_match(/\.mt-card-post-excerpt ?\{ ?grid-row: -2/, sub)
     assert_match(/> \.mt-card-post-body ?\{ ?display: contents/, sub)
+    # Each text item sits at the start of its shared track, so a one-line meta beside a wrapped one does not drop.
+    assert_match(/\.#{l} :is\(\.mt-card-post-meta, \.mt-card-post-title, \.mt-card-post-excerpt\) ?\{ ?align-self: start/, sub)
     # The wide magazine lead keeps its own two columns.
     assert_match(/min-width: 48rem\) ?\{ ?\.mt-post-list\[data-variant="?magazine"?\] > \.mt-card-post-featured ?\{ ?grid-template-rows: none/, sub)
   end
