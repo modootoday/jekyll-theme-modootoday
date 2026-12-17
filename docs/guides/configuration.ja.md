@@ -1,7 +1,7 @@
 ---
 lang: ja
 permalink: /ja/guides/configuration/
-source_rev: sha256:9c6c162fbeb0
+source_rev: sha256:b3f445f766fe
 nav_order: 20
 title: 設定
 description: _config.yml の modootoday キーに書くサイト全体の設定をすべてまとめ、それぞれの既定値、変わる点、詳しく説明しているページを示します。
@@ -185,7 +185,7 @@ github:
     html_url: https://github.com/OWNER/REPO/releases/tag/v1.2.0
 ```
 
-代わりに `jekyll-seo-tag` を使うなら、`seo: false` にして jekyll-seo-tag の `seo` タグを `_includes/head-custom.html` に入れます。front matter の `last_modified_at:` でページに日付を表示できます。パンくずリストの最初の項目は、ホームページの front matter に `short_title:` があればそれを、なければ `title` を表示します。厳格な Content Security Policy については [CSP](../recipes/csp.ja.md) を参照してください。
+代わりに `jekyll-seo-tag` を使うなら、`seo: false` にして jekyll-seo-tag の `seo` タグを `_includes/head-custom.html` に入れます。front matter の `last_modified_at:` でページに日付を表示でき、[`modootoday-stubs --last-modified`](#git-から最終更新日を記録する) が git からこの値を書きます。パンくずリストの最初の項目は、ホームページの front matter に `short_title:` があればそれを、なければ `title` を表示します。厳格な Content Security Policy については [CSP](../recipes/csp.ja.md) を参照してください。
 
 ### スニペットの制御
 
@@ -213,6 +213,17 @@ disallow: [/drafts/]
 ```
 
 クローラーが読むのは `https://example.com/robots.txt` のようにホストのルートにある robots.txt だけです。`https://OWNER.github.io/REPO/` のプロジェクトサイトには自分のホストのルートがないので robots.txt は無視され、`baseurl` があると `modootoday-check` が警告します。こうしたサイトで方針を決めるには、プロジェクトにカスタムドメインを使うか、`OWNER.github.io` のユーザーまたは組織サイトに robots.txt を置いて `sitemaps:` に各プロジェクトのサイトマップを書きます。どちらの場合も、サイトマップを Google Search Console と Bing Web マスターツールにも送信します。
+
+### git から最終更新日を記録する
+
+front matter の `last_modified_at:` は、ページのメタ行の「最終更新」日付、記事の署名欄、`article:modified_time`、JSON-LD の `dateModified`、そして `jekyll-sitemap` があればサイトマップの `lastmod` に使われます。GitHub Pages は git を実行しないので、テーマは日付を自分で読めません。代わりに `modootoday-stubs` がソースに書き込みます(adr:modootoday/20261217005305)。
+
+```sh
+bundle exec modootoday-stubs . --last-modified --write
+git commit -am "chore: stamp last_modified_at"
+```
+
+front matter のあるすべてのページ、すべての記事、`output: true` のコレクションのすべてのドキュメントに `last_modified_at:` を書きます。値はそのファイルのほかの行を変えた最新のコミットの作成日なので、この値を含むコミットが日付を動かすことはありません。変更をコミットしてから実行します。git がまだ追跡していないファイルの front matter はそのままです。`last_modified_at: false` のページには触れず、日付も表示しません。CI では `--last-modified --check` が、値がないか古いと失敗します。全履歴が必要で(`actions/checkout` の `fetch-depth: 0`)、浅いクローンでは実行を拒否します。
 
 ## 言語
 

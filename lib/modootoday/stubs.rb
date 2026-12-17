@@ -1,7 +1,7 @@
 # frozen_string_literal: true
 
 # modootoday-stubs (Ruby stdlib only): writes the front-matter-only stub pages that classic GitHub Pages needs for
-# twins, URL aliases, record pages and the PWA entry files. It is apart from modootoday-check so the checker never writes into a site.
+# twins, URL aliases, record pages and the PWA entry files, and stamps last_modified_at from git. It is apart from modootoday-check so the checker never writes into a site.
 require "yaml"
 require "date"
 require "json"
@@ -14,6 +14,7 @@ require_relative "stubs/twins"
 require_relative "stubs/aliases"
 require_relative "stubs/records"
 require_relative "stubs/pwa"
+require_relative "stubs/last_modified"
 require_relative "stubs/plan"
 require_relative "stubs/writer"
 require_relative "stubs/report"
@@ -21,6 +22,6 @@ require_relative "stubs/cli"
 
 module Modootoday
   module Stubs
-    GENERATORS = { twins: Twins, aliases: Aliases, records: Records, pwa: Pwa }.freeze
+    GENERATORS = { twins: Twins, aliases: Aliases, records: Records, pwa: Pwa, last_modified: LastModified }.freeze
   end
 end
