@@ -1,0 +1,67 @@
+# frozen_string_literal: true
+# Posts and output-collection documents in llms.txt and llms-full.txt (stubs, any Jekyll), and their Markdown twins
+# from the plugin (Jekyll 4 only: github-pages does not run it).
+require "minitest/autorun"
+require "tmpdir"
+require "fileutils"
+require "open3"
+require "jekyll"
+
+class LlmsDocumentsTest < Minitest::Test
+  ROOT = File.expand_path("../../..", __dir__)
+  GH_PAGES = Gem.loaded_specs.key?("github-pages")
+  CONFIG = "title: Demo\ndescription: Short summary.\nurl: https://example.org\npermalink: pretty\nmarkdown: kramdown\n" \
+           "collections: {jobs: {output: true, permalink: '/jobs/:name/'}, notes: {output: false}}\n"
+  FILES = {
+    "index.md" => "---\ntitle: Home\n---\n# Home\n",
+    "_posts/2026-01-02-hello.md" => "---\ntitle: Hello\ndescription: First post\n---\nHello body.\n",
+    "_jobs/dev.md" => "---\ntitle: Developer\n---\nDev body.\n",
+    "_jobs/quiet.md" => "---\ntitle: Quiet\ntwin: false\n---\nQuiet body.\n",
+    "_notes/n.md" => "---\ntitle: Note\n---\nNote body.\n",
+    "llms.txt" => "---\nlayout: llms\npermalink: /llms.txt\n---\n",
+    "llms-full.txt" => "---\nlayout: llms-full\npermalink: /llms-full.txt\n---\n",
+  }.freeze
+
+  def write(src, files)
+    files.each do |rel, text|
+      FileUtils.mkdir_p(File.dirname(File.join(src, rel)))
+      File.write(File.join(src, rel), text)
+    end
+  end
+
+  def test_llms_lists_posts_and_documents_and_llms_full_holds_their_bodies
+    Dir.mktmpdir do |dir|
+      src = File.join(dir, "src")
+      FileUtils.mkdir_p(src)
+      FileUtils.cp_r(%w[_layouts _includes].map { |d| File.join(ROOT, d) }, src)
+      write(src, FILES.merge("_config.yml" => CONFIG))
+      cfg = Jekyll.configuration("source" => src, "destination" => File.join(dir, "_site"), "quiet" => true)
+      Jekyll.logger.log_level = :error
+      Dir.chdir(src) { Jekyll::Site.new(cfg).process }
+      llms = File.read(File.join(dir, "_site/llms.txt"))
+      assert_includes llms, "- [Hello](https://example.org/2026/01/02/hello/): First post"
+      assert_includes llms, "- [Developer](https://example.org/jobs/dev/)"
+      refute_match(/Quiet|Note/, llms)
+      assert_operator llms.index("[Home]"), :<, llms.index("[Hello]"), "pages first, then documents"
+      full = File.read(File.join(dir, "_site/llms-full.txt"))
+      assert_includes full, "Source: https://example.org/2026/01/02/hello/\n\nHello body.\n"
+      assert_includes full, "Source: https://example.org/jobs/dev/\n\nDev body.\n"
+    end
+  end
+
+  def test_the_plugin_writes_twins_for_posts_and_documents
+    skip "github-pages does not run the plugin" if GH_PAGES
+    Dir.mktmpdir do |d|
+      cfg = "#{CONFIG}theme: jekyll-theme-modootoday\nplugins: [jekyll-theme-modootoday]\nsass: {silence_deprecations: [import, global-builtin]}\n" \
+            "defaults: [{scope: {type: posts}, values: {layout: post}}]\n"
+      write("#{d}/src", FILES.reject { |k, _| k.start_with?("llms") }.merge("_config.yml" => cfg))
+      out, st = Open3.capture2e("bundle", "exec", "jekyll", "build", "-q", "-s", "#{d}/src", "-d", "#{d}/out", chdir: ROOT)
+      assert st.success?, out
+      assert_equal "Hello body.\n", File.read("#{d}/out/2026/01/02/hello/index.md")
+      assert_equal "Dev body.\n", File.read("#{d}/out/jobs/dev/index.md")
+      refute File.exist?("#{d}/out/jobs/quiet/index.md")
+      assert_includes File.read("#{d}/out/llms.txt"), "- [Hello](https://example.org/2026/01/02/hello/index.md): First post"
+      assert_includes File.read("#{d}/out/2026/01/02/hello/index.html"), %(<link rel="alternate" type="text/markdown" href="/2026/01/02/hello/index.md">)
+    end
+  end
+end
