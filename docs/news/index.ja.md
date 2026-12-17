@@ -7,7 +7,7 @@ title: ニュース
 description: "layout: news で作ったニュースのトップページの例です。"
 layout: news
 news_sections: [リリース, ガイド]
-last_modified_at: 2026-12-17T01:14:00+00:00
+last_modified_at: 2026-12-17T15:58:01+00:00
 ---
 # ニュース
 

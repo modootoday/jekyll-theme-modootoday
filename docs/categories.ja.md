@@ -8,7 +8,7 @@ title: カテゴリー
 description: このサイトのすべての記事をカテゴリー別にまとめています。
 layout: archive
 archive: categories
-last_modified_at: 2026-11-14T22:33:25+00:00
+last_modified_at: 2026-12-17T15:58:01+00:00
 ---
 # カテゴリー
 

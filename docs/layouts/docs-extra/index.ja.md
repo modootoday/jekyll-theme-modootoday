@@ -6,7 +6,7 @@ source_rev: sha256:d13433960d79
 nav_order: 60
 title: ドキュメント拡張
 description: リファレンス、変更履歴、ロードマップ、用語集、ハブ、コース、書籍のページを共通の任意スタイルシート 1 つで作るレイアウトと、それぞれの front matter を説明します。
-last_modified_at: 2026-12-17T12:31:26+00:00
+last_modified_at: 2026-12-17T15:55:23+00:00
 ---
 # ドキュメント拡張
 
