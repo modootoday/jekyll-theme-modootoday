@@ -88,6 +88,8 @@ schema:
 
 **ページから作る FAQPage。** 全ページに適用するには `modootoday.schema` の下に `faq: auto` を、1 ページだけなら front matter に `schema: {faq: auto}` を書きます。すると `c: faq` セクションのあるページが `FAQPage` になります。そのセクションの `###` の質問がそれぞれ `Question` になり、その下の文章が `Answer` になります。画面に見える文章が唯一の元なので、構造化データは読者が見る内容と常に一致します。回答からコードブロックは除かれ、`c: details` セクションは読みません。front matter の `schema.type` と `schema.mainEntity` があればそちらが優先され、1 ページだけ無効にするには `schema: {faq: false}` を書きます。[コンポーネント](../components/index.ja.md)のページがこの設定を使っています。
 
+**リッチリザルトは伴いません。** マークアップはページを説明するだけで、何を表示するかは Google 検索が決めます。Google 検索は2023年8月から FAQ のリッチリザルトをよく知られた政府と保健のサイトだけに表示し、2026年には表示しなくなりました。`SearchAction` が使われていたサイトリンク検索ボックスは2024年11月に、Course 情報のリッチリザルトは2025年に終了しました（概要ページの Course リストは残っています）。テーマは `FAQPage`、`SearchAction`、`Course` をそのまま出力します。schema.org を読むほかの利用者には、引き続きページを説明するからです。
+
 **用語ごとに 1 ページ。** `schema: {type: DefinedTerm}` にすると、ページはタイトルを名前とする `DefinedTerm` になります。`term_set:` に用語集ページのパスを書くとそのページの `DefinedTermSet` につながり(絶対 URL はそのまま出力)、`term_code:` は `termCode` を加えます。用語集の `terms:` の項目に `url:` があると、その `DefinedTerm` に用語ページの URL が付きます。
 
 ```yaml

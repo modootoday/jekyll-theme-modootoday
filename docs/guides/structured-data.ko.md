@@ -1,7 +1,7 @@
 ---
 lang: ko
 permalink: /ko/guides/structured-data/
-source_rev: sha256:469107282390
+source_rev: sha256:a22bcac73dde
 nav_order: 80
 title: 구조화 데이터
 description: 테마가 모든 페이지에 넣는 schema.org JSON-LD 그래프가 무엇을 담는지, 그리고 발행자, 작성자, 페이지 종류 같은 값을 설정하는 방법을 설명합니다.
@@ -87,6 +87,8 @@ schema:
 ## FAQ, 용어, 학습 자료
 
 **페이지에서 만드는 FAQPage.** 모든 페이지에 적용하려면 `modootoday.schema` 아래에 `faq: auto`를, 한 페이지에만 적용하려면 front matter에 `schema: {faq: auto}`를 씁니다. 그러면 `c: faq` 섹션이 있는 페이지가 `FAQPage`가 됩니다. 그 섹션의 `###` 질문마다 `Question`이 되고, 그 아래 글이 `Answer`가 됩니다. 화면에 보이는 글이 유일한 원천이므로 구조화 데이터가 독자가 보는 내용과 늘 같습니다. 답에서 코드 블록은 빠지고, `c: details` 섹션은 읽지 않습니다. front matter의 `schema.type`과 `schema.mainEntity`가 있으면 그것이 우선하고, 한 페이지만 끄려면 `schema: {faq: false}`를 씁니다. [컴포넌트](../components/index.ko.md) 페이지가 이 설정을 씁니다.
+
+**리치 결과는 따라오지 않습니다.** 마크업은 페이지를 설명할 뿐이고, 무엇을 보여 줄지는 Google 검색이 정합니다. Google 검색은 2023년 8월부터 FAQ 리치 결과를 잘 알려진 정부·보건 사이트에만 보여 주었고, 2026년에는 아예 보여 주지 않게 되었습니다. `SearchAction`이 쓰이던 사이트링크 검색창은 2024년 11월에, Course 정보 리치 결과는 2025년에 없어졌습니다(요약 페이지의 Course 목록은 남아 있습니다). 테마는 `FAQPage`, `SearchAction`, `Course`를 그대로 내보냅니다. schema.org를 읽는 다른 곳에는 여전히 페이지를 설명해 주기 때문입니다.
 
 **용어마다 한 페이지.** `schema: {type: DefinedTerm}`이면 페이지가 제목을 이름으로 하는 `DefinedTerm`이 됩니다. `term_set:`에 용어집 페이지 경로를 적으면 그 페이지의 `DefinedTermSet`에 연결되고(절대 URL은 그대로 출력), `term_code:`는 `termCode`를 더합니다. 용어집의 `terms:` 항목에 `url:`이 있으면 그 `DefinedTerm`에 용어 페이지 URL이 붙습니다.
 
