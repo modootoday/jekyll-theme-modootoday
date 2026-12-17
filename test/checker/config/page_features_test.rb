@@ -1,0 +1,17 @@
+# frozen_string_literal: true
+# Settings of the page features added in 1.13 (lib/modootoday/check/config/keys/): accepted values and the messages.
+require_relative "../checker_case"
+
+class CheckPageFeaturesTest < CheckerCase
+  def test_tabs_sync_takes_true_page_or_false
+    [true, false, "page"].each do |v|
+      page "_config.yml", "modootoday:\n  tabs_sync: #{v}\n"
+      o, code = check("--strict")
+      assert_equal 0, code, "#{v}: #{o}"
+    end
+    page "_config.yml", "modootoday:\n  tabs_sync: site\n"
+    o, code = check
+    assert_equal 1, code
+    assert_includes o, "tabs_sync must be true, page or false"
+  end
+end

@@ -353,7 +353,7 @@ Push to `main` and turn on GitHub Pages.
 
 ## Tabs
 
-`status:available` In a `c: tabs` section, each `###` heading followed by a code block becomes a tab. Use at least two. Keyboard: arrow keys move between tabs, and Home and End jump to the first and last. Without JavaScript every block stays visible under its heading.
+`status:available` In a `c: tabs` section, each `###` heading followed by a code block becomes a tab. Use at least two. Keyboard: arrow keys move between tabs, and Home and End jump to the first and last. Without JavaScript every block stays visible under its heading. Groups on one page with the same tab names switch together, and the reader's pick is remembered for the next page (only the tab name is kept, in the browser's local storage). Give groups whose names differ the same key with `group:`, such as `{c: tabs, name: install, group: os}`; `modootoday.tabs_sync` turns remembering or syncing off.
 
 ### macOS
 

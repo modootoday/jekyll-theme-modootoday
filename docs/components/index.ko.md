@@ -1,7 +1,7 @@
 ---
 lang: ko
 permalink: /ko/components/
-source_rev: sha256:b4d794f8d59c
+source_rev: sha256:00dab9473ce6
 nav_order: 0
 layout: examples
 title: 컴포넌트
@@ -359,7 +359,7 @@ bundle exec jekyll serve
 
 ## 탭
 
-`status:available` `c: tabs` 섹션에서 `###` 제목과 바로 뒤 코드 블록이 탭 하나가 됩니다. 두 개 이상 쓰세요. 방향키로 탭을 옮기고 Home·End로 처음과 끝으로 갑니다. JavaScript가 없으면 모든 블록이 제목 아래에 그대로 보입니다.
+`status:available` `c: tabs` 섹션에서 `###` 제목과 바로 뒤 코드 블록이 탭 하나가 됩니다. 두 개 이상 쓰세요. 방향키로 탭을 옮기고 Home·End로 처음과 끝으로 갑니다. JavaScript가 없으면 모든 블록이 제목 아래에 그대로 보입니다. 한 페이지에서 탭 이름이 같은 묶음은 함께 바뀌고, 독자가 고른 탭은 다음 페이지에서도 기억합니다(브라우저의 로컬 저장소에 탭 이름만 남깁니다). 이름이 다른 묶음은 `{c: tabs, name: install, group: os}`처럼 `group:`에 같은 키를 주면 함께 바뀝니다. `modootoday.tabs_sync`로 기억이나 함께 바꾸기를 끌 수 있습니다.
 
 ### macOS
 
