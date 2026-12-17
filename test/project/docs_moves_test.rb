@@ -111,16 +111,26 @@ class DocsMovesTest < Minitest::Test
     end
   end
 
-  # A docs page may link a moved demo in plain Markdown (its body stays its twin); the address must be a moved row's.
+  # A docs page may link a moved demo in plain Markdown (its body stays its twin), or a starter's home page, which
+  # every starter has; any other starter address may be a page that does not exist.
   def test_docs_link_only_the_starter_pages_of_moved_rows
-    urls = moves.expanded.reject(&:inside?).map { |r| moves.url(r) }
     Dir.glob("#{DOCS}/**/*.md").reject { |f| f.include?("/_") || f.include?("/generated/") }.each do |f|
       next if fm(f)["layout"] == "redirect"
 
-      File.read(f).scan(%r{https://modootoday\.github\.io/jekyll-theme-modootoday-[a-z-]+-starter/[^\s)"]*}).each do |u|
-        assert_includes urls, u, "#{f.delete_prefix("#{DOCS}/")}: #{u} is no starter page of a moved row"
-      end
+      assert_empty stray_starter_links(File.read(f)), "#{f.delete_prefix("#{DOCS}/")}: no starter page of a moved row or a starter home"
     end
+  end
+
+  def test_starter_links_accept_homes_and_moved_rows_only
+    home = moves.starters.first.demo_url
+    moved = moves.url(moves.expanded.reject(&:inside?).first)
+    assert_empty stray_starter_links("[a](#{home}) [b](#{moved})")
+    assert_equal ["#{home}nope/"], stray_starter_links("[c](#{home}nope/)")
+  end
+
+  def stray_starter_links(text)
+    @starter_urls ||= moves.expanded.reject(&:inside?).map { |r| moves.url(r) } + moves.starters.map(&:demo_url)
+    text.scan(%r{https://modootoday\.github\.io/jekyll-theme-modootoday-[a-z-]+-starter/[^\s)"]*}).reject { |u| @starter_urls.include?(u) }
   end
 
   def test_starter_qa_pages_exist
