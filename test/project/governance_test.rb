@@ -44,6 +44,22 @@ class GovernanceTest < Minitest::Test
     end
   end
 
+  # An unquoted option with a comma ("Pages (classic, remote_theme)") parses as two items in a flow list.
+  ISSUE_OPTIONS = { "bug_report.yml" => { "stack" => 5 } }.freeze
+
+  def test_issue_forms_load_with_their_option_counts
+    Dir[File.join(ROOT, ".github/ISSUE_TEMPLATE/*.yml")].each do |f|
+      name = File.basename(f)
+      form = YAML.safe_load(File.read(f))
+      next if name == "config.yml"
+
+      dropdowns = form.fetch("body").select { |e| e["type"] == "dropdown" }
+      got = dropdowns.to_h { |e| [e["id"], e.dig("attributes", "options").size] }
+      assert_equal ISSUE_OPTIONS.fetch(name, {}), got, name
+      dropdowns.each { |e| e.dig("attributes", "options").each { |o| assert_match(/\A[^()]*(?:\([^()]*\))?[^()]*\z/, o, name) } }
+    end
+  end
+
   def test_private_reporting_and_no_email_contacts
     assert_includes read("SECURITY.md"), PVR
     assert_includes read("CODE_OF_CONDUCT.md"), PVR
