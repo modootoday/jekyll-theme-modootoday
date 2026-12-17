@@ -69,7 +69,7 @@
     - title: 문서
       url: /ko/layouts/documents/
       items:
-        - {title: 약관 데모, url: /ko/layouts/documents/legal/}
+        - {title: 법적 고지 데모, url: /ko/layouts/documents/legal/}
         - {title: 이력서 데모, url: /ko/layouts/documents/resume/}
 - title: 레시피
   url: /ko/recipes/

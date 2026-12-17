@@ -212,7 +212,7 @@ columns:
   - title: 문서
     items:
       - {title: 설치, url: /guides/install/}
-      - {title: 변경 기록, url: /changelog/}
+      - {title: 변경 이력, url: /changelog/}
   - title: 프로젝트
     items:
       - {title: GitHub, url: "https://github.com/you/site"}
