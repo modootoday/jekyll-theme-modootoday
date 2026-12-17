@@ -1,7 +1,7 @@
 ---
 lang: ko
 permalink: /ko/guides/configuration/
-source_rev: sha256:278374bfa9bf
+source_rev: sha256:9c6c162fbeb0
 nav_order: 20
 title: 설정
 description: _config.yml의 modootoday 키 아래에 두는 사이트 전체 설정을 모두 정리하고, 각 설정의 기본값, 바뀌는 점, 자세히 설명하는 페이지를 알려 줍니다.
@@ -199,6 +199,20 @@ robots: {max_snippet: 160, max_image_preview: large, unavailable_after: 2027-06-
 ```
 
 폴더의 모든 페이지에 적용하려면 이 맵을 `defaults:`에 넣으세요. 페이지 일부만 스니펫에서 빼려면 레이아웃이나 include가 그 부분을 `data-nosnippet` 속성이 있는 요소로 감싸야 합니다. 페이지 본문은 순수 Markdown이므로 페이지 안에는 이 속성을 쓸 수 없습니다.
+
+### robots.txt와 AI 크롤러
+
+사이트 루트의 `robots.txt` 스텁에 `layout: robots`를 두면 front matter로 파일을 만듭니다. `ai:`는 AI 크롤러 정책을 고릅니다. `allow-all`(기본값)은 AI 크롤러를 따로 적지 않고, `block-training`은 학습 데이터를 모으는 크롤러(`GPTBot`, `ClaudeBot`, `Google-Extended`, `Applebot-Extended`, `CCBot`)를 막으며, `block-all-ai`는 AI 검색과 답변 크롤러, 사용자가 시작하는 가져오기(`OAI-SearchBot`, `ChatGPT-User`, `Claude-SearchBot`, `Claude-User`, `PerplexityBot`, `Perplexity-User`)까지 막습니다. 어느 프리셋도 Googlebot과 Applebot은 막지 않으므로 검색 결과는 그대로입니다. AI 검색 크롤러를 막으면 그 서비스의 답변에 사이트가 나오지 않을 수 있습니다. `disallow:`에는 어떤 크롤러도 가져가면 안 되는 경로를, `sitemaps:`에는 사이트맵 경로나 URL을 적습니다(`jekyll-sitemap` 플러그인이 있으면 기본값은 `/sitemap.xml`, 없애려면 `false`). 본문에 쓴 내용은 끝에 덧붙습니다(adr:modootoday/20261217005009).
+
+```yaml
+---
+layout: robots
+ai: block-training
+disallow: [/drafts/]
+---
+```
+
+크롤러는 `https://example.com/robots.txt`처럼 호스트 루트에 있는 robots.txt만 읽습니다. `https://OWNER.github.io/REPO/`의 프로젝트 사이트에는 자기 호스트 루트가 없어서 robots.txt가 무시되며, `baseurl`이 있으면 `modootoday-check`가 경고합니다. 이런 사이트에서 정책을 정하려면 프로젝트에 사용자 지정 도메인을 쓰거나, `OWNER.github.io` 사용자 또는 조직 사이트에 robots.txt를 두고 `sitemaps:`에 각 프로젝트의 사이트맵을 적으세요. 어느 쪽이든 사이트맵을 Google Search Console과 Bing 웹마스터 도구에도 제출하세요.
 
 ## 언어
 

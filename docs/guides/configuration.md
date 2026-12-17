@@ -194,6 +194,20 @@ robots: {max_snippet: 160, max_image_preview: large, unavailable_after: 2027-06-
 
 For every page of a folder, put the map in `defaults:`. To keep only part of a page out of snippets, a layout or include wraps it in an element with `data-nosnippet`; page bodies stay plain Markdown, so that attribute cannot be written in a page.
 
+### robots.txt and AI crawlers
+
+A `robots.txt` stub at the site root with `layout: robots` writes the file from front matter. `ai:` picks an AI crawler policy: `allow-all` (the default) names no AI crawler; `block-training` disallows the crawlers that gather training data (`GPTBot`, `ClaudeBot`, `Google-Extended`, `Applebot-Extended`, `CCBot`); `block-all-ai` also disallows the AI search and answer crawlers and the fetchers a user starts (`OAI-SearchBot`, `ChatGPT-User`, `Claude-SearchBot`, `Claude-User`, `PerplexityBot`, `Perplexity-User`). No preset blocks Googlebot or Applebot, so search results are unchanged; blocking an AI search crawler can keep the site out of that service's answers. `disallow:` lists paths no crawler may fetch, `sitemaps:` lists sitemap paths or URLs (by default `/sitemap.xml` when `jekyll-sitemap` is a plugin; `false` for none), and anything in the body is added at the end (adr:modootoday/20261217005009).
+
+```yaml
+---
+layout: robots
+ai: block-training
+disallow: [/drafts/]
+---
+```
+
+Crawlers read robots.txt only at the root of a host, such as `https://example.com/robots.txt`. A project site at `https://OWNER.github.io/REPO/` has no host root of its own, so its robots.txt is ignored and `modootoday-check` warns when `baseurl` is set. To set a policy there, use a custom domain for the project, or put the robots.txt in the `OWNER.github.io` user or organization site and list each project's sitemap in its `sitemaps:`. Either way, submit the sitemap in Google Search Console and Bing Webmaster Tools too.
+
 ## Languages
 
 For the steps in order, see [Translate your site](translate-site.md); this section is the full reference.
