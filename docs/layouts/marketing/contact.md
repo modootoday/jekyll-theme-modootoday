@@ -9,4 +9,4 @@ twin: true
 
 The live demo is the contact page of the SaaS starter, a `layout: contact` page that lists each entry of `contacts:` with its label and link, then a form that posts to `form.action`, a service of your choice.
 
-[Marketing pages](index.md) lists the front matter of the `contact` layout and of the other marketing pages.
+[Marketing pages](index.md) lists the front matter of the `contact` layout and of the other layouts on that page.

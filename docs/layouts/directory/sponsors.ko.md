@@ -2,7 +2,7 @@
 lang: ko
 permalink: /ko/layouts/directory/sponsors/
 translation_of: true
-source_rev: sha256:0b50f21d63d4
+source_rev: sha256:af5fefc66fde
 nav_order: 5
 title: 후원사 데모
 description: 후원사 레이아웃으로 만든 오픈 소스 스타터의 후원사 페이지입니다. 등급별로 묶은 로고에 이름과 링크를 달고, 등급 필터를 둡니다.

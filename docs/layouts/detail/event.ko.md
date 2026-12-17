@@ -2,7 +2,7 @@
 lang: ko
 permalink: /ko/layouts/detail/event/
 translation_of: true
-source_rev: sha256:a1f9ff472c9b
+source_rev: sha256:8f8b65cde1c6
 nav_order: 4
 title: 행사 상세 데모
 description: 행사 레이아웃으로 만든 콘퍼런스 스타터의 세션 페이지입니다. 시간, 장소와 중계 링크, 티켓 가격, 티켓 받기 버튼을 보여 줍니다.

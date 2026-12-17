@@ -9,4 +9,4 @@ twin: true
 
 The live demo is an episode page of the podcast starter, a `layout: episode` page with `season`, `episode` and `duration` above the title, a player for the `audio` file (and a `transcript` link when there is one), then the show notes. Search engines read it as a schema.org PodcastEpisode.
 
-[Detail pages](index.md) lists the front matter of the `episode` layout and of the other detail pages.
+[Detail pages](index.md) lists the front matter of the `episode` layout and of the other layouts on that page.

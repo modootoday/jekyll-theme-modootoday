@@ -2,7 +2,7 @@
 lang: ko
 permalink: /ko/layouts/docs-extra/roadmap/
 translation_of: true
-source_rev: sha256:ff8f8fcdf7c9
+source_rev: sha256:c81c31f306ed
 nav_order: 3
 title: 로드맵 데모
 description: 로드맵 레이아웃으로 만든 SaaS 스타터의 로드맵입니다. 팀이 지금, 다음, 나중에 할 일을 항목마다 해당하는 열에 보여 줍니다.

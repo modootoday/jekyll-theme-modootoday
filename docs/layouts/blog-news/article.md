@@ -9,4 +9,4 @@ twin: true
 
 The live demo is an article of the newsroom starter, a post with `layout: news-article`: the `dateline` and `deck` under the headline, the `live` badge, the `correction` note and the `sources` list, with the byline from `author`.
 
-[Blog and news](index.md) lists the front matter of the `news-article` layout and of the other blog and news pages.
+[Blog and news](index.md) lists the front matter of the `news-article` layout and of the other layouts on that page.

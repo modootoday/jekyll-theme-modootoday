@@ -2,7 +2,7 @@
 lang: ja
 permalink: /ja/layouts/directory/integrations/
 translation_of: true
-source_rev: sha256:25e46d0cb2de
+source_rev: sha256:68ce417a3222
 nav_order: 6
 title: 連携のデモ
 description: 連携のレイアウトで作ったドキュメント用スターターのプラグイン一覧です。ロゴと分類付きのカードを JavaScript なしで分類ごとに絞り込めます。

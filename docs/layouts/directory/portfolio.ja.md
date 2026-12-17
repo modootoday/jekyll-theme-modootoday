@@ -2,7 +2,7 @@
 lang: ja
 permalink: /ja/layouts/directory/portfolio/
 translation_of: true
-source_rev: sha256:c28d1748be21
+source_rev: sha256:ce29b7484cf2
 nav_order: 1
 title: ポートフォリオのデモ
 description: ポートフォリオのレイアウトで作ったポートフォリオ用スターターの作品ページです。画像、短い文、タグのあるプロジェクトのカードと、JavaScript なしで動くタグのフィルターを表示します。
@@ -13,4 +13,4 @@ twin: true
 
 ライブデモはポートフォリオ用スターターの作品ページです。`layout: portfolio` のページは `items:` の項目ごとに画像、タイトル、文、タグのあるカードを 1 枚表示し、タグごとのボタンで合うプロジェクトだけを表示します。フィルターは HTML と CSS だけで動きます。
 
-`portfolio` のレイアウトとほかのディレクトリページの front matter は[ディレクトリレイアウト](index.ja.md)にあります。
+`portfolio` レイアウトとほかのレイアウトの front matter は[ディレクトリレイアウト](index.ja.md)にあります。

@@ -2,7 +2,7 @@
 lang: ko
 permalink: /ko/layouts/docs-extra/hub/
 translation_of: true
-source_rev: sha256:1db1bc700378
+source_rev: sha256:705784365345
 nav_order: 5
 title: 허브 데모
 description: 허브 레이아웃으로 만든 도움말 센터 스타터의 첫 페이지입니다. 주제마다 카드를 하나씩 두고 무엇이 있는지 한 줄로 알려 줍니다.

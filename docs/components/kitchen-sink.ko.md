@@ -2,7 +2,7 @@
 lang: ko
 permalink: /ko/components/kitchen-sink/
 translation_of: true
-source_rev: sha256:d0493fa8440b
+source_rev: sha256:15c01e353e38
 nav_order: 10
 title: 키친싱크
 description: 구현된 모든 컴포넌트와 변형을 한 페이지에 모아, 라이트·다크 모드와 화면 너비마다 모양이 어긋나지 않는지 눈으로 점검합니다.
@@ -442,7 +442,7 @@ gem install jekyll bundler
 
 ### 배포
 
-타임라인, 키보드 키, 클라이언트 검색, post 레이아웃.
+타임라인, 키보드 키, 클라이언트 검색, `post` 레이아웃.
 
 ## 목록으로 쓴 타임라인
 

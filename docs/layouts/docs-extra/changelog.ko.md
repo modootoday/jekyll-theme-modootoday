@@ -2,7 +2,7 @@
 lang: ko
 permalink: /ko/layouts/docs-extra/changelog/
 translation_of: true
-source_rev: sha256:37a9bc80191e
+source_rev: sha256:c77d83d22085
 nav_order: 2
 title: 변경 이력 데모
 description: 변경 이력 레이아웃으로 만든 SaaS 스타터의 변경 이력입니다. 릴리스마다 날짜와 추가, 변경, 수정 사항을 나눠 보여 줍니다.

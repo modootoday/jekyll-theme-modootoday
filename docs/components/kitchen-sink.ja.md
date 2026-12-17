@@ -2,7 +2,7 @@
 lang: ja
 permalink: /ja/components/kitchen-sink/
 translation_of: true
-source_rev: sha256:d0493fa8440b
+source_rev: sha256:15c01e353e38
 nav_order: 10
 title: キッチンシンク
 description: 実装済みのすべてのコンポーネントとバリエーションを 1 ページに集め、ライトとダーク、画面の幅ごとに見た目が崩れていないかを目で確認します。
@@ -442,7 +442,7 @@ gem install jekyll bundler
 
 ### 公開
 
-タイムライン、キーボードのキー、クライアント検索、post レイアウト。
+タイムライン、キーボードのキー、クライアント検索、`post` レイアウト。
 
 ## リスト形式のタイムライン
 

@@ -2,7 +2,7 @@
 lang: ko
 permalink: /ko/layouts/detail/case-study/
 translation_of: true
-source_rev: sha256:0c644a1243e0
+source_rev: sha256:9535adf6fe3a
 nav_order: 2
 title: 사례 연구 데모
 description: 사례 연구 레이아웃으로 만든 SaaS 스타터의 고객 사례입니다. 고객, 역할, 연도, 그림과 함께 문제와 결과를 보여 줍니다.

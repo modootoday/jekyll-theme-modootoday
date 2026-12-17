@@ -2,7 +2,7 @@
 lang: ko
 permalink: /ko/layouts/docs-extra/course/
 translation_of: true
-source_rev: sha256:d0dc6cc4be4a
+source_rev: sha256:50ee52fa7c41
 nav_order: 6
 title: 강좌 데모
 description: 강좌 레이아웃으로 만든 강좌 스타터의 강의 목차입니다. 난이도, 전체 시간, 번호가 붙은 모듈과 레슨을 보여 주고 레슨마다 링크와 시간을 답니다.

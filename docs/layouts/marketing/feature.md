@@ -9,4 +9,4 @@ twin: true
 
 The live demo is a feature page of the SaaS starter, a `layout: feature` page with its title, description and `actions` in the header, one card per item of `features:`, the body, and a closing `cta`.
 
-[Marketing pages](index.md) lists the front matter of the `feature` layout and of the other marketing pages.
+[Marketing pages](index.md) lists the front matter of the `feature` layout and of the other layouts on that page.
