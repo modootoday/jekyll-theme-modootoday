@@ -18,6 +18,9 @@ class PodcastFeedTest < Minitest::Test
     "feed.xml" => FEED,
     "ko/feed.xml" => "layout: feed\n",
     "episodes/1.md" => "title: 'One & \"two\"'\nlayout: episode\ndescription: First \"one\".\ndate: 2026-10-01\nepisode: 1\nseason: 1\nduration: 16\naudio: /a/1.mp3\naudio_length: 123456\nexplicit: true\nimage: {path: /e1.jpg}\ntranscript: /episodes/1/transcript/\n",
+    "episodes/1v.md" => "title: One captions\nlayout: episode\ndate: 2026-09-01\nepisode: 0\naudio: /a/0.mp3\naudio_length: 1\ntranscript: /t/0.vtt\n",
+    "ko/episodes/9.md" => "title: 아홉\nlayout: episode\ndate: 2026-12-01\nepisode: 9\naudio: /a/9.mp3\naudio_length: 9\n",
+    "blog.md" => "title: Blog\nlayout: blog\n",
     "episodes/2.md" => "title: Two\nlayout: episode\ndate: 2026-10-08\nepisode: 2\naudio: 'https://cdn.example.com/2.m4a?x=1&y=2'\nepisode_type: bonus\n",
     "episodes/draft.md" => "title: No audio\nlayout: episode\ndate: 2026-10-09\nepisode: 3\n",
     "about.md" => "title: About\n",
@@ -53,8 +56,11 @@ class PodcastFeedTest < Minitest::Test
     assert_equal ["Technology", "Society & Culture"], ch.get_elements("itunes:category").map { |c| c.attributes["text"] }
     assert_equal "Documentary", ch.get_elements("itunes:category")[1].elements["itunes:category"].attributes["text"]
     items = ch.get_elements("item")
-    assert_equal ["Two", "One & \"two\""], items.map { |i| i.elements["title"].text }, "newest first; an episode without audio is left out"
-    two, one = items
+    assert_equal ["Two", "One & \"two\"", "One captions"], items.map { |i| i.elements["title"].text }, "newest first; no audio or another language: left out"
+    two, one, cap = items
+    assert_equal two.elements["pubDate"].text, ch.elements["lastBuildDate"].text, "the newest episode of the feed's language"
+    assert_equal({ "url" => "https://example.org/r/t/0.vtt", "type" => "text/vtt" }, %w[url type].to_h { |k| [k, cap.elements["podcast:transcript"].attributes[k]] })
+    assert_equal "text/html", one.elements["podcast:transcript"].attributes["type"]
     assert_equal({ "url" => "https://cdn.example.com/2.m4a?x=1&y=2", "length" => "0", "type" => "audio/x-m4a" }, enc(two))
     assert_equal({ "url" => "https://example.org/r/a/1.mp3", "length" => "123456", "type" => "audio/mpeg" }, enc(one))
     assert_equal ["960", "1", "1", "true", "First \"one\"."], %w[itunes:duration itunes:episode itunes:season itunes:explicit description].map { |e| one.elements[e].text }
@@ -64,6 +70,17 @@ class PodcastFeedTest < Minitest::Test
     assert_match(/\A\w{3}, \d{2} \w{3} 2026/, one.elements["pubDate"].text)
     out, st = Open3.capture2e(RbConfig.ruby, "#{ROOT}/exe/modootoday-check", src, s, chdir: ROOT)
     assert st.success?, out
+    assert_includes out, "episodes/2.md: layout episode: audio_length (the file size in bytes) is missing"
+    refute_includes out, "layout podcast-feed: set"
+  end
+
+  def test_the_checker_names_missing_channel_tags
+    src, s = site
+    File.write("#{src}/bare.xml", "---\nlayout: podcast-feed\n---\n")
+    out, = Open3.capture2e(RbConfig.ruby, "#{ROOT}/exe/modootoday-check", src, s, chdir: ROOT)
+    %w[image category explicit].each { |k| assert_includes out, "bare.xml: layout podcast-feed: set #{k}:" }
+  ensure
+    FileUtils.rm_f("#{src}/bare.xml")
   end
 
   def test_feed_links_follow_the_feed_pages
@@ -72,6 +89,7 @@ class PodcastFeedTest < Minitest::Test
     assert_includes about, '<link rel="alternate" type="application/rss+xml" title="Radio &amp; Co" href="/r/feed.xml">'
     assert_includes File.read("#{s}/ko/about/index.html"), '<link rel="alternate" type="application/atom+xml" title="Radio &amp; Co" href="/r/ko/feed.xml">'
     _, off = build("modootoday: {feed: false}\n")
+    assert_includes File.read("#{s}/blog/index.html"), '<a href="/r/feed.xml" type="application/rss+xml">'
     refute_includes File.read("#{off}/about/index.html"), 'rel="alternate" type="application/'
   end
 
