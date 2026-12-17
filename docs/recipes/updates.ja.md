@@ -1,7 +1,7 @@
 ---
 lang: ja
 permalink: /ja/recipes/updates/
-source_rev: sha256:90a989e0d6bb
+source_rev: sha256:47974ae11ccf
 nav_order: 28
 title: 読者に更新を知らせる
 description: フィード、GitHub のリリース通知、メールフォーム、インストールしたアプリの案内で読者がサイトの変更を追えるようにし、リリースを公開したらサイトを再ビルドする方法を説明します。
@@ -31,7 +31,7 @@ GitHub にリリースを公開すると、GitHub は `https://github.com/OWNER/
 
 ## GitHub のリリース通知
 
-GitHub のアカウントがある読者は、リポジトリで Watch、Custom の順に選び、Releases にチェックを入れられます。すると GitHub は、リリースを公開するたびに、読者が[通知設定](https://docs.github.com/ja/account-and-profile/managing-subscriptions-and-notifications-on-github/setting-up-notifications/configuring-notifications)で決めたとおり GitHub かメールで知らせます。インストールや変更履歴のページにこの方法を書いておいてください。
+GitHub のアカウントがある読者は、リポジトリで Watch、Custom の順に選び、Releases にチェックを入れられます。すると GitHub は、リリースを公開するたびに、読者が[通知設定](https://docs.github.com/ja/subscriptions-and-notifications/get-started/configuring-notifications)で決めたとおり GitHub かメールで知らせます。インストールや変更履歴のページにこの方法を書いておいてください。
 
 ## メールフォーム
 

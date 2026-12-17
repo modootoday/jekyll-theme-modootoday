@@ -25,7 +25,7 @@ When you publish releases on GitHub, GitHub keeps a feed of them at `https://git
 
 ## GitHub release notifications
 
-Readers with a GitHub account can open your repository, choose Watch, then Custom, and tick Releases. GitHub then tells them about each release you publish, on GitHub or by email, as they set in their [notification settings](https://docs.github.com/en/account-and-profile/managing-subscriptions-and-notifications-on-github/setting-up-notifications/configuring-notifications). Say so on your install or changelog page.
+Readers with a GitHub account can open your repository, choose Watch, then Custom, and tick Releases. GitHub then tells them about each release you publish, on GitHub or by email, as they set in their [notification settings](https://docs.github.com/en/subscriptions-and-notifications/get-started/configuring-notifications). Say so on your install or changelog page.
 
 ## An email form
 

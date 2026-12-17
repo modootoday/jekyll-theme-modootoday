@@ -1,7 +1,7 @@
 ---
 lang: ko
 permalink: /ko/recipes/figures/loaders/
-source_rev: sha256:65f59cf4e721
+source_rev: sha256:7132920e8f0b
 nav_order: 20
 title: 다이어그램과 수식 로더
 description: 내장 로더나 직접 만든 로더로 Mermaid 다이어그램과 KaTeX 수식을 브라우저에서 렌더링하는 방법과 각 방법이 CSP와 개인정보에 요구하는 것을 설명합니다.
@@ -15,7 +15,7 @@ description: 내장 로더나 직접 만든 로더로 Mermaid 다이어그램과
 
 ## 내장 로더
 
-둘 다 기본으로 꺼져 있습니다. `_config.yml`에서 켜고, **정확한 버전**을 담은 렌더러 URL과 그 [하위 리소스 무결성](https://developer.mozilla.org/ko/docs/Web/Security/Subresource_Integrity)(SRI) 해시를 지정하거나, 사이트에 둔 사본의 경로를 지정합니다.
+둘 다 기본으로 꺼져 있습니다. `_config.yml`에서 켜고, **정확한 버전**을 담은 렌더러 URL과 그 [하위 리소스 무결성](https://developer.mozilla.org/ko/docs/Web/Security/Defenses/Subresource_Integrity)(SRI) 해시를 지정하거나, 사이트에 둔 사본의 경로를 지정합니다.
 
 ```yaml
 modootoday:

@@ -9,7 +9,7 @@ These options draw diagrams and math in the reader's browser. [Math and diagrams
 
 ## Built-in loaders
 
-Both are off by default. Turn one on in `_config.yml` with a URL to a renderer **at an exact version** and its [Subresource Integrity](https://developer.mozilla.org/en-US/docs/Web/Security/Subresource_Integrity) hash, or with a path to a copy on your own site:
+Both are off by default. Turn one on in `_config.yml` with a URL to a renderer **at an exact version** and its [Subresource Integrity](https://developer.mozilla.org/en-US/docs/Web/Security/Defenses/Subresource_Integrity) hash, or with a path to a copy on your own site:
 
 ```yaml
 modootoday:

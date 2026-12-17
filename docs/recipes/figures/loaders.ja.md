@@ -1,7 +1,7 @@
 ---
 lang: ja
 permalink: /ja/recipes/figures/loaders/
-source_rev: sha256:65f59cf4e721
+source_rev: sha256:7132920e8f0b
 nav_order: 20
 title: 図と数式のローダー
 description: 組み込みのローダーや独自のローダーで Mermaid の図と KaTeX の数式をブラウザーで描画する方法と、それぞれが CSP とプライバシーに求めることを説明します。
@@ -15,7 +15,7 @@ description: 組み込みのローダーや独自のローダーで Mermaid の�
 
 ## 組み込みローダー
 
-どちらも既定では無効です。`_config.yml` で有効にし、**正確なバージョン**を含むレンダラーの URL とその[サブリソース完全性](https://developer.mozilla.org/ja/docs/Web/Security/Subresource_Integrity)（SRI）ハッシュ、またはサイトに置いたコピーのパスを指定します。
+どちらも既定では無効です。`_config.yml` で有効にし、**正確なバージョン**を含むレンダラーの URL とその[サブリソース完全性](https://developer.mozilla.org/ja/docs/Web/Security/Defenses/Subresource_Integrity)（SRI）ハッシュ、またはサイトに置いたコピーのパスを指定します。
 
 ```yaml
 modootoday:

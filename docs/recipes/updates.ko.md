@@ -1,7 +1,7 @@
 ---
 lang: ko
 permalink: /ko/recipes/updates/
-source_rev: sha256:90a989e0d6bb
+source_rev: sha256:47974ae11ccf
 nav_order: 28
 title: 독자에게 업데이트 알리기
 description: 피드, GitHub 릴리스 알림, 이메일 양식, 설치된 앱의 안내로 독자가 사이트의 변경을 따라오게 하고, 릴리스를 게시하면 사이트를 다시 빌드하는 방법을 설명합니다.
@@ -31,7 +31,7 @@ GitHub에 릴리스를 게시하면 GitHub가 `https://github.com/OWNER/REPO/rel
 
 ## GitHub 릴리스 알림
 
-GitHub 계정이 있는 독자는 저장소에서 Watch, Custom을 차례로 고른 다음 Releases를 선택할 수 있습니다. 그러면 GitHub가 릴리스를 게시할 때마다 독자가 [알림 설정](https://docs.github.com/ko/account-and-profile/managing-subscriptions-and-notifications-on-github/setting-up-notifications/configuring-notifications)에서 정한 대로 GitHub나 이메일로 알려 줍니다. 설치 페이지나 변경 기록 페이지에 이 방법을 적어 두세요.
+GitHub 계정이 있는 독자는 저장소에서 Watch, Custom을 차례로 고른 다음 Releases를 선택할 수 있습니다. 그러면 GitHub가 릴리스를 게시할 때마다 독자가 [알림 설정](https://docs.github.com/ko/subscriptions-and-notifications/get-started/configuring-notifications)에서 정한 대로 GitHub나 이메일로 알려 줍니다. 설치 페이지나 변경 기록 페이지에 이 방법을 적어 두세요.
 
 ## 이메일 양식
 
