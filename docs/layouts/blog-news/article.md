@@ -4,6 +4,7 @@ title: News article demo
 description: "The newsroom starter's article, built with the news article layout: a deck under the headline, a live badge, a correction note and the sources of the story."
 layout: layout-reference
 twin: true
+last_modified_at: 2026-12-17T12:27:03+00:00
 ---
 # News article demo
 

@@ -4,6 +4,7 @@ title: Post demo
 description: "A post of the blog starter, built with the post layout: byline, reading time, cover, series, tags, share links and related posts."
 layout: layout-reference
 twin: true
+last_modified_at: 2026-12-17T12:27:03+00:00
 ---
 # Post demo
 

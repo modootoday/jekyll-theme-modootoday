@@ -2,6 +2,7 @@
 nav_order: 70
 title: Accessibility
 description: Keyboard use, screen readers, safe areas, touch targets, high contrast and reduced motion.
+last_modified_at: 2026-12-17T05:29:34+00:00
 ---
 # Accessibility
 

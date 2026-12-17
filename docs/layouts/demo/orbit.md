@@ -7,6 +7,7 @@ edit: false
 description: "A split hero whose picture a site module script draws over a poster image, the setup of script: and poster:."
 hero: {c: split, visual: orbit-stage, script: orbit, turn: 12, poster: {path: /assets/images/hero/orbit-960.webp, srcset: "/assets/images/hero/orbit-640.webp 640w, /assets/images/hero/orbit-960.webp 960w", width: 960, height: 960}}
 sections: [setup, contract]
+last_modified_at: 2026-11-14T22:33:25+00:00
 ---
 # Hero module demo
 

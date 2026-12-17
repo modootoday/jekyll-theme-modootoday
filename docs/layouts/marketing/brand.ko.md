@@ -8,6 +8,7 @@ title: 브랜드 데모
 description: 브랜드 레이아웃으로 만든 SaaS 스타터의 브랜드 페이지입니다. 복사할 색상 값과 내려받을 로고 파일을 형식별로 보여 줍니다.
 layout: layout-reference
 twin: true
+last_modified_at: 2026-12-17T12:27:03+00:00
 ---
 # 브랜드 데모
 

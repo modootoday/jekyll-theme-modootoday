@@ -8,6 +8,7 @@ title: 채용 공고 데모
 description: 채용 공고 레이아웃으로 만든 회사 스타터의 공고입니다. 직무, 근무지, 급여 범위, 마감일, 지원 방법을 보여 주고 JobPosting 데이터를 넣습니다.
 layout: layout-reference
 twin: true
+last_modified_at: 2026-12-17T12:27:03+00:00
 ---
 # 채용 공고 데모
 

@@ -2,6 +2,7 @@
 nav_order: 90
 title: Translation rules
 description: The canonical style rules, glossary and lint for the Korean and Japanese docs and interface strings.
+last_modified_at: 2026-12-17T01:12:30+00:00
 ---
 # Translation rules
 

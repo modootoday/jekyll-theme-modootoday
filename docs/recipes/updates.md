@@ -2,6 +2,7 @@
 nav_order: 28
 title: Tell readers about updates
 description: Feeds, GitHub release notifications, an email form and the app's notice tell readers what changed; rebuild the site when a release is published.
+last_modified_at: 2026-12-17T03:18:52+00:00
 ---
 # Tell readers about updates
 

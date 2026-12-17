@@ -6,6 +6,7 @@ source_rev: sha256:141e47eea414
 nav_order: 15
 title: Markdown 규칙
 description: 모든 페이지 본문이 따르는 md-components v1 규칙입니다. github.com, 테마, Markdown 버전에서 똑같이 보이게 하는 기준을 정리합니다.
+last_modified_at: 2026-12-17T12:23:43+00:00
 ---
 # Markdown 규칙
 

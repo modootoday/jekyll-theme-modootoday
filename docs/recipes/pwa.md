@@ -4,6 +4,7 @@ title: Installable site
 description: Let browsers install the site as an app and keep it readable offline, with a manifest built from the settings you already have and a service worker.
 diagrams:
   - {name: recipes/pwa-pages, alt: "The worker fetches a page from the network first and keeps a copy; offline, it shows the kept copy, or the offline page when there is none", caption: "How the worker answers a page request.", width: 606, height: 608}
+last_modified_at: 2026-12-17T12:34:56+00:00
 ---
 # Installable site
 

@@ -4,6 +4,7 @@ title: Team demo
 description: "The company starter's team page, built with the team layout: round photos with a name and a role, grouped by what each person does, with a group filter."
 layout: layout-reference
 twin: true
+last_modified_at: 2026-12-17T12:27:03+00:00
 ---
 # Team demo
 

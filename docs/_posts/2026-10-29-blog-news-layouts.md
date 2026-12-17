@@ -10,6 +10,7 @@ deck: "Five new layouts turn a docs site into a blog or a newsroom without a plu
 breaking: true
 description: "layout: blog, news, news-article, author and feed."
 sources: ["modoo.today theme changelog"]
+last_modified_at: 2026-10-31T04:38:35+09:00
 ---
 # Blog and news layouts arrive
 

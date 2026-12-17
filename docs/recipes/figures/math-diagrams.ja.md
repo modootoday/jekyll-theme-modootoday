@@ -8,6 +8,7 @@ title: 数式と図
 description: Mermaid の図と数式をコミットした静的な SVG と MathML として表示する方法、または組み込みのローダーや独自のローダーで図と KaTeX の数式を描画する方法と、それぞれの CSP とプライバシーへの影響です。
 diagrams:
   - {name: recipes/flow-ja, alt: "Markdown のページが Jekyll のビルドを経て HTML のページになり、modootoday-check がそれを検査します", caption: "ビルドの流れ。", width: 904, height: 63, min_width: 40}
+last_modified_at: 2026-12-17T12:23:43+00:00
 ---
 # 数式と図
 

@@ -2,6 +2,7 @@
 nav_order: 20
 title: Diagram and math loaders
 description: Render Mermaid diagrams and KaTeX math in the browser with the built-in loaders or your own, and what each one asks of your CSP and privacy.
+last_modified_at: 2026-12-17T12:31:26+00:00
 ---
 # Diagram and math loaders
 

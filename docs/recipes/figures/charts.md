@@ -3,6 +3,7 @@ moved_from: [recipes/charts.md]
 nav_order: 26
 title: Charts
 description: Turn a Markdown table into a chart figure, or show a data file as one, with the table as the text every reader gets.
+last_modified_at: 2026-12-16T14:42:19+00:00
 ---
 # Charts
 

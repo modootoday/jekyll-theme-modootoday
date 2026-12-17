@@ -8,6 +8,7 @@ title: 팀 데모
 description: 팀 레이아웃으로 만든 회사 스타터의 팀 페이지입니다. 이름과 역할이 있는 둥근 사진을 하는 일에 따라 묶어 보여 주고, 그룹 필터를 둡니다.
 layout: layout-reference
 twin: true
+last_modified_at: 2026-12-17T12:27:03+00:00
 ---
 # 팀 데모
 

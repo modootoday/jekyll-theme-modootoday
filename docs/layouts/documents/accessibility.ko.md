@@ -16,6 +16,7 @@ limitations:
   - {content: 다이어그램, reason: "짧은 대체 텍스트가 있는 이미지라 세부 내용이 빠질 수 있습니다", alternative: "각 페이지의 Markdown 버전에 다이어그램의 원본 텍스트가 있습니다", plan: "복잡한 다이어그램에 더 긴 설명을 붙일 예정입니다"}
   - {content: 임베드한 동영상, reason: "플레이어와 자막을 다른 사이트가 제공합니다", alternative: "각 임베드에 원본 링크가 있습니다"}
 contact: {url: "https://github.com/modootoday/jekyll-theme-modootoday/issues"}
+last_modified_at: 2026-12-17T05:42:25+00:00
 ---
 이 페이지는 이 문서 사이트의 선언문이자 `accessibility` 레이아웃의 데모입니다. front matter는 [문서](index.ko.md)에 정리되어 있습니다.
 

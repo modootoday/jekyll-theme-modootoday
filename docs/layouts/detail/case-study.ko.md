@@ -8,6 +8,7 @@ title: 사례 연구 데모
 description: 사례 연구 레이아웃으로 만든 SaaS 스타터의 고객 사례입니다. 고객, 역할, 연도, 그림과 함께 문제와 결과를 보여 줍니다.
 layout: layout-reference
 twin: true
+last_modified_at: 2026-12-17T12:27:03+00:00
 ---
 # 사례 연구 데모
 

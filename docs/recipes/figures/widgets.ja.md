@@ -7,6 +7,7 @@ nav_order: 28
 title: ウィジェット
 description: 自作の custom element を Markdown からページに置き、JavaScript のない読者には代わりに読むテキストを渡します。
 widget_props: {x-counter: {start: 10, step: 10, label: 10 を足す}}
+last_modified_at: 2026-12-17T12:23:43+00:00
 ---
 # ウィジェット
 

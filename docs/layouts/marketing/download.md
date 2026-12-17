@@ -4,6 +4,7 @@ title: Download demo
 description: "The landing starter's download page, built with the download layout: the version, its date and one link per file with its size."
 layout: layout-reference
 twin: true
+last_modified_at: 2026-12-17T12:27:03+00:00
 ---
 # Download demo
 

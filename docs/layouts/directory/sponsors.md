@@ -4,6 +4,7 @@ title: Sponsors demo
 description: "The open source starter's sponsors page, built with the sponsors layout: logos grouped by tier, each with a name and a link, and a tier filter."
 layout: layout-reference
 twin: true
+last_modified_at: 2026-12-17T12:27:03+00:00
 ---
 # Sponsors demo
 

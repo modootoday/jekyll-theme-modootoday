@@ -8,6 +8,7 @@ title: 連携のデモ
 description: 連携のレイアウトで作ったドキュメント用スターターのプラグイン一覧です。ロゴと分類付きのカードを JavaScript なしで分類ごとに絞り込めます。
 layout: layout-reference
 twin: true
+last_modified_at: 2026-12-17T12:27:03+00:00
 ---
 # 連携のデモ
 

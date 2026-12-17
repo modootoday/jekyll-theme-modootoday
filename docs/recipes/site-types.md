@@ -3,6 +3,7 @@ moved_from: [recipes/marketing/index.md, recipes/company/index.md, recipes/docs/
 nav_order: 30
 title: Site types
 description: Which layouts make a product, company, documentation, blog or news, personal or community site, and the system pages every site needs.
+last_modified_at: 2026-12-17T03:22:26+00:00
 ---
 # Site types
 

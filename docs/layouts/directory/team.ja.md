@@ -8,6 +8,7 @@ title: チームのデモ
 description: チームのレイアウトで作った企業サイト用スターターのチームページです。名前と役割のある丸い写真を仕事ごとにまとめて表示し、グループのフィルターを置きます。
 layout: layout-reference
 twin: true
+last_modified_at: 2026-12-17T12:27:03+00:00
 ---
 # チームのデモ
 

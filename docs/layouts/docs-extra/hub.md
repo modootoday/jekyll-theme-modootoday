@@ -4,6 +4,7 @@ title: Hub demo
 description: "The help center starter's home page, built with the hub layout: one card per topic, each with a line on what it holds."
 layout: layout-reference
 twin: true
+last_modified_at: 2026-12-17T12:27:03+00:00
 ---
 # Hub demo
 

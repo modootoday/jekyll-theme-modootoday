@@ -8,6 +8,7 @@ title: 강좌 데모
 description: 강좌 레이아웃으로 만든 강좌 스타터의 강의 목차입니다. 난이도, 전체 시간, 번호가 붙은 모듈과 레슨을 보여 주고 레슨마다 링크와 시간을 답니다.
 layout: layout-reference
 twin: true
+last_modified_at: 2026-12-17T12:27:03+00:00
 ---
 # 강좌 데모
 

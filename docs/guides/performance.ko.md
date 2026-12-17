@@ -6,6 +6,7 @@ source_rev: sha256:fbe370ef1b95
 nav_order: 75
 title: 성능
 description: 페이지마다 불러오는 파일, CDN에 오래 캐시해 두기 위한 버전 붙은 자산 URL, CI가 지키는 크기 예산을 설명하고 사이트를 가볍게 유지하는 방법을 알려 줍니다.
+last_modified_at: 2026-12-17T12:23:43+00:00
 ---
 # 성능
 

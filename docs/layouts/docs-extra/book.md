@@ -4,6 +4,7 @@ title: Book demo
 description: "The course starter's handbook, built with the book layout: a cover, the author, the ISBN, the page count and the chapters as a numbered table of contents."
 layout: layout-reference
 twin: true
+last_modified_at: 2026-12-17T12:27:03+00:00
 ---
 # Book demo
 

@@ -8,6 +8,7 @@ title: 機能のデモ
 description: 機能のレイアウトで作った SaaS 用スターターの機能ページです。アクション付きのヘッダー、機能を並べたグリッド、本文、最後の行動喚起のボタンを表示します。
 layout: layout-reference
 twin: true
+last_modified_at: 2026-12-17T12:27:03+00:00
 ---
 # 機能のデモ
 

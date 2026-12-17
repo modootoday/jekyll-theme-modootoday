@@ -4,6 +4,7 @@ title: Portfolio demo
 description: "The portfolio starter's work page, built with the portfolio layout: project cards with a picture, a text and tags, and a tag filter without JavaScript."
 layout: layout-reference
 twin: true
+last_modified_at: 2026-12-17T12:27:03+00:00
 ---
 # Portfolio demo
 

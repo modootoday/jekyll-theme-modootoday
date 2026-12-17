@@ -8,6 +8,7 @@ title: ニュースデモ
 description: ニュースのレイアウトで作ったニュースサイト用スターターのトップページです。トップ記事、サブ記事、最新の一覧、カテゴリーごとのセクションを順に表示します。
 layout: layout-reference
 twin: true
+last_modified_at: 2026-12-17T12:27:03+00:00
 ---
 # ニュースデモ
 

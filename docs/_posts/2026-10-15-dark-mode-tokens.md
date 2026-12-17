@@ -6,6 +6,7 @@ author: modootoday
 categories: [guides]
 tags: [tokens, dark-mode]
 description: "How the primitive, semantic and component token layers switch for dark mode."
+last_modified_at: 2026-11-14T22:33:25+00:00
 ---
 # Dark mode with three token layers
 

@@ -8,6 +8,7 @@ title: 행사 상세 데모
 description: 행사 레이아웃으로 만든 콘퍼런스 스타터의 세션 페이지입니다. 시간, 장소와 중계 링크, 티켓 가격, 티켓 받기 버튼을 보여 줍니다.
 layout: layout-reference
 twin: true
+last_modified_at: 2026-12-17T12:27:03+00:00
 ---
 # 행사 상세 데모
 

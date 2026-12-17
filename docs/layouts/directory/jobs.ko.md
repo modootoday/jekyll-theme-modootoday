@@ -8,6 +8,7 @@ title: 채용 데모
 description: 채용 목록 레이아웃으로 만든 회사 스타터의 채용 페이지입니다. 근무지와 계약 형태가 있는 공고를 보여 주고, JavaScript 없이 동작하는 부서 필터를 둡니다.
 layout: layout-reference
 twin: true
+last_modified_at: 2026-12-17T12:27:03+00:00
 ---
 # 채용 데모
 

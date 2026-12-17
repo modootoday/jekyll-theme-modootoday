@@ -2,6 +2,7 @@
 nav_order: 20
 title: Directory layouts
 description: Card lists for projects, people, jobs, events, sponsors and integrations, with a filter that needs no JavaScript.
+last_modified_at: 2026-12-17T02:33:51+00:00
 ---
 # Directory layouts
 

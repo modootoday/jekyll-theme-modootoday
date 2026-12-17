@@ -8,6 +8,7 @@ title: 글 데모
 description: 글 레이아웃으로 만든 블로그 스타터의 글 한 편입니다. 작성자, 읽는 시간, 표지, 시리즈, 태그, 공유 링크, 관련 글을 보여 줍니다.
 layout: layout-reference
 twin: true
+last_modified_at: 2026-12-17T12:27:03+00:00
 ---
 # 글 데모
 

@@ -6,6 +6,7 @@ source_rev: sha256:ac43affce2b2
 nav_order: 40
 title: マーケティングページ
 description: 機能、料金、ダウンロード、ブランド、リンク、お問い合わせのページを共通の任意スタイルシートで作るレイアウトと、それぞれの front matter を説明します。
+last_modified_at: 2026-12-17T12:23:43+00:00
 ---
 # マーケティングページ
 

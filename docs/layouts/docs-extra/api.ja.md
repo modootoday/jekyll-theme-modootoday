@@ -8,6 +8,7 @@ title: API リファレンスのデモ
 description: リファレンスのレイアウトで作ったドキュメント用スターターの API ページです。メンバーをグループ分けするサイドバーと、API が公開するファイルの表があります。
 layout: layout-reference
 twin: true
+last_modified_at: 2026-12-17T12:23:43+00:00
 ---
 # API リファレンスのデモ
 
