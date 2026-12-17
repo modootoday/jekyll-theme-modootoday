@@ -9,4 +9,4 @@ twin: true
 
 The live demo is the resume of the portfolio starter, a `layout: resume` page with `display_name`, `headline`, the contact line, the body as a summary, then `experience`, `education` and `skills`. It prints on one sheet.
 
-[Documents](index.md) lists the front matter of the `resume` layout and of the other documents.
+[Documents](index.md) lists the front matter of the `resume` layout and of the other layouts on that page.

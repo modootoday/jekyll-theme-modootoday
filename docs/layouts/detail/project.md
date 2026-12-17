@@ -9,4 +9,4 @@ twin: true
 
 The live demo is a project page of the portfolio starter, a `layout: project` page with its title and description, a picture from `image:`, a row of `client`, `role`, `year` and `stack`, the body, and a closing `cta`.
 
-[Detail pages](index.md) lists the front matter of the `project` layout and of the other detail pages.
+[Detail pages](index.md) lists the front matter of the `project` layout and of the other layouts on that page.

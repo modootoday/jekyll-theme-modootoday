@@ -9,4 +9,4 @@ twin: true
 
 The live demo is the link page of the portfolio starter, a `layout: links` page with the picture from `image:`, the title and description, and one large button per item of `links:`. It has no site header, so it fits a profile link on a phone.
 
-[Marketing pages](index.md) lists the front matter of the `links` layout and of the other marketing pages.
+[Marketing pages](index.md) lists the front matter of the `links` layout and of the other layouts on that page.

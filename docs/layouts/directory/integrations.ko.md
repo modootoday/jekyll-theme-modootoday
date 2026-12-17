@@ -2,7 +2,7 @@
 lang: ko
 permalink: /ko/layouts/directory/integrations/
 translation_of: true
-source_rev: sha256:25e46d0cb2de
+source_rev: sha256:68ce417a3222
 nav_order: 6
 title: 연동 데모
 description: 연동 레이아웃으로 만든 문서 스타터의 플러그인 목록입니다. 로고와 분류가 있는 카드를 JavaScript 없이 분류별로 거릅니다.

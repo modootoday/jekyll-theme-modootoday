@@ -2,7 +2,7 @@
 lang: ko
 permalink: /ko/layouts/detail/episode/
 translation_of: true
-source_rev: sha256:9075a49345ad
+source_rev: sha256:e326037c70c8
 nav_order: 5
 title: 에피소드 데모
 description: 에피소드 레이아웃으로 만든 팟캐스트 스타터의 에피소드 페이지입니다. 시즌과 회차, 길이, 오디오 플레이어, 방송 노트를 차례로 보여 줍니다.

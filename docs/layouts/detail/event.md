@@ -9,4 +9,4 @@ twin: true
 
 The live demo is a session page of the conference starter, a `layout: event` page with `starts` and `ends`, the `venue` and `address`, an `online` link and `tickets` (link, price and currency), then the body. It offers an .ics file and becomes a schema.org Event.
 
-[Detail pages](index.md) lists the front matter of the `event` layout and of the other detail pages.
+[Detail pages](index.md) lists the front matter of the `event` layout and of the other layouts on that page.

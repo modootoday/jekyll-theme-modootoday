@@ -2,7 +2,7 @@
 lang: ko
 permalink: /ko/layouts/docs-extra/glossary/
 translation_of: true
-source_rev: sha256:1a30df89e7fd
+source_rev: sha256:68d9c6a17b63
 nav_order: 4
 title: 용어집 데모
 description: 용어집 레이아웃으로 만든 도움말 센터 스타터의 용어집입니다. 용어를 자동으로 정렬하고 용어마다 정의와 앵커를 붙여 보여 줍니다.

@@ -9,4 +9,4 @@ twin: true
 
 The live demo is the command reference of the docs starter, a `layout: reference` page with one entry per item of `members:`: its name, its signature in code, a short text and, when the entry names one, the version that added it. Each entry has its own anchor, so a link can point at one command.
 
-[Docs extras](index.md) lists the front matter of the reference layout and of the other Docs extras.
+[Docs extras](index.md) lists the front matter of the `reference` layout and of the other layouts on that page.

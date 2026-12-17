@@ -2,7 +2,7 @@
 lang: ko
 permalink: /ko/layouts/directory/events/
 translation_of: true
-source_rev: sha256:a653733f6cec
+source_rev: sha256:8b4d36564a20
 nav_order: 4
 title: 행사 데모
 description: 행사 목록 레이아웃으로 만든 콘퍼런스 스타터의 일정입니다. 날짜 타일, 장소나 온라인 링크, 캘린더에 추가하는 파일이 있는 세션을 보여 줍니다.

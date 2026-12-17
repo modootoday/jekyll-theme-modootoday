@@ -2,7 +2,7 @@
 lang: ko
 permalink: /ko/guides/structured-data/
 translation_of: true
-source_rev: sha256:a22bcac73dde
+source_rev: sha256:27b9c1d5a68f
 nav_order: 80
 title: 구조화 데이터
 description: 테마가 모든 페이지에 넣는 schema.org JSON-LD 그래프가 무엇을 담는지, 그리고 발행자, 작성자, 페이지 종류 같은 값을 설정하는 방법을 설명합니다.
@@ -82,7 +82,7 @@ schema:
 
 ## front matter에서 만드는 엔터티
 
-[상세 페이지 레이아웃](../layouts/detail/index.ko.md)은 화면에 보이는 front matter로 주 엔터티를 만듭니다. JobPosting은 페이지 본문 HTML을 `description`으로, PostalAddress를 주소로 갖고, Event는 적은 그대로의 시간대 오프셋, `eventStatus`, `organizer`, `performer`를 갖습니다. PodcastEpisode는 사이트의 `podcast-feed` 페이지가 설명하는 PodcastSeries에 속합니다. 속성은 페이지가 적은 것만 출력합니다.
+[상세 페이지](../layouts/detail/index.ko.md)의 레이아웃은 화면에 보이는 front matter로 주 엔터티를 만듭니다. JobPosting은 페이지 본문 HTML을 `description`으로, PostalAddress를 주소로 갖고, Event는 적은 그대로의 시간대 오프셋, `eventStatus`, `organizer`, `performer`를 갖습니다. PodcastEpisode는 사이트의 `podcast-feed` 페이지가 설명하는 PodcastSeries에 속합니다. 속성은 페이지가 적은 것만 출력합니다.
 
 `SoftwareApplication` 유형인 페이지(`schema.type`, 또는 레이아웃별 `schema.layouts`)는 `app_category`(applicationCategory), `os`(operatingSystem), `version`(softwareVersion), 그리고 `price`(숫자 또는 `Free`)와 `currency`(ISO 4217 코드)를 `Offer`로 갖습니다. YAML은 1.10을 숫자 1.1로 읽으므로 버전은 `version: "1.10"`처럼 따옴표로 감싸세요. 숫자 버전이나 텍스트 가격은 `modootoday-check`가 경고합니다. `schema.type`이 `Product`나 `SoftwareApplication`인 `layout: pricing` 페이지는 가격이 숫자(`15` 또는 `"9.90"`)인 요금제마다 `Offer`를 하나씩 `currency_code`(ISO 4217) 통화로 갖습니다. `currency:`는 화면에 보이는 기호로 남습니다. "문의"처럼 가격이 텍스트인 요금제는 빠집니다.
 

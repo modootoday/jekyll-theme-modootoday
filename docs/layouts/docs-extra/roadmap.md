@@ -9,4 +9,4 @@ twin: true
 
 The live demo is the roadmap of the SaaS starter, a `layout: roadmap` page that sorts each item of `items:` into the now, next and later columns by its `status`.
 
-[Docs extras](index.md) lists the front matter of the `roadmap` layout and of the other docs extras.
+[Docs extras](index.md) lists the front matter of the `roadmap` layout and of the other layouts on that page.

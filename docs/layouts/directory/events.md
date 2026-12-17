@@ -9,4 +9,4 @@ twin: true
 
 The live demo is the schedule of the conference starter, a `layout: events` page with one card per item of `items:` (title, picture, `date`, `end`, `location` or `online`, text). Each card offers an .ics calendar file made without a server and becomes a schema.org Event.
 
-[Directory layouts](index.md) lists the front matter of the `events` layout and of the other directory pages.
+[Directory layouts](index.md) lists the front matter of the `events` layout and of the other layouts on that page.
