@@ -17,6 +17,7 @@ Visual: studio, editorial and terminal starters: filter chips, tags, badges and 
 ### Changed
 
 - The RubyGems page links the documentation site
+- RULES.md renders its component tables and the checker list on the docs site, not as raw pipes.
 
 ### Fixed
 
@@ -35,6 +36,11 @@ Visual: studio, editorial and terminal starters: filter chips, tags, badges and 
 - Translated posts link each other with `hreflang` (shared `ref:` or `translation_key:`, else a `-<lang>` file name suffix), and `og:locale` uses the territory form (`ko_KR`) with `og:locale:alternate` for the page's other languages. (adr:modootoday/20261217001452)
 - Events directory cards show the start and end times before the place, and the footer copyright line is isolated with `<bdi>` for right-to-left pages.
 - Dates written without a time (`starts: 2026-11-20`, `deadline:`, directory item dates) print as dates in the structured data and the facts list instead of midnight UTC, and an event with `venue:` but no `address:` uses the venue as its address as before. (adr:modootoday/20261217001452)
+- The offline page lists cached pages with each bullet next to its link.
+- The page meta and feedback rows no longer leave a lone separator dot at the end of a wrapped line.
+- The Roman Urdu (ur-Latn) catalog translates the note alert label.
+- Chart captions sit directly under the chart instead of below the "Chart data" disclosure.
+- The Japanese and Chinese "Was this page helpful?" label ends with a full-width question mark.
 
 ## [1.12.0] - 2026-12-16
 
