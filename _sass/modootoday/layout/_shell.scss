@@ -32,7 +32,8 @@
   @media (min-width: 64rem) {
     .mt-doc-layout.mt-has-toc { display: grid; grid-template-columns: minmax(0, #{mt(measure)}) #{mt-hook(toc-width)}; gap: mt-hook(doc-gap); }
     .mt-doc-aside { display: block; }
-    .mt-doc-aside .mt-toc, .mt-doc-nav .mt-sidebar { position: sticky; top: calc(#{mt(header-height)} + 2rem); max-height: calc(100vh - #{mt(header-height)} - 4rem); overflow-y: auto; }
+    .mt-doc-aside .mt-toc, .mt-doc-nav .mt-sidebar { position: sticky; top: calc(#{mt(header-height)} + 2rem); max-height: calc(100vh - #{mt(header-height)} - 4rem); overflow-y: auto;
+      @include mt-scroll-shade($x: false); }
   }
   @media (max-width: 47.99rem) {
     .mt-main { padding-top: 1.5rem; }

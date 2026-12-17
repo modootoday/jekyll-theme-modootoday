@@ -1,7 +1,7 @@
 ---
 lang: ja
 permalink: /ja/recipes/figures/loaders/
-source_rev: sha256:7132920e8f0b
+source_rev: sha256:db85e01fbfa0
 nav_order: 20
 title: 図と数式のローダー
 description: 組み込みのローダーや独自のローダーで Mermaid の図と KaTeX の数式をブラウザーで描画する方法と、それぞれが CSP とプライバシーに求めることを説明します。
@@ -94,7 +94,8 @@ document.querySelectorAll("code.language-mermaid").forEach((code) => {
   box.textContent = code.textContent;
   code.closest("div.highlighter-rouge, pre").replaceWith(box);
 });
-const dark = document.documentElement.dataset.theme === "dark" || (!document.documentElement.dataset.theme && matchMedia("(prefers-color-scheme: dark)").matches);
+const theme = document.documentElement.dataset.theme;
+const dark = theme === "dark" || (!theme && matchMedia("(prefers-color-scheme: dark)").matches);
 mermaid.initialize({ startOnLoad: false, theme: dark ? "dark" : "default", securityLevel: "strict" });
 mermaid.run();
 ```

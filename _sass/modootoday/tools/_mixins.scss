@@ -10,3 +10,15 @@
 // The focus ring (adr:modootoday/20261215173622): one outline read from three custom properties, so a component or a
 // site changes only what differs (--mt-focus-color, --mt-focus-width, --mt-focus-offset) and the contrast scheme widens all.
 @mixin mt-focus-ring { outline: var(--mt-focus-width, 2px) solid var(--mt-focus-color, #{mt(ring)}); outline-offset: var(--mt-focus-offset, 2px); }
+
+// Scroll cue with no script (CSP-safe): covers in the region's own fill scroll with the content and hide two edge
+// shades until content runs under them, so a shade shows only on a side with more to scroll. $x: false runs top to bottom.
+@mixin mt-scroll-shade($bg: unquote("var(--mt-scroll-bg, var(--mt-background))"), $x: true) {
+  $a: left; $b: right; $s: 1.5rem 100%; $t: .5rem 100%; $pa: unquote("0 50%"); $pb: unquote("100% 50%");
+  @if not $x { $a: top; $b: bottom; $s: 100% 1.5rem; $t: 100% .5rem; $pa: unquote("50% 0"); $pb: unquote("50% 100%"); }
+  $c: unquote("color-mix(in srgb, var(--mt-foreground) 18%, transparent)");
+  background: linear-gradient(to #{$b}, #{$bg} 40%, transparent) #{$a} / #{$s} no-repeat local,
+    linear-gradient(to #{$a}, #{$bg} 40%, transparent) #{$b} / #{$s} no-repeat local,
+    radial-gradient(farthest-side at #{$pa}, #{$c}, transparent) #{$a} / #{$t} no-repeat scroll,
+    radial-gradient(farthest-side at #{$pb}, #{$c}, transparent) #{$b} / #{$t} no-repeat scroll #{$bg};
+}
