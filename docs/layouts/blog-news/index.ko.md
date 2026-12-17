@@ -96,7 +96,7 @@ modootoday:
     share: true
 ```
 
-| front matter | 레이아웃 | 뜻 |
+| front matter 키 | 레이아웃 | 뜻 |
 | --- | --- | --- |
 | `variant` | blog, author | `list`, `grid`, `magazine` |
 | `category`, `tag` | blog, news, feed | 글을 거릅니다 |

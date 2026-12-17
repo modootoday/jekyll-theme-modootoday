@@ -10,7 +10,7 @@ description: 機能、料金、ダウンロード、ブランド、リンク、�
 
 製品まわりのページを作るレイアウトです。何ができるか、いくらか、どこで入手するか、どう見せるか、どう連絡するかを扱います。自分のページでだけ `modootoday-marketing.css` を読み込み、JavaScript は追加しません。どのレイアウトもタイトル、リード文の `description:`、任意の `actions: [{label, url}]` ボタンを読みます。
 
-| レイアウト | front matter | 構造化データ | デモ |
+| レイアウト | front matter のキー | 構造化データ | デモ |
 |---|---|---|---|
 | `feature` | `features: [{title, text}]`、`cta` | WebPage | [機能](feature.ja.md) |
 | `pricing` | `plans: [{name, monthly, yearly, features, recommended, cta}]`、`currency` | WebPage | [料金](pricing.ja.md) |

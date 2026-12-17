@@ -96,7 +96,7 @@ modootoday:
     share: true
 ```
 
-| front matter | レイアウト | 意味 |
+| front matter のキー | レイアウト | 意味 |
 | --- | --- | --- |
 | `variant` | blog, author | `list`、`grid`、`magazine` |
 | `category`, `tag` | blog, news, feed | 記事を絞り込みます |
