@@ -23,7 +23,7 @@ The theme aims for WCAG 2.2 AA with no setup. This page lists what it does for r
 
 On a starter demo with the [showcase](../reference/showcase.md), its links and its hide button come right after "Skip to content"; hiding it moves focus back to "Skip to content".
 
-Focus is always visible. Inside tabs, panels and scroll regions the focus ring is drawn inside the box so it is not clipped.
+Focus is always visible. Inside tabs, panels and scroll regions the focus ring is drawn inside the box so it is not clipped. The ring is one outline set by `--mt-focus-color`, `--mt-focus-width` and `--mt-focus-offset`, which your own stylesheet can change (see [Brand tokens](../recipes/brand-tokens.md#three-color-inputs)).
 
 ## Screen readers
 
@@ -45,6 +45,8 @@ The Install button of a `c: install` section is a plain button that appears only
 
 - With Windows high contrast (forced colors), icon buttons and the search box keep visible borders, and heading anchor links take the system link color. The showcase keeps a border around its bar or pill and its links.
 - With "reduce motion" turned on, transitions and animations are off.
+- When the reader asks the system for more contrast, every site switches to a more-contrast scheme: stronger borders and secondary text, and a focus ring widened to 3px. `modootoday.color: {contrast: more}` turns it on for everyone (see [Brand tokens](../recipes/brand-tokens.md#three-color-inputs)).
+- Reduced motion also turns off the crossfade between pages of the site (the cross-document view transition); `modootoday.view_transitions: false` turns it off for everyone.
 
 ## Settings
 
