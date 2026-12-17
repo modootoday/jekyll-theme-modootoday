@@ -145,9 +145,9 @@ node _scripts/diagrams.mjs . diagrams.json --cdp=wss://browser.example.com/devto
 어떤 SVG든 평범한 그림으로도 쓸 수 있고, 파일 하나로 두 색상 모드에 대응합니다. 이미지로 참조하고, 다시 생성할 수 있도록 원본을 옆에 둡니다.
 
 ```markdown
-![Markdown becomes a page, then the checker verifies the build](../../../../assets/diagrams/flow.svg)
+![Markdown 페이지가 빌드되고, 검사기가 빌드 결과를 확인합니다](../../../../assets/diagrams/flow.svg)
 
-*The build flow.*
+*빌드 흐름.*
 ```
 
 이미지만 있는 문단 뒤에 강조만 있는 문단이 오면 캡션이 달린 그림이 됩니다. 대체 텍스트에는 "다이어그램"이 아니라 다이어그램의 의미를 쓰세요. `.svg` 그림은 파일 하나로 두 색 구성표에서 모두 동작합니다. 다크 모드에서는 테마가 색상은 유지한 채 반전하고 `--mt-img-filter-dark`를 적용합니다(토큰 `--mt-diagram-filter-dark`). 어둡게만 하려면 `--mt-diagram-filter-dark: var(--mt-img-filter-dark)`, 사이트 전체에서 끄려면 `none`으로 설정하세요. 이미지 하나만 그대로 두려면 경로 끝에 `#light`를 붙입니다(`flow.svg#light`). 래스터 이미지는 기존 사진 톤 그대로입니다. 좁은 화면에서는 넓은 다이어그램이 읽을 수 있는 너비(`--mt-figure-min-width`, 기본 `32rem`)를 유지하고 자체 영역 안에서 가로로 스크롤됩니다. 이 영역의 이름은 "다이어그램"과 캡션이고, 이미지가 넘칠 때만 포커스할 수 있습니다.
