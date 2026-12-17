@@ -131,3 +131,8 @@
   date: "2026-12-17T02:32:25+00:00"
   why: "The line lacks its final period."
   line: "The gem description names the five presets and the thirteen starter sites with live demos."
+
+- subject: "fix(search): leave the / key to fields in shadow DOM, IME input and other handlers"
+  date: "2026-12-17T14:53:19+00:00"
+  why: "composedPath reaches into open shadow roots only; a field in a closed one is still seen as its host."
+  line: "The / search shortcut no longer fires while typing in a field inside a web component's open shadow root, during IME composition, or when another script handled the key."
