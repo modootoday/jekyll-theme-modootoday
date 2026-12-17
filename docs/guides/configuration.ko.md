@@ -1,7 +1,7 @@
 ---
 lang: ko
 permalink: /ko/guides/configuration/
-source_rev: sha256:050b4c955384
+source_rev: sha256:14f634e38ccd
 nav_order: 20
 title: 설정
 description: _config.yml의 modootoday 키 아래에 두는 사이트 전체 설정을 모두 정리하고, 각 설정의 기본값, 바뀌는 점, 자세히 설명하는 페이지를 알려 줍니다.
@@ -228,8 +228,8 @@ sources:
 | `ai:` 정책 | 막는 크롤러 |
 | --- | --- |
 | `allow-all`(기본값) | AI 크롤러를 따로 적지 않습니다. |
-| `block-training`(학습) | 학습 데이터를 모으는 크롤러: `GPTBot`, `ClaudeBot`, `Google-Extended`, `Applebot-Extended`, `CCBot`, `meta-externalagent`, `Amazonbot`, `Bytespider`, `AI2Bot`, `Webzio-Extended`. |
-| `block-all-ai`(모든 AI) | 위 크롤러에 더해 AI 검색과 답변 크롤러, 사용자가 시작하는 가져오기: `OAI-SearchBot`, `ChatGPT-User`, `Claude-SearchBot`, `Claude-User`, `PerplexityBot`, `Perplexity-User`, `meta-externalfetcher`, `Amzn-SearchBot`, `Amzn-User`. |
+| `block-training` | 학습 데이터를 모으는 크롤러: `GPTBot`, `ClaudeBot`, `Google-Extended`, `Applebot-Extended`, `CCBot`, `meta-externalagent`, `Amazonbot`, `Bytespider`, `AI2Bot`, `Webzio-Extended`. |
+| `block-all-ai` | 위 크롤러에 더해 AI 검색과 답변 크롤러, 사용자가 시작하는 가져오기: `OAI-SearchBot`, `ChatGPT-User`, `Claude-SearchBot`, `Claude-User`, `PerplexityBot`, `Perplexity-User`, `meta-externalfetcher`, `Amzn-SearchBot`, `Amzn-User`. |
 
 `ChatGPT-User`, `Perplexity-User`, `meta-externalfetcher`, `Amzn-User`처럼 사용자가 시작하는 가져오기는 운영사 스스로 밝히듯 robots.txt를 따르지 않을 수 있습니다. robots.txt는 요청일 뿐 강제하지 않습니다. 어느 프리셋도 Googlebot과 Applebot은 막지 않으므로 검색 결과는 그대로입니다. AI 검색 크롤러를 막으면 그 서비스의 답변에 사이트가 나오지 않을 수 있습니다. `disallow:`에는 어떤 크롤러도 가져가면 안 되는 경로를, `sitemaps:`에는 사이트맵 경로나 URL을 적습니다(`jekyll-sitemap` 플러그인이 있으면 기본값은 `/sitemap.xml`, 없애려면 `false`. 경로에는 `url:`이 필요하며, 그 때문에 줄이 빠지면 `modootoday-check`가 경고합니다). 본문에 쓴 내용은 끝에 덧붙습니다(adr:modootoday/20261217005009).
 
