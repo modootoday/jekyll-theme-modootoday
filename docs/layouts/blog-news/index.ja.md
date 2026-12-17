@@ -1,14 +1,14 @@
 ---
 lang: ja
 permalink: /ja/layouts/blog-news/
-source_rev: sha256:bb144376ce84
+source_rev: sha256:fa9eb77f934d
 nav_order: 50
 title: ブログとニュース
 description: ブログ一覧、ニュースのトップページ、記事の署名、著者ページ、言語ごとの Atom フィードを作るレイアウトと、それぞれの front matter を説明します。
 ---
 # ブログとニュース
 
-5 つのレイアウトで、テーマをブログやニュースサイトとして使えます。すべて Liquid だけで動くため、標準の GitHub Pages でも Jekyll 4 でもビルドできます。`modootoday-blog.css` と `share.js` は、これらのレイアウトのページでだけ読み込みます。ドキュメントページではどちらも読み込みません。
+6 つのレイアウトで、テーマをブログやニュースサイトとして使えます。すべて Liquid だけで動くため、標準の GitHub Pages でも Jekyll 4 でもビルドできます。`modootoday-blog.css` と `share.js` は、これらのレイアウトのページでだけ読み込みます。ドキュメントページではどちらも読み込みません。
 
 | レイアウト | 用途 |
 | --- | --- |
@@ -25,11 +25,11 @@ description: ブログ一覧、ニュースのトップページ、記事の署�
 
 | デモ | レイアウト | 新しいウィンドウ |
 | --- | --- | --- |
-| [ブログ一覧](blog.ja.md) | `blog` | [ライブデモ](https://modootoday.github.io/jekyll-theme-modootoday-blog-starter/ "new-window") |
-| [ブログ記事](post.ja.md) | `post` | [ライブデモ](https://modootoday.github.io/jekyll-theme-modootoday-blog-starter/notes/2026/10/20/hello-blog/ "new-window") |
+| [ブログ一覧](blog.ja.md) | `blog` | [新しいウィンドウで開く](https://modootoday.github.io/jekyll-theme-modootoday-blog-starter/ "new-window") |
+| [ブログ記事](post.ja.md) | `post` | [新しいウィンドウで開く](https://modootoday.github.io/jekyll-theme-modootoday-blog-starter/notes/2026/10/20/hello-blog/ "new-window") |
 | [ニューストップ](news.ja.md) | `news` | [新しいウィンドウで開く][news-demo] |
 | [ニュース記事](article.ja.md) | `news-article` | [新しいウィンドウで開く][article-demo] |
-| [年別アーカイブ](archive.ja.md) | `archive` | [ライブデモ](https://modootoday.github.io/jekyll-theme-modootoday-blog-starter/archive/ "new-window") |
+| [年別アーカイブ](archive.ja.md) | `archive` | [新しいウィンドウで開く](https://modootoday.github.io/jekyll-theme-modootoday-blog-starter/archive/ "new-window") |
 
 日本語の記事の Atom フィードは [feed.xml](../../feed.ja.xml) にあります。[英語](../../feed.xml)と[韓国語](../../feed.ko.xml)のフィードも別にあります。
 
