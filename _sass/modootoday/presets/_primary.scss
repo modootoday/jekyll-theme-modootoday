@@ -5,14 +5,15 @@ $mt-primary-links: ".mt-actions > a:first-child, .mt-home .mt-actions > a:first-
 $mt-primary-all: "#{$mt-primary-links}, button.mt-mk-btn:first-child, .mt-search-submit";
 
 // Text-link look; the preset's @content adds its rule or underline. The link keeps a 24px target (WCAG 2.5.8), and an
-// action row puts 1.5rem between its links so two text links never read as one phrase.
+// action row puts 1.5rem between its links so two text links never read as one phrase. Baseline alignment keeps the
+// text link's label on the line of a bordered neighbour's label (stretched, its rule and padding pushed it 2px up).
 @mixin mt-preset-primary-text {
   #{$mt-primary-links} {
     &, &:hover { display: inline-flex; align-items: center; height: auto; min-block-size: 1.5rem; padding: 0;
       background: none; border: 0; border-radius: 0; color: mt(foreground); }
     @content;
   }
-  .mt-main :is(.mt-actions, .mt-mk-actions) { column-gap: 1.5rem; } // outranks .mt-home .mt-actions; the preset sheet comes last
+  .mt-main :is(.mt-actions, .mt-mk-actions) { column-gap: 1.5rem; align-items: baseline; } // outranks .mt-home .mt-actions
 }
 
 // Brand fill; the site's button hooks still win.
