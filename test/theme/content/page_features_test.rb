@@ -79,7 +79,8 @@ class PageFeaturesTest < Minitest::Test
     css = self.class.build("")["zoom.css"]
     assert_match(/\.mt-zoom-pop ?\{ ?display: ?none;? ?\}/, css)
     assert_match(/\.mt-zoom-pop:popover-open ?\{ ?display: ?flex/, css)
-    assert_match(/\.mt-zoom:not\(:popover-open\) ?\{ ?cursor: ?zoom-in/, css)
+    assert_match(/\.mt-zoom ?\{ ?visibility: ?hidden;? ?\}/, css)
+    assert_match(/\.mt-zoom:not\(:popover-open\) ?\{ ?visibility: ?visible; ?cursor: ?zoom-in/, css)
     refute_match(/@supports\s+selector/, css)
     assert_match(/@media \(prefers-reduced-motion: ?no-preference\) ?\{[^@]*transition: ?opacity[^@]*@starting-style/, css)
   end
