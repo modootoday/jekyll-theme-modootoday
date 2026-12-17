@@ -63,7 +63,7 @@ last_modified_at: 2026-10-30
 
 ## ニュース
 
-`layout: news` に `news_sections: [releases, guides]` を書くとトップページになります。カテゴリーのセクションは、それより上にすでに出た記事を除いて最大 4 件を表示し、残りがなければセクションごと省きます。記事が少ないニュースサイトでも各記事は一度だけ表示されます。記事は `layout: news-article` を使い、`deck:`、`breaking: true`、`live: true`、`correction:`、`sources:`、`credits:` を指定できます。[サンプルのトップページ](../../news/index.ja.md)をご覧ください。
+`layout: news` に `news_sections: [releases, guides]` を書くとトップページになります。カテゴリーのセクションは、それより上にすでに出た記事を除いて最大4件を表示し、残りがなければセクションごと省きます。記事が少ないニュースサイトでも各記事は一度だけ表示されます。記事は `layout: news-article` を使い、`deck:`、`breaking: true`、`live: true`、`correction:`、`sources:`、`credits:` を指定できます。[サンプルのトップページ](../../news/index.ja.md)をご覧ください。
 
 ## 著者とフィード
 
