@@ -1,7 +1,7 @@
 ---
 lang: ja
 permalink: /ja/guides/configuration/
-source_rev: sha256:7d589c118ef0
+source_rev: sha256:1eefd42ae843
 nav_order: 20
 title: 設定
 description: _config.yml の modootoday キーに書くサイト全体の設定をすべてまとめ、それぞれの既定値、変わる点、詳しく説明しているページを示します。
@@ -41,6 +41,7 @@ modootoday:
 | `css_layers` | `false` | テーマの CSS を `@layer mt.*` で包む。 |
 | `nav` | `main` | メニューを作る `_data/nav/` のファイル。`items:` がある項目はグループになる。 |
 | `sidebar` | `auto` | `doc` ページのサイドメニュー。`auto` はメニューにグループがあるとき、`true` は常に表示、`false` は表示しない。 |
+| `tabs_sync` | `true` | 1ページの中でタブ名が同じ、または `group:` が同じタブのまとまりが一緒に切り替わり、選んだタブを次のページでも覚えます。`page` は一緒に切り替えるだけで覚えず、`false` はまとまりごとに独立させます。[タブ](../components/index.ja.md#タブ)を参照。 |
 | `page_actions` | `true` | ページのコピーや Markdown 表示ができるメニュー。`false` で消える。 |
 | `view_transitions` | `true` | **1.11** 対応するブラウザーでサイト内のページを移るとき画面をなめらかに切り替え、ヘッダーとサイドバーはそのまま残す。動きを減らす設定の読者には使わない。`false` で無効にする。 |
 | `embed_consent` | `false` | **1.11** `true` にすると、各埋め込みが相手のサイト名を示すリンクとして表示される。フレームとそのサイトが残すものは、読者が選択したときだけ読み込む。JavaScript がなければリンクが元の URL を開く。 |

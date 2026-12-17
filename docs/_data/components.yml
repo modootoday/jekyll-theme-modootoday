@@ -18,6 +18,6 @@ quote: {slots: {quotes: {min: 1}}, parts: [figure.mt-quote, figcaption]}
 split: {params: {side: {allowed: [start, end], required: false}, ratio: {allowed: ["1:1", "5:7"], required: false}}, parts: [section.mt-c-split, .mt-section-in, .mt-section-body, .mt-section-visual, .mt-split-start, .mt-split-5-7]}
 steps: {slots: [{items: {min: 1}}, {panels: {min: 1}}], parts: [section.mt-c-steps, ol > li]}
 subscribe: {i18n: [subscribe.email, subscribe.submit], slots: {lead: {min: 1}}, parts: [section.mt-c-subscribe]}
-tabs: {i18n: [tabs.label], slots: {panels: {min: 2}, code: {min: 2}}, parts: ['section.mt-c-tabs[data-tabs]', '[role=tablist]', '[role=tab]', '[role=tabpanel]']}
+tabs: {i18n: [tabs.label], params: {group: {required: false}}, slots: {panels: {min: 2}, code: {min: 2}}, parts: ['section.mt-c-tabs[data-tabs]', '[role=tablist]', '[role=tab]', '[role=tabpanel]']}
 timeline: {slots: [{items: {min: 1}}, {panels: {min: 1}}], parts: [section.mt-c-timeline, ol > li]}
 widget: {i18n: [widget.fallback], params: {widget: {required: true}, props: {required: false}}, slots: {lead: {min: 1}}, parts: [section.mt-c-widget, .mt-widget, .mt-widget-fallback]}

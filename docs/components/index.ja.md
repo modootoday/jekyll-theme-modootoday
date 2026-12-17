@@ -1,7 +1,7 @@
 ---
 lang: ja
 permalink: /ja/components/
-source_rev: sha256:b4d794f8d59c
+source_rev: sha256:00dab9473ce6
 nav_order: 0
 layout: examples
 title: コンポーネント
@@ -359,7 +359,7 @@ bundle exec jekyll serve
 
 ## タブ
 
-`status:available` `c: tabs` セクションでは、`###` 見出しと直後のコードブロックが 1つのタブになります。2つ以上書いてください。矢印キーでタブを移動し、Home と End で先頭と末尾に移ります。JavaScript がなければすべてのブロックが見出しの下に表示されます。
+`status:available` `c: tabs` セクションでは、`###` 見出しと直後のコードブロックが 1つのタブになります。2つ以上書いてください。矢印キーでタブを移動し、Home と End で先頭と末尾に移ります。JavaScript がなければすべてのブロックが見出しの下に表示されます。 1ページの中でタブ名が同じまとまりは一緒に切り替わり、読者が選んだタブは次のページでも覚えます（ブラウザーのローカルストレージにタブ名だけを残します）。名前が違うまとまりは `{c: tabs, name: install, group: os}` のように `group:` に同じキーを付けると一緒に切り替わります。`modootoday.tabs_sync` で記憶や同期を止められます。
 
 ### macOS
 

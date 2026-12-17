@@ -1,7 +1,7 @@
 ---
 lang: ko
 permalink: /ko/guides/configuration/
-source_rev: sha256:7d589c118ef0
+source_rev: sha256:1eefd42ae843
 nav_order: 20
 title: 설정
 description: _config.yml의 modootoday 키 아래에 두는 사이트 전체 설정을 모두 정리하고, 각 설정의 기본값, 바뀌는 점, 자세히 설명하는 페이지를 알려 줍니다.
@@ -41,6 +41,7 @@ modootoday:
 | `css_layers` | `false` | 테마 CSS를 `@layer mt.*`로 감쌉니다. |
 | `nav` | `main` | 메뉴를 만드는 `_data/nav/`의 파일입니다. `items:`가 있는 항목은 그룹이 됩니다. |
 | `sidebar` | `auto` | `doc` 페이지의 사이드 메뉴입니다. `auto`는 메뉴에 그룹이 있을 때, `true`는 항상, `false`는 표시하지 않습니다. |
+| `tabs_sync` | `true` | 한 페이지에서 탭 이름이 같거나 `group:`이 같은 탭 묶음이 함께 바뀌고, 고른 탭을 다음 페이지에서도 기억합니다. `page`는 함께 바꾸기만 하고 기억하지 않으며, `false`는 묶음마다 따로 둡니다. [탭](../components/index.ko.md#탭)을 보세요. |
 | `page_actions` | `true` | 페이지를 복사하거나 Markdown으로 보는 메뉴입니다. `false`면 끕니다. |
 | `view_transitions` | `true` | **1.11** 지원하는 브라우저에서 사이트 안 페이지를 옮길 때 화면을 부드럽게 바꾸고, 헤더와 사이드바는 그대로 둡니다. 움직임 줄이기를 켠 독자에게는 쓰지 않습니다. `false`로 끕니다. |
 | `embed_consent` | `false` | **1.11** `true`로 하면 각 임베드가 다른 사이트 이름을 밝힌 링크로 보입니다. 프레임과 그 사이트가 남기는 것은 독자가 선택할 때만 불러옵니다. JavaScript가 없으면 링크가 원래 주소를 엽니다. |
