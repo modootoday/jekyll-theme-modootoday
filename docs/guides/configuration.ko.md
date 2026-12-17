@@ -1,7 +1,7 @@
 ---
 lang: ko
 permalink: /ko/guides/configuration/
-source_rev: sha256:8b7eb08676fa
+source_rev: sha256:9a54d93103c5
 nav_order: 20
 title: 설정
 description: _config.yml의 modootoday 키 아래에 두는 사이트 전체 설정을 모두 정리하고, 각 설정의 기본값, 바뀌는 점, 자세히 설명하는 페이지를 알려 줍니다.
@@ -259,11 +259,10 @@ GitHub Pages는 알림을 직접 보낼 수 없습니다. 사이트를 GitHub Ac
         env:
           SITE: https://example.com     # your url:, at the host root
           KEY: 3f9c2a7e5b1d4c8a         # the key file's name; public by design
-          BEFORE: ${{ github.event.before }}
         run: |
           set -euo pipefail
-          # First push (all zeros), a force push or a manual run: only the last commit.
-          base=$BEFORE
+          # The push's previous head, from the event; first push (all zeros), a force push or a manual run: the last commit.
+          base=$(jq -r '.before // empty' "$GITHUB_EVENT_PATH")
           if ! git cat-file -e "$base^{commit}" 2>/dev/null || ! git merge-base --is-ancestor "$base" HEAD; then
             base=$(git rev-parse -q --verify HEAD~1 || git hash-object -t tree /dev/null)
           fi
