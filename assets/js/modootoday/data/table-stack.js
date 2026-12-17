@@ -1,9 +1,8 @@
 // Stack and dl tables (mt-table--stack, mt-table--dl): explicit roles and column labels, then data-mt-labelled, which
 // lets table-stack.css show the table as blocks; display: block drops a table's implicit roles.
-// Below 40rem a plain table that does not fit (it scrolls, or a 4+ column cell is over 6 lines) stacks the same way.
+// Below 40rem a plain table of three or more columns, or one that scrolls, stacks the same way.
 const ROLES = { THEAD: "rowgroup", TBODY: "rowgroup", TFOOT: "rowgroup", TR: "row", TH: "columnheader", TD: "cell" };
 const PHONE = "(max-width: 39.99rem)";
-const MAX_LINES = 6;
 
 const label = (t) => {
   const heads = t.tHead ? [...t.tHead.rows[0].cells].map((c) => c.textContent.trim()) : [];
@@ -20,20 +19,13 @@ const label = (t) => {
   t.dataset.mtLabelled = "";
 };
 
-// Counted as the docs QA counts them, so a table the audit would fail stacks instead.
-const lines = (win, c) => Math.round(c.getBoundingClientRect().height / (parseFloat(win.getComputedStyle(c).lineHeight) || 20));
+// Decided by the table's shape, not its rendered text, so a page stacks the same tables in every language: three or
+// more columns always; two only when the region scrolls, which a word or code span longer than its column causes.
+const crowded = (t) => t.tHead.rows[0]?.cells.length > 2 || t.parentElement.scrollWidth > t.parentElement.clientWidth + 1;
 
-const crowded = (win, t) => {
-  const box = t.parentElement;
-  if (t.tHead.querySelector("th:nth-child(4)")) {
-    return [...t.querySelectorAll("tbody td")].some((c) => lines(win, c) > MAX_LINES);
-  }
-  return box.scrollWidth > box.clientWidth + 1;
-};
-
-const stackCrowded = (win, root) => {
+const stackCrowded = (root) => {
   root.querySelectorAll(".mt-main .mt-table > table:not([data-mt-labelled], [class*='mt-table--'])").forEach((t) => {
-    if (t.tHead && crowded(win, t)) {
+    if (t.tHead && crowded(t)) {
       t.classList.add("mt-table--stack");
       label(t);
     }
@@ -48,11 +40,11 @@ export function init(root) {
     return;
   }
   if (phone.matches) {
-    stackCrowded(win, root);
+    stackCrowded(root);
   }
   phone.addEventListener("change", (e) => {
     if (e.matches) {
-      stackCrowded(win, root);
+      stackCrowded(root);
     }
   });
 }

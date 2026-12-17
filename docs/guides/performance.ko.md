@@ -1,7 +1,7 @@
 ---
 lang: ko
 permalink: /ko/guides/performance/
-source_rev: sha256:6c94943d6a64
+source_rev: sha256:fbe370ef1b95
 nav_order: 75
 title: 성능
 description: 페이지마다 불러오는 파일, CDN에 오래 캐시해 두기 위한 버전 붙은 자산 URL, CI가 지키는 크기 예산을 설명하고 사이트를 가볍게 유지하는 방법을 알려 줍니다.
@@ -35,7 +35,7 @@ description: 페이지마다 불러오는 파일, CDN에 오래 캐시해 두기
 | 사이트의 `site_css` 시트와 `preload` 힌트 | 모든 페이지, 그리고 front matter에 더 적은 페이지 |
 | 사이트의 `scripts` 모듈(그 시트와 모듈이 가져오는 테마 도우미 포함) | 히어로나 섹션이 `script:`로 이름을 적은 페이지 |
 
-`data/table-stack.js`는 `c: params` 표, `mt-table--stack`이나 `mt-table--dl` 클래스가 붙은 표, 그리고 40rem보다 좁을 때 들어가지 않는 표를 쌓습니다.
+`data/table-stack.js`는 `c: params` 표, `mt-table--stack`이나 `mt-table--dl` 클래스가 붙은 표, 그리고 40rem보다 좁을 때 세 열 이상인 표와 스크롤될 두 열 표를 쌓습니다.
 
 `chrome/footer`는 `_data/nav/footer.yml`(또는 페이지 언어의 `footer-<lang>.yml`)에 열이 있을 때 불러옵니다.
 

@@ -1,7 +1,7 @@
 ---
 lang: ja
 permalink: /ja/guides/performance/
-source_rev: sha256:6c94943d6a64
+source_rev: sha256:fbe370ef1b95
 nav_order: 75
 title: パフォーマンス
 description: ページごとに読み込むファイル、CDN で長くキャッシュするためのバージョン付きアセット URL、CI が守るサイズ予算を説明し、サイトを軽く保つ方法を示します。
@@ -35,7 +35,7 @@ description: ページごとに読み込むファイル、CDN で長くキャッ
 | サイトの `site_css` のシートと `preload` のヒント | すべてのページと、front matter で追加したページ |
 | サイトの `scripts` のモジュール（そのシートと、モジュールが読み込むテーマのヘルパーを含む） | ヒーローかセクションが `script:` で名前を指定したページ |
 
-`data/table-stack.js` は、`c: params` の表、`mt-table--stack` か `mt-table--dl` クラスの付いた表、そして 40rem より狭いときに収まらない表を積み重ねます。
+`data/table-stack.js` は、`c: params` の表、`mt-table--stack` か `mt-table--dl` クラスの付いた表、そして 40rem より狭いときに 3列以上の表とスクロールが必要になる 2列の表を積み重ねます。
 
 `chrome/footer` は、`_data/nav/footer.yml`(またはページの言語の `footer-<lang>.yml`)に列があるときに読み込みます。
 
