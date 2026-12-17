@@ -1,7 +1,7 @@
 ---
 lang: ko
 permalink: /ko/components/
-source_rev: sha256:d58c95817467
+source_rev: sha256:cc756888c800
 nav_order: 0
 layout: examples
 zoom: true
@@ -366,7 +366,7 @@ bundle exec jekyll serve
 
 ## 탭
 
-`status:available` `c: tabs` 섹션에서 `###` 제목과 바로 뒤 코드 블록이 탭 하나가 됩니다. 두 개 이상 쓰세요. 방향키로 탭을 옮기고 Home·End로 처음과 끝으로 갑니다. JavaScript가 없으면 모든 블록이 제목 아래에 그대로 보입니다. 한 페이지에서 탭 이름이 같은 묶음은 함께 바뀌고, 독자가 고른 탭은 다음 페이지에서도 기억합니다(브라우저의 로컬 저장소에 탭 이름만 남깁니다). 이름이 다른 묶음은 `{c: tabs, name: install, group: os}`처럼 `group:`에 같은 키를 주면 함께 바뀝니다. `modootoday.tabs_sync`로 기억이나 함께 바꾸기를 끌 수 있습니다.
+`status:available` `c: tabs` 섹션에서 `###` 제목과 바로 뒤 코드 블록이 탭 하나가 됩니다. 두 개 이상 쓰세요. 방향키로 탭을 옮기고 Home·End로 처음과 끝으로 갑니다. JavaScript가 없으면 모든 블록이 제목 아래에 그대로 보입니다. 탭 묶음에 `{c: tabs, name: install, group: os}`처럼 `group:`으로 같은 키를 주면, 한 묶음에서 탭을 고를 때 같은 페이지의 다른 묶음에서도 같은 이름의 탭이 선택됩니다. `modootoday.tabs_sync: page`면 키 없이도 탭 이름이 같은 묶음이 함께 바뀌고, `true`면 독자가 고른 탭을 다음 페이지에서도 기억합니다(사이트 경로마다 브라우저의 로컬 저장소에 탭 이름만 남깁니다). 기억한 탭은 페이지 스크립트가 실행된 뒤 복원되므로, 잠깐 첫 번째 탭이 보였다가 바뀔 수 있습니다.
 
 ### macOS
 

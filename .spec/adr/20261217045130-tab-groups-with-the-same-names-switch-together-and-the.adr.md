@@ -1,14 +1,14 @@
 ---
 id: adr:modootoday/20261217045130
-title: Tab groups with the same names switch together and the choice is remembered
+title: Tab groups with a shared key switch together; names and memory are opt in
 status: active
 created: 2026-12-17T04:51:30Z
-updated: 2026-12-17T04:51:30Z
+updated: 2026-12-17T06:00:00Z
 rel:
   governs: [assets/js/modootoday/structure/tabs.js, _includes/modootoday/markdown/sections.html]
 ---
 
-# Tab groups with the same names switch together and the choice is remembered
+# Tab groups with a shared key switch together; names and memory are opt in
 
 ## Context
 
@@ -16,14 +16,13 @@ Candidate 1 of [[research:modootoday/20261216220134]] (section 4.2): a docs page
 
 ## Decision
 
-- **Which groups sync.** On one page, tab groups switch together when they share a key: the section item's `group:` (`{c: tabs, name: install, group: os}`, printed as `data-tabs-group`), or else the sorted set of tab names. Selecting a tab, by pointer or by the arrow, Home and End keys, selects the tab of the same name in every group with that key; a group without that name keeps its tab.
-- **Remembered.** The selected name is kept in `localStorage` under `mt-tabs:<key>`, and a group with that key opens on it on later pages and visits. Reading and writing are wrapped in `try`, so a browser that blocks storage (privacy modes, an opaque origin, a full quota) syncs on the page only. Only the tab name is stored; nothing leaves the browser.
-- **Setting.** `modootoday.tabs_sync`: `true` (default) syncs and remembers, `page` syncs on the page without storage, `false` keeps every group on its own. The two non-default values are printed as `data-tabs-sync` on each tabs section.
+- **A shared key always syncs.** On one page, tab groups whose section items carry the same `group:` (`{c: tabs, name: install, group: os}`, printed as `data-tabs-group`) switch together: selecting a tab, by pointer or by the arrow, Home and End keys, selects the tab of the same name in every group with that key; a group without that name keeps its tab. Writing the key is the author opting in, so no setting is needed.
+- **Matching names and memory are opt in.** `modootoday.tabs_sync` (default `false`): `page` also treats the sorted set of tab names as the key of a group without `group:`, so groups with the same names switch together on the page; `true` does the same and keeps the pick. Unrelated groups that happen to share names ("Before" and "After") therefore never switch together unless the site asks for it, and nothing is stored by default.
+- **Remembered, per site.** With `true`, the selected name is kept in `localStorage` under `mt-tabs:<base path>:<key>`, and a group with that key opens on it on later pages and visits. The base path comes from `site.baseurl` (printed as `data-tabs-scope`), because project sites on one `github.io` origin share one storage area and must not read each other's picks. Reading and writing are wrapped in `try`, so a browser that blocks storage (privacy modes, an opaque origin, a full quota) syncs on the page only. Only the tab name is stored; nothing leaves the browser.
 - **Scroll.** When other groups change, the selected tab stays at the same place on screen (`scrollBy` by the shift), because a panel above it may change height.
 - **No script, no change.** Without JavaScript every code block stays visible under its heading, as before. The tab, tabpanel and keyboard model of the WAI-ARIA tabs pattern is unchanged: automatic activation, roving `tabindex`, arrows mirrored for right-to-left pages.
 
 ## Consequences
 
-- A returning reader can see a group open on a tab other than the first. The pre-paint style still draws the first tab, so the restored tab replaces it once the module runs (one panel swap, no shift of the content above).
-- Two unrelated groups with the same tab names on one site switch together; `group:` with different keys, or `tabs_sync: page` or `false`, separates them.
+- **Restore shift.** The tabs module is deferred, so a remembered tab replaces the first tab after the first paint: one panel swap inside the group, which can change the group's height and move content below it. Restoring before the first paint would need a blocking inline script, which the strict CSP rules out, or a pre-paint CSS rule per stored name, which the theme cannot write at build time. The docs say a remembered tab can show the first tab for a moment.
 - A site with its own `_data/components.yml` adds `group` to the `tabs` params to use the key; without it, the checker reports `group:` as an unknown param.
