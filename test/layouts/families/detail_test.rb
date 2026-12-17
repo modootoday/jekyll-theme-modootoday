@@ -54,17 +54,22 @@ class DetailLayoutsTest < Minitest::Test
   end
 
   # contract and internship are aliases of the schema.org values, padding and case are ignored, and a list prints each
-  # label and becomes a JSON-LD array; the checker accepts the same forms.
+  # label and becomes a JSON-LD array; the checker accepts the same forms. An empty list prints neither.
   def test_employment_aliases_and_lists
     pages = { "al.md" => "title: A\nlayout: job\nemployment: \" Contract \"\n",
-              "arr.md" => "title: B\nlayout: job\nemployment: [full-time, internship]\n" }
+              "arr.md" => "title: B\nlayout: job\nemployment: [full-time, internship]\n",
+              "none.md" => "title: C\nlayout: job\nemployment: []\n" }
     Dir.mktmpdir do |d|
       src, s = build_site(d, pages)
       dd = ->(n) { html(s, n)[%r{<dt>Employment type</dt><dd>([^<]*)</dd>}, 1] }
       assert_equal ["Contract", "Full-time, Internship"], %w[al.md arr.md].map(&dd)
       job = ->(n) { graph(s, n).find { |x| x["@type"] == "JobPosting" }["employmentType"] }
       assert_equal ["CONTRACTOR", %w[FULL_TIME INTERN]], %w[al.md arr.md].map(&job)
-      refute_includes check(src, s)[0], "employment must be one of"
+      refute_includes html(s, "none.md"), "<dt>Employment type</dt>"
+      refute graph(s, "none.md").find { |x| x["@type"] == "JobPosting" }.key?("employmentType")
+      out = check(src, s)[0]
+      refute_match(/^(al|arr)\.md: .*employment must be one of/, out)
+      assert_includes out, "none.md: layout job: employment must be one of", "the checker still reports the empty list"
     end
   end
 

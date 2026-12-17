@@ -3,7 +3,7 @@ id: adr:modootoday/20261217144330
 title: Job employment accepts the schema.org aliases and a list
 status: active
 created: 2026-12-17T14:43:30Z
-updated: 2026-12-17T14:43:30Z
+updated: 2026-12-17T17:00:00Z
 rel:
   governs: [_includes/modootoday/lookup/employment.html]
 ---
@@ -20,6 +20,7 @@ The job layout printed `employment:` as a localized label for the schema.org emp
 - The JSON-LD writes the schema.org value (`CONTRACTOR`, `INTERN`); a list becomes an array, one value a string. An unknown value is upcased as before.
 - The facts row prints each label, joined with ", "; an unknown value prints as written, escaped.
 - `modootoday-check` accepts the same forms: one value or a list of the eight values and the two aliases.
+- An empty list prints no facts row and no `employmentType`; the checker reports it.
 
 ## Consequences
 
