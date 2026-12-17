@@ -2,7 +2,7 @@
 (default), block-training or block-all-ai; disallow: paths no crawler may fetch; sitemaps: paths or URLs (default /sitemap.xml
 with jekyll-sitemap), or false; the body is appended. Crawlers read it only at the host root (adr:modootoday/20261217005009).{%- endcomment -%}
 {%- assign _ai = page.ai | default: "allow-all" -%}
-{%- assign _train = "GPTBot ClaudeBot Google-Extended Applebot-Extended CCBot meta-externalagent Amazonbot Bytespider" | split: " " -%}
+{%- assign _train = "GPTBot ClaudeBot Google-Extended Applebot-Extended CCBot meta-externalagent Amazonbot Bytespider AI2Bot Webzio-Extended" | split: " " -%}
 {%- assign _answer = "OAI-SearchBot ChatGPT-User Claude-SearchBot Claude-User PerplexityBot Perplexity-User meta-externalfetcher Amzn-SearchBot Amzn-User" | split: " " -%}
 {%- assign _block = "" | split: "" -%}
 {%- if _ai == "block-training" or _ai == "block-all-ai" -%}{%- assign _block = _train -%}{%- endif -%}

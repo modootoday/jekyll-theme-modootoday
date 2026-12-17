@@ -1,7 +1,7 @@
 ---
 lang: ja
 permalink: /ja/guides/configuration/
-source_rev: sha256:86c7e5013264
+source_rev: sha256:93942e6caa95
 nav_order: 20
 title: 設定
 description: _config.yml の modootoday キーに書くサイト全体の設定をすべてまとめ、それぞれの既定値、変わる点、詳しく説明しているページを示します。
@@ -202,7 +202,7 @@ robots: {max_snippet: 160, max_image_preview: large, unavailable_after: 2027-06-
 
 ### robots.txt と AI クローラー
 
-サイトのルートに `layout: robots` の `robots.txt` スタブを置くと、front matter からファイルを作ります。`ai:` で AI クローラーの方針を選びます。`allow-all`(既定値)は AI クローラーを書きません。`block-training` は学習データを集めるクローラー(`GPTBot`、`ClaudeBot`、`Google-Extended`、`Applebot-Extended`、`CCBot`、`meta-externalagent`、`Amazonbot`、`Bytespider`)を拒否し、`block-all-ai` はそれらに加えて AI 検索と回答のクローラー、ユーザーが始める取得(`OAI-SearchBot`、`ChatGPT-User`、`Claude-SearchBot`、`Claude-User`、`PerplexityBot`、`Perplexity-User`、`meta-externalfetcher`、`Amzn-SearchBot`、`Amzn-User`)も拒否します。`ChatGPT-User`、`Perplexity-User`、`meta-externalfetcher`、`Amzn-User` のようにユーザーが始める取得は、運営者自身が述べるとおり robots.txt に従わないことがあります。robots.txt は依頼であり、強制ではありません。どのプリセットも Googlebot と Applebot は拒否しないので、検索結果は変わりません。AI 検索のクローラーを拒否すると、そのサービスの回答にサイトが出なくなることがあります。`disallow:` にはどのクローラーにも取得させないパスを、`sitemaps:` にはサイトマップのパスか URL を書きます(`jekyll-sitemap` プラグインがあれば既定値は `/sitemap.xml`、出さないなら `false`。パスには `url:` が必要で、そのために行が出ないと `modootoday-check` が警告します)。本文に書いた内容は末尾に加わります(adr:modootoday/20261217005009)。
+サイトのルートに `layout: robots` の `robots.txt` スタブを置くと、front matter からファイルを作ります。`ai:` で AI クローラーの方針を選びます。`allow-all`(既定値)は AI クローラーを書きません。`block-training` は学習データを集めるクローラー(`GPTBot`、`ClaudeBot`、`Google-Extended`、`Applebot-Extended`、`CCBot`、`meta-externalagent`、`Amazonbot`、`Bytespider`、`AI2Bot`、`Webzio-Extended`)を拒否し、`block-all-ai` はそれらに加えて AI 検索と回答のクローラー、ユーザーが始める取得(`OAI-SearchBot`、`ChatGPT-User`、`Claude-SearchBot`、`Claude-User`、`PerplexityBot`、`Perplexity-User`、`meta-externalfetcher`、`Amzn-SearchBot`、`Amzn-User`)も拒否します。`ChatGPT-User`、`Perplexity-User`、`meta-externalfetcher`、`Amzn-User` のようにユーザーが始める取得は、運営者自身が述べるとおり robots.txt に従わないことがあります。robots.txt は依頼であり、強制ではありません。どのプリセットも Googlebot と Applebot は拒否しないので、検索結果は変わりません。AI 検索のクローラーを拒否すると、そのサービスの回答にサイトが出なくなることがあります。`disallow:` にはどのクローラーにも取得させないパスを、`sitemaps:` にはサイトマップのパスか URL を書きます(`jekyll-sitemap` プラグインがあれば既定値は `/sitemap.xml`、出さないなら `false`。パスには `url:` が必要で、そのために行が出ないと `modootoday-check` が警告します)。本文に書いた内容は末尾に加わります(adr:modootoday/20261217005009)。
 
 ```yaml
 ---
