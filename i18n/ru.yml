@@ -67,6 +67,7 @@ chart: {data: Данные диаграммы}
 widget: {fallback: "Для этого интерактивного содержимого нужен JavaScript."}
 region: {named: "[label], [name]", nth: "[name] [n]"}
 loading: {label: Загрузка…}
+answer: {summary: "Кратко"}
 pages:
   not_found: "Страница не найдена"
   not_found_text: "Запрошенная страница не существует или была перемещена."

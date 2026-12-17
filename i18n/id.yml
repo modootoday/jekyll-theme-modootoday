@@ -67,6 +67,7 @@ chart: {data: Data grafik}
 widget: {fallback: "Konten interaktif ini memerlukan JavaScript."}
 region: {named: "[label], [name]", nth: "[name] [n]"}
 loading: {label: Memuat…}
+answer: {summary: "Ringkasan"}
 pages:
   not_found: "Halaman tidak ditemukan"
   not_found_text: "Halaman yang Anda minta tidak ada atau sudah dipindahkan."

@@ -2,12 +2,14 @@
 
 require "yaml"
 require_relative "../../../stubs/page"
+require_relative "answer_frame"
 
 module Modootoday
   module Check
     # 7. --twins: every Markdown page (except README.md, `twin: false` and `layout: error`) has /<page>/index.md
     #    (/index.md for index.md), byte-identical to its source body except for rewritten relative links (TwinLinks).
-    #    A reference page's packages: table and any c: chart data: tables are included as Markdown (adr:modootoday/20261130030201).
+    #    A reference page's packages: table and any c: chart data: tables are included as Markdown (adr:modootoday/20261130030201);
+    #    summary: and sources: frame the whole as a quoted first line and a last ## section (adr:modootoday/20261217053059).
     #    llms.txt / llms-full.txt exist at / and at /<lang>/ for each language with pages; every same-site link in llms.txt
     #    must reach a file in the built site, and llms-full.txt contains every page body of its language.
     module Twins
@@ -56,7 +58,8 @@ module Modootoday
         b = Markdown.body(src)
         bodies[lang] << [rf, b]
         return errs << "#{rf}: twin missing at #{out}: #{format(HINT, "#{rf}.txt", File.basename(rf), out.delete_prefix(site))}" unless File.exist?(out)
-        tw = File.binread(out)
+        tw, frame = unframe(ctx, File.binread(out), fm, [rf, File.exist?(stub) ? ctx.rel(stub) : nil, meta])
+        return errs << "#{out}: twin must #{frame} (front matter summary:/sources: of #{rf})" if frame
         pk = fm["layout"] == "reference" && fm["packages"].is_a?(Array) && !fm["packages"].empty? ? fm["packages"] : nil
         charts = chart_datasets(ctx, fm)
         return errs << "#{out}: twin is not byte-identical to the body of #{rf}" unless pk || !charts.empty? || TwinLinks.same?(tw, b.b)
@@ -85,6 +88,16 @@ module Modootoday
         ok = (pk && !after ? mt.include?(mb) : mt.start_with?(mb))
         ok &&= charts.all? { |c| Array(c["series"]).all? { |s| s.is_a?(Hash) && tw.include?(s["name"].to_s.b) } }
         errs << "#{out}: twin must be the body of #{rf} with its chart data tables after it" unless ok
+      end
+
+      # Removes the summary/sources frame, which must be exactly what the front matter gives; returns [twin, problem].
+      def unframe(ctx, tw, fm, (rel, stub_rel, meta))
+        return [tw, nil] unless fm.is_a?(Hash)
+        lang = AnswerFrame.lang(ctx, rel, fm, stub_rel, meta)
+        head, tail = AnswerFrame.head(ctx, fm, lang).b, AnswerFrame.tail(ctx, fm, lang).b
+        return [tw, "start with #{head.lines.first.strip.inspect}"] unless tw.start_with?(head)
+        return [tw, "end with the Sources list #{tail.strip.inspect}"] unless tw.end_with?(tail)
+        [tw[head.size...(tw.size - tail.size)], nil]
       end
 
       def chart_datasets(ctx, fm)

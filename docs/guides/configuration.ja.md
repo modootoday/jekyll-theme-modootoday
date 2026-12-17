@@ -1,7 +1,7 @@
 ---
 lang: ja
 permalink: /ja/guides/configuration/
-source_rev: sha256:468c9482ccea
+source_rev: sha256:8f09658b3570
 nav_order: 20
 title: 設定
 description: _config.yml の modootoday キーに書くサイト全体の設定をすべてまとめ、それぞれの既定値、変わる点、詳しく説明しているページを示します。
@@ -203,6 +203,23 @@ robots: {max_snippet: 160, max_image_preview: large, unavailable_after: 2027-06-
 ```
 
 フォルダー内のすべてのページに使うなら、このマップを `defaults:` に書きます。ページの一部だけをスニペットから外すには、レイアウトか include がその部分を `data-nosnippet` 属性のある要素で囲みます。ページ本文は素の Markdown なので、ページの中にはこの属性を書けません。
+
+### 要約と出典
+
+回答エンジンと、ざっと読む読者を助ける front matter のキーが二つあります。`summary:` は一行の答えで、ドキュメントのページや投稿のタイトルの下に「要約」というラベルの付いたブロックとして表示されます。`sources:` はページが根拠にした資料の一覧で、ページの末尾に番号付きの出典セクションとして表示されます。各項目は `{title, url}` のマップ（URL が `http(s)` のアドレスかサイトのパスならタイトルにリンクが付きます）か、ただの文字列です。どちらもエスケープされ、テキストとして表示されます。要約は JSON-LD の `abstract`、出典は `citation` にもなり、ページの Markdown 版と `llms-full.txt` は要約の引用行で始まり、出典の一覧で終わります。ニュース記事はこれまでどおり末尾の注記に `sources:` を表示し、`citation` としても出力するようになりました。`modootoday-check` はテキストでない要約を報告し（300 文字を超えると警告）、文字列か正しい `url` のあるマップの一覧でない出典を報告します（adr:modootoday/20261217053059）。
+
+```yaml
+---
+title: Install the theme
+summary: Add the gem to your Gemfile, set theme in _config.yml and build; GitHub Pages users set remote_theme instead.
+sources:
+  - {title: GitHub Pages dependency versions, url: "https://pages.github.com/versions/"}
+  - {title: Install the theme, url: /guides/install/}
+  - Jekyll documentation, "Themes", 2026
+---
+```
+
+検索エンジンがページを表示するのにこれらのキーは必要なく、Google は AI 機能に特別なマークアップは要らないとしています。生成エンジンの研究では、出典の明記、引用、数値が AI の回答でのページの見え方を高めたため、これらのキーはそうした書き方を助けます。
 
 ### robots.txt と AI クローラー
 

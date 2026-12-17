@@ -67,6 +67,7 @@ chart: {data: Dữ liệu biểu đồ}
 widget: {fallback: "Nội dung tương tác này cần JavaScript."}
 region: {named: "[label], [name]", nth: "[name] [n]"}
 loading: {label: Đang tải…}
+answer: {summary: "Tóm tắt"}
 pages:
   not_found: "Không tìm thấy trang"
   not_found_text: "Trang bạn yêu cầu không tồn tại hoặc đã được chuyển đi."

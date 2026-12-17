@@ -1,0 +1,24 @@
+{%- comment -%}md-components v1: the Markdown of include.page's summary: (include.part "head": one quoted line, then a blank line)
+or sources: (include.part "tail": a blank line, an h2 and a numbered list) for the twin and llms-full layouts. Brackets in
+titles are escaped and URLs sit in angle brackets; empty without the key (adr:modootoday/20261217053059).{%- endcomment -%}
+{%- assign _ap = include.page -%}
+{%- if include.part == "head" -%}{%- assign _as = _ap.summary | append: "" | normalize_whitespace | strip -%}
+{%- if _as != "" -%}{%- include modootoday/i18n.html lang=_ap.lang -%}
+> **{{ mt_t_answer_summary }}:** {{ _as }}
+
+{% endif -%}
+{%- elsif _ap.sources.first -%}{%- include modootoday/i18n.html lang=_ap.lang -%}
+{%- assign _nl = "
+" -%}{%- assign _ao = _nl | append: _nl | append: "## " | append: mt_t_blog_sources | append: _nl -%}
+{%- for _s in _ap.sources -%}
+{%- assign _su = _s.url | append: "" | strip | remove: "<" | remove: ">" -%}{%- assign _st = _s.title | append: "" | normalize_whitespace | strip -%}
+{%- assign _s1 = _su | slice: 0, 1 -%}{%- assign _s2 = _su | slice: 0, 2 -%}
+{%- if _s1 == "/" and _s2 != "//" -%}{%- if site.url and site.url != "" -%}{%- assign _su = _su | absolute_url -%}{%- else -%}{%- assign _su = _su | relative_url -%}{%- endif -%}{%- endif -%}
+{%- assign _s7 = _su | slice: 0, 7 | downcase -%}{%- assign _s8 = _su | slice: 0, 8 | downcase -%}{%- assign _s1 = _su | slice: 0, 1 -%}
+{%- unless _s7 == "http://" or _s8 == "https://" or _s1 == "/" -%}{%- assign _su = "" -%}{%- endunless -%}
+{%- if _st == "" -%}{%- assign _st = _su -%}{%- endif -%}
+{%- if _st == "" -%}{%- assign _ai = _s | append: "" | normalize_whitespace | strip -%}{%- elsif _su != "" -%}{%- capture _ai %}[{{ _st | replace: "[", "\[" | replace: "]", "\]" }}](<{{ _su }}>){% endcapture -%}{%- else -%}{%- assign _ai = _st -%}{%- endif -%}
+{%- assign _ao = _ao | append: _nl | append: forloop.index | append: ". " | append: _ai -%}
+{%- endfor -%}
+{{- _ao | append: _nl -}}
+{%- endif -%}

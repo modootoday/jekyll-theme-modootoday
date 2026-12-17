@@ -67,6 +67,7 @@ chart: {data: グラフのデータ}
 widget: {fallback: "このインタラクティブなコンテンツには JavaScript が必要です。"}
 region: {named: "[label]（[name]）", nth: "[name] [n]"}
 loading: {label: 読み込み中…}
+answer: {summary: "要約"}
 pages:
   not_found: "ページが見つかりません"
   not_found_text: "お探しのページは存在しないか、移動しました。"

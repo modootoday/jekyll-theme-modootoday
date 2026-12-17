@@ -68,6 +68,7 @@ chart: {data: Chart data}
 widget: {fallback: "This interactive content needs JavaScript."}
 region: {named: "[label], [name]", nth: "[name] [n]"}
 loading: {label: Loading…}
+answer: {summary: "Summary"}
 pages:
   not_found: "Page not found"
   not_found_text: "The page you asked for does not exist or has moved."

@@ -67,6 +67,7 @@ chart: {data: داده‌های نمودار}
 widget: {fallback: "این محتوای تعاملی به JavaScript نیاز دارد."}
 region: {named: "[label]، [name]", nth: "[name] [n]"}
 loading: {label: در حال بارگذاری…}
+answer: {summary: "خلاصه"}
 pages:
   not_found: "صفحه پیدا نشد"
   not_found_text: "صفحه‌ای که خواستید وجود ندارد یا جابه‌جا شده است."

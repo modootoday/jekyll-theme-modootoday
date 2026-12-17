@@ -67,6 +67,7 @@ chart: {data: بيانات المخطط}
 widget: {fallback: "يحتاج هذا المحتوى التفاعلي إلى JavaScript."}
 region: {named: "[label]، [name]", nth: "[name] [n]"}
 loading: {label: جارٍ التحميل…}
+answer: {summary: "الملخص"}
 pages:
   not_found: "الصفحة غير موجودة"
   not_found_text: "الصفحة التي طلبتها غير موجودة أو نُقلت."

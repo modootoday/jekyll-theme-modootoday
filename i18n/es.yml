@@ -67,6 +67,7 @@ chart: {data: Datos del gráfico}
 widget: {fallback: "Este contenido interactivo necesita JavaScript."}
 region: {named: "[label], [name]", nth: "[name] [n]"}
 loading: {label: Cargando…}
+answer: {summary: "Resumen"}
 pages:
   not_found: "Página no encontrada"
   not_found_text: "La página que buscas no existe o se ha movido."

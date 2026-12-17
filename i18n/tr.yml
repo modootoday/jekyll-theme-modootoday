@@ -67,6 +67,7 @@ chart: {data: Grafik verileri}
 widget: {fallback: "Bu etkileşimli içerik için JavaScript gerekir."}
 region: {named: "[label], [name]", nth: "[name] [n]"}
 loading: {label: Yükleniyor…}
+answer: {summary: "Özet"}
 pages:
   not_found: "Sayfa bulunamadı"
   not_found_text: "İstediğiniz sayfa yok ya da taşındı."

@@ -25,6 +25,16 @@ class RegistryTest < Minitest::Test
     end
   end
 
+  # A /part is a partial under _sass/modootoday; Dart Sass resolves a load path before a relative one, so a part that is
+  # also the name of a page sheet (assets/css/modootoday/<x>/<y>.scss) imports the sheet instead of the partial.
+  def test_fixed_parts_are_partials_and_never_page_sheets
+    rows.flat_map(&:parts).select { _1.start_with?("/") }.uniq.each do |part|
+      dir, base = File.split(part.delete_prefix("/"))
+      assert File.file?(File.join(ROOT, "_sass/modootoday", dir, "_#{base}.scss")), "#{part}: no partial _sass/modootoday#{File.dirname(part)}/_#{base}.scss"
+      refute File.file?(File.join(ROOT, "assets/css/modootoday", "#{part}.scss")), "#{part}: names a page sheet too; give the partial another name"
+    end
+  end
+
   def test_every_theme_file_has_a_row
     sources = Dir.glob("assets/{css/modootoday*.scss,css/modootoday/**/*.scss,js/modootoday*.js,js/modootoday/**/*.js}", base: ROOT)
     listed = rows.map { |r| r.source.delete_prefix("#{ROOT}/") }

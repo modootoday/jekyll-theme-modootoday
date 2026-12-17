@@ -53,20 +53,45 @@ module Modootoday
         raise DataError, "#{page.rel}: unsafe permalink #{url.inspect}"
       end
 
-      # The front matter default _config.yml gives a page at rel for key (the longest matching scope path wins).
-      def default(rel, key)
-        found = Array(config["defaults"]).select { |d| d.is_a?(Hash) && d["values"].is_a?(Hash) && d["values"].key?(key) && scope?(d["scope"], rel) }
-        found.max_by { |d| d.dig("scope", "path").to_s.size }&.dig("values", key)
+      # The front matter default _config.yml gives a page at rel for key, as Jekyll's FrontmatterDefaults#find picks it.
+      def default(rel, key) = self.class.default_in(config, rel, key, root: root)
+
+      # Scopes in order; a matching one that sets key replaces the value so far when its path is longer or as long
+      # (has_precedence?: at equal length, unless only the earlier one names a type). ROOT globs a path with *.
+      def self.default_in(config, rel, key, root: nil)
+        found = nil
+        Array(config["defaults"]).each do |d|
+          next unless d.is_a?(Hash) && d["values"].is_a?(Hash) && d["values"].key?(key) && scope?(d["scope"], rel, root)
+
+          found = d if found.nil? || precedes?(found["scope"], d["scope"])
+        end
+        found&.dig("values", key)
       end
 
-      private
+      def self.precedes?(old, new)
+        old, new = [old, new].map { |x| x.is_a?(Hash) ? x : {} }
+        a, b = [old, new].map { |x| x["path"].to_s.delete_prefix("/") }
+        return b.size >= a.size if a.size != b.size
 
-      def scope?(scope, rel)
+        new.key?("type") || !old.key?("type")
+      end
+
+      # Jekyll's applies? for pages: no type or type pages, and the path is the page, a folder above it, or (with *)
+      # a file or folder the glob finds in the source.
+      def self.scope?(scope, rel, root = nil)
         scope = {} unless scope.is_a?(Hash)
         return false unless [nil, "pages"].include?(scope["type"])
-        path = scope["path"].to_s.chomp("/")
-        path.empty? || rel == path || rel.start_with?("#{path}/")
+        path = scope["path"].to_s.delete_prefix("/").chomp("/")
+        return true if path.empty?
+        return under?(rel, path) unless path.include?("*")
+        return false unless root
+
+        Dir.glob(File.join(root, path)).any? { |m| under?(rel, m.delete_prefix("#{root.chomp('/')}/")) }
       end
+
+      def self.under?(rel, path) = rel == path || rel.start_with?("#{path}/")
+
+      private
 
       def skip?(rel)
         dirs = rel.split("/")[0..-2]

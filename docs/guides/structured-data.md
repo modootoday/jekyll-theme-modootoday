@@ -2,6 +2,10 @@
 nav_order: 80
 title: Structured data
 description: The schema.org JSON-LD graph the theme prints on every page, and how to configure it.
+summary: "With url: set in _config.yml, every page gets one schema.org JSON-LD graph, typed by its layout; front matter schema: adds or overrides properties."
+sources:
+  - {title: "schema.org vocabulary", url: "https://schema.org/docs/full.html"}
+  - {title: "Google Search Central: General structured data guidelines", url: "https://developers.google.com/search/docs/appearance/structured-data/sd-policies"}
 ---
 # Structured data
 

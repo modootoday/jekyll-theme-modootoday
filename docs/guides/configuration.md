@@ -198,6 +198,23 @@ robots: {max_snippet: 160, max_image_preview: large, unavailable_after: 2027-06-
 
 For every page of a folder, put the map in `defaults:`. To keep only part of a page out of snippets, a layout or include wraps it in an element with `data-nosnippet`; page bodies stay plain Markdown, so that attribute cannot be written in a page.
 
+### Summary and sources
+
+Two front matter keys help answer engines and readers who skim. `summary:` is a one-line answer printed under the title of a docs page or a post, in a block labeled "Summary". `sources:` lists what the page draws on, printed at its end as a numbered Sources section: each item is a `{title, url}` map (the title is linked when the URL is an `http(s)` address or a site path) or a plain string. Both are escaped and printed as text. The summary also becomes `abstract` in the JSON-LD and the sources `citation`; the page's Markdown twin and `llms-full.txt` start with the summary as a quoted line and end with the Sources list. News articles keep printing `sources:` in their end notes, now also as `citation`. `modootoday-check` reports a summary that is not text (and warns past 300 characters) and sources that are not a list of strings or maps with a valid `url` (adr:modootoday/20261217053059).
+
+```yaml
+---
+title: Install the theme
+summary: Add the gem to your Gemfile, set theme in _config.yml and build; GitHub Pages users set remote_theme instead.
+sources:
+  - {title: GitHub Pages dependency versions, url: "https://pages.github.com/versions/"}
+  - {title: Install the theme, url: /guides/install/}
+  - Jekyll documentation, "Themes", 2026
+---
+```
+
+Search engines need none of this to show a page, and Google says its AI features use no special markup. Research on generative engines found that cited sources, quotations and figures made pages more visible in AI answers, so the keys help you write that way.
+
 ### robots.txt and AI crawlers
 
 A `robots.txt` stub at the site root with `layout: robots` writes the file from front matter. `ai:` picks an AI crawler policy: `allow-all` (the default) names no AI crawler; `block-training` disallows the crawlers that gather training data (`GPTBot`, `ClaudeBot`, `Google-Extended`, `Applebot-Extended`, `CCBot`, `meta-externalagent`, `Amazonbot`, `Bytespider`, `AI2Bot`, `Webzio-Extended`); `block-all-ai` disallows those and also the AI search and answer crawlers and the fetchers a user starts (`OAI-SearchBot`, `ChatGPT-User`, `Claude-SearchBot`, `Claude-User`, `PerplexityBot`, `Perplexity-User`, `meta-externalfetcher`, `Amzn-SearchBot`, `Amzn-User`). Fetchers a user starts, such as `ChatGPT-User`, `Perplexity-User`, `meta-externalfetcher` and `Amzn-User`, may not follow robots.txt, by their operators' own account; robots.txt asks and does not enforce. No preset blocks Googlebot or Applebot, so search results are unchanged; blocking an AI search crawler can keep the site out of that service's answers. `disallow:` lists paths no crawler may fetch, `sitemaps:` lists sitemap paths or URLs (by default `/sitemap.xml` when `jekyll-sitemap` is a plugin; `false` for none; a path needs `url:`, and `modootoday-check` warns when the line is left out for want of it), and anything in the body is added at the end (adr:modootoday/20261217005009).

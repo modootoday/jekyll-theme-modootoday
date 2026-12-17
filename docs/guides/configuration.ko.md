@@ -1,7 +1,7 @@
 ---
 lang: ko
 permalink: /ko/guides/configuration/
-source_rev: sha256:468c9482ccea
+source_rev: sha256:8f09658b3570
 nav_order: 20
 title: 설정
 description: _config.yml의 modootoday 키 아래에 두는 사이트 전체 설정을 모두 정리하고, 각 설정의 기본값, 바뀌는 점, 자세히 설명하는 페이지를 알려 줍니다.
@@ -203,6 +203,23 @@ robots: {max_snippet: 160, max_image_preview: large, unavailable_after: 2027-06-
 ```
 
 폴더의 모든 페이지에 적용하려면 이 맵을 `defaults:`에 넣으세요. 페이지 일부만 스니펫에서 빼려면 레이아웃이나 include가 그 부분을 `data-nosnippet` 속성이 있는 요소로 감싸야 합니다. 페이지 본문은 순수 Markdown이므로 페이지 안에는 이 속성을 쓸 수 없습니다.
+
+### 요약과 출처
+
+답변 엔진과 훑어 읽는 독자를 돕는 front matter 키가 두 개 있습니다. `summary:`는 한 줄짜리 답으로, 문서 페이지나 게시물의 제목 아래에 "요약"이라는 레이블이 붙은 블록으로 나옵니다. `sources:`는 페이지가 근거로 삼은 자료 목록으로, 페이지 끝에 번호가 매겨진 출처 섹션으로 나옵니다. 항목은 `{title, url}` 맵(URL이 `http(s)` 주소나 사이트 경로이면 제목에 링크가 걸립니다)이거나 일반 문자열입니다. 둘 다 이스케이프되어 텍스트로 나옵니다. 요약은 JSON-LD의 `abstract`, 출처는 `citation`이 되고, 페이지의 Markdown 버전과 `llms-full.txt`는 요약을 인용 줄로 시작해 출처 목록으로 끝납니다. 뉴스 기사는 지금처럼 끝 메모에 `sources:`를 보여 주고, 이제 `citation`으로도 내보냅니다. `modootoday-check`는 텍스트가 아닌 요약을 보고하고(300자를 넘으면 경고), 문자열이나 올바른 `url`이 있는 맵의 목록이 아닌 출처를 보고합니다(adr:modootoday/20261217053059).
+
+```yaml
+---
+title: Install the theme
+summary: Add the gem to your Gemfile, set theme in _config.yml and build; GitHub Pages users set remote_theme instead.
+sources:
+  - {title: GitHub Pages dependency versions, url: "https://pages.github.com/versions/"}
+  - {title: Install the theme, url: /guides/install/}
+  - Jekyll documentation, "Themes", 2026
+---
+```
+
+검색 엔진이 페이지를 보여 주는 데 이 키가 꼭 필요하지는 않으며, Google은 AI 기능에 특별한 마크업이 필요 없다고 말합니다. 생성형 엔진 연구에서는 출처 인용, 인용문, 수치가 AI 답변에서 페이지가 더 잘 보이게 했으므로, 이 키는 그렇게 쓰도록 돕습니다.
 
 ### robots.txt와 AI 크롤러
 

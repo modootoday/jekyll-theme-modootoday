@@ -67,6 +67,7 @@ chart: {data: Dane wykresu}
 widget: {fallback: "Ta interaktywna treść wymaga JavaScriptu."}
 region: {named: "[label], [name]", nth: "[name] [n]"}
 loading: {label: Ładowanie…}
+answer: {summary: "Podsumowanie"}
 pages:
   not_found: "Nie znaleziono strony"
   not_found_text: "Żądana strona nie istnieje lub została przeniesiona."
