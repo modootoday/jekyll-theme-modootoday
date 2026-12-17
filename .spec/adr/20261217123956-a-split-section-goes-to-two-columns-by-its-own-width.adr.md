@@ -19,7 +19,7 @@ A `c: split` section switched to two columns on a 48rem viewport query, so besid
 - The section is a size container; its two columns start once the section itself is 40rem wide.
 - Both columns align to the top (`align-items: start`).
 - `.mt-split-5-7` sets its column variables on the section itself, outside the query: a container never matches its own `@container` rule.
-- A split hero's title is `var(--mt-hero-title-size, clamp(2rem, 1rem + 3cqi, 3rem))`: relative to the section width unless the site sets the `hero-title-size` hook, which wins.
+- A split hero's title is `clamp(2rem, 1rem + 3cqi, <hero-title-size hook>)`: relative to the section width, and never larger than the `hero-title-size` hook, so a site's hook value caps it (the hook keeps one fallback, its default).
 - Fallback: a browser without size containers (`@supports not (container-type: inline-size)`) gets the same two columns from a 48rem viewport, the rule before 1.13.
 
 ## Consequences

@@ -99,6 +99,7 @@ Visual: studio, editorial and terminal starters: filter chips, tags, badges and 
 - A translated page without an h1 shows its translation note at the top of the content, and the narrow-screen sidebar label escapes page titles. (adr:modootoday/20261217133252)
 - The / search shortcut no longer fires while typing in a web component's field, during IME composition, or when another script handled the key.
 - Below 40rem, table stacking counts spanned columns and judges a table in a closed `<details>` once it opens. (adr:modootoday/20261217122705)
+- A split hero's title scales with its section up to the `hero-title-size` hook, so a site's value caps it. (adr:modootoday/20261217123956)
 
 ## [1.12.0] - 2026-12-16
 

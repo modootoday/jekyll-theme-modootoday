@@ -64,12 +64,12 @@ class ChromeRulesTest < Minitest::Test
     assert_includes css("modootoday.css"), ".mt-doc-main>:is(.mt-page-meta,.mt-page-feedback,.mt-pagination){max-width:var(--mt-measure)}"
   end
 
-  # The 5:7 ratio sits on the container, outside its own query; the hook wins over the section-relative title; browsers
+  # The 5:7 ratio sits on the container, outside its own query; the hook caps the section-relative title; browsers
   # without size containers split by the viewport.
   def test_split_ratio_hook_and_fallback
     split = css("modootoday/structure/split.css")
     assert_match(/\}\.mt-split-5-7\{--mt-split-body:5fr;--mt-split-visual:7fr\}@container/, split)
-    assert_includes split, ".mt-hero.mt-c-split h1{font-size:var(--mt-hero-title-size,clamp(2rem,1rem+3cqi,3rem))}".delete(" ")
+    assert_includes split, ".mt-hero.mt-c-split h1{font-size:clamp(2rem,1rem+3cqi,var(--mt-hero-title-size,clamp(2.25rem,1.5rem+3vw,3.5rem)))}".delete(" ")
     assert_match(/@supportsnot\(container-type:inline-size\)\{@media\(min-width:48rem\)\{\.mt-c-split>\.mt-section-in\{/, split)
     assert_match(/\.mt-hero-plain\+\[data-part="?translation"?\]\+\.mt-section/, css("modootoday/marketing/hero.css"))
   end
