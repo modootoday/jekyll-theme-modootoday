@@ -37,6 +37,10 @@ check "docs rules" ruby test/system/docs/rules.rb
 check "docs registries" ruby test/system/docs/registries.rb
 check "changelog lint" ruby test/project/changelog_test.rb
 check "spec ids resolve" ruby test/project/spec_ids_test.rb
+# The other build-free project tests; docs_checks repeats the four docs checks above.
+for t in readme docs_moves docs_index component_names governance i18n_lint layout release_notes version; do
+  check "project test $t" ruby "test/project/${t}_test.rb"
+done
 check "i18n catalogs" ruby script/i18n-build --check
 check "docs index" ruby script/docs-index --check
 check "README commands" ruby script/readme-commands --check

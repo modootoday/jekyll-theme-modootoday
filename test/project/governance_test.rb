@@ -18,6 +18,14 @@ class GovernanceTest < Minitest::Test
     refute_match(%r{/home/|/tmp/|\.spec\.local|[\w.+-]+@[\w-]+\.[a-z]{2,}\b}, read("AGENTS.md"), "public-safe")
   end
 
+  # The pre-push hook runs every build-free test/project file; docs_checks_test.rb repeats the hook's own docs
+  # checks, so only rake test runs it.
+  def test_pre_push_runs_the_build_free_project_tests
+    hook = read("script/hooks/pre-push")
+    names = Dir.glob("test/project/*_test.rb", base: ROOT).map { |f| File.basename(f, "_test.rb") } - %w[docs_checks]
+    names.each { |n| assert_match(/^\s*(?:check "[^"]+" ruby test\/project\/#{n}_test\.rb|for t in [^\n]*\b#{n}\b)/, hook, "pre-push: #{n}") }
+  end
+
   def test_agents_md_commands_exist
     lines = read("AGENTS.md").scan(/^```sh\n(.*?)^```/m).flatten.flat_map(&:lines).map(&:strip).reject(&:empty?)
     refute_empty lines
