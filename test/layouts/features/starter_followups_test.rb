@@ -25,7 +25,9 @@ class StarterFollowupsTest < Minitest::Test
   # S15: tag chips under the byline get a gap; contacts share the form's column.
   def test_post_terms_gap_and_contacts_column
     assert_match(/\.mt-post-header > \[data-part=["']?terms["']?\] ?\{ ?margin-block: 0?\.75rem 0;? ?\}/, css("modootoday-blog.css"))
-    assert_match(/\.mt-mk-contacts ?\{[^}]*max-width: 36rem/, css("modootoday-marketing.css"))
+    mk = css("modootoday-marketing.css")
+    refute_match(/\.mt-mk-contacts ?\{[^}]*max-width/, mk, "without a form the contacts keep the page width")
+    assert_match(/\.mt-mk-contacts--form ?\{ ?max-width: 36rem/, mk)
   end
 
   # L10: grid cards line titles up through subgrid rows, only where subgrid is supported.

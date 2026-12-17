@@ -15,6 +15,7 @@ class MarketingLayoutsTest < Minitest::Test
     "b.md" => "title: B\nlayout: brand\ncolors: [{name: Ink, hex: '#111111'}]\nassets: [{label: Logo, url: /l.svg, format: SVG}]\n",
     "l.md" => "title: L\nlayout: links\ndisplay_name: Ada\nlinks: [{label: GitHub, url: 'https://github.com/ada'}, {label: Blog, url: /blog/}]\n",
     "c.md" => "title: C\nlayout: contact\ncontacts: [{label: Email, value: a@example.com, url: 'mailto:a@example.com'}]\nform: {action: 'https://forms.example.com/x'}\n",
+    "cn.md" => "title: Cn\nlayout: contact\ncontacts: [{label: Email, value: a@example.com}, {label: Jobs, value: j@example.com}]\n",
   }.freeze
 
   def test_build
@@ -32,6 +33,9 @@ class MarketingLayoutsTest < Minitest::Test
       assert_equal ["Person", ["https://github.com/ada"]], [lp["mainEntity"]["@type"], lp["mainEntity"]["sameAs"]]
       assert graph(s, "c.md").any? { |n| n["@type"] == "ContactPage" }
       assert_includes html(s, "c.md"), '<label for="mt-f-email">'
+      # Only contacts above a form take the form's column width.
+      assert_includes html(s, "c.md"), '<dl class="mt-mk-contacts mt-mk-contacts--form">'
+      assert_includes html(s, "cn.md"), '<dl class="mt-mk-contacts">'
       assert_includes html(s, "d.md"), '<div class="mt-table"><table class="mt-mk-table">'
       out, st = check(src, s)
       assert st.success?, out
