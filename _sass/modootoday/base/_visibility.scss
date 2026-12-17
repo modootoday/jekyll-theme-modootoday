@@ -4,8 +4,9 @@
 @if $mt-content-visibility {
   @include mt-layer(base) {
     @media screen {
-      .mt-doc > .mt-section:not([data-c]):not(.mt-bleed):not(.mt-has-decor), .mt-archive-group, .mt-dx-release {
-        content-visibility: auto; contain-intrinsic-size: auto 30rem; overflow-clip-margin: .75rem;
+      // :where() keeps this at zero specificity, so the :has(:target) rule below always wins.
+      :where(.mt-doc > .mt-section:not([data-c]):not(.mt-bleed):not(.mt-has-decor), .mt-archive-group, .mt-dx-release) {
+        content-visibility: auto; contain-intrinsic-size: auto 20rem; overflow-clip-margin: .75rem;
       }
       :is(.mt-doc > .mt-section, .mt-archive-group, .mt-dx-release):has(:target) { content-visibility: visible; }
     }
