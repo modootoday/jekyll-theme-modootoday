@@ -41,7 +41,7 @@ layout: doc
 {%- if _tu or _cu -%}{%- if page.tags.size > 0 or page.categories.size > 0 %}
 <footer class="mt-post-terms">
 {%- if _cu and page.categories.size > 0 %}
-<p><span class="mt-post-terms-label">{{ mt_t_archive_categories }}</span>{% for c in page.categories %}{% include modootoday/blog/category.html name=c %} <a href="{{ _cu }}#categories-{{ c | slugify }}">{{ mt_category_label }}</a>{% endfor %}</p>
+<p><span class="mt-post-terms-label">{{ mt_t_archive_categories }}</span>{% for c in page.categories %}{% include modootoday/blog/category.html name=c %} <a href="{{ _cu }}#categories-{{ c | slugify }}">{{ mt_category_label | escape }}</a>{% endfor %}</p>
 {%- endif -%}
 {%- if _tu and page.tags.size > 0 %}
 <p><span class="mt-post-terms-label">{{ mt_t_archive_tags }}</span>{% for t in page.tags %} <a class="mt-badge mt-badge-tag" data-variant="tag" href="{{ _tu }}#tags-{{ t | slugify }}">{{ t }}</a>{% endfor %}</p>
