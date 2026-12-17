@@ -97,4 +97,23 @@ class DetailLayoutsTest < Minitest::Test
       assert st.success?, out
     end
   end
+
+  COVERS = {
+    "small.md" => "title: Small\nlayout: project\nimage: {path: /s.png, alt: Shot, width: 800, height: 600}\n",
+    "wide.md" => "title: Wide\nlayout: project\nimage: {path: /w.png, alt: Shot, width: 2400, height: 1029}\n",
+    "bare.md" => "title: Bare\nlayout: project\nimage: /b.png\n",
+  }.freeze
+
+  # A cover whose stated width is below 1152 shows at its own size, uncropped; others keep the cropped box.
+  def test_cover_fit
+    Dir.mktmpdir do |d|
+      _, s = build_site(d, COVERS)
+      assert_includes html(s, "small.md"), '<figure class="mt-detail-cover mt-detail-cover--fit"><img src="/s.png" alt="Shot" width="800"'
+      assert_includes html(s, "wide.md"), '<figure class="mt-detail-cover"><img src="/w.png"'
+      assert_includes html(s, "bare.md"), '<figure class="mt-detail-cover"><img src="/b.png"'
+      css = File.read("#{s}/assets/css/modootoday-detail.css")
+      assert_match(/\.mt-detail-cover--fit img\s*\{[^}]*inline-size:\s*auto;[^}]*aspect-ratio:\s*auto/, css)
+      assert_operator css.index(".mt-detail-cover--fit img"), :>, (css =~ /aspect-ratio:\s*21\s*\/\s*9/), "the fit rule follows the 21:9 media rule"
+    end
+  end
 end
