@@ -5,7 +5,8 @@ post in another language pairs only when its slug ends in -<lang>); a slug two p
 pair is linked only when each side picks the other.{%- endcomment -%}
 {%- assign mt_hreflangs = "" | split: "" -%}
 {%- assign _hl_langs = site.modootoday.languages -%}
-{%- if _hl_langs and site.url and site.url != "" -%}
+{%- comment -%}A lang: all page mixes languages: it is no one's alternate, so it prints none (refs included).{%- endcomment -%}
+{%- if _hl_langs and site.url and site.url != "" and page.lang != "all" -%}
 {%- assign _hl_def = site.lang | default: "en" -%}{%- assign _hl_pl = page.lang | default: _hl_def -%}{%- if _hl_pl == "all" -%}{%- assign _hl_pl = site.lang | default: "en" -%}{%- endif -%}
 {%- assign _hl_post = false -%}{%- if page.collection == "posts" -%}{%- assign _hl_post = true -%}{%- endif -%}
 {%- assign _hl_key = page.ref | default: page.translation_key -%}
