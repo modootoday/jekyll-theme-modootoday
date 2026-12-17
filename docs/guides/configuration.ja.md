@@ -314,12 +314,12 @@ front matter のあるすべてのページ、すべての記事、`output: true
 UI の文字列は `_data/i18n/<lang>.yml` に置きます。翻訳ページは原文の隣か `<lang>/` に置きます(後述)。
 
 ```yaml
-language: 한국어
-site_title: 모두의오늘 테마 # ヘッダー、<title>、og:site_name、JSON-LD の名前。ない場合は site.title
-callout: {note: 참고, tip: 팁, important: 중요, warning: 경고, caution: 주의}
-tabs: {label: 설치 방법}
-status: {available: 사용 가능, partial: 일부 구현, planned: 계획}
-skip: 본문으로 건너뛰기
+language: 日本語
+site_title: modoo.today テーマ # ヘッダー、<title>、og:site_name、JSON-LD の名前。ない場合は site.title
+callout: {note: 注記, tip: ヒント, important: 重要, warning: 警告, caution: 注意}
+tabs: {label: インストール方法}
+status: {available: 利用可能, partial: 一部実装, planned: 予定}
+skip: 本文へスキップ
 ```
 
 `lang:` を指定するだけで、テーマが表示する文言（本文へのスキップリンク、ナビゲーション、アラート、ステータスバッジ、目次、前後のページ、コードのコピー、検索、言語メニュー）が 23 言語でローカライズされます。対応言語は en、zh-CN、zh-TW、ja、ko、tr、ru、vi、th、de、es、fr、uk、pl、pt-BR、ar、fa、id、it、el、ml、ur-Latn、ro です。GitHub Pages でも Jekyll 4 でも、何もコピーする必要はありません。テーマにない地域コードは基本の言語を使い（`pt` → pt-BR、`zh` → zh-CN）、それ以外の言語は英語で表示されます。
