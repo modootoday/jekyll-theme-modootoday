@@ -219,11 +219,11 @@ Search engines need none of this to show a page, and Google says its AI features
 
 A `robots.txt` stub at the site root with `layout: robots` writes the file from front matter. `ai:` picks an AI crawler policy:
 
-| `ai:` | Disallows |
+| `ai:` policy | Disallows |
 | --- | --- |
 | `allow-all` (default) | No AI crawler. |
-| `block-training` | The crawlers that gather training data: `GPTBot`, `ClaudeBot`, `Google-Extended`, `Applebot-Extended`, `CCBot`, `meta-externalagent`, `Amazonbot`, `Bytespider`, `AI2Bot`, `Webzio-Extended`. |
-| `block-all-ai` | Those, and also the AI search and answer crawlers and the fetchers a user starts: `OAI-SearchBot`, `ChatGPT-User`, `Claude-SearchBot`, `Claude-User`, `PerplexityBot`, `Perplexity-User`, `meta-externalfetcher`, `Amzn-SearchBot`, `Amzn-User`. |
+| `block-training` (training) | The crawlers that gather training data: `GPTBot`, `ClaudeBot`, `Google-Extended`, `Applebot-Extended`, `CCBot`, `meta-externalagent`, `Amazonbot`, `Bytespider`, `AI2Bot`, `Webzio-Extended`. |
+| `block-all-ai` (all AI) | Those, and also the AI search and answer crawlers and the fetchers a user starts: `OAI-SearchBot`, `ChatGPT-User`, `Claude-SearchBot`, `Claude-User`, `PerplexityBot`, `Perplexity-User`, `meta-externalfetcher`, `Amzn-SearchBot`, `Amzn-User`. |
 
 Fetchers a user starts, such as `ChatGPT-User`, `Perplexity-User`, `meta-externalfetcher` and `Amzn-User`, may not follow robots.txt, by their operators' own account; robots.txt asks and does not enforce. No preset blocks Googlebot or Applebot, so search results are unchanged; blocking an AI search crawler can keep the site out of that service's answers. `disallow:` lists paths no crawler may fetch, `sitemaps:` lists sitemap paths or URLs (by default `/sitemap.xml` when `jekyll-sitemap` is a plugin; `false` for none; a path needs `url:`, and `modootoday-check` warns when the line is left out for want of it), and anything in the body is added at the end (adr:modootoday/20261217005009).
 
