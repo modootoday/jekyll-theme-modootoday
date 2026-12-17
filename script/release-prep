@@ -10,6 +10,7 @@ require "rubygems"
 require_relative "release/changelog"
 require_relative "release/checks"
 require_relative "release/pins"
+require_relative "release/upgrade"
 
 ROOT = Release::Changelog::ROOT
 SHIPS = %w[_layouts/ _includes/ _sass/ assets/ exe/ lib/ i18n/ LICENSE README.md CHANGELOG.md].freeze
@@ -29,6 +30,8 @@ def prepare(version)
   current = Release::Pins.version
   abort "release-prep: #{version} is not newer than #{current}" unless Gem::Version.new(version) > Gem::Version.new(current)
   abort "release-prep: commit or stash your changes first" unless git("status", "--porcelain", "--untracked-files=no").empty?
+  no_row = Release::Upgrade.missing(version)
+  abort "release-prep: no Upgrade table row ends at #{version} in #{no_row.join(", ")}" unless no_row.empty?
 
   log = Release::Changelog.new
   entry = log.render(tag: "v#{version}")
