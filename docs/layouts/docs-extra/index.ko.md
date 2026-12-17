@@ -2,7 +2,7 @@
 lang: ko
 permalink: /ko/layouts/docs-extra/
 translation_of: true
-source_rev: sha256:0b821b7ed354
+source_rev: sha256:03c0c9e287e5
 nav_order: 60
 title: 문서 확장
 description: 레퍼런스, 변경 이력, 로드맵, 용어집, 허브, 강좌, 책 페이지를 공유 선택 스타일시트 하나로 만드는 레이아웃과 각 레이아웃의 front matter를 설명합니다.
@@ -25,6 +25,8 @@ description: 레퍼런스, 변경 이력, 로드맵, 용어집, 허브, 강좌, 
 ## 변경 이력
 
 릴리스마다 변경 사항을 다섯 분류 제목 아래 정해진 순서로 보여 주며, 제목은 페이지 언어로 표시됩니다. 항목은 Markdown입니다. `modootoday-check`는 다른 키를 보고하므로 `fix:` 같은 오타가 조용히 사라지지 않습니다.
+
+kramdown은 항목을 본문과 똑같이 그리므로 그냥 쓴 `--`는 엔 대시가 되고 `---`는 엠 대시가 됩니다(GitHub는 둘 다 그대로 둡니다). 항목에 `--json`이라고 쓴 플래그는 "–json"으로 보입니다. 플래그와 옵션은 `` `--json` ``처럼 코드로 쓰세요. `reference`와 `glossary` 레이아웃의 Markdown 필드도 마찬가지이며, GitHub와 다른 점은 [Markdown 규칙](../../reference/rules.ko.md)에 있습니다.
 
 피드: 변경 이력은 플러그인 없이 릴리스마다 항목 하나인 Atom 피드도 될 수 있습니다. front matter만 담은 두 번째 파일 `changelog.xml`을 만들어 `feed_source:`에 변경 이력 페이지를 적으면, 변경 이력 페이지의 `feed:`가 그 피드를 head와 제목 아래 구독 링크로 연결합니다. `releases_feed: true`는 사이트 저장소의 GitHub 릴리스 피드(`site.github`에서 읽습니다)를 두 번째 링크로 더합니다. `site.github`를 쓸 수 없는 곳에서는 그 URL을 직접 쓰세요.
 
