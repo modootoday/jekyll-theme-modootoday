@@ -1,13 +1,13 @@
 ---
 lang: ja
 permalink: /ja/
-source_rev: sha256:409aa7acbeb8
+source_rev: sha256:cf7f8802f73a
 toc: false
 hero: {visual: showcase}
 title: ホーム
 description: プレーンな Markdown のまま、GitHub・GitHub Pages・AI エージェントのどこでも読みやすいドキュメントを作ります。
 sections:
-  - {c: features, name: why, cols: 3}
+  - {c: features, name: why, cols: 2}
   - {c: tabs, name: quickstart}
   - journey
   - {c: cta, name: start}
@@ -23,6 +23,7 @@ jekyll-theme-modootoday は標準の GitHub Flavored Markdown をすっきりし
 - **標準の Markdown だけ** — アラート、表、リスト、コードブロック。ページに HTML、Liquid、kramdown 独自の記法は入りません。
 - **GitHub Pages で動く** — クラシックな `github-pages` ビルド向けの Liquid だけのテーマで、それ以外では Jekyll 4 に対応します。
 - **エージェントが読みやすい** — すべてのページに原文そのままの Markdown 版と `llms.txt`、`llms-full.txt` があります。
+- **プリセットとスターター** — 5つの[プリセット](guides/customize.ja.md#プリセット)がキー1つでサイトの見た目を変え、13 の[スターターサイト](guides/install.ja.md#スターターサイト)がライブデモ付きのテンプレートリポジトリとして動いています。
 
 ## クイックスタート
 

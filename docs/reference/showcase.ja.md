@@ -1,7 +1,7 @@
 ---
 lang: ja
 permalink: /ja/reference/showcase/
-source_rev: sha256:05c1df2b874c
+source_rev: sha256:704f64596705
 nav_order: 30
 title: スターターのデモのショーケース
 description: スターターのライブデモに、テーマ名とドキュメントへのリンクを載せたバーかピルを表示し、そこからコピーしたサイトには出さない方法を説明します。
@@ -54,5 +54,5 @@ modootoday:
 - **フォーカスの順序**: ショーケースは「テーマのショーケース」という名前の領域で、そのリンクは「本文へスキップ」のすぐ後に来ます。
 - **非表示**はそのタブでの訪問が終わるまで続きます(`sessionStorage`)。`<head>` の小さなスクリプトがページを描く前にこの値を読むため、次のページにはバーもその余白もなく、表示がずれることもありません。JavaScript がないときやストレージが使えないときは、ショーケースはそのまま残ります。
 - **検索エンジン**: ショーケースを有効にすると、すべてのページに `<meta name="robots" content="noindex">` が付きます。デモのサンプルの文章は、スターターから作ったどのサイトも最初に持つ文章だからです。サイトマップにはページが残りますが noindex が優先され、デモのビルドの Lighthouse SEO 監査はページがインデックスから除外されていると報告します。
-- **ラベル**はページの言語に従います。`starter` は `showcase.starters.<name>` のラベルを選び、テーマには `docs`、`blog`、`landing` があります。ほかのスターターでは `_data/i18n/<lang>.yml` にそのキーを追加してください。ない場合、ラベルにはテーマ名だけが表示されます。
+- **ラベル**はページの言語に従います。`starter` は `showcase.starters.<name>` のラベルを選び、テーマには 13 のスターター（`docs`、`blog`、`landing`、`saas`、`help-center`、`portfolio`、`company`、`oss`、`course`、`newsroom`、`conference`、`podcast`、`marketplace`）のラベルがすべてあります。ほかのスターターでは `_data/i18n/<lang>.yml` にそのキーを追加してください。ない場合、ラベルにはテーマ名だけが表示されます。
 - `modootoday-check` は `_config.yml` と `_config.demo.yml` のキーを検査し、`_config.yml` 自体で有効にすると警告し、ショーケースが表示されるビルドでは noindex のタグがないページも警告します。`_config.demo.yml` があっても、それなしでビルドしたサイトには警告しません。

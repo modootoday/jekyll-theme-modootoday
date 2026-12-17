@@ -1,14 +1,14 @@
 ---
 lang: ja
 permalink: /ja/recipes/site-types/
-source_rev: sha256:4cf52508b28d
+source_rev: sha256:a189302ba5d6
 nav_order: 30
 title: サイトの種類
-description: 製品、会社、ドキュメント、個人、コミュニティのサイトをどのレイアウトで作るか、そしてどのサイトにも必要なシステムページを 1 ページにまとめます。
+description: 製品、会社、ドキュメント、ブログとニュース、個人、コミュニティのサイトをどのレイアウトで作るか、そしてどのサイトにも必要なシステムページを 1 ページにまとめます。
 ---
 # サイトの種類
 
-各節では、1種類のサイトを作るレイアウトとその組み合わせ方を説明します。節ごとにリンクしたレイアウトのグループに、すべての front matter のキーとレイアウトごとのライブデモがあります。
+各節では、1種類のサイトを作るレイアウトとその組み合わせ方を説明します。節ごとにリンクしたレイアウトのグループに、すべての front matter のキーとレイアウトごとのライブデモがあります。動くサイトから始めるなら、13 の[スターターサイト](../guides/install.ja.md#スターターサイト)から1つをコピーしてください。どのスターターも下の種類の1つを組み合わせてあり、それぞれにライブデモがあります。
 
 ## 製品サイト
 
@@ -27,6 +27,12 @@ description: 製品、会社、ドキュメント、個人、コミュニティ�
 ドキュメントのホームはセクションごとにカードを 1 枚置いた `hub` にします。`reference` の members は CLI や API から生成し、リリースごとに `changelog` に追記し、共通の言葉は 1つの `glossary` にまとめてガイドから `/glossary/#term` でリンクします。これらのページは `modootoday-docs-extra.css` を読み込み、ガイドのページは基本のシートだけを使います。
 
 レイアウト: `hub`, `reference`, `changelog`, `glossary`。[ドキュメント拡張](../layouts/docs-extra/index.ja.md)にあります。
+
+## ブログやニュースのサイト
+
+ホームを `blog` ページにし、`_posts` に記事を書いて `author:` に `_data/authors.yml` の id を指定し、`archive` ページと `layout: feed` の `feed.xml` を加えて読者が購読できるようにします。ニュースルームはトップページに `news`、記事ごとに `news-article` を使い、ポッドキャストは `episode` ページと `podcast-feed` を加えます。blog、newsroom、podcast のスターターで、それぞれが動く様子を見られます。
+
+レイアウト: `blog`、`post`、`archive`、`author`、`feed`、`news`、`news-article` は[ブログとニュース](../layouts/blog-news/index.ja.md)、`episode` は[詳細ページ](../layouts/detail/index.ja.md)にあります。
 
 ## 個人サイト
 

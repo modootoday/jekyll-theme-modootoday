@@ -15,5 +15,5 @@ Each recipe solves one task on top of the guides.
 - [Generated pages](generated-pages.md) — Give every record of a JSON or YAML data file its own page on classic GitHub Pages, with a filterable list of them all, and publish files byte for byte.
 - [Tell readers about updates](updates.md) — Feeds, GitHub release notifications, an email form and the app's notice tell readers what changed; rebuild the site when a release is published.
 - [Installable site](pwa.md) — Let browsers install the site as an app and keep it readable offline, with a manifest built from the settings you already have and a service worker.
-- [Site types](site-types.md) — Which layouts make a product, company, documentation, personal or community site, and the system pages every site needs.
+- [Site types](site-types.md) — Which layouts make a product, company, documentation, blog or news, personal or community site, and the system pages every site needs.
 <!-- spec:docs-index:end -->
