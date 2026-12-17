@@ -11,7 +11,7 @@ applicationCategory, operatingSystem, softwareVersion, offers. CreativeWork (pro
 {%- unless _sc.hiringOrganization %},"hiringOrganization":{"@id":{{ _ld_root | append: "#publisher" | jsonify }}}{% endunless -%}
 {%- if page.employment and _sc.employmentType == nil -%}{%- assign _ejs = "" | split: "" -%}{%- assign _el = page.employment | join: "|" | split: "|" -%}
 {%- for _e in _el -%}{%- include modootoday/lookup/employment.html value=_e -%}{%- assign _ej = mt_emp_key | default: _e | strip | upcase | replace: "-", "_" | replace: " ", "_" -%}{%- assign _ejs = _ejs | push: _ej -%}{%- endfor -%}
-,"employmentType":{% if _ejs.size > 1 %}{{ _ejs | jsonify }}{% else %}{{ _ejs[0] | jsonify }}{% endif %}{% endif -%}
+{% if _ejs.size > 0 %},"employmentType":{% if _ejs.size > 1 %}{{ _ejs | jsonify }}{% else %}{{ _ejs[0] | jsonify }}{% endif %}{% endif %}{% endif -%}
 {%- if page.deadline and _sc.validThrough == nil %},"validThrough":"{% include modootoday/detail/iso.html value=page.deadline %}"{% endif -%}
 {%- if page.remote -%}
 {%- unless _sc.jobLocationType %},"jobLocationType":"TELECOMMUTE"{% endunless -%}
