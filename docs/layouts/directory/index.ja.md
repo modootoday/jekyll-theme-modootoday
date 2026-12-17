@@ -1,7 +1,7 @@
 ---
 lang: ja
 permalink: /ja/layouts/directory/
-source_rev: sha256:cea5b17dd5a6
+source_rev: sha256:471e5ce27565
 nav_order: 20
 title: ディレクトリレイアウト
 description: プロジェクト、メンバー、求人、イベント、スポンサー、連携をカード一覧で表示し、JavaScript なしで動く絞り込みで読者が見たいカードだけを選べるようにします。
@@ -49,7 +49,7 @@ items:
 
 - `team`: `role`、`group`
 - `jobs`: `department`、`location`、`type`
-- `events`: `date`(必須、`YYYY-MM-DD HH:MM`)、`end`、`location`、オンラインなら `online: true`(このとき `url` が開催場所)
+- `events`: `date`(必須、`YYYY-MM-DD HH:MM`)、`end`、`location`、オンラインなら `online: true`(このとき `url` が開催場所)。時刻のある `date` は、場所の前に開始と終了の時刻(`HH:MM`、書いたまま)を表示します。構造化データのタイムゾーンを決めるには `+0900` のようなオフセットを付けます
 - `sponsors`: `tier`
 - `integrations`: `category`
 - `portfolio`: `tags`(リスト)
