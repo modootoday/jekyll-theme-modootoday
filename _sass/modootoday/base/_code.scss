@@ -1,7 +1,7 @@
 @include mt-layer(base) {
   code, pre, kbd { font-family: mt(font-mono); }
-  // Inline, so "(" stays with the code after it and a long span flows on as text; a span that wraps keeps its border,
-  // padding and radius on each line (clone), and breaks inside a token only when the token is longer than the line.
+  // Inline, so "(" stays with the code after it and a span wraps like text: at spaces and after hyphens (accepted, L23),
+  // and anywhere in a token longer than the line. A wrapped span keeps its border, padding and radius on each line.
   :not(pre) > code { font-size: .875em; background: mt(accent); border: 1px solid mt(border); padding: 0 .25rem; border-radius: var(--mt-p-radius-sm);
     overflow-wrap: anywhere; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
   pre { font-size: mt-size(sm); line-height: 1.5rem; background: mt(code-background); color: mt(code-foreground); border: 1px solid mt(border); border-radius: mt-hook(code-radius);
