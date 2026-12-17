@@ -1,5 +1,35 @@
-{%- comment -%}Sets mt_rec_url to include.url when it is a site path or an http(s) URL, else nil: record data can come from anywhere,
-so a field never becomes a link with another scheme.{%- endcomment -%}
-{%- assign mt_rec_url = nil -%}{%- assign _ru = include.url | strip -%}
-{%- assign _ru1 = _ru | slice: 0, 1 -%}{%- assign _ru7 = _ru | slice: 0, 7 | downcase -%}{%- assign _ru8 = _ru | slice: 0, 8 | downcase -%}
-{%- if _ru1 == "/" or _ru7 == "http://" or _ru8 == "https://" -%}{%- assign mt_rec_url = _ru -%}{%- endif -%}
+{%- comment -%}Sets mt_rec_url to the href for include.url, else nil: record data can come from anywhere, so only a site path ("/" then
+not "/" or "\", through relative_url) or an http(s) URL (as written) becomes a link. Whitespace, control characters, ' " < > \ ^ ` { | },
+a "%" without two hex digits and brackets other than around an IPv6 host are refused, so no value breaks the build or the markup.{%- endcomment -%}
+{%- assign mt_rec_url = nil -%}{%- assign _ru = include.url | strip -%}{%- assign _rok = false -%}{%- assign _rsite = false -%}
+{%- assign _rhex = "0123456789abcdefABCDEF" -%}{%- assign _rhost = "" -%}{%- assign _rpath = "" -%}
+{%- assign _ru1 = _ru | slice: 0, 1 -%}{%- assign _ru2 = _ru | slice: 1, 1 -%}
+{%- assign _ru7 = _ru | slice: 0, 7 | downcase -%}{%- assign _ru8 = _ru | slice: 0, 8 | downcase -%}
+{%- if _ru1 == "/" and _ru2 != "/" and _ru2 != "\" -%}{%- assign _rok = true -%}{%- assign _rsite = true -%}{%- assign _rpath = _ru -%}
+{%- elsif _ru7 == "http://" or _ru8 == "https://" -%}
+{%- assign _rrest = _ru | split: "://" | shift | join: "://" -%}
+{%- assign _rhost = _rrest | split: "/" | first | split: "?" | first | split: "#" | first -%}{%- assign _rpath = _rrest | remove_first: _rhost -%}
+{%- if _rhost != "" and _rhost != nil -%}{%- assign _rok = true -%}{%- endif -%}
+{%- if _rhost contains "[" or _rhost contains "]" -%}
+{%- assign _rb = _rhost | slice: 0, 1 -%}{%- assign _rn = _rhost | split: "[" | size -%}{%- assign _rm = _rhost | split: "]" | size -%}
+{%- assign _rv6 = _rhost | remove_first: "[" | split: "]" | first -%}{%- assign _rport = _rhost | split: "]" | last -%}
+{%- if _rb != "[" or _rn > 2 or _rm > 2 or _rv6 == "" or _rv6 == nil -%}{%- assign _rok = false -%}{%- endif -%}
+{%- unless _rv6 contains ":" -%}{%- assign _rok = false -%}{%- endunless -%}
+{%- assign _rv6c = _rv6 | split: "" -%}
+{%- for _c in _rv6c -%}{%- unless _c == ":" or _c == "." or _rhex contains _c -%}{%- assign _rok = false -%}{%- endunless -%}{%- endfor -%}
+{%- assign _rendb = _rhost | slice: -1, 1 -%}{%- assign _rp1 = _rport | slice: 0, 1 -%}
+{%- if _rendb != "]" and _rp1 != ":" -%}{%- assign _rok = false -%}{%- endif -%}
+{%- assign _rhost = _rport -%}{%- if _rendb == "]" -%}{%- assign _rhost = "" -%}{%- endif -%}
+{%- endif -%}
+{%- endif -%}
+{%- if _rok -%}
+{%- assign _rcheck = _rhost | append: _rpath -%}{%- assign _rlast = _rcheck | slice: -1, 1 -%}
+{%- if _rpath contains "[" or _rpath contains "]" or _rcheck contains "'" or _rlast == "%" -%}{%- assign _rok = false -%}{%- endif -%}
+{%- assign _rcs = _rcheck | split: "" -%}
+{%- for _c in _rcs -%}{%- if _c != "%" -%}{%- assign _re = _c | uri_escape -%}{%- assign _re1 = _re | slice: 0, 1 -%}
+{%- if _re1 == "%" and _re.size == 3 -%}{%- assign _rok = false -%}{%- break -%}{%- endif -%}{%- endif -%}{%- endfor -%}
+{%- assign _rpct = _rcheck | split: "%" -%}
+{%- for _s in _rpct offset: 1 -%}{%- assign _rh1 = _s | slice: 0, 1 -%}{%- assign _rh2 = _s | slice: 1, 1 -%}
+{%- if _s.size < 2 -%}{%- assign _rok = false -%}{%- else -%}{%- unless _rhex contains _rh1 and _rhex contains _rh2 -%}{%- assign _rok = false -%}{%- endunless -%}{%- endif -%}{%- endfor -%}
+{%- endif -%}
+{%- if _rok -%}{%- if _rsite -%}{%- assign mt_rec_url = _ru | relative_url -%}{%- else -%}{%- assign mt_rec_url = _ru -%}{%- endif -%}{%- endif -%}

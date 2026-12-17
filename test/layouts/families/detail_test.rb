@@ -124,6 +124,9 @@ class DetailLayoutsTest < Minitest::Test
       data[0]["source"] = "https://example.com/lantern"
       data[1].merge!("cta" => { "label" => "Install", "url" => "/install/" }, "category_url" => "/plugins/", "source" => "https://example.com/x")
       data[2]["source"] = "javascript:alert(1)"
+      # Malformed http(s) URLs used to reach relative_url and stop the build; a protocol-relative one is not a site path.
+      data[3].merge!("source" => "https://exa mple.com", "category_url" => "http://[bad")
+      data[4].merge!("cta" => { "label" => "Go", "url" => "//evil.example/x" }, "source" => "https://ok.example/a?b=1\" onmouseover=x")
       _, s = build_site(d, {}, files: { "_data/plugins.json" => JSON.generate(data) })
       lantern, ledger, compass = %w[lantern ledger compass].map { |n| html(s, "plugins/#{n}.md") }
       assert_includes lantern, '<p class="mt-detail-cta"><a class="mt-detail-btn" href="https://example.com/lantern">Source<span class="mt-sr-only">: Lantern</span></a></p>'
@@ -132,6 +135,10 @@ class DetailLayoutsTest < Minitest::Test
       assert_includes ledger, '<div><dt>Category</dt><dd><a href="/plugins/">Publishing</a></dd></div>'
       refute_includes compass, "mt-detail-cta"
       refute_includes compass, "javascript:"
+      stamp, relay = %w[stamp relay].map { |n| html(s, "plugins/#{n}.md") }
+      [stamp, relay].each { |h| refute_includes h, "mt-detail-cta" }
+      refute_includes stamp, "[bad"
+      refute_includes relay, "evil.example"
       assert_match(%r{<nav class="mt-breadcrumb" aria-label="Breadcrumb"><ol>\s*<li><a href="/">.*<a href="/plugins/">Plugins</a>.*<span aria-current="page">Lantern</span>}m, lantern)
       assert_operator lantern.index("mt-breadcrumb"), :<, lantern.index("mt-detail-head")
     end

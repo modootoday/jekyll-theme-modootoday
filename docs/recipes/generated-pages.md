@@ -41,7 +41,7 @@ modootoday:
 | `body` | none | a Markdown field converted into the page body |
 | `lang` | none | the page language, when the folder does not set it already |
 
-A record can carry its own links. A fact becomes a link when the record has a field of the same name ending in `_url`, such as `publisher_url` next to `publisher`. The call to action after the body is the record's `cta: {label, url}`, or else its `source:` URL, labelled Source; a page's own `cta:` comes first. These URLs must be a site path or start with `http://` or `https://`; any other value is left out, because data can come from anywhere.
+A record can carry its own links. A fact becomes a link when the record has a field of the same name ending in `_url`, such as `publisher_url` next to `publisher`. The call to action after the body is the record's `cta: {label, url}`, or else its `source:` URL, labelled Source; a page's own `cta:` comes first. These URLs must be a site path (starting with one `/`) or start with `http://` or `https://`, with no spaces, quotes or angle brackets; any other value is left out, because data can come from anywhere.
 
 ## Write the pages
 
