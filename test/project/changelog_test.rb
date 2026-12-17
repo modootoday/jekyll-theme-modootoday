@@ -5,6 +5,7 @@ require "minitest/autorun"
 require "date"
 require "open3"
 require_relative "../../script/release/changelog"
+require_relative "../../script/release/overrides"
 
 class ChangelogTest < Minitest::Test
   ROOT = File.expand_path("../..", __dir__)
@@ -113,4 +114,50 @@ class ChangelogTest < Minitest::Test
     assert_equal %w[Unreleased 2.0.0], got.keys
     assert_equal "## [2.0.0] - 2026-01-02\n\n### Fixed\n\n- a\n\n", got["2.0.0"]
   end
+
+  # .changelog-overrides.yml (adr:modootoday/20261217151339): every key resolves to a commit, every entry says why.
+  SHA = "a" * 40
+  def overrides(map, known: [SHA]) = Release::Overrides.new(map, resolve: ->(k) { known.find { |s| s.start_with?(k) } })
+
+  def commit(raw, group: "<!-- 4 -->Fixed")
+    foot = raw.scan(/^([\w-]+): (.*)$/).map { |t, v| { "token" => t, "separator" => ":", "value" => v, "breaking" => false } }
+    [{ "commits" => [{ "id" => SHA, "group" => group, "raw_message" => raw, "footers" => foot }] }]
+  end
+
+  def test_overrides_reject_typos_and_entries_without_a_reason
+    { { "abcdef1" => { "why" => "x", "line" => "none" } } => "no such commit",
+      { "zz12345" => { "why" => "x", "line" => "none" } } => "not a commit sha",
+      { "aaaaaaa" => { "line" => "none" } } => "why:",
+      { "aaaaaaa" => { "why" => "x" } } => "line:",
+      { "aaaaaaa" => { "why" => "x", "line" => "none", "note" => "y" } } => "unknown key note" }.each do |map, msg|
+      e = assert_raises(Release::Error) { overrides(map) }
+      assert_includes e.message, msg
+    end
+  end
+
+  def test_override_none_drops_the_line_and_its_visual
+    raw = "fix(x): y\n\nBody.\n\nChangelog: Old line.\nVisual: old look,\n  still old.\nCo-Authored-By: A"
+    c = overrides({ "aaaaaaa" => { "why" => "fixes a change of this release", "line" => "none" } }).apply(commit(raw))[0]["commits"][0]
+    assert_equal "<!-- 9 -->Unlisted", c["group"]
+    refute_includes c["raw_message"], "Visual:"
+    refute_includes c["raw_message"], "still old"
+    assert_includes c["raw_message"], "Changelog: Old line."
+  end
+
+  def test_override_line_refs_and_visual_replace_the_footers
+    raw = "feat(x): y\n\nChangelog: Old.\nRefs: adr:a/1\nVisual: old\nCo-Authored-By: A"
+    e = { "why" => "w", "line" => "New line.", "refs" => ["adr:a/2", "adr:a/3"], "visual" => "new look" }
+    c = overrides({ SHA => e }).apply(commit(raw))[0]["commits"][0]
+    assert_equal "feat(x): y\n\nChangelog: New line.\nRefs: adr:a/2\nRefs: adr:a/3\nVisual: new look\nCo-Authored-By: A", c["raw_message"]
+    assert_equal [["Changelog", "New line."], ["Refs", "adr:a/2"], ["Refs", "adr:a/3"], ["Visual", "new look"]],
+                 c["footers"].reject { |f| f["token"] == "Co-Authored-By" }.map { |f| [f["token"], f["value"]] }
+    assert_equal "<!-- 4 -->Fixed", c["group"]
+  end
+
+  def test_committed_overrides_name_commits_of_this_clone
+    Release::Overrides.load.entries.each_value { |e| refute_empty e["why"].strip }
+  rescue Release::Error => e
+    flunk e.message
+  end
 end
+
