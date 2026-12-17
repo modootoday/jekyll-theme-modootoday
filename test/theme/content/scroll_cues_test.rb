@@ -31,7 +31,7 @@ class ScrollCuesTest < Minitest::Test
   def test_figures_shade_and_illustrations_scale
     fig = css("modootoday/media/figure.css")
     assert_match(/\.mt-figure-scroll\{[^}]*no-repeatlocal/, fig)
-    assert_includes fig, ".mt-figure-svg:not(.mt-diagram)img{min-width:0}"
+    assert_includes fig, ".mt-figure-fluidimg{min-width:0}"
   end
 
   def test_toc_sidebar_and_tab_strip_shade

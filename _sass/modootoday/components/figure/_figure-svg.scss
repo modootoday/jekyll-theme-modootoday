@@ -9,8 +9,9 @@
   // Static math: a math font's ink can pass the <math> box, which the region would clip and scroll by a few pixels.
   .mt-math > .mt-figure-scroll { padding-block: .5em; }
   .mt-figure-svg img { width: 100%; max-width: none; min-width: var(--mt-figure-min-width); height: auto; }
-  // An illustration (an SVG image in the body, not a diagrams: entry with its min_width) scales to the column.
-  .mt-figure-svg:not(.mt-diagram) img { min-width: 0; }
+  // An illustration (an SVG image in the body, not a diagrams: entry with its min_width) scales to the column; its own
+  // class keeps the diagram component's name out of this sheet, so dropping that component drops every rule naming it.
+  .mt-figure-fluid img { min-width: 0; }
   @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .mt-figure-svg img:not(.mt-no-filter):not([src$="#light"]) { filter: var(--mt-diagram-filter-dark); } }
   [data-theme="dark"] .mt-figure-svg img:not(.mt-no-filter):not([src$="#light"]) { filter: var(--mt-diagram-filter-dark); }
   :is([data-theme="dark"], :root) .mt-figure-svg img:is(.mt-no-filter, [src$="#light"]) { filter: none; }
