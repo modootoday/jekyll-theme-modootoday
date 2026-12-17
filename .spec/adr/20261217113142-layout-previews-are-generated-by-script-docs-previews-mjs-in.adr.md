@@ -37,5 +37,5 @@ rel:
 ## Consequences
 
 - The preview follows the toggle in all three states. Without scripts both files are fetched, and without the docs CSS both images show one after the other.
-- A run needs the submodules, the Jekyll 4 bundle and Playwright's Chromium, and builds every starter it shoots. WebP from another Chromium version differs in bytes, so a re-run rewrites every file. The 64 files take about 0.85 MB, from about 6.5 kB to about 24.5 kB each.
+- A run needs the submodules, the Jekyll 4 bundle and Playwright's Chromium, and builds every starter it shoots. WebP from another Chromium version differs in bytes, so a re-run rewrites every file. The 64 files take about 0.85 MB, from about 6.5 kB to about 26 kB each.
 - The top 900 CSS pixels end where the page continues. A preview shows the top of the live page, and the "Live demo" link shows the rest.
