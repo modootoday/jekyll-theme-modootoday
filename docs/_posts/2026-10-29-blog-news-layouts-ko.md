@@ -4,12 +4,12 @@ image: {path: /assets/images/news/city.webp, alt: "불 켜진 창문이 보이�
 lang: ko
 permalink: /ko/releases/2026/10/29/blog-news-layouts/
 layout: news-article
-author: modootoday
-categories: [releases]
-tags: [release, blog, news]
+author: modootoday-ko
+categories: [릴리스]
+tags: [릴리스, 블로그, 뉴스]
 deck: "새 레이아웃 다섯 개로 플러그인 없이 문서 사이트를 블로그나 뉴스 사이트로 만들 수 있습니다."
 breaking: true
-description: "layout: blog, news, news-article, author, feed."
+description: "blog, news, news-article, author, feed 레이아웃이 새로 생겼습니다."
 ---
 # 블로그와 뉴스 레이아웃 추가
 

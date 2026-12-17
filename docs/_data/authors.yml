@@ -1,2 +1,5 @@
 # Byline data for posts: author: <id> or authors: [ids]. page: links the byline to an author page.
+# Korean and Japanese posts name the -ko and -ja entry, so the byline and author page read in their language.
 modootoday: {name: modoo.today theme team, url: "https://github.com/modootoday", page: /authors/modootoday/, bio: "The team behind jekyll-theme-modootoday."}
+modootoday-ko: {name: 모두의오늘 테마 팀, url: "https://github.com/modootoday", page: /ko/authors/modootoday/, bio: "jekyll-theme-modootoday를 만드는 팀입니다."}
+modootoday-ja: {name: modoo.today テーマ チーム, url: "https://github.com/modootoday", page: /ja/authors/modootoday/, bio: "jekyll-theme-modootoday を作っているチームです。"}

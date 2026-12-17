@@ -4,7 +4,6 @@ lang: ko
 permalink: /ko/authors/modootoday/
 source_rev: sha256:68eb2e41524b
 layout: author
-author: modootoday
-posts_lang: all
-feed: /authors/modootoday.xml
+author: modootoday-ko
+feed: /ko/feed.xml
 ---
