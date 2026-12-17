@@ -1,7 +1,7 @@
 ---
 lang: ja
 permalink: /ja/guides/upgrade/
-source_rev: sha256:8b78fc5f0e6a
+source_rev: sha256:63c1791cf0ea
 nav_order: 30
 title: 移行とアップグレード
 description: 別の Jekyll テーマからサイトを移す方法、既存のプロジェクトにテーマを導入する方法、バージョン間でアップグレードするときに変える点を順に説明します。
@@ -54,18 +54,18 @@ Markdown 版はスタブファイル、プラグイン、ソースモードの�
 | 移行元 | 移行先 | やること |
 |---|---|---|
 | 1.0.0 より前のリポジトリからのビルド | 1.0 | `~> 1.0` または `@v1.0.0` に固定する。 |
-| 1.0 または 1.1 | 1.2 | `~> 1.2` に固定する(`remote_theme` では最新の `v1.2.x` タグ)。 |
-| 1.2 | 1.3 | `~> 1.3` に固定する(`remote_theme` では `@v1.3.0`)。 |
-| 1.3 | 1.4 | `~> 1.4` に固定する(`remote_theme` では `@v1.4.1`)。 |
-| 1.4 | 1.5 | `~> 1.5` に固定する(`remote_theme` では `@v1.5.0`)。 |
-| 1.5 | 1.6 | `~> 1.6` に固定する(`remote_theme` では `@v1.6.0`)。 |
-| 1.6 | 1.7 | `~> 1.7` に固定する(`remote_theme` では `@v1.7.0`)。 |
-| 1.7 | 1.8 | `~> 1.8` に固定する(`remote_theme` では `@v1.8.2`)。 |
-| 1.8 | 1.9 | `~> 1.9` に固定する(`remote_theme` では `@v1.9.0`)。 |
-| 1.9 | 1.10 | `~> 1.10` に固定する(`remote_theme` では `@v1.10.0`)。 |
-| 1.10 | 1.11 | `~> 1.11` に固定する(`remote_theme` では `@v1.11.0`)。 |
-| 1.11 | 1.12 | `~> 1.12` に固定する(`remote_theme` では `@v1.12.0`)。 |
-| 1.12 | 1.13 | リリース後に `~> 1.13` に固定する(`remote_theme` では `@v1.13.0`)。`--mt-hero-title-size` でマーケティングページのタイトルの大きさを決めていたサイトは、代わりに自分のスタイルシートで `.mt-mk-head h1` を指定する。 |
+| 1.0 または 1.1 | 1.2 | `~> 1.2` に固定する（`remote_theme` では最新の `v1.2.x` タグ）。 |
+| 1.2 | 1.3 | `~> 1.3` に固定する（`remote_theme` では `@v1.3.0`）。 |
+| 1.3 | 1.4 | `~> 1.4` に固定する（`remote_theme` では `@v1.4.1`）。 |
+| 1.4 | 1.5 | `~> 1.5` に固定する（`remote_theme` では `@v1.5.0`）。 |
+| 1.5 | 1.6 | `~> 1.6` に固定する（`remote_theme` では `@v1.6.0`）。 |
+| 1.6 | 1.7 | `~> 1.7` に固定する（`remote_theme` では `@v1.7.1`）。 |
+| 1.7 | 1.8 | `~> 1.8` に固定する（`remote_theme` では `@v1.8.2`）。 |
+| 1.8 | 1.9 | `~> 1.9` に固定する（`remote_theme` では `@v1.9.0`）。 |
+| 1.9 | 1.10 | `~> 1.10` に固定する（`remote_theme` では `@v1.10.0`）。 |
+| 1.10 | 1.11 | `~> 1.11` に固定する（`remote_theme` では `@v1.11.0`）。 |
+| 1.11 | 1.12 | `~> 1.12` に固定する（`remote_theme` では `@v1.12.0`）。 |
+| 1.12 | 1.13 | リリース後に `~> 1.13` に固定する（`remote_theme` では `@v1.13.0`）。`--mt-hero-title-size` でマーケティングページのタイトルの大きさを決めていたサイトは、代わりに自分のスタイルシートで `.mt-mk-head h1` を指定する。 |
 
 どのアップグレードでもページの修正は不要です。各バージョンで加わったもの:
 
@@ -77,7 +77,7 @@ Markdown 版はスタブファイル、プラグイン、ソースモードの�
 - 1.7: イベントの `tickets:` に `{url, price, currency}` のマップも書けるようになり、販売情報に価格が、情報リストに料金の行が入ります([詳細ページ](../layouts/detail/index.ja.md#イベント)を参照)。`schema.offers` なしで `tickets:` に URL だけを書くと、`modootoday-check` がマップの形を示す警告を出します。URL だけのページも以前と同じくビルドされます。`modootoday.pwa`（既定はオフ）でサイトをインストールできるようになります。`enabled: true` と `modootoday-stubs . --pwa --write` で、サイトのタイトル、`theme_color`、ブランドのマークまたは独自のアイコンから作るウェブアプリマニフェストをリンクします([インストールできるサイト](../recipes/pwa.ja.md)を参照)。`enabled: true` ではサービスワーカーがテーマのファイルと訪れたページを保存してオフラインで読めるようにし(スタブ作成ツールが `sw.js` とオフラインページも書き出します)、`enabled: kill` は訪問者の端末からワーカーを取り除きます。テーマのファイルが変わるデプロイでは読者に再読み込みのボタンがある通知を表示し、ページだけが変わったデプロイは通知なしで反映されます。このキーがないサイトは同じ HTML でビルドされ、gem には `assets/modootoday/` の下にアイコンのファイルが 3つ加わります。
   - 1.7 で自分で有効にする機能はほかにもあります([設定](configuration.ja.md)のキー)。インストールしたアプリ向けの `c: install` セクションと `pwa.shortcuts`、`pwa.screenshots`、各 `##` と `###` の見出しの末尾に自身へのリンクを付ける `modootoday.heading_anchors: true`、`diagrams:` の項目の `min_width` と翻訳ページ独自の図の組([数式と図](../recipes/figures/math-diagrams.ja.md#静的な-mermaid-の図)を参照)、`modootoday-check --links`、フィードのためのブログ、著者、アーカイブ、ドキュメント拡張のページの front matter `feed:` と `author:`、`feed_source:`、`releases_feed:`([著者とフィード](../layouts/blog-news/index.ja.md#著者とフィード)を参照)、`edit_url: auto` と `build_link: true`、フィードバックのリンクの行である `modootoday.feedback`、`modootoday.banner: {release: latest}`、`modootoday.print: true` です。設定するまでは何も変わらず、フィードバックの行と見出しのアンカーも有効にしたときだけ表示されます。
   - 次の変更は、新しい設定なしで既存のサイトの出力を変えます。`modootoday.feed: true` のサイトでは、`category` も `tag` もないブログ一覧の紹介文の下にフィードの購読リンクが出ます(front matter の `feed: false` で外せます)。`image:` がなくヒーロー画像かポスターがあるページは、`og_image` より先にその画像を `og:image` に使い、わかる場合は `og:image:alt` と画像のサイズも加えます。目次の一覧は読んでいるセクションを示し、一覧があるページで小さなスクリプトを読み込みます。サイドバーがある文書ページには body のクラス `mt-body-sidebar` が付きます。`_layouts/default.html` を上書きしたサイトは広い文書の枠をそのまま保ち、このクラスを出力すれば最初の描画も同じになります。
-- 1.8: `llms.txt` のための `modootoday.llms`（`group_by: nav` と `optional:` のリンク）。任意です。設定がなくても、`llms.txt` は Markdown 版があるときだけその版にリンクし（なければページの URL）、`/search.json` はエラー、リダイレクト、Markdown 版、llms、フィードのページを除き、`llms-full.txt` は見出しで始まってページごとに出典を示します。1.8.1: `/search/?q=` のリンクで検索ページに結果が入り、行の多い横向きのチャートはすべての行名が見えるよう高くなります。
+- 1.8: `llms.txt` のための `modootoday.llms`（`group_by: nav` と `optional:` のリンク）。任意です。設定がなくても、`llms.txt` は Markdown 版があるときだけその版にリンクし（なければページの URL）、`/search.json` はエラー、リダイレクト、Markdown 版、llms、フィードのページを除き、`llms-full.txt` は見出しで始まってページごとに出典を示します。`modootoday-check --twins` は `llms.txt` の同じサイトへのリンクがすべて開けるかを確かめます。1.8.1: `/search/?q=` のリンクで検索ページに結果が入り、行の多い横向きのチャートはすべての行名が見えるよう高くなります。
 - 1.9 と 1.10: 新しいキーはありません。saas と help-center のスターター（1.9）と最後の8つ（1.10）が、ライブデモのあるテンプレートリポジトリになりました（[スターターサイト](install.ja.md#スターターサイト)を参照）。既存のサイトにはレイアウトの修正だけが入ります。
 - 1.11: 任意の `modootoday.color`（3つの色の入力、[ブランドトークン](../recipes/brand-tokens.ja.md#三つの色の入力)を参照）、`modootoday.preset`（5つの見た目、[プリセット](customize.ja.md#プリセット)を参照）、`modootoday.embed_consent`、`c: details` と `c: faq` の `exclusive: true`。フォーカスリングは `--mt-focus-color`、`--mt-focus-width`、`--mt-focus-offset` で決まる1本の輪郭線です。
   - 次の変更は、新しい設定なしで既存のサイトの出力を変えます。対応するブラウザーでは、ページがドキュメント間のビュー遷移でクロスフェードします（動きを減らす設定の読者には行わず、`modootoday.view_transitions: false` で止めます）。すべてのサイトが読者のコントラストを上げる設定に従ってより強い配色になり、そのときフォーカスリングは 3px に広がります。ブラウザーが自動の高さへアニメーションできる場合、詳細と FAQ のパネルがなめらかに開きます。

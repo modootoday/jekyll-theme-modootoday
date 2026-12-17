@@ -1,7 +1,7 @@
 ---
 lang: ko
 permalink: /ko/guides/upgrade/
-source_rev: sha256:8b78fc5f0e6a
+source_rev: sha256:63c1791cf0ea
 nav_order: 30
 title: 마이그레이션과 업그레이드
 description: 다른 Jekyll 테마에서 사이트를 옮기는 방법, 기존 프로젝트에 테마를 도입하는 방법, 버전 사이에서 업그레이드할 때 바꿀 점을 단계별로 설명합니다.
@@ -59,7 +59,7 @@ Markdown 버전은 스텁 파일, 플러그인, 소스 모드 중 하나로 만�
 | 1.3 | 1.4 | `~> 1.4`로 고정합니다(`remote_theme`은 `@v1.4.1`). |
 | 1.4 | 1.5 | `~> 1.5`로 고정합니다(`remote_theme`은 `@v1.5.0`). |
 | 1.5 | 1.6 | `~> 1.6`으로 고정합니다(`remote_theme`은 `@v1.6.0`). |
-| 1.6 | 1.7 | `~> 1.7`로 고정합니다(`remote_theme`은 `@v1.7.0`). |
+| 1.6 | 1.7 | `~> 1.7`로 고정합니다(`remote_theme`은 `@v1.7.1`). |
 | 1.7 | 1.8 | `~> 1.8`로 고정합니다(`remote_theme`은 `@v1.8.2`). |
 | 1.8 | 1.9 | `~> 1.9`로 고정합니다(`remote_theme`은 `@v1.9.0`). |
 | 1.9 | 1.10 | `~> 1.10`으로 고정합니다(`remote_theme`은 `@v1.10.0`). |
@@ -77,7 +77,7 @@ Markdown 버전은 스텁 파일, 플러그인, 소스 모드 중 하나로 만�
 - 1.7: 행사의 `tickets:`에 `{url, price, currency}` 맵도 쓸 수 있어 판매 정보에 가격이 들어가고 정보 목록에 가격 행이 생깁니다([상세 페이지](../layouts/detail/index.ko.md#행사) 참고). `schema.offers` 없이 `tickets:`에 URL만 적으면 `modootoday-check`가 맵 형식을 알려 주는 경고를 냅니다. URL만 적은 페이지도 이전과 똑같이 빌드됩니다. `modootoday.pwa`(기본값 꺼짐)로 사이트를 설치할 수 있습니다. `enabled: true`와 `modootoday-stubs . --pwa --write`로 사이트 제목, `theme_color`, 브랜드 마크나 직접 지정한 아이콘으로 만든 웹 앱 매니페스트를 연결합니다([설치할 수 있는 사이트](../recipes/pwa.ko.md) 참고). `enabled: true`면 서비스 워커가 테마 파일과 방문한 페이지를 보관해 오프라인에서 읽을 수 있고(스텁 작성기가 `sw.js`와 오프라인 페이지도 씁니다), `enabled: kill`은 방문자 기기에서 워커를 제거합니다. 테마 파일이 바뀌는 배포는 독자에게 새로고침 버튼이 있는 알림을 띄우고, 페이지만 바뀐 배포는 알림 없이 적용됩니다. 이 키가 없는 사이트는 같은 HTML로 빌드되며, gem에는 `assets/modootoday/` 아래 아이콘 파일 세 개가 더해집니다.
   - 1.7에서 직접 켜는 기능은 이 밖에도 있습니다([설정](configuration.ko.md)의 키). 설치한 앱을 위한 `c: install` 섹션과 `pwa.shortcuts`, `pwa.screenshots`, 각 `##`·`###` 제목 끝에 자기 링크를 다는 `modootoday.heading_anchors: true`, `diagrams:` 항목의 `min_width`와 번역 페이지 자신의 다이어그램 쌍([수식과 다이어그램](../recipes/figures/math-diagrams.ko.md#정적-다이어그램) 참고), `modootoday-check --links`, 피드를 위한 블로그·작성자·아카이브·문서 확장 페이지의 front matter `feed:`와 `author:`, `feed_source:`, `releases_feed:`([작성자와 피드](../layouts/blog-news/index.ko.md#작성자와-피드) 참고), `edit_url: auto`와 `build_link: true`, 피드백 링크 줄인 `modootoday.feedback`, `modootoday.banner: {release: latest}`, `modootoday.print: true`입니다. 설정하기 전에는 아무것도 바뀌지 않으며, 피드백 줄과 제목 앵커도 켰을 때만 나타납니다.
   - 다음은 새 설정 없이도 기존 사이트의 출력을 바꿉니다. `modootoday.feed: true`인 사이트에서는 `category`나 `tag`가 없는 블로그 목록의 소개 아래에 피드 구독 링크가 생깁니다(front matter `feed: false`로 뺄 수 있습니다). `image:` 없이 히어로 이미지나 포스터가 있는 페이지는 이제 `og_image`보다 그 그림을 `og:image`로 쓰고, 알 수 있으면 `og:image:alt`와 이미지 크기도 더합니다. 목차 목록은 지금 읽는 섹션을 표시하며, 목록이 있는 페이지에서 작은 스크립트를 불러옵니다. 사이드바가 있는 문서 페이지에는 body 클래스 `mt-body-sidebar`가 붙습니다. `_layouts/default.html`을 덮어쓴 사이트는 넓은 문서 틀을 그대로 유지하고, 이 클래스를 출력하면 첫 화면도 같아집니다.
-- 1.8: `llms.txt`를 위한 `modootoday.llms`(`group_by: nav`와 `optional:` 링크). 선택 사항입니다. 설정이 없어도 `llms.txt`는 Markdown 버전이 있을 때만 그 버전을 링크하고(없으면 페이지 URL), `/search.json`은 오류·리디렉션·Markdown 버전·llms·피드 페이지를 빼며, `llms-full.txt`는 제목으로 시작하고 페이지마다 출처를 표시합니다. 1.8.1: `/search/?q=` 링크로 검색 페이지에 결과가 채워지고, 행이 많은 가로 차트는 모든 행 이름이 보이도록 높아집니다.
+- 1.8: `llms.txt`를 위한 `modootoday.llms`(`group_by: nav`와 `optional:` 링크). 선택 사항입니다. 설정이 없어도 `llms.txt`는 Markdown 버전이 있을 때만 그 버전을 링크하고(없으면 페이지 URL), `/search.json`은 오류·리디렉션·Markdown 버전·llms·피드 페이지를 빼며, `llms-full.txt`는 제목으로 시작하고 페이지마다 출처를 표시합니다. `modootoday-check --twins`는 `llms.txt`의 같은 사이트 링크가 모두 열리는지 확인합니다. 1.8.1: `/search/?q=` 링크로 검색 페이지에 결과가 채워지고, 행이 많은 가로 차트는 모든 행 이름이 보이도록 높아집니다.
 - 1.9와 1.10: 새 키는 없습니다. saas·help-center 스타터(1.9)와 마지막 여덟 개(1.10)가 라이브 데모가 있는 템플릿 저장소가 되었습니다([스타터 사이트](install.ko.md#스타터-사이트) 참고). 기존 사이트에는 레이아웃 수정만 들어갑니다.
 - 1.11: 선택 사항인 `modootoday.color`(색 입력 세 가지, [브랜드 토큰](../recipes/brand-tokens.ko.md#색-입력-세-가지) 참고), `modootoday.preset`(다섯 가지 모습, [프리셋](customize.ko.md#프리셋) 참고), `modootoday.embed_consent`, `c: details`와 `c: faq`의 `exclusive: true`. 포커스 링은 `--mt-focus-color`, `--mt-focus-width`, `--mt-focus-offset`으로 정하는 윤곽선 하나입니다.
   - 다음은 새 설정 없이도 기존 사이트의 출력을 바꿉니다. 지원하는 브라우저에서는 페이지가 문서 간 뷰 전환으로 서서히 바뀝니다(동작 줄이기를 요청한 독자에게는 없고, `modootoday.view_transitions: false`로 끕니다). 모든 사이트가 독자의 대비 높이기 설정을 따라 더 강한 색 구성을 쓰고, 그때 포커스 링은 3px로 넓어집니다. 브라우저가 자동 높이로 애니메이션할 수 있으면 세부 정보와 FAQ 패널이 부드럽게 열립니다.
