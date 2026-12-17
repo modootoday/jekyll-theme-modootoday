@@ -5,7 +5,8 @@
   .mt-page-meta time { font-variant-numeric: tabular-nums; color: mt(foreground); }
   .mt-page-meta a { color: mt(muted-foreground); text-decoration: none; display: inline-flex; align-items: center; gap: .35rem; border-radius: mt(radius); }
   .mt-page-meta a:hover { color: mt(primary); text-decoration: underline; text-underline-offset: .2em; }
-  .mt-page-meta + .mt-pagination { margin-top: 1.25rem; padding-top: 0; border-top: 0; }
+  // The feedback row may sit between the meta row and the pager; either way the meta row's rule is the only one.
+  :is(.mt-page-meta, .mt-page-feedback) + .mt-pagination { margin-top: 1.25rem; padding-top: 0; border-top: 0; }
   // The feedback row (meta/feedback.html) sits under the meta row, or alone with its own rule.
   .mt-page-feedback { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem .5rem; margin: 1rem 0 0; font-size: .875rem; color: mt(muted-foreground); }
   .mt-page-feedback a { color: mt(muted-foreground); }
