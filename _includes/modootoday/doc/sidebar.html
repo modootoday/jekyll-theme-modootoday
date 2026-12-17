@@ -23,7 +23,7 @@ whose summary is the current group, else the page's breadcrumb section (its firs
 {%- if include.part == "aside" %}
 <aside class="mt-doc-nav" role="none"><nav class="mt-sidebar" aria-label="{{ _sb_label }}">{{ _sb_list }}</nav></aside>
 {%- else %}
-{%- unless _sb_cur -%}{%- include modootoday/lookup/crumbs.html lang=_lang -%}{%- assign _sb_sec = mt_crumb_pages | where_exp: "p", "p.url != mt_crumb_home" | first -%}{%- assign _sb_cur = _sb_sec.title | default: page.title -%}{%- endunless %}
+{%- unless _sb_cur -%}{%- include modootoday/lookup/crumbs.html lang=_lang -%}{%- assign _sb_sec = mt_crumb_pages | where_exp: "p", "p.url != mt_crumb_home" | first -%}{%- assign _sb_cur = _sb_sec.title | default: page.title | escape -%}{%- endunless %}
 <details class="mt-sidebar-mobile"><summary>{{ _sb_cur | default: _sb_label }}</summary><nav class="mt-sidebar" aria-label="{{ _sb_label }}">{{ _sb_list }}</nav></details>
 {%- endif -%}
 {%- endif -%}

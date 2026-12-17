@@ -21,6 +21,7 @@ class TranslationNoteTest < Minitest::Test
     "mid.md" => "title: Meio\nlang: ko\npermalink: /blog/ko/guide/\ntranslation_of: true\n",
     "ko/self.md" => "title: 자기\ntranslation_of: /ko/self/\n",
     "ko/hero.md" => "title: 히어로\ntranslation_of: /guide/\nsections: [part]\n",
+    "ko/noh1.md" => "translation_of: /guide/\n",
     "string.md" => "title: String\n",
     "ko/string.md" => "title: 문자열\ntranslation_of: \"true\"\n",
     "_posts/2026-10-01-hello.md" => "title: Hello\nref: hello\n",
@@ -40,7 +41,8 @@ class TranslationNoteTest < Minitest::Test
                                                 "defaults: [{scope: {path: ''}, values: {layout: doc}}, {scope: {type: posts}, values: {layout: post}}, {scope: {path: ko}, values: {lang: ko}}, {scope: {path: ja}, values: {lang: ja}}]\n")
       PAGES.each do |name, fm|
         FileUtils.mkdir_p(File.dirname(File.join(src, name)))
-        File.write(File.join(src, name), "---\n#{fm}---\n# #{YAML.safe_load(fm)['title']}\n\nText.\n\n## Part\n\nMore.\n")
+        t = YAML.safe_load(fm)["title"]
+        File.write(File.join(src, name), "---\n#{fm}---\n#{t ? "# #{t}\n\n" : ''}Text.\n\n## Part\n\nMore.\n")
       end
       cfg = Jekyll.configuration("source" => src, "destination" => File.join(dir, "_site"), "quiet" => true)
       Jekyll.logger.log_level = :error
@@ -93,6 +95,13 @@ class TranslationNoteTest < Minitest::Test
     refute_includes h[%r{<section class="mt-hero.*?</section>}m], 'data-part="translation"'
     assert_match %r{</section>\s*<blockquote class="mt-callout mt-callout-note"[^>]*data-part="translation"}, h
     assert_equal 1, h.scan('data-part="translation"').size
+  end
+
+  # A page without an h1 (no title, no # line) still gets the note, first in the content.
+  def test_note_opens_a_page_without_an_h1
+    h = read("ko/noh1")
+    refute_includes h, "<h1"
+    assert_match %r{<div class="mt-prose">\s*<blockquote class="mt-callout mt-callout-note"[^>]*data-part="translation"}, h
   end
 
   def test_no_note_without_the_key_an_original_or_a_translation

@@ -14,6 +14,8 @@ class ChromeRulesTest < Minitest::Test
     "categories.md" => ["title: Categories\nlayout: archive\narchive: categories\n"],
     "extra/index.md" => ["title: Extras\n"],
     "extra/deep.md" => ["title: Deep page\n", "# Deep page\n\nText.\n"],
+    "odd/index.md" => ["title: \"Q&A <b>\"\n"],
+    "odd/x.md" => ["title: X\n", "# X\n\nText.\n"],
   }.freeze
 
   def site
@@ -51,6 +53,7 @@ class ChromeRulesTest < Minitest::Test
 
   def test_mobile_sidebar_outside_the_groups_is_named_by_its_section
     assert_equal "Extras", html(site, "extra/deep.md")[%r{<details class="mt-sidebar-mobile"><summary>([^<]*)</summary>}, 1]
+    assert_equal "Q&amp;A &lt;b&gt;", html(site, "odd/x.md")[%r{<details class="mt-sidebar-mobile"><summary>([^<]*)</summary>}, 1]
   end
 
   # A short page beside a tall sidebar: the meta row and pager end the text column instead of the doc grid's row.
@@ -59,6 +62,16 @@ class ChromeRulesTest < Minitest::Test
     assert_match(%r{</article>\s*<p class="mt-page-meta">}, h)
     assert_equal 1, h.scan('class="mt-page-meta"').size
     assert_includes css("modootoday.css"), ".mt-doc-main>:is(.mt-page-meta,.mt-page-feedback,.mt-pagination){max-width:var(--mt-measure)}"
+  end
+
+  # The 5:7 ratio sits on the container, outside its own query; the hook wins over the section-relative title; browsers
+  # without size containers split by the viewport.
+  def test_split_ratio_hook_and_fallback
+    split = css("modootoday/structure/split.css")
+    assert_match(/\}\.mt-split-5-7\{--mt-split-body:5fr;--mt-split-visual:7fr\}@container/, split)
+    assert_includes split, ".mt-hero.mt-c-split h1{font-size:var(--mt-hero-title-size,clamp(2rem,1rem+3cqi,3rem))}".delete(" ")
+    assert_match(/@supportsnot\(container-type:inline-size\)\{@media\(min-width:48rem\)\{\.mt-c-split>\.mt-section-in\{/, split)
+    assert_match(/\.mt-hero-plain\+\[data-part="?translation"?\]\+\.mt-section/, css("modootoday/marketing/hero.css"))
   end
 
   def test_split_spacing_sidebar_and_news_rules

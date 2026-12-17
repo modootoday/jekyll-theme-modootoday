@@ -14,9 +14,10 @@ layout: default
 {%- comment -%}The summary goes in after the title first, so the translation note ends up between them.{%- endcomment -%}
 {%- include modootoday/doc/answer-marks.html -%}{%- unless html contains mt_mark_summary -%}{%- capture _sum %}{% include modootoday/doc/summary.html %}{% endcapture -%}
 {%- if _sum != "" -%}{%- if html contains "</h1>" -%}{%- assign _sum = "</h1>" | append: _sum -%}{%- assign html = html | replace_first: "</h1>", _sum -%}{%- else -%}{%- assign html = _sum | append: html -%}{%- endif -%}{%- endif -%}{%- endunless -%}
-{%- comment -%}With sections: the h1 sits in the hero, so the note follows the hero instead (markdown/sections.html note=).{%- endcomment -%}
+{%- comment -%}With sections the note follows the hero (markdown/sections.html note=); else it goes under the h1, or first without one.{%- endcomment -%}
 {%- assign _tn_after = "" -%}{%- if page.translation_of -%}{%- capture _tn %}{% include modootoday/doc/translation-note.html %}{% endcapture -%}{%- assign _tn = _tn | strip -%}
-{%- if page.sections and html contains "</h1>" -%}{%- assign _tn_after = _tn -%}{%- else -%}{%- assign _tn = _tn | prepend: "</h1>" -%}{%- assign html = html | replace_first: "</h1>", _tn -%}{%- endif -%}{%- endif -%}
+{%- if page.sections -%}{%- assign _tn_after = _tn -%}{%- elsif html contains "</h1>" -%}{%- assign _tn = _tn | prepend: "</h1>" -%}{%- assign html = html | replace_first: "</h1>", _tn -%}
+{%- else -%}{%- assign html = _tn | append: html -%}{%- endif -%}{%- endif -%}
 {%- capture _toc %}{% include modootoday/toc.html html=html %}{% endcapture -%}
 {%- assign _toc = _toc | strip -%}
 <div class="mt-doc-layout{% if _toc != "" %} mt-has-toc{% elsif page.toc == false %} mt-toc-off{% endif %}{% if mt_sidebar %} mt-has-sidebar{% endif %}">
