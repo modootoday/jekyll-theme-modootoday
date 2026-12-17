@@ -58,7 +58,8 @@ class HeadMetaTest < Minitest::Test
         refute_includes h, INLINE
         refute_match(/<script>(?!<\/script>)/, h, "no inline script with csp: strict")
       end
-      assert_includes ko, '<meta property="og:locale" content="ko">'
+      assert_includes ko, '<meta property="og:locale" content="ko_KR">'
+      assert_includes ko, '<meta property="og:locale:alternate" content="en_US">'
       guide = File.read("#{s}/guide/index.html")
       %w[ko ja].each do |l|
         assert_includes guide, %(<link rel="alternate" hreflang="#{l}" href="https://example.org/docs/#{l}/guide/">)

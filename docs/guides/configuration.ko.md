@@ -1,7 +1,7 @@
 ---
 lang: ko
 permalink: /ko/guides/configuration/
-source_rev: sha256:1453a88fc367
+source_rev: sha256:287937a21a9f
 nav_order: 20
 title: 설정
 description: _config.yml의 modootoday 키 아래에 두는 사이트 전체 설정을 모두 정리하고, 각 설정의 기본값, 바뀌는 점, 자세히 설명하는 페이지를 알려 줍니다.
@@ -146,7 +146,7 @@ modootoday:
 
 ## 헤드와 SEO
 
-`url:`을 설정하면 모든 페이지에 canonical 링크와 Open Graph 태그가 들어가며 플러그인이 필요 없습니다. 홈 페이지와 제목이 사이트 제목과 같은 페이지는 `<title>`, `og:title`, JSON-LD 페이지 이름에 사이트 제목을 한 번만 씁니다. 다른 페이지는 "페이지 · 사이트"입니다. `languages:`와 `url:`을 설정하면 여러 언어로 있는 페이지끼리 `hreflang`으로 연결됩니다. `hreflang` 링크는 전체 주소가 필요하므로 `url:`이 없으면 만들어지지 않습니다. `_config.yml`에 `url`이 없으면 GitHub Pages가 채워 주고, 다른 빌드에서는 직접 설정합니다. 사이트맵은 GitHub Pages가 허용하는 플러그인으로 직접 켜고, Atom 피드는 플러그인이 필요 없습니다(위의 `feed` 키).
+`url:`을 설정하면 모든 페이지에 canonical 링크와 Open Graph 태그가 들어가며 플러그인이 필요 없습니다. 홈 페이지와 제목이 사이트 제목과 같은 페이지는 `<title>`, `og:title`, JSON-LD 페이지 이름에 사이트 제목을 한 번만 씁니다. 다른 페이지는 "페이지 · 사이트"입니다. `languages:`와 `url:`을 설정하면 여러 언어로 있는 페이지끼리 `hreflang`으로 연결됩니다. `hreflang` 링크는 전체 주소가 필요하므로 `url:`이 없으면 만들어지지 않습니다. 글(post)은 같은 `ref:`나 `translation_key:`로 짝을 짓고, 없으면 파일 이름으로 짓습니다. 사이트 언어의 `2026-10-01-release.md`와 `lang: ko`인 `2026-10-02-release-ko.md`가 한 쌍입니다. `og:locale`은 지역까지 씁니다(`en_US`, `ko_KR`, `pt-BR`처럼 지역이 있는 코드는 그대로). `og:locale:alternate`는 페이지의 다른 언어를 나열합니다. `_config.yml`에 `url`이 없으면 GitHub Pages가 채워 주고, 다른 빌드에서는 직접 설정합니다. 사이트맵은 GitHub Pages가 허용하는 플러그인으로 직접 켜고, Atom 피드는 플러그인이 필요 없습니다(위의 `feed` 키).
 
 ```yaml
 url: https://example.github.io

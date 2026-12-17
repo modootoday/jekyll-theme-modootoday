@@ -140,7 +140,7 @@ Each such link gets `target="_blank"`, `rel="noopener noreferrer"`, a small arro
 
 ## Head and SEO
 
-With `url:` set, every page gets a canonical link and Open Graph tags; no plugin is needed. The home page, and a page whose title is the site title, print the site title once in `<title>`, `og:title` and the JSON-LD page name; other pages read "Page · Site". With `languages:` and `url:` set, pages that exist in several languages link each other with `hreflang`; without `url:` there are no `hreflang` links, because they need full addresses. GitHub Pages fills in `url` when `_config.yml` leaves it out; set it for any other build. A sitemap is an opt-in plugin that GitHub Pages allows; the Atom feed needs no plugin (the `feed` key above):
+With `url:` set, every page gets a canonical link and Open Graph tags; no plugin is needed. The home page, and a page whose title is the site title, print the site title once in `<title>`, `og:title` and the JSON-LD page name; other pages read "Page · Site". With `languages:` and `url:` set, pages that exist in several languages link each other with `hreflang`; without `url:` there are no `hreflang` links, because they need full addresses. Posts pair by a shared `ref:` or `translation_key:`, else by file name: `2026-10-01-release.md` in the site language and `2026-10-02-release-ko.md` with `lang: ko`. `og:locale` names the territory (`en_US`, `ko_KR`; a code with a region such as `pt-BR` keeps it), and `og:locale:alternate` lists the page's other languages. GitHub Pages fills in `url` when `_config.yml` leaves it out; set it for any other build. A sitemap is an opt-in plugin that GitHub Pages allows; the Atom feed needs no plugin (the `feed` key above):
 
 ```yaml
 url: https://example.github.io
