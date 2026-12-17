@@ -3,6 +3,9 @@
 require "minitest/autorun"
 require "open3"
 require_relative "../../script/release/checks"
+require_relative "../../script/release/pins"
+require_relative "../../script/release/upgrade"
+require "tmpdir"
 
 class ReleasePrepTest < Minitest::Test
   ROOT = Release::Changelog::ROOT
@@ -33,6 +36,20 @@ class ReleasePrepTest < Minitest::Test
     out, st = run_script("release-prep", "0.1.0")
     refute st.success?
     assert_match(/0\.1\.0 is not newer than/, out)
+  end
+
+  def test_upgrade_rows_are_read_from_the_to_column
+    text = "| From | To | What |\n|---|---|---|\n| 1.6 | 1.7 | Pin. |\n| a build before 1.0.0 | 1.0 | Pin. |\n"
+    assert_equal %w[1.7 1.0], Release::Upgrade.targets(text)
+  end
+
+  def test_upgrade_guide_needs_a_row_for_the_minor_being_released
+    Dir.mktmpdir do |dir|
+      File.write(File.join(dir, "u.md"), "| 1.11 | 1.12 | Pin. |\n")
+      assert_empty Release::Upgrade.missing("1.12.3", files: %w[u.md], root: dir)
+      assert_equal %w[u.md], Release::Upgrade.missing("1.13.0", files: %w[u.md], root: dir)
+    end
+    assert_empty Release::Upgrade.missing(Release::Pins.version), "the released version has an Upgrade row in en, ko and ja"
   end
 
   def test_release_check_table_and_verdict
