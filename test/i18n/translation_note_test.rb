@@ -15,7 +15,17 @@ class TranslationNoteTest < Minitest::Test
     "ko/moved.md" => "title: 옮김\ntranslation_of: /guide/\n",
     "start.md" => "title: Start\nref: start\n",
     "ja/hajime.md" => "title: はじめに\nref: start\ntranslation_of: true\n",
-    "ja/lost.md" => "title: 迷子\ntranslation_of: true\n"
+    "ja/lost.md" => "title: 迷子\ntranslation_of: true\n",
+    "pt.md" => "title: Guia\nlang: pt-BR\npermalink: /pt-br/guide/\ntranslation_of: true\n",
+    "blog/guide.md" => "title: Blog guide\n",
+    "mid.md" => "title: Meio\nlang: ko\npermalink: /blog/ko/guide/\ntranslation_of: true\n",
+    "ko/self.md" => "title: 자기\ntranslation_of: /ko/self/\n",
+    "string.md" => "title: String\n",
+    "ko/string.md" => "title: 문자열\ntranslation_of: \"true\"\n",
+    "_posts/2026-10-01-hello.md" => "title: Hello\nref: hello\n",
+    "_posts/2026-10-02-annyeong.md" => "title: 안녕\nlang: ko\nref: hello\ntranslation_of: true\n",
+    "_posts/2026-10-03-news.md" => "title: News\npermalink: /news/one/\n",
+    "_posts/2026-10-04-sosik.md" => "title: 소식\nlang: ko\npermalink: /ko/news/one/\ntranslation_of: true\n"
   }.freeze
 
   def self.site
@@ -26,7 +36,7 @@ class TranslationNoteTest < Minitest::Test
       FileUtils.cp_r(%w[_layouts _includes _sass assets].map { |d| File.join(ROOT, d) }, src)
       File.write(File.join(src, "_config.yml"), "title: Site\nlang: en\nmarkdown: kramdown\nkramdown: {input: GFM}\npermalink: pretty\n" \
                                                 "sass: {silence_deprecations: [import, global-builtin]}\nmodootoday: {languages: [en, ko, ja]}\n" \
-                                                "defaults: [{scope: {path: ''}, values: {layout: doc}}, {scope: {path: ko}, values: {lang: ko}}, {scope: {path: ja}, values: {lang: ja}}]\n")
+                                                "defaults: [{scope: {path: ''}, values: {layout: doc}}, {scope: {type: posts}, values: {layout: post}}, {scope: {path: ko}, values: {lang: ko}}, {scope: {path: ja}, values: {lang: ja}}]\n")
       PAGES.each do |name, fm|
         FileUtils.mkdir_p(File.dirname(File.join(src, name)))
         File.write(File.join(src, name), "---\n#{fm}---\n# #{YAML.safe_load(fm)['title']}\n\nText.\n\n## Part\n\nMore.\n")
@@ -56,6 +66,21 @@ class TranslationNoteTest < Minitest::Test
   def test_ref_and_explicit_originals
     assert_includes note(read("ja/hajime")), %(<a href="/start/" hreflang="en">#{cat('ja')['original']}</a>)
     assert_includes note(read("ko/moved")), '<a href="/guide/" hreflang="en">'
+  end
+
+  # Only a leading /<lang>/ in any case; a mid-URL match or the page itself is no original; "true" is true.
+  def test_prefix_is_leading_and_case_insensitive
+    assert_includes note(read("pt-br/guide")), '<a href="/guide/" hreflang="en">'
+    assert_nil note(read("blog/ko/guide")), "/blog/ko/guide/ has no leading /ko/"
+    assert_nil note(read("ko/self")), "never a link to the page itself"
+    assert_includes note(read("ko/string")), '<a href="/string/" hreflang="en">'
+    refute_includes read("ko/string"), 'href="/true"'
+  end
+
+  # Posts find their original by ref: or by the leading /<lang>/ among documents, not only pages.
+  def test_posts_find_their_original
+    assert_includes note(read("2026/10/02/annyeong")), '<a href="/2026/10/01/hello/" hreflang="en">'
+    assert_includes note(read("ko/news/one")), '<a href="/news/one/" hreflang="en">'
   end
 
   def test_no_note_without_the_key_an_original_or_a_translation
