@@ -1,72 +1,107 @@
 # frozen_string_literal: true
 
 require "open3"
+require "time"
 require "yaml"
 
 module Release
   class Error < StandardError; end
 
   # .changelog-overrides.yml: corrections to the line a pushed commit gives the CHANGELOG, which its message can no
-  # longer change (adr:modootoday/20261217151339). Keys are commit shas (7 to 40 hex digits); each entry has a why: and
+  # longer change (adr:modootoday/20261217151339). Each entry names one commit since the last release by subject: and
+  # date: (its author date), which a rebase merge keeps where it changes the sha, and has a why: and
   #   line: none          drops the line and the commit's Visual: footers (a fix to a change not yet released), or
   #   line: <text>        replaces the line (as a Changelog: footer would),
   # and optionally refs: (a spec id or a list, replacing Refs:) and visual: (<text> or none, replacing Visual:).
   # Applied to git-cliff's JSON context, so script/changelog, --check and script/release-prep read the same text.
   class Overrides
     FILE = File.expand_path("../../.changelog-overrides.yml", __dir__)
-    KEYS = %w[why line refs visual].freeze
+    NAME = File.basename(FILE)
+    KEYS = %w[subject date why line refs visual].freeze
     UNLISTED = "<!-- 9 -->Unlisted" # cliff.toml's group whose commits only lend their Visual: footer
+    HEADER = /\A(?:#.*\n|\n)*/
 
     def self.load(file = FILE, root: File.dirname(file))
-      map = begin
-        File.file?(file) ? YAML.safe_load(File.read(file)) : {}
-      rescue Psych::SyntaxError => e
-        raise Error, "#{File.basename(file)}: #{e.message}"
+      list = begin
+        File.file?(file) ? YAML.safe_load(File.read(file)) : []
+      rescue Psych::Exception => e
+        raise Error, "#{NAME}: #{e.message} (quote every value)"
       end
-      new(map || {}, resolve: ->(sha) { full_sha(root, sha) })
+      new(list || [], log: ->(from, to) { log(root, from, to) })
     end
 
-    # The full sha of an existing commit, else nil (a typo, or a short sha that names more than one object).
-    def self.full_sha(root, sha)
-      out, st = Open3.capture2("git", "-C", root, "rev-parse", "--verify", "--quiet", "#{sha}^{commit}")
-      st.success? ? out.strip : nil
+    # [sha, subject, author time] of every commit in from..to (all of to's history when from is nil).
+    def self.log(root, from, to)
+      out, st = Open3.capture2("git", "-C", root, "log", "--format=%H%x1f%s%x1f%at", from ? "#{from}..#{to}" : to)
+      raise Error, "#{NAME}: git log #{from}..#{to} failed" unless st.success?
+
+      out.lines.map { |l| l.chomp.split("\x1f").then { |h, s, t| [h, s, t.to_i] } }
+    end
+
+    # The file with its comments and no entries, for the release commit: its commits are no longer in the range.
+    def self.reset(file = FILE)
+      return false unless File.file?(file) && !(YAML.safe_load(File.read(file)) || []).empty?
+
+      File.write(file, "#{File.read(file)[HEADER].sub(/\n*\z/, "\n\n")}[]\n")
+      true
     end
 
     attr_reader :entries
 
-    # resolve: sha -> full sha or nil.
-    def initialize(map, resolve:)
-      raise Error, "#{File.basename(FILE)}: a map of commit sha to {why, line, refs, visual}" unless map.is_a?(Hash)
+    # log: (from, to) -> [[sha, subject, author time]] of the commits in that range.
+    def initialize(list, log:)
+      raise Error, "#{NAME}: a list of entries with subject, date, why and line" unless list.is_a?(Array)
 
-      @entries = map.to_h { |sha, e| [check(sha.to_s, e, resolve), e] }
+      @entries = list.each_with_index.map { |e, i| check(e, i) }
+      @log = log
     end
 
-    # The git-cliff context (releases with commits) with every entry applied.
+    # The git-cliff context (releases with commits) with every entry applied to the one commit it names.
     def apply(context)
-      context.each do |release|
-        release["commits"].each do |c|
-          e = entries[c["id"]]
-          rewrite(c, e) if e
-        end
+      range = context.first&.dig("commit_range") || {}
+      from = context.first&.dig("previous", "commit_id")
+      shas = resolve(@log.call(from, range["to"] || "HEAD"), from)
+      commits = context.flat_map { |r| r["commits"] }.to_h { |c| [c["id"], c] }
+      entries.zip(shas).each do |e, sha|
+        c = commits[sha] or raise Error, "#{where(e)}: cliff.toml skips this commit, so no line can be overridden"
+        rewrite(c, e)
       end
       context
     end
 
     private
 
-    def check(sha, e, resolve)
-      where = "#{File.basename(FILE)}: #{sha}"
-      raise Error, "#{where}: not a commit sha (7 to 40 hex digits)" unless sha.match?(/\A\h{7,40}\z/)
-      raise Error, "#{where}: an entry is a map with why: and line:" unless e.is_a?(Hash)
+    def where(e) = "#{NAME}: #{e['subject']} (#{e['date']})"
+
+    def check(e, i)
+      raise Error, "#{NAME}: entry #{i + 1} is a map with subject, date, why and line" unless e.is_a?(Hash)
 
       bad = e.keys - KEYS
-      raise Error, "#{where}: unknown key #{bad.join(', ')} (#{KEYS.join(', ')})" unless bad.empty?
-      raise Error, "#{where}: why: says in a sentence why the generated line is wrong" unless text?(e["why"])
-      raise Error, "#{where}: line: is none or the replacement text" unless text?(e["line"])
-      raise Error, "#{where}: refs: is a spec id or a list of them" unless e["refs"].nil? || Array(e["refs"]).all? { |r| text?(r) }
-      raise Error, "#{where}: visual: is none or the replacement text" unless e["visual"].nil? || text?(e["visual"])
+      raise Error, "#{NAME}: entry #{i + 1}: unknown key #{bad.join(', ')} (#{KEYS.join(', ')})" unless bad.empty?
+      raise Error, "#{NAME}: entry #{i + 1}: subject: is the commit's subject line" unless text?(e["subject"])
+      e["time"] = Time.iso8601(e["date"].to_s).to_i rescue raise(Error, "#{where(e)}: date: is the ISO author date (%aI)")
+      raise Error, "#{where(e)}: why: says in a sentence why the generated line is wrong" unless text?(e["why"])
+      raise Error, "#{where(e)}: line: is none or the replacement text" unless text?(e["line"])
+      raise Error, "#{where(e)}: refs: is a spec id or a list of them" unless e["refs"].nil? || Array(e["refs"]).all? { |r| text?(r) }
+      raise Error, "#{where(e)}: visual: is none or the replacement text" unless e["visual"].nil? || text?(e["visual"])
 
-      resolve.call(sha) or raise Error, "#{where}: no such commit in this clone (a typo, or git fetch)"
+      e
+    end
+
+    # The sha of the one commit each entry names; none, two, or two entries for one commit fail.
+    def resolve(log, from)
+      since = from ? "since #{from[0, 8]}" : "in the history"
+      shas = entries.map do |e|
+        hits = log.select { |_, s, t| s == e["subject"] && t == e["time"] }
+        raise Error, "#{where(e)}: no commit #{since} has this subject and author date (released, or a typo)" if hits.empty?
+        raise Error, "#{where(e)}: #{hits.size} commits #{since} have this subject and author date" if hits.size > 1
+
+        hits[0][0]
+      end
+      twice = shas.tally.select { |_, n| n > 1 }.keys
+      raise Error, "#{NAME}: two entries name commit #{twice[0][0, 8]}" unless twice.empty?
+
+      shas
     end
 
     def text?(v) = v.is_a?(String) && !v.strip.empty?

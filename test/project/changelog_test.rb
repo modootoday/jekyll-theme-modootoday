@@ -115,29 +115,39 @@ class ChangelogTest < Minitest::Test
     assert_equal "## [2.0.0] - 2026-01-02\n\n### Fixed\n\n- a\n\n", got["2.0.0"]
   end
 
-  # .changelog-overrides.yml (adr:modootoday/20261217151339): every key resolves to a commit, every entry says why.
+  # .changelog-overrides.yml (adr:modootoday/20261217151339): an entry names one commit since the last tag by subject
+  # and author date, which survive the rebase merge that changes every sha, and says why.
   SHA = "a" * 40
-  def overrides(map, known: [SHA]) = Release::Overrides.new(map, resolve: ->(k) { known.find { |s| s.start_with?(k) } })
+  T = Time.utc(2026, 1, 2, 3, 4, 5)
+  LOG = [[SHA, "fix(x): y", T.to_i], ["b" * 40, "fix(x): twin", T.to_i], ["c" * 40, "fix(x): twin", T.to_i]].freeze
+  def entry(**kw) = { "subject" => "fix(x): y", "date" => T.iso8601, "why" => "w", "line" => "none" }.merge(kw.transform_keys(&:to_s))
+  def overrides(list, log: LOG) = Release::Overrides.new(list, log: ->(_from, _to) { log })
 
-  def commit(raw, group: "<!-- 4 -->Fixed")
+  def context(raw, group: "<!-- 4 -->Fixed", ids: [SHA])
     foot = raw.scan(/^([\w-]+): (.*)$/).map { |t, v| { "token" => t, "separator" => ":", "value" => v, "breaking" => false } }
-    [{ "commits" => [{ "id" => SHA, "group" => group, "raw_message" => raw, "footers" => foot }] }]
+    [{ "previous" => { "commit_id" => "f" * 40 }, "commit_range" => { "to" => "HEAD" },
+       "commits" => ids.map { |id| { "id" => id, "group" => group, "raw_message" => raw, "footers" => foot } } }]
   end
 
   def test_overrides_reject_typos_and_entries_without_a_reason
-    { { "abcdef1" => { "why" => "x", "line" => "none" } } => "no such commit",
-      { "zz12345" => { "why" => "x", "line" => "none" } } => "not a commit sha",
-      { "aaaaaaa" => { "line" => "none" } } => "why:",
-      { "aaaaaaa" => { "why" => "x" } } => "line:",
-      { "aaaaaaa" => { "why" => "x", "line" => "none", "note" => "y" } } => "unknown key note" }.each do |map, msg|
-      e = assert_raises(Release::Error) { overrides(map) }
+    { [entry(subject: "fix(x): z")] => "no commit since ffffffff has this subject",
+      [entry(date: (T + 1).iso8601)] => "no commit since ffffffff",
+      [entry(subject: "fix(x): twin")] => "2 commits since ffffffff have this subject and author date",
+      [entry, entry(date: T.getlocal("+09:00").iso8601)] => "two entries name commit aaaaaaaa",
+      [entry(date: "yesterday")] => "date: is the ISO author date",
+      [entry.except("why")] => "why:", [entry.except("line")] => "line:",
+      [entry(note: "y")] => "unknown key note", [entry.except("subject")] => "subject:",
+      { SHA => entry } => "a list of entries" }.each do |list, msg|
+      e = assert_raises(Release::Error) { overrides(list).apply(context("fix(x): y")) }
       assert_includes e.message, msg
     end
+    e = assert_raises(Release::Error) { overrides([entry]).apply(context("fix(x): y", ids: [])) }
+    assert_includes e.message, "cliff.toml skips this commit"
   end
 
   def test_override_none_drops_the_line_and_its_visual
     raw = "fix(x): y\n\nBody.\n\nChangelog: Old line.\nVisual: old look,\n  still old.\nCo-Authored-By: A"
-    c = overrides({ "aaaaaaa" => { "why" => "fixes a change of this release", "line" => "none" } }).apply(commit(raw))[0]["commits"][0]
+    c = overrides([entry]).apply(context(raw))[0]["commits"][0]
     assert_equal "<!-- 9 -->Unlisted", c["group"]
     refute_includes c["raw_message"], "Visual:"
     refute_includes c["raw_message"], "still old"
@@ -146,18 +156,65 @@ class ChangelogTest < Minitest::Test
 
   def test_override_line_refs_and_visual_replace_the_footers
     raw = "feat(x): y\n\nChangelog: Old.\nRefs: adr:a/1\nVisual: old\nCo-Authored-By: A"
-    e = { "why" => "w", "line" => "New line.", "refs" => ["adr:a/2", "adr:a/3"], "visual" => "new look" }
-    c = overrides({ SHA => e }).apply(commit(raw))[0]["commits"][0]
+    e = entry(line: "New line.", refs: ["adr:a/2", "adr:a/3"], visual: "new look")
+    c = overrides([e]).apply(context(raw))[0]["commits"][0]
     assert_equal "feat(x): y\n\nChangelog: New line.\nRefs: adr:a/2\nRefs: adr:a/3\nVisual: new look\nCo-Authored-By: A", c["raw_message"]
     assert_equal [["Changelog", "New line."], ["Refs", "adr:a/2"], ["Refs", "adr:a/3"], ["Visual", "new look"]],
                  c["footers"].reject { |f| f["token"] == "Co-Authored-By" }.map { |f| [f["token"], f["value"]] }
     assert_equal "<!-- 4 -->Fixed", c["group"]
   end
 
-  def test_committed_overrides_name_commits_of_this_clone
-    Release::Overrides.load.entries.each_value { |e| refute_empty e["why"].strip }
+  def git(dir, *args, env: {})
+    out, st = Open3.capture2(env, "git", "-C", dir, "-c", "user.name=T", "-c", "user.email=t", *args)
+    assert st.success?, "git #{args.join(' ')}"
+    out.strip
+  end
+
+  # A rebase merge rewrites every commit of a branch onto main; the entries still find theirs.
+  def test_overrides_follow_their_commits_through_a_rebase
+    Dir.mktmpdir do |d|
+      git(d, "init", "-q", "-b", "main")
+      git(d, "commit", "-q", "--allow-empty", "-m", "chore: base")
+      git(d, "tag", "v0.1.0")
+      git(d, "checkout", "-q", "-b", "topic")
+      git(d, "commit", "-q", "--allow-empty", "-m", "feat(x): y", env: { "GIT_AUTHOR_DATE" => T.iso8601 })
+      git(d, "commit", "-q", "--allow-empty", "-m", "fix(x): y again")
+      git(d, "checkout", "-q", "main")
+      git(d, "commit", "-q", "--allow-empty", "-m", "docs: on main meanwhile")
+      list = git(d, "log", "--format=%s%x1f%aI", "v0.1.0..topic").lines.map { |l| l.chomp.split("\x1f") }
+                                                                       .map { |s, t| entry(subject: s, date: t) }
+      before = git(d, "rev-list", "v0.1.0..topic").split
+      git(d, "rebase", "-q", "--keep-empty", "main", "topic", env: { "GIT_COMMITTER_DATE" => (T + 86_400).iso8601 })
+      after = git(d, "rev-list", "v0.1.0..topic").split
+      assert_empty before & after
+
+      o = Release::Overrides.new(list, log: ->(from, to) { Release::Overrides.log(d, from, to) })
+      ctx = context("x: y\n\nVisual: v", ids: after)
+      ctx[0]["previous"]["commit_id"] = git(d, "rev-parse", "v0.1.0")
+      ctx[0]["commit_range"]["to"] = after[0]
+      groups = o.apply(ctx)[0]["commits"].map { |c| c["group"] } # main's own commit is in the range now, untouched
+      assert_equal ["<!-- 4 -->Fixed", "<!-- 9 -->Unlisted", "<!-- 9 -->Unlisted"], groups.sort
+    end
+  end
+
+  def test_committed_overrides_name_one_commit_each_since_the_last_tag
+    tag = Open3.capture2("git", "-C", ROOT, "describe", "--tags", "--abbrev=0", "--match", "v[0-9]*", "HEAD").first.strip
+    skip "no release tags in this clone" if tag.empty?
+    from = Open3.capture2("git", "-C", ROOT, "rev-parse", "#{tag}^{commit}").first.strip
+    ids = Release::Overrides.log(ROOT, from, "HEAD").map(&:first)
+    ctx = context("x: y", ids: ids).tap { |c| c[0]["previous"]["commit_id"] = from }
+    Release::Overrides.load.apply(ctx)
   rescue Release::Error => e
     flunk e.message
   end
-end
 
+  def test_reset_keeps_the_comments_and_empties_the_list
+    Dir.mktmpdir do |d|
+      f = File.join(d, "o.yml")
+      File.write(f, "# a\n# b\n\n- subject: \"x\"\n  line: \"none\"\n")
+      assert Release::Overrides.reset(f)
+      assert_equal "# a\n# b\n\n[]\n", File.read(f)
+      refute Release::Overrides.reset(f)
+    end
+  end
+end
