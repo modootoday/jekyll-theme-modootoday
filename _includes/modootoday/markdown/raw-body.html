@@ -1,7 +1,7 @@
 {%- comment -%}md-components v1: the source body of include.file (path relative to the current page), front matter removed. Used by the twin and llms-full layouts.
 With include.page (the source page), relative file and directory links point at their targets' site URLs (links/markdown.html),
 a reference page's packages: table is added before/after the body, c: chart data: tables are appended as Markdown (adr:modootoday/20261130030201),
-and summary: and sources: frame the whole (markdown/llms/answer.html).{%- endcomment -%}
+and summary: and sources: frame the whole (markdown/llms/answer.html), with a translation_of page's note after the summary.{%- endcomment -%}
 {%- capture _raw -%}{% include_relative {{ include.file }} %}{%- endcapture -%}
 {%- assign _fm = _raw | split: "---" -%}
 {%- assign _front = "---" | append: _fm[1] | append: "---
@@ -24,5 +24,6 @@ and summary: and sources: frame the whole (markdown/llms/answer.html).{%- endcom
 {%- endif -%}{%- endcapture -%}
 {%- if include.page -%}{%- capture _ahd %}{% include modootoday/markdown/llms/answer.html page=include.page part="head" %}{% endcapture -%}
 {%- capture _atl %}{% include modootoday/markdown/llms/answer.html page=include.page part="tail" %}{% endcapture -%}
-{{- _ahd }}{{ _out }}{{ _atl -}}
+{%- capture _atn %}{% if include.page.translation_of %}{% include modootoday/i18n.html lang=include.page.lang %}{% include modootoday/doc/translation-note.html page=include.page format="md" %}{% endif %}{% endcapture -%}
+{{- _ahd }}{{ _atn }}{{ _out }}{{ _atl -}}
 {%- else -%}{{- _out -}}{%- endif -%}

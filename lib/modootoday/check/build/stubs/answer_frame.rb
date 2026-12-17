@@ -20,6 +20,16 @@ module Modootoday
         s.empty? ? "" : "> **#{label(ctx, lang, 'answer', 'summary')}:** #{s}\n\n"
       end
 
+      # The translation note doc/translation-note.html writes after the summary on a translation_of page, its link
+      # target left open (the original is resolved at build time); nil when the page sets no translation_of.
+      def note(ctx, fm, lang)
+        return unless fm["translation_of"] && fm["translation_of"] != "false"
+
+        text, original = label(ctx, lang, "translation", "note").to_s, label(ctx, lang, "translation", "original").to_s
+        link = Regexp.escape("[#{original.gsub(/[\[\]]/) { "\\#{_1}" }}]") + '\(<[^>\n]+>\)'
+        Regexp.new("\\A> \\[!NOTE\\]\n> #{text.split('[original]', -1).map { Regexp.escape(_1) }.join(link)}\n\n".b, Regexp::NOENCODING)
+      end
+
       def tail(ctx, fm, lang)
         list = fm["sources"]
         return "" unless list.is_a?(Array) && !list.first.nil? && list.first != false
