@@ -9,7 +9,10 @@ mt_self_detail: detail
   filter_text: true adds a text filter over the cards (data/filter.js), beside the field filter.
   A collection document rendered with this layout (no list source) is one item: drawn as detail/page.html (directory/self.html).{%- endcomment -%}
 {%- include modootoday/directory/self.html -%}
-{%- if mt_self_detail -%}{%- include modootoday/detail/page.html kind=mt_self_kind -%}{%- else -%}
+{%- if mt_self_detail -%}
+{%- comment -%}The self-detail shows the breadcrumb, as the detail layout does (its JSON-LD BreadcrumbList is printed either way).{%- endcomment -%}
+{%- assign _lang = page.lang | default: site.lang | default: "en" -%}{%- include modootoday/config.html -%}{%- include modootoday/breadcrumb.html -%}
+{%- include modootoday/detail/page.html kind=mt_self_kind -%}{%- else -%}
 {{ content }}
 {%- include modootoday/directory/items.html page=page -%}
 {%- assign _pre = page.preset | default: layout.mt_preset | default: "cards" -%}

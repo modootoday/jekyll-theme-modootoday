@@ -22,6 +22,8 @@ class DirectorySelfTest < Minitest::Test
       atlas = html(site, "portfolio/atlas.md")
       assert_includes atlas, 'class="mt-main mt-detail"'
       assert_includes atlas, '<article class="mt-detail-page mt-detail-project"'
+      assert_match(%r{<nav class="mt-breadcrumb"[^>]*><ol>\s*<li><a href="/">.*<span aria-current="page">Atlas</span>}m, atlas)
+      assert_operator atlas.index("mt-breadcrumb"), :<, atlas.index("mt-detail-page")
       assert_match(%r{<dd>Acme</dd>}, atlas)
       assert_includes atlas, "/assets/css/modootoday-detail.css"
       refute_includes atlas, "/assets/css/modootoday-directory.css"
@@ -33,6 +35,7 @@ class DirectorySelfTest < Minitest::Test
       assert_includes work, "mt-dir-page"
       assert_includes work, "/assets/css/modootoday-directory.css"
       refute_includes work, "mt-detail-page"
+      refute_includes work, '<nav class="mt-breadcrumb"', "a list page keeps the wide layout's own chrome"
     end
   end
 
