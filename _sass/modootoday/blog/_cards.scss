@@ -41,6 +41,8 @@
     .mt-post-list:is([data-variant="grid"], [data-variant="magazine"]) {
       > .mt-card-post { display: grid; grid-row: span 2; grid-template-rows: subgrid; row-gap: 0; }
       > .mt-card-post > .mt-card-post-body { display: contents; }
+      // Start of the track: a row grown by a neighbour's wrapped meta would otherwise stretch this flex box and centre it.
+      :is(.mt-card-post-meta, .mt-card-post-title, .mt-card-post-excerpt) { align-self: start; }
       .mt-card-post-meta { grid-row: 1; padding-block-start: .75rem; }
       .mt-card-post-title { grid-row: 2; margin-block-start: .5rem; }
       .mt-card-post-excerpt { grid-row: -2; margin-block-start: .5rem; }
