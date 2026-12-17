@@ -1,6 +1,7 @@
 ---
 lang: ja
 permalink: /ja/recipes/figures/widgets/
+translation_of: true
 source_rev: sha256:2399c2e4c053
 nav_order: 28
 title: ウィジェット
@@ -8,9 +9,6 @@ description: 自作の custom element を Markdown からページに置き、Ja
 widget_props: {x-counter: {start: 10, step: 10, label: 10 を足す}}
 ---
 # ウィジェット
-
-> [!NOTE]
-> このページは[英語の原文](widgets.md)の翻訳です。内容が異なる場合は英語版が優先されます。
 
 ウィジェットとは、計算機やリアルタイムの状態表示のような自作の custom element を、Markdown からページに置いたものです。テーマはウィジェットのコードを提供しません。テーマは要素を置き、設定を渡し、その要素があるページでだけモジュールを読み込み、JavaScript のない読者、github.com、ページの Markdown 版、`llms-full.txt` のために代替テキストを残します。
 

@@ -1,15 +1,13 @@
 ---
 lang: ja
 permalink: /ja/guides/translation/
+translation_of: true
 source_rev: sha256:b9e722e19688
 nav_order: 90
 title: 翻訳ルール
 description: 韓国語と日本語のドキュメントと UI の文言を翻訳するときに守る正式なスタイルルール、文体、用語集、そしてそれを検査するツールをまとめます。
 ---
 # 翻訳ルール
-
-> [!NOTE]
-> このページは[英語の原文](translation.md)の翻訳です。内容が異なる場合は英語版が優先されます。
 
 このページはテーマを翻訳するコントリビューター向けです。自分のサイトを複数の言語で公開するときは[サイトを翻訳する](translate-site.ja.md)を参照してください。
 

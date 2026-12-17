@@ -1,15 +1,13 @@
 ---
 lang: ja
 permalink: /ja/guides/performance/
+translation_of: true
 source_rev: sha256:fbe370ef1b95
 nav_order: 75
 title: パフォーマンス
 description: ページごとに読み込むファイル、CDN で長くキャッシュするためのバージョン付きアセット URL、CI が守るサイズ予算を説明し、サイトを軽く保つ方法を示します。
 ---
 # パフォーマンス
-
-> [!NOTE]
-> このページは[英語の原文](performance.md)の翻訳です。内容が異なる場合は英語版が優先されます。
 
 テーマは、そのページが使う CSS と JavaScript だけをページに送ります。テーマのファイルにはすべてバージョン付きの URL を使うため、サイトの前段にある CDN でファイルを長くキャッシュできます。
 

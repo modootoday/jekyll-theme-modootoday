@@ -1,15 +1,13 @@
 ---
 lang: ja
 permalink: /ja/guides/translate-site/
+translation_of: true
 source_rev: sha256:a3521b343baf
 nav_order: 85
 title: サイトを翻訳する
 description: 自分のサイトを複数の言語で公開する手順を、言語の一覧、ページの翻訳、言語ごとのホームページとメニューから、欠けた翻訳や古い翻訳を見つける検査まで順にまとめます。
 ---
 # サイトを翻訳する
-
-> [!NOTE]
-> このページは[英語の原文](translate-site.md)の翻訳です。内容が異なる場合は英語版が優先されます。
 
 このページはサイトの作者向けです。テーマ自体のドキュメントや UI の文言を翻訳するときは[翻訳ルール](translation.ja.md)を読んでください。各手順の詳しいルールは[設定](configuration.ja.md#言語)にあります。
 

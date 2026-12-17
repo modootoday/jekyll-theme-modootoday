@@ -1,15 +1,13 @@
 ---
 lang: ko
 permalink: /ko/guides/performance/
+translation_of: true
 source_rev: sha256:fbe370ef1b95
 nav_order: 75
 title: 성능
 description: 페이지마다 불러오는 파일, CDN에 오래 캐시해 두기 위한 버전 붙은 자산 URL, CI가 지키는 크기 예산을 설명하고 사이트를 가볍게 유지하는 방법을 알려 줍니다.
 ---
 # 성능
-
-> [!NOTE]
-> 이 페이지는 [영어 원문](performance.md)의 번역입니다. 내용이 다르면 영어 문서가 우선합니다.
 
 테마는 페이지에 그 페이지가 쓰는 CSS와 JavaScript만 보냅니다. 또 테마 파일마다 버전이 붙은 URL을 쓰므로, 사이트 앞단의 CDN이 파일을 오래 캐시해도 됩니다.
 

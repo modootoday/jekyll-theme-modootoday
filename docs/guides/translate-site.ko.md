@@ -1,15 +1,13 @@
 ---
 lang: ko
 permalink: /ko/guides/translate-site/
+translation_of: true
 source_rev: sha256:a3521b343baf
 nav_order: 85
 title: 사이트 번역하기
 description: 내 사이트를 여러 언어로 게시하는 순서를 언어 목록, 페이지 번역, 언어별 홈 페이지와 메뉴부터 빠지거나 오래된 번역을 찾는 검사까지 단계별로 정리합니다.
 ---
 # 사이트 번역하기
-
-> [!NOTE]
-> 이 페이지는 [영어 원문](translate-site.md)의 번역입니다. 내용이 다르면 영어 문서가 우선합니다.
 
 이 페이지는 사이트 작성자를 위한 것입니다. 테마 자체의 문서나 인터페이스 문구를 번역하려면 [번역 규칙](translation.ko.md)을 보세요. 아래 단계마다 자세한 규칙은 [설정](configuration.ko.md#언어)에 있습니다.
 

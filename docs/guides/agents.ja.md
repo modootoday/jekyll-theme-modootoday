@@ -1,6 +1,7 @@
 ---
 lang: ja
 permalink: /ja/guides/agents/
+translation_of: true
 source_rev: sha256:348988333450
 nav_order: 60
 title: AI エージェント
@@ -13,9 +14,6 @@ sections:
 # AI エージェント
 
 すべてのページは 2 回公開されます。人のための HTML と、エージェントのための元の Markdown です。
-
-> [!NOTE]
-> このページは[英語の原文](agents.md)の翻訳です。内容が異なる場合は英語版が優先されます。
 
 ## Markdown 版
 

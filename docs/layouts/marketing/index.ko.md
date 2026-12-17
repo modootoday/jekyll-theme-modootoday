@@ -1,6 +1,7 @@
 ---
 lang: ko
 permalink: /ko/layouts/marketing/
+translation_of: true
 source_rev: sha256:ac43affce2b2
 nav_order: 40
 title: 마케팅 페이지

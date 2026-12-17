@@ -1,6 +1,7 @@
 ---
 lang: ja
 permalink: /ja/reference/rules/
+translation_of: true
 source_rev: sha256:141e47eea414
 nav_order: 15
 title: Markdown ルール
@@ -9,7 +10,7 @@ description: すべてのページ本文が従う md-components v1 のルール�
 # Markdown ルール
 
 > [!NOTE]
-> このページは[英語の原文](rules.md)の翻訳です。内容が異なる場合は英語版が優先されます。ルールの本文は RULES.md から作られるため、英語のまま表示します。
+> ルールの本文は RULES.md から作られるため、英語のまま表示します。
 
 `modootoday-check` が守らせる Markdown 標準 `md-components v1` のルールです。下の本文はリポジトリの [RULES.md](https://github.com/modootoday/jekyll-theme-modootoday/blob/main/RULES.md) から作られ、そのファイルが唯一の原本です。このページも Jekyll でビルドするため、Liquid の開始記号は波かっこの後に空白を入れて表示します。短くまとめたものは[最初のページを書く](../guides/first-page.ja.md)を読んでください。
 

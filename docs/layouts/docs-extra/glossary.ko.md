@@ -1,6 +1,7 @@
 ---
 lang: ko
 permalink: /ko/layouts/docs-extra/glossary/
+translation_of: true
 source_rev: sha256:1a30df89e7fd
 nav_order: 4
 title: 용어집 데모

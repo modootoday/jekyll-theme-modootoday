@@ -1,15 +1,13 @@
 ---
 lang: ja
 permalink: /ja/reference/api/
+translation_of: true
 source_rev: sha256:f835b1e483ae
 nav_order: 10
 title: 公開 API
 description: このテーマがサイト向けに文書化している名前、クラス、include、ファイルをまとめます。メジャーバージョンの中では変わらず、変わるときの決まりも説明します。
 ---
 # 公開 API
-
-> [!NOTE]
-> このページは[英語の原文](api.md)の翻訳です。内容が異なる場合は英語版が優先されます。
 
 公開 API はこのページにまとめてあり、変更は `CHANGELOG.md` に記録されます。一覧にないもの (内部の include、Sass パーシャルのパス、非公開の `--mt-p-*` プリミティブ、どのルールにも書かれていない HTML の細部) は、どのリリースでも変わることがあります。
 

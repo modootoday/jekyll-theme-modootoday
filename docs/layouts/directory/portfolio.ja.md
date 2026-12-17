@@ -1,6 +1,7 @@
 ---
 lang: ja
 permalink: /ja/layouts/directory/portfolio/
+translation_of: true
 source_rev: sha256:c28d1748be21
 nav_order: 1
 title: ポートフォリオのデモ

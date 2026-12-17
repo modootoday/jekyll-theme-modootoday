@@ -19,7 +19,7 @@ The audit after 1.12.0 (D27) found the "this page is a translation" note on some
 - Front matter `translation_of: true` prints a note alert right under the page's `h1`, or after the hero that holds it (adr:modootoday/20261217133252), in every layout built on `default`, once. The original is the default-language page, post or collection document with the same `ref:`, else the one at this URL without its leading `/<lang>/` (matched in any case, so `/pt-br/` serves `pt-BR`); nothing prints when it does not exist, when it is the page itself, or on a default-language page. A site path (`translation_of: /guides/start/`) names the original instead; the string `"true"` counts as `true`.
 - The text is the new catalog key `translation.note`, whose `[original]` placeholder becomes a link (with `hreflang`) labelled `translation.original`; both are in all 23 catalogs, and a site overrides them in `_data/i18n/<lang>.yml`. The wording names no language, so it fits any default language.
 - The note is the same `blockquote.mt-callout-note` an alert renders, with `data-part="translation"`.
-- Opt-in per page or through `defaults`, so pages with a hand-written note do not show it twice; the docs site sets it on its translated pages that had no note and keeps its hand notes until those pages are next edited.
+- Opt-in per page or through `defaults`, so pages with a hand-written note do not show it twice. The docs site sets it on every Korean and Japanese page whose layout is built on `doc` and carries no hand-written note; `test/system/docs/rules.rb` fails on a page that misses the key or keeps such a note.
 
 ## Consequences
 

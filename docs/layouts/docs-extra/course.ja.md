@@ -1,6 +1,7 @@
 ---
 lang: ja
 permalink: /ja/layouts/docs-extra/course/
+translation_of: true
 source_rev: sha256:d0dc6cc4be4a
 nav_order: 6
 title: コースのデモ

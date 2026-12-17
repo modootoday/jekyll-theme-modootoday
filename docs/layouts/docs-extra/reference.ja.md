@@ -1,6 +1,7 @@
 ---
 lang: ja
 permalink: /ja/layouts/docs-extra/reference/
+translation_of: true
 source_rev: sha256:80600af93cf4
 nav_order: 1
 title: リファレンスのデモ

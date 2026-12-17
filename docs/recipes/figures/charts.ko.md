@@ -1,15 +1,13 @@
 ---
 lang: ko
 permalink: /ko/recipes/figures/charts/
+translation_of: true
 source_rev: sha256:f4f8d8428aa4
 nav_order: 26
 title: 차트
 description: Markdown 표를 차트 figure로 바꾸거나 데이터 파일을 차트로 보여 주고, 표는 모든 독자가 받는 텍스트로 남깁니다.
 ---
 # 차트
-
-> [!NOTE]
-> 이 페이지는 [영어 원문](charts.md)의 번역입니다. 내용이 다르면 영어 문서가 우선합니다.
 
 차트는 Markdown 표에서 시작합니다. 테마는 표를 차트 figure(`figure.mt-chart`)에 넣고, 표는 그 안에 차트의 텍스트로 남습니다. 그래서 JavaScript가 없는 독자, 스크린 리더, github.com, 페이지의 Markdown 버전과 `llms-full.txt`가 모두 숫자를 받습니다. 사이트에 Chart.js를 두면 테마가 표에서 차트를 그리고, 표는 그 아래 *차트 데이터* 펼침 상자로 접힙니다. Chart.js가 없으면 독자에게는 표가 보입니다.
 

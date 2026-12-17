@@ -1,6 +1,7 @@
 ---
 lang: ko
 permalink: /ko/recipes/figures/widgets/
+translation_of: true
 source_rev: sha256:2399c2e4c053
 nav_order: 28
 title: 위젯
@@ -8,9 +9,6 @@ description: 직접 만든 custom element를 Markdown에서 페이지에 넣고,
 widget_props: {x-counter: {start: 10, step: 10, label: 10 더하기}}
 ---
 # 위젯
-
-> [!NOTE]
-> 이 페이지는 [영어 원문](widgets.md)의 번역입니다. 내용이 다르면 영어 문서가 우선합니다.
 
 위젯은 계산기나 실시간 상태 상자처럼 직접 만든 custom element를 Markdown에서 페이지에 넣은 것입니다. 테마는 위젯 코드를 제공하지 않습니다. 테마는 요소를 놓고, 설정을 넘기고, 그 요소가 있는 페이지에서만 모듈을 불러오며, JavaScript가 없는 독자와 github.com, 페이지의 Markdown 버전, `llms-full.txt`를 위해 대체 텍스트를 남깁니다.
 

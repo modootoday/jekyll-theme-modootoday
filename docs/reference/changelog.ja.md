@@ -1,6 +1,7 @@
 ---
 lang: ja
 permalink: /ja/reference/changelog/
+translation_of: true
 source_rev: sha256:a6ae06fb7d25
 nav_order: 40
 title: 変更履歴

@@ -1,6 +1,7 @@
 ---
 lang: ja
 permalink: /ja/guides/structured-data/
+translation_of: true
 source_rev: sha256:a22bcac73dde
 nav_order: 80
 title: 構造化データ
@@ -11,9 +12,6 @@ sources:
   - {title: "Google Search Central: General structured data guidelines", url: "https://developers.google.com/search/docs/appearance/structured-data/sd-policies"}
 ---
 # 構造化データ
-
-> [!NOTE]
-> このページは[英語の原文](structured-data.md)の翻訳です。内容が異なる場合は英語版が優先されます。
 
 `_config.yml` に `url:` があると、全ページに schema.org の `@graph` を収めた `<script type="application/ld+json">` ブロックが 1 つ入ります。検索エンジンや AI ツールはこれでページの内容を把握します。schema.org の URL は絶対 URL である必要があるため、`url:` がなければ何も出力しません。
 

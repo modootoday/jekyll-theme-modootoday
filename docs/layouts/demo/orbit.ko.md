@@ -1,6 +1,7 @@
 ---
 lang: ko
 permalink: /ko/layouts/demo/orbit/
+translation_of: true
 source_rev: sha256:04708e1542e8
 nav_exclude: true
 title: 히어로 모듈 데모

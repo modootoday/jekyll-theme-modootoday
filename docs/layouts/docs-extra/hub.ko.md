@@ -1,6 +1,7 @@
 ---
 lang: ko
 permalink: /ko/layouts/docs-extra/hub/
+translation_of: true
 source_rev: sha256:1db1bc700378
 nav_order: 5
 title: 허브 데모

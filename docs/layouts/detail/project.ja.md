@@ -1,6 +1,7 @@
 ---
 lang: ja
 permalink: /ja/layouts/detail/project/
+translation_of: true
 source_rev: sha256:d5c9af22ca4a
 nav_order: 1
 title: プロジェクトのデモ

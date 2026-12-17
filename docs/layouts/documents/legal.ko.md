@@ -1,6 +1,7 @@
 ---
 lang: ko
 permalink: /ko/layouts/documents/legal/
+translation_of: true
 source_rev: sha256:190b964fbc4f
 nav_order: 1
 title: 법적 고지 데모

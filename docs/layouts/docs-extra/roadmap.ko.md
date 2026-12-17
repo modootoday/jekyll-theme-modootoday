@@ -1,6 +1,7 @@
 ---
 lang: ko
 permalink: /ko/layouts/docs-extra/roadmap/
+translation_of: true
 source_rev: sha256:ff8f8fcdf7c9
 nav_order: 3
 title: 로드맵 데모

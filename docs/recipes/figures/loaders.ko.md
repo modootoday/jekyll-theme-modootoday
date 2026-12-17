@@ -1,6 +1,7 @@
 ---
 lang: ko
 permalink: /ko/recipes/figures/loaders/
+translation_of: true
 source_rev: sha256:db85e01fbfa0
 nav_order: 20
 title: 다이어그램과 수식 로더
@@ -9,9 +10,6 @@ description: 내장 로더나 직접 만든 로더로 Mermaid 다이어그램과
 # 다이어그램과 수식 로더
 
 이 방법들은 읽는 사람의 브라우저에서 다이어그램과 수식을 그립니다. 스크립트가 필요 없는 정적 그림과의 비교는 [수식과 다이어그램](math-diagrams.ko.md)에 있습니다.
-
-> [!NOTE]
-> 이 페이지는 [영어 원문](loaders.md)의 번역입니다. 내용이 다르면 영어 문서가 우선합니다.
 
 ## 내장 로더
 

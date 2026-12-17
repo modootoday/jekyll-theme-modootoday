@@ -1,6 +1,7 @@
 ---
 lang: ja
 permalink: /ja/layouts/directory/integrations/
+translation_of: true
 source_rev: sha256:25e46d0cb2de
 nav_order: 6
 title: 連携のデモ

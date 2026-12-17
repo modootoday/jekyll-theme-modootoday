@@ -1,6 +1,7 @@
 ---
 lang: ko
 permalink: /ko/layouts/docs-extra/api/
+translation_of: true
 source_rev: sha256:0680ec974b29
 nav_order: 8
 title: API 레퍼런스 데모

@@ -1,6 +1,7 @@
 ---
 lang: ja
 permalink: /ja/recipes/figures/loaders/
+translation_of: true
 source_rev: sha256:db85e01fbfa0
 nav_order: 20
 title: 図と数式のローダー
@@ -9,9 +10,6 @@ description: 組み込みのローダーや独自のローダーで Mermaid の�
 # 図と数式のローダー
 
 これらの方法は、読み手のブラウザーで図と数式を描きます。スクリプトの要らない静的な図との比較は[数式と図](math-diagrams.ja.md)にあります。
-
-> [!NOTE]
-> このページは[英語の原文](loaders.md)の翻訳です。内容が異なる場合は英語版が優先されます。
 
 ## 組み込みローダー
 

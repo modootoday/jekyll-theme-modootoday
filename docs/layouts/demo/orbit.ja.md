@@ -1,6 +1,7 @@
 ---
 lang: ja
 permalink: /ja/layouts/demo/orbit/
+translation_of: true
 source_rev: sha256:04708e1542e8
 nav_exclude: true
 title: ヒーローモジュールのデモ

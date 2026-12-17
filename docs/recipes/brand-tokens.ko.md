@@ -1,6 +1,7 @@
 ---
 lang: ko
 permalink: /ko/recipes/brand-tokens/
+translation_of: true
 source_rev: sha256:b1a307b104f6
 nav_order: 15
 title: 브랜드 토큰
@@ -10,9 +11,6 @@ preload:
   - {href: /assets/fonts/fraunces/fraunces-600-latin.woff2, as: font, type: font/woff2}
 ---
 # 브랜드 토큰
-
-> [!NOTE]
-> 이 페이지는 [영어 원문](brand-tokens.md)의 번역입니다. 내용이 다르면 영어 문서가 우선합니다.
 
 이 페이지에는 가상의 청록색 브랜드와 자체 호스팅한 제목 글꼴을 입혔습니다. 라이트와 다크를 바꿔 가며 두 팔레트를 확인해 보세요. 나머지 문서는 기본 모습을 그대로 유지합니다.
 

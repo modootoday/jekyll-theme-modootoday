@@ -1,15 +1,13 @@
 ---
 lang: ja
 permalink: /ja/guides/accessibility/
+translation_of: true
 source_rev: sha256:629abd66ec01
 nav_order: 70
 title: アクセシビリティ
 description: キーボード操作、スクリーンリーダー、スマートフォンのセーフエリア、タッチターゲットの大きさ、ハイコントラスト、視差効果を減らす設定への対応を説明します。
 ---
 # アクセシビリティ
-
-> [!NOTE]
-> このページは[英語の原文](accessibility.md)の翻訳です。内容が異なる場合は英語版が優先されます。
 
 テーマは設定なしで WCAG 2.2 AA を目指しています。このページでは、テーマが読者のために行うことと、それを変える 2つの設定をまとめます。
 

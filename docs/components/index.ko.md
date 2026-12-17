@@ -1,6 +1,7 @@
 ---
 lang: ko
 permalink: /ko/components/
+translation_of: true
 source_rev: sha256:9bb8d9ce0519
 nav_order: 0
 layout: examples
@@ -71,9 +72,6 @@ sections:
 컴포넌트는 텍스트와 인라인부터 사이트 공통 요소까지 용도별로 묶고, 묶음 안에서는 영어 제목의 A-Z 순서로 놓습니다. 어느 언어에서나 영어 페이지와 순서가 같습니다. 버튼과 카드는 [페이지 섹션](#페이지-섹션) 묶음에 있습니다.
 
 [키친싱크 열기](kitchen-sink.ko.md) [설정](../guides/configuration.ko.md)
-
-> [!NOTE]
-> 이 페이지는 [영어 원문](index.md)의 번역입니다. 내용이 다르면 영어 문서가 우선합니다.
 
 ## 텍스트와 인라인
 

@@ -1,6 +1,7 @@
 ---
 lang: ko
 permalink: /ko/reference/changelog/
+translation_of: true
 source_rev: sha256:a6ae06fb7d25
 nav_order: 40
 title: 변경 이력

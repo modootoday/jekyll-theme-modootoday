@@ -1,6 +1,7 @@
 ---
 lang: ja
 permalink: /ja/
+translation_of: true
 source_rev: sha256:cf7f8802f73a
 toc: false
 hero: {visual: showcase}
@@ -54,9 +55,6 @@ permalink: pretty
 3. [コンポーネント](components/index.ja.md)と[キッチンシンク](components/kitchen-sink.ja.md)から選びます。
 4. [設定](guides/configuration.ja.md)で調整し、5つの[プリセット](guides/customize.ja.md#プリセット)から1つを選び、トークンと `_sass` で見た目を[カスタマイズ](guides/customize.ja.md)します。
 5. Markdown 版と `llms.txt` で[エージェントが読める](guides/agents.ja.md)ようにします。
-
-> [!NOTE]
-> このページは[英語の原文](index.md)の翻訳です。内容が異なる場合は英語版が優先されます。
 
 ## 今すぐ始める
 

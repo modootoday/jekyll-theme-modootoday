@@ -1,15 +1,13 @@
 ---
 lang: ko
 permalink: /ko/guides/accessibility/
+translation_of: true
 source_rev: sha256:629abd66ec01
 nav_order: 70
 title: 접근성
 description: 키보드 사용, 스크린 리더, 휴대폰의 안전 영역, 터치 대상 크기, 고대비 모드, 동작 줄이기 설정을 테마가 어떻게 지원하는지 설명합니다.
 ---
 # 접근성
-
-> [!NOTE]
-> 이 페이지는 [영어 원문](accessibility.md)의 번역입니다. 내용이 다르면 영어 문서가 우선합니다.
 
 테마는 따로 설정하지 않아도 WCAG 2.2 AA를 목표로 합니다. 이 페이지는 테마가 독자를 위해 하는 일과, 이를 바꾸는 두 가지 설정을 정리합니다.
 

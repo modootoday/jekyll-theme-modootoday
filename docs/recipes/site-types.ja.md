@@ -1,6 +1,7 @@
 ---
 lang: ja
 permalink: /ja/recipes/site-types/
+translation_of: true
 source_rev: sha256:a189302ba5d6
 nav_order: 30
 title: サイトの種類

@@ -1,6 +1,7 @@
 ---
 lang: ko
 permalink: /ko/guides/structured-data/
+translation_of: true
 source_rev: sha256:a22bcac73dde
 nav_order: 80
 title: 구조화 데이터
@@ -11,9 +12,6 @@ sources:
   - {title: "Google Search Central: General structured data guidelines", url: "https://developers.google.com/search/docs/appearance/structured-data/sd-policies"}
 ---
 # 구조화 데이터
-
-> [!NOTE]
-> 이 페이지는 [영어 원문](structured-data.md)의 번역입니다. 내용이 다르면 영어 문서가 우선합니다.
 
 `_config.yml`에 `url:`이 있으면 모든 페이지에 schema.org `@graph`를 담은 `<script type="application/ld+json">` 블록이 하나 들어갑니다. 검색 엔진과 AI 도구는 이것으로 페이지가 무엇인지 파악합니다. schema.org URL은 절대 주소여야 하므로 `url:`이 없으면 아무것도 출력하지 않습니다.
 

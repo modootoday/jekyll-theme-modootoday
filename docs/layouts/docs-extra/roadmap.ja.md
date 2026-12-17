@@ -1,6 +1,7 @@
 ---
 lang: ja
 permalink: /ja/layouts/docs-extra/roadmap/
+translation_of: true
 source_rev: sha256:ff8f8fcdf7c9
 nav_order: 3
 title: ロードマップのデモ

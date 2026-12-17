@@ -1,6 +1,7 @@
 ---
 lang: ja
 permalink: /ja/layouts/
+translation_of: true
 source_rev: sha256:fa8836cac047
 nav_order: 0
 title: レイアウト
