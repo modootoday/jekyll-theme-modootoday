@@ -6,7 +6,7 @@ source_rev: sha256:141e47eea414
 nav_order: 15
 title: Markdown ルール
 description: すべてのページ本文が従う md-components v1 のルールです。github.com、テーマ、Markdown 版で同じように表示するための基準をまとめます。
-last_modified_at: 2026-12-17T12:23:43+00:00
+last_modified_at: 2026-12-17T20:06:46+00:00
 ---
 # Markdown ルール
 
