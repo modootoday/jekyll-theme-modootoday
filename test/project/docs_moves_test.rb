@@ -138,4 +138,25 @@ class DocsMovesTest < Minitest::Test
       s.qa.each { |p| assert page?(s.dir, p), "#{s.name}: qa: #{p.inspect} has no page" }
     end
   end
+
+  # The previews are written by script/docs/previews.mjs (adr:modootoday/20261217113142): a light and a dark WebP of 800 x 500 for
+  # every reference row, nothing else in the folder, and the live-demo include picks the dark one in a <picture>.
+  def test_every_reference_row_has_a_light_and_a_dark_preview
+    names = moves.moved.select(&:ref?).map { |r| File.basename(r.key) }
+    want = names.flat_map { |n| ["#{n}.webp", "#{n}-dark.webp"] }.sort
+    dir = "#{DOCS}/#{DocsIndex::Moves::PREVIEWS}"
+    assert_equal want, Dir.children(dir).sort
+    want.each { |f| assert_equal [800, 500], webp_size(File.binread("#{dir}/#{f}")), f }
+    inc = File.read("#{DOCS}/_includes/live-demo.html")
+    assert_includes inc, '<picture><source media="(prefers-color-scheme: dark)" srcset="{{ _ld.preview | replace: ".webp", "-dark.webp"'
+  end
+
+  def webp_size(b)
+    return nil unless b[0, 4] == "RIFF" && b[8, 4] == "WEBP"
+
+    case b[12, 4]
+    when "VP8 " then b[26, 4].unpack("v2").map { |v| v & 0x3fff }
+    when "VP8X" then [b[24, 3] + "\0", b[27, 3] + "\0"].map { |x| x.unpack1("V") + 1 }
+    end
+  end
 end
