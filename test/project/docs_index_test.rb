@@ -156,6 +156,20 @@ class DocsIndexTest < Minitest::Test
     end
   end
 
+  # A lead is never empty while the item has a word, and a cut always shows " …".
+  def test_changelog_leads_never_come_out_empty
+    long = "x" * 120
+    {
+      "``` fences render with a title" => "```` ``` ```` fences render with a title",
+      "`" => "`` ` ``",
+      "`#{long}` is a long span" => "`#{"x" * 86}…` …",
+      "Word" * 40 => "#{("Word" * 40)[0, 89]} …",
+      "Unclosed ( paren that never ends #{"z " * 40}" => "Unclosed …",
+      "Fake \u00015\u0001 mark and a\u0000 nul" => "Fake 5 mark and a nul",
+      "(open never closes" => "open …"
+    }.each { |item, want| assert_equal want, DocsIndex::Lead.call(item), item.inspect }
+  end
+
   def test_rules_page_carries_every_rules_heading_in_every_language
     heads = File.read("#{ROOT}/RULES.md").scan(/^## .+$/)
     pages = Dir.glob("#{DOCS}/reference/rules{,.*}.md")
