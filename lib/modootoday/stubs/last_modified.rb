@@ -18,8 +18,10 @@ module Modootoday
       def wanted
         guard!
         files.each_with_object({}) do |rel, out|
-          text = File.read(@s.path(rel))
-          fm = @s.front_matter_of(rel)
+          next unless File.file?(@s.path(rel)) # a record page planned in this run is not written yet
+
+          text = closed(File.read(@s.path(rel)))
+          fm = front_matter(rel, text)
           next if fm.nil? || fm["last_modified_at"] == false || fm.key?("record") || Pwa.ours?(text)
 
           date = changed(rel) or next
@@ -35,16 +37,30 @@ module Modootoday
         base = cfg["collections_dir"].to_s.empty? ? "" : "#{cfg['collections_dir'].to_s.chomp('/')}/"
         sets = cfg["collections"].is_a?(Hash) ? cfg["collections"].select { |_, v| v.is_a?(Hash) && v["output"] == true }.keys : []
         docs = (["posts"] | sets).flat_map { |l| Dir.glob("#{base}_#{l}/**/*.md", base: @s.root) }
-        (@s.pages.map(&:rel) + docs.sort).uniq
+        (@s.files("**/*.md") + docs.sort).uniq
       end
 
+      # The line keeps the file's newline style; it replaces the old stamp or goes before the closing ---.
       def stamp(text, date)
         head = text[Markdown::FM]
-        line = "last_modified_at: #{date}\n"
-        (head.match?(LINE) ? head.sub(LINE, line) : head.sub(/---\r?\n\z/, "#{line}---\n")) + text[head.size..]
+        nl = head.include?("\r\n") ? "\r\n" : "\n"
+        line = "last_modified_at: #{date}#{nl}"
+        (head.match?(LINE) ? head.sub(LINE, line) : head.sub(/---\r?\n\z/, "#{line}---#{nl}")) + text[head.size..]
       end
 
+      # Jekyll reads front matter whose closing --- ends the file without a newline; give it one.
+      def closed(text) = text.match?(/\A---\r?\n(.*\r?\n)?---\z/m) ? "#{text}#{text.include?("\r\n") ? "\r\n" : "\n"}" : text
+
       private
+
+      def front_matter(rel, text)
+        return unless Markdown.front_matter?(text)
+
+        fm = Markdown.fm(text)
+        fm.is_a?(Hash) ? fm : raise(DataError, "#{rel}: front matter is not a map")
+      rescue Psych::Exception => e
+        raise DataError, "#{rel}: front matter: #{e.message}"
+      end
 
       def guard!
         out, ok = git("rev-parse", "--is-shallow-repository")
@@ -52,14 +68,16 @@ module Modootoday
         raise ConfigError, "#{@s.root}: a shallow clone has no history; fetch it all (actions/checkout fetch-depth: 0)" if out.strip == "true"
       end
 
-      # Each commit's diff, newest first; the first one that touches a line other than the stamp gives the date.
+      # Each commit's diff, newest first (following renames); the first one that touches a line other than the stamp
+      # gives the date. Only lines after the first hunk header are content, so a body line "-- x" is not a file header.
       def changed(rel)
-        out, ok = git("log", "--no-color", "--format=%x00%aI", "-p", "--unified=0", "--", rel)
+        out, ok = git("log", "--follow", "--no-color", "--format=%x00%aI", "-p", "--unified=0", "--", rel)
         return unless ok
 
         out.split("\x00").drop(1).each do |chunk|
           date, *lines = chunk.lines
-          edits = lines.select { |l| l.match?(/\A[+-](?![+-]{2} )/) }
+          body = lines.drop_while { |l| !l.start_with?("@@") }
+          edits = body.select { |l| l.start_with?("+", "-") }
           return date.strip if edits.any? { |l| !l[1..].match?(/\Alast_modified_at:/) }
         end
         nil
