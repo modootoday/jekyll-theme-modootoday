@@ -6,6 +6,7 @@ require "minitest/autorun"
 require "tmpdir"
 require "fileutils"
 require "jekyll"
+require "zlib"
 
 class PageFeaturesTest < Minitest::Test
   ROOT = File.expand_path("../../..", __dir__)
@@ -31,8 +32,9 @@ class PageFeaturesTest < Minitest::Test
       Dir.chdir(src) { Jekyll::Site.new(conf).process }
       at_exit { FileUtils.rm_rf(dir) }
       out = PAGES.keys.to_h { |n| [File.basename(n, ".md"), File.read(File.join(dir, "_site", n.sub(".md", ".html")))] }
-      css = ->(f) { File.read(File.join(dir, "_site/assets/css", f)).gsub(/\s+/, " ") }
-      out.merge("css" => css.("modootoday.css"), "zoom.css" => css.("modootoday/media/zoom.css"))
+      raw = ->(f) { File.read(File.join(dir, "_site/assets/css", f)) }
+      out.merge("css" => raw.("modootoday.css").gsub(/\s+/, " "), "zoom.css" => raw.("modootoday/media/zoom.css").gsub(/\s+/, " "),
+                "css-raw" => raw.("modootoday.css"), "zoom-raw" => raw.("modootoday/media/zoom.css"))
     end
   end
 
@@ -121,5 +123,16 @@ class PageFeaturesTest < Minitest::Test
     assert_match(/:where\(\.mt-doc ?> ?\.mt-section/, rule)
     assert_match(/:has\(:target\) ?\{ ?content-visibility: ?visible/, css)
     refute_match(/@media print[^@]*content-visibility/, css)
+  end
+
+  # The core sheet grows only with these two settings on; its registry cap must hold that worst case, near-cap margin
+  # included (the budget audit measures the docs build, which turns neither on).
+  def test_core_and_zoom_sheets_fit_their_caps_with_every_feature_on
+    caps = File.read(File.join(ROOT, "_includes/modootoday/assets/registry.html")).scan(/^(core|zoom)\|[^|]*\|[^|]*\|[^|]*\|[^|]*\|(\d+)/).to_h
+    b = self.class.build("modootoday: {reading_progress: true, content_visibility: true, zoom: true}\n")
+    { "core" => b["css-raw"], "zoom" => b["zoom-raw"] }.each do |name, css|
+      gz = Zlib.gzip(css).bytesize
+      assert_operator gz, :<=, 0.95 * caps[name].to_i, "#{name}: #{gz} B gzip, cap #{caps[name]} (cap to use: #{((gz * 1.1) / 128.0).ceil * 128})"
+    end
   end
 end
