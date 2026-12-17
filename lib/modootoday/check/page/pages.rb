@@ -35,7 +35,7 @@ module Modootoday
           Filter.call(ctx, f, text, b, code)
           Chart.call(ctx, f, text, b, code)
           Widget.call(ctx, f, text, b, code)
-          A11yContent.call(ctx, f, Markdown.strip_comments(code))
+          A11yContent.call(ctx, f, Markdown.strip_comments(code), (Markdown.fm(text) rescue nil))
           NewWindow.call(ctx, f, text, Markdown.strip_comments(code))
           FigureDiagrams.call(ctx, f, text)
           FigureFreshness.call(ctx, f, text)
