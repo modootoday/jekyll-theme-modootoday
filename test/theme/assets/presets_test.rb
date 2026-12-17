@@ -96,6 +96,17 @@ class PresetsTest < Minitest::Test
     %w[product stage].each { |name| refute_includes sheets[name], "min-block-size: 1.5rem", name }
   end
 
+  # N12: stacked under a narrow hero, a text-link primary takes the 3rem row of the button below it, label centred,
+  # while its own box (and the rule a preset draws under it) stays on the label.
+  def test_text_presets_give_a_stacked_hero_link_the_button_row
+    sheets = self.class.build("modootoday: {preset: studio}\n")[1]
+    %w[studio editorial].each do |name|
+      narrow = sheets[name].gsub(/\s+/, " ").gsub(/\b0(\.\d)/, '\1')[/@media \(max-width: 29\.99rem\) ?\{(.*?\}) ?\}/, 1].to_s
+      assert_includes rule_selectors(narrow, "margin-block: .75rem"), ".mt-hero .mt-actions > a:first-child", name
+    end
+    %w[product stage].each { |name| refute_includes sheets[name], "29.99rem", name }
+  end
+
   def test_brand_presets_fill_every_primary_action
     sheets = self.class.build("modootoday: {preset: studio}\n")[1]
     %w[product stage].each do |name|

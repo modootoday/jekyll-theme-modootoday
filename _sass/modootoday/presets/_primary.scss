@@ -14,6 +14,9 @@ $mt-primary-all: "#{$mt-primary-links}, button.mt-mk-btn:first-child, .mt-search
     @content;
   }
   .mt-main :is(.mt-actions, .mt-mk-actions) { column-gap: 1.5rem; align-items: baseline; } // outranks .mt-home .mt-actions
+  // A narrow hero stacks its actions (components/core/inline/_hero.scss): the 1.5rem link takes the 3rem button's row,
+  // label centred, through margins, so the rule a preset draws under it stays on the label.
+  @media (max-width: 29.99rem) { .mt-hero .mt-actions > a:first-child { margin-block: .75rem; } }
 }
 
 // Brand fill; the site's button hooks still win.
