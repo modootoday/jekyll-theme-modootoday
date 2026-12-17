@@ -1,7 +1,7 @@
 ---
 lang: ar
 permalink: /ar/
-source_rev: sha256:819c86ebc0b1
+source_rev: sha256:cf7f8802f73a
 toc: false
 hero: {visual: showcase}
 title: الرئيسية
@@ -14,7 +14,7 @@ sections:
 ---
 # توثيق يبقى Markdown عاديًا
 
-يحوّل jekyll-theme-modootoday ملفات GitHub Flavored Markdown القياسية إلى موقع توثيق مرتّب. يُقرأ الملف نفسه بوضوح على github.com وعلى GitHub Pages، وكنسخة Markdown لوكلاء الذكاء الاصطناعي.
+يحوّل `jekyll-theme-modootoday` ملفات GitHub Flavored Markdown القياسية إلى موقع توثيق مرتّب. يُقرأ الملف نفسه بوضوح على github.com وعلى GitHub Pages، وكنسخة Markdown لوكلاء الذكاء الاصطناعي.
 
 [ابدأ الآن](../guides/install.md) [تصفّح المكوّنات](../components/index.md) [GitHub](https://github.com/modootoday/jekyll-theme-modootoday)
 

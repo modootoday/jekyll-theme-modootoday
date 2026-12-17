@@ -1,8 +1,8 @@
 // Right-to-left: components use logical properties (inline-start/end), so dir="rtl" mirrors them.
 // Code and key combinations stay left-to-right inside RTL text (the copy button stays on the right of
-// the code); inline code is isolated so punctuation does not jump.
+// the code); inline code is isolated and left-to-right, so a leading "_" or "." stays at its start in RTL text.
 @include mt-layer(base) {
   pre, .highlight { direction: ltr; text-align: left; }
-  :not(pre) > code, kbd { unicode-bidi: isolate; }
+  :not(pre) > code, kbd { direction: ltr; unicode-bidi: isolate; }
   .mt-kbd, div.highlighter-rouge, figure.highlight { direction: ltr; }
 }
