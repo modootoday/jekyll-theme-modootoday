@@ -42,15 +42,18 @@ class PageFeaturesTest < Minitest::Test
     a, b = sections(self.class.build("")["tabs"])
     assert_includes a, 'data-tabs-group="os"'
     refute_includes b, "data-tabs-group"
-    refute_includes a + b, "data-tabs-sync", "the default (true) prints nothing"
+    refute_includes a + b, "data-tabs-sync", "off by default: only group: syncs"
+    refute_includes a + b, "data-tabs-scope"
   end
 
-  def test_tabs_sync_page_and_false_reach_every_group
-    { "page" => "page", "false" => "false" }.each do |value, attr|
-      secs = sections(self.class.build("modootoday: {tabs_sync: #{value}}\n")["tabs"])
-      assert_equal 2, secs.size
-      secs.each { |s| assert_includes s, %(data-tabs-sync="#{attr}") }
-    end
+  def test_tabs_sync_page_and_true_reach_every_group
+    secs = sections(self.class.build("modootoday: {tabs_sync: page}\n")["tabs"])
+    assert_equal 2, secs.size
+    secs.each { |s| assert_includes s, 'data-tabs-sync="page"' }
+    secs.each { |s| refute_includes s, "data-tabs-scope" }
+    secs = sections(self.class.build("baseurl: /docs\nmodootoday: {tabs_sync: true}\n")["tabs"])
+    secs.each { |s| assert_includes s, 'data-tabs-sync="true" data-tabs-scope="/docs"' }
+    sections(self.class.build("modootoday: {tabs_sync: false}\n")["tabs"]).each { |s| refute_includes s, "data-tabs-sync" }
   end
 
   def zooms(html) = html.scan(/<button type="button" class="mt-zoom" [^>]*>/)

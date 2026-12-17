@@ -35,7 +35,7 @@ A description that starts with a release number in bold marks a key, or the newe
 | `css_layers` | `false` | Wraps the theme CSS in `@layer mt.*`. |
 | `nav` | `main` | The menu file in `_data/nav/`. An entry with `items:` becomes a group. |
 | `sidebar` | `auto` | Side menu on `doc` pages: `auto` when the menu has groups, `true` always, `false` never. |
-| `tabs_sync` | `true` | Tab groups on a page that have the same tab names, or the same `group:`, switch together, and the reader's pick is remembered on later pages. `page` switches them together without remembering; `false` keeps each group on its own. See [Tabs](../components/index.md#tabs). |
+| `tabs_sync` | `false` | Tab groups that share a `group:` key always switch together on their page. `page` also switches groups that have the same tab names; `true` does that too and remembers the reader's pick on later pages of the site, in the browser's local storage. See [Tabs](../components/index.md#tabs). |
 | `page_actions` | `true` | A menu to copy the page or view it as Markdown. `false` turns it off. |
 | `view_transitions` | `true` | **1.11** Crossfades between pages of the site in browsers that support it, keeping the header and the sidebar in place. Readers who ask for less motion get none. `false` turns it off. |
 | `embed_consent` | `false` | **1.11** `true` shows each embed as a link that names the other site. The frame, and anything that site sets, loads only when the reader selects it; without JavaScript the link opens the source. |

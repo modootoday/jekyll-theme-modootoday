@@ -1,6 +1,6 @@
 // section[data-tabs]: h3 + code pairs become APG tabs; all visible without JS.
-// Groups with the same data-tabs-group, or else the same tab names, switch together (adr:modootoday/20261217045130), and
-// the choice is kept in localStorage unless data-tabs-sync is "page" or "false".
+// Groups with the same data-tabs-group switch together; data-tabs-sync="page" also pairs groups with the same tab names,
+// and "true" keeps the pick in localStorage under data-tabs-scope (the base path) (adr:modootoday/20261217045130).
 const select = (tabs, n) => tabs.forEach((t) => {
   const on = t == n;
   t.ariaSelected = on;
@@ -15,7 +15,7 @@ const PREFIX = "mt-tabs:";
 function stored(doc, key, name) {
   try {
     const s = doc.defaultView.localStorage;
-    return name ? s.setItem(PREFIX + key, name) : s.getItem(PREFIX + key);
+    return name ? s.setItem(key, name) : s.getItem(key);
   } catch (e) {
     return null;
   }
@@ -38,7 +38,7 @@ function choose(doc, groups, tabs, b) {
     doc.defaultView.scrollBy(0, shift);
   }
   if (tabs._keep) {
-    stored(doc, tabs._key, b.textContent);
+    stored(doc, tabs._keep, b.textContent);
   }
 }
 
@@ -63,12 +63,12 @@ function tabify(doc, sec, g, groups) {
     tabs.push(b);
   });
   const sync = sec.dataset.tabsSync;
-  if (sync != "false") {
-    tabs._key = sec.dataset.tabsGroup || tabs.map((t) => t.textContent).sort().join("\u001f");
-    tabs._keep = sync != "page";
+  tabs._key = sec.dataset.tabsGroup || (sync && tabs.map((t) => t.textContent).sort().join("\u001f"));
+  if (tabs._key) {
+    tabs._keep = sync == "true" && `${PREFIX}${sec.dataset.tabsScope || ""}:${tabs._key}`;
     groups.set(tabs._key, [...(groups.get(tabs._key) || []), tabs]);
   }
-  const saved = tabs._keep && stored(doc, tabs._key);
+  const saved = tabs._keep && stored(doc, tabs._keep);
   select(tabs, (saved && named(tabs, saved)) || tabs[0]);
   list.addEventListener("keydown", (e) => {
     const i = tabs.indexOf(doc.activeElement);
