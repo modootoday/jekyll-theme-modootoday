@@ -149,6 +149,8 @@ jobs:
         with:
           persist-credentials: false
           submodules: true
+          # The docs stamps are commit dates: a shallow clone has no history to read them from.
+          fetch-depth: 0
       - uses: ruby/setup-ruby@v1
         with:
           ruby-version: "3.3.4"
@@ -158,6 +160,8 @@ jobs:
           node-version: 24
           cache: npm
       - run: npm ci
+      - name: Docs last_modified_at stamps match git (fix with bundle exec rake fix after committing)
+        run: ruby exe/modootoday-stubs docs --last-modified --check
       - name: Build docs/ with this checkout's theme (github-pages 232)
         run: test/system/site/build-docs.sh docs/_site
       - name: Check docs/
