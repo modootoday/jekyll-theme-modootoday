@@ -41,6 +41,8 @@ check "spec ids resolve" ruby test/project/spec_ids_test.rb
 for t in readme docs_moves docs_index component_names governance i18n_lint layout release_notes version; do
   check "project test $t" ruby "test/project/${t}_test.rb"
 done
+# The checker runs outside any bundle in the starters' CI, so its libraries may require only what ships with Ruby.
+check "stdlib requires" ruby test/checker/stdlib_requires_test.rb
 check "i18n catalogs" ruby script/i18n-build --check
 # Word splitting is intended: ranges holds git rev-list arguments.
 # shellcheck disable=SC2086
