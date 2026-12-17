@@ -6,12 +6,12 @@ module Modootoday
     # the include ignores anything else, so a typo would silently print nothing (adr:modootoday/20261217004808).
     # A robots.txt stub (layout: robots): its preset and lists, and a baseurl crawlers never look under (adr:modootoday/20261217005009).
     module RobotsMeta
-      FLAGS = %w[noindex nosnippet noarchive].freeze
+      FLAGS = %w[noindex nofollow noimageindex notranslate indexifembedded none all nosnippet noarchive].freeze
       NUMBERS = %w[max_snippet max_video_preview].freeze
       PREVIEW = %w[none standard large].freeze
       KEYS = (FLAGS + NUMBERS + %w[index max_image_preview unavailable_after]).freeze
       AI = %w[allow-all block-training block-all-ai].freeze
-      DATE = /\A\d{4}-\d{2}-\d{2}([T ]\d{2}:\d{2}(:\d{2})?)?/
+      DATE = /\A(\d{4})-(\d{2})-(\d{2})([T ]\d{2}:\d{2}(:\d{2})?(Z|[+-]\d{2}:?\d{2})?)?\z/
 
       module_function
 
@@ -61,7 +61,14 @@ module Modootoday
         return "must be a whole number, -1 for no limit" if NUMBERS.include?(k) && !(x.is_a?(Integer) && x >= -1)
         return "must be #{PREVIEW[0..-2].join(', ')} or #{PREVIEW.last}" if k == "max_image_preview" && !PREVIEW.include?(x)
 
-        "must be a date such as 2027-01-31" if k == "unavailable_after" && !(x.is_a?(Date) || x.is_a?(Time) || x.to_s.match?(DATE))
+        "must be a date such as 2027-01-31" if k == "unavailable_after" && !date?(x)
+      end
+
+      def date?(x)
+        return true if x.is_a?(Date) || x.is_a?(Time)
+
+        m = x.to_s.match(DATE)
+        m && Date.valid_date?(m[1].to_i, m[2].to_i, m[3].to_i)
       end
     end
   end

@@ -1,7 +1,7 @@
 ---
 lang: ja
 permalink: /ja/guides/configuration/
-source_rev: sha256:a8580f8fd7cf
+source_rev: sha256:86c7e5013264
 nav_order: 20
 title: 設定
 description: _config.yml の modootoday キーに書くサイト全体の設定をすべてまとめ、それぞれの既定値、変わる点、詳しく説明しているページを示します。
@@ -189,7 +189,7 @@ github:
 
 ### スニペットの制御
 
-ページは front matter の `robots:` で、検索結果での引用のされ方を決めます。テーマはこの値と `noindex: true` をまとめて `<meta name="robots">` を 1 つ出力し、どちらもなければタグを入れません。出力するのは検索エンジンが文書化しているディレクティブだけです。`noindex`(または `index: false`)、`nosnippet`、`max_snippet`(文字数。`0` はスニペットなし、`-1` は無制限)、`max_image_preview`(`none`、`standard`、`large`)、`max_video_preview`(秒。`-1` は無制限)、`noarchive`、`unavailable_after`(日付)です。Google の AI による概要と AI モードも同じ制御に従います。`noai` のように、どの検索エンジンも文書化していないキーや値は `modootoday-check` が報告します(adr:modootoday/20261217004808)。
+ページは front matter の `robots:` で、検索結果での引用のされ方を決めます。テーマはこの値と `noindex: true` をまとめて `<meta name="robots">` を 1 つ出力し、どちらもなければタグを入れません。出力するのは検索エンジンが文書化しているディレクティブだけです。`noindex`(または `index: false`)、`nofollow`、`noimageindex`、`notranslate`、`indexifembedded`、`none`、`all`(それぞれ `true` で出力)、`nosnippet`、`max_snippet`(文字数。`0` はスニペットなし、`-1` は無制限)、`max_image_preview`(`none`、`standard`、`large`)、`max_video_preview`(秒。`-1` は無制限)、`noarchive`、`unavailable_after`(日付)です。Google の AI による概要と AI モードも同じ制御に従います。`noai` のように、どの検索エンジンも文書化していないキーや値は `modootoday-check` が報告します(adr:modootoday/20261217004808)。
 
 ```yaml
 ---

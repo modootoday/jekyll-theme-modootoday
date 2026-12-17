@@ -13,6 +13,9 @@ class SearchControlsTest < Minitest::Test
     "t/plain.md" => ["title: Plain\n"],
     "t/hidden.md" => ["title: Hidden\nnoindex: true\n"],
     "t/snip.md" => ["title: Snip\nrobots: {nosnippet: true, max_snippet: 0, max_image_preview: large, max_video_preview: -1, noarchive: true, unavailable_after: 2027-01-31}\n"],
+    "t/flags.md" => ["title: Flags\nrobots: {noindex: true, nofollow: true, noimageindex: true, notranslate: true, indexifembedded: true, none: false}\n"],
+    "t/baddate.md" => ["title: Bad date\nrobots: {unavailable_after: \"2027-02-30\", max_snippet: 10}\n"],
+    "t/junkdate.md" => ["title: Junk date\nrobots: {unavailable_after: \"2027-01-31 or so\"}\n"],
     "t/both.md" => ["title: Both\nnoindex: true\nrobots: {max_image_preview: huge, noai: true}\n"],
     "t/stamped.md" => ["title: Stamped\nlast_modified_at: 2026-12-01T10:00:00+09:00\n"],
     "robots.txt" => ["layout: robots\nai: block-training\ndisallow: [/drafts/]\nsitemaps: [/sitemap.xml, https://example.org/blog/sitemap.xml]\n", "# Contact: see /about/\n"],
@@ -24,13 +27,17 @@ class SearchControlsTest < Minitest::Test
 
   def built = self.class.cache[:site] ||= Dir.mktmpdir.then { |dir| at_exit { FileUtils.rm_rf(dir) }; build_site(dir, PAGES) }
 
-  def robots(name) = html(built.last, name).scan(/<meta name="robots" content="([^"]*)">/).flatten
+  def robots(name) = html(built.last, name).scan(/<meta name="robots" content="([^"]*)"[^>]*>/).flatten
+  def sample?(name) = html(built.last, name).include?('<meta name="robots" content="noindex" data-mt-sample>')
 
   def test_snippet_controls_from_front_matter
     assert_empty robots("t/plain")
     assert_equal ["noindex"], robots("t/hidden")
     assert_equal ["nosnippet, max-snippet:0, max-image-preview:large, max-video-preview:-1, noarchive, unavailable_after: 2027-01-31T00:00:00"], robots("t/snip").map { |c| c.sub(/[+-]\d\d:\d\d\z/, "") }
     assert_equal ["noindex"], robots("t/both"), "unknown keys and values print nothing"
+    assert_equal ["noindex, nofollow, noimageindex, notranslate, indexifembedded"], robots("t/flags")
+    assert sample?("t/hidden"), "noindex: true marks a sample page for the checker"
+    refute sample?("t/flags"), "robots: {noindex: true} is a real page"
   end
 
   def test_the_checker_reports_keys_and_values_that_are_not_directives
@@ -39,6 +46,9 @@ class SearchControlsTest < Minitest::Test
     assert_match(%r{t/both\.md: robots\.max_image_preview must be none, standard or large \(got "huge"\)}, o)
     assert_match(%r{t/both\.md: robots\.noai is not a robots directive search engines document}, o)
     refute_match(%r{t/snip\.md: robots}, o)
+    refute_match(%r{t/flags\.md: robots}, o)
+    assert_match(%r{t/baddate\.md: robots\.unavailable_after must be a date}, o)
+    assert_match(%r{t/junkdate\.md: robots\.unavailable_after must be a date}, o)
   end
 
   def txt(name) = File.read("#{built.last}/#{name}")

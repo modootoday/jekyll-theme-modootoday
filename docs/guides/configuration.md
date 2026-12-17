@@ -183,7 +183,7 @@ To use `jekyll-seo-tag` instead, set `seo: false` and put the jekyll-seo-tag `se
 
 ### Snippet controls
 
-A page sets how search results quote it with `robots:` in front matter. The theme prints one `<meta name="robots">` from it, together with `noindex: true`; with neither there is no tag. Only directives search engines document are printed: `noindex` (or `index: false`), `nosnippet`, `max_snippet` (characters; `0` is no snippet, `-1` no limit), `max_image_preview` (`none`, `standard` or `large`), `max_video_preview` (seconds, `-1` no limit), `noarchive` and `unavailable_after` (a date). Google's AI Overviews and AI Mode follow the same controls. `modootoday-check` reports any other key or value, such as `noai`, which no search engine documents (adr:modootoday/20261217004808).
+A page sets how search results quote it with `robots:` in front matter. The theme prints one `<meta name="robots">` from it, together with `noindex: true`; with neither there is no tag. Only directives search engines document are printed: `noindex` (or `index: false`), `nofollow`, `noimageindex`, `notranslate`, `indexifembedded`, `none`, `all` (each `true` to print it), `nosnippet`, `max_snippet` (characters; `0` is no snippet, `-1` no limit), `max_image_preview` (`none`, `standard` or `large`), `max_video_preview` (seconds, `-1` no limit), `noarchive` and `unavailable_after` (a date). Google's AI Overviews and AI Mode follow the same controls. `modootoday-check` reports any other key or value, such as `noai`, which no search engine documents (adr:modootoday/20261217004808).
 
 ```yaml
 ---
