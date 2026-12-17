@@ -33,7 +33,9 @@ export async function checkInlineCodeWrap(page, scheme, url, fails) {
       `<div class="highlighter-rouge"><pre><code>${long}${long}</code></pre></div>`;
     host.prepend(box);
     const over = document.documentElement.scrollWidth - innerWidth;
-    const wide = [...box.querySelectorAll(":not(pre) > code")].filter((e) => e.getBoundingClientRect().right > innerWidth + 1).map((e) => e.parentElement.tagName.toLowerCase());
+    // Each line of a broken span against its own column, not the viewport: a few px past it scroll a stacked table cell.
+    const past = (e) => [...e.getClientRects()].some((r) => r.right > e.parentElement.closest("p, li, h2").getBoundingClientRect().right + 1);
+    const wide = [...box.querySelectorAll(":not(pre) > code")].filter(past).map((e) => e.parentElement.tagName.toLowerCase());
     // Accepted (L23): a hyphenated span may break after a hyphen in a narrow column, but no piece runs past the column.
     const narrow = Object.assign(document.createElement("p"), { innerHTML: "Use the <code>news-article-layout</code> here." });
     narrow.style.inlineSize = "9ch";
@@ -46,7 +48,7 @@ export async function checkInlineCodeWrap(page, scheme, url, fails) {
     return { over, wide, preScrolls, hyphenOver };
   }, LONG);
   if (r.over > 1) fails.push(`inline code: horizontal overflow ${r.over}px at ${W}px ${scheme} ${url}`);
-  for (const t of r.wide) fails.push(`inline code in <${t}> runs past the viewport at ${W}px ${scheme} ${url}`);
+  for (const t of r.wide) fails.push(`inline code in <${t}> runs past its column at ${W}px ${scheme} ${url}`);
   if (r.hyphenOver) fails.push(`inline code: a hyphenated span runs past a narrow column at ${W}px ${scheme} ${url}`);
   if (!r.preScrolls) fails.push(`inline code: fenced block no longer scrolls on its own at ${W}px ${scheme} ${url}`);
   await page.setViewportSize({ width: 1024, height: 900 });
