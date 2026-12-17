@@ -22,6 +22,8 @@ These layouts cover the pages around a manual. They load `modootoday-docs-extra.
 
 Each release lists its changes under the five category headings, in that order, with labels in the page language. Items are Markdown. `modootoday-check` reports any other key, so a typo such as `fix:` does not vanish silently.
 
+kramdown renders items as it renders body text, so a bare `--` becomes an en dash and `---` an em dash (GitHub leaves both): a flag written `--json` in an item reads "–json". Write flags and options as code, `` `--json` ``. The Markdown fields of the `reference` and `glossary` layouts work the same way; [Markdown rules](../../reference/rules.md) lists the other differences from GitHub.
+
 Feed: a changelog can also be an Atom feed, one entry per release, with no plugin. Add a second file, `changelog.xml`, that holds only front matter and names the changelog page in `feed_source:`; then `feed:` on the changelog page links the feed in the head and as a Subscribe link under the title. `releases_feed: true` adds GitHub's releases feed of the site's repository (from `site.github`) as a second link; give its URL instead where `site.github` is not available.
 
 ```yaml
