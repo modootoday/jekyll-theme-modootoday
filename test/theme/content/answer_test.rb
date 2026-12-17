@@ -14,6 +14,7 @@ class AnswerTest < Minitest::Test
             "  - \"A. Author, <Book>, 2024\"\n  - {title: No link, url: \"javascript:alert(1)\"}\n"
   PAGES = {
     "t/answer.md" => ["title: Answer\nsummary: \"Use <b>the</b> theme & build.\"\n#{SOURCES}", "# Answer\n\nBody text.\n\n## Part\n\nMore.\n"],
+    "_posts/2026-12-02-wire.md" => ["layout: news-article\ntitle: Wire\nsummary: Short.\n#{SOURCES}"],
     "t/plain.md" => ["title: Plain\n"],
     "_posts/2026-12-01-note.md" => ["layout: post\ntitle: Note\nsummary: Short answer.\n#{SOURCES}"],
     "t/bad.md" => ["title: Bad\nsummary: [a, b]\nsources:\n  - \"\"\n  - {title: X, url: \"ftp://x\", rel: me}\n  - {name: Y}\n"],
@@ -59,6 +60,20 @@ class AnswerTest < Minitest::Test
     assert_equal 1, h.scan('data-part="summary"').size
     assert_equal 1, h.scan('class="mt-sources"').size
     assert_operator h.index("mt-post-header"), :<, h.index("mt-summary")
+  end
+
+  # A news article prints its sources in its own end notes (news/notes.html); the doc frame around it must see them.
+  def test_news_articles_print_one_sources_list_inside_the_article
+    h = File.read(Dir["#{built.last}/**/wire{.html,/index.html}"].first)
+    assert_equal 1, h.scan(%r{<h2[^>]*>Sources</h2>}).size, "one Sources heading"
+    assert_equal 1, h.scan('data-part="sources"').size
+    refute_includes h, 'class="mt-sources"'
+    art = h[/<article.*<\/article>/m]
+    assert_includes art, 'class="mt-news-sources"', "the list sits inside the article"
+    graph = JSON.parse(h[%r{<script type="application/ld\+json">(.*?)</script>}m, 1])["@graph"]
+    cites = graph.find { |n| n.key?("citation") }
+    assert cites, "the visible list is the JSON-LD citation"
+    assert_equal 4, cites["citation"].size
   end
 
   def test_json_ld_abstract_and_citation

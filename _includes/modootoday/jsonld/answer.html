@@ -4,7 +4,8 @@ when the rendered page (content, from default.html) holds the visible block (doc
 {%- include modootoday/doc/answer-marks.html -%}
 {%- assign _ld_ab = page.summary | append: "" | strip_html | normalize_whitespace | strip -%}
 {%- if _ld_ab != "" and page.schema.abstract == nil and content contains mt_mark_summary %},"abstract":{{ _ld_ab | jsonify }}{% endif -%}
-{%- if page.sources.first and page.schema.citation == nil and content contains mt_mark_sources %},"citation":[
+{%- assign _ld_src = false -%}{%- if content contains mt_mark_sources or content contains mt_mark_news_sources -%}{%- assign _ld_src = true -%}{%- endif -%}
+{%- if page.sources.first and page.schema.citation == nil and _ld_src %},"citation":[
 {%- for _s in page.sources -%}{%- unless forloop.first %},{% endunless -%}
 {%- assign _su = _s.url | append: "" | strip -%}{%- assign _st = _s.title | append: "" | normalize_whitespace | strip -%}
 {%- assign _s1 = _su | slice: 0, 1 -%}{%- assign _s2 = _su | slice: 0, 2 -%}{%- if _s1 == "/" and _s2 != "//" -%}{%- assign _su = _su | absolute_url -%}{%- endif -%}
