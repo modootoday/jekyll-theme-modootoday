@@ -1,0 +1,9 @@
+# Page features of 1.13 all on (test/theme/content/page_features_browser_test.rb, audit/features/page-features.mjs).
+title: Features
+markdown: kramdown
+modootoday:
+  zoom: true
+  reading_progress: true
+  content_visibility: true
+  tabs_sync: true
+  showcase: {enabled: true, starter: docs, docs_url: "https://example.org/docs/", use_url: "https://example.org/use/"}

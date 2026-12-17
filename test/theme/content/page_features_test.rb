@@ -91,13 +91,13 @@ class PageFeaturesTest < Minitest::Test
     refute_includes b["css"], "mt-reading"
   end
 
-  def test_reading_progress_bar_is_css_only_for_screens_with_motion
+  def test_reading_progress_bar_is_css_only_for_screens
     b = self.class.build("modootoday: {reading_progress: true}\n")
     assert_includes body(b["zoom"]), " mt-reading\""
     refute_includes body(b["zoom-off"]), "mt-reading", "front matter reading_progress: false"
     css = b["css"]
-    assert_match(/@supports \(animation-timeline: ?scroll\(\)\) ?\{ ?@media screen and \(prefers-reduced-motion: ?no-preference\)/, css)
-    assert_match(/\.mt-reading::before ?\{[^}]*content: ?""[^}]*position: ?fixed[^}]*animation-timeline: ?scroll\(root block\)/, css)
+    assert_match(/@supports \(animation-timeline: ?scroll\(\)\) ?\{ ?@media screen ?\{/, css)
+    assert_match(/\.mt-reading::before ?\{[^}]*transform: ?scaleX\(0\)[^}]*animation-timeline: ?scroll\(root block\) ?!important/, css)
     assert_match(/\[dir="?rtl"?\] \.mt-reading::before ?\{ ?transform-origin: ?100% 50%/, css)
   end
 
