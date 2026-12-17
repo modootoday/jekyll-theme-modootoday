@@ -1,7 +1,7 @@
 ---
 lang: ja
 permalink: /ja/guides/structured-data/
-source_rev: sha256:ac00c103292a
+source_rev: sha256:0f2cc018afec
 nav_order: 80
 title: 構造化データ
 description: テーマが全ページに出力する schema.org JSON-LD グラフに何が入るかと、発行者、著者、ページの種類などの値を設定する方法を説明します。
@@ -82,7 +82,7 @@ schema:
 
 [詳細ページのレイアウト](../layouts/detail/index.ja.md)は、画面に出る front matter から主エンティティを作ります。JobPosting の `description` はページ本文の HTML で、住所は PostalAddress です。Event には書いたときの時差(オフセット)、`eventStatus`、`organizer`、`performer` が入ります。PodcastEpisode はサイトの `podcast-feed` ページが説明する PodcastSeries に属します。プロパティはページが書いたものだけを出力します。
 
-`SoftwareApplication` 型のページ(`schema.type`、またはレイアウトごとの `schema.layouts`)には、`app_category`(applicationCategory)、`os`(operatingSystem)、`version`(softwareVersion)が入り、`price` と `currency`(ISO 4217 コード)が `Offer` になります。`schema.type` が `Product` か `SoftwareApplication` の `layout: pricing` ページには、価格が数値のプランごとに `currency_code`(ISO 4217)の通貨の `Offer` が 1 つずつ入ります。`currency:` は画面に出る記号のままです。「要相談」のように価格がテキストのプランは除きます。
+`SoftwareApplication` 型のページ(`schema.type`、またはレイアウトごとの `schema.layouts`)には、`app_category`(applicationCategory)、`os`(operatingSystem)、`version`(softwareVersion)が入り、`price`(数値か `Free`)と `currency`(ISO 4217 コード)が `Offer` になります。YAML は 1.10 を数値 1.1 として読むので、バージョンは `version: "1.10"` のように引用符で囲みます。数値のバージョンやテキストの価格は `modootoday-check` が警告します。`schema.type` が `Product` か `SoftwareApplication` の `layout: pricing` ページには、価格が数値(`15` か `"9.90"`)のプランごとに `currency_code`(ISO 4217)の通貨の `Offer` が 1 つずつ入ります。`currency:` は画面に出る記号のままです。「要相談」のように価格がテキストのプランは除きます。
 
 ## FAQ、用語、学習リソース
 

@@ -1,7 +1,7 @@
 ---
 lang: ja
 permalink: /ja/layouts/detail/
-source_rev: sha256:f0e0368da18b
+source_rev: sha256:daf95e3c679a
 nav_order: 30
 title: 詳細ページ
 description: プロジェクト、事例、求人、イベント、ポッドキャストのエピソードを 1 件ずつ 1 ページで表示し、概要のリスト、行動喚起 1 つ、構造化データを備えます。
@@ -55,7 +55,7 @@ tickets: {url: https://example.com/tickets, price: 2000, currency: JPY}   # ま�
 ---
 ```
 
-カレンダーのリンクは `data:` URL に入った .ics ファイルなので、サーバーなしで動きます。`starts` と `ends` は情報リストと構造化データで、書いたときの時差(オフセット)を保ちます。`address:` のマップは 1 行で表示され、PostalAddress になります。`address:` がなければ、構造化データの会場に住所はありません。`tickets:` は「チケットを入手」ボタンのリンクで、イベントの `offers` にもなります。マップで書くと `price`(0 以上の数値)と `currency`(KRW や USD などの ISO 4217 コード)が販売情報と情報リストの料金の行に入り、0 は無料と表示されます。両方書くか、どちらも書かないでください。URL だけだと販売情報に価格がないため、`modootoday-check` が警告し(次のメジャーバージョンからはエラー)、マップの形を示します。`availability` や販売期間など、さらに書くときは販売情報を自分で書いてください。`schema: {offers: {type: Offer, price: 0, priceCurrency: JPY, availability: https://schema.org/InStock, url: https://example.com/tickets}}` は `tickets:` から作る販売情報の代わりになります。[イベントのデモ](event.ja.md)は自分の front matter を見せています。
+カレンダーのリンクは `data:` URL に入った .ics ファイルなので、サーバーなしで動きます。`starts` と `ends` は情報リストと構造化データで、書いたときの時差(オフセット)を保ちます。日付だけ(`2026-11-20`)なら日付のままです。時刻はオフセット付き(`2026-11-20 19:00:00 +0900`)か、引用符で囲んだテキスト(`"2026-11-20 19:00"`、サイトの `timezone` で読む)で書いてください。YAML は引用符なしで秒まであり、オフセットのない時刻を UTC として読み、`modootoday-check` が警告します。`address:` のマップは 1 行で表示され、PostalAddress になります。`address:` がなければ会場名が住所になります。`tickets:` は「チケットを入手」ボタンのリンクで、イベントの `offers` にもなります。マップで書くと `price`(0 以上の数値)と `currency`(KRW や USD などの ISO 4217 コード)が販売情報と情報リストの料金の行に入り、0 は無料と表示されます。両方書くか、どちらも書かないでください。URL だけだと販売情報に価格がないため、`modootoday-check` が警告し(次のメジャーバージョンからはエラー)、マップの形を示します。`availability` や販売期間など、さらに書くときは販売情報を自分で書いてください。`schema: {offers: {type: Offer, price: 0, priceCurrency: JPY, availability: https://schema.org/InStock, url: https://example.com/tickets}}` は `tickets:` から作る販売情報の代わりになります。[イベントのデモ](event.ja.md)は自分の front matter を見せています。
 
 ## エピソード
 
@@ -94,7 +94,7 @@ explicit: false
 ---
 ```
 
-`show_type`(`episodic` か `serial`)、`guid`(`podcast:guid`)、`locked`(`owner.email` が必要)、`copyright`、`home`(番組のページ)は任意です。項目にはエピソードが書いた値だけが入ります。`audio_length`(なければ RSS が認める長さ 0)、`audio_type`、`duration`(秒で)、`season`、`episode`、`episode_type`(`full`、`trailer`、`bonus`)、`explicit`、`image`、`transcript` です。そのページがあれば、すべてのページの head が `/feed.xml` を RSS としてリンクします([設定](../../guides/configuration.ja.md))。`modootoday-check` は整形式の XML でないフィードを報告します。
+`show_type`(`episodic` か `serial`)、`guid`(`podcast:guid`)、`locked`(`owner.email` が必要)、`copyright`、`home`(番組のページ)は任意です。項目にはエピソードが書いた値だけが入ります。`audio_length`(なければ RSS が認める長さ 0)、`audio_type`、`duration`(秒で)、`season`、`episode`、`episode_type`(`full`、`trailer`、`bonus`)、`explicit`、`image`、`transcript` です(文字起こしの形式は `transcript_type`、なければ拡張子 `.vtt`、`.srt`、`.json`、`.txt` から読み、それ以外は `text/html`)。フィードのページに Apple Podcasts が必須とする `image`、`category`、`explicit` がないとき、`audio` のあるエピソードに `audio_length` がないときは `modootoday-check` が警告します。そのページがあれば、すべてのページの head が `/feed.xml` を RSS としてリンクします([設定](../../guides/configuration.ja.md))。`modootoday-check` は整形式の XML でないフィードを報告します。
 
 ## プロジェクトと事例
 

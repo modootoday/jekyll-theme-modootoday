@@ -1,0 +1,8 @@
+{%- comment -%}Prints include.value as ISO 8601: a date alone as YYYY-MM-DD; a time with an offset, or text without one (read
+in the site time zone), as written; a YAML time that had no offset (read as UTC, so +0000 too) in the site time zone. Facts and lists
+format this output again, so the shown time always matches the datetime.{%- endcomment -%}
+{%- assign _iso_s = include.value | append: "" -%}
+{%- if _iso_s contains ":" -%}
+{%- if _iso_s contains " UTC" or _iso_s contains " +0000" -%}{{ include.value | date_to_xmlschema }}{%- else -%}{{ include.value | date: "%Y-%m-%dT%H:%M:%S%:z" }}{%- endif -%}
+{%- elsif _iso_s != "" -%}{{ include.value | date: "%Y-%m-%d" }}
+{%- endif -%}

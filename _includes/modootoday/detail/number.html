@@ -1,0 +1,11 @@
+{%- comment -%}Sets mt_number to include.value as a number when it is one, or text of digits with at most one inner point
+("9.90", "10"), else nil. include.free: true also reads "free" (any case) as 0.{%- endcomment -%}
+{%- assign mt_number = nil -%}{%- assign _nm_s = include.value | append: "" | strip -%}
+{%- assign _nm_r = _nm_s | remove: "0" | remove: "1" | remove: "2" | remove: "3" | remove: "4" | remove: "5" | remove: "6" | remove: "7" | remove: "8" | remove: "9" -%}
+{%- assign _nm_f = _nm_s | slice: 0 -%}{%- assign _nm_l = _nm_s | slice: -1 -%}
+{%- if _nm_s != "" -%}
+{%- if _nm_r == "" -%}{%- assign mt_number = _nm_s | plus: 0 -%}
+{%- elsif _nm_r == "." -%}{%- unless _nm_f == "." or _nm_l == "." -%}{%- assign mt_number = _nm_s | plus: 0 -%}{%- endunless -%}
+{%- elsif include.free -%}{%- assign _nm_d = _nm_s | downcase -%}{%- if _nm_d == "free" -%}{%- assign mt_number = 0 -%}{%- endif -%}
+{%- endif -%}
+{%- endif -%}

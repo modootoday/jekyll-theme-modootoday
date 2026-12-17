@@ -76,7 +76,7 @@ Other supported types include `SoftwareApplication` with `offers: {type: Offer, 
 
 The [detail layouts](../layouts/detail/index.md) build their main entity from the front matter they show: a JobPosting with the page body as its HTML `description` and a PostalAddress, an Event with its own time offset, `eventStatus`, `organizer` and `performer`, and a PodcastEpisode in the PodcastSeries of the site's `podcast-feed` page. A property is printed only when the page states it.
 
-A page typed `SoftwareApplication` (through `schema.type`, or `schema.layouts` for its layout) takes `app_category` (applicationCategory), `os` (operatingSystem), `version` (softwareVersion), and `price` with `currency` (an ISO 4217 code) as its `Offer`. A `layout: pricing` page whose `schema.type` is `Product` or `SoftwareApplication` gets one `Offer` per plan with a number price, in `currency_code` (ISO 4217; `currency:` stays the symbol shown on the page). Plans with a text price, such as "Custom", are left out.
+A page typed `SoftwareApplication` (through `schema.type`, or `schema.layouts` for its layout) takes `app_category` (applicationCategory), `os` (operatingSystem), `version` (softwareVersion), and `price` (a number, or `Free`) with `currency` (an ISO 4217 code) as its `Offer`; quote a version such as `version: "1.10"`, since YAML reads 1.10 as the number 1.1, and `modootoday-check` warns about a number version or a text price. A `layout: pricing` page whose `schema.type` is `Product` or `SoftwareApplication` gets one `Offer` per plan with a number price (`15` or `"9.90"`), in `currency_code` (ISO 4217; `currency:` stays the symbol shown on the page). Plans with a text price, such as "Custom", are left out.
 
 ## FAQ, terms and learning resources
 
