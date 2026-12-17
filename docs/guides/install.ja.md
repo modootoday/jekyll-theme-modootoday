@@ -126,7 +126,7 @@ GitHub Actions では、ビルドの次のステップに同じ 2行を入れま
 | --- | --- | --- | --- |
 | [docs](https://github.com/modootoday/jekyll-theme-modootoday-docs-starter) | ガイド、データから作るページ、`ko/` と `ja/` の韓国語と日本語 | `terminal` | [ライブデモ](https://modootoday.github.io/jekyll-theme-modootoday-docs-starter/ "new-window") |
 | [blog](https://github.com/modootoday/jekyll-theme-modootoday-blog-starter) | 投稿、著者ページ、アーカイブ、フィード | `editorial` | [ライブデモ](https://modootoday.github.io/jekyll-theme-modootoday-blog-starter/ "new-window") |
-| [landing](https://github.com/modootoday/jekyll-theme-modootoday-landing-starter) | ヒーロー、料金、規約ページ | `product` | [ライブデモ](https://modootoday.github.io/jekyll-theme-modootoday-landing-starter/ "new-window") |
+| [landing](https://github.com/modootoday/jekyll-theme-modootoday-landing-starter) | ヒーロー、料金、法的ページ | `product` | [ライブデモ](https://modootoday.github.io/jekyll-theme-modootoday-landing-starter/ "new-window") |
 | [saas](https://github.com/modootoday/jekyll-theme-modootoday-saas-starter) | 機能、料金、顧客事例、変更履歴、ロードマップ | `product` | [ライブデモ](https://modootoday.github.io/jekyll-theme-modootoday-saas-starter/ "new-window") |
 | [help-center](https://github.com/modootoday/jekyll-theme-modootoday-help-center-starter) | トピックのハブ、記事、よくある質問、英語・韓国語・日本語の用語集 | なし（基本の見た目） | [ライブデモ](https://modootoday.github.io/jekyll-theme-modootoday-help-center-starter/ "new-window") |
 | [portfolio](https://github.com/modootoday/jekyll-theme-modootoday-portfolio-starter) | プロジェクトページのある作品一覧、履歴書、リンクページ、問い合わせフォーム | `studio` | [ライブデモ](https://modootoday.github.io/jekyll-theme-modootoday-portfolio-starter/ "new-window") |
