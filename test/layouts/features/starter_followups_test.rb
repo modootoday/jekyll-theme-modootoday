@@ -23,4 +23,11 @@ class StarterFollowupsTest < Minitest::Test
     assert_match(/:not\(pre\) > code ?\{[^}]*overflow-wrap: anywhere;[^}]*box-decoration-break: clone/, code)
     refute_match(/> code ?\{ ?display: inline-block/, code)
   end
+
+  # N9: text-link presets align an action row on the baseline, so the text link's label sits on its neighbour's line.
+  def test_text_link_presets_align_action_rows_on_the_baseline
+    %w[studio editorial].each do |p|
+      assert_match(/\.mt-main :is\(\.mt-actions, \.mt-mk-actions\) ?\{ ?column-gap: 1\.5rem; align-items: baseline/, css("modootoday/presets/#{p}.css"), p)
+    end
+  end
 end
