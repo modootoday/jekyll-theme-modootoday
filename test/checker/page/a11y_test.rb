@@ -10,10 +10,10 @@ class A11yCheckTest < Minitest::Test
   CHECK = File.expand_path("../../../exe/modootoday-check", __dir__)
   ENV0 = { "BUNDLE_GEMFILE" => nil, "RUBYOPT" => nil, "BUNDLER_SETUP" => nil, "BUNDLER_VERSION" => nil }.freeze
 
-  def run_on(body)
+  def run_on(body, fm = "title: P\n")
     Dir.mktmpdir do |d|
       FileUtils.mkdir_p(["#{d}/src", "#{d}/_site"])
-      File.write("#{d}/src/p.md", "---\ntitle: P\n---\n#{body}")
+      File.write("#{d}/src/p.md", "---\n#{fm}---\n#{body}")
       out, = Open3.capture2e(ENV0, RbConfig.ruby, CHECK, "#{d}/src", "#{d}/_site")
       out
     end
@@ -29,5 +29,13 @@ class A11yCheckTest < Minitest::Test
   def test_heading_skip_warns = assert_match(/jumps from h2 to h4/, run_on("## A\n\n#### B\n"))
   def test_heading_order_ok = refute_match(/jumps/, run_on("## A\n\n### B\n\n## C\n"))
   def test_duplicate_id_is_error = assert_match(/duplicate id="x"/, run_on("<span id=\"x\">a</span>\n\n<span id=\"x\">b</span>\n"))
+  # Layouts that print the title as h1: a body opening with the same "# title" prints it twice; the doc layout does not.
+  def test_title_h1_repeated_under_a_titled_layout_warns
+    assert_match(/p.md:1: the reference layout already prints the title as the page h1/, run_on("# API Reference\n\nText.\n", "title: API reference\nlayout: reference\nmembers: [{name: a}]\n"))
+    refute_match(/already prints the title/, run_on("# API reference\n", "title: API reference\nlayout: doc\n"))
+    refute_match(/already prints the title/, run_on("Intro.\n\n# API reference\n", "title: API reference\nlayout: reference\nmembers: [{name: a}]\n"))
+    refute_match(/already prints the title/, run_on("# Overview\n", "title: API reference\nlayout: reference\nmembers: [{name: a}]\n"))
+  end
+
   def test_code_is_ignored = refute_match(/without alt/, run_on("```html\n<img src=\"a.png\">\n```\n"))
 end

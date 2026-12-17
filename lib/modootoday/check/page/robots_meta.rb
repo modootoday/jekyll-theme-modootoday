@@ -5,6 +5,7 @@ module Modootoday
     # Front matter robots: (the snippet controls meta/robots.html prints). Only directives search engines document;
     # the include ignores anything else, so a typo would silently print nothing (adr:modootoday/20261217004808).
     # A robots.txt stub (layout: robots): its preset and lists, and a baseurl crawlers never look under (adr:modootoday/20261217005009).
+    # A site with url: and no sitemap gets a warning.
     module RobotsMeta
       FLAGS = %w[noindex nofollow noimageindex notranslate indexifembedded none all nosnippet noarchive].freeze
       NUMBERS = %w[max_snippet max_video_preview].freeze
@@ -17,6 +18,7 @@ module Modootoday
 
       def call(ctx)
         txt(ctx)
+        no_sitemap(ctx)
         ctx.mds.each do |f|
           fm = (Markdown.fm(File.read(f)) rescue nil)
           page(ctx, ctx.rel(f), fm["robots"]) if fm.is_a?(Hash) && fm.key?("robots")
@@ -34,6 +36,15 @@ module Modootoday
         sitemap(ctx, fm)
         base = ctx.site_cfg["baseurl"].to_s.chomp("/")
         ctx.warns << "robots.txt: crawlers read robots.txt only at the host root, so under baseurl #{base} it is ignored; serve it from a custom domain or the <owner>.github.io site, and submit the sitemap in Search Console and Bing Webmaster Tools" unless base.empty?
+      end
+
+      # A public site (url: set) with no sitemap: no jekyll-sitemap plugin, no sitemap.xml source and none in the build.
+      def no_sitemap(ctx)
+        return if ctx.site_cfg["url"].to_s.empty?
+        return if (Array(ctx.site_cfg["plugins"]) + Array(ctx.site_cfg["gems"])).include?("jekyll-sitemap")
+        return if File.file?("#{ctx.src}/sitemap.xml") || (ctx.site && File.file?(File.join(ctx.site, "sitemap.xml")))
+
+        ctx.warns << "_config.yml: the site has no sitemap: add jekyll-sitemap to plugins: (GitHub Pages runs it), or a sitemap.xml page, so search engines find every page"
       end
 
       # The layout writes a path as an absolute URL, so without url: it drops the line.

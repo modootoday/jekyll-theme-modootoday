@@ -11,13 +11,33 @@ module Modootoday
 
       module_function
 
-      def call(ctx, f, code)
+      # Layouts that always print the page title as the h1 (the doc layout instead uses a leading body h1 as its title).
+      TITLED = %w[reference changelog roadmap glossary hub course book legal accessibility post feature pricing download brand links
+                  contact detail project case-study job event episode].freeze
+
+      def call(ctx, f, code, fm = nil)
         r = ctx.rel(f)
         images(ctx, r, code)
         links(ctx, r, code)
         headings(ctx, r, code)
         ids(ctx, r, code)
+        title(ctx, r, code, fm) if fm.is_a?(Hash)
       end
+
+      # A body that opens with "# <title>" under such a layout prints the title twice, as two h1s (WCAG 1.3.1).
+      def title(ctx, r, code, fm)
+        return unless TITLED.include?(fm["layout"]) && fm["title"].is_a?(String)
+
+        code.each_line.with_index(1) do |l, n|
+          next if l.strip.empty?
+          m = l.match(/\A {0,3}#\s+(.+?)\s*#*\s*\z/)
+          return unless m && norm(m[1]) == norm(fm["title"])
+
+          return ctx.warns << "#{r}:#{n}: the #{fm['layout']} layout already prints the title as the page h1; remove this \"# #{m[1]}\" line so the title is not read twice"
+        end
+      end
+
+      def norm(s) = s.gsub(/[*_`]/, "").strip.downcase
 
       def each_line(code, re)
         code.each_line.with_index(1) { |l, n| l.scan(re) { yield n, Regexp.last_match } }
