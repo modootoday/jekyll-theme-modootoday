@@ -81,20 +81,43 @@ module Modootoday
         raise ConfigError, "#{@s.root}: a shallow clone has no history; fetch it all (actions/checkout fetch-depth: 0)" if out.strip == "true"
       end
 
-      # Each commit's diff, newest first (following renames); the first one that touches a line other than the stamp
+      # The date from one log of the whole source; a file it leaves open (only renamed there, untracked) gets its own
+      # log that follows renames, so the bulk read changes the speed, not the answer.
+      def changed(rel) = dates.fetch(rel) { follow(rel) }
+
+      # { path => author date of its newest commit with a content edit other than the stamp }, newest commits first.
+      def dates
+        @dates ||= begin
+          out, ok = git("-c", "core.quotePath=false", "log", "--no-color", "--relative", "--format=%x00%aI", "-p", "--unified=0", "-M", "--", ".")
+          ok ? out.split("\x00").drop(1).each_with_object({}) { |chunk, found| scan(chunk, found) } : {}
+        end
+      end
+
+      def scan(chunk, found)
+        date, *lines = chunk.lines
+        lines.slice_before { |l| l.start_with?("diff --git ") }.each do |part|
+          head = part.take_while { |l| !l.start_with?("@@") }
+          path = head.reverse.find { |l| l.start_with?("+++ b/") }&.chomp&.delete_prefix("+++ b/")
+          next if path.nil? || found.key?(path) || !edit?(part[head.size..])
+
+          found[path] = self.class.iso(date.strip)
+        end
+      end
+
+      # Each commit's diff, newest first, following renames; the first one that touches a line other than the stamp
       # gives the date. Only lines after the first hunk header are content, so a body line "-- x" is not a file header.
-      def changed(rel)
+      def follow(rel)
         out, ok = git("log", "--follow", "--no-color", "--format=%x00%aI", "-p", "--unified=0", "--", rel)
         return unless ok
 
         out.split("\x00").drop(1).each do |chunk|
           date, *lines = chunk.lines
-          body = lines.drop_while { |l| !l.start_with?("@@") }
-          edits = body.select { |l| l.start_with?("+", "-") }
-          return self.class.iso(date.strip) if edits.any? { |l| !l[1..].match?(/\Alast_modified_at:/) }
+          return self.class.iso(date.strip) if edit?(lines.drop_while { |l| !l.start_with?("@@") })
         end
         nil
       end
+
+      def edit?(hunks) = hunks.any? { |l| l.start_with?("+", "-") && !l[1..].match?(/\Alast_modified_at:/) }
 
       def git(*args)
         out, st = Open3.capture2("git", *args, chdir: @s.root, err: File::NULL)

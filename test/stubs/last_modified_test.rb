@@ -162,6 +162,19 @@ class LastModifiedTest < StubsCase
     assert_equal 0, stubs("--last-modified", "--check")[2]
   end
 
+  # The dates come from one log of the source; names git would quote and a sub-folder source read the same way.
+  def test_one_log_reads_unusual_names_and_a_source_below_the_repository
+    file "가이드 a.md", "---\ntitle: G\n---\nG\n"
+    file "site/_config.yml", "title: S\n"
+    file "site/p.md", "---\ntitle: P\n---\nP\n"
+    commit "2026-02-01T00:00:00+00:00"
+    stubs("--last-modified", "--write")
+    assert_includes read("가이드 a.md"), "last_modified_at: 2026-02-01T00:00:00+00:00\n"
+    o, e, st = Open3.capture3(CLEAN_ENV, RbConfig.ruby, STUBS, File.join(@src, "site"), "--last-modified", "--write")
+    assert st.success?, o + e
+    assert_includes read("site/p.md"), "last_modified_at: 2026-02-01T00:00:00+00:00\n"
+  end
+
   # git 2.4x prints a UTC author date as Z, older git as +00:00; the stamp is the same either way and keeps an offset.
   def test_the_stamp_names_its_offset_whatever_git_prints
     iso = Modootoday::Stubs::LastModified.method(:iso)
