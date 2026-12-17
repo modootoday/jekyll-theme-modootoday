@@ -1,6 +1,7 @@
 ---
 lang: ja
 permalink: /ja/tags/
+translation_of: true
 source_rev: sha256:abbfd196c0da
 nav_order: 20
 title: タグ

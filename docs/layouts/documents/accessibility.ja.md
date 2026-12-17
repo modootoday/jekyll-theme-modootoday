@@ -1,6 +1,7 @@
 ---
 lang: ja
 permalink: /ja/layouts/documents/accessibility/
+translation_of: true
 source_rev: sha256:b44316b8b8f5
 nav_order: 3
 title: アクセシビリティ方針

@@ -1,6 +1,7 @@
 ---
 lang: ko
 permalink: /ko/news/
+translation_of: true
 source_rev: sha256:e632c0d06eaf
 title: 뉴스
 description: "layout: news로 만든 뉴스 첫 화면 예시입니다."
