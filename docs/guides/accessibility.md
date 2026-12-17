@@ -50,7 +50,7 @@ The Install button of a `c: install` section is a plain button that appears only
 
 ## Reading progress
 
-With `modootoday.reading_progress: true`, a thin bar in the primary color runs along the top edge of the window and fills as the reader scrolls down the page. It is drawn by CSS alone (a scroll-driven animation), so it adds no element: screen readers do not announce it, and it never takes focus. It shows only on screens, in browsers with scroll-driven animations, and not at all when the reader asks for less motion. Front matter `reading_progress: false` turns it off on one page.
+With `modootoday.reading_progress: true`, a thin bar in the primary color runs along the top edge of the window and fills as the reader scrolls down the page. It is drawn by CSS alone (a scroll-driven animation), so it adds no element: screen readers do not announce it, and it never takes focus. It shows only on screens and in browsers with scroll-driven animations, and stays empty on a page too short to scroll. It also shows when the reader asks for less motion, because it moves only as the reader scrolls, like the scrollbar. Front matter `reading_progress: false` turns it off on one page.
 
 ## Settings
 
