@@ -1,7 +1,7 @@
 ---
 lang: ja
 permalink: /ja/guides/configuration/
-source_rev: sha256:8f09658b3570
+source_rev: sha256:8b7eb08676fa
 nav_order: 20
 title: 設定
 description: _config.yml の modootoday キーに書くサイト全体の設定をすべてまとめ、それぞれの既定値、変わる点、詳しく説明しているページを示します。
@@ -234,6 +234,62 @@ disallow: [/drafts/]
 ```
 
 クローラーが読むのは `https://example.com/robots.txt` のようにホストのルートにある robots.txt だけです。`https://OWNER.github.io/REPO/` のプロジェクトサイトには自分のホストのルートがないので robots.txt は無視され、`baseurl` があると `modootoday-check` が警告します。こうしたサイトで方針を決めるには、プロジェクトにカスタムドメインを使うか、`OWNER.github.io` のユーザーまたは組織サイトに robots.txt を置いて `sitemaps:` に各プロジェクトのサイトマップを書きます。どちらの場合も、サイトマップを Google Search Console と Bing Web マスターツールにも送信します。
+
+### IndexNow
+
+[IndexNow](https://www.indexnow.org/documentation) を使うと、サイトはクロールを待たずに Bing、Yandex、Seznam、Naver などの参加エンジン（Google は含まれません）へ変更した URL を知らせられます。一度の通知がすべてのエンジンに届きます。エンジンはまずホストのキーファイルを確認します。キーファイルを作るには、英字、数字、`-` からなる 8〜128 文字のキーを決め（ランダムな 16 進文字列で構いません）、その名前の空のスタブを `layout: indexnow` でサイトのルートに追加します。たとえば `3f9c2a7e5b1d4c8a.txt` です。レイアウトはファイル名からキーを取ってファイルに書くため、両者が食い違うことはありません。キーはもともと公開される値です。誰でも読めて、そのキーで通知を送ることもできます。ファイルが示すのは、ホストを管理する人がこのキーを認めたことだけで、エンジンは受け取った URL を引き続き自分でクロールします。`modootoday-check` は正しいキーでない名前を報告し、フォルダー内のキーファイル、2 つ目のキーファイル、そして `keyLocation` がなければエンジンが探さない `baseurl` について警告します（adr:modootoday/20261217053444）。
+
+```yaml
+---
+layout: indexnow
+---
+```
+
+GitHub Pages は通知を自分では送れません。サイトを GitHub Actions でデプロイしているなら、デプロイのジョブの後に、プッシュで変わったページを送るジョブを追加してください。このジョブはプッシュに含まれるコミットをすべて読み（最初のプッシュ、強制プッシュ、手動実行では最後のコミットだけ）、各ページの `permalink:` を使います。`start.ko.md` のような翻訳はこの値を置きます。値がなければ `permalink: pretty` の規則でパスから URL を作り、`_` フォルダー内のファイル、`README`、`:` のプレースホルダーを含む permalink は飛ばします。名前を変えたページは古い URL も送り、エンジンが削除できるようにします。サイトの `permalink:` 設定や `defaults:` からだけ来る permalink は読まず、`/guides/start/` のような pretty URL を前提にします。URL が `.html` で終わるなど別の規則なら、`url_of` の中でパスから URL を作る行を直すか、そのページに `permalink:` を置いてください。シークレットは要りません。
+
+```yaml
+  indexnow:
+    needs: deploy
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0                # the whole push range, not only the last commit
+      - name: Ping IndexNow with the pages this push changed
+        env:
+          SITE: https://example.com     # your url:, at the host root
+          KEY: 3f9c2a7e5b1d4c8a         # the key file's name; public by design
+          BEFORE: ${{ github.event.before }}
+        run: |
+          set -euo pipefail
+          # First push (all zeros), a force push or a manual run: only the last commit.
+          base=$BEFORE
+          if ! git cat-file -e "$base^{commit}" 2>/dev/null || ! git merge-base --is-ancestor "$base" HEAD; then
+            base=$(git rev-parse -q --verify HEAD~1 || git hash-object -t tree /dev/null)
+          fi
+          # A page's URL from its text on stdin (LF or CRLF): its permalink: (translations set one), else its path ($1), pretty style.
+          url_of() {
+            local p
+            p=$(tr -d '\r' | sed -E -n -e '1{/^---$/!q;}' -e '2,/^---$/{/^permalink:/{s/^permalink:[[:space:]]*//;s/[[:space:]]+#.*$//;s/[[:space:]]*$//;s/^(["'\''])(.*)\1$/\2/;p;q;};}')
+            [ -n "$p" ] || p=/$(printf '%s' "${1%.md}" | sed -E 's#(^|/)index$#\1#; s#[^/]$#&/#')
+            case $p in *:*) ;; *) printf '%s\n' "$p" ;; esac
+          }
+          skip() { case /$1 in */_*|/README*) return 0 ;; esac; return 1; }
+          git -c core.quotePath=false diff --name-status -M --diff-filter=AMR "$base" HEAD -- '*.md' \
+            | while IFS=$'\t' read -r st a b; do
+                # A renamed page: the old URL too, so engines drop it.
+                case $st in R*) skip "$a" || git show "$base:$a" | url_of "$a"; a=$b ;; esac
+                skip "$a" || url_of "$a" < "$a"
+              done > paths.txt
+          # Percent-encode what a URL cannot hold as is; an existing %XX stays, a bare % becomes %25.
+          urls=$(jq -R -s -c --arg site "$SITE" 'split("\n") | map(select(. != "") | gsub("%(?![0-9A-Fa-f]{2})"; "%25") | gsub("(?<c>[^A-Za-z0-9._~!$&()*+,;=@/%-])"; .c | @uri) | $site + .) | unique' paths.txt)
+          if [ "$urls" = "[]" ]; then echo "no page changed"; exit 0; fi
+          jq -n -c --arg host "${SITE#https://}" --arg key "$KEY" --argjson urls "$urls" '{host: $host, key: $key, urlList: $urls}' > body.json
+          curl -sS --fail-with-body -X POST https://api.indexnow.org/indexnow \
+            -H 'Content-Type: application/json; charset=utf-8' --data-binary @body.json
+```
+
+応答が `200` か `202` なら URL は受け付けられ、それ以外ならエンジンのメッセージを出してジョブが失敗します。`403` はキーファイルが見つからないかキーが一致しないこと、`422` は URL がそのホストのものでないことを表します。`baseurl` の下のプロジェクトサイトはキーファイルをホストのルートより下に置くため、JSON にファイルの完全な URL を入れた `"keyLocation"` を加えてください。IndexNow はそのフォルダー以下の URL だけを受け付けます。
 
 ### git から最終更新日を記録する
 

@@ -229,6 +229,62 @@ disallow: [/drafts/]
 
 Crawlers read robots.txt only at the root of a host, such as `https://example.com/robots.txt`. A project site at `https://OWNER.github.io/REPO/` has no host root of its own, so its robots.txt is ignored and `modootoday-check` warns when `baseurl` is set. To set a policy there, use a custom domain for the project, or put the robots.txt in the `OWNER.github.io` user or organization site and list each project's sitemap in its `sitemaps:`. Either way, submit the sitemap in Google Search Console and Bing Webmaster Tools too.
 
+### IndexNow
+
+[IndexNow](https://www.indexnow.org/documentation) lets a site tell Bing, Yandex, Seznam, Naver and the other participating engines (not Google) which URLs changed, instead of waiting for a crawl; one ping reaches all of them. The engines check a key file on the host first. Make one: pick a key of 8 to 128 letters, digits or `-` (a random hex string is fine) and add an empty stub named after it at the site root, such as `3f9c2a7e5b1d4c8a.txt`, with `layout: indexnow`. The layout writes the key into the file, taken from the file name, so the two cannot differ. The key is public by design: anyone can read it and send pings with it. The file only proves that whoever controls the host authorized this key; an engine still crawls each URL it is sent. `modootoday-check` reports a name that is not a valid key and warns about a key file in a folder, a second key file and a `baseurl`, where engines do not look without a `keyLocation` (adr:modootoday/20261217053444).
+
+```yaml
+---
+layout: indexnow
+---
+```
+
+GitHub Pages cannot send the ping itself. When the site deploys with GitHub Actions, add a job after the deploy job that posts the pages the push changed. It reads every commit of the push (the last commit alone on a first push, a forced push or a manual run), takes each page's `permalink:`, as translations such as `start.ko.md` set it, or else the path with the `permalink: pretty` scheme, and skips files under `_` folders, `README` and permalinks with `:` placeholders. A renamed page sends its old URL too, so engines drop it. A permalink that comes only from the site's `permalink:` setting or from `defaults:` is not read: the job assumes pretty URLs such as `/guides/start/`. If your URLs end in `.html` or follow another pattern, change the line in `url_of` that builds the URL from the path, or give those pages a `permalink:`. No secret is needed.
+
+```yaml
+  indexnow:
+    needs: deploy
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0                # the whole push range, not only the last commit
+      - name: Ping IndexNow with the pages this push changed
+        env:
+          SITE: https://example.com     # your url:, at the host root
+          KEY: 3f9c2a7e5b1d4c8a         # the key file's name; public by design
+          BEFORE: ${{ github.event.before }}
+        run: |
+          set -euo pipefail
+          # First push (all zeros), a force push or a manual run: only the last commit.
+          base=$BEFORE
+          if ! git cat-file -e "$base^{commit}" 2>/dev/null || ! git merge-base --is-ancestor "$base" HEAD; then
+            base=$(git rev-parse -q --verify HEAD~1 || git hash-object -t tree /dev/null)
+          fi
+          # A page's URL from its text on stdin (LF or CRLF): its permalink: (translations set one), else its path ($1), pretty style.
+          url_of() {
+            local p
+            p=$(tr -d '\r' | sed -E -n -e '1{/^---$/!q;}' -e '2,/^---$/{/^permalink:/{s/^permalink:[[:space:]]*//;s/[[:space:]]+#.*$//;s/[[:space:]]*$//;s/^(["'\''])(.*)\1$/\2/;p;q;};}')
+            [ -n "$p" ] || p=/$(printf '%s' "${1%.md}" | sed -E 's#(^|/)index$#\1#; s#[^/]$#&/#')
+            case $p in *:*) ;; *) printf '%s\n' "$p" ;; esac
+          }
+          skip() { case /$1 in */_*|/README*) return 0 ;; esac; return 1; }
+          git -c core.quotePath=false diff --name-status -M --diff-filter=AMR "$base" HEAD -- '*.md' \
+            | while IFS=$'\t' read -r st a b; do
+                # A renamed page: the old URL too, so engines drop it.
+                case $st in R*) skip "$a" || git show "$base:$a" | url_of "$a"; a=$b ;; esac
+                skip "$a" || url_of "$a" < "$a"
+              done > paths.txt
+          # Percent-encode what a URL cannot hold as is; an existing %XX stays, a bare % becomes %25.
+          urls=$(jq -R -s -c --arg site "$SITE" 'split("\n") | map(select(. != "") | gsub("%(?![0-9A-Fa-f]{2})"; "%25") | gsub("(?<c>[^A-Za-z0-9._~!$&()*+,;=@/%-])"; .c | @uri) | $site + .) | unique' paths.txt)
+          if [ "$urls" = "[]" ]; then echo "no page changed"; exit 0; fi
+          jq -n -c --arg host "${SITE#https://}" --arg key "$KEY" --argjson urls "$urls" '{host: $host, key: $key, urlList: $urls}' > body.json
+          curl -sS --fail-with-body -X POST https://api.indexnow.org/indexnow \
+            -H 'Content-Type: application/json; charset=utf-8' --data-binary @body.json
+```
+
+A `200` or `202` answer means the URLs were accepted, and any other fails the job with the engine's message; `403` means the key file was not found or did not match, `422` that a URL is not on the host. A project site under a `baseurl` serves the key file below the host root, so add `"keyLocation"` with the file's full URL to the JSON; IndexNow then accepts only URLs under that folder.
+
 ### Last updated from git
 
 `last_modified_at:` in front matter feeds the "Last updated" date in the page meta row, the post byline, `article:modified_time`, `dateModified` in the JSON-LD and, with `jekyll-sitemap`, the sitemap's `lastmod`. GitHub Pages runs no git, so the theme cannot read the date itself; `modootoday-stubs` writes it into the source instead (adr:modootoday/20261217005305):

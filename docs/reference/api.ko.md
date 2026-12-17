@@ -1,7 +1,7 @@
 ---
 lang: ko
 permalink: /ko/reference/api/
-source_rev: sha256:4e05332f88cf
+source_rev: sha256:1aa4c3b545b6
 nav_order: 10
 title: 공개 API
 description: 이 테마가 사이트용으로 문서화한 이름, 클래스, include, 파일을 정리합니다. 이들은 메이저 버전 안에서 그대로 유지되며, 바뀌는 방식도 설명합니다.
@@ -68,6 +68,7 @@ description: 이 테마가 사이트용으로 문서화한 이름, 클래스, in
 | [문서](../layouts/documents/index.ko.md) | `legal`, `resume` |
 | [AI 에이전트](../guides/agents.ko.md) | `twin`, `llms`, `llms-full` |
 | [설정: robots.txt](../guides/configuration.ko.md#robotstxt와-ai-크롤러) | `robots` |
+| [설정: IndexNow](../guides/configuration.ko.md#indexnow) | `indexnow` |
 | 내부용 | `detail`. 상세 페이지 레이아웃들의 바탕이니 그중 하나를 쓰세요 |
 
 ## Markdown 규칙

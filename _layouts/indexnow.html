@@ -1,0 +1,4 @@
+{%- comment -%}md-components v1 IndexNow key file, from a stub <key>.txt with front matter layout: indexnow: prints the key, which is the
+  file name without .txt, so the two cannot differ. Keep it at the site root; the key is public by design, as engines fetch it to
+  verify a ping (adr:modootoday/20261217053444).{%- endcomment -%}
+{{- page.name | split: "/" | last | remove: ".txt" -}}

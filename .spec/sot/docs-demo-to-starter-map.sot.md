@@ -130,6 +130,7 @@ Starters per layout. "+" lists further starters that also show it.
 | search | docs + blog, help-center, marketplace |
 | redirect | docs |
 | robots | docs (its `robots.txt` stub lands with the WP6 starter update) |
+| indexnow | docs (a key file works only at a host root, so no starter under a `baseurl` ships one; the Configuration guide shows the stub) |
 | blog, post | blog + saas, company |
 | archive | blog + conference, newsroom |
 | author | blog + course, newsroom |
