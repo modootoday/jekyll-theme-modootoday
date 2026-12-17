@@ -23,8 +23,8 @@ sections:
 
 ```yaml
 ---
-title: Getting started
-description: shown in search results and llms.txt
+title: はじめに
+description: 検索結果と llms.txt に表示されます
 sections:
   - {c: features, name: highlights}
   - {c: cta, name: next}
@@ -36,18 +36,18 @@ sections:
 ## 本文
 
 ```markdown
-# Getting started
+# はじめに
 
-One sentence that explains the page.
+ページの内容を説明する一文。
 
-## Highlights
+## 特長
 
-- **Fast** — Builds in under a second.
-- **Plain** — Readable on GitHub.
+- **速い** — 1秒もかからずにビルドできます。
+- **シンプル** — GitHub でもそのまま読めます。
 
-## Next
+## 次へ
 
-[Install](../install/)
+[インストール](../install/)
 ```
 
 > [!NOTE]

@@ -10,7 +10,7 @@ description: 日付、版、目次のある法的なページと、印刷を優�
 
 印刷したり保管したりするページ向けの 2つのレイアウトです。どちらも紙ではサイトのヘッダー、フッター、バナーを隠します。
 
-| レイアウト | front matter | バンドル | 構造化データ | デモ |
+| レイアウト | front matter のキー | バンドル | 構造化データ | デモ |
 |---|---|---|---|---|
 | `legal` | `effective`（必須）、`updated`、`version`、`toc: false` | pages | 日付付きの WebPage | [規約](legal.ja.md) |
 | `resume` | `display_name`、`headline`、`email`、`phone`、`location`、`links`、`experience`、`education`、`skills` | resume | ProfilePage + Person | [履歴書](resume.ja.md) |

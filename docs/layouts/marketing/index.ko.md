@@ -10,7 +10,7 @@ description: 기능, 요금, 다운로드, 브랜드, 링크, 문의 페이지�
 
 제품을 둘러싼 페이지를 만드는 레이아웃입니다. 무엇을 하는지, 얼마인지, 어디서 받는지, 어떻게 보여 줄지, 어떻게 연락하는지를 다룹니다. 자기 페이지에서만 `modootoday-marketing.css`를 불러오고 JavaScript는 추가하지 않습니다. 모든 레이아웃은 제목, 소개 문장인 `description:`, 선택 사항인 `actions: [{label, url}]` 버튼을 읽습니다.
 
-| 레이아웃 | front matter | 구조화 데이터 | 데모 |
+| 레이아웃 | front matter 키 | 구조화 데이터 | 데모 |
 |---|---|---|---|
 | `feature` | `features: [{title, text}]`, `cta` | WebPage | [기능](feature.ko.md) |
 | `pricing` | `plans: [{name, monthly, yearly, features, recommended, cta}]`, `currency` | WebPage | [요금](pricing.ko.md) |
