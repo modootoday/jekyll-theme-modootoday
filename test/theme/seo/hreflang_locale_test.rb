@@ -9,7 +9,7 @@ require "open3"
 class HreflangLocaleTest < Minitest::Test
   ROOT = File.expand_path("../../..", __dir__)
   CONFIG = "title: T\ntheme: jekyll-theme-modootoday\nurl: https://example.org\nlang: en\nmarkdown: kramdown\npermalink: pretty\n" \
-           "modootoday: {languages: [en, ko, ja, pt-BR, zh-Hant, es-419]}\n" \
+           "modootoday: {languages: [en, ko, ja, pt-BR, zh-Hant, es-419], language_switcher: footer}\n" \
            "defaults: [{scope: {path: \"\"}, values: {layout: doc}}, {scope: {type: posts}, values: {layout: post}}]\n"
   FILES = {
     "_posts/2026-10-01-release.md" => "title: Release\n",
@@ -30,6 +30,9 @@ class HreflangLocaleTest < Minitest::Test
     "lower.md" => "title: Lower\nlang: pt-br\n",
     "us.md" => "title: US\nlang: en_US\n",
     "br.md" => "title: BR\nlang: pt_BR\n",
+    "tour.md" => "title: Tour\nref: tour\n",
+    "ko/tour.md" => "title: 둘러보기\nlang: ko\nref: tour\n",
+    "everything.md" => "title: Everything\nlang: all\nref: tour\n",
   }.freeze
 
   def self.site
@@ -85,5 +88,19 @@ class HreflangLocaleTest < Minitest::Test
     assert_includes langs(read("2026/10/02/release-ko")), ["en", "https://example.org/2026/10/01/release/"]
     assert_equal %w[ko], langs(read("ko/2026/10/07/note")).map(&:first)
     %w[2026/11/01/trio 2026/11/01/trio-ko 2026/11/02/trio-ja].each { |u| assert_equal %w[en x-default ko ja], langs(read(u)).map(&:first), u }
+  end
+
+  # A lang: all page mixes languages, so it is no one's translation: it prints no hreflang set, the switcher ignores its
+  # ref:, and the pages of that ref leave it out of theirs.
+  def test_all_languages_page_stays_out_of_ref_groups
+    h = read("everything")
+    assert_empty langs(h)
+    assert_equal [%w[main en_US]], locales(h)
+    assert_includes h, '<a href="/ko/" lang="ko" hreflang="ko">'
+    refute_includes h, 'href="/ko/tour/"'
+    refute_includes h, %(aria-current="true")
+    tour = [["en", "https://example.org/tour/"], ["x-default", "https://example.org/tour/"], ["ko", "https://example.org/ko/tour/"]]
+    assert_equal tour, langs(read("tour"))
+    assert_equal tour, langs(read("ko/tour"))
   end
 end
