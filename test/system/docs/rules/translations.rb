@@ -59,7 +59,7 @@ module DocsRules
       return false unless file
 
       text = File.read(file, encoding: "bom|utf-8").gsub("\r\n", "\n")
-      return true if text.include?("translation-note.html")
+      return true if text.match?(%r{translation-(?:note|place)\.html})
 
       parent = Modootoday::Markdown.fm(text)
       prints?(root, parent.is_a?(Hash) ? parent["layout"] : nil, seen + [name.to_s])

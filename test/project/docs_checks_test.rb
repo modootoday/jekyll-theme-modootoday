@@ -156,7 +156,9 @@ class DocsChecksTest < Minitest::Test
     page = ->(layout) { "---\nlang: ko\nlayout: #{layout}\ntranslation_of: true\ntitle: A\n---\n# A\n" }
     assert_empty translations_found("guides/a.ko.md" => page.("post")), "post is built on the theme's doc layout"
     assert_empty translations_found("guides/a.ko.md" => page.("mine"), "_layouts/mine.html" => "---\r\nlayout: 'page'\r\n---\r\n{{ content }}\n")
-    assert_equal({ "Translations: the layout prints the note" => 1 }, translations_found("guides/a.ko.md" => page.("minimal")))
+    assert_equal({ "Translations: the layout prints the note" => 1 }, translations_found("guides/a.ko.md" => page.("missing")), "no such layout")
+    found = translations_found("guides/a.ko.md" => page.("mine"), "_layouts/mine.html" => "---\nlayout: feed\n---\n{{ content }}\n")
+    assert_equal({ "Translations: the layout prints the note" => 1 }, found, "a chain that ends at the theme's feed, not default")
   end
 
   # Jekyll renders docs pages with Liquid, but their Markdown twins and llms-full.txt carry the source as written, so a
