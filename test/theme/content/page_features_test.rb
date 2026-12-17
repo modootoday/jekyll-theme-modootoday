@@ -1,6 +1,7 @@
 # frozen_string_literal: true
 # Page features of 1.13 built with the active bundle's Jekyll: synced tabs (adr:modootoday/20261217045130), image zoom
-# (adr:modootoday/20261217045530) and reading progress (adr:modootoday/20261217050041).
+# (adr:modootoday/20261217045530), reading progress (adr:modootoday/20261217050041) and content-visibility on long pages
+# (adr:modootoday/20261217050330).
 require "minitest/autorun"
 require "tmpdir"
 require "fileutils"
@@ -13,7 +14,8 @@ class PageFeaturesTest < Minitest::Test
          "## B\n\n### macOS\n\n```sh\nbrew y\n```\n\n### Linux\n\n```sh\napt y\n```\n"
   ZOOM = "# Zoom\n\n![A photo](/a.png)\n\n*The caption*\n\n![Alone](/b.webp)\n\n![A diagram](/c.svg)\n\nText with ![inline](/d.png) in it.\n"
   PAGES = { "tabs.md" => TABS, "zoom.md" => "---\nlayout: doc\ntitle: Zoom\n---\n#{ZOOM}",
-            "zoom-on.md" => "---\nlayout: doc\ntitle: On\nzoom: true\n---\n#{ZOOM}", "zoom-off.md" => "---\nlayout: doc\ntitle: Off\nzoom: false\nreading_progress: false\n---\n#{ZOOM}" }.freeze
+            "zoom-on.md" => "---\nlayout: doc\ntitle: Zoom on\nzoom: true\n---\n#{ZOOM}", "zoom-off.md" => "---\nlayout: doc\ntitle: Zoom off\nzoom: false\nreading_progress: false\n---\n#{ZOOM}",
+            "long.md" => "---\nlayout: doc\ntitle: Long\nsections: [one, two]\n---\n# Long\n\n## One\n\nText.\n\n## Two\n\nMore.\n" }.freeze
 
   # Builds the theme with config (YAML under modootoday:) and returns {"tabs" => html, ..., "css" => core sheet}.
   def self.build(config)
@@ -97,5 +99,21 @@ class PageFeaturesTest < Minitest::Test
     assert_match(/@supports \(animation-timeline: ?scroll\(\)\) ?\{ ?@media screen and \(prefers-reduced-motion: ?no-preference\)/, css)
     assert_match(/\.mt-reading::before ?\{[^}]*content: ?""[^}]*position: ?fixed[^}]*animation-timeline: ?scroll\(root block\)/, css)
     assert_match(/\[dir="?rtl"?\] \.mt-reading::before ?\{ ?transform-origin: ?100% 50%/, css)
+  end
+
+  def test_content_visibility_is_off_by_default
+    refute_includes self.class.build("")["css"], "content-visibility"
+  end
+
+  def test_content_visibility_skips_plain_sections_on_screen_only
+    b = self.class.build("modootoday: {content_visibility: true}\n")
+    assert_match(%r{<article class="mt-doc">\s*<section class="mt-hero[^>]*>.*?</section><section class="mt-section" data-section="one">}m, b["long"], "plain sections are children of .mt-doc")
+    css = b["css"]
+    rule = css[/@media screen ?\{[^@]*content-visibility: ?auto[^}]*\}/]
+    refute_nil rule
+    assert_includes rule, ".mt-section:not([data-c]):not(.mt-bleed):not(.mt-has-decor)"
+    assert_match(/contain-intrinsic-size: ?auto 30rem/, rule)
+    assert_match(/:has\(:target\) ?\{ ?content-visibility: ?visible/, css)
+    refute_match(/@media print[^@]*content-visibility/, css)
   end
 end

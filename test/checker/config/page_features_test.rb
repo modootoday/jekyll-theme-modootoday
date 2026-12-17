@@ -38,4 +38,14 @@ class CheckPageFeaturesTest < CheckerCase
     assert_equal 1, code
     assert_includes o, "reading_progress must be true or false"
   end
+
+  def test_content_visibility_is_a_switch
+    page "_config.yml", "modootoday:\n  content_visibility: true\n"
+    o, code = check("--strict")
+    assert_equal 0, code, o
+    page "_config.yml", "modootoday:\n  content_visibility: auto\n"
+    o, code = check
+    assert_equal 1, code
+    assert_includes o, "content_visibility must be true or false"
+  end
 end
