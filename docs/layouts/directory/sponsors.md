@@ -9,4 +9,4 @@ twin: true
 
 The live demo is the sponsors page of the open source starter, a `layout: sponsors` page with one logo per item of `items:` (name, tier, link) and a button per `tier` that shows only the sponsors of that tier.
 
-[Directory layouts](index.md) lists the front matter of the `sponsors` layout and of the other directory pages.
+[Directory layouts](index.md) lists the front matter of the `sponsors` layout and of the other layouts on that page.

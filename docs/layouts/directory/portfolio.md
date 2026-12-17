@@ -9,4 +9,4 @@ twin: true
 
 The live demo is the work page of the portfolio starter, a `layout: portfolio` page with one card per item of `items:` (picture, title, text and tags) and a button per tag that shows only the matching projects, in plain HTML and CSS.
 
-[Directory layouts](index.md) lists the front matter of the `portfolio` layout and of the other directory pages.
+[Directory layouts](index.md) lists the front matter of the `portfolio` layout and of the other layouts on that page.

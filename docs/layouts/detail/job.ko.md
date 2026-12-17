@@ -2,7 +2,7 @@
 lang: ko
 permalink: /ko/layouts/detail/job/
 translation_of: true
-source_rev: sha256:2b9380fdd913
+source_rev: sha256:47341c4c2254
 nav_order: 3
 title: 채용 공고 데모
 description: 채용 공고 레이아웃으로 만든 회사 스타터의 공고입니다. 직무, 근무지, 급여 범위, 마감일, 지원 방법을 보여 주고 JobPosting 데이터를 넣습니다.

@@ -2,7 +2,7 @@
 lang: ko
 permalink: /ko/layouts/blog-news/article/
 translation_of: true
-source_rev: sha256:301b029b0a91
+source_rev: sha256:5807efcb106f
 nav_order: 4
 title: 뉴스 기사 데모
 description: 뉴스 기사 레이아웃으로 만든 뉴스룸 스타터의 기사입니다. 제목 아래 요약문, 실시간 배지, 정정 안내, 기사의 출처를 보여 줍니다.

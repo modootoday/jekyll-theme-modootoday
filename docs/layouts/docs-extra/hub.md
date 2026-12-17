@@ -9,4 +9,4 @@ twin: true
 
 The live demo is the home page of the help center starter, a `layout: hub` page with one card per item of `cards:`, its title, a short text and its link, before the body.
 
-[Docs extras](index.md) lists the front matter of the `hub` layout and of the other docs extras.
+[Docs extras](index.md) lists the front matter of the `hub` layout and of the other layouts on that page.

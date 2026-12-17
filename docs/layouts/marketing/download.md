@@ -9,4 +9,4 @@ twin: true
 
 The live demo is the download page of the landing starter, a `layout: download` page that shows the release `version` and `date` and one row per entry of `downloads:` with its label, link, size and, when given, checksum. The page body follows the table; in this demo it holds the install steps.
 
-[Marketing pages](index.md) lists the front matter of the download layout and of the other marketing layouts.
+[Marketing pages](index.md) lists the front matter of the `download` layout and of the other layouts on that page.

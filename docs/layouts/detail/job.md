@@ -9,4 +9,4 @@ twin: true
 
 The live demo is a job posting of the company starter, a `layout: job` page with its title and description, `employment`, `location` or `remote`, a `salary` range, the `deadline` and an `apply` link, then the body. Search engines read it as a schema.org JobPosting.
 
-[Detail pages](index.md) lists the front matter of the `job` layout and of the other detail pages.
+[Detail pages](index.md) lists the front matter of the `job` layout and of the other layouts on that page.

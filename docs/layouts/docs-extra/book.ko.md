@@ -2,7 +2,7 @@
 lang: ko
 permalink: /ko/layouts/docs-extra/book/
 translation_of: true
-source_rev: sha256:8d8572cbe153
+source_rev: sha256:0255d26a89ef
 nav_order: 7
 title: 책 데모
 description: 책 레이아웃으로 만든 강좌 스타터의 핸드북입니다. 표지, 저자, ISBN, 쪽수를 보여 주고 장을 번호가 붙은 차례로 보여 줍니다.

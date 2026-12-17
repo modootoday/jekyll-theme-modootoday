@@ -2,7 +2,7 @@
 lang: ko
 permalink: /ko/layouts/directory/team/
 translation_of: true
-source_rev: sha256:810e3c9adc27
+source_rev: sha256:efbbab588599
 nav_order: 2
 title: 팀 데모
 description: 팀 레이아웃으로 만든 회사 스타터의 팀 페이지입니다. 이름과 역할이 있는 둥근 사진을 하는 일에 따라 묶어 보여 주고, 그룹 필터를 둡니다.

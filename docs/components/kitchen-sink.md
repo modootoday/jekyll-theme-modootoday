@@ -438,7 +438,7 @@ Theme toggle, breadcrumb, table of contents, accordion, steps and figures.
 
 ### Publish
 
-Timeline, keyboard keys, client search and the post layout.
+Timeline, keyboard keys, client search and the `post` layout.
 
 ## Timeline as a list
 

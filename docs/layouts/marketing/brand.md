@@ -9,4 +9,4 @@ twin: true
 
 The live demo is the brand page of the SaaS starter, a `layout: brand` page with one swatch per entry of `colors:`, its name and hex value, and one download per entry of `assets:` with its format.
 
-[Marketing pages](index.md) lists the front matter of the `brand` layout and of the other marketing pages.
+[Marketing pages](index.md) lists the front matter of the `brand` layout and of the other layouts on that page.

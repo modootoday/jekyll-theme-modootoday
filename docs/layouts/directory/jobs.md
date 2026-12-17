@@ -9,4 +9,4 @@ twin: true
 
 The live demo is the careers page of the company starter, a `layout: jobs` page with one card per item of `items:` (title, department, location, type) and a button per department. Each card links to a page with `layout: job`.
 
-[Directory layouts](index.md) lists the front matter of the `jobs` layout and of the other directory pages.
+[Directory layouts](index.md) lists the front matter of the `jobs` layout and of the other layouts on that page.

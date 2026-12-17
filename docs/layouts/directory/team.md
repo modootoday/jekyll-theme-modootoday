@@ -9,4 +9,4 @@ twin: true
 
 The live demo is the team page of the company starter, a `layout: team` page with one card per item of `items:` (photo, name, role) and a button per `group` that shows only those people. Each person becomes a schema.org Person in the page's structured data.
 
-[Directory layouts](index.md) lists the front matter of the `team` layout and of the other directory pages.
+[Directory layouts](index.md) lists the front matter of the `team` layout and of the other layouts on that page.

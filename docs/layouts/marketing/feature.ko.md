@@ -2,7 +2,7 @@
 lang: ko
 permalink: /ko/layouts/marketing/feature/
 translation_of: true
-source_rev: sha256:b3019e0675da
+source_rev: sha256:1ebce7e99cb2
 nav_order: 1
 title: 기능 데모
 description: 기능 레이아웃으로 만든 SaaS 스타터의 기능 페이지입니다. 동작 버튼이 있는 머리글, 기능 격자, 마지막 행동 유도 버튼을 보여 줍니다.

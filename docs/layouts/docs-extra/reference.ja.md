@@ -2,7 +2,7 @@
 lang: ja
 permalink: /ja/layouts/docs-extra/reference/
 translation_of: true
-source_rev: sha256:80600af93cf4
+source_rev: sha256:39aa1cb525dd
 nav_order: 1
 title: リファレンスのデモ
 description: リファレンスのレイアウトで作ったドキュメント用スターターのコマンドリファレンスです。コマンドごとにシグネチャ、説明、バージョンの項目を置きます。
@@ -13,4 +13,4 @@ twin: true
 
 ライブデモはドキュメント用スターターのコマンドリファレンスです。`layout: reference` のページは `members:` の項目ごとに、名前、コードで書いたシグネチャ、短い説明、項目に書かれていれば追加されたバージョンを表示します。項目ごとにアンカーがあるので、リンクで 1つのコマンドを指せます。
 
-リファレンスのレイアウトとほかのドキュメント拡張の front matter は[ドキュメント拡張](index.ja.md)にあります。
+`reference` レイアウトとほかのレイアウトの front matter は[ドキュメント拡張](index.ja.md)にあります。
