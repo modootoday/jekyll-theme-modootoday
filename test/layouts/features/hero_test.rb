@@ -27,6 +27,8 @@ class HeroShowcaseTest < Minitest::Test
       assert_includes h, 'class="mt-showcase-still"'
       still = h[%r{<svg class="mt-showcase-still".*?</svg>}m]
       refute_match(/<animate|<set /, still)
+      # The cursor rests on the chip's end (x 300-396), clear of its centred "mt-btn" label (about x 326-370).
+      assert_includes still, 'transform="translate(378 58)"'
       refute_match(/repeatCount="indefinite"/, h)
       assert_includes h, '<h1 id="title">Title</h1>'
       u = html(s, "u.md")

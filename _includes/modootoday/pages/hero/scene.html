@@ -1,6 +1,6 @@
 {%- comment -%}Showcase SVG scene. include.k: id suffix (one per copy); include.motion: add the SMIL timeline.
 Colours come from mt-showcase-* classes (hero bundle) so light and dark follow the --mt-* tokens.
-Timeline (all finite, settled by 4.6 s): window 0–0.6 s, code lines 0.4–1.9 s, bars 1.2–2.3 s, cursor 2–4.6 s.{%- endcomment -%}
+Timeline (all finite, settled by 4.6 s): window 0–0.6 s, code lines 0.4–1.9 s, bars 1.2–2.3 s, cursor 2–4.6 s, resting on the chip's end, clear of its label.{%- endcomment -%}
 {%- assign k = include.k -%}{%- assign m = include.motion -%}
 {%- capture sp %}calcMode="spline" keySplines=".2 .8 .2 1" fill="freeze"{% endcapture -%}
 <defs><linearGradient id="mt-sc-g{{ k }}" x1="0" x2="1"><stop offset="0" class="mt-showcase-s1"/><stop offset="1" class="mt-showcase-s2"/></linearGradient></defs>
@@ -21,7 +21,7 @@ Timeline (all finite, settled by 4.6 s): window 0–0.6 s, code lines 0.4–1.9 
 {%- for b in bs %}{%- assign a = b | split: "," -%}{%- assign y = 258 | minus: a[1] %}
 <rect x="{{ a[0] }}" width="16" rx="3" y="{{ y }}" height="{{ a[1] }}">{% if m %}<animate attributeName="height" values="0;{{ a[1] }}" begin="{{ a[2] }}s" dur=".5s" {{ sp }}/><animate attributeName="y" values="258;{{ y }}" begin="{{ a[2] }}s" dur=".5s" {{ sp }}/>{% endif %}</rect>
 {%- endfor %}</g></g>
-<path id="mt-sc-p{{ k }}" class="mt-showcase-trail" d="M120 250 C 180 300, 260 120, 330 60"/>
+<path id="mt-sc-p{{ k }}" class="mt-showcase-trail" d="M120 250 C 180 300, 270 120, 378 58"/>
 <g class="mt-showcase-card" transform="translate(300 40)"><rect class="mt-showcase-chip" width="96" height="34" rx="17"/><text class="mt-showcase-chipt" x="48" y="22" text-anchor="middle">mt-btn</text></g>
-<g{% unless m %} transform="translate(330 60)"{% endunless %}><path class="mt-showcase-cursor" d="M0 0l0 16 4.5-4 3 7 3-1.4-3-7 6 0z"/>
+<g{% unless m %} transform="translate(378 58)"{% endunless %}><path class="mt-showcase-cursor" d="M0 0l0 16 4.5-4 3 7 3-1.4-3-7 6 0z"/>
 {%- if m %}<animateMotion begin="2s" dur="2.6s" calcMode="spline" keyPoints="0;1" keyTimes="0;1" keySplines=".4 0 .2 1" fill="freeze"><mpath href="#mt-sc-p{{ k }}"/></animateMotion>{% endif %}</g>

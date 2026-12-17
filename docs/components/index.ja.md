@@ -1,7 +1,7 @@
 ---
 lang: ja
 permalink: /ja/components/
-source_rev: sha256:434744a05812
+source_rev: sha256:b48561f1511d
 nav_order: 0
 layout: examples
 title: コンポーネント
@@ -399,7 +399,7 @@ sudo apt install ruby-full
 
 ## ボタン
 
-`status:available` リンクだけの段落がボタンになり、最初のリンクが主ボタンです。ヒーロー（最初の `##` の前）と `c: cta` セクションで使えます。
+`status:available` リンクだけの段落がボタンになり、最初のリンクが主ボタンです。ヒーロー（最初の `##` の前）と `c: cta` セクションで使えます。30rem より狭い画面では、ヒーローのボタンを開始側に1行に1つずつ並べ、ヒーローの見出しの長い単語はページの言語の規則でハイフンを入れて改行します。
 
 [はじめる](../guides/install.ja.md) [設定を読む](../guides/configuration.ja.md)
 
