@@ -1,7 +1,7 @@
 ---
 lang: ko
 permalink: /ko/layouts/shells/
-source_rev: sha256:7bfb3c77339d
+source_rev: sha256:db362d0ba0ac
 nav_order: 10
 title: 페이지 셸
 description: 홈, 오류, 리디렉션, 검색처럼 페이지 종류마다 쓰는 셸과, 각 레이아웃이 필요한 페이지에서만 따로 불러오는 선택 스타일시트를 설명합니다.
@@ -51,7 +51,7 @@ sitemap: false
 ---
 ```
 
-`status`는 `404`(기본값), `410`, `500` 중 하나입니다. 오류 페이지에는 Markdown 버전이 없습니다. 플러그인과 `modootoday-stubs`는 오류 페이지를 건너뛰고, `modootoday-check --twins`도 요구하지 않습니다. 제목과 설명은 테마에 내장된 23개 언어 카탈로그에서 가져옵니다. 제목을 바꾸려면 `heading:`을 지정합니다. 페이지 끝에는 항상 홈으로 가는 버튼이 있습니다. 바로가기 링크를 더하려면 링크를 공백으로 구분해 한 문단에 쓰세요. 칩 한 줄로 표시됩니다.
+`status`는 `404`(기본값), `410`, `500` 중 하나입니다. 오류 페이지에는 Markdown 버전이 없습니다. 플러그인과 `modootoday-stubs`는 오류 페이지를 건너뛰고, `modootoday-check --twins`도 요구하지 않습니다. 제목과 설명은 테마에 내장된 23개 언어 카탈로그에서 가져옵니다. 제목을 바꾸려면 `heading:`을 지정합니다. 호스트는 없는 주소마다 이 페이지를 보여 주므로, head에는 robots `noindex`가 있고 canonical 링크, `hreflang` 링크, JSON-LD는 없습니다. 페이지 끝에는 항상 홈으로 가는 버튼이 있습니다. 바로가기 링크를 더하려면 링크를 공백으로 구분해 한 문단에 쓰세요. 칩 한 줄로 표시됩니다.
 
 ```markdown
 [문서](/docs/) [검색](/search/) [English](/)

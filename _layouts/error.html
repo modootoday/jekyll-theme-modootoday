@@ -1,7 +1,10 @@
 ---
 layout: minimal
 mt_main: mt-shell-minimal mt-error
+mt_noindex: true
+mt_status_page: true
 ---
 {%- comment -%}error: status page for 404, 410 or 500 (front matter status:, default 404). Title and text come from the
-  i18n catalog unless the page sets title or a body. Keep sitemap: false on these pages.{%- endcomment -%}
+  i18n catalog unless the page sets title or a body. Keep sitemap: false on these pages. Served under any missing URL, so
+  the head is noindex with no canonical, hreflang or JSON-LD (mt_status_page).{%- endcomment -%}
 {%- include modootoday/pages/error.html status=page.status -%}

@@ -32,11 +32,11 @@ SEO and theme-init head tags (needs modootoday/config.html first). Liquid only, 
 {%- endif -%}
 {%- unless site.modootoday.seo == false -%}
 {%- assign _mt_url = page.url | absolute_url -%}
-{%- if site.url and site.url != "" %}
+{%- if site.url and site.url != "" and layout.mt_status_page != true %}
 <link rel="canonical" href="{{ _mt_url }}">
 {%- endif -%}
 {%- endunless -%}
-{%- assign _mt_hreflang = site.modootoday.hreflang -%}{%- if _mt_hreflang == nil -%}{%- if site.modootoday.seo == false -%}{%- assign _mt_hreflang = false -%}{%- else -%}{%- assign _mt_hreflang = true -%}{%- endif -%}{%- endif -%}
+{%- assign _mt_hreflang = site.modootoday.hreflang -%}{%- if _mt_hreflang == nil -%}{%- if site.modootoday.seo == false -%}{%- assign _mt_hreflang = false -%}{%- else -%}{%- assign _mt_hreflang = true -%}{%- endif -%}{%- endif -%}{%- if layout.mt_status_page -%}{%- assign _mt_hreflang = false -%}{%- endif -%}
 {%- if _mt_hreflang -%}
 {%- assign _mt_langs = site.modootoday.languages -%}
 {%- if _mt_langs and site.url and site.url != "" -%}
@@ -71,7 +71,7 @@ SEO and theme-init head tags (needs modootoday/config.html first). Liquid only, 
 <meta property="article:tag" content="{{ _mt_t | escape }}">
 {%- endfor -%}
 {%- endif -%}
-<meta property="og:title" content="{{ page.title | default: site.title | strip_html | escape }}">
+<meta property="og:title" content="{% if mt_title_once and mt_site_title %}{{ mt_site_title | strip_html | escape }}{% else %}{{ page.title | default: site.title | strip_html | escape }}{% endif %}">
 {%- if page.description or site.description %}
 <meta property="og:description" content="{{ page.description | default: site.description | strip_html | normalize_whitespace | escape }}">
 {%- endif -%}

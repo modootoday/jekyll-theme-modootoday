@@ -49,7 +49,7 @@ sitemap: false
 ---
 ```
 
-`status` is `404` (default), `410` or `500`. An error page has no Markdown twin: the plugin and `modootoday-stubs` skip it, and `modootoday-check --twins` does not ask for one. The title and text come from the theme's catalogs in 23 languages; set `heading:` to replace the title. The page always ends with a button to the home page; to add quick links, write them as one paragraph of links separated by spaces, which becomes a row of chips:
+`status` is `404` (default), `410` or `500`. An error page has no Markdown twin: the plugin and `modootoday-stubs` skip it, and `modootoday-check --twins` does not ask for one. The title and text come from the theme's catalogs in 23 languages; set `heading:` to replace the title. Hosts serve the page under any missing address, so its head has a robots `noindex` and no canonical link, `hreflang` links or JSON-LD. The page always ends with a button to the home page; to add quick links, write them as one paragraph of links separated by spaces, which becomes a row of chips:
 
 ```markdown
 [Docs](/docs/) [Search](/search/) [한국어](/ko/)
