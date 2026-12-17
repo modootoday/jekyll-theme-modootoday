@@ -1,5 +1,5 @@
 {%- comment -%}Site footer from _data/nav/footer-<lang>.yml, else _data/nav/footer.yml: columns: [{title, items: [{title, url}]}]
-  and copyright: (text). Columns are lists labelled by their titles, not landmarks, so a title never collides
+  and copyright: (text, isolated in <bdi> so a Latin name keeps its order on a right-to-left page). Columns are lists labelled by their titles, not landmarks, so a title never collides
   with another landmark's name (the sidebar's "Docs"). With modootoday.language_switcher: footer the switcher
   closes it. Renders nothing without either.
   The theme's footer-custom.html includes it; a site's own footer-custom.html replaces both.{%- endcomment -%}
@@ -10,7 +10,7 @@
 {%- if _fd.columns or _fd.copyright or _fsw %}
 <footer class="mt-footer"><div class="mt-footer-inner">
 {%- if _fd.columns %}<div class="mt-footer-cols">{% for _fc in _fd.columns %}<div><p class="mt-footer-title" id="mt-footer-{{ forloop.index }}">{{ _fc.title }}</p><ul aria-labelledby="mt-footer-{{ forloop.index }}">{% for _fi in _fc.items %}<li><a href="{% include modootoday/link.html url=_fi.url %}">{{ _fi.title }}</a></li>{% endfor %}</ul></div>{% endfor %}</div>{% endif %}
-{%- if _fd.copyright %}<p class="mt-footer-copy">{{ _fd.copyright }}</p>{% endif %}
+{%- if _fd.copyright %}<p class="mt-footer-copy"><bdi>{{ _fd.copyright }}</bdi></p>{% endif %}
 {%- if _fsw %}{% include modootoday/lang-switch.html %}{% endif %}
 </div></footer>
 {%- endif -%}

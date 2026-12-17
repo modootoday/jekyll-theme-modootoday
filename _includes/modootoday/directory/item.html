@@ -1,4 +1,5 @@
-{%- comment -%}One directory card. include.it: title|name, url, text, image, alt, plus preset fields (role; location, type; date, end, location; tier; category). include.cls: filter classes.{%- endcomment -%}
+{%- comment -%}One directory card. include.it: title|name, url, text, image, alt, plus preset fields (role; location, type; date, end, location; tier; category). Events show the start and end times
+(%H:%M, as stored) before the location when the date has a time. include.cls: filter classes.{%- endcomment -%}
 {%- assign _it = include.it -%}{%- assign _p = include.preset -%}{%- assign _name = _it.title | default: _it.name -%}
 {%- assign _iurl = _it.url -%}{%- assign _itext = _it.text -%}
 {%- if mt_dir_rset -%}{%- include modootoday/records/card.html it=_it -%}{%- endif -%}
@@ -9,7 +10,7 @@
 <h2 class="mt-dir-title">{% if _iurl %}<a href="{% include modootoday/link.html url=_iurl %}"{% include modootoday/links/attrs.html on=_it.new_window target=_it.target url=_iurl %}>{{ _name }}</a>{% else %}{{ _name }}{% endif %}</h2>
 {%- assign _meta = _it.role | default: _it.subtitle -%}
 {%- if _p == "jobs" %}{% assign _meta = _it.location %}{% if _it.type %}{% if _meta %}{% assign _meta = _meta | append: " · " | append: _it.type %}{% else %}{% assign _meta = _it.type %}{% endif %}{% endif %}{% endif %}
-{%- if _p == "events" %}{% assign _meta = _it.location %}{% endif %}
+{%- if _p == "events" %}{% assign _meta = _it.location %}{% assign _ds = _it.date | append: "" %}{% if _ds contains ":" %}{% comment %}Times as stored, in the event's own offset; the date is on the tile.{% endcomment %}{% assign _tm = _it.date | date: "%H:%M" %}{% assign _de = _it.end | append: "" %}{% if _de contains ":" %}{% assign _te = _it.end | date: "%H:%M" %}{% assign _tm = _tm | append: "–" | append: _te %}{% endif %}{% if _meta %}{% assign _meta = _tm | append: " · " | append: _meta %}{% else %}{% assign _meta = _tm %}{% endif %}{% endif %}{% endif %}
 {%- if _p == "sponsors" %}{% assign _meta = _it.tier %}{% endif %}
 {%- if _p == "integrations" %}{% assign _meta = _it.category %}{% endif %}
 {%- if _meta and _meta != "" %}<p class="mt-dir-meta">{{ _meta }}</p>{% endif %}

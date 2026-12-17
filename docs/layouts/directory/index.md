@@ -46,7 +46,7 @@ Each item needs `title` or `name`. All items take `url`, `text`, `image`, `alt`,
 
 - `team`: `role`, `group`
 - `jobs`: `department`, `location`, `type`
-- `events`: `date` (required, `YYYY-MM-DD HH:MM`), `end`, `location`, `online: true` for an online event (then `url` is where it happens)
+- `events`: `date` (required, `YYYY-MM-DD HH:MM`), `end`, `location`, `online: true` for an online event (then `url` is where it happens). A `date` with a time shows the start and end times (`HH:MM`, as written; add an offset such as `+0900` to fix the time zone in the structured data) before the place
 - `sponsors`: `tier`
 - `integrations`: `category`
 - `portfolio`: `tags` (a list)
