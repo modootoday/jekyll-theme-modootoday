@@ -97,7 +97,8 @@ document.querySelectorAll("code.language-mermaid").forEach((code) => {
   box.textContent = code.textContent;
   code.closest("div.highlighter-rouge, pre").replaceWith(box);
 });
-const dark = document.documentElement.dataset.theme === "dark" || (!document.documentElement.dataset.theme && matchMedia("(prefers-color-scheme: dark)").matches);
+const theme = document.documentElement.dataset.theme;
+const dark = theme === "dark" || (!theme && matchMedia("(prefers-color-scheme: dark)").matches);
 mermaid.initialize({ startOnLoad: false, theme: dark ? "dark" : "default", securityLevel: "strict" });
 mermaid.run();
 ```
