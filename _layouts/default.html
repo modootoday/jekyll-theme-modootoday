@@ -14,7 +14,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1{% unless site.modootoday.viewport_fit == "auto" %}, viewport-fit=cover{% endunless %}">
-<title>{% if page.title %}{{ page.title }}{% if site.title %} · {{ mt_site_title }}{% endif %}{% else %}{{ mt_site_title }}{% endif %}</title>
+{%- comment -%}mt_title_once: on a home, or a page titled like the site, the site title is printed once (<title>, og:title, JSON-LD name).{%- endcomment -%}
+{%- assign mt_title_once = false -%}{%- if page.url == mt_home or page.url == "/" or page.title == site.title or page.title == mt_site_title -%}{%- assign mt_title_once = true -%}{%- endif %}
+<title>{% if page.title and mt_title_once == false %}{{ page.title }}{% if site.title %} · {{ mt_site_title }}{% endif %}{% else %}{{ mt_site_title | default: page.title }}{% endif %}</title>
 {%- if page.description or site.description %}
 <meta name="description" content="{{ page.description | default: site.description | strip_html | normalize_whitespace | escape }}">
 {%- endif %}

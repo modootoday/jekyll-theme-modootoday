@@ -2,15 +2,16 @@
 Nodes: WebSite (#website), the publisher (#publisher), the page (#webpage, typed by jsonld/type.html), the main entity (#main:
 an Article type or a front matter entity), BreadcrumbList (#breadcrumb). Absolute URLs only, so nothing is printed without site.url.
   site.modootoday.schema: false        no JSON-LD (also when modootoday.seo is false)
-  front matter schema: false           no JSON-LD on that page
+  front matter schema: false           no JSON-LD on that page (nor on the error layout: mt_status_page)
   "<" is printed as \u003c, so the block never closes the script element early (CSP-safe: data, not script).{%- endcomment -%}
 {%- assign _ld = site.modootoday.schema -%}
-{%- unless site.modootoday.seo == false or _ld == false or _ld.enabled == false or page.schema == false or page.jsonld == false or site.url == nil or site.url == "" -%}
+{%- unless site.modootoday.seo == false or _ld == false or _ld.enabled == false or page.schema == false or page.jsonld == false or layout.mt_status_page or site.url == nil or site.url == "" -%}
 {%- include modootoday/jsonld/type.html -%}
 {%- assign _ld_root = "/" | absolute_url -%}
 {%- assign _ld_url = page.url | absolute_url -%}
 {%- assign _ld_lang = page.lang | default: site.lang | default: "en" -%}
 {%- assign _ld_title = page.title | default: site.title | strip_html | normalize_whitespace -%}
+{%- assign _ld_pname = _ld_title -%}{%- if mt_title_once and mt_site_title -%}{%- assign _ld_pname = mt_site_title | strip_html | normalize_whitespace -%}{%- endif -%}
 {%- assign _ld_desc = page.description | default: page.excerpt | default: site.description | strip_html | normalize_whitespace | truncate: 300 -%}
 {%- include modootoday/meta/og-image.html -%}{%- assign _ld_img = nil -%}{%- if mt_og_img != "" -%}{%- assign _ld_img = mt_og_img -%}{%- endif -%}
 {%- capture _ld_g -%}

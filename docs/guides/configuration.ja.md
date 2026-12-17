@@ -1,7 +1,7 @@
 ---
 lang: ja
 permalink: /ja/guides/configuration/
-source_rev: sha256:f4616547eeea
+source_rev: sha256:1453a88fc367
 nav_order: 20
 title: 設定
 description: _config.yml の modootoday キーに書くサイト全体の設定をすべてまとめ、それぞれの既定値、変わる点、詳しく説明しているページを示します。
@@ -146,7 +146,7 @@ modootoday:
 
 ## head と SEO
 
-`url:` を設定すると、すべてのページに canonical リンクと Open Graph タグが付きます。プラグインは要りません。`languages:` と `url:` を設定すると、複数の言語にあるページが `hreflang` で互いにリンクします。`hreflang` リンクには完全なアドレスが必要なので、`url:` がなければ作られません。`_config.yml` に `url` がなければ GitHub Pages が補います。それ以外のビルドでは設定してください。サイトマップは GitHub Pages が許可するプラグインを使う任意機能で、Atom フィードにはプラグインが要りません(上の `feed` キー)。
+`url:` を設定すると、すべてのページに canonical リンクと Open Graph タグが付きます。プラグインは要りません。ホームページと、タイトルがサイトタイトルと同じページは、`<title>`、`og:title`、JSON-LD のページ名にサイトタイトルを 1 回だけ書きます。ほかのページは「ページ · サイト」です。`languages:` と `url:` を設定すると、複数の言語にあるページが `hreflang` で互いにリンクします。`hreflang` リンクには完全なアドレスが必要なので、`url:` がなければ作られません。`_config.yml` に `url` がなければ GitHub Pages が補います。それ以外のビルドでは設定してください。サイトマップは GitHub Pages が許可するプラグインを使う任意機能で、Atom フィードにはプラグインが要りません(上の `feed` キー)。
 
 ```yaml
 url: https://example.github.io
