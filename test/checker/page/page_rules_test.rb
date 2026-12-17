@@ -70,6 +70,15 @@ class CheckPageRulesTest < CheckerCase
     assert_includes o, "image without alt text"
   end
 
+  def test_blank_alt_with_non_breaking_spaces_is_no_alt
+    %W[![&nbsp;](x.png) ![\u00a0](x.png) ![&#160;\s](x.png) ![&#xa0;](x.png) ![&#xA0;](x.png) ![&#x00a0;](x.png) ![&#0160;](x.png)].each do |img|
+      page "a.md", "---\n---\n#{img}\n"
+      o, code = check
+      assert_equal 1, code, img
+      assert_includes o, "image without alt text", img
+    end
+  end
+
   def test_kbd_value_format
     page "a.md", "---\n---\n`kbd:Ctrl+K` `kbd:a b` `kbd:Ctrl++`\n"
     o, code = check
