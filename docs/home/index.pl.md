@@ -5,7 +5,7 @@ source_rev: sha256:819c86ebc0b1
 toc: false
 hero: {visual: showcase}
 title: Strona główna
-description: Dokumentacja w zwykłym Markdownie, czytelna na GitHubie, w GitHub Pages i dla agentów AI.
+description: Dokumentacja w zwykłym Markdownie, czytelna na GitHubie, w GitHub Pages i dla agentów AI.
 sections:
   - {c: features, name: why, cols: 3}
   - {c: tabs, name: quickstart}
@@ -21,8 +21,8 @@ jekyll-theme-modootoday zamienia standardowy GitHub Flavored Markdown w przejrz
 ## Dlaczego motyw modoo.today
 
 - **Tylko standardowy Markdown** — Alerty, tabele, listy i bloki kodu. Bez HTML, Liquid i rozszerzeń kramdown na stronach.
-- **Działa w GitHub Pages** — Motyw oparty wyłącznie na Liquid dla klasycznej kompilacji `github-pages`, a w pozostałych przypadkach Jekyll 4.
-- **Czytelna dla agentów** — Każda strona ma identyczną co do bajtu wersję Markdown oraz pliki `llms.txt` i `llms-full.txt`.
+- **Działa w GitHub Pages** — Motyw oparty wyłącznie na Liquid dla klasycznej kompilacji `github-pages`, a w pozostałych przypadkach Jekyll 4.
+- **Czytelna dla agentów** — Każda strona ma identyczną co do bajtu wersję Markdown oraz pliki `llms.txt` i `llms-full.txt`.
 
 ## Szybki start
 
@@ -48,11 +48,11 @@ permalink: pretty
 
 ## Jak czytać dokumentację
 
-1. [Zainstaluj](../guides/install.md) motyw w GitHub Pages lub Jekyll 4.
+1. [Zainstaluj](../guides/install.md) motyw w GitHub Pages lub Jekyll 4.
 2. [Napisz pierwszą stronę](../guides/first-page.md) w zwykłym Markdownie.
 3. Wybierz spośród [komponentów](../components/index.md) i na [stronie ze wszystkimi komponentami](../components/kitchen-sink.md).
-4. Dostosuj [konfigurację](../guides/configuration.md) i [zmień wygląd](../guides/customize.md) za pomocą tokenów i `_sass`.
-5. Spraw, by witryna była [czytelna dla agentów](../guides/agents.md) dzięki wersjom Markdown i `llms.txt`.
+4. Dostosuj [konfigurację](../guides/configuration.md) i [zmień wygląd](../guides/customize.md) za pomocą tokenów i `_sass`.
+5. Spraw, by witryna była [czytelna dla agentów](../guides/agents.md) dzięki wersjom Markdown i `llms.txt`.
 
 > [!NOTE]
 > Ta strona jest tłumaczeniem [angielskiego oryginału](../index.md); w razie rozbieżności obowiązuje wersja angielska. Podlinkowane przewodniki są po angielsku.
