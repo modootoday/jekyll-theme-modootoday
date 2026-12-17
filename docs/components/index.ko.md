@@ -1,7 +1,7 @@
 ---
 lang: ko
 permalink: /ko/components/
-source_rev: sha256:434744a05812
+source_rev: sha256:b48561f1511d
 nav_order: 0
 layout: examples
 title: 컴포넌트
@@ -399,7 +399,7 @@ sudo apt install ruby-full
 
 ## 버튼
 
-`status:available` 링크만 있는 문단이 버튼이 되고, 첫 링크가 주 버튼입니다. 히어로(첫 `##` 앞)와 `c: cta` 섹션에서 동작합니다.
+`status:available` 링크만 있는 문단이 버튼이 되고, 첫 링크가 주 버튼입니다. 히어로(첫 `##` 앞)와 `c: cta` 섹션에서 동작합니다. 30rem보다 좁은 화면에서는 히어로의 버튼이 시작 쪽에 한 줄에 하나씩 놓이고, 히어로 제목의 긴 단어는 페이지 언어의 규칙에 따라 하이픈을 넣어 줄을 바꿉니다.
 
 [시작하기](../guides/install.ko.md) [설정 읽기](../guides/configuration.ko.md)
 

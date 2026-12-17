@@ -393,7 +393,7 @@ Bands that build a landing page from `sections:` items and the hero.
 
 ## Buttons
 
-`status:available` A paragraph that holds only links becomes buttons. The first link is the primary one. It works in the hero (before the first `##`) and in a `c: cta` section.
+`status:available` A paragraph that holds only links becomes buttons. The first link is the primary one. It works in the hero (before the first `##`) and in a `c: cta` section. Below 30rem the hero gives each action its own row on the start edge, and a long word in a hero title breaks with a hyphen by the rules of the page's language.
 
 [Get started](../guides/install.md) [Read the configuration](../guides/configuration.md)
 

@@ -25,6 +25,8 @@
     .mt-hero:has(> .mt-showcase)::before { inset-inline-end: 0; }
     .mt-showcase-art { grid-column: 1; grid-row: auto; width: 100%; aspect-ratio: 16 / 9; margin-top: 1.5rem; }
   }
+  // Stacked actions (core hero rule): the text links start on the button's edge.
+  @media (max-width: 29.99rem) { .mt-hero:has(> .mt-showcase) .mt-actions > a + a { padding-inline: 0; } }
   // Forced colours: no photo or panel behind the text.
   @media (forced-colors: active) { .mt-showcase-bg, .mt-hero:has(> .mt-showcase)::before { display: none; } }
 }

@@ -60,6 +60,14 @@ class CssTest < Minitest::Test
     end
   end
 
+  # Hero titles break long words with a hyphen in the page language, and narrow screens give each action its own row.
+  def test_hero_title_hyphenates_and_narrow_actions_stack
+    _, _, sheets = self.class.build("all")
+    hero = sheets.fetch("marketing/hero.css")
+    assert_match(/\.mt-hero h1\s*\{[^}]*hyphens:\s*auto;[^}]*hyphenate-limit-chars:\s*8 4 3/, hero)
+    assert_match(/max-width:\s*29\.99rem\)\s*\{\s*\.mt-hero \.mt-actions\s*\{\s*flex-direction:\s*column;\s*align-items:\s*flex-start/, hero)
+  end
+
   # Hooks (registry/_hooks.scss) are read with their default as the var() fallback and never declared by the theme.
   def test_hooks_are_fallbacks_only
     hooks = File.read(File.join(ROOT, "_sass/modootoday/registry/_hooks.scss")).scan(/^  "([\w-]+)": ([^\n]+?),?$/)
