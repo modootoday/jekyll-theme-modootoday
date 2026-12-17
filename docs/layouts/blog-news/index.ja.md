@@ -1,7 +1,7 @@
 ---
 lang: ja
 permalink: /ja/layouts/blog-news/
-source_rev: sha256:fa9eb77f934d
+source_rev: sha256:747ff24586cf
 nav_order: 50
 title: ブログとニュース
 description: ブログ一覧、ニュースのトップページ、記事の署名、著者ページ、言語ごとの Atom フィードを作るレイアウトと、それぞれの front matter を説明します。
@@ -63,7 +63,7 @@ last_modified_at: 2026-10-30
 
 ## ニュース
 
-`layout: news` に `news_sections: [releases, guides]` を書くとトップページになります。記事は `layout: news-article` を使い、`deck:`、`breaking: true`、`live: true`、`correction:`、`sources:`、`credits:` を指定できます。[サンプルのトップページ](../../news/index.ja.md)をご覧ください。
+`layout: news` に `news_sections: [releases, guides]` を書くとトップページになります。カテゴリーのセクションは、それより上にすでに出た記事を除いて最大 4 件を表示し、残りがなければセクションごと省きます。記事が少ないニュースサイトでも各記事は一度だけ表示されます。記事は `layout: news-article` を使い、`deck:`、`breaking: true`、`live: true`、`correction:`、`sources:`、`credits:` を指定できます。[サンプルのトップページ](../../news/index.ja.md)をご覧ください。
 
 ## 著者とフィード
 

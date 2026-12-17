@@ -12,6 +12,7 @@ class BlogTest < Minitest::Test
   POSTS = {
     "2026-10-01-a.md" => "title: Alpha\ncategories: [world]\ntags: [x, y]\nauthor: jane\nseries: Intro\nimage: {path: /a.png, alt: A chart, caption: Source A}\n",
     "2026-10-02-b.md" => "title: Beta\ncategories: [world]\ntags: [x]\nseries: Intro\nupdated: 2026-10-03\n",
+    "2026-10-03-c.md" => "title: Gamma\ncategories: [world]\n",
     "2026-10-04-n.md" => "title: Storm\nlayout: news-article\ncategories: [world]\ntags: [y]\nauthors: [jane, bob]\ndateline: SEOUL\ndeck: Rain falls.\nbreaking: true\n" \
                          "correction: An earlier version misstated the date.\nsources: [{title: Agency, url: 'https://example.com'}]\nfeatured: true\n",
     "2026-10-05-k.md" => "title: 가나\nlang: ko\ntags: [x]\n"
@@ -28,7 +29,7 @@ class BlogTest < Minitest::Test
         "defaults: [{scope: {path: ''}, values: {layout: doc}}, {scope: {path: ko}, values: {lang: ko}}, {scope: {type: posts}, values: {layout: post}}]\n")
       File.write(File.join(src, "_data/authors.yml"), "jane: {name: Jane Roe, url: /authors/jane/, bio: Writes things.}\n")
       File.write(File.join(src, "blog.md"), "---\nlayout: blog\ntitle: Blog\nvariant: magazine\n---\n# Blog\n")
-      File.write(File.join(src, "news.md"), "---\nlayout: news\ntitle: News\nsecondary: 1\n---\n")
+      File.write(File.join(src, "news.md"), "---\nlayout: news\ntitle: News\nsecondary: 1\nlatest: 1\n---\n")
       File.write(File.join(src, "feed.xml"), "---\nlayout: feed\n---\n")
       File.write(File.join(src, "ko/feed.xml"), "---\nlayout: feed\n---\n")
       File.write(File.join(src, "authors/jane.md").tap { |f| FileUtils.mkdir_p(File.dirname(f)) }, "---\nlayout: author\nauthor: jane\n---\n")
@@ -46,7 +47,7 @@ class BlogTest < Minitest::Test
   def test_blog_index_cards_variant_and_language
     h = read("blog/index.html")
     assert_includes h, '<div class="mt-post-list" data-variant="magazine">'
-    assert_equal 3, h.scan(/<article class="mt-card-post/).size
+    assert_equal 4, h.scan(/<article class="mt-card-post/).size
     assert_includes h, "mt-card-post-featured"
     refute_includes h, "가나", "other-language posts are filtered out"
     assert_operator h.index("Storm"), :<, h.index("Alpha"), "newest first"
@@ -65,8 +66,11 @@ class BlogTest < Minitest::Test
     lead = h[/<div class="mt-news-lead".*?<\/article>/m]
     assert_includes lead, "Storm"
     assert_includes lead, 'data-variant="breaking"'
-    assert_includes h, 'data-category="world"'
     assert_includes h, 'id="mt-news-latest"'
+    # Storm leads, Gamma is secondary and Beta latest, so the world section repeats none of them: only Alpha is left.
+    world = h[%r{<section class="mt-news-section" data-part="section" data-category="world".*?</section>}m]
+    assert_equal ["Alpha"], world.scan(%r{<h3 class="mt-card-post-title" data-part="title"><a [^>]*>([^<]+)</a>}).flatten
+    %w[Storm Gamma Beta Alpha].each { |t| assert_equal 1, h.scan(%r{>#{t}</a></h[23]>}).size, t }
     refute_includes h, '<a href=""'
   end
 
@@ -109,7 +113,7 @@ class BlogTest < Minitest::Test
     en = REXML::Document.new(read("feed.xml"))
     assert_equal "feed", en.root.name
     titles = en.root.get_elements("entry/title").map(&:text)
-    assert_equal %w[Storm Beta Alpha], titles
+    assert_equal %w[Storm Gamma Beta Alpha], titles
     ko = REXML::Document.new(read("ko/feed.xml"))
     assert_equal ["가나"], ko.root.get_elements("entry/title").map(&:text)
     assert_includes read("2026/10/05/k/index.html"), 'href="/ko/feed.xml"'

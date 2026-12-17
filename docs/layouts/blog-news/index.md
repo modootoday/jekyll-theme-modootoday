@@ -79,7 +79,7 @@ news_sections: [releases, guides]
 ---
 ```
 
-An article uses `layout: news-article` and adds `deck:`, `breaking: true` or `live: true`, `correction:`, `sources: [...]` and `credits:`. It emits `NewsArticle` JSON-LD. See the [sample front page](../../news/index.md) and the [sample article](../../_posts/2026-10-29-blog-news-layouts.md).
+Each category section shows only stories not already on the page above it, up to four, and a section with none left is skipped, so a small newsroom shows each story once. An article uses `layout: news-article` and adds `deck:`, `breaking: true` or `live: true`, `correction:`, `sources: [...]` and `credits:`. It emits `NewsArticle` JSON-LD. See the [sample front page](../../news/index.md) and the [sample article](../../_posts/2026-10-29-blog-news-layouts.md).
 
 ## Authors and feeds
 
