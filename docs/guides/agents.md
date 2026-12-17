@@ -74,7 +74,7 @@ Then `modootoday-stubs . --aliases --write` adds up to two stubs for each page w
 
 `/llms.txt` lists every page of a language, following [llmstxt.org](https://llmstxt.org), linking each page's Markdown twin when built or falling back to its HTML URL when a twin is absent. `/llms-full.txt` starts with the site title and summary and concatenates every page body with `Source:` delimiters, rewritten links and chart data tables. The plugin adds both; on classic GitHub Pages they come from two files at the site root that hold only front matter, `llms.txt` and `llms-full.txt`:
 
-Posts and the documents of collections with `output: true` are listed after the pages, with the same language and folder filters, and their bodies are in `llms-full.txt`. With the plugin they also get twins at their URL plus `index.md` (or `.md` in place of `.html`); stub files and source mode cover pages only, so on classic GitHub Pages their `llms.txt` lines link the HTML pages (adr:modootoday/20261217005550).
+Posts and the documents of collections with `output: true` are listed after the pages, with the same language and folder filters (a post in the root `_posts` with `lang: ko` goes to `/ko/llms.txt`), and their bodies are in `llms-full.txt` when they sit under its folder; `collections_dir` is taken into account. With the plugin they also get twins at their URL plus `index.md` (or `.md` in place of `.html`); stub files and source mode cover pages only, so on classic GitHub Pages their `llms.txt` lines link the HTML pages (adr:modootoday/20261217005550).
 
 ```yaml
 # llms.txt (llms-full.txt is the same with layout: llms-full)

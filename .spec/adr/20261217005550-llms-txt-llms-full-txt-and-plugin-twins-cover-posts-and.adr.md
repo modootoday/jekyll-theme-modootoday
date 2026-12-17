@@ -16,7 +16,7 @@ adr:modootoday/20261029201116 gave every page a Markdown twin and listed pages i
 
 ## Decision
 
-- `llms.txt` and `llms-full.txt` list, after the pages, the Markdown posts and documents of every collection with `output: true`, with the same filters as pages (language, the llms file's folder tree, `twin: false`, `layout: redirect`), by collection and URL. A line links the twin when one is in the build, else the HTML URL; `llms-full.txt` holds each body.
+- `llms.txt` and `llms-full.txt` list, after the pages, the Markdown posts and documents of every collection with `output: true`, with the same filters as pages (language, the llms file's folder tree, `twin: false`, `layout: redirect`), by collection and URL. A document outside the file's folder is listed in its language's `<lang>/llms.txt` (a root post with `lang: ko` in `/ko/llms.txt`), but `llms-full.txt` holds only bodies under its folder, because `include_relative` cannot climb out of it. Document paths include `collections_dir`. A line links the twin when one is in the build, else the HTML URL; `llms-full.txt` holds each body.
 - With `plugins: [jekyll-theme-modootoday]` the generator adds a twin for each such document, at its URL with `index.md` (or `.md` in place of `.html`, or added to a URL with no extension). The twin layout finds the source among documents as well as pages, and the page's `rel="alternate" type="text/markdown"` link follows the same URL rule.
 - `modootoday-stubs --twins` stays pages only: on classic GitHub Pages, posts and documents are listed with their HTML URLs. A site that wants their twins there builds with the plugin in GitHub Actions.
 - This amends adr:modootoday/20261029201116 for collections; its other decisions stand.

@@ -1,7 +1,7 @@
 ---
 lang: ja
 permalink: /ja/guides/agents/
-source_rev: sha256:b06006eb6c65
+source_rev: sha256:348988333450
 nav_order: 60
 title: AI エージェント
 description: ページごとの Markdown 版、URL エイリアス、llms.txt、llms-full.txt を公開し、AI エージェントがサイトを書いたとおりに読めるようにします。
@@ -80,7 +80,7 @@ modootoday:
 
 `/llms.txt` は [llmstxt.org](https://llmstxt.org) に従ってある言語のすべてのページを一覧にし、ビルドに Markdown 版があればその URL を、なければ HTML の URL をリンクします。`/llms-full.txt` はサイトのタイトルと概要から始まり、`Source:` 区切りとともに各ページ本文、書き換えたリンク、グラフのデータ表をつなげます。プラグインが両方を追加します。従来の GitHub Pages では、サイトのルートに front matter だけを書いた 2 つのファイル `llms.txt` と `llms-full.txt` から作ります。
 
-記事と `output: true` のコレクションのドキュメントも、同じ言語とフォルダーの条件でページの後に一覧にし、本文は `llms-full.txt` に入ります。プラグインを使うと、これらにも URL に `index.md` を付けたアドレス(`.html` なら `.md` に置き換えたアドレス)に Markdown 版ができます。スタブファイルとソースモードはページだけを扱うので、従来の GitHub Pages ではこれらの `llms.txt` の行は HTML ページにリンクします(adr:modootoday/20261217005550)。
+記事と `output: true` のコレクションのドキュメントも、同じ言語とフォルダーの条件でページの後に一覧にし(ルートの `_posts` にある `lang: ko` の記事は `/ko/llms.txt` に入ります)、本文はそのフォルダーの下にあるとき `llms-full.txt` に入ります。`collections_dir` も考慮します。プラグインを使うと、これらにも URL に `index.md` を付けたアドレス(`.html` なら `.md` に置き換えたアドレス)に Markdown 版ができます。スタブファイルとソースモードはページだけを扱うので、従来の GitHub Pages ではこれらの `llms.txt` の行は HTML ページにリンクします(adr:modootoday/20261217005550)。
 
 ```yaml
 # llms.txt（llms-full.txt は layout: llms-full にして同じように）
