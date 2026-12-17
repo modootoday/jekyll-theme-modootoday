@@ -1,5 +1,5 @@
 # frozen_string_literal: true
-# translation_of: the layout prints the translation note under the h1, linking the original in the default language.
+# translation_of: every layout prints the translation note once, under the h1 or after the hero, linking the original.
 require "minitest/autorun"
 require "tmpdir"
 require "fileutils"
@@ -22,6 +22,9 @@ class TranslationNoteTest < Minitest::Test
     "ko/self.md" => "title: 자기\ntranslation_of: /ko/self/\n",
     "ko/hero.md" => "title: 히어로\ntranslation_of: /guide/\nsections: [part]\n",
     "ko/noh1.md" => "translation_of: /guide/\n",
+    "ko/split.md" => "title: 분할\ntranslation_of: /guide/\nsections: [part]\nhero: {c: split, visual: nest}\n",
+    "ko/visual.md" => "title: 쇼케이스\ntranslation_of: /guide/\nsections: [part]\nhero: {visual: nest}\n",
+    "ko/home.md" => "title: 홈\nlayout: home\ntranslation_of: /guide/\nhero: {title: 홈, text: 소개}\n",
     "string.md" => "title: String\n",
     "ko/string.md" => "title: 문자열\ntranslation_of: \"true\"\n",
     "_posts/2026-10-01-hello.md" => "title: Hello\nref: hello\n",
@@ -30,16 +33,23 @@ class TranslationNoteTest < Minitest::Test
     "_posts/2026-10-04-sosik.md" => "title: 소식\nlang: ko\npermalink: /ko/news/one/\ntranslation_of: true\n"
   }.freeze
 
+  # Every theme layout that renders page content: those on default, directly or through another layout.
+  LAYOUTS = Dir[File.join(ROOT, "_layouts/*.html")].map { |f| File.basename(f, ".html") }
+                                                  .select { |l| File.read(File.join(ROOT, "_layouts/#{l}.html"))[/\A---\n.*?^layout: \S+/m] }
+
   def self.site
     @site ||= begin
       dir = Dir.mktmpdir
       src = File.join(dir, "src")
       FileUtils.mkdir_p(src)
       FileUtils.cp_r(%w[_layouts _includes _sass assets].map { |d| File.join(ROOT, d) }, src)
+      # A hero visual with a section of its own, so the hero's end is not simply the first </section>.
+      File.write(File.join(src, "_includes/sections/nest.html"), "<section class=\"mock\"><p>Mock</p></section>\n")
+      by_layout = LAYOUTS.to_h { |l| ["ko/l-#{l}.md", "title: 틀 #{l}\nlayout: #{l}\ntranslation_of: /guide/\n"] }
       File.write(File.join(src, "_config.yml"), "title: Site\nlang: en\nmarkdown: kramdown\nkramdown: {input: GFM}\npermalink: pretty\n" \
                                                 "sass: {silence_deprecations: [import, global-builtin]}\nmodootoday: {languages: [en, ko, ja]}\n" \
                                                 "defaults: [{scope: {path: ''}, values: {layout: doc}}, {scope: {type: posts}, values: {layout: post}}, {scope: {path: ko}, values: {lang: ko}}, {scope: {path: ja}, values: {lang: ja}}]\n")
-      PAGES.each do |name, fm|
+      PAGES.merge(by_layout).each do |name, fm|
         FileUtils.mkdir_p(File.dirname(File.join(src, name)))
         t = YAML.safe_load(fm)["title"]
         File.write(File.join(src, name), "---\n#{fm}---\n#{t ? "# #{t}\n\n" : ''}Text.\n\n## Part\n\nMore.\n")
@@ -95,6 +105,27 @@ class TranslationNoteTest < Minitest::Test
     refute_includes h[%r{<section class="mt-hero.*?</section>}m], 'data-part="translation"'
     assert_match %r{</section>\s*<blockquote class="mt-callout mt-callout-note"[^>]*data-part="translation"}, h
     assert_equal 1, h.scan('data-part="translation"').size
+  end
+
+  # Wherever the hero comes from (sections:, a split or visual hero, the home layout's hero:), the note follows its
+  # closing tag, and a section inside the hero's visual does not end it early.
+  def test_note_follows_any_hero_after_its_own_closing_tag
+    { "ko/hero" => "section", "ko/split" => "section", "ko/visual" => "section", "ko/home" => "header" }.each do |page, tag|
+      h = read(page)
+      at = h.index('data-part="translation"')
+      refute_nil at, page
+      start = h.index(%(<#{tag} class="mt-hero))
+      assert start && start < at, "#{page}: the hero comes first"
+      before = h[start...at]
+      assert_equal before.scan("<#{tag}").size, before.scan("</#{tag}>").size, "#{page}: the note is outside the hero"
+      assert_match %r{</#{tag}>\s*<blockquote class="mt-callout mt-callout-note"[^>]*data-part="translation"}, h, page
+    end
+  end
+
+  # default.html places the note, so a layout that skips doc prints it too, and none prints it twice.
+  def test_every_layout_prints_the_note_once
+    assert_includes LAYOUTS, "accessibility"
+    LAYOUTS.each { |l| assert_equal 1, read("ko/l-#{l}").scan('data-part="translation"').size, "layout #{l}" }
   end
 
   # A page without an h1 (no title, no # line) still gets the note, first in the content.
