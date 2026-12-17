@@ -1,7 +1,7 @@
 ---
 lang: ja
 permalink: /ja/components/
-source_rev: sha256:d7c688e399a4
+source_rev: sha256:d58c95817467
 nav_order: 0
 layout: examples
 zoom: true
@@ -233,7 +233,7 @@ theme: jekyll-theme-modootoday
 
 *左が Markdown、右が表示結果です。*
 
-front matterに `zoom: true` を書くか、サイト全体で `modootoday.zoom: true` にすると、段落に単独で置いた写真やスクリーンショットを選んだときにポップオーバーで大きく開きます。Esc、閉じるボタン、外側のクリックで閉じます。スクリプトは不要で、ポップオーバーに対応しないブラウザーでは普通の画像のままです。
+front matterに `zoom: true` を書くか、サイト全体で `modootoday.zoom: true` にすると、段落に単独で置いた写真やスクリーンショットを選んだときにポップオーバーで大きく開きます（代替テキストが空の画像は装飾とみなし、そのままにします）。Esc、閉じるボタン、外側のクリックで閉じます。スクリプトは不要で、ポップオーバーに対応しないブラウザーでは普通の画像のままです。
 
 ![植物とアームチェアのある日当たりのよい部屋](../assets/images/gallery/room.webp)
 

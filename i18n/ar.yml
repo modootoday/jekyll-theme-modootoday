@@ -55,6 +55,7 @@ blog:
   authors: "الكتّاب"
 filetree: {label: بنية الملفات}
 gallery: {close: إغلاق}
+zoom: {open: "[name]، عرض بحجم أكبر"}
 embed: {title: محتوى مضمّن, notice: "يُحمَّل فقط عند اختياره. المصدر:"}
 pricing: {recommended: موصى به}
 banner: {label: إعلان, release: "صدر [version].", release_link: "ما الجديد"}

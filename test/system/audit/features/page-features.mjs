@@ -1,5 +1,5 @@
 // Page features of 1.13 in Chromium, on a build of test/fixtures/sites/page-features: the reading bar (empty on a page
-// that cannot scroll, above the showcase, kept for reduced motion) and content-visibility against :target. Prints one line per problem; exit 1 on any, 2 without
+// that cannot scroll, above the showcase, kept for reduced motion), content-visibility against :target and image zoom (names, decorative images). Prints one line per problem; exit 1 on any, 2 without
 // a browser. Run: node test/system/audit/features/page-features.mjs SITE
 import { serveSites } from "../../site/server.mjs";
 
@@ -59,6 +59,25 @@ const cv = await page.evaluate(() => {
 expect(cv.target == "visible", `the section that holds :target has content-visibility ${cv.target}`);
 expect(cv.other == "auto", `a plain section has content-visibility ${cv.other}, not auto`);
 
+// Zoom: one button, named by the alt text and the enlarge label; decorative images stay images.
+await page.goto(`${base}/zoom.html`);
+const zoom = await page.evaluate(() => ({
+  buttons: [...document.querySelectorAll("main .mt-zoom")].map((b) => b.getAttribute("aria-label")),
+  bare: [...document.querySelectorAll("main img[alt='']")].filter((i) => !i.closest(".mt-zoom-pop")).map((i) => !!i.closest("button")),
+}));
+expect(zoom.buttons.length == 1, `${zoom.buttons.length} zoom buttons, expected 1 (decorative images get none)`);
+expect(/^A small chart, \S/.test(zoom.buttons[0] || ""), `the zoom button is named "${zoom.buttons[0]}", not "<alt>, <enlarge>"`);
+expect(zoom.bare.length == 3 && !zoom.bare.some(Boolean), `decorative images inside buttons: ${JSON.stringify(zoom.bare)}`);
+const tabTo = async () => {
+  await page.evaluate(() => Object.assign(document.querySelector("main h1"), { tabIndex: -1 }).focus());
+  await page.keyboard.press("Tab");
+  return page.evaluate(() => document.activeElement.className);
+};
+expect((await tabTo()) == "mt-zoom", "with popovers the zoom button is not the next Tab stop");
+await page.click(".mt-zoom");
+expect(await page.evaluate(() => document.querySelector(".mt-zoom-pop").matches(":popover-open")), "the zoom button does not open its popover");
+await page.keyboard.press("Escape");
+expect(await page.evaluate(() => document.activeElement.className == "mt-zoom"), "Esc does not return focus to the zoom button");
 await browser.close();
 server.close();
 problems.forEach((p) => console.log(`page-features: ${p}`));

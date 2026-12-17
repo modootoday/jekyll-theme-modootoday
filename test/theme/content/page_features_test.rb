@@ -12,7 +12,7 @@ class PageFeaturesTest < Minitest::Test
   TABS = "---\nlayout: doc\ntitle: Tabs\nsections: [{c: tabs, name: a, group: os}, {c: tabs, name: b}]\n---\n" \
          "## A\n\n### macOS\n\n```sh\nbrew x\n```\n\n### Linux\n\n```sh\napt x\n```\n\n" \
          "## B\n\n### macOS\n\n```sh\nbrew y\n```\n\n### Linux\n\n```sh\napt y\n```\n"
-  ZOOM = "# Zoom\n\n![A photo](/a.png)\n\n*The caption*\n\n![Alone](/b.webp)\n\n![A diagram](/c.svg)\n\nText with ![inline](/d.png) in it.\n"
+  ZOOM = "# Zoom\n\n![A photo](/a.png)\n\n*The caption*\n\n![Alone](/b.webp)\n\n![A diagram](/c.svg)\n\nText with ![inline](/d.png) in it.\n\n![](/e.png)\n"
   PAGES = { "tabs.md" => TABS, "zoom.md" => "---\nlayout: doc\ntitle: Zoom\n---\n#{ZOOM}",
             "zoom-on.md" => "---\nlayout: doc\ntitle: Zoom on\nzoom: true\n---\n#{ZOOM}", "zoom-off.md" => "---\nlayout: doc\ntitle: Zoom off\nzoom: false\nreading_progress: false\n---\n#{ZOOM}",
             "long.md" => "---\nlayout: doc\ntitle: Long\nsections: [one, two]\n---\n# Long\n\n## One\n\nText.\n\n## Two\n\nMore.\n" }.freeze
@@ -66,11 +66,12 @@ class PageFeaturesTest < Minitest::Test
   def test_zoom_markup_for_figures_and_lone_images
     html = self.class.build("modootoday: {zoom: true}\n")["zoom"]
     assert_equal 2, zooms(html).size, "the svg and the inline image stay as they are"
-    assert_includes html, '<figure class="mt-figure"><button type="button" class="mt-zoom" commandfor="mt-zoom-1" command="show-popover" popovertarget="mt-zoom-1" popovertargetaction="show"><img src="/a.png" alt="A photo" /></button>'
+    assert_includes html, '<figure class="mt-figure"><button type="button" class="mt-zoom" aria-label="A photo, view larger" commandfor="mt-zoom-1" command="show-popover" popovertarget="mt-zoom-1" popovertargetaction="show"><img src="/a.png" alt="A photo" /></button>'
     assert_includes html, '<div class="mt-zoom-pop" id="mt-zoom-1" popover><button type="button" class="mt-zoom-close" commandfor="mt-zoom-1" command="hide-popover" popovertarget="mt-zoom-1" popovertargetaction="hide" autofocus>Close</button><img src="/a.png" alt="A photo" loading="lazy" decoding="async" /></div><figcaption>The caption</figcaption></figure>'
     assert_match(%r{<p><button [^>]*popovertarget="mt-zoom-2"[^>]*><img src="/b.webp" alt="Alone" /></button></p>\s*<div class="mt-zoom-pop" id="mt-zoom-2" popover>}, html)
     assert_includes html, '<img src="/c.svg" alt="A diagram" />'
     assert_includes html, 'Text with <img src="/d.png" alt="inline" /> in it.'
+    assert_includes html, '<p><img src="/e.png" alt="" /></p>', "an image without alt text is decorative, not a control"
     assert_empty zooms(self.class.build("modootoday: {zoom: true}\n")["zoom-off"]), "front matter zoom: false wins"
   end
 

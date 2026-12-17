@@ -55,6 +55,7 @@ blog:
   authors: "Tác giả"
 filetree: {label: Cây thư mục}
 gallery: {close: Đóng}
+zoom: {open: "[name], xem lớn hơn"}
 embed: {title: Nội dung nhúng, notice: "Chỉ tải khi bạn chọn. Nguồn:"}
 pricing: {recommended: Đề xuất}
 banner: {label: Thông báo, release: "Đã phát hành [version].", release_link: "Có gì mới"}

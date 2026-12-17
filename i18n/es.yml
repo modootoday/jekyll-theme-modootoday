@@ -55,6 +55,7 @@ blog:
   authors: "Autores"
 filetree: {label: Árbol de archivos}
 gallery: {close: Cerrar}
+zoom: {open: "[name], ver más grande"}
 embed: {title: Contenido incrustado, notice: "Solo se carga cuando lo seleccionas. Origen:"}
 pricing: {recommended: Recomendado}
 banner: {label: Aviso, release: "Ya está disponible [version].", release_link: "Novedades"}

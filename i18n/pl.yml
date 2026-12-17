@@ -55,6 +55,7 @@ blog:
   authors: "Autorzy"
 filetree: {label: Struktura plików}
 gallery: {close: Zamknij}
+zoom: {open: "[name], powiększ"}
 embed: {title: Osadzona treść, notice: "Wczytuje się dopiero po wybraniu. Źródło:"}
 pricing: {recommended: Polecany}
 banner: {label: Ogłoszenie, release: "Wydano [version].", release_link: "Co nowego"}

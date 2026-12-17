@@ -55,6 +55,7 @@ blog:
   authors: "Autori"
 filetree: {label: Structura fișierelor}
 gallery: {close: Închide}
+zoom: {open: "[name], vezi mai mare"}
 embed: {title: Conținut încorporat, notice: "Se încarcă doar când îl selectezi. Sursa:"}
 pricing: {recommended: Recomandat}
 banner: {label: Anunț, release: "A apărut [version].", release_link: "Noutăți"}

@@ -55,6 +55,7 @@ blog:
   authors: "Auteurs"
 filetree: {label: Arborescence}
 gallery: {close: Fermer}
+zoom: {open: "[name], agrandir"}
 embed: {title: Contenu intégré, notice: "Se charge seulement quand vous le sélectionnez. Source :"}
 pricing: {recommended: Recommandé}
 banner: {label: Annonce, release: "[version] est disponible.", release_link: "Nouveautés"}

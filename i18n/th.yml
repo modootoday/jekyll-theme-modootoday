@@ -55,6 +55,7 @@ blog:
   authors: "ผู้เขียน"
 filetree: {label: โครงสร้างไฟล์}
 gallery: {close: ปิด}
+zoom: {open: "[name] ดูภาพขยาย"}
 embed: {title: เนื้อหาที่ฝังไว้, notice: "โหลดเมื่อคุณเลือกเท่านั้น แหล่งที่มา:"}
 pricing: {recommended: แนะนำ}
 banner: {label: ประกาศ, release: "[version] เผยแพร่แล้ว", release_link: "มีอะไรใหม่"}

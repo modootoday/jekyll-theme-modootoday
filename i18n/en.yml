@@ -56,6 +56,7 @@ blog:
   authors: "Authors"
 filetree: {label: File tree}
 gallery: {close: Close}
+zoom: {open: "[name], view larger"}
 embed: {title: Embedded content, notice: "Loads only when you select it. Source:"}
 pricing: {recommended: Recommended}
 banner: {label: Announcement, release: "[version] is out.", release_link: "What's new"}
