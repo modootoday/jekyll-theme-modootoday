@@ -10,7 +10,7 @@ body:
     id: stack
     attributes:
       label: Build
-      options: [GitHub Pages (classic, remote_theme), github-pages gem, Jekyll 4, GitHub Actions, other]
+      options: ["GitHub Pages (classic, remote_theme)", github-pages gem, Jekyll 4, GitHub Actions, other]
     validations: {required: true}
   - type: input
     id: preset
