@@ -2,6 +2,8 @@
 @include mt-layer(components) {
   .mt-error { text-align: center; }
   .mt-error .mt-actions { justify-content: center; }
+  // Centred text with outside markers leaves each bullet at the column edge; inside keeps it beside its item.
+  .mt-error ul { padding-inline-start: 0; list-style-position: inside; }
   .mt-error-code { margin: 0; font-size: unquote("clamp(4rem, 3rem + 6vw, 7rem)"); font-weight: 600; line-height: 1;
     letter-spacing: -.04em; color: mt(foreground); font-variant-numeric: tabular-nums; }
   .mt-error-links { display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem; }
