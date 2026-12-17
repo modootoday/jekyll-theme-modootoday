@@ -60,6 +60,7 @@ description: チェッカー modootoday-check とスタブ作成の modootoday-s
 | `--quiet` | print only drift found by `--check` and errors |
 | `--help, -h` | print usage and options (`--help=markdown` prints the README table) |
 | `--version` | print the version |
+
 <!-- spec:docs-index:end -->
 
 ## 終了コード

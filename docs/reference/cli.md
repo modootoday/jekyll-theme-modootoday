@@ -54,6 +54,7 @@ The tables come from each command's `--help=markdown`.
 | `--quiet` | print only drift found by `--check` and errors |
 | `--help, -h` | print usage and options (`--help=markdown` prints the README table) |
 | `--version` | print the version |
+
 <!-- spec:docs-index:end -->
 
 ## Exit codes
