@@ -3,7 +3,7 @@ id: adr:modootoday/20261217122705
 title: "Body tables stack below 40rem by their shape, not their rendered text"
 status: active
 created: 2026-12-17T12:27:05Z
-updated: 2026-12-17T12:27:05Z
+updated: 2026-12-17T17:00:00Z
 rel:
   governs: [assets/js/modootoday/data/table-stack.js, _sass/modootoday/components/table]
 ---
@@ -17,7 +17,7 @@ The post-1.12 audit (L19, L20) found two- and three-column tables at 360px break
 ## Decision
 
 - No table cell breaks inside a word to make a table fit: cells of two- and three-column tables use `overflow-wrap: break-word` at every width, so only a word or code span longer than its column breaks; a table that still cannot fit scrolls, with the existing edge shade.
-- Below 40rem `table-stack.js` decides from the table's shape: a plain body table with three or more header cells always stacks into labelled blocks; a two-column table stacks only when its region scrolls, which only a word or code span longer than its column can cause, and those are mostly the same in every language.
+- Below 40rem `table-stack.js` decides from the table's shape: a plain body table of three or more columns (header cells counted by `colspan`) always stacks into labelled blocks, each cell labelled by the header above its column; a two-column table stacks only when its region scrolls, which only a word or code span longer than its column can cause, and those are mostly the same in every language.
 - The classes `mt-table--stack`, `mt-table--dl` and `mt-table--fixed` stay the hooks for a site's own HTML; `mt-table--fixed` still keeps a table from stacking. Page bodies get no new switch (kramdown attribute lists stay outside the rules).
 
 ## Consequences

@@ -86,3 +86,13 @@ test("columns count by colspan, and a table in a closed details is measured when
   assert.strictEqual(late.classList.contains("mt-table--stack"), true);
 });
 
+
+test("a header spanning columns labels each of them, and later cells keep their own header", async () => {
+  const row = "<tbody><tr><th>r</th><td>a</td><td>b</td></tr><tr><td colspan=\"2\">ab</td><td>c</td></tr></tbody>";
+  const d = await run('<div class="mt-table"><table id="kv" class="mt-table--stack"><thead><tr><th>Key</th><th colspan="2">Value</th>' +
+    `</tr></thead>${row}</table></div><div class="mt-table"><table id="ab" class="mt-table--stack"><thead><tr><th colspan="2">A</th>` +
+    `<th>B</th></tr></thead>${row}</table></div>`);
+  const labels = (id) => [...d.querySelectorAll(`#${id} tbody td`)].map((c) => c.dataset.label);
+  assert.deepStrictEqual(labels("kv"), ["Value", "Value", "Key", "Value"]);
+  assert.deepStrictEqual(labels("ab"), ["A", "B", "A", "B"]);
+});
