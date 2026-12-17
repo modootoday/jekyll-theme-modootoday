@@ -10,6 +10,7 @@ require_relative "layouts/docs_extra"
 require_relative "layouts/blog"
 require_relative "layouts/profile"
 require_relative "layouts/software"
+require_relative "layouts/answer"
 
 module Modootoday
   module Check
@@ -35,6 +36,7 @@ module Modootoday
           check&.call(ctx.errs, where, fm, ctx)
           Profile.call(ctx, where, fm) if Profile::LAYOUTS.include?(fm["layout"])
           Software.call(ctx, "#{ctx.rel(f)}: #{Software::TYPE}", fm) if Software.software?(fm, ctx)
+          Answer.call(ctx, ctx.rel(f), fm) if fm.is_a?(Hash)
         end
         Shells.fallback(ctx.errs, ctx.mtc.is_a?(Hash) && ctx.mtc["search"].is_a?(Hash) ? ctx.mtc["search"]["fallback"] : nil)
       end

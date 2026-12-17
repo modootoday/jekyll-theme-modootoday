@@ -67,6 +67,7 @@ chart: {data: Δεδομένα γραφήματος}
 widget: {fallback: "Αυτό το διαδραστικό περιεχόμενο χρειάζεται JavaScript."}
 region: {named: "[label], [name]", nth: "[name] [n]"}
 loading: {label: Φόρτωση…}
+answer: {summary: "Σύνοψη"}
 pages:
   not_found: "Η σελίδα δεν βρέθηκε"
   not_found_text: "Η σελίδα που ζητήσατε δεν υπάρχει ή έχει μετακινηθεί."

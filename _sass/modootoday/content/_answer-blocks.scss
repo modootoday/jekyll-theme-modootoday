@@ -1,0 +1,11 @@
+// Answer-first summary and Sources (answer sheet; front matter summary: and sources:, adr:modootoday/20261217053059): the
+// summary is a tinted block under the title, the sources a small numbered list at the end of the article.
+@include mt-layer(components) {
+  .mt-summary { margin: 1rem 0 1.5rem; padding: .875rem 1rem; border-inline-start: 3px solid mt(primary); border-radius: mt(radius); background: mt(muted); font-size: 1.0625rem; }
+  .mt-summary > strong { margin-inline-end: .25rem; }
+  .mt-sources { margin-top: 3rem; padding-top: 1rem; border-top: 1px solid mt(border); font-size: .9375rem; }
+  .mt-sources > h2 { margin-top: 0; font-size: 1.125rem; }
+  .mt-sources li { overflow-wrap: anywhere; }
+  .mt-sources cite { font-style: normal; }
+  @media (forced-colors: active) { .mt-summary { border: 1px solid CanvasText; border-inline-start-width: 3px; } }
+}

@@ -10,6 +10,9 @@ layout: default
 {%- assign _kbd = false -%}{%- if mt_components contains "kbd" -%}{%- assign _kbd = true -%}{%- endif -%}
 {%- capture html %}{% include modootoday/markdown/components.html content=content lang=page.lang badges=_badges figure=_fig kbd=_kbd %}{% endcapture -%}
 {%- capture _h1 %}{% include modootoday/pages/title.html html=html %}{% endcapture -%}{%- assign html = _h1 | append: html -%}
+{%- comment -%}The summary goes in after the title first, so the translation note ends up between them.{%- endcomment -%}
+{%- include modootoday/doc/answer-marks.html -%}{%- unless html contains mt_mark_summary -%}{%- capture _sum %}{% include modootoday/doc/summary.html %}{% endcapture -%}
+{%- if _sum != "" -%}{%- if html contains "</h1>" -%}{%- assign _sum = "</h1>" | append: _sum -%}{%- assign html = html | replace_first: "</h1>", _sum -%}{%- else -%}{%- assign html = _sum | append: html -%}{%- endif -%}{%- endif -%}{%- endunless -%}
 {%- if page.translation_of -%}{%- capture _tn %}{% include modootoday/doc/translation-note.html %}{% endcapture -%}
 {%- assign _tn = _tn | strip | prepend: "</h1>" -%}{%- assign html = html | replace_first: "</h1>", _tn -%}{%- endif -%}
 {%- capture _toc %}{% include modootoday/toc.html html=html %}{% endcapture -%}
@@ -27,6 +30,7 @@ layout: default
 {%- if _toc != "" %}{{ _toc | replace: '<nav class="mt-toc" aria-labelledby="mt-toc-title">', '<details class="mt-toc-mobile"><summary>' | replace: '<p class="mt-toc-title" id="mt-toc-title">', '' | replace: '</p><ol>', '</summary><ol>' | replace: '</nav>', '</details>' }}{% endif %}
 <article class="mt-doc">
 {% include modootoday/markdown/sections.html content=html sections=page.sections hero=page.hero lang=page.lang filter=page.filter %}
+{%- unless html contains mt_mark_sources %}{% include modootoday/doc/sources.html %}{% endunless %}
 </article>
 </div>
 {%- if _toc != "" %}

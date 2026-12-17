@@ -67,6 +67,7 @@ chart: {data: ข้อมูลแผนภูมิ}
 widget: {fallback: "เนื้อหาแบบโต้ตอบนี้ต้องใช้ JavaScript"}
 region: {named: "[label] [name]", nth: "[name] [n]"}
 loading: {label: กำลังโหลด…}
+answer: {summary: "สรุป"}
 pages:
   not_found: "ไม่พบหน้า"
   not_found_text: "ไม่มีหน้าที่คุณต้องการ หรือหน้านั้นถูกย้ายแล้ว"

@@ -32,12 +32,15 @@ layout: doc
 {%- assign _h1 = content | split: "</h1>" | first | append: "</h1>" -%}
 {{ _h1 }}
 {{ _hdr }}
+{%- include modootoday/doc/summary.html %}
 {{ content | remove_first: _h1 }}
 {%- else %}
 <h1 class="mt-post-title" data-part="title">{{ page.title | escape }}</h1>
 {{ _hdr }}
+{%- include modootoday/doc/summary.html %}
 {{ content }}
 {%- endif %}
+{%- unless _news %}{% include modootoday/doc/sources.html %}{% endunless -%}
 {%- if _tu or _cu -%}{%- if page.tags.size > 0 or page.categories.size > 0 %}
 <footer class="mt-post-terms">
 {%- if _cu and page.categories.size > 0 %}

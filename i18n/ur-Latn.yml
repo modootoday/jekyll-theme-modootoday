@@ -67,6 +67,7 @@ chart: {data: Chart ka data}
 widget: {fallback: "Is interactive content ke liye JavaScript zaroori hai."}
 region: {named: "[label], [name]", nth: "[name] [n]"}
 loading: {label: Load ho raha hai…}
+answer: {summary: "Khulasa"}
 pages:
   not_found: "Safha nahin mila"
   not_found_text: "Jo safha aap ne manga woh maujood nahin ya muntaqil ho chuka hai."

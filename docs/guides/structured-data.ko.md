@@ -5,6 +5,10 @@ source_rev: sha256:a22bcac73dde
 nav_order: 80
 title: 구조화 데이터
 description: 테마가 모든 페이지에 넣는 schema.org JSON-LD 그래프가 무엇을 담는지, 그리고 발행자, 작성자, 페이지 종류 같은 값을 설정하는 방법을 설명합니다.
+summary: "_config.yml에 url:을 설정하면 모든 페이지가 레이아웃에 따라 유형이 정해진 schema.org JSON-LD 그래프 하나를 갖고, front matter schema:로 속성을 더하거나 바꿉니다."
+sources:
+  - {title: "schema.org vocabulary", url: "https://schema.org/docs/full.html"}
+  - {title: "Google Search Central: General structured data guidelines", url: "https://developers.google.com/search/docs/appearance/structured-data/sd-policies"}
 ---
 # 구조화 데이터
 

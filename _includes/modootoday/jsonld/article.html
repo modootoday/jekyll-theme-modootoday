@@ -11,5 +11,6 @@ image, datePublished, dateModified, author with name and url). Authors: front ma
 ,"publisher":{"@id":{{ _ld_root | append: "#publisher" | jsonify }}},"isPartOf":{"@id":{{ _ld_root | append: "#website" | jsonify }}}
 {%- if page.categories.size > 0 %},"articleSection":{{ page.categories | first | jsonify }}{% endif -%}
 {%- if page.tags.size > 0 %},"keywords":{{ page.tags | join: ", " | jsonify }}{% endif -%}
+{%- include modootoday/jsonld/answer.html -%}
 {%- include modootoday/jsonld/props.html -%}
 }

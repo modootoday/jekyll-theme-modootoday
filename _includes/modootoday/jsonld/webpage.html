@@ -16,5 +16,6 @@ name, url, description, image and inLanguage mirror the Open Graph tags; mainEnt
 {%- comment -%}dateModified: a legal page's updated:, else last_modified_at (front matter, or modootoday-stubs --last-modified).{%- endcomment -%}
 {%- assign _ld_wm = page.last_modified_at -%}{%- if page.layout == "legal" and page.updated -%}{%- assign _ld_wm = page.updated -%}{%- endif -%}
 {%- if _ld_wm and page.schema.dateModified == nil %},"dateModified":{{ _ld_wm | date_to_xmlschema | jsonify }}{% endif -%}
+{%- if _ld_kind != "article" -%}{%- include modootoday/jsonld/answer.html -%}{%- endif -%}
 {%- if _ld_kind == "page" and page.schema -%}{%- include modootoday/jsonld/props.html -%}{%- endif -%}
 }

@@ -5,6 +5,10 @@ source_rev: sha256:a22bcac73dde
 nav_order: 80
 title: 構造化データ
 description: テーマが全ページに出力する schema.org JSON-LD グラフに何が入るかと、発行者、著者、ページの種類などの値を設定する方法を説明します。
+summary: "_config.yml に url: を設定すると、すべてのページにレイアウトで型が決まる schema.org JSON-LD グラフが一つ付き、front matter の schema: でプロパティを追加・上書きできます。"
+sources:
+  - {title: "schema.org vocabulary", url: "https://schema.org/docs/full.html"}
+  - {title: "Google Search Central: General structured data guidelines", url: "https://developers.google.com/search/docs/appearance/structured-data/sd-policies"}
 ---
 # 構造化データ
 

@@ -1,0 +1,6 @@
+{%- comment -%}Answer-first summary from front matter summary: (plain text, escaped), under the title of docs and posts. The same
+  text is the JSON-LD abstract and the first line of the Markdown twin (adr:modootoday/20261217053059).{%- endcomment -%}
+{%- assign _sum = page.summary | append: "" | normalize_whitespace | strip -%}
+{%- if _sum != "" -%}{%- include modootoday/i18n.html -%}
+{% include modootoday/doc/answer-marks.html %}{{ mt_mark_summary }}<strong>{{ mt_t_answer_summary }}</strong> {{ _sum | normalize_whitespace | escape }}</p>
+{%- endif -%}

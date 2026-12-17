@@ -67,6 +67,7 @@ chart: {data: Datele graficului}
 widget: {fallback: "Acest conținut interactiv are nevoie de JavaScript."}
 region: {named: "[label], [name]", nth: "[name] [n]"}
 loading: {label: Se încarcă…}
+answer: {summary: "Rezumat"}
 pages:
   not_found: "Pagina nu a fost găsită"
   not_found_text: "Pagina cerută nu există sau a fost mutată."

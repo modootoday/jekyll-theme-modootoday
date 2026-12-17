@@ -67,6 +67,7 @@ chart: {data: 圖表資料}
 widget: {fallback: "此互動內容需要 JavaScript。"}
 region: {named: "[label]（[name]）", nth: "[name] [n]"}
 loading: {label: 載入中…}
+answer: {summary: "摘要"}
 pages:
   not_found: "找不到頁面"
   not_found_text: "您要求的頁面不存在或已移動。"
