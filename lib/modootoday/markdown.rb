@@ -23,6 +23,22 @@ module Modootoday
     # A badge prefix named in generated docs text (`status:` alone) would read as an empty badge; print its name.
     def plain_badge_prefixes(t) = t.gsub(/`(status|tag|kbd|since):`/, '\1')
 
+    # kramdown starts a table only after a blank line and keeps the next line in it, unlike github.com, so generated
+    # docs text gets a blank line between a table row and a line that is not one (outside fenced code), and at the end.
+    def table_gaps(t)
+      out = +""
+      prev = ""
+      fence = nil
+      t.each_line do |l|
+        out << "\n" if fence.nil? && !prev.strip.empty? && !l.strip.empty? && (l.start_with?("|") != prev.start_with?("|"))
+        opener = l[/\A(`{3,}|~{3,})/, 1]
+        fence = fence.nil? ? opener : (l.strip.start_with?(fence) && l.strip.delete(fence[0]).empty? ? nil : fence)
+        out << l
+        prev = fence ? "" : l
+      end
+      prev.start_with?("|") ? "#{out}\n" : out
+    end
+
     # Blank out fenced code (CommonMark: closing fence = same char, length >= opener), keep line count.
     # Yields [line_no, info_string] for every opening fence.
     def strip_fences(t)

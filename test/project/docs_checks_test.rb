@@ -60,4 +60,17 @@ class DocsChecksTest < Minitest::Test
                     "guides/a.md:7: /x/ is root-absolute; name the file relative to this one"], found
     end
   end
+
+  # kramdown reads a table only after a blank line and ends it at the next one, unlike github.com, so a generated
+  # table glued to a heading or a marker builds as a paragraph of pipes.
+  def test_generated_tables_build_as_tables
+    require "kramdown"
+    require "kramdown-parser-gfm"
+    bad = Dir.glob("docs/**/*.md", base: ROOT).reject { |f| f.include?("_site/") }.filter_map do |f|
+      body = File.read(File.join(ROOT, f)).sub(/\A---\n.*?\n---\n/m, "")
+      html = Kramdown::Document.new(body, input: "GFM").to_html
+      "#{f}: #{html[/<p>\|[^\n]*/][0, 60]}" if html.match?(/<p>\|[^\n]*\|/)
+    end
+    assert_empty bad
+  end
 end

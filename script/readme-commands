@@ -36,7 +36,7 @@ end
 Dir.glob("docs/reference/cli{,.*}.md", base: root).sort.each do |name|
   src = File.read(File.join(root, name))
   abort "#{name}: page-list markers missing" unless src.include?(b) && src.include?(e)
-  write.call(name, src, src.sub(/#{Regexp.escape(b)}.*?#{Regexp.escape(e)}/m) { "#{b}\n#{cli}\n#{e}" })
+  write.call(name, src, src.sub(/#{Regexp.escape(b)}.*?#{Regexp.escape(e)}/m) { "#{b}\n#{Modootoday::Markdown.table_gaps(cli)}#{e}" })
 end
 if ARGV.include?("--check") && drift.any?
   warn "commands tables out of date in #{drift.join(', ')}: run script/readme-commands"
