@@ -1,6 +1,9 @@
 # frozen_string_literal: true
 
+require "json"
 require "open3"
+require "tmpdir"
+require_relative "overrides"
 
 module Release
   class Error < StandardError; end
@@ -28,15 +31,24 @@ module Release
 
     def initialize(text = File.read(FILE)) = @text = text
 
-    # The section of the commits since the last release tag; with tag:, headed and dated as that release.
-    def render(tag: nil)
-      bin = self.class.cliff or raise Error, "git-cliff is not installed: run npm ci"
-      args = [bin, "--config", File.join(ROOT, "cliff.toml"), "--workdir", ROOT, "--unreleased"]
+    # The section of the commits since the last release tag; with tag:, headed and dated as that release. git-cliff
+    # writes its JSON context, .changelog-overrides.yml rewrites it, and git-cliff renders the result.
+    def render(tag: nil, overrides: Overrides.load)
+      args = ["--workdir", ROOT, "--unreleased"]
       args += ["--tag", tag] if tag
-      out, err, st = Open3.capture3(*args)
+      context = JSON.parse(cliff(*args, "--context"))
+      Dir.mktmpdir do |d|
+        File.write(File.join(d, "context.json"), JSON.generate(overrides.apply(context)))
+        "#{cliff("--from-context", File.join(d, "context.json")).strip}\n\n"
+      end
+    end
+
+    def cliff(*args)
+      bin = self.class.cliff or raise Error, "git-cliff is not installed: run npm ci"
+      out, err, st = Open3.capture3(bin, "--config", File.join(ROOT, "cliff.toml"), *args)
       raise Error, "git-cliff failed: #{err.lines.last}" unless st.success?
 
-      "#{out.strip}\n\n"
+      out
     end
 
     def unreleased = text[SECTION]
