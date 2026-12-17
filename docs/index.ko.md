@@ -1,7 +1,7 @@
 ---
 lang: ko
 permalink: /ko/
-source_rev: sha256:02ec6874f6c3
+source_rev: sha256:409aa7acbeb8
 toc: false
 hero: {visual: showcase}
 title: 홈
@@ -48,10 +48,10 @@ permalink: pretty
 
 ## 문서 따라가기
 
-1. GitHub Pages나 Jekyll 4에 테마를 [설치](guides/install.ko.md)합니다.
+1. GitHub Pages나 Jekyll 4에 테마를 [설치](guides/install.ko.md)하거나, 라이브 데모가 있는 [스타터](guides/install.ko.md#스타터-사이트) 열세 개 중 하나를 복사합니다.
 2. 평범한 Markdown으로 [첫 페이지](guides/first-page.ko.md)를 씁니다.
 3. [컴포넌트](components/index.ko.md)와 [키친싱크](components/kitchen-sink.ko.md)에서 고릅니다.
-4. [설정](guides/configuration.ko.md)을 조정하고 토큰과 `_sass`로 [모양을 바꿉니다](guides/customize.ko.md).
+4. [설정](guides/configuration.ko.md)을 조정하고, [프리셋](guides/customize.ko.md#프리셋) 다섯 가지 중 하나를 고르고, 토큰과 `_sass`로 [모양을 바꿉니다](guides/customize.ko.md).
 5. Markdown 버전과 `llms.txt`로 [에이전트가 읽게](guides/agents.ko.md) 합니다.
 
 > [!NOTE]

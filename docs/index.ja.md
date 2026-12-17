@@ -1,7 +1,7 @@
 ---
 lang: ja
 permalink: /ja/
-source_rev: sha256:02ec6874f6c3
+source_rev: sha256:409aa7acbeb8
 toc: false
 hero: {visual: showcase}
 title: ホーム
@@ -48,10 +48,10 @@ permalink: pretty
 
 ## ドキュメントの読み進め方
 
-1. GitHub Pages または Jekyll 4 にテーマを[インストール](guides/install.ja.md)します。
+1. GitHub Pages または Jekyll 4 にテーマを[インストール](guides/install.ja.md)するか、ライブデモ付きの13の[スターターサイト](guides/install.ja.md#スターターサイト)から1つをコピーします。
 2. プレーンな Markdown で[最初のページを書きます](guides/first-page.ja.md)。
 3. [コンポーネント](components/index.ja.md)と[キッチンシンク](components/kitchen-sink.ja.md)から選びます。
-4. [設定](guides/configuration.ja.md)で調整し、トークンと `_sass` で見た目を[カスタマイズ](guides/customize.ja.md)します。
+4. [設定](guides/configuration.ja.md)で調整し、5つの[プリセット](guides/customize.ja.md#プリセット)から1つを選び、トークンと `_sass` で見た目を[カスタマイズ](guides/customize.ja.md)します。
 5. Markdown 版と `llms.txt` で[エージェントが読める](guides/agents.ja.md)ようにします。
 
 > [!NOTE]
