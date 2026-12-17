@@ -54,6 +54,14 @@ class I18nLintTest < Minitest::Test
     assert(run_lint.any? { |e| e.include?("해요체") })
   end
 
+  # The glossary sets ko UI to 해요체: a 합니다체 sentence fails wherever it sits in the string, not only last.
+  def test_hamnida_in_a_ko_interface_string
+    w("i18n/ko.yml", "a: \"[n]분 읽기\"\nb: \"선택할 때만 불러옵니다. 출처:\"\n")
+    assert_includes run_lint, "i18n/ko.yml: b uses 합니다체; interface sentences use 해요체"
+    w("i18n/ko.yml", "a: \"[n]분 읽기\"\nb: \"선택할 때만 불러와요. 출처:\"\n")
+    assert_empty run_lint
+  end
+
   def test_plain_form_in_japanese
     w("docs/ja/a.md", "テーマを追加する。\n\n| 表 | 追加する。 |\n")
     assert_equal 1, run_lint.count { |e| e.include?("常体") }
