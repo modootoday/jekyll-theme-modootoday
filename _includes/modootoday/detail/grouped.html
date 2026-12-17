@@ -1,0 +1,12 @@
+{%- comment -%}Sets mt_grouped to include.value with the digits of a whole part over four digits grouped in threes by a narrow
+no-break space (&#8239;, as SI and ISO 80000-1 advise), which reads the same in every language. Other values stay as given.{%- endcomment -%}
+{%- assign mt_grouped = include.value | append: "" | strip -%}{%- assign _gp_p = mt_grouped | split: "." -%}{%- assign _gp_i = _gp_p[0] | default: "" -%}
+{%- assign _gp_r = _gp_i | remove: "0" | remove: "1" | remove: "2" | remove: "3" | remove: "4" | remove: "5" | remove: "6" | remove: "7" | remove: "8" | remove: "9" -%}
+{%- assign _gp_n = _gp_i | size -%}
+{%- if _gp_r == "" and _gp_n > 4 and _gp_p.size < 3 -%}
+{%- assign _gp_o = "" -%}
+{%- assign _gp_c = _gp_i | split: "" -%}
+{%- for _gp_d in _gp_c -%}{%- assign _gp_left = _gp_n | minus: forloop.index0 | modulo: 3 -%}{%- if forloop.index0 > 0 and _gp_left == 0 -%}{%- assign _gp_o = _gp_o | append: "&#8239;" -%}{%- endif -%}{%- assign _gp_o = _gp_o | append: _gp_d -%}{%- endfor -%}
+{%- if _gp_p.size == 2 -%}{%- assign _gp_o = _gp_o | append: "." | append: _gp_p[1] -%}{%- endif -%}
+{%- assign mt_grouped = _gp_o -%}
+{%- endif -%}

@@ -26,6 +26,8 @@ class DetailLayoutsTest < Minitest::Test
       assert_equal %w[FULL_TIME TELECOMMUTE Country], [j["employmentType"], j["jobLocationType"], j["applicantLocationRequirements"]["@type"]]
       assert_equal "https://example.org/#publisher", j["hiringOrganization"]["@id"]
       assert_equal 50_000, j["baseSalary"]["value"]["minValue"]
+      # The facts group digits with a narrow no-break space; the JSON-LD keeps plain numbers.
+      assert_includes html(s, "j.md"), "<dd>50&#8239;000–70&#8239;000 USD / year</dd>"
       e = main_node(s, "e.md")
       assert_equal %w[Place VirtualLocation], e["location"].map { |l| l["@type"] }
       assert_equal "https://schema.org/MixedEventAttendanceMode", e["eventAttendanceMode"]
