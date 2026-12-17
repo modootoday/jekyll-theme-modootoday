@@ -17,7 +17,7 @@ module Modootoday
         next if feed_page.call(ctx)
         ctx.warns << "_config.yml: #{path}: true links /feed.xml; add a feed.xml page with layout: feed, or jekyll-feed to plugins"
       end
-      %w[css_layers badges seo hreflang feed page_actions back_to_top loading view_transitions embed_consent reading_progress].each do |name|
+      %w[css_layers badges seo hreflang feed page_actions back_to_top loading view_transitions embed_consent reading_progress content_visibility].each do |name|
         Schema.register(Key.new(name: name, type: :bool, check: name == "feed" ? feed_plugin : nil))
       end
     end

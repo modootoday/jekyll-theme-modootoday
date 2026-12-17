@@ -1,0 +1,13 @@
+// Long pages (modootoday.content_visibility, adr:modootoday/20261217050330): plain doc sections, archive years and
+// changelog releases off screen skip rendering until they come near; `auto` keeps a rendered height once known.
+// Screens only, so print lays out everything; never a component, bleed or decor section, nor one that holds :target.
+@if $mt-content-visibility {
+  @include mt-layer(base) {
+    @media screen {
+      .mt-doc > .mt-section:not([data-c]):not(.mt-bleed):not(.mt-has-decor), .mt-archive-group, .mt-dx-release {
+        content-visibility: auto; contain-intrinsic-size: auto 30rem; overflow-clip-margin: .75rem;
+      }
+      :is(.mt-doc > .mt-section, .mt-archive-group, .mt-dx-release):has(:target) { content-visibility: visible; }
+    }
+  }
+}

@@ -37,6 +37,10 @@ Theme scripts are ES modules (`<script type="module">`): like `defer`, they run 
 
 When the stylesheets are already cached and the page itself arrives slowly, a browser can paint before the header has been read. Every page carries `<link rel="expect" href="#mt-main" blocking="render">`, so Chromium waits for the start of `main` (the header is complete by then) before its first frame; other browsers ignore it. A doc page with a sidebar also gets its width from a `body` class, not from markup further down.
 
+## Long pages
+
+With `modootoday.content_visibility: true`, the browser skips drawing the parts of a long page that are off screen until the reader scrolls near them (`content-visibility: auto`), which makes the first paint of long pages faster. It applies to the plain `sections:` of a doc page, the years of a yearly archive and the releases of a changelog page; component sections (`c:`), `bleed:` and `decor:` sections keep drawing as before, and so does a section that holds the link target of the address. Skipped parts still count for find in page, links into the page and screen readers, and printing lays out everything. Until a part has been drawn once, it is counted as 30rem tall, so the scrollbar and the [reading progress](accessibility.md#reading-progress) bar can move unevenly on the first pass.
+
 ## Versioned asset URLs
 
 Every theme stylesheet and script URL ends in `?v=` and the theme version, such as `modootoday.css?v=X.Y.Z`. GitHub Pages ignores the query and serves the same file; a CDN keys its cache on it, so a new theme release reaches visitors at once even when the files are cached for a year.

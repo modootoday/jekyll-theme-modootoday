@@ -38,6 +38,7 @@ Jekyll 3.10 / GitHub Pages, so every default lives here (Liquid). Sets mt_* vari
 {%- if mt_color_scheme == "auto" -%}{%- assign mt_theme_start = nil -%}{%- endif -%}
 {%- if mt.view_transitions == false -%}{%- assign mt_view_transitions = "false" -%}{%- else -%}{%- assign mt_view_transitions = "true" -%}{%- endif -%}
 {%- if mt.reading_progress == true -%}{%- assign mt_reading_progress = "true" -%}{%- else -%}{%- assign mt_reading_progress = "false" -%}{%- endif -%}
+{%- if mt.content_visibility == true -%}{%- assign mt_content_visibility = "true" -%}{%- else -%}{%- assign mt_content_visibility = "false" -%}{%- endif -%}
 {%- if mt.css_layers == true -%}{%- assign mt_css_layers = "true" -%}{%- else -%}{%- assign mt_css_layers = "false" -%}{%- endif -%}
 {%- comment -%}mt_langs: the site's languages (site.lang, then modootoday.languages); none when modootoday.tokens sets font-sans.{%- endcomment -%}
 {%- assign mt_langs = site.lang | default: "en" | split: "," -%}{%- if mt.languages -%}{%- assign mt_langs = mt_langs | concat: mt.languages | uniq -%}{%- endif -%}

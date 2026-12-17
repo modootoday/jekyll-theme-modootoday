@@ -1,7 +1,7 @@
 ---
 lang: ja
 permalink: /ja/guides/configuration/
-source_rev: sha256:9a1fe2aac117
+source_rev: sha256:bfe97bfa0b85
 nav_order: 20
 title: 設定
 description: _config.yml の modootoday キーに書くサイト全体の設定をすべてまとめ、それぞれの既定値、変わる点、詳しく説明しているページを示します。
@@ -91,6 +91,7 @@ modootoday:
 | `print` | `false` | **1.7** `true` で、印刷のときだけ読み込む印刷用スタイルシートを加える。ヘッダー、メニュー、バナー、更新のお知らせ、インストールのセクション、ページ下のリンクを除き、白地に黒で印刷し、タブのパネルをすべて印刷し、リンクの後にアドレスを付け、図・コード・表をページの境目で分けない。`details`、アコーディオン、FAQ の項目は、読者が先に開かなければ要約だけを印刷する。 |
 | `back_to_top` | `false` | `true` ですべてのページの末尾に「先頭へ戻る」リンクを追加する。 |
 | `reading_progress` | `false` | `true` にすると、スクロールに合わせて伸びる細いバーをウィンドウ上端に加えます。CSS だけで描き、スクリーンリーダーには見えません。front matterの `reading_progress: false` で 1ページだけ止められます。[読み進み表示](accessibility.ja.md#読み進み表示)を参照。 |
+| `content_visibility` | `false` | `true` にすると、長いページの画面外のセクションは読者が近くまでスクロールするまでブラウザーが描画を省きます。[長いページ](performance.ja.md#長いページ)を参照。 |
 | `loading` | `false` | `true` で、独自スクリプトのためにスピナーとスケルトンのスタイルを全ページで読み込む。 |
 | `showcase` | 無効 | `{enabled: true, style: bar, starter:, docs_url:, use_url:}`: スターターのデモのビルドに、テーマのドキュメントへ戻るバー(`style: pill` なら浮かぶピル)を表示する。デモ専用の設定ファイルに書く。[スターターのデモのショーケース](../reference/showcase.ja.md)を参照。 |
 | `chart` | 無効 | `{enabled: true, src:, integrity:}`: 表の直前に `chart:<type>` だけの行を置くと、その表がグラフの figure になり、サイトの Chart.js(`src`)が描画する。[グラフ](../recipes/figures/charts.ja.md)を参照。 |

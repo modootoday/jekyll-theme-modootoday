@@ -1,7 +1,7 @@
 ---
 lang: ko
 permalink: /ko/guides/performance/
-source_rev: sha256:027a93c9e577
+source_rev: sha256:df48ae10259a
 nav_order: 75
 title: 성능
 description: 페이지마다 불러오는 파일, CDN에 오래 캐시해 두기 위한 버전 붙은 자산 URL, CI가 지키는 크기 예산을 설명하고 사이트를 가볍게 유지하는 방법을 알려 줍니다.
@@ -42,6 +42,10 @@ description: 페이지마다 불러오는 파일, CDN에 오래 캐시해 두기
 테마 스크립트는 ES 모듈(`<script type="module">`)입니다. `defer`처럼 페이지를 다 읽은 뒤 순서대로 실행되므로 첫 화면 표시를 막지 않습니다. 모듈이 가져오는 파일에는 `<link rel="modulepreload">`가 붙어서, 하나씩 차례로 받지 않고 함께 받습니다. 클래식 스크립트는 `csp: strict`일 때 파일로 불러오는 작은 사전 페인트 테마 스크립트(`chrome/theme-init.js`) 하나뿐입니다. 첫 화면을 그리기 전에 실행되어야 하기 때문입니다. `modootoday.css: bundle`로 두면 모든 시트가 핵심 시트 하나에 담깁니다(PWA 알림만 자기 시트를 알림이 뜰 때 불러옵니다). [설정](configuration.ko.md)을 보세요. `modootoday.pwa`를 켜면 서비스 워커가 `pwa/worker.js`를 한 번 불러와 테마 파일과 함께 보관하며, 페이지는 이 파일을 불러오지 않습니다([설치할 수 있는 사이트](../recipes/pwa.ko.md#오프라인에서-읽기) 참고).
 
 스타일시트가 이미 캐시에 있고 페이지 자체가 느리게 도착하면, 브라우저가 헤더를 다 읽기 전에 화면을 그릴 수 있습니다. 모든 페이지에는 `<link rel="expect" href="#mt-main" blocking="render">`가 있어서, Chromium은 `main`이 시작될 때까지(그때는 헤더가 완성되어 있습니다) 첫 화면을 그리지 않습니다. 다른 브라우저는 이 줄을 무시합니다. 사이드바가 있는 문서 페이지는 너비도 아래쪽 마크업이 아니라 `body`의 클래스로 정해집니다.
+
+## 긴 페이지
+
+`modootoday.content_visibility: true`로 하면 긴 페이지에서 화면 밖에 있는 부분은 독자가 그 근처까지 스크롤할 때까지 브라우저가 그리지 않으므로(`content-visibility: auto`) 긴 페이지의 첫 화면이 빨라집니다. 문서 페이지의 일반 `sections:`, 연도별 아카이브의 연도, 변경 기록 페이지의 릴리스에 적용합니다. 컴포넌트 섹션(`c:`)과 `bleed:`, `decor:` 섹션, 주소의 링크 대상을 담은 섹션은 전처럼 그립니다. 건너뛴 부분도 페이지 내 찾기, 페이지 안 링크, 스크린 리더에는 그대로 있고, 인쇄할 때는 모두 배치합니다. 한 번 그려지기 전까지는 높이를 30rem으로 셈하므로, 처음 내려갈 때 스크롤 막대와 [읽기 진행 표시](accessibility.ko.md#읽기-진행-표시) 막대가 고르지 않게 움직일 수 있습니다.
 
 ## 버전 붙은 자산 URL
 
