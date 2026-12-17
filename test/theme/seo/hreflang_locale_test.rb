@@ -28,6 +28,8 @@ class HreflangLocaleTest < Minitest::Test
     "zh-Hant/guide.md" => "title: 指南\nlang: zh-Hant\n",
     "es-419/guide.md" => "title: Guía\nlang: es-419\n",
     "lower.md" => "title: Lower\nlang: pt-br\n",
+    "us.md" => "title: US\nlang: en_US\n",
+    "br.md" => "title: BR\nlang: pt_BR\n",
   }.freeze
 
   def self.site
@@ -69,6 +71,11 @@ class HreflangLocaleTest < Minitest::Test
     assert_equal %w[en x-default ko zh-Hant es-419], langs(read("guide")).map(&:first)
     assert_equal [%w[main en_US], %w[alt ko_KR], %w[alt zh_TW], %w[alt es_ES]], locales(read("guide"))
     assert_equal %w[main pt_BR], locales(read("lower")).first
+    # jekyll-seo-tag style codes with "_" keep their region, and no locale is printed twice.
+    { "us" => "en_US", "br" => "pt_BR" }.each do |u, l|
+      assert_equal ["main", l], locales(read(u)).first, u
+      assert_equal 1, locales(read(u)).count { |_, v| v == l }, u
+    end
   end
 
   # Two English posts share the slug "release": the Korean one pairs with the one of its year, both ways, and the
