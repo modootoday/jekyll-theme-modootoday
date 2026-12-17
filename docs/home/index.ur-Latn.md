@@ -24,7 +24,7 @@ jekyll-theme-modootoday standard GitHub Flavored Markdown ko ek saaf suthri docu
 - **GitHub Pages par chalta hai** — Classic `github-pages` build ke liye sirf Liquid wala theme, aur baaqi sab ke liye Jekyll 4.
 - **Agents ke liye readable** — Har page ka byte-for-byte same Markdown version hai, saath mein `llms.txt` aur `llms-full.txt` bhi.
 
-## Quick start
+## Fori aaghaz
 
 ### remote_theme
 
