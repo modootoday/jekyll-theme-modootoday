@@ -22,6 +22,7 @@ Status: **final** (v1, approved 2026-10-30). `md-components v1` is the name of t
 Every content page starts with front matter; an empty block (`---` then `---`) is enough. Reason: on GitHub Pages, `jekyll-optional-front-matter` renders a file without front matter and the raw file is also copied to `_site/<name>.md`. Checker error, except in the opt-in front-matter-less twin mode (`modootoday.twins: source`, §5a), which uses exactly that copy as the twin.
 
 ## 1. Core components
+
 | Component | Markdown | Transformation | Fallback (no JS / GitHub viewer / twin) |
 |---|---|---|---|
 | Alerts (5) | top-level quote whose first line is exactly `> [!NOTE]` (TIP/IMPORTANT/WARNING/CAUTION; any case), body on the following `>` lines. The body may start with a paragraph, a blank `>` line, a list, a code block or a `###` heading. Alerts are a **GitHub extension outside the GFM spec**; other parsers show a plain quote | `_includes/modootoday/markdown/components.html` converts kramdown's `<p>[!TYPE]` + body, standalone `<p>[!TYPE]</p>` and `[!TYPE]<br />` (trailing spaces) into `blockquote.mt-callout.mt-callout-<type>[role=note]` with a localised title | quote / GitHub alert / source |
@@ -43,6 +44,7 @@ Every content page starts with front matter; an empty block (`---` then `---`) i
 | Decoration | front matter or layout | read by layouts, never in bodies | none |
 
 ## 2. Optional components
+
 | Component | Markdown | Transformation | Notes |
 |---|---|---|---|
 | Status badge | code span `` `status:available` `` / `partial` / `planned` (fixed set) | with badges on (default; `badges: false` per page or `modootoday.badges: false` site-wide): `span.mt-badge.mt-badge-<value>` = i18n `status.<value>`, with a status-coloured dot drawn by CSS (a border, so it survives forced colours) | unknown values and leftover `<code>status:` in the build are checker errors |
@@ -98,7 +100,18 @@ Allowed and portable: footnotes `[^1]` (markup differs slightly), task lists, st
 
 ## 5. Checker (`modootoday-check SRC SITE [options]`)
 Every option is listed on the docs site's [Command line](cli.ja.md) page. The checks:
-1. front matter present 2. forbidden syntax, alert form, fence info strings 3. status vocabulary 4. `sections:` count = top-level `## ` count, nested/setext/indented `##` 5. `_data/components.yml` if present 6. no `[!TYPE]` (any case, outside `<pre>`/`<code>`) / `<code>status:` in built HTML 7. `--github-pages`: `Gemfile.lock` pins github-pages VER (default 232, or `$MODOOTODAY_GITHUB_PAGES`) 8. `--twins`: rules below 8a. Sass sources (`_sass/`, `assets/**/*.scss`) and built CSS: no `@use`/`@forward`/`@supports selector()`, no `--x: $var` literals, every `var(--mt-*)` defined; the token hook `_sass/modootoday/_site.scss` holds only `$mt-overrides-base`, `$mt-overrides` and `$mt-overrides-dark` maps of theme token names 8b. `_config.yml` `modootoday:`: `twins` is `true`, `false` or `source`, known `color_scheme`/`components`, boolean `css_layers`/`badges`, `tokens`/`tokens_dark` values are plain CSS values (no `; { } < >`, valid hex), unknown token names warn; `site_css` (site paths to `.css` files) and `preload` (`{href, as, type}`, `as` one of font, image, style, script, fetch) in settings and front matter, each file present in the build; `scripts` (name: `{src, css, preload, element}`, site paths only, `element` a custom element name), each file present in the build 9. `--gh` (optional, network + `gh` auth): render with `gh api markdown`.
+
+1. front matter present
+2. forbidden syntax, alert form, fence info strings
+3. status vocabulary
+4. `sections:` count = top-level `## ` count, nested/setext/indented `##`
+5. `_data/components.yml` if present
+6. no `[!TYPE]` (any case, outside `<pre>`/`<code>`) / `<code>status:` in built HTML
+7. `--github-pages`: `Gemfile.lock` pins github-pages VER (default 232, or `$MODOOTODAY_GITHUB_PAGES`)
+8. `--twins`: rules below
+9. Sass sources (`_sass/`, `assets/**/*.scss`) and built CSS: no `@use`/`@forward`/`@supports selector()`, no `--x: $var` literals, every `var(--mt-*)` defined; the token hook `_sass/modootoday/_site.scss` holds only `$mt-overrides-base`, `$mt-overrides` and `$mt-overrides-dark` maps of theme token names
+10. `_config.yml` `modootoday:`: `twins` is `true`, `false` or `source`, known `color_scheme`/`components`, boolean `css_layers`/`badges`, `tokens`/`tokens_dark` values are plain CSS values (no `; { } < >`, valid hex), unknown token names warn; `site_css` (site paths to `.css` files) and `preload` (`{href, as, type}`, `as` one of font, image, style, script, fetch) in settings and front matter, each file present in the build; `scripts` (name: `{src, css, preload, element}`, site paths only, `element` a custom element name), each file present in the build
+11. `--gh` (optional, network + `gh` auth): render with `gh api markdown`.
 
 ## 5a. Markdown twins
 This section is the contract; the [AI agents](../guides/agents.ja.md) guide shows how to set each way up.
