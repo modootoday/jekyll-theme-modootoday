@@ -13,7 +13,7 @@ export function columnOffsets() {
     return rtl ? r.right : r.left;
   };
   const start = edge(main);
-  return [...document.querySelectorAll(".mt-main > .mt-page-meta, .mt-main > .mt-pagination")]
+  return [...document.querySelectorAll(":is(.mt-main, .mt-doc-main) > :is(.mt-page-meta, .mt-pagination)")]
     .filter((e) => e.offsetParent)
     .map((e) => [e.className.split(" ")[0], Math.round(edge(e) - start)]);
 }
