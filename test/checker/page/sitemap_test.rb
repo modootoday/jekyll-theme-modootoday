@@ -17,6 +17,18 @@ class SitemapCheckTest < CheckerCase
   def test_own_sitemap_page_is_enough = refute_includes(site("url: https://example.org\n", "sitemap.xml" => "---\nlayout: null\n---\n<urlset/>\n"), MSG)
   def test_site_without_url_is_not_judged = refute_includes(site("title: Draft\n"), MSG)
 
+  def test_showcase_demo_is_not_judged = refute_includes(site("url: https://example.org\nmodootoday: {showcase: {enabled: true}}\n"), MSG)
+  def test_noindex_defaults_for_every_path_are_not_judged
+    refute_includes site("url: https://example.org\ndefaults: [{scope: {path: ''}, values: {noindex: true}}]\n"), MSG
+    refute_includes site("url: https://example.org\ndefaults: [{scope: {path: ''}, values: {robots: {index: false}}}]\n"), MSG
+    assert_includes site("url: https://example.org\ndefaults: [{scope: {path: drafts}, values: {noindex: true}}]\n"), MSG
+  end
+
+  def test_sitemap_under_another_name_is_enough
+    out("sitemap_index.xml", "<sitemapindex/>\n")
+    refute_includes site("url: https://example.org\n"), MSG
+  end
+
   def test_built_sitemap_is_enough
     out("sitemap.xml", "<urlset/>\n")
     refute_includes site("url: https://example.org\n"), MSG

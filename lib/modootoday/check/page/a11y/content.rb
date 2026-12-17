@@ -12,7 +12,7 @@ module Modootoday
       module_function
 
       # Layouts that always print the page title as the h1 (the doc layout instead uses a leading body h1 as its title).
-      TITLED = %w[reference changelog roadmap glossary hub course book legal accessibility post feature pricing download brand links
+      TITLED = %w[reference changelog roadmap glossary hub course book legal accessibility feature pricing download brand links
                   contact detail project case-study job event episode].freeze
 
       def call(ctx, f, code, fm = nil)

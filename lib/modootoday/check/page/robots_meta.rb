@@ -38,13 +38,25 @@ module Modootoday
         ctx.warns << "robots.txt: crawlers read robots.txt only at the host root, so under baseurl #{base} it is ignored; serve it from a custom domain or the <owner>.github.io site, and submit the sitemap in Search Console and Bing Webmaster Tools" unless base.empty?
       end
 
-      # A public site (url: set) with no sitemap: no jekyll-sitemap plugin, no sitemap.xml source and none in the build.
+      # A public site (url: set) with no sitemap: no jekyll-sitemap plugin, no sitemap*.xml source or build file. A showcase
+      # demo or a site whose defaults noindex every page wants no sitemap.
       def no_sitemap(ctx)
-        return if ctx.site_cfg["url"].to_s.empty?
-        return if (Array(ctx.site_cfg["plugins"]) + Array(ctx.site_cfg["gems"])).include?("jekyll-sitemap")
-        return if File.file?("#{ctx.src}/sitemap.xml") || (ctx.site && File.file?(File.join(ctx.site, "sitemap.xml")))
+        cfg = ctx.site_cfg
+        return if cfg["url"].to_s.empty? || cfg.dig("modootoday", "showcase", "enabled") == true || all_noindex?(cfg)
+        return if (Array(cfg["plugins"]) + Array(cfg["gems"])).include?("jekyll-sitemap")
+        return if Dir.glob("#{ctx.src}/sitemap*.xml").any? || (ctx.site && Dir.glob(File.join(ctx.site, "sitemap*.xml")).any?)
 
         ctx.warns << "_config.yml: the site has no sitemap: add jekyll-sitemap to plugins: (GitHub Pages runs it), or a sitemap.xml page, so search engines find every page"
+      end
+
+      # A defaults entry for every path (no type) that sets noindex: true, robots: {noindex: true} or robots: {index: false}.
+      def all_noindex?(cfg)
+        Array(cfg["defaults"]).any? do |d|
+          sc = d.is_a?(Hash) && d["scope"].is_a?(Hash) ? d["scope"] : {}
+          v = d.is_a?(Hash) && d["values"].is_a?(Hash) ? d["values"] : {}
+          rb = v["robots"].is_a?(Hash) ? v["robots"] : {}
+          sc["path"].to_s.empty? && sc["type"].nil? && (v["noindex"] == true || rb["noindex"] == true || rb["index"] == false)
+        end
       end
 
       # The layout writes a path as an absolute URL, so without url: it drops the line.
