@@ -4,7 +4,8 @@ require "digest"
 require "open3"
 
 # Generators fix, checks verify (adr:modootoday/20261109225836): CI keeps each generator's --check form.
-# The stamps go last: they read the commits, so run rake fix after committing and amend (adr:modootoday/20261217005305).
+# The stamps go last and read committed history only (an uncommitted edit does not move a date): run rake fix after
+# committing, then amend (adr:modootoday/20261217005305).
 FIX_GENERATORS = [
   %w[script/docs-index], %w[script/readme-commands], %w[script/i18n-build], %w[script/version-include], %w[script/changelog],
   %w[exe/modootoday-stubs docs --last-modified --write]
