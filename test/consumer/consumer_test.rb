@@ -51,7 +51,11 @@ class ConsumerTest < Minitest::Test
         FileUtils.cp_r(ref_src, src)
         FileUtils.rm_rf(["#{src}/_site", "#{src}/.jekyll-cache"])
         Dir.glob("#{src}/**/*.txt").each { |f| File.delete(f) }
-        File.write("#{src}/_config.yml", File.read("#{src}/_config.yml") + "plugins: [jekyll-theme-modootoday]\n")
+        # Added to the starter's own plugins: a second plugins: key would replace them (jekyll-sitemap writes sitemap.xml
+        # and robots.txt), so the two builds would differ by those files rather than by the twins.
+        cfg = File.read("#{src}/_config.yml")
+        cfg = cfg.match?(/^plugins: \[/) ? cfg.sub(/^plugins: \[/, "plugins: [jekyll-theme-modootoday, ") : "#{cfg}plugins: [jekyll-theme-modootoday]\n"
+        File.write("#{src}/_config.yml", cfg)
         build(src, "#{d}/out")
         out, st = check(src, "#{d}/out")
         if GH_PAGES
