@@ -28,14 +28,14 @@
 {%- assign mt_category_label = _name -%}{%- if _ab == "categories" -%}{%- include modootoday/blog/category.html name=_name -%}{%- endif -%}
 {%- assign _n = 0 -%}
 {%- for _p in site[_ab][_name] -%}{%- assign _pl = _p.lang | default: _site_lang -%}{%- if _al == "all" or _pl == _al -%}{%- assign _n = _n | plus: 1 -%}{%- endif -%}{%- endfor -%}
-<li><a class="mt-badge mt-badge-tag" data-variant="tag" href="#{{ _ab }}-{{ _name | slugify }}">{% if _ab == "tags" %}{% include modootoday/brand/icon.html name="tag" size=12 %}{% else %}{% include modootoday/brand/icon.html name="folder" size=12 %}{% endif %}{{ mt_category_label }} <span class="mt-archive-count">{{ _n }}<span class="mt-sr-only"> {{ _aunit }}</span></span></a></li>
+<li><a class="mt-badge mt-badge-tag" data-variant="tag" href="#{{ _ab }}-{{ _name | slugify }}">{% if _ab == "tags" %}{% include modootoday/brand/icon.html name="tag" size=12 %}{% else %}{% include modootoday/brand/icon.html name="folder" size=12 %}{% endif %}{{ mt_category_label | escape }} <span class="mt-archive-count">{{ _n }}<span class="mt-sr-only"> {{ _aunit }}</span></span></a></li>
 {%- endfor -%}
 </ul></nav>
 {%- for _name in _anames %}
 {%- assign mt_category_label = _name -%}{%- if _ab == "categories" -%}{%- include modootoday/blog/category.html name=_name -%}{%- endif -%}
 {%- assign _id = _name | slugify | prepend: "-" | prepend: _ab %}
 <section class="mt-archive-group" aria-labelledby="{{ _id }}">
-<h2 id="{{ _id }}">{{ mt_category_label }}</h2>
+<h2 id="{{ _id }}">{{ mt_category_label | escape }}</h2>
 <ul class="mt-archive-list">
 {%- for _p in site[_ab][_name] -%}{%- assign _pl = _p.lang | default: _site_lang -%}{%- if _al == "all" or _pl == _al %}
 <li><time datetime="{{ _p.date | date_to_xmlschema }}">{{ _p.date | date: _afmt }}</time> <a href="{{ _p.url | relative_url }}">{{ _p.title | escape }}</a></li>

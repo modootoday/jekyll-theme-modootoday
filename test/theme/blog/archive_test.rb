@@ -26,11 +26,12 @@ class ArchiveTest < Minitest::Test
       File.write(File.join(src, "ko/tags.md"), "---\ntitle: 태그\nlayout: archive\n---\n# 태그\n")
       File.write(File.join(src, "ko/categories.md"), "---\ntitle: 분류\nlayout: archive\narchive: categories\n---\n# 분류\n")
       File.write(File.join(src, "ko/blog.md"), "---\ntitle: 블로그\nlayout: blog\n---\n# 블로그\n")
+      File.write(File.join(src, "every.md"), "---\ntitle: Every\nlayout: blog\nlang: all\n---\n# Every\n")
       File.write(File.join(src, "ko/mix.md"), "---\ntitle: 모두\nlayout: blog\nposts_lang: all\n---\n# 모두\n")
-      File.write(File.join(src, "_data/categories.yml"), "guides: {en: Guides, ko: 가이드}\n")
+      File.write(File.join(src, "_data/categories.yml"), "guides: {en: Guides, ko: 가이드}\nq-a: {en: \"Q&A <tips>\"}\n")
       File.write(File.join(src, "inc.md"), "---\ntitle: Inc\n---\n# Inc\n\n{% include modootoday/archive.html by=\"categories\" %}\n")
       File.write(File.join(src, "_posts/2026-10-01-a.md"), "---\ntitle: A & B\ncategories: [guides]\ntags: [news, Big Data]\n---\n# A\n")
-      File.write(File.join(src, "_posts/2026-10-05-b.md"), "---\ntitle: B\ncategories: [notes]\ntags: [news]\n---\n# B\n")
+      File.write(File.join(src, "_posts/2026-10-05-b.md"), "---\ntitle: B\ncategories: [notes, q-a]\ntags: [news]\n---\n# B\n")
       File.write(File.join(src, "_posts/2026-10-06-k.md"), "---\ntitle: 가\nlang: ko\ncategories: [guides]\ntags: [소식]\n---\n# 가\n")
       cfg = Jekyll.configuration("source" => src, "destination" => File.join(dir, "_site"), "quiet" => true)
       Jekyll.logger.log_level = :error
@@ -77,6 +78,15 @@ class ArchiveTest < Minitest::Test
     assert_includes ko, '<h2 id="categories-guides">가이드</h2>'
     assert_includes read("ko/blog/index.html"), '<span class="mt-card-post-kicker">가이드</span>'
     assert_includes read("guides/2026/10/06/k/index.html"), '#categories-guides">가이드</a>'
+  end
+
+  # A list of every language labels in the site language; labels are escaped wherever they print.
+  def test_labels_on_an_all_languages_list_and_escaped
+    every = read("every/index.html")
+    assert_includes every, '<span class="mt-card-post-kicker">Guides</span>'
+    refute_match(/data-part="(title|excerpt)" lang="all"/, every)
+    assert_includes read("categories/index.html"), '<h2 id="categories-q-a">Q&amp;A &lt;tips&gt;</h2>'
+    assert_includes read("notes/q-a/2026/10/05/b/index.html"), '#categories-q-a">Q&amp;A &lt;tips&gt;</a>'
   end
 
   # A card for a post in another language tags its title, so line breaking follows that language.

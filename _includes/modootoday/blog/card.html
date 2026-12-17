@@ -5,7 +5,8 @@
 {%- comment -%}A post in another language than the list (lang: all) tags its title and excerpt, so line breaking and
   screen readers follow that language.{%- endcomment -%}
 {%- assign _cl = _c.lang | default: site.lang | default: "en" -%}{%- assign _cla = "" -%}
-{%- if mt_t_lang and _cl != mt_t_lang -%}{%- assign _cla = _cl | prepend: ' lang="' | append: '"' -%}{%- endif -%}
+{%- assign _cpl = mt_t_lang -%}{%- if _cpl == "all" -%}{%- assign _cpl = site.lang | default: "en" -%}{%- endif -%}
+{%- if _cpl and _cl != _cpl -%}{%- assign _cla = _cl | escape | prepend: ' lang="' | append: '"' -%}{%- endif -%}
 <article class="mt-card-post{% if include.featured %} mt-card-post-featured{% endif %}" data-part="card"{% if _c.kind == "news" or _c.layout == "news-article" %} data-kind="news"{% endif %}>
 {%- if _cimg %}
 <a class="mt-card-post-cover" data-part="cover" href="{{ _c.url | relative_url }}" tabindex="-1" aria-hidden="true"><img src="{{ _cimg | relative_url }}" alt=""{% if _c.image.width %} width="{{ _c.image.width }}" height="{{ _c.image.height }}"{% endif %} loading="lazy" decoding="async"></a>
@@ -14,7 +15,7 @@
 <p class="mt-card-post-meta" data-part="meta">
 {%- if include.featured %}<span class="mt-badge" data-variant="featured">{{ mt_t_blog_featured }}</span> {% endif -%}
 {%- if _c.breaking %}{% include modootoday/news/badge.html kind="breaking" %} {% elsif _c.live %}{% include modootoday/news/badge.html kind="live" %} {% endif -%}
-{%- if _c.categories.size > 0 %}{% assign _cc = _c.categories | first %}{% include modootoday/blog/category.html name=_cc %}<span class="mt-card-post-kicker">{{ mt_category_label }}</span>{% endif -%}
+{%- if _c.categories.size > 0 %}{% assign _cc = _c.categories | first %}{% include modootoday/blog/category.html name=_cc %}<span class="mt-card-post-kicker">{{ mt_category_label | escape }}</span>{% endif -%}
 <time datetime="{{ _c.date | date_to_xmlschema }}">{{ _c.date | date: mt_t_post_date_format }}</time>
 {%- if mt_blog_rt %}{% include modootoday/blog/reading-time.html post=_c %}<span class="mt-card-post-rt">{{ mt_t_blog_reading_time | replace: "[n]", mt_rt }}</span>{% endif -%}
 </p>

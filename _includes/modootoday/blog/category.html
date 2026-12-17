@@ -1,7 +1,9 @@
 {%- comment -%}Sets mt_category_label: how category include.name reads in include.lang (default the loaded interface language,
   then page.lang, site.lang). _data/categories.yml maps a category to its label per language ({release: {ko: 릴리스}}),
-  exact code first, then its first subtag; without an entry the name shows as written. Links and anchors keep the name.{%- endcomment -%}
+  exact code first, then its first subtag; a list of every language ("all") reads the site language; without an entry
+  the name shows as written. Callers escape the label. Links and anchors keep the name.{%- endcomment -%}
 {%- assign _cl_l = include.lang | default: mt_t_lang | default: page.lang | default: site.lang | default: "en" -%}
+{%- if _cl_l == "all" -%}{%- assign _cl_l = site.lang | default: "en" -%}{%- endif -%}
 {%- assign _cl_e = site.data.categories[include.name] -%}
 {%- assign _cl_b = _cl_l | split: "-" | first -%}
 {%- assign mt_category_label = _cl_e[_cl_l] | default: _cl_e[_cl_b] | default: include.name -%}
