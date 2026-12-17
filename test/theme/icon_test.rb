@@ -43,7 +43,9 @@ class IconTest < Minitest::Test
       end
       assert_match(/<button class="mt-theme-toggle"[^>]*aria-label="[^"]+"/, html)
       refute_match(/https?:\/\/[^"]*\.svg/, html, "icons are inline, no external requests")
-      assert_match(/class="mt-site-title mt-has-logo mt-compact-title"[^>]*><svg class="mt-icon mt-icon-brand mt-logo"/, html)
+      # The 28px header logo is the hexagon without the lettering, which cannot be read at that size.
+      assert_match(/class="mt-site-title mt-has-logo mt-compact-title"[^>]*><svg class="mt-icon mt-icon-brand-mark mt-logo"/, html)
+      refute_includes html[%r{<svg class="mt-icon mt-icon-brand-mark.*?</svg>}m], "M142 247", "no letter paths"
     end
   end
 
