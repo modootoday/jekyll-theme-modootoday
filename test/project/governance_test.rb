@@ -24,6 +24,7 @@ class GovernanceTest < Minitest::Test
     hook = read("script/hooks/pre-push")
     names = Dir.glob("test/project/*_test.rb", base: ROOT).map { |f| File.basename(f, "_test.rb") } - %w[docs_checks]
     names.each { |n| assert_match(/^\s*(?:check "[^"]+" ruby test\/project\/#{n}_test\.rb|for t in [^\n]*\b#{n}\b)/, hook, "pre-push: #{n}") }
+    assert_match(%r{^check "[^"]+" ruby test/checker/stdlib_requires_test\.rb$}, hook, "pre-push: the checker's stdlib-only requires")
   end
 
   def test_agents_md_commands_exist
