@@ -1,14 +1,14 @@
 ---
 lang: ko
 permalink: /ko/layouts/blog-news/
-source_rev: sha256:bb144376ce84
+source_rev: sha256:fa9eb77f934d
 nav_order: 50
 title: 블로그와 뉴스
 description: 블로그 목록, 뉴스 첫 화면, 글의 작성자 정보, 작성자 페이지, 언어별 Atom 피드를 만드는 레이아웃과 각 레이아웃의 front matter를 설명합니다.
 ---
 # 블로그와 뉴스
 
-레이아웃 다섯 개로 테마를 블로그나 뉴스 사이트로 쓸 수 있습니다. 모두 Liquid만 쓰기 때문에 기본 GitHub Pages와 Jekyll 4에서 그대로 빌드됩니다. `modootoday-blog.css`와 `share.js`는 이 레이아웃을 쓰는 페이지에서만 불러옵니다. 문서 페이지는 두 파일을 받지 않습니다.
+레이아웃 여섯 개로 테마를 블로그나 뉴스 사이트로 쓸 수 있습니다. 모두 Liquid만 쓰기 때문에 기본 GitHub Pages와 Jekyll 4에서 그대로 빌드됩니다. `modootoday-blog.css`와 `share.js`는 이 레이아웃을 쓰는 페이지에서만 불러옵니다. 문서 페이지는 두 파일을 받지 않습니다.
 
 | 레이아웃 | 용도 |
 | --- | --- |
@@ -25,11 +25,11 @@ description: 블로그 목록, 뉴스 첫 화면, 글의 작성자 정보, 작�
 
 | 데모 | 레이아웃 | 새 창 |
 | --- | --- | --- |
-| [블로그 목록](blog.ko.md) | `blog` | [라이브 데모](https://modootoday.github.io/jekyll-theme-modootoday-blog-starter/ "new-window") |
-| [블로그 글](post.ko.md) | `post` | [라이브 데모](https://modootoday.github.io/jekyll-theme-modootoday-blog-starter/notes/2026/10/20/hello-blog/ "new-window") |
+| [블로그 목록](blog.ko.md) | `blog` | [새 창에서 열기](https://modootoday.github.io/jekyll-theme-modootoday-blog-starter/ "new-window") |
+| [블로그 글](post.ko.md) | `post` | [새 창에서 열기](https://modootoday.github.io/jekyll-theme-modootoday-blog-starter/notes/2026/10/20/hello-blog/ "new-window") |
 | [뉴스 첫 화면](news.ko.md) | `news` | [새 창에서 열기][news-demo] |
 | [뉴스 기사](article.ko.md) | `news-article` | [새 창에서 열기][article-demo] |
-| [연도별 아카이브](archive.ko.md) | `archive` | [라이브 데모](https://modootoday.github.io/jekyll-theme-modootoday-blog-starter/archive/ "new-window") |
+| [연도별 아카이브](archive.ko.md) | `archive` | [새 창에서 열기](https://modootoday.github.io/jekyll-theme-modootoday-blog-starter/archive/ "new-window") |
 
 한국어 글의 Atom 피드는 [feed.xml](../../feed.ko.xml)에 있습니다. [영어](../../feed.xml)와 [일본어](../../feed.ja.xml) 피드도 따로 있습니다.
 

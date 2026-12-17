@@ -5,7 +5,7 @@ description: Blog indexes, news front pages, article bylines, author pages and A
 ---
 # Blog and news
 
-Five layouts turn the theme into a blog or a newsroom. They are Liquid only, so they build on classic GitHub Pages and on Jekyll 4. They load `modootoday-blog.css` and `share.js` on their own pages only. Docs pages do not download either file.
+Six layouts turn the theme into a blog or a newsroom. They are Liquid only, so they build on classic GitHub Pages and on Jekyll 4. They load `modootoday-blog.css` and `share.js` on their own pages only. Docs pages do not download either file.
 
 | Layout | Use it for |
 | --- | --- |
@@ -22,11 +22,11 @@ Each demo below is a real page built with one layout, outside the docs. Open it 
 
 | Demo | Layout | New window |
 | --- | --- | --- |
-| [Blog index](blog.md) | `blog` | [Live demo](https://modootoday.github.io/jekyll-theme-modootoday-blog-starter/ "new-window") |
-| [Blog post](post.md) | `post` | [Live demo](https://modootoday.github.io/jekyll-theme-modootoday-blog-starter/notes/2026/10/20/hello-blog/ "new-window") |
+| [Blog index](blog.md) | `blog` | [Open in new window](https://modootoday.github.io/jekyll-theme-modootoday-blog-starter/ "new-window") |
+| [Blog post](post.md) | `post` | [Open in new window](https://modootoday.github.io/jekyll-theme-modootoday-blog-starter/notes/2026/10/20/hello-blog/ "new-window") |
 | [News front page](news.md) | `news` | [Open in new window][news-demo] |
 | [News article](article.md) | `news-article` | [Open in new window][article-demo] |
-| [Yearly archive](archive.md) | `archive` | [Live demo](https://modootoday.github.io/jekyll-theme-modootoday-blog-starter/archive/ "new-window") |
+| [Yearly archive](archive.md) | `archive` | [Open in new window](https://modootoday.github.io/jekyll-theme-modootoday-blog-starter/archive/ "new-window") |
 
 The Atom feed for English posts is at [feed.xml](../../feed.xml); [Korean](../../feed.ko.xml) and [Japanese](../../feed.ja.xml) have their own.
 
