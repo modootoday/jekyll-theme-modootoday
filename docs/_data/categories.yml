@@ -1,0 +1,3 @@
+# Post category labels per language (modootoday/blog/category.html); the category name stays in links and anchors.
+guides: {en: Guides, ko: 가이드, ja: ガイド}
+releases: {en: Releases, ko: 릴리스, ja: リリース}
