@@ -1,6 +1,7 @@
 ---
 lang: ja
 permalink: /ja/blog/
+translation_of: true
 source_rev: sha256:2306624e4432
 title: ブログ
 description: "layout: blog で作ったブログ一覧の例です。"

@@ -1,6 +1,7 @@
 ---
 lang: ko
 permalink: /ko/tags/
+translation_of: true
 source_rev: sha256:abbfd196c0da
 nav_order: 20
 title: 태그

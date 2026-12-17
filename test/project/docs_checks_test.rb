@@ -111,20 +111,52 @@ class DocsChecksTest < Minitest::Test
     end
   end
 
-  def test_a_translation_takes_its_note_from_the_layout
+  # A tiny docs source for the translation rules: the English original a.md and the files given (path => text).
+  def translations_found(files)
     require_relative "../system/docs/rules/translations"
     Dir.mktmpdir do |root|
-      FileUtils.mkdir_p(["#{root}/guides", "#{root}/_data"])
-      File.write("#{root}/_config.yml", "modootoday: {languages: [en, ko], full_languages: [ko]}\n")
-      File.write("#{root}/_data/sections.yml", "- {id: guides, title: {en: Guides}}\n")
-      File.write("#{root}/guides/a.md", "---\ntitle: A\n---\n# A\n")
-      File.write("#{root}/guides/a.ko.md", "---\nlang: ko\ntitle: A\n---\n# A\n\n> [!NOTE]\n> 이 페이지는 [영어 원문](a.md)의 번역입니다.\n")
-      found = DocsRules::Translations.call(DocsRules::Pages.new(root))
-      assert_equal 1, found["Translations: no hand-written note"].size
-      assert_equal 1, found["Translations: translation_of on doc pages"].size
-      File.write("#{root}/guides/a.ko.md", "---\nlang: ko\ntranslation_of: true\ntitle: A\n---\n# A\n")
-      assert_empty DocsRules::Translations.call(DocsRules::Pages.new(root)).values.flatten
+      base = { "_config.yml" => "modootoday: {languages: [en, ko], full_languages: [ko]}\ndefaults:\n  - {scope: {path: \"\"}, values: {layout: doc}}\n",
+               "_data/sections.yml" => "- {id: guides, title: {en: Guides}}\n", "guides/a.md" => "---\ntitle: A\n---\n# A\n" }
+      base.merge(files).each do |rel, text|
+        FileUtils.mkdir_p(File.dirname("#{root}/#{rel}"))
+        File.write("#{root}/#{rel}", text)
+      end
+      DocsRules::Translations.call(DocsRules::Pages.new(root)).reject { |_, v| v.empty? }.transform_values(&:size)
     end
+  end
+
+  def test_a_translation_takes_its_note_from_the_layout
+    note = "> [!NOTE]\n> 이 페이지는 [영어 원문](a.md)의 번역입니다.\n"
+    assert_equal({ "Translations: no hand-written note" => 1, "Translations: translation_of on translated pages" => 1 },
+                 translations_found("guides/a.ko.md" => "---\nlang: ko\ntitle: A\n---\n# A\n\n#{note}"))
+    assert_empty translations_found("guides/a.ko.md" => "---\nlang: ko\ntranslation_of: true\ntitle: A\n---\n# A\n")
+  end
+
+  def test_hand_notes_are_found_in_every_wording_and_file
+    ko = "---\nlang: ko\ntranslation_of: true\ntitle: A\n---\n# A\n\n"
+    { "anchor" => "[원문](a.md#top)의 번역입니다.", "url" => "[원문](https://example.com/a/)의 번역입니다.",
+      "sentence" => "이 페이지는 영어 문서의 번역본입니다.", "ja" => "このページは英語版の翻訳です。" }.each do |what, line|
+      found = translations_found("guides/a.ko.md" => "#{ko}#{line}\n")
+      assert_equal 1, found["Translations: no hand-written note"], what
+    end
+    found = translations_found("tags.md" => "---\nlayout: archive\n---\n", "tags.ko.md" => "---\nlang: ko\nlayout: archive\ntranslation_of: true\n---\n#{"이 페이지는 [원문](tags.md)의 번역입니다."}\n")
+    assert_equal 1, found["Translations: no hand-written note"], "archive pages are read too"
+    assert_empty translations_found("guides/a.ko.md" => "#{ko}이 페이지는 사이트 작성자를 위한 것입니다. 번역 규칙을 보세요.\n")
+  end
+
+  def test_which_translated_pages_need_the_key
+    assert_empty translations_found("guides/solo.ko.md" => "---\nlang: ko\ntitle: S\n---\n# S\n"), "no English original"
+    assert_empty translations_found("guides/a.ko.md" => "---\r\nlang: ko\r\nlayout: \"redirect\"\r\n---\r\n"), "a quoted redirect, CRLF"
+    found = translations_found("_config.yml" => "modootoday: {languages: [en, ko], full_languages: [ko]}\ndefaults:\n  - {scope: {path: guides}, values: {layout: redirect}}\n",
+                               "guides/a.ko.md" => "---\nlang: ko\ntitle: A\n---\n")
+    assert_empty found, "the layout comes from defaults"
+  end
+
+  def test_the_layout_chain_decides_whether_the_note_prints
+    page = ->(layout) { "---\nlang: ko\nlayout: #{layout}\ntranslation_of: true\ntitle: A\n---\n# A\n" }
+    assert_empty translations_found("guides/a.ko.md" => page.("post")), "post is built on the theme's doc layout"
+    assert_empty translations_found("guides/a.ko.md" => page.("mine"), "_layouts/mine.html" => "---\r\nlayout: 'page'\r\n---\r\n{{ content }}\n")
+    assert_equal({ "Translations: the layout prints the note" => 1 }, translations_found("guides/a.ko.md" => page.("minimal")))
   end
 
   # Jekyll renders docs pages with Liquid, but their Markdown twins and llms-full.txt carry the source as written, so a

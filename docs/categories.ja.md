@@ -1,6 +1,7 @@
 ---
 lang: ja
 permalink: /ja/categories/
+translation_of: true
 source_rev: sha256:769a5632adf9
 nav_order: 30
 title: カテゴリー

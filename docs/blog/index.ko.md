@@ -1,6 +1,7 @@
 ---
 lang: ko
 permalink: /ko/blog/
+translation_of: true
 source_rev: sha256:2306624e4432
 title: 블로그
 description: "layout: blog로 만든 블로그 목록 예시입니다."

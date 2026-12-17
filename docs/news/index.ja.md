@@ -1,6 +1,7 @@
 ---
 lang: ja
 permalink: /ja/news/
+translation_of: true
 source_rev: sha256:e632c0d06eaf
 title: ニュース
 description: "layout: news で作ったニュースのトップページの例です。"
