@@ -20,12 +20,13 @@ module Modootoday
         files.each_with_object({}) do |rel, out|
           next unless File.file?(@s.path(rel)) # a record page planned in this run is not written yet
 
-          text = closed(File.read(@s.path(rel)))
+          raw = File.read(@s.path(rel))
+          text = closed(raw)
           fm = front_matter(rel, text)
           next if fm.nil? || fm["last_modified_at"] == false || fm.key?("record") || Pwa.ours?(text)
 
           date = changed(rel) or next
-          out[rel] = stamp(text, date)
+          out[rel] = text == raw ? stamp(text, date) : stamp(text, date).chomp # the file keeps its missing final newline
         end
       end
 
@@ -48,8 +49,13 @@ module Modootoday
         (head.match?(LINE) ? head.sub(LINE, line) : head.sub(/---\r?\n\z/, "#{line}---#{nl}")) + text[head.size..]
       end
 
-      # Jekyll reads front matter whose closing --- ends the file without a newline; give it one.
-      def closed(text) = text.match?(/\A---\r?\n(.*\r?\n)?---\z/m) ? "#{text}#{text.include?("\r\n") ? "\r\n" : "\n"}" : text
+      # Jekyll reads front matter whose closing --- ends the file without a newline; give it one to stamp it (a body that
+      # ends in --- is left alone: its front matter already closed).
+      def closed(text)
+        return text if text.match?(Markdown::FM) || !text.match?(/\A---\r?\n(.*?\r?\n)?---\z/m)
+
+        "#{text}#{text.include?("\r\n") ? "\r\n" : "\n"}"
+      end
 
       private
 

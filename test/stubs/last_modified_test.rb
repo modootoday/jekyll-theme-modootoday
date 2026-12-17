@@ -75,10 +75,15 @@ class LastModifiedTest < StubsCase
   def test_keeps_crlf_and_stamps_front_matter_closed_at_the_end_of_the_file
     file "crlf.md", "---\r\ntitle: C\r\n---\r\nC\r\n"
     file "bare.md", "---\ntitle: Bare\n---"
+    file "rule.md", "---\ntitle: Rule\n---\nBody\n---"
     commit "2026-02-01T00:00:00+00:00"
     stubs("--last-modified", "--write")
     assert_equal "---\r\ntitle: C\r\nlast_modified_at: 2026-02-01T00:00:00+00:00\r\n---\r\nC\r\n", read("crlf.md")
-    assert_equal "---\ntitle: Bare\nlast_modified_at: 2026-02-01T00:00:00+00:00\n---\n", read("bare.md")
+    assert_equal "---\ntitle: Bare\nlast_modified_at: 2026-02-01T00:00:00+00:00\n---", read("bare.md"), "the missing final newline stays missing"
+    assert_equal "---\ntitle: Rule\nlast_modified_at: 2026-02-01T00:00:00+00:00\n---\nBody\n---", read("rule.md"), "a body ending in --- is body"
+    commit "2026-03-01T00:00:00+00:00"
+    _o, e, code = stubs("--last-modified", "--check")
+    assert_equal 0, code, "the stamp commit is no content change: #{e}"
   end
 
   def test_a_removed_line_that_looks_like_a_diff_header_is_an_edit
