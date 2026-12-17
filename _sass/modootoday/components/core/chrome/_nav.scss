@@ -21,6 +21,9 @@
   details.mt-lang > ul { inset-inline: auto 0; min-width: 10rem; }
   // Header icon menus (language, nav sheet): here, after .mt-menu summary, so they win in @layer mode too.
   :is(details.mt-lang,.mt-nav-sheet) > summary { display: grid; place-items: center; width: 2.5rem; height: 2.5rem; padding: 0; border: 1px solid mt(border); color: mt(foreground); }
+  // The language button names the current language beside the globe (WCAG 3.2.4), so it grows to fit the code.
+  details.mt-lang > summary { grid-auto-flow: column; gap: .25rem; width: auto; min-width: 2.5rem; padding-inline: .5rem; }
+  .mt-lang-code { font-size: .75rem; line-height: 1; font-weight: 600; }
   // The sheet hangs from the header (its containing block): full width, under the row.
   .mt-nav-sheet > ul { inset-inline: 0; top: 100%; border-radius: 0; border-width: 0 0 1px; padding: .5rem var(--mt-gutter) 1rem; }
   .mt-nav-sheet ul { display: block; }
