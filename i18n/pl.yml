@@ -68,6 +68,31 @@ widget: {fallback: "Ta interaktywna treść wymaga JavaScriptu."}
 region: {named: "[label], [name]", nth: "[name] [n]"}
 loading: {label: Ładowanie…}
 answer: {summary: "Podsumowanie"}
+a11y:
+  standard: "Standard"
+  status: "Stan zgodności"
+  full: "W pełni zgodna"
+  partial: "Częściowo zgodna"
+  non: "Niezgodna"
+  not_assessed: "Nieoceniona"
+  assessment: "Sposób oceny"
+  self: "Samoocena"
+  external: "Ocena zewnętrzna"
+  technologies: "Wykorzystane technologie"
+  report: "Raport z oceny"
+  date: "Data deklaracji"
+  limitations: "Znane ograniczenia"
+  reason: "Powód"
+  pair: "[label]: [text]"
+  alternative: "Alternatywa"
+  feedback: "Informacje zwrotne"
+  phone: "Telefon"
+  response: "Czas odpowiedzi"
+  complaints: "Skargi formalne"
+  organization: "Organizacja"
+  plan: "Co z tym robimy"
+  compatible: "Zgodne z"
+  incompatible: "Niezgodne z"
 pages:
   not_found: "Nie znaleziono strony"
   not_found_text: "Żądana strona nie istnieje lub została przeniesiona."

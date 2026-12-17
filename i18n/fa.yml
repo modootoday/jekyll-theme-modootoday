@@ -68,6 +68,31 @@ widget: {fallback: "این محتوای تعاملی به JavaScript نیاز د
 region: {named: "[label]، [name]", nth: "[name] [n]"}
 loading: {label: در حال بارگذاری…}
 answer: {summary: "خلاصه"}
+a11y:
+  standard: "استاندارد"
+  status: "وضعیت انطباق"
+  full: "کاملاً منطبق"
+  partial: "تا حدی منطبق"
+  non: "نامنطبق"
+  not_assessed: "ارزیابی‌نشده"
+  assessment: "روش ارزیابی"
+  self: "خودارزیابی"
+  external: "ارزیابی بیرونی"
+  technologies: "فناوری‌های به‌کاررفته"
+  report: "گزارش ارزیابی"
+  date: "تاریخ بیانیه"
+  limitations: "محدودیت‌های شناخته‌شده"
+  reason: "دلیل"
+  pair: "[label]: [text]"
+  alternative: "جایگزین"
+  feedback: "بازخورد"
+  phone: "تلفن"
+  response: "مدت پاسخ‌گویی"
+  complaints: "شکایت‌های رسمی"
+  organization: "سازمان"
+  plan: "کاری که برای آن می‌کنیم"
+  compatible: "سازگار با"
+  incompatible: "ناسازگار با"
 pages:
   not_found: "صفحه پیدا نشد"
   not_found_text: "صفحه‌ای که خواستید وجود ندارد یا جابه‌جا شده است."

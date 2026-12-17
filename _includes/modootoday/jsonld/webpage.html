@@ -13,6 +13,7 @@ name, url, description, image and inLanguage mirror the Open Graph tags; mainEnt
 {%- if page.layout == "legal" -%}
 {%- if page.effective and page.schema.datePublished == nil %},"datePublished":{{ page.effective | date_to_xmlschema | jsonify }}{% endif -%}
 {%- endif -%}
+{%- if page.layout == "accessibility" and page.date and page.schema.datePublished == nil %},"datePublished":{{ page.date | date_to_xmlschema | jsonify }}{% endif -%}
 {%- comment -%}dateModified: a legal page's updated:, else last_modified_at (front matter, or modootoday-stubs --last-modified).{%- endcomment -%}
 {%- assign _ld_wm = page.last_modified_at -%}{%- if page.layout == "legal" and page.updated -%}{%- assign _ld_wm = page.updated -%}{%- endif -%}
 {%- if _ld_wm and page.schema.dateModified == nil %},"dateModified":{{ _ld_wm | date_to_xmlschema | jsonify }}{% endif -%}

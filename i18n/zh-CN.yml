@@ -68,6 +68,31 @@ widget: {fallback: "此交互内容需要 JavaScript。"}
 region: {named: "[label]（[name]）", nth: "[name] [n]"}
 loading: {label: 加载中…}
 answer: {summary: "摘要"}
+a11y:
+  standard: "标准"
+  status: "符合状态"
+  full: "完全符合"
+  partial: "部分符合"
+  non: "不符合"
+  not_assessed: "未评估"
+  assessment: "评估方法"
+  self: "自我评估"
+  external: "外部评估"
+  technologies: "所依赖的技术"
+  report: "评估报告"
+  date: "声明日期"
+  limitations: "已知限制"
+  reason: "原因"
+  pair: "[label]：[text]"
+  alternative: "替代方案"
+  feedback: "反馈"
+  phone: "电话"
+  response: "答复时间"
+  complaints: "正式投诉"
+  organization: "组织"
+  plan: "我们的改进措施"
+  compatible: "兼容"
+  incompatible: "不兼容"
 pages:
   not_found: "找不到页面"
   not_found_text: "您请求的页面不存在或已移动。"

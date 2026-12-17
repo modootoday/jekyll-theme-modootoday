@@ -68,6 +68,31 @@ widget: {fallback: "ഈ ഇന്ററാക്ടീവ് ഉള്ളടക�
 region: {named: "[label], [name]", nth: "[name] [n]"}
 loading: {label: ലോഡ് ചെയ്യുന്നു…}
 answer: {summary: "സംഗ്രഹം"}
+a11y:
+  standard: "മാനദണ്ഡം"
+  status: "അനുരൂപതാ നില"
+  full: "പൂർണമായി അനുരൂപം"
+  partial: "ഭാഗികമായി അനുരൂപം"
+  non: "അനുരൂപമല്ല"
+  not_assessed: "വിലയിരുത്തിയിട്ടില്ല"
+  assessment: "വിലയിരുത്തൽ രീതി"
+  self: "സ്വയം വിലയിരുത്തൽ"
+  external: "ബാഹ്യ വിലയിരുത്തൽ"
+  technologies: "ആശ്രയിക്കുന്ന സാങ്കേതികവിദ്യകൾ"
+  report: "വിലയിരുത്തൽ റിപ്പോർട്ട്"
+  date: "പ്രസ്താവനയുടെ തീയതി"
+  limitations: "അറിയപ്പെടുന്ന പരിമിതികൾ"
+  reason: "കാരണം"
+  pair: "[label]: [text]"
+  alternative: "ബദൽ"
+  feedback: "പ്രതികരണം"
+  phone: "ഫോൺ"
+  response: "മറുപടി സമയം"
+  complaints: "ഔപചാരിക പരാതികൾ"
+  organization: "സ്ഥാപനം"
+  plan: "ഞങ്ങൾ ചെയ്യുന്നത്"
+  compatible: "അനുയോജ്യമായവ"
+  incompatible: "അനുയോജ്യമല്ലാത്തവ"
 pages:
   not_found: "പേജ് കണ്ടെത്തിയില്ല"
   not_found_text: "നിങ്ങൾ ആവശ്യപ്പെട്ട പേജ് നിലവിലില്ല, അല്ലെങ്കിൽ മാറ്റിയിരിക്കുന്നു."

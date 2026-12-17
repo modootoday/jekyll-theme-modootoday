@@ -71,6 +71,7 @@
       items:
         - {title: 법적 고지 데모, url: /ko/layouts/documents/legal/}
         - {title: 이력서 데모, url: /ko/layouts/documents/resume/}
+        - {title: 접근성 선언문, url: /ko/layouts/documents/accessibility/}
 - title: 레시피
   url: /ko/recipes/
   items:

@@ -68,6 +68,31 @@ widget: {fallback: "Αυτό το διαδραστικό περιεχόμενο 
 region: {named: "[label], [name]", nth: "[name] [n]"}
 loading: {label: Φόρτωση…}
 answer: {summary: "Σύνοψη"}
+a11y:
+  standard: "Πρότυπο"
+  status: "Κατάσταση συμμόρφωσης"
+  full: "Πλήρως συμμορφούμενο"
+  partial: "Μερικώς συμμορφούμενο"
+  non: "Μη συμμορφούμενο"
+  not_assessed: "Δεν έχει αξιολογηθεί"
+  assessment: "Μέθοδος αξιολόγησης"
+  self: "Αυτοαξιολόγηση"
+  external: "Εξωτερική αξιολόγηση"
+  technologies: "Τεχνολογίες που χρησιμοποιούνται"
+  report: "Έκθεση αξιολόγησης"
+  date: "Ημερομηνία δήλωσης"
+  limitations: "Γνωστοί περιορισμοί"
+  reason: "Αιτία"
+  pair: "[label]: [text]"
+  alternative: "Εναλλακτική λύση"
+  feedback: "Σχόλια"
+  phone: "Τηλέφωνο"
+  response: "Χρόνος απόκρισης"
+  complaints: "Επίσημες καταγγελίες"
+  organization: "Οργανισμός"
+  plan: "Τι κάνουμε γι' αυτό"
+  compatible: "Συμβατό με"
+  incompatible: "Μη συμβατό με"
 pages:
   not_found: "Η σελίδα δεν βρέθηκε"
   not_found_text: "Η σελίδα που ζητήσατε δεν υπάρχει ή έχει μετακινηθεί."

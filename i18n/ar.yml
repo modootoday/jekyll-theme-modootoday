@@ -68,6 +68,31 @@ widget: {fallback: "يحتاج هذا المحتوى التفاعلي إلى Jav
 region: {named: "[label]، [name]", nth: "[name] [n]"}
 loading: {label: جارٍ التحميل…}
 answer: {summary: "الملخص"}
+a11y:
+  standard: "المعيار"
+  status: "حالة المطابقة"
+  full: "مطابق بالكامل"
+  partial: "مطابق جزئيًا"
+  non: "غير مطابق"
+  not_assessed: "لم يُقيَّم"
+  assessment: "طريقة التقييم"
+  self: "تقييم ذاتي"
+  external: "تقييم خارجي"
+  technologies: "التقنيات المستخدمة"
+  report: "تقرير التقييم"
+  date: "تاريخ البيان"
+  limitations: "قيود معروفة"
+  reason: "السبب"
+  pair: "[label]: [text]"
+  alternative: "البديل"
+  feedback: "الملاحظات"
+  phone: "الهاتف"
+  response: "مدة الرد"
+  complaints: "الشكاوى الرسمية"
+  organization: "الجهة"
+  plan: "ما نفعله حيال ذلك"
+  compatible: "متوافق مع"
+  incompatible: "غير متوافق مع"
 pages:
   not_found: "الصفحة غير موجودة"
   not_found_text: "الصفحة التي طلبتها غير موجودة أو نُقلت."

@@ -159,6 +159,7 @@ Starters per layout. "+" lists further starters that also show it.
 | hub | help-center |
 | course, book | course |
 | legal | landing + saas, marketplace, company, oss, conference |
+| accessibility | docs (the docs site's own statement, `layouts/documents/accessibility.md`, until a starter carries one) |
 | resume | portfolio |
 
 Features with a demo page or a docs-only fixture today:

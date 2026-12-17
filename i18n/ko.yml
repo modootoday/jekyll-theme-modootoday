@@ -68,6 +68,31 @@ widget: {fallback: "이 대화형 콘텐츠는 JavaScript가 있어야 동작해
 region: {named: "[label], [name]", nth: "[name] [n]"}
 loading: {label: 불러오는 중…}
 answer: {summary: "요약"}
+a11y:
+  standard: "표준"
+  status: "준수 상태"
+  full: "완전 준수"
+  partial: "부분 준수"
+  non: "미준수"
+  not_assessed: "평가 전"
+  assessment: "평가 방법"
+  self: "자체 평가"
+  external: "외부 평가"
+  technologies: "사용 기술"
+  report: "평가 보고서"
+  date: "작성일"
+  limitations: "알려진 제한 사항"
+  reason: "이유"
+  pair: "[label]: [text]"
+  alternative: "대체 수단"
+  feedback: "의견"
+  phone: "전화"
+  response: "답변 기간"
+  complaints: "공식 민원"
+  organization: "기관"
+  plan: "개선 계획"
+  compatible: "호환 환경"
+  incompatible: "비호환 환경"
 pages:
   not_found: "페이지를 찾을 수 없어요"
   not_found_text: "요청한 페이지가 없거나 다른 곳으로 옮겨졌어요."

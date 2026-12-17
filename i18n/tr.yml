@@ -68,6 +68,31 @@ widget: {fallback: "Bu etkileşimli içerik için JavaScript gerekir."}
 region: {named: "[label], [name]", nth: "[name] [n]"}
 loading: {label: Yükleniyor…}
 answer: {summary: "Özet"}
+a11y:
+  standard: "Standart"
+  status: "Uyum durumu"
+  full: "Tamamen uyumlu"
+  partial: "Kısmen uyumlu"
+  non: "Uyumlu değil"
+  not_assessed: "Değerlendirilmedi"
+  assessment: "Değerlendirme yöntemi"
+  self: "Öz değerlendirme"
+  external: "Dış değerlendirme"
+  technologies: "Kullanılan teknolojiler"
+  report: "Değerlendirme raporu"
+  date: "Beyan tarihi"
+  limitations: "Bilinen sınırlamalar"
+  reason: "Neden"
+  pair: "[label]: [text]"
+  alternative: "Alternatif"
+  feedback: "Geri bildirim"
+  phone: "Telefon"
+  response: "Yanıt süresi"
+  complaints: "Resmî şikâyetler"
+  organization: "Kuruluş"
+  plan: "Bu konuda yaptıklarımız"
+  compatible: "Uyumlu olduğu ortamlar"
+  incompatible: "Uyumlu olmadığı ortamlar"
 pages:
   not_found: "Sayfa bulunamadı"
   not_found_text: "İstediğiniz sayfa yok ya da taşındı."

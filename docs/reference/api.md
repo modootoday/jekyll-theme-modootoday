@@ -59,7 +59,7 @@ Every layout the theme ships, by the page that documents its front matter. The n
 | [Marketing pages](../layouts/marketing/index.md) | `feature`, `pricing`, `download`, `brand`, `links`, `contact` |
 | [Blog and news](../layouts/blog-news/index.md) | `blog`, `news`, `news-article`, `author`, `feed` |
 | [Docs extras](../layouts/docs-extra/index.md) | `reference`, `changelog`, `roadmap`, `glossary`, `hub`, `course`, `book` |
-| [Documents](../layouts/documents/index.md) | `legal`, `resume` |
+| [Documents](../layouts/documents/index.md) | `legal`, `accessibility`, `resume` |
 | [AI agents](../guides/agents.md) | `twin`, `llms`, `llms-full` |
 | [Configuration: robots.txt](../guides/configuration.md#robotstxt-and-ai-crawlers) | `robots` |
 | [Configuration: IndexNow](../guides/configuration.md#indexnow) | `indexnow` |
