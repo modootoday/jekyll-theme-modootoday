@@ -4,10 +4,10 @@ permalink: /ja/recipes/csp/
 source_rev: sha256:ea53ca74b580
 nav_order: 20
 nav_title: CSP
-title: Content Security Policy
+title: コンテンツセキュリティポリシー
 description: unsafe-inline なしの厳格な Content Security Policy でテーマを動かす方法です。送るヘッダーと、すべてのページを正しく動かす設定を説明します。
 ---
-# Content Security Policy
+# コンテンツセキュリティポリシー
 
 > [!NOTE]
 > このページは[英語の原文](csp.md)の翻訳です。内容が異なる場合は英語版が優先されます。

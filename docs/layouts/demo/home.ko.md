@@ -2,7 +2,7 @@
 lang: ko
 permalink: /ko/layouts/demo/home/
 source_rev: sha256:acb55cb43ee5
-title: Home
+title: 홈
 description: landing 스타터의 데모로 옮겼습니다.
 layout: redirect
 redirect_to: https://modootoday.github.io/jekyll-theme-modootoday-landing-starter/

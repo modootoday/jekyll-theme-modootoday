@@ -145,9 +145,9 @@ node _scripts/diagrams.mjs . diagrams.json --cdp=wss://browser.example.com/devto
 どの SVG も普通の図として使え、一つのファイルで両方の配色に対応します。画像として参照し、再生成できるようにソースを隣に置いておきます。
 
 ```markdown
-![Markdown becomes a page, then the checker verifies the build](../../../../assets/diagrams/flow.svg)
+![Markdown がページになり、チェッカーがビルドを確認します](../../../../assets/diagrams/flow.svg)
 
-*The build flow.*
+*ビルドの流れ。*
 ```
 
 画像だけの段落の後に強調だけの段落が続くと、キャプション付きの図になります。代替テキストには「図」ではなく図の意味を書きます。`.svg` の図は一つのファイルで両方の配色に対応します。ダークモードでは、テーマが色相を保ったまま反転し、`--mt-img-filter-dark` を適用します（トークン `--mt-diagram-filter-dark`）。暗くするだけなら `--mt-diagram-filter-dark: var(--mt-img-filter-dark)`、サイト全体で無効にするなら `none` を設定します。一つの画像だけ描いたままにするには、パスの末尾に `#light` を付けます（`flow.svg#light`）。ラスター画像は従来の写真の色調のままです。狭い画面では、広い図が読める幅（`--mt-figure-min-width`、既定は `32rem`）を保ち、専用の領域の中で横にスクロールします。この領域の名前は「図」とキャプションで、画像がはみ出すときだけフォーカスできます。

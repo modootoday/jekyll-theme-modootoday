@@ -83,18 +83,25 @@ module DocsIndex
     def full = Array(YAML.safe_load(File.read("#{@t.root}/_config.yml")).dig("modootoday", "full_languages"))
 
     MOVED = { "ko" => "%s 스타터의 데모로 옮겼습니다.", "ja" => "%s スターターのデモに移りました。" }.freeze
+    # Stub titles per language, keyed by the moved page; a page without one keeps the English title.
+    TITLES = YAML.safe_load(<<~YAML).freeze
+      ko: {csp: 엄격한 CSP에서 보는 핵심 컴포넌트, filter: 목록과 표 필터, code-github: "GitHub 코드 색(code_theme: github)",
+        error: 오류, home: 홈, minimal: 미니멀, redirect: 리디렉션, search: 검색, wide: 와이드}
+      ja: {csp: 厳格な CSP の下のコアコンポーネント, filter: 一覧と表のフィルター, code-github: "GitHub のコードの色（code_theme: github）",
+        error: エラー, home: ホーム, minimal: ミニマル, redirect: リダイレクト, search: 検索, wide: ワイド}
+    YAML
 
     def stub(row, lang, source = nil)
       head = lang ? "lang: #{lang}\npermalink: #{@t.page_lang.url(Modootoday::Stubs::Page.new(row.source, {}).url, lang)}\n" \
                     "source_rev: #{Modootoday::I18n::SourceRev.of(source)}\n" : ""
       moved = format(MOVED.fetch(lang, "Moved to the demo of the %s starter."), row.starter)
-      "---\n#{head}title: #{title(row)}\ndescription: #{moved}\nlayout: redirect\nredirect_to: #{url(row, lang)}\n" \
+      "---\n#{head}title: #{title(row, lang)}\ndescription: #{moved}\nlayout: redirect\nredirect_to: #{url(row, lang)}\n" \
         "twin: false\nsitemap: false\nnav_exclude: true\n---\n"
     end
 
     # The map's "Shows" cell without code marks, first letter up, quoted when YAML would read it otherwise.
-    def title(row)
-      t = row.shows.delete("`").sub(/\A./, &:upcase)
+    def title(row, lang = nil)
+      t = TITLES.dig(lang, File.basename(row.source, ".md")) || row.shows.delete("`").sub(/\A./, &:upcase)
       t.match?(/[:#\[\]{},&*?|<>=!%@'"]/) ? t.inspect : t
     end
 

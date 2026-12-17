@@ -2,7 +2,7 @@
 lang: ja
 permalink: /ja/layouts/demo/filter/
 source_rev: sha256:5fd1619f97ca
-title: List and table filter
+title: 一覧と表のフィルター
 description: marketplace スターターのデモに移りました。
 layout: redirect
 redirect_to: https://modootoday.github.io/jekyll-theme-modootoday-marketplace-starter/submit/
