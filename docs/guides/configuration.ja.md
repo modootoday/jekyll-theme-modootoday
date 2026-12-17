@@ -317,10 +317,10 @@ UI の文字列は `_data/i18n/<lang>.yml` に置きます。翻訳ページは�
 ```yaml
 language: 日本語
 site_title: modoo.today テーマ # ヘッダー、<title>、og:site_name、JSON-LD の名前。ない場合は site.title
-callout: {note: 注記, tip: ヒント, important: 重要, warning: 警告, caution: 注意}
+callout: {note: メモ, tip: ヒント, important: 重要, warning: 警告, caution: 注意}
 tabs: {label: インストール方法}
 status: {available: 利用可能, partial: 一部実装, planned: 予定}
-skip: 本文へスキップ
+skip: 本文へ移動
 ```
 
 `lang:` を指定するだけで、テーマが表示する文言（本文へのスキップリンク、ナビゲーション、アラート、ステータスバッジ、目次、前後のページ、コードのコピー、検索、言語メニュー）が 23 言語でローカライズされます。対応言語は en、zh-CN、zh-TW、ja、ko、tr、ru、vi、th、de、es、fr、uk、pl、pt-BR、ar、fa、id、it、el、ml、ur-Latn、ro です。GitHub Pages でも Jekyll 4 でも、何もコピーする必要はありません。テーマにない地域コードは基本の言語を使い（`pt` → pt-BR、`zh` → zh-CN）、それ以外の言語は英語で表示されます。
