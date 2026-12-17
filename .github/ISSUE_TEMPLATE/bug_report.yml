@@ -4,7 +4,7 @@ labels: [bug]
 body:
   - type: input
     id: version
-    attributes: {label: Theme version or commit, placeholder: "1.0.0 or a commit SHA"}
+    attributes: {label: Theme version or commit, placeholder: "the remote_theme tag or the version in Gemfile.lock, or a commit SHA"}
     validations: {required: true}
   - type: dropdown
     id: stack
@@ -12,6 +12,9 @@ body:
       label: Build
       options: [GitHub Pages (classic, remote_theme), github-pages gem, Jekyll 4, GitHub Actions, other]
     validations: {required: true}
+  - type: input
+    id: preset
+    attributes: {label: "modootoday.preset, if set", placeholder: "studio, editorial, product, terminal, stage or none"}
   - type: textarea
     id: markdown
     attributes: {label: Markdown and _config.yml that reproduce it, render: markdown}
