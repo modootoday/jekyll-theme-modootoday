@@ -161,3 +161,6 @@ pwa:
   close: "Închideți"
   install: "Instalați"
   install_hint: "Puteți instala acest site și din meniul browserului sau din meniul de partajare."
+translation:
+  note: "Această pagină este o traducere a [original]; în caz de diferențe, prevalează originalul."
+  original: "originalului"

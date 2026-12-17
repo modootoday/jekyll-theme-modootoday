@@ -1,6 +1,6 @@
 # frozen_string_literal: true
 # Translation style lint (dev-only), driven by i18n/glossary.yml. Run by script/i18n-build --check.
-#   catalogs  every i18n/<code>.yml: same keys as en.yml, same [n]/[total]/[section] and %{x}
+#   catalogs  every i18n/<code>.yml: same keys as en.yml, same [n]/[total]/[section]/[original] and %{x}
 #             placeholders, no empty values, no leading/trailing spaces, no trailing whitespace on lines
 #   prose     ko/ja docs, READMEs, example pages and posts (code, inline code, URLs and Liquid removed):
 #             glossary `avoid` terms, calques, register (ko docs 합니다체 and ko UI 해요체; ja です・ます),
@@ -15,7 +15,7 @@ module I18nLint
   HAMNIDA = /[습읍입니]니다[.!]?\s*\z|니다\.\s*\z/ # 합니다체 sentence in a ko UI string
   JA_PLAIN = /(?:である|だ|ない|(?<![まで])(?:する|した))。/
   EN_SENTENCE = /(?:\b[A-Za-z][a-z'’-]*\b[ ,]+){5,}[A-Za-z][a-z'’-]*[.:!?]/
-  PH = /\[(?:n|total|section)\]|%\{\w+\}/
+  PH = /\[(?:n|total|section|original)\]|%\{\w+\}/
 
   module_function
 

@@ -162,3 +162,6 @@ pwa:
   close: "Close"
   install: "Install"
   install_hint: "Your browser can also install this site from its menu or share sheet."
+translation:
+  note: "This page is a translation of the [original]; where they differ, the original prevails."
+  original: "original page"

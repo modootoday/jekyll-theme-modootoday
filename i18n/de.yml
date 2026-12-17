@@ -161,3 +161,6 @@ pwa:
   close: "Schließen"
   install: "Installieren"
   install_hint: "Sie können diese Website auch über das Menü oder das Teilen-Menü Ihres Browsers installieren."
+translation:
+  note: "Diese Seite ist eine Übersetzung des [original]; bei Abweichungen gilt das Original."
+  original: "Originals"

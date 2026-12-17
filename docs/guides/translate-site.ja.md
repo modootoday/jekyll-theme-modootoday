@@ -1,7 +1,7 @@
 ---
 lang: ja
 permalink: /ja/guides/translate-site/
-source_rev: sha256:46b27b75b14b
+source_rev: sha256:dc04e00f34bc
 nav_order: 85
 title: サイトを翻訳する
 description: 自分のサイトを複数の言語で公開する手順を、言語の一覧、ページの翻訳、言語ごとのホームページとメニューから、欠けた翻訳や古い翻訳を見つける検査まで順にまとめます。
@@ -16,7 +16,7 @@ description: 自分のサイトを複数の言語で公開する手順を、言�
 ## 手順
 
 1. `_config.yml` に言語を書きます。`lang:` は既定の言語で、`languages` には `[en, ko]` のようにサイトのすべての言語を書きます。検索エンジンに翻訳を知らせる `hreflang` リンクは、`url:` もあるときだけ作られます。GitHub Pages はこの値を補い、それ以外のビルドでは `_config.yml` に書く必要があります。テーマのラベルはすでに 23 の言語で用意されているので、コピーするものはありません。
-2. 各ページを Markdown で翻訳します。原文の隣に置くか(`guides/start.md` の隣の `guides/start.ja.md`、`lang: ja` と `permalink: /ja/guides/start/`)、言語のフォルダーに置きます(`ja/guides/start.md`、`path: ja` に `lang: ja` を与える `defaults` のスコープ)。パスが異なるページどうしは同じ `ref:` を書きます。
+2. 各ページを Markdown で翻訳します。原文の隣に置くか(`guides/start.md` の隣の `guides/start.ja.md`、`lang: ja` と `permalink: /ja/guides/start/`)、言語のフォルダーに置きます(`ja/guides/start.md`、`path: ja` に `lang: ja` を与える `defaults` のスコープ)。パスが異なるページどうしは同じ `ref:` を書きます。`translation_of: true` を書くと、ページの見出しの下に翻訳であることを示す注記と原文へのリンクが表示されます。原文は `ref:` が同じ既定の言語のページで、なければ言語の接頭辞を除いた同じアドレスです(`/guides/start/` のようなサイトのパスを書くとそのページ)。`defaults` のスコープで言語全体に設定でき、手書きの注記がすでにあるページには書かないでください。注記が2回表示されます。
 3. 言語ごとに `/<lang>/` にホームページを置きます。たとえば `lang: ja` と `permalink: /ja/` を書いた `index.ja.md` です。言語メニューは、翻訳がないページから読者をここへ案内します。
 4. `language_switcher: header` または `footer` で言語メニューを有効にします。
 5. `tabs.label` のようにサイトに属するラベルは、言語ごとに `_data/i18n/<lang>.yml` に置きます。テーマのラベルの言い回しを変えたいときもここに置きます。点でつないだ名前は入れ子のキーです。`tabs.label` は `tabs: {label: ...}` と書きます。[設定](configuration.ja.md#言語)のカタログの例と同じです。記事のカテゴリーは書いたとおりに表示されます。翻訳して表示するには、`_data/categories.yml` にカテゴリーごとの言語別のラベルを書きます(`guides: {ko: 가이드, ja: ガイド}`)。カードの分類表示、記事の下の分類、カテゴリーのアーカイブがこのラベルを表示し、リンクとアンカーは元の名前のままです。

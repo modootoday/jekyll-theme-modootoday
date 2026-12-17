@@ -161,3 +161,6 @@ pwa:
   close: "Chiudi"
   install: "Installa"
   install_hint: "Puoi anche installare questo sito dal menu o dal menu di condivisione del browser."
+translation:
+  note: "Questa pagina è una traduzione dell’[original]; in caso di differenze vale l’originale."
+  original: "originale"

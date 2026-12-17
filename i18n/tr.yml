@@ -161,3 +161,6 @@ pwa:
   close: "Kapat"
   install: "Yükle"
   install_hint: "Bu siteyi tarayıcınızın menüsünden veya paylaş menüsünden de yükleyebilirsiniz."
+translation:
+  note: "Bu sayfa [original] çevrilmiştir; farklılık olursa asıl sayfa geçerlidir."
+  original: "asıl sayfadan"

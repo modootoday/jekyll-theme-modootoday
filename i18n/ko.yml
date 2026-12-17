@@ -161,3 +161,6 @@ pwa:
   close: "닫기"
   install: "설치"
   install_hint: "브라우저 메뉴나 공유 메뉴에서도 이 사이트를 설치할 수 있어요."
+translation:
+  note: "이 페이지는 [original]의 번역이에요. 내용이 다르면 원문이 우선해요."
+  original: "원문"

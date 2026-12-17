@@ -161,3 +161,6 @@ pwa:
   close: "關閉"
   install: "安裝"
   install_hint: "也可以從瀏覽器選單或分享選單安裝此網站。"
+translation:
+  note: "本頁譯自[original]，內容如有出入，以原文為準。"
+  original: "原文"

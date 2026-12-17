@@ -1,6 +1,7 @@
 ---
 lang: ko
 permalink: /ko/recipes/figures/
+translation_of: true
 source_rev: sha256:e242e2dd1f34
 nav_order: 10
 title: 그림과 위젯
