@@ -129,6 +129,7 @@ layouts:
   later: "後で"
   letters: "文字へ移動"
   lessons: "レッスン"
+  start: "コースを始める"
   minutes: "[n]分"
   module: "モジュール [n]"
   chapter: "第[n]章"

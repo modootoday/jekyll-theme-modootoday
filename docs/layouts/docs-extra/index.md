@@ -14,7 +14,7 @@ These layouts cover the pages around a manual. They load `modootoday-docs-extra.
 | `roadmap` | `items: [{title, status, text, url}]`, status `now`, `next` or `later` | WebPage | [Roadmap](roadmap.md) |
 | `glossary` | `terms: [{term, text, id, url}]` | DefinedTermSet | [Glossary](glossary.md) |
 | `hub` | `cards: [{title, text, url}]` | CollectionPage | [Hub](hub.md) |
-| `course` | `level`, `modules: [{title, lessons: [{title, url, minutes}]}]` | Course | [Course](course.md) |
+| `course` | `level`, `modules: [{title, lessons: [{title, url, minutes}]}]`, `start` | Course | [Course](course.md) |
 | `book` | `image`, `author`, `isbn`, `pages`, `chapters: [{title, url}]` | Book | [Book](book.md) |
 | `reference` with `sidebar: true` and `packages:` | `group` on members; `packages: [{name, version, text, url, links: [{label, url}]}]`, `packages_title`, `packages_compact`, `packages_position` | TechArticle | [API reference](api.md) |
 
@@ -70,6 +70,8 @@ Terms are sorted for you and grouped by first letter, with a letter bar that lin
 ## Course
 
 Lesson `minutes` add up to the total shown under the title and to `timeRequired`. The course provider is the site publisher; a `description:` is required.
+
+A start action sits between the total and the body, drawn as the page's primary action. It links the first lesson that has a `url`, labelled Start the course in the page language; `start: {label, url}` sets both, and `start: false` leaves it out.
 
 ## API sidebar and package table
 

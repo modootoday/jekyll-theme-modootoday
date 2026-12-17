@@ -16,6 +16,9 @@ class DocsExtraLayoutsTest < Minitest::Test
     "g.md" => "title: G\nlayout: glossary\nterms: [{term: Zeta, text: Last.}, {term: Alpha, text: First.}]\n",
     "h.md" => "title: H\nlayout: hub\ncards: [{title: Guides, text: Start., url: /guides/}]\n",
     "co.md" => "title: Co\ndescription: Learn it.\nlayout: course\nlevel: Beginner\nmodules: [{title: Basics, lessons: [{title: One, minutes: 10}, {title: Two, minutes: 15}]}]\n",
+    "cs.md" => "title: Cs\ndescription: D.\nlayout: course\nstart: {label: Begin here, url: /guide/}\nmodules: [{title: M, lessons: [{title: One, url: /getting-started/}]}]\n",
+    "cf.md" => "title: Cf\ndescription: D.\nlayout: course\nmodules: [{title: M, lessons: [{title: One}]}, {title: N, lessons: [{title: Two, url: /getting-started/}]}]\n",
+    "cn.md" => "title: Cn\ndescription: D.\nlayout: course\nstart: false\nmodules: [{title: M, lessons: [{title: One, url: /getting-started/}]}]\n",
     "b.md" => "title: B\nlayout: book\nauthor: Ada\nisbn: 978-0-00-000000-2\npages: 120\nchapters: [{title: Start, url: /s/}]\n",
     "l.md" => ["title: Terms\nlayout: legal\neffective: 2026-01-01\nupdated: 2026-10-01\n", "## Use\n\nText.\n\n## Ending\n\nText.\n"],
     "cv.md" => "title: CV\nlayout: resume\ndisplay_name: Ada\nheadline: Engineer\nemail: ada@example.com\nlinks: [{label: GitHub, url: 'https://github.com/ada'}]\n" \
@@ -35,6 +38,11 @@ class DocsExtraLayoutsTest < Minitest::Test
       g = html(s, "g.md")[/<main.*/m]
       assert_operator g.index("Alpha"), :<, g.index("Zeta")
       assert_includes html(s, "co.md"), "25 min"
+      # The start action: start: wins, else the first lesson with a url; start: false or no lesson url leaves it out.
+      assert_includes html(s, "cs.md"), '<p class="mt-actions mt-dx-start"><a href="/guide/">Begin here</a></p>'
+      assert_includes html(s, "cf.md"), '<p class="mt-actions mt-dx-start"><a href="/getting-started/">Start the course</a></p>'
+      assert_operator html(s, "cf.md").index("mt-dx-start"), :<, html(s, "cf.md").index("mt-dx-body")
+      %w[cn co].each { |n| refute_includes html(s, "#{n}.md"), "mt-dx-start", n }
       assert_includes html(s, "cv.md"), "Present"
       assert_equal "TechArticle", main_node(s, "r.md")["@type"]
       assert_equal %w[Alpha Zeta].sort, main_node(s, "g.md")["hasDefinedTerm"].map { _1["name"] }.sort

@@ -130,6 +130,7 @@ layouts:
   later: "Later"
   letters: "Jump to letter"
   lessons: "Lessons"
+  start: "Start the course"
   minutes: "[n] min"
   module: "Module [n]"
   chapter: "Chapter [n]"

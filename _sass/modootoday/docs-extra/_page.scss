@@ -5,6 +5,7 @@
   .mt-dx-lead { margin: .5rem 0 0; font-size: 1.125rem; color: mt(muted-foreground); }
   .mt-dx-kicker, .mt-dx-meta, .mt-dx-time, .mt-dx-count { color: mt(muted-foreground); font-size: .875rem; }
   .mt-dx-kicker { margin: 0 0 .25rem; font-weight: 600; }
+  .mt-actions.mt-dx-start { margin: 0 0 2rem; }
   .mt-dx-toc ul, .mt-dx-letters ul, .mt-dx-cards, .mt-dx-col ul { margin: 0; padding: 0; list-style: none; }
   .mt-dx-toc ul, .mt-dx-letters ul { display: flex; flex-wrap: wrap; gap: .25rem .75rem; margin-bottom: 1.5rem; }
   .mt-dx-toc li, .mt-dx-letters li { margin: 0; }

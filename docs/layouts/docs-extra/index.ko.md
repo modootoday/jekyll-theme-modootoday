@@ -1,7 +1,7 @@
 ---
 lang: ko
 permalink: /ko/layouts/docs-extra/
-source_rev: sha256:1722cc912328
+source_rev: sha256:0b821b7ed354
 nav_order: 60
 title: 문서 확장
 description: 레퍼런스, 변경 이력, 로드맵, 용어집, 허브, 강좌, 책 페이지를 공유 선택 스타일시트 하나로 만드는 레이아웃과 각 레이아웃의 front matter를 설명합니다.
@@ -17,7 +17,7 @@ description: 레퍼런스, 변경 이력, 로드맵, 용어집, 허브, 강좌, 
 | `roadmap` | `items: [{title, status, text, url}]`, status는 `now`, `next`, `later` | WebPage | [로드맵](roadmap.ko.md) |
 | `glossary` | `terms: [{term, text, id, url}]` | DefinedTermSet | [용어집](glossary.ko.md) |
 | `hub` | `cards: [{title, text, url}]` | CollectionPage | [허브](hub.ko.md) |
-| `course` | `level`, `modules: [{title, lessons: [{title, url, minutes}]}]` | Course | [강좌](course.ko.md) |
+| `course` | `level`, `modules: [{title, lessons: [{title, url, minutes}]}]`, `start` | Course | [강좌](course.ko.md) |
 | `book` | `image`, `author`, `isbn`, `pages`, `chapters: [{title, url}]` | Book | [책](book.ko.md) |
 | `reference`에 `sidebar: true`, `packages:` | 멤버의 `group`, `packages: [{name, version, text, url, links: [{label, url}]}]`, `packages_title`, `packages_compact`, `packages_position` | TechArticle | [API 레퍼런스](api.ko.md) |
 
@@ -73,6 +73,8 @@ feed_title: My project releases
 ## 강좌
 
 수업의 `minutes`를 더한 값이 제목 아래 총 시간과 `timeRequired`가 됩니다. 강좌 제공자는 사이트 게시자이며 `description:`은 필수입니다.
+
+총 시간과 본문 사이에는 시작 버튼이 페이지의 주요 행동으로 놓입니다. `url`이 있는 첫 수업으로 연결되고 페이지 언어의 "강좌 시작하기"로 표시됩니다. `start: {label, url}`로 둘 다 정할 수 있고, `start: false`면 표시하지 않습니다.
 
 ## API 사이드바와 패키지 표
 

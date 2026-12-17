@@ -129,6 +129,7 @@ layouts:
   later: "나중에"
   letters: "글자로 이동"
   lessons: "강의"
+  start: "강좌 시작하기"
   minutes: "[n]분"
   module: "모듈 [n]"
   chapter: "[n]장"

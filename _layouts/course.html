@@ -3,12 +3,18 @@ layout: default
 mt_bundle: docs-extra
 mt_main: mt-dx mt-dx-course
 ---
-{%- comment -%}course: level, modules: [{title, lessons: [{title, url, minutes}]}]; facts (level, total time), a numbered syllabus
-(Module n: title, its lessons with times), then the body. Structured data: Course with provider = site publisher.{%- endcomment -%}
-{%- assign _min = 0 -%}{%- for m in page.modules -%}{%- for l in m.lessons -%}{%- assign _min = _min | plus: l.minutes -%}{%- endfor -%}{%- endfor -%}
+{%- comment -%}course: level, modules: [{title, lessons: [{title, url, minutes}]}], start: {label, url} | false; facts (level, total
+time), the start action (start:, else the first lesson with a url), the body, then a numbered syllabus (Module n: title, its
+lessons with times). Structured data: Course with provider = site publisher.{%- endcomment -%}
+{%- assign _min = 0 -%}{%- assign _su = nil -%}
+{%- for m in page.modules -%}{%- for l in m.lessons -%}{%- assign _min = _min | plus: l.minutes -%}{%- if _su == nil and l.url -%}{%- assign _su = l.url -%}{%- endif -%}{%- endfor -%}{%- endfor -%}
+{%- if page.start.url -%}{%- assign _su = page.start.url -%}{%- elsif page.start == false -%}{%- assign _su = nil -%}{%- endif -%}
 <article aria-labelledby="mt-dx-title">
 {%- include modootoday/docs-extra/head.html %}
 {%- if page.level or _min > 0 %}<p class="mt-dx-meta">{% if page.level %}{{ page.level }}{% endif %}{% if page.level and _min > 0 %} · {% endif %}{% if _min > 0 %}{{ mt_t_layouts_minutes | replace: "[n]", _min }}{% endif %}</p>{% endif %}
+{%- if _su %}
+<p class="mt-actions mt-dx-start"><a href="{% include modootoday/link.html url=_su %}">{{ page.start.label | default: mt_t_layouts_start }}</a></p>
+{%- endif %}
 <div class="mt-dx-body">
 {{ content }}
 </div>

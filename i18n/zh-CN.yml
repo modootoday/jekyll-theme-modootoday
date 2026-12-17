@@ -129,6 +129,7 @@ layouts:
   later: "以后"
   letters: "跳转到字母"
   lessons: "课程"
+  start: "开始课程"
   minutes: "[n] 分钟"
   module: "模块 [n]"
   chapter: "第 [n] 章"
