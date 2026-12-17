@@ -32,6 +32,19 @@ module Modootoday
           return if val.nil? && optional
           errs << "#{where}: #{key} must be a date (YYYY-MM-DD or YYYY-MM-DD HH:MM)" unless date?(val)
         end
+
+        # YAML reads an unquoted time with seconds and no offset as UTC, so the page would show another hour. Scans
+        # the raw text for keys (block or flow style) whose value is such a time.
+        def utc_times(warns, where, text, keys)
+          text.to_s.scan(/(?:^|[\s{,-])(#{keys.join('|')}):[ \t]*(\d{4}-\d\d-\d\d[ Tt]\d\d?:\d\d:\d\d(?:\.\d+)?)[ \t]*(?=[,}#\r\n]|\z)/) do |k, v|
+            warns << "#{where}: #{k}: #{v} has no UTC offset, so YAML reads it as UTC; add one (#{v} +0900) or quote it"
+          end
+        end
+
+        def front_matter(src, where)
+          path = File.join(src, where.split(": layout ").first)
+          File.file?(path) ? File.read(path)[Markdown::FM] : nil
+        end
       end
     end
   end

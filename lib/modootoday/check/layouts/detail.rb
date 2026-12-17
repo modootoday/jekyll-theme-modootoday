@@ -50,17 +50,7 @@ module Modootoday
           Shape.one_of(errs, where, "event_status", fm["event_status"], EVENT_STATUS) unless fm["event_status"].nil?
           errs << "#{where}: performers must be a list of names" unless fm["performers"].nil? || fm["performers"].is_a?(Array)
           ctx.warns << "#{where}: #{PRICE_HINT}" unless fm["tickets"].nil? || priced?(fm)
-          utc_times(ctx, where)
-        end
-
-        # YAML reads an unquoted time with seconds and no offset as UTC, so the page would show another hour.
-        def utc_times(ctx, where)
-          path = File.join(ctx.src, where.split(": layout ").first)
-          return unless File.file?(path)
-
-          File.read(path)[Markdown::FM].to_s.scan(/^(starts|ends):[ \t]*(\d{4}-\d\d-\d\d[ Tt]\d\d?:\d\d:\d\d(?:\.\d+)?)[ \t]*(?:#.*)?$/) do |k, v|
-            ctx.warns << "#{where}: #{k}: #{v} has no UTC offset, so YAML reads it as UTC; add one (#{v} +0900) or quote it"
-          end
+          Shape.utc_times(ctx.warns, where, Shape.front_matter(ctx.src, where), %w[starts ends])
         end
 
         # address: text, or a map of street, locality, region, postal_code and country (a PostalAddress in JSON-LD).
