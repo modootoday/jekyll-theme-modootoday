@@ -129,6 +129,7 @@ layouts:
   later: "Plus tard"
   letters: "Aller à la lettre"
   lessons: "Leçons"
+  start: "Commencer le cours"
   minutes: "[n] min"
   module: "Module [n]"
   chapter: "Chapitre [n]"

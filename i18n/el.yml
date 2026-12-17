@@ -129,6 +129,7 @@ layouts:
   later: "Αργότερα"
   letters: "Μετάβαση στο γράμμα"
   lessons: "Μαθήματα"
+  start: "Έναρξη μαθήματος"
   minutes: "[n] λεπτά"
   module: "Ενότητα [n]"
   chapter: "Κεφάλαιο [n]"

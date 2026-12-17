@@ -129,6 +129,7 @@ layouts:
   later: "Пізніше"
   letters: "Перейти до літери"
   lessons: "Уроки"
+  start: "Почати курс"
   minutes: "[n] хв"
   module: "Модуль [n]"
   chapter: "Розділ [n]"

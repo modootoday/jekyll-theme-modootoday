@@ -1,7 +1,7 @@
 ---
 lang: ja
 permalink: /ja/layouts/docs-extra/
-source_rev: sha256:1722cc912328
+source_rev: sha256:0b821b7ed354
 nav_order: 60
 title: ドキュメント拡張
 description: リファレンス、変更履歴、ロードマップ、用語集、ハブ、コース、書籍のページを共通の任意スタイルシート 1 つで作るレイアウトと、それぞれの front matter を説明します。
@@ -17,7 +17,7 @@ description: リファレンス、変更履歴、ロードマップ、用語集�
 | `roadmap` | `items: [{title, status, text, url}]`、status は `now`、`next`、`later` | WebPage | [ロードマップ](roadmap.ja.md) |
 | `glossary` | `terms: [{term, text, id, url}]` | DefinedTermSet | [用語集](glossary.ja.md) |
 | `hub` | `cards: [{title, text, url}]` | CollectionPage | [ハブ](hub.ja.md) |
-| `course` | `level`、`modules: [{title, lessons: [{title, url, minutes}]}]` | Course | [コース](course.ja.md) |
+| `course` | `level`、`modules: [{title, lessons: [{title, url, minutes}]}]`、`start` | Course | [コース](course.ja.md) |
 | `book` | `image`、`author`、`isbn`、`pages`、`chapters: [{title, url}]` | Book | [書籍](book.ja.md) |
 | `reference` に `sidebar: true`、`packages:` | メンバーの `group`、`packages: [{name, version, text, url, links: [{label, url}]}]`、`packages_title`、`packages_compact`、`packages_position` | TechArticle | [API リファレンス](api.ja.md) |
 
@@ -73,6 +73,8 @@ feed_title: My project releases
 ## コース
 
 レッスンの `minutes` の合計が、タイトル下の合計時間と `timeRequired` になります。コースの提供者はサイトの発行者で、`description:` は必須です。
+
+合計時間と本文のあいだに、ページの主要な行動として開始ボタンが置かれます。`url` のある最初のレッスンにリンクし、ページの言語で「コースを始める」と表示します。`start: {label, url}` で両方を指定でき、`start: false` なら表示しません。
 
 ## API サイドバーとパッケージ表
 
