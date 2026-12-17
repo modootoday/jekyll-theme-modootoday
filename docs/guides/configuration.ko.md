@@ -12,7 +12,7 @@ sections:
   - head
   - i18n
   - registry
-last_modified_at: 2026-12-17T12:23:43+00:00
+last_modified_at: 2026-12-17T13:25:19+00:00
 ---
 # 설정
 
@@ -306,7 +306,7 @@ bundle exec modootoday-stubs . --last-modified --write
 git commit -am "chore: stamp last_modified_at"
 ```
 
-front matter가 있는 모든 페이지, 모든 글, `output: true`인 컬렉션의 모든 문서에 `last_modified_at:`을 씁니다. 값은 그 파일의 다른 줄을 바꾼 가장 최근 커밋의 작성 날짜이므로, 이 값을 담은 커밋이 날짜를 옮기지 않습니다. 변경을 커밋한 뒤에 실행하세요. git이 아직 추적하지 않는 파일의 front matter는 그대로 둡니다. `last_modified_at: false`인 페이지는 건드리지 않고 날짜도 보여 주지 않습니다. CI에서 `--last-modified --check`는 값이 없거나 오래되면 실패합니다. 전체 기록이 필요하며(`actions/checkout`의 `fetch-depth: 0`), 얕은 클론에서는 실행을 거부합니다.
+front matter가 있는 모든 페이지, 모든 글, `output: true`인 컬렉션의 모든 문서에 `last_modified_at:`을 씁니다. 값은 그 파일의 다른 줄을 바꾼 가장 최근 커밋의 작성 날짜이므로, 이 값을 담은 커밋이 날짜를 옮기지 않습니다. 변경을 커밋한 뒤에 실행하세요. git이 아직 추적하지 않는 파일의 front matter는 그대로 둡니다. `last_modified_at: false`인 페이지는 건드리지 않고 날짜도 보여 주지 않으며, `layout: redirect` 페이지도 건드리지 않습니다. CI에서 `--last-modified --check`는 값이 없거나 오래되면 실패합니다. 전체 기록이 필요하며(`actions/checkout`의 `fetch-depth: 0`), 얕은 클론에서는 실행을 거부합니다.
 
 ## 언어
 

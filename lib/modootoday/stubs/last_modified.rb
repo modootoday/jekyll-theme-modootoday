@@ -27,7 +27,7 @@ module Modootoday
           raw = File.read(@s.path(rel))
           text = closed(raw)
           fm = front_matter(rel, text)
-          next if fm.nil? || fm["last_modified_at"] == false || fm.key?("record") || Pwa.ours?(text)
+          next if fm.nil? || fm["last_modified_at"] == false || fm.key?("record") || fm["layout"] == "redirect" || Pwa.ours?(text)
 
           date = changed(rel) or next
           out[rel] = text == raw ? stamp(text, date) : stamp(text, date).chomp # the file keeps its missing final newline
