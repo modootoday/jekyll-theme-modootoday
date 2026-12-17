@@ -2,7 +2,7 @@
 lang: ja
 permalink: /ja/recipes/figures/loaders/
 translation_of: true
-source_rev: sha256:db85e01fbfa0
+source_rev: sha256:b1f752e69061
 nav_order: 20
 title: 図と数式のローダー
 description: 組み込みのローダーや独自のローダーで Mermaid の図と KaTeX の数式をブラウザーで描画する方法と、それぞれが CSP とプライバシーに求めることを説明します。
@@ -33,6 +33,10 @@ modootoday:
     inline: false
 ```
 
+## 読み込み方
+
+ローダーをオンにすると、テーマは必要なページにだけスクリプトを追加し、ソースは読める形のまま残します。
+
 - **必要なページだけ。** ブロックのあるページだけでタグを読み込みます。Mermaid は `language-mermaid`、数式は ```` ```math ```` フェンスか `$$` ブロックが対象です。一つのページだけ除くには、front matter に `mermaid: false` か `math: false` を書きます。
 - **ハッシュがなければ読み込みません。** `integrity` のない CDN の URL（または https 以外の URL）は何も読み込まず、`modootoday-check` がエラーを報告します。チェッカーは URL に正確なバージョン（`@11` や `@latest` ではなく `@11.4.1`）も求め、ビルドしたページにあるほかの第三者のスクリプトやスタイルシートも報告します。
 - **自分でホストできます。** `/assets/vendor/mermaid.min.js` のようなパスはサイトから読み込みます（`relative_url` を適用、`integrity` は任意）。KaTeX は `katex` パッケージから `katex.min.js`、`katex.min.css`、`fonts/` フォルダー、`contrib/auto-render.min.js` を一つのフォルダーにコピーすれば、`base: /assets/vendor/katex/` だけで `src`、`css`、`auto_render_src` を表せます。自分で書いたキーが優先です。
@@ -40,11 +44,11 @@ modootoday:
 - **ライトとダーク。** `theme: auto` では、ページがダーク（テーマの切り替えか訪問者のシステム設定）のとき Mermaid の `dark` テーマを使い、変わると描き直します。視差効果を減らす設定では図のアニメーションを止めます。本文より広い図は、キーボードでフォーカスできる専用の領域の中でスクロールします。
 - 各ローダーは小さな別のスクリプト（`assets/js/modootoday-mermaid.js`、`assets/js/modootoday-math.js`）で、コアのスクリプトとは別にサイズ予算があります。
 
-### 数式の書き方
+## 数式の書き方
 
 ```` ```math ```` フェンスか、行を独占する `$$` ブロックを使います。どちらも標準の書き方で、github.com でも描画されます。`$$` ブロックには `auto_render_src` が必要で、ない場合はフェンスだけが描画されます。インラインの `$…$` は `inline: true` のときだけ描画します。そうしないと、ふつうの文の `$`（価格やシェル変数）が数式になってしまうためです。`inline: false` では、`modootoday-check` がページ内のインライン `$…$` に警告します。文中に書いた `$$…$$` は kramdown がインライン数式として出力し、`auto_render_src` があれば描画されます。
 
-### CSP とプライバシー
+## CSP とプライバシー
 
 CDN を使うと、コンテンツセキュリティポリシーと訪問者のプライバシーが変わります。
 
@@ -92,8 +96,7 @@ document.querySelectorAll("code.language-mermaid").forEach((code) => {
   box.textContent = code.textContent;
   code.closest("div.highlighter-rouge, pre").replaceWith(box);
 });
-const theme = document.documentElement.dataset.theme;
-const dark = theme === "dark" || (!theme && matchMedia("(prefers-color-scheme: dark)").matches);
+const dark = document.documentElement.dataset.theme === "dark" || (!document.documentElement.dataset.theme && matchMedia("(prefers-color-scheme: dark)").matches);
 mermaid.initialize({ startOnLoad: false, theme: dark ? "dark" : "default", securityLevel: "strict" });
 mermaid.run();
 ```
