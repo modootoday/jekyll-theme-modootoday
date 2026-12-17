@@ -28,6 +28,10 @@ Visual: studio, editorial and terminal starters: filter chips, tags, badges and 
 - Tab groups with the same group: key switch together on a page; modootoday.tabs_sync also pairs groups with the same tab names (page) and remembers the reader's choice on later pages (true). (adr:modootoday/20261217045130)
 - Opt-in image zoom (modootoday.zoom or zoom: in front matter) opens a photo alone in its paragraph or figure larger in a popover, with no script. (adr:modootoday/20261217045530)
 - Opt-in reading progress bar (modootoday.reading_progress) along the top of the window, drawn by CSS alone and hidden from screen readers. (adr:modootoday/20261217050041)
+- The search box and the search page form use the <search> element (browsers older than Chrome 118 and Safari 17 announce no search landmark for it); a site stylesheet that selects div.mt-search or [role=search] should select .mt-search instead. (adr:modootoday/20261217052434)
+- Front matter `summary:` prints an answer-first summary under the title of docs and posts and `sources:` a Sources section at the end, both also in the JSON-LD (`abstract`, `citation`), the Markdown twin and `llms-full.txt`, checked by `modootoday-check`. (adr:modootoday/20261217053059)
+- An `indexnow` layout writes the IndexNow key file from an empty `<key>.txt` stub, `modootoday-check` validates the key, and the Configuration guide gives a GitHub Actions job that pings IndexNow after deploy. (adr:modootoday/20261217053444)
+- An `accessibility` layout prints an accessibility statement (standard and level, conformance status, assessment, known limitations, feedback contacts, formal complaints) from front matter in the page language, checked by `modootoday-check`. (adr:modootoday/20261217054116)
 
 ### Changed
 
@@ -67,6 +71,7 @@ Visual: studio, editorial and terminal starters: filter chips, tags, badges and 
 - A page with `lang: all` now prints the site language in `<html lang>`, `og:locale`, hreflang and JSON-LD instead of "all".
 - Tag badges on posts and directory items escape the tag name, so a tag with `<` or `&` no longer breaks the page.
 - A page with `lang: all` that shares `ref:` with other pages no longer prints hreflang links for them or sends the language switcher to them.
+- Modootoday-check no longer reports a site's own layouts as missing when _config.yml sets layouts_dir.
 
 ## [1.12.0] - 2026-12-16
 

@@ -22,6 +22,17 @@ class NativeCheckTest < CheckerCase
     refute_match(/^(ok|raw|api)\.md:/, o)
   end
 
+  def test_layouts_dir_is_where_site_layouts_live
+    page("_config.yml", "layouts_dir: lay\ndefaults:\n  - {scope: {path: \"\"}, values: {layout: mydoc}}\n")
+    page("lay/mydoc.html", "---\nlayout: doc\n---\n{{ content }}\n")
+    page("_layouts/stray.html", "---\n---\n{{ content }}\n")
+    page("a.md", "---\nlayout: mydoc\n---\n# A\n")
+    page("b.md", "---\nlayout: stray\n---\n# B\n")
+    o, = check
+    refute_match(/layout mydoc does not exist/, o)
+    assert_match(/^b\.md: layout stray does not exist/, o)
+  end
+
   def test_collection_documents_without_a_layout
     page("_config.yml", "collections:\n  portfolio: {output: true}\n  notes: {output: true}\n  jobs: {output: true}\n  drafts: {output: false}\n" \
                         "defaults:\n  - {scope: {type: jobs}, values: {layout: job}}\n")

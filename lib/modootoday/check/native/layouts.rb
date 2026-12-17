@@ -15,13 +15,16 @@ module Modootoday
         module_function
 
         def call(ctx)
-          known = names(THEME) | names("#{ctx.src}/_layouts")
+          known = names(THEME) | names(site_dir(ctx))
           Array(ctx.site_cfg["defaults"]).each_with_index do |d, i|
             l = d.is_a?(Hash) && d["values"].is_a?(Hash) ? d["values"]["layout"] : nil
             report(ctx, "_config.yml: defaults[#{i}]", l, known)
           end
           Native.pages(ctx).each { |f, fm| report(ctx, ctx.rel(f), fm["layout"], known) }
         end
+
+        # The site's layouts folder: layouts_dir from _config.yml, relative to the source, else _layouts.
+        def site_dir(ctx) = File.expand_path((ctx.site_cfg["layouts_dir"] || "_layouts").to_s, ctx.src)
 
         # Jekyll's LayoutReader: every file under _layouts, named by its path without the last extension.
         def names(dir) = Dir.glob("**/*.*", base: dir).map { |f| f.split(".")[0..-2].join(".") }

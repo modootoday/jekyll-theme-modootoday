@@ -1,6 +1,7 @@
 # frozen_string_literal: true
 
 require_relative "../../stubs/source"
+require_relative "../native/layouts"
 
 module Modootoday
   module Check
@@ -54,8 +55,7 @@ module Modootoday
           return true if layout == "doc"
 
           seen << layout
-          dir = (ctx.site_cfg["layouts_dir"] || "_layouts").to_s
-          f = [File.expand_path("#{dir}/#{layout}.html", ctx.src), "#{THEME}/#{layout}.html"].find { |x| File.file?(x) }
+          f = ["#{Native::Layouts.site_dir(ctx)}/#{layout}.html", "#{THEME}/#{layout}.html"].find { |x| File.file?(x) }
           return nil unless f
 
           lf = (Markdown.fm(File.read(f)) rescue nil)
