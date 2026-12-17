@@ -1,6 +1,7 @@
 ---
 lang: ja
 permalink: /ja/components/kitchen-sink/
+translation_of: true
 source_rev: sha256:d0493fa8440b
 nav_order: 10
 title: キッチンシンク
@@ -64,9 +65,6 @@ sections:
 - WCAG 2.2 AA
 
 [主なアクション](#) [二番目](#) [三番目のリンク](#)
-
-> [!NOTE]
-> このページは[英語の原文](kitchen-sink.md)の翻訳です。内容が異なる場合は英語版が優先されます。
 
 ## テキストとインライン
 

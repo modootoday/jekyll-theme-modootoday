@@ -1,6 +1,7 @@
 ---
 lang: ko
 permalink: /ko/reference/rules/
+translation_of: true
 source_rev: sha256:141e47eea414
 nav_order: 15
 title: Markdown 규칙
@@ -9,7 +10,7 @@ description: 모든 페이지 본문이 따르는 md-components v1 규칙입니�
 # Markdown 규칙
 
 > [!NOTE]
-> 이 페이지는 [영어 원문](rules.md)의 번역입니다. 내용이 다르면 영어 문서가 우선합니다. 규칙 본문은 RULES.md에서 만들어지므로 영어 그대로 보여 줍니다.
+> 규칙 본문은 RULES.md에서 만들어지므로 영어 그대로 보여 줍니다.
 
 `modootoday-check`가 지키게 하는 Markdown 표준 `md-components v1`의 규칙입니다. 아래 본문은 저장소의 [RULES.md](https://github.com/modootoday/jekyll-theme-modootoday/blob/main/RULES.md)에서 만들어지며, 그 파일이 유일한 원본입니다. 이 페이지도 Jekyll로 빌드하므로 Liquid 여는 기호는 중괄호 뒤에 공백을 넣어 보여 줍니다. 짧게 보려면 [첫 페이지 쓰기](../guides/first-page.ko.md)를 읽으세요.
 

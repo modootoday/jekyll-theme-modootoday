@@ -1,15 +1,13 @@
 ---
 lang: ja
 permalink: /ja/guides/upgrade/
+translation_of: true
 source_rev: sha256:63c1791cf0ea
 nav_order: 30
 title: 移行とアップグレード
 description: 別の Jekyll テーマからサイトを移す方法、既存のプロジェクトにテーマを導入する方法、バージョン間でアップグレードするときに変える点を順に説明します。
 ---
 # 移行とアップグレード
-
-> [!NOTE]
-> このページは[英語の原文](upgrade.md)の翻訳です。内容が異なる場合は英語版が優先されます。
 
 ## 別のテーマから
 

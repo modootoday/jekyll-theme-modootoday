@@ -1,6 +1,7 @@
 ---
 lang: ja
 permalink: /ja/layouts/documents/
+translation_of: true
 source_rev: sha256:cd715f45df0e
 nav_order: 70
 title: 文書

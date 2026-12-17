@@ -1,6 +1,7 @@
 ---
 lang: ko
 permalink: /ko/layouts/blog-news/blog/
+translation_of: true
 source_rev: sha256:affe57e4e0bc
 nav_order: 1
 title: 블로그 데모

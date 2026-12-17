@@ -1,6 +1,7 @@
 ---
 lang: ko
 permalink: /ko/layouts/marketing/download/
+translation_of: true
 source_rev: sha256:b9cf9ed57d83
 nav_order: 3
 title: 다운로드 데모

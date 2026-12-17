@@ -1,6 +1,7 @@
 ---
 lang: ja
 permalink: /ja/layouts/docs-extra/
+translation_of: true
 source_rev: sha256:0b821b7ed354
 nav_order: 60
 title: ドキュメント拡張

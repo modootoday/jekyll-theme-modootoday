@@ -1,6 +1,7 @@
 ---
 lang: ko
 permalink: /ko/layouts/docs-extra/book/
+translation_of: true
 source_rev: sha256:8d8572cbe153
 nav_order: 7
 title: 책 데모

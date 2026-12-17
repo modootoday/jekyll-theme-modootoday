@@ -1,6 +1,7 @@
 ---
 lang: ko
 permalink: /ko/
+translation_of: true
 source_rev: sha256:cf7f8802f73a
 toc: false
 hero: {visual: showcase}
@@ -54,9 +55,6 @@ permalink: pretty
 3. [컴포넌트](components/index.ko.md)와 [키친싱크](components/kitchen-sink.ko.md)에서 고릅니다.
 4. [설정](guides/configuration.ko.md)을 조정하고, [프리셋](guides/customize.ko.md#프리셋) 다섯 가지 중 하나를 고르고, 토큰과 `_sass`로 [모양을 바꿉니다](guides/customize.ko.md).
 5. Markdown 버전과 `llms.txt`로 [에이전트가 읽게](guides/agents.ko.md) 합니다.
-
-> [!NOTE]
-> 이 페이지는 [영어 원문](index.md)의 번역입니다. 내용이 다르면 영어 문서가 우선합니다.
 
 ## 지금 시작
 

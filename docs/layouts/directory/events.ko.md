@@ -1,6 +1,7 @@
 ---
 lang: ko
 permalink: /ko/layouts/directory/events/
+translation_of: true
 source_rev: sha256:a653733f6cec
 nav_order: 4
 title: 행사 데모

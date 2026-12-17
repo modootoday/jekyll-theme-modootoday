@@ -1,15 +1,13 @@
 ---
 lang: ja
 permalink: /ja/recipes/figures/charts/
+translation_of: true
 source_rev: sha256:f4f8d8428aa4
 nav_order: 26
 title: グラフ
 description: Markdown の表をグラフの figure にしたり、データファイルをグラフとして表示したりします。表はすべての読者が受け取るテキストとして残ります。
 ---
 # グラフ
-
-> [!NOTE]
-> このページは[英語の原文](charts.md)の翻訳です。内容が異なる場合は英語版が優先されます。
 
 グラフは Markdown の表から始まります。テーマは表をグラフの figure（`figure.mt-chart`）に入れ、表はその中にグラフのテキストとして残ります。そのため、JavaScript を使わない読者、スクリーンリーダー、github.com、ページの Markdown 版、`llms-full.txt` のどれもが数値を受け取れます。サイトに Chart.js を置くと、テーマが表からグラフを描き、表はその下の「グラフのデータ」の開閉ボックスに畳まれます。Chart.js がなければ、読者には表が表示されます。
 

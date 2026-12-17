@@ -1,6 +1,7 @@
 ---
 lang: ko
 permalink: /ko/layouts/docs-extra/changelog/
+translation_of: true
 source_rev: sha256:37a9bc80191e
 nav_order: 2
 title: 변경 이력 데모

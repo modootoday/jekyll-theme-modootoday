@@ -1,6 +1,7 @@
 ---
 lang: ko
 permalink: /ko/components/kitchen-sink/
+translation_of: true
 source_rev: sha256:d0493fa8440b
 nav_order: 10
 title: 키친싱크
@@ -64,9 +65,6 @@ sections:
 - WCAG 2.2 AA
 
 [주요 동작](#) [보조](#) [세 번째 링크](#)
-
-> [!NOTE]
-> 이 페이지는 [영어 원문](kitchen-sink.md)의 번역입니다. 내용이 다르면 영어 문서가 우선합니다.
 
 ## 텍스트와 인라인
 

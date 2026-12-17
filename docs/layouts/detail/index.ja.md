@@ -1,6 +1,7 @@
 ---
 lang: ja
 permalink: /ja/layouts/detail/
+translation_of: true
 source_rev: sha256:51cd9e2b771b
 nav_order: 30
 title: 詳細ページ

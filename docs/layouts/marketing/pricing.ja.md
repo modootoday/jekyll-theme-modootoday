@@ -1,6 +1,7 @@
 ---
 lang: ja
 permalink: /ja/layouts/marketing/pricing/
+translation_of: true
 source_rev: sha256:76221d82e4a6
 nav_order: 2
 title: 料金のデモ

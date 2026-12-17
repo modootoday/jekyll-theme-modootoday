@@ -1,6 +1,7 @@
 ---
 lang: ja
 permalink: /ja/components/
+translation_of: true
 source_rev: sha256:9bb8d9ce0519
 nav_order: 0
 layout: examples
@@ -71,9 +72,6 @@ sections:
 コンポーネントはテキストとインラインからサイト共通要素まで用途ごとにまとめ、まとまりの中では英語のタイトルの A-Z 順に並べます。どの言語でも英語のページと順序は同じです。ボタンとカードは[ページセクション](#ページセクション)のまとまりにあります。
 
 [キッチンシンクを開く](kitchen-sink.ja.md) [設定](../guides/configuration.ja.md)
-
-> [!NOTE]
-> このページは[英語の原文](index.md)の翻訳です。内容が異なる場合は英語版が優先されます。
 
 ## テキストとインライン
 

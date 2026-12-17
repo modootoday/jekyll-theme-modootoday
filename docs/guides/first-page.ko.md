@@ -1,6 +1,7 @@
 ---
 lang: ko
 permalink: /ko/guides/first-page/
+translation_of: true
 source_rev: sha256:7b5c5644d682
 nav_order: 40
 nav_title: "첫 페이지"
@@ -15,9 +16,6 @@ sections:
 # 첫 페이지 쓰기
 
 페이지는 작은 front matter가 붙은 Markdown 파일입니다. 나머지는 테마가 합니다.
-
-> [!NOTE]
-> 이 페이지는 [영어 원문](first-page.md)의 번역입니다. 내용이 다르면 영어 문서가 우선합니다.
 
 ## Front matter
 

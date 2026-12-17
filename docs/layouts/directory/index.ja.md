@@ -1,6 +1,7 @@
 ---
 lang: ja
 permalink: /ja/layouts/directory/
+translation_of: true
 source_rev: sha256:72b1cac116a6
 nav_order: 20
 title: ディレクトリレイアウト

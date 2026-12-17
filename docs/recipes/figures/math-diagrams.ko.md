@@ -1,6 +1,7 @@
 ---
 lang: ko
 permalink: /ko/recipes/figures/math-diagrams/
+translation_of: true
 source_rev: sha256:05310d0c1a7a
 nav_order: 10
 title: 수식과 다이어그램
@@ -9,9 +10,6 @@ diagrams:
   - {name: recipes/flow-ko, alt: "Markdown 페이지가 Jekyll 빌드를 거쳐 HTML 페이지가 되고, modootoday-check가 이를 검사합니다", caption: "빌드 흐름.", width: 840, height: 63, min_width: 40}
 ---
 # 수식과 다이어그램
-
-> [!NOTE]
-> 이 페이지는 [영어 원문](math-diagrams.md)의 번역입니다. 내용이 다르면 영어 문서가 우선합니다.
 
 ```` ```math ````나 ```` ```mermaid ```` 펜스는 렌더러를 켜기 전까지 코드 블록으로 보이고, github.com에서는 GitHub가 렌더링합니다. 사이트에 보여 주는 방법은 세 가지입니다.
 

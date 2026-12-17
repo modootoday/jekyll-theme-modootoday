@@ -1,6 +1,7 @@
 ---
 lang: ja
 permalink: /ja/layouts/directory/team/
+translation_of: true
 source_rev: sha256:810e3c9adc27
 nav_order: 2
 title: チームのデモ

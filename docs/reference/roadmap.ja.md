@@ -1,15 +1,13 @@
 ---
 lang: ja
 permalink: /ja/reference/roadmap/
+translation_of: true
 source_rev: sha256:c5d18ec69d25
 nav_order: 50
 title: ロードマップ
 description: テーマがいまサポートしている機能、動作する環境とバージョン、次に計画している作業のテーマをまとめます。進み具合はリポジトリの Issue で追えます。
 ---
 # ロードマップ
-
-> [!NOTE]
-> このページは[英語の原文](roadmap.md)の翻訳です。内容が異なる場合は英語版が優先されます。
 
 ## いまサポートしているもの
 

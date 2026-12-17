@@ -1,6 +1,7 @@
 ---
 lang: ja
 permalink: /ja/layouts/blog-news/article/
+translation_of: true
 source_rev: sha256:301b029b0a91
 nav_order: 4
 title: ニュース記事デモ

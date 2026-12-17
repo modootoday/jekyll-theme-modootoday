@@ -111,6 +111,22 @@ class DocsChecksTest < Minitest::Test
     end
   end
 
+  def test_a_translation_takes_its_note_from_the_layout
+    require_relative "../system/docs/rules/translations"
+    Dir.mktmpdir do |root|
+      FileUtils.mkdir_p(["#{root}/guides", "#{root}/_data"])
+      File.write("#{root}/_config.yml", "modootoday: {languages: [en, ko], full_languages: [ko]}\n")
+      File.write("#{root}/_data/sections.yml", "- {id: guides, title: {en: Guides}}\n")
+      File.write("#{root}/guides/a.md", "---\ntitle: A\n---\n# A\n")
+      File.write("#{root}/guides/a.ko.md", "---\nlang: ko\ntitle: A\n---\n# A\n\n> [!NOTE]\n> 이 페이지는 [영어 원문](a.md)의 번역입니다.\n")
+      found = DocsRules::Translations.call(DocsRules::Pages.new(root))
+      assert_equal 1, found["Translations: no hand-written note"].size
+      assert_equal 1, found["Translations: translation_of on doc pages"].size
+      File.write("#{root}/guides/a.ko.md", "---\nlang: ko\ntranslation_of: true\ntitle: A\n---\n# A\n")
+      assert_empty DocsRules::Translations.call(DocsRules::Pages.new(root)).values.flatten
+    end
+  end
+
   # Jekyll renders docs pages with Liquid, but their Markdown twins and llms-full.txt carry the source as written, so a
   # "{{" or "{%" in a page (a GitHub Actions ${{ }} expression, say) makes the two differ and the twins check fail.
   def test_docs_pages_hold_no_liquid_delimiters

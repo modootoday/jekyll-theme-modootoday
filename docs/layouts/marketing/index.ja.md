@@ -1,6 +1,7 @@
 ---
 lang: ja
 permalink: /ja/layouts/marketing/
+translation_of: true
 source_rev: sha256:ac43affce2b2
 nav_order: 40
 title: マーケティングページ
