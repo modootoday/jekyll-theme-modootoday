@@ -1,7 +1,7 @@
 ---
 lang: ko
 permalink: /ko/layouts/blog-news/
-source_rev: sha256:fa9eb77f934d
+source_rev: sha256:747ff24586cf
 nav_order: 50
 title: 블로그와 뉴스
 description: 블로그 목록, 뉴스 첫 화면, 글의 작성자 정보, 작성자 페이지, 언어별 Atom 피드를 만드는 레이아웃과 각 레이아웃의 front matter를 설명합니다.
@@ -63,7 +63,7 @@ last_modified_at: 2026-10-30
 
 ## 뉴스
 
-`layout: news`에 `news_sections: [releases, guides]`를 넣으면 첫 화면이 됩니다. 기사는 `layout: news-article`을 쓰고 `deck:`, `breaking: true`, `live: true`, `correction:`, `sources:`, `credits:`를 넣을 수 있습니다. [예시 첫 화면](../../news/index.ko.md)을 보세요.
+`layout: news`에 `news_sections: [releases, guides]`를 넣으면 첫 화면이 됩니다. 분류 섹션은 그 위에 이미 나온 기사를 빼고 최대 네 개를 보여 주며, 남은 기사가 없으면 섹션을 생략합니다. 그래서 기사가 적은 뉴스룸에서도 기사는 한 번만 나옵니다. 기사는 `layout: news-article`을 쓰고 `deck:`, `breaking: true`, `live: true`, `correction:`, `sources:`, `credits:`를 넣을 수 있습니다. [예시 첫 화면](../../news/index.ko.md)을 보세요.
 
 ## 작성자와 피드
 

@@ -1,6 +1,7 @@
 {%- comment -%}News front page: lead story, secondary grid, latest list, then one section per category.
   lead / secondary / latest: counts (defaults 1 / 4 / 6). sections: category names (default modootoday.news.sections, else none).
-  A post with featured: true leads; otherwise the newest does. posts: override the selection (default: this language's posts).{%- endcomment -%}
+  A post with featured: true leads; otherwise the newest does. posts: override the selection (default: this language's posts).
+  A section shows only stories not already on the page above it (top, latest, earlier sections); with none left it is skipped.{%- endcomment -%}
 {%- assign _fp = include.posts -%}{%- unless _fp -%}{%- include modootoday/blog/select.html -%}{%- assign _fp = mt_posts -%}{%- endunless -%}
 {%- assign _fs = include.secondary | default: 4 -%}{%- assign _fl = include.latest | default: 6 -%}
 {%- assign _flead = _fp | where: "featured", true | first | default: _fp.first -%}
@@ -16,13 +17,18 @@
 {% include modootoday/blog/list.html posts=_frest offset=_fo limit=_fl variant="list" heading="h3" excerpt=false %}
 </section>
 {%- endif -%}
+{%- assign _fseen = "|" | append: _flead.url | append: "|" -%}{%- assign _fn = _fs | plus: _fl -%}
+{%- for _fq in _frest limit: _fn -%}{%- assign _fseen = _fseen | append: _fq.url | append: "|" -%}{%- endfor -%}
 {%- assign _fsec = include.sections | default: site.modootoday.news.sections -%}
 {%- for _fc in _fsec -%}
 {%- include modootoday/blog/select.html category=_fc -%}
-{%- if mt_posts.size > 0 %}
+{%- assign _fnew = "" | split: "" -%}
+{%- for _fq in mt_posts -%}{%- assign _fk = "|" | append: _fq.url | append: "|" -%}{%- unless _fseen contains _fk -%}{%- assign _fnew = _fnew | push: _fq -%}{%- endunless -%}{%- endfor -%}
+{%- if _fnew.size > 0 %}
+{%- for _fq in _fnew limit: 4 -%}{%- assign _fseen = _fseen | append: _fq.url | append: "|" -%}{%- endfor -%}
 {%- assign _cid = _fc | slugify | prepend: "mt-news-" -%}
 <section class="mt-news-section" data-part="section" data-category="{{ _fc | slugify }}" aria-labelledby="{{ _cid }}"><h2 id="{{ _cid }}">{{ _fc }}</h2>
-{% include modootoday/blog/list.html posts=mt_posts limit=4 variant="grid" heading="h3" excerpt=false %}
+{% include modootoday/blog/list.html posts=_fnew limit=4 variant="grid" heading="h3" excerpt=false %}
 {%- if mt_posts.size > 4 and site.modootoday.archive.categories %}<p class="mt-news-more"><a href="{{ site.modootoday.archive.categories | relative_url }}#categories-{{ _fc | slugify }}">{{ mt_t_blog_more | replace: "[section]", _fc }}</a></p>{% endif %}
 </section>
 {%- endif -%}
