@@ -22,7 +22,7 @@ npm run qa
 script/hooks/pre-push
 ```
 
-`rake fix` runs every generator; never edit generated output. `script/hooks/pre-push` is the fast check before a push.
+`rake fix` runs every generator; never edit generated output. The docs `last_modified_at` stamps read the commits: run it after committing, then amend. `script/hooks/pre-push` is the fast check before a push.
 
 ## Rules
 

@@ -44,6 +44,7 @@ done
 # The checker runs outside any bundle in the starters' CI, so its libraries may require only what ships with Ruby.
 check "stdlib requires" ruby test/checker/stdlib_requires_test.rb
 check "i18n catalogs" ruby script/i18n-build --check
+check "docs stamps" ruby exe/modootoday-stubs docs --last-modified --check
 # Word splitting is intended: ranges holds git rev-list arguments.
 # shellcheck disable=SC2086
 check "commit messages" ruby script/commit-check $ranges
