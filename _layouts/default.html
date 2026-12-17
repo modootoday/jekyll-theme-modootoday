@@ -55,8 +55,10 @@ the header, so the header has its width in the first frame even when the HTML st
 {% include modootoday/directory/self.html %}<main id="mt-main" tabindex="-1" class="mt-main{% if page.full_width %} mt-main-full{% endif %}{% if mt_self_detail %} mt-detail{% elsif layout.mt_main %} {{ layout.mt_main }}{% endif %}">
 {% include modootoday/links/content.html html=content %}
 {%- if _chrome %}
+{%- unless content contains '<div class="mt-doc-main"' %}
 {%- include modootoday/page-meta.html %}
 {%- include modootoday/doc/pagination.html %}
+{%- endunless %}
 {%- if mt_components contains "banner" and site.modootoday.back_to_top %}
 <p><a class="mt-back-to-top" href="#top">{{ mt_t_nav_back_to_top }}</a></p>
 {%- endif %}

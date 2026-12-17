@@ -2,7 +2,7 @@
 # Chrome rules from the post-1.12 audit (L27, L28, L31, L32, L34, L35, L37, L38, L41): the language button shows the
 # current language code, the header search shows a "/" hint and centres its icon physically, blog-type pages (blog,
 # author, archive) share a breadcrumb and no doc sidebar, a mobile sidebar outside the nav groups is named by its
-# section, and the split, spacing, sidebar and news rules.
+# section, the page meta closes the text column, and the split, spacing, sidebar and news rules.
 require "minitest/autorun"
 require_relative "../../support/layout_site"
 
@@ -20,11 +20,11 @@ class ChromeRulesTest < Minitest::Test
     self.class.instance_variable_get(:@site) || begin
       d = Dir.mktmpdir
       Minitest.after_run { FileUtils.rm_rf(d) }
-      self.class.instance_variable_set(:@site, build_site(d, PAGES)[1])
+      self.class.instance_variable_set(:@site, build_site(d, PAGES, config: "modootoday: {sidebar: true, edit_url: 'https://example.org/edit/'}")[1])
     end
   end
 
-  def css(path) = File.read("#{site}/assets/css/#{path}").gsub(/\s+/, "")
+  def css(path) = File.read("#{site}/assets/css/#{path}").gsub(/\s+/, "").gsub(";}", "}")
 
   def test_language_button_shows_the_code_inside_its_name
     h = html(site, "extra/deep.md")
@@ -50,7 +50,15 @@ class ChromeRulesTest < Minitest::Test
   end
 
   def test_mobile_sidebar_outside_the_groups_is_named_by_its_section
-    assert_match(%r{<details class="mt-sidebar-mobile"><summary>Extras</summary>}, html(site, "extra/deep.md"))
+    assert_equal "Extras", html(site, "extra/deep.md")[%r{<details class="mt-sidebar-mobile"><summary>([^<]*)</summary>}, 1]
+  end
+
+  # A short page beside a tall sidebar: the meta row and pager end the text column instead of the doc grid's row.
+  def test_page_meta_closes_the_text_column
+    h = html(site, "extra/deep.md")
+    assert_match(%r{</article>\s*<p class="mt-page-meta">}, h)
+    assert_equal 1, h.scan('class="mt-page-meta"').size
+    assert_includes css("modootoday.css"), ".mt-doc-main>:is(.mt-page-meta,.mt-page-feedback,.mt-pagination){max-width:var(--mt-measure)}"
   end
 
   def test_split_spacing_sidebar_and_news_rules
