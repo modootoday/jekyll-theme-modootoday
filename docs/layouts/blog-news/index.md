@@ -2,7 +2,7 @@
 nav_order: 50
 title: Blog and news
 description: Blog indexes, news front pages, article bylines, author pages and Atom feeds.
-last_modified_at: 2026-12-17T01:34:27+00:00
+last_modified_at: 2026-12-17T14:16:03+00:00
 ---
 # Blog and news
 

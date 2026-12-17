@@ -17,7 +17,7 @@ limitations:
   - {content: 図, reason: "短い代替テキストの付いた画像なので、細部が伝わらないことがあります", alternative: "各ページの Markdown 版に図の元のテキストがあります", plan: "複雑な図にはより長い説明を付ける予定です"}
   - {content: 埋め込み動画, reason: "プレーヤーと字幕は別のサイトが提供しています", alternative: "各埋め込みに元のページへのリンクがあります"}
 contact: {url: "https://github.com/modootoday/jekyll-theme-modootoday/issues"}
-last_modified_at: 2026-12-17T05:42:25+00:00
+last_modified_at: 2026-12-17T15:58:01+00:00
 ---
 このページは、このドキュメントサイトの方針であり、`accessibility` レイアウトのデモです。front matter は[文書](index.ja.md)にまとめています。
 

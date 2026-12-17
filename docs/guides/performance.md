@@ -2,7 +2,7 @@
 nav_order: 75
 title: Performance
 description: What each page loads, versioned asset URLs for long CDN caching, and the size budgets CI keeps.
-last_modified_at: 2026-12-17T09:24:20+00:00
+last_modified_at: 2026-12-17T12:27:36+00:00
 ---
 # Performance
 

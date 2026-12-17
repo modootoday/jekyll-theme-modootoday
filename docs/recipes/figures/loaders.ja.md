@@ -6,7 +6,7 @@ source_rev: sha256:b1f752e69061
 nav_order: 20
 title: 図と数式のローダー
 description: 組み込みのローダーや独自のローダーで Mermaid の図と KaTeX の数式をブラウザーで描画する方法と、それぞれが CSP とプライバシーに求めることを説明します。
-last_modified_at: 2026-12-17T12:31:26+00:00
+last_modified_at: 2026-12-17T19:33:56+00:00
 ---
 # 図と数式のローダー
 

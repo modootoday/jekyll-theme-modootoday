@@ -2,7 +2,7 @@
 nav_order: 60
 title: Docs extras
 description: Reference, changelog, roadmap, glossary, hub, course and book pages with one shared optional stylesheet.
-last_modified_at: 2026-12-17T12:31:26+00:00
+last_modified_at: 2026-12-17T15:55:23+00:00
 ---
 # Docs extras
 
