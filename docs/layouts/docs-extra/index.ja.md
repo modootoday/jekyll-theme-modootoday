@@ -2,7 +2,7 @@
 lang: ja
 permalink: /ja/layouts/docs-extra/
 translation_of: true
-source_rev: sha256:0b821b7ed354
+source_rev: sha256:03c0c9e287e5
 nav_order: 60
 title: ドキュメント拡張
 description: リファレンス、変更履歴、ロードマップ、用語集、ハブ、コース、書籍のページを共通の任意スタイルシート 1 つで作るレイアウトと、それぞれの front matter を説明します。
@@ -25,6 +25,8 @@ description: リファレンス、変更履歴、ロードマップ、用語集�
 ## 変更履歴
 
 各リリースの変更を 5つの分類見出しの下に決まった順で示し、見出しはページの言語で表示されます。項目は Markdown です。`modootoday-check` はそれ以外のキーを報告するので、`fix:` のような打ち間違いが黙って消えることはありません。
+
+kramdown は項目を本文と同じように描画するので、そのまま書いた `--` は en ダッシュに、`---` は em ダッシュになります(GitHub はどちらもそのままです)。項目に `--json` と書いたフラグは「–json」と表示されます。フラグやオプションは `` `--json` `` のようにコードで書いてください。`reference` と `glossary` レイアウトの Markdown のフィールドも同じです。GitHub との違いは [Markdown ルール](../../reference/rules.ja.md)にあります。
 
 フィード: 変更履歴は、プラグインなしで、リリースごとに一つの項目がある Atom フィードにもできます。front matter だけの二つ目のファイル `changelog.xml` を作って `feed_source:` に変更履歴のページを書くと、変更履歴のページの `feed:` がそのフィードを head とタイトルの下の購読リンクでリンクします。`releases_feed: true` は、サイトのリポジトリーの GitHub のリリースのフィード(`site.github` から読みます)を二つ目のリンクとして加えます。`site.github` が使えない環境では、その URL を直接書いてください。
 
