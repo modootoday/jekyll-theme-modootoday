@@ -83,12 +83,14 @@ module DocsIndex
     def full = Array(YAML.safe_load(File.read("#{@t.root}/_config.yml")).dig("modootoday", "full_languages"))
 
     MOVED = { "ko" => "%s 스타터의 데모로 옮겼습니다.", "ja" => "%s スターターのデモに移りました。" }.freeze
-    # Stub titles per language, keyed by the moved page; a page without one keeps the English title.
+    # Stub titles per language, keyed by the moved page (Row#key); a page without one keeps the English title.
     TITLES = YAML.safe_load(<<~YAML).freeze
-      ko: {csp: 엄격한 CSP에서 보는 핵심 컴포넌트, filter: 목록과 표 필터, code-github: "GitHub 코드 색(code_theme: github)",
-        error: 오류, home: 홈, minimal: 미니멀, redirect: 리디렉션, search: 검색, wide: 와이드}
-      ja: {csp: 厳格な CSP の下のコアコンポーネント, filter: 一覧と表のフィルター, code-github: "GitHub のコードの色（code_theme: github）",
-        error: エラー, home: ホーム, minimal: ミニマル, redirect: リダイレクト, search: 検索, wide: ワイド}
+      ko: {layouts/demo/csp: 엄격한 CSP에서 보는 핵심 컴포넌트, layouts/demo/filter: 목록과 표 필터,
+        layouts/demo/code-github: "GitHub 코드 색(code_theme: github)", layouts/demo/error: 오류, layouts/demo/home: 홈,
+        layouts/demo/minimal: 미니멀, layouts/demo/redirect: 리디렉션, layouts/demo/search: 검색, layouts/demo/wide: 와이드}
+      ja: {layouts/demo/csp: 厳格な CSP の下のコアコンポーネント, layouts/demo/filter: 一覧と表のフィルター,
+        layouts/demo/code-github: "GitHub のコードの色（code_theme: github）", layouts/demo/error: エラー, layouts/demo/home: ホーム,
+        layouts/demo/minimal: ミニマル, layouts/demo/redirect: リダイレクト, layouts/demo/search: 検索, layouts/demo/wide: ワイド}
     YAML
 
     def stub(row, lang, source = nil)
@@ -101,7 +103,7 @@ module DocsIndex
 
     # The map's "Shows" cell without code marks, first letter up, quoted when YAML would read it otherwise.
     def title(row, lang = nil)
-      t = TITLES.dig(lang, File.basename(row.source, ".md")) || row.shows.delete("`").sub(/\A./, &:upcase)
+      t = TITLES.dig(lang, row.key) || row.shows.delete("`").sub(/\A./, &:upcase)
       t.match?(/[:#\[\]{},&*?|<>=!%@'"]/) ? t.inspect : t
     end
 
