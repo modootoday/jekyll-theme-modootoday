@@ -1,12 +1,15 @@
 ---
 layout: default
 ---
-{%- comment -%}mt author page: front matter author: <id> (from _data/authors.yml: name, bio, avatar, url), then that author's posts.{%- endcomment -%}
+{%- comment -%}mt author page: front matter author: <id> (from _data/authors.yml: name, bio, avatar, url), then that author's posts.
+Blog chrome, as on blog and archive pages: a breadcrumb, no doc sidebar and no table of contents.{%- endcomment -%}
 {%- assign _lang = page.lang | default: site.lang | default: "en" -%}{%- if _lang == "all" -%}{%- assign _lang = site.lang | default: "en" -%}{%- endif -%}
 {%- include modootoday/i18n.html lang=_lang -%}
 {%- include modootoday/blog/config.html -%}
+{%- include modootoday/config.html -%}
 {%- assign _au = site.data.authors[page.author] -%}
 <div class="mt-blog mt-author">
+{%- include modootoday/breadcrumb.html -%}
 <header class="mt-author-card" data-part="author">
 {%- if _au.avatar %}<img class="mt-avatar" src="{{ _au.avatar | relative_url }}" alt="" width="72" height="72">{% endif %}
 <div><h1>{{ _au.name | default: page.title | default: page.author }}</h1>

@@ -1,6 +1,6 @@
 {%- comment -%}Doc sidebar from the nav (needs modootoday/config.html; shown when mt_sidebar). Top-level items, then each
 group as a <details> (open when it holds the current page; 3 levels: group > page > sub-page). From 64rem a sticky column (aside.mt-doc-nav); below it a collapsed <details class="mt-sidebar-mobile">
-whose summary is the current group (or the label). include part=aside | mobile. Label: i18n key sidebar.label.{%- endcomment -%}
+whose summary is the current group, else the page's breadcrumb section (its first parent page), else its title. include part=aside | mobile. Label: i18n key sidebar.label.{%- endcomment -%}
 {%- if mt_sidebar -%}
 {%- assign _lang = page.lang | default: site.lang | default: "en" -%}{%- if _lang == "all" -%}{%- assign _lang = site.lang | default: "en" -%}{%- endif -%}
 {%- include modootoday/i18n.html lang=_lang -%}{%- assign _sb_label = mt_t_sidebar_label -%}
@@ -23,6 +23,7 @@ whose summary is the current group (or the label). include part=aside | mobile. 
 {%- if include.part == "aside" %}
 <aside class="mt-doc-nav" role="none"><nav class="mt-sidebar" aria-label="{{ _sb_label }}">{{ _sb_list }}</nav></aside>
 {%- else %}
+{%- unless _sb_cur -%}{%- include modootoday/lookup/crumbs.html lang=_lang -%}{%- assign _sb_sec = mt_crumb_pages | where_exp: "p", "p.url != mt_crumb_home" | first -%}{%- assign _sb_cur = _sb_sec.title | default: page.title -%}{%- endunless %}
 <details class="mt-sidebar-mobile"><summary>{{ _sb_cur | default: _sb_label }}</summary><nav class="mt-sidebar" aria-label="{{ _sb_label }}">{{ _sb_list }}</nav></details>
 {%- endif -%}
 {%- endif -%}
