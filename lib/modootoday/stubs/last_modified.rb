@@ -1,6 +1,7 @@
 # frozen_string_literal: true
 
 require "open3"
+require "time"
 
 module Modootoday
   module Stubs
@@ -9,6 +10,9 @@ module Modootoday
     # GitHub Pages runs no git, so the date is committed data the theme reads (adr:modootoday/20261217005305).
     class LastModified
       LINE = /^last_modified_at:[^\n]*\n/
+
+      # git prints a UTC author date as Z or +00:00 by version; the stamp always names the offset (+00:00 for UTC).
+      def self.iso(date) = Time.iso8601(date).strftime("%Y-%m-%dT%H:%M:%S%:z")
 
       def initialize(source)
         @s = source
@@ -84,7 +88,7 @@ module Modootoday
           date, *lines = chunk.lines
           body = lines.drop_while { |l| !l.start_with?("@@") }
           edits = body.select { |l| l.start_with?("+", "-") }
-          return date.strip if edits.any? { |l| !l[1..].match?(/\Alast_modified_at:/) }
+          return self.class.iso(date.strip) if edits.any? { |l| !l[1..].match?(/\Alast_modified_at:/) }
         end
         nil
       end

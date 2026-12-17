@@ -1,6 +1,7 @@
 # frozen_string_literal: true
 # modootoday-stubs --last-modified: last_modified_at from the newest commit that changed a file other than in that line.
 require_relative "stubs_case"
+require_relative "../../lib/modootoday/stubs"
 
 class LastModifiedTest < StubsCase
   def git(*args, date: "2026-01-02T03:04:05+09:00")
@@ -106,5 +107,13 @@ class LastModifiedTest < StubsCase
     commit "2026-03-01T00:00:00+00:00"
     stubs("--last-modified", "--write")
     assert_includes read("renamed.md"), "last_modified_at: 2026-01-02T03:04:05+09:00\n"
+  end
+
+  # git 2.4x prints a UTC author date as Z, older git as +00:00; the stamp is the same either way and keeps an offset.
+  def test_the_stamp_names_its_offset_whatever_git_prints
+    iso = Modootoday::Stubs::LastModified.method(:iso)
+    assert_equal "2026-02-01T00:00:00+00:00", iso.("2026-02-01T00:00:00Z")
+    assert_equal "2026-02-01T00:00:00+00:00", iso.("2026-02-01T00:00:00+00:00")
+    assert_equal "2026-01-02T03:04:05+09:00", iso.("2026-01-02T03:04:05+09:00")
   end
 end
