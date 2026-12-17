@@ -15,7 +15,7 @@
 {%- if _p == "integrations" %}{% assign _meta = _it.category %}{% endif %}
 {%- if _meta and _meta != "" %}<p class="mt-dir-meta">{{ _meta }}</p>{% endif %}
 {%- if _itext %}<p class="mt-dir-text">{{ _itext }}</p>{% endif %}
-{%- if _it.tags and _p != "sponsors" %}<p class="mt-dir-tags">{% for t in _it.tags %}<span>{{ t }}</span>{% endfor %}</p>{% endif %}
+{%- if _it.tags and _p != "sponsors" %}<p class="mt-dir-tags">{% for t in _it.tags %}<span>{{ t | escape }}</span>{% endfor %}</p>{% endif %}
 {%- if _p == "events" and _it.date %}{% include modootoday/directory/ics.html title=_name start=_it.date end=_it.end location=_it.location url=_it.url %}{% endif %}
 </div>
 </li>

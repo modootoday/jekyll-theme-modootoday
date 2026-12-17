@@ -34,7 +34,7 @@ class V04Test < Minitest::Test
         Started.
       MD
       File.write(File.join(src, "search.json"), "---\nlayout: null\n---\n{% include modootoday/search.json %}\n")
-      File.write(File.join(src, "_posts/2026-10-01-hello.md"), "---\ntitle: Hello\nauthor: Kim\ntags: [news]\n---\n# Hello\n\nBody text.\n")
+      File.write(File.join(src, "_posts/2026-10-01-hello.md"), "---\ntitle: Hello\nauthor: Kim\ntags: [news, \"a<b>\"]\n---\n# Hello\n\nBody text.\n")
       cfg = Jekyll.configuration("source" => src, "destination" => File.join(dir, "_site"), "quiet" => true)
       Jekyll.logger.log_level = :error
       Dir.chdir(src) { Jekyll::Site.new(cfg).process }
@@ -70,6 +70,7 @@ class V04Test < Minitest::Test
     assert_match(%r{<time datetime="2026-10-01T[^"]+">2026-10-01</time>}, h)
     assert_includes h, %(<span class="mt-post-author">Kim</span>)
     assert_match(%r{<p class="mt-post-meta" data-part="terms"><span class="mt-badge mt-badge-tag"[^>]*>news</span>}, h)
+    assert_includes h, '<span class="mt-badge mt-badge-tag" data-variant="tag">a&lt;b&gt;</span>'
     assert_includes h, '<article class="mt-doc">'
   end
 
