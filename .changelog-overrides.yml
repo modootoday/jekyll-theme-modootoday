@@ -31,8 +31,8 @@
 
 - subject: "feat(i18n): translation_of prints the translation note under the h1"
   date: "2026-12-17T02:49:17+00:00"
-  why: "Folds in 'fix(i18n): put the translation note after a hero, not inside it', 'fix(doc): escape the sidebar section name, and place the note on pages without an h1' and 'fix(i18n): the translation note follows any hero and prints in every layout', which placed the note before release."
-  line: "Front matter `translation_of: true` prints a translation note that links the page's original in the default language (the page with the same `ref:`, else the same address without the language prefix); every layout prints it once, under the title, after the hero when the title is in one, or first on a page without an h1. The text is `translation.note` in every catalog."
+  why: "Folds in 'fix(i18n): put the translation note after a hero, not inside it', 'fix(doc): escape the sidebar section name, and place the note on pages without an h1' and 'fix(i18n): the translation note follows any hero and prints in every layout', which placed the note before release, and 'fix(twins): a translated page's Markdown twin keeps its translation note'."
+  line: "Front matter `translation_of: true` prints a translation note that links the page's original in the default language (the page with the same `ref:`, else the same address without the language prefix); every layout prints it once, under the title, after the hero when the title is in one, or first on a page without an h1, and the page's Markdown twin and `llms-full.txt` section carry it as a note alert. The text is `translation.note` in every catalog."
   refs: [adr:modootoday/20261217024902, adr:modootoday/20261217133252]
 
 - subject: "fix(detail): a job's salary groups its digits in threes"
@@ -136,3 +136,23 @@
   date: "2026-12-17T14:53:19+00:00"
   why: "composedPath reaches into open shadow roots only; a field in a closed one is still seen as its host."
   line: "The / search shortcut no longer fires while typing in a field inside a web component's open shadow root, during IME composition, or when another script handled the key."
+
+- subject: "feat(stubs): --last-modified stamps last_modified_at from git"
+  date: "2026-12-17T00:53:44+00:00"
+  why: "Folds in the redirect, front matter and one-log fixes to --last-modified made before release."
+  line: "`modootoday-stubs --last-modified` writes `last_modified_at:` from git into pages, posts and collection documents (preview, `--write`, `--check`), reading front matter as Jekyll does and leaving redirects alone, and the page node's JSON-LD `dateModified` reads it, alongside the visible date, the article dates and the sitemap `lastmod`."
+
+- subject: "fix(stubs): --last-modified leaves redirect pages alone"
+  date: "2026-12-17T13:25:19+00:00"
+  why: "Fixes 'feat(stubs): --last-modified stamps last_modified_at from git', added in this release; folded into its line."
+  line: "none"
+
+- subject: "fix(stubs): --last-modified reads front matter as Jekyll does"
+  date: "2026-12-17T15:54:32+00:00"
+  why: "Fixes 'feat(stubs): --last-modified stamps last_modified_at from git', added in this release; folded into its line."
+  line: "none"
+
+- subject: "perf(stubs): --last-modified reads the dates from one git log"
+  date: "2026-12-17T16:01:28+00:00"
+  why: "Speeds up 'feat(stubs): --last-modified stamps last_modified_at from git', added in this release; no change a reader of the release sees."
+  line: "none"
