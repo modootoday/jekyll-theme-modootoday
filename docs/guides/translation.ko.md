@@ -1,7 +1,7 @@
 ---
 lang: ko
 permalink: /ko/guides/translation/
-source_rev: sha256:de0f43eeda6d
+source_rev: sha256:ff5f08ac5474
 nav_order: 90
 title: 번역 규칙
 description: 한국어와 일본어 문서, 인터페이스 문구를 번역할 때 지키는 정본 스타일 규칙, 문체, 용어집, 그리고 그 규칙을 검사하는 도구를 정리합니다.
@@ -98,6 +98,6 @@ ASCII 숫자와 언어별 자릿수 구분(1,000)을 씁니다. 본문 날짜는
 - [Mozilla Korean style guide](https://mozilla-l10n.github.io/styleguides/ko/)
 - [JTF 日本語標準スタイルガイド](https://www.jtf.jp/tips/styleguide)
 - [Toss technical writing guide](https://technical-writing.dev/)
-- [국립국어원 한국어 어문 규범](https://kornorms.korean.go.kr/)
+- [국립국어원 한국어 어문 규범](https://korean.go.kr/kornorms/main/main.do)
 - [Google developer documentation style guide](https://developers.google.com/style)
 - [W3C Internationalization](https://www.w3.org/International/)
