@@ -36,7 +36,7 @@ module DocsIndex
       @releases ||= entries.map do |version, text|
         sections = text.split(/^### /).drop(1).map do |s|
           name, body = s.split("\n", 2)
-          items = body.to_s.scan(/^- (.+?)(?=^- |^\S|\z)/m).flatten.map { |i| lead(i) }
+          items = items(body)
           { "name" => name.strip, "count" => items.size, "items" => items }
         end
         { "version" => version, "date" => text[/\A## \[[^\]]+\] - (\S+)/, 1], "url" => links[version], "sections" => sections }
@@ -52,6 +52,9 @@ module DocsIndex
       body = changelog[/\A.*?(?=^\[[^\]]+\]: https?:)/m] || changelog
       body.split(/^(?=## \[)/).drop(1).map { |e| [e[/\A## \[([^\]]+)\]/, 1], e] }.reject { |v, _| v == "Unreleased" }
     end
+
+    # The leads of a section's items; an empty or whitespace-only item has no words to lead with, so it is dropped.
+    def items(body) = body.to_s.scan(/^- (.+?)(?=^- |^\S|\z)/m).flatten.reject { |i| i.strip.empty? }.map { |i| lead(i) }
 
     # The item's opening words, links and bold as their text (Lead cuts them).
     def lead(item)

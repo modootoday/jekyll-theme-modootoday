@@ -23,6 +23,8 @@ Visual: studio, editorial and terminal starters: filter chips, tags, badges and 
 - The course layout links its first lesson (or start: {label, url}) as a start action above the body. (adr:modootoday/20261217012932)
 - Record pages take a call to action (cta: or source:) and fact links (<field>_url) from their record, detail pages show the breadcrumb, and facet chips start with an All chip. (adr:modootoday/20261217012934)
 - News front page sections leave out stories already shown above them, and a section with none left is skipped. (adr:modootoday/20261217012937)
+- A post category shows its label in the page's language from `_data/categories.yml` (`guides: {ko: 가이드}`) in card kickers, the post footer and the category archive; links keep the category name. (adr:modootoday/20261217024610)
+- Front matter `translation_of: true` prints a translated note under a page's title that links its original in the default language (the page with the same `ref:`, else the same address without the language prefix); the text is `translation.note` in every catalog. (adr:modootoday/20261217024902)
 
 ### Changed
 
@@ -56,6 +58,11 @@ Visual: studio, editorial and terminal starters: filter chips, tags, badges and 
 - Inline code in running text wraps as text again, keeping its padding on each line and the opening parenthesis before it.
 - Studio and editorial text-link primary actions sit on the same baseline as the bordered action beside them.
 - Post card titles in a grid row line up when one card's meta wraps, a trailing callout no longer widens the gap under a hero, post tags sit apart from the byline and contacts align with the contact form.
+- Hero titles break long words with a hyphen in the page's language, and below 30rem each hero action gets its own row on the start edge.
+- Below 30rem the previous and next links stack; Chinese paragraphs avoid a one-character last line; a post card in another language than its list tags its title and excerpt with that language.
+- A page with `lang: all` now prints the site language in `<html lang>`, `og:locale`, hreflang and JSON-LD instead of "all".
+- Tag badges on posts and directory items escape the tag name, so a tag with `<` or `&` no longer breaks the page.
+- A page with `lang: all` that shares `ref:` with other pages no longer prints hreflang links for them or sends the language switcher to them.
 
 ## [1.12.0] - 2026-12-16
 

@@ -170,6 +170,13 @@ class DocsIndexTest < Minitest::Test
     }.each { |item, want| assert_equal want, DocsIndex::Lead.call(item), item.inspect }
   end
 
+  # An empty or whitespace-only item ("- " alone) is skipped, not given an empty lead, and the count leaves it out.
+  def test_changelog_skips_empty_items
+    r = DocsIndex::Releases.allocate
+    assert_equal ["First item"], r.send(:items, "- \n-    \n- First item.\n- \t\n")
+    ["", " "].each { |i| assert_empty r.send(:items, "- #{i}\n"), i.inspect }
+  end
+
   def test_rules_page_carries_every_rules_heading_in_every_language
     heads = File.read("#{ROOT}/RULES.md").scan(/^## .+$/)
     pages = Dir.glob("#{DOCS}/reference/rules{,.*}.md")
