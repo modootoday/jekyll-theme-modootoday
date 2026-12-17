@@ -85,6 +85,21 @@ test("facet: one chip per value of the column, named by its header; one value at
   assert.strictEqual(shown().length, 3);
 });
 
+test("facet: with data-all the first chip shows every row and is pressed when no value is chosen", async () => {
+  const controls = CONTROLS.replace('hidden>', 'hidden data-all="All">');
+  const { box, shown } = await page(`<section data-mt-filter data-facet="2">${TABLE}${controls}</section>`);
+  const [all, free, paid] = box.querySelectorAll(".mt-filter-chips button");
+  const pressed = () => [all, free, paid].map((b) => b.getAttribute("aria-pressed"));
+  assert.deepStrictEqual([all.textContent, pressed()], ["All", ["true", "false", "false"]]);
+  paid.click();
+  assert.deepStrictEqual([shown(), pressed()], [["VolumePaid"], ["false", "false", "true"]]);
+  all.click();
+  assert.deepStrictEqual([shown().length, pressed()], [3, ["true", "false", "false"]]);
+  free.click();
+  free.click();
+  assert.deepStrictEqual([shown().length, pressed()], [3, ["true", "false", "false"]]);
+});
+
 test("keyboard: Escape in the field clears it and shows everything again", async () => {
   const { w, input, type, shown } = await page(`<section data-mt-filter>${LIST}${CONTROLS}</section>`);
   type("pricing");

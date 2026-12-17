@@ -14,7 +14,7 @@ class FilterTest < Minitest::Test
     "f/plain.md" => ["title: N\n", "# N\n\n- One\n- Two\n"],
     "f/dir.md" => ["title: D\nlayout: directory\nfilter_text: true\nitems: [{title: Alpha}, {title: Beta}]\n", "Intro.\n"],
   }.freeze
-  CONTROLS = '<div class="mt-filter" hidden><input type="search" aria-label="Filter" placeholder="Filter">' \
+  CONTROLS = '<div class="mt-filter" hidden data-all="All"><input type="search" aria-label="Filter" placeholder="Filter">' \
              '<output aria-live="polite" data-count="[n] shown"></output></div>'
 
   def built

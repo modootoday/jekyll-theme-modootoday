@@ -109,9 +109,11 @@ cta: {label: Contact us, url: /contact/}
 ---
 ```
 
-## Cover
+## Cover and breadcrumb
 
 The cover box is the column width at 4:3, and 21:9 from 48rem, cropped to fit. The column is up to 1152px wide, so give a cover at least 2304px wide for a sharp 21:9 cover on a 2x screen. When `image.width` is below 1152, the image shows at its own size instead, centred and not cropped, so a small screenshot is neither enlarged nor cut.
+
+Every detail page shows the breadcrumb above the title, as doc and blog pages do; `breadcrumb: false` hides it. A record page takes its call to action from its record ([Generated pages](../../recipes/generated-pages.md)).
 
 ## Accessibility
 

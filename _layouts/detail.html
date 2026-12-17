@@ -3,5 +3,9 @@ layout: default
 mt_bundle: detail
 mt_main: mt-detail
 ---
-{%- comment -%}detail: one item page (project, case study, job, event, episode), drawn by detail/page.html with layout.mt_kind. No JavaScript.{%- endcomment -%}
+{%- comment -%}detail: one item page (project, case study, job, event, episode, record), drawn by detail/page.html with layout.mt_kind,
+after the breadcrumb that doc and blog pages show. No JavaScript.{%- endcomment -%}
+{%- assign _lang = page.lang | default: site.lang | default: "en" -%}
+{%- include modootoday/config.html -%}
+{%- include modootoday/breadcrumb.html -%}
 {%- include modootoday/detail/page.html kind=layout.mt_kind -%}

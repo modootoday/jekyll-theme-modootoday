@@ -1,7 +1,7 @@
 ---
 lang: ja
 permalink: /ja/recipes/generated-pages/
-source_rev: sha256:b46e6832ebad
+source_rev: sha256:ba7bfa980dd0
 nav_order: 27
 title: 生成ページ
 description: JSON や YAML のデータファイルにあるレコードごとに、クラシックな GitHub Pages でページを 1 つずつ作り、全体を絞り込めるリストにまとめ、ファイルをバイト単位でそのまま公開します。
@@ -46,6 +46,8 @@ modootoday:
 | `labels` | フィールド名 | 情報のラベル。例: `{version: バージョン}` |
 | `body` | なし | ページ本文に変換する Markdown フィールド |
 | `lang` | なし | フォルダーで言語が決まらないときのページの言語 |
+
+レコードは自分のリンクを持てます。同じ名前に `_url` を付けたフィールドがレコードにあると（`publisher` の隣の `publisher_url` など）、その情報はリンクになります。本文のあとの行動喚起はレコードの `cta: {label, url}` で、なければ `source:` の URL を「Source」というラベルで使います。ページ自身の `cta:` があればそちらが優先です。これらの URL はサイト内のパスか、`http://` または `https://` で始まる必要があります。データはどこからでも来るので、それ以外の値は使いません。
 
 ## ページを書く
 

@@ -1,7 +1,7 @@
 ---
 lang: ko
 permalink: /ko/recipes/generated-pages/
-source_rev: sha256:b46e6832ebad
+source_rev: sha256:ba7bfa980dd0
 nav_order: 27
 title: 생성 페이지
 description: JSON이나 YAML 데이터 파일의 레코드마다 클래식 GitHub Pages에서 페이지를 하나씩 주고, 전체를 거를 수 있는 목록을 만들고, 파일을 바이트 그대로 게시합니다.
@@ -46,6 +46,8 @@ modootoday:
 | `labels` | 필드 이름 | 정보 항목의 이름표. 예: `{version: 버전}` |
 | `body` | 없음 | 페이지 본문으로 변환할 Markdown 필드 |
 | `lang` | 없음 | 폴더가 언어를 정하지 않을 때 쓸 페이지 언어 |
+
+레코드는 자기 링크를 가질 수 있습니다. 레코드에 같은 이름에 `_url`을 붙인 필드가 있으면(예: `publisher` 옆의 `publisher_url`) 그 정보 항목은 링크가 됩니다. 본문 뒤의 행동 유도는 레코드의 `cta: {label, url}`이고, 없으면 `source:` URL을 "Source"라는 이름으로 씁니다. 페이지에 `cta:`가 있으면 그것이 먼저입니다. 이 URL은 사이트 경로이거나 `http://`, `https://`로 시작해야 하며, 데이터는 어디서든 올 수 있으므로 다른 값은 쓰지 않습니다.
 
 ## 페이지 쓰기
 

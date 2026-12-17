@@ -261,7 +261,7 @@ Tables and charts, and the tools that help read them.
 
 ## Filter
 
-`status:available` `filter: true` on a `sections:` item puts a search field above the first list or table of that section: only the items that contain every word typed stay, and a count says how many are shown. `filter: {facet: 2}` also adds a button for each value in the table's second column. On a page without `sections:`, set `filter:` in its front matter; on a directory page, `filter_text: true`. Without JavaScript every item stays visible. See the [submit page of the marketplace starter](https://modootoday.github.io/jekyll-theme-modootoday-marketplace-starter/submit/) and the [Search recipe](../recipes/search.md).
+`status:available` `filter: true` on a `sections:` item puts a search field above the first list or table of that section: only the items that contain every word typed stay, and a count says how many are shown. `filter: {facet: 2}` also adds a button for each value in the table's second column, after an All button that shows every row. On a page without `sections:`, set `filter:` in its front matter; on a directory page, `filter_text: true`. Without JavaScript every item stays visible. See the [submit page of the marketplace starter](https://modootoday.github.io/jekyll-theme-modootoday-marketplace-starter/submit/) and the [Search recipe](../recipes/search.md).
 
 ## Parameter table
 
