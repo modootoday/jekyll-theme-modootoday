@@ -19,6 +19,10 @@ Visual: studio, editorial and terminal starters: filter chips, tags, badges and 
 - A `robots` layout writes `robots.txt` from front matter with AI crawler presets (`allow-all`, `block-training`, `block-all-ai`), disallowed paths and `Sitemap:` lines; `modootoday-check` warns that it is ignored under a `baseurl`, and the configuration guide gives the custom-domain and user-site routes. (adr:modootoday/20261217005009)
 - `modootoday-stubs --last-modified` writes `last_modified_at:` from git into pages, posts and collection documents (preview, `--write`, `--check`), and the page node's JSON-LD `dateModified` reads it, alongside the visible date, the article dates and the sitemap `lastmod`. (adr:modootoday/20261217005305)
 - `llms.txt` and `llms-full.txt` list posts and the documents of collections with `output: true`, and with `plugins: [jekyll-theme-modootoday]` they get Markdown twins too. (adr:modootoday/20261217005550)
+- A detail cover whose image.width is below 1152 shows at its natural size instead of being enlarged and cropped. (adr:modootoday/20261217012929)
+- The course layout links its first lesson (or start: {label, url}) as a start action above the body. (adr:modootoday/20261217012932)
+- Record pages take a call to action (cta: or source:) and fact links (<field>_url) from their record, detail pages show the breadcrumb, and facet chips start with an All chip. (adr:modootoday/20261217012934)
+- News front page sections leave out stories already shown above them, and a section with none left is skipped. (adr:modootoday/20261217012937)
 
 ### Changed
 
@@ -48,6 +52,9 @@ Visual: studio, editorial and terminal starters: filter chips, tags, badges and 
 - Chart captions sit directly under the chart instead of below the "Chart data" disclosure.
 - The Japanese and Chinese "Was this page helpful?" label ends with a full-width question mark.
 - `modootoday-stubs --version` and `modootoday-check --version` print the gem version and the rules version, and the checker help lists the `modootoday.color` and `modootoday.preset` checks and says that other color contrast needs a browser audit.
+- Inline code in running text wraps as text again, keeping its padding on each line and the opening parenthesis before it.
+- Studio and editorial text-link primary actions sit on the same baseline as the bordered action beside them.
+- Post card titles in a grid row line up when one card's meta wraps, a trailing callout no longer widens the gap under a hero, post tags sit apart from the byline and contacts align with the contact form.
 
 ## [1.12.0] - 2026-12-16
 
