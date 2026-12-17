@@ -74,6 +74,20 @@ class IconTest < Minitest::Test
     end
   end
 
+  # A size from Liquid markup is a string (size="64"); the 48px switch compares it as a number.
+  def test_logo_size_given_as_a_string
+    Dir.mktmpdir do |d|
+      FileUtils.cp_r("#{DOCS}/.", "#{d}/src")
+      File.write("#{d}/src/_config.yml", File.read("#{d}/src/_config.yml").sub(/^modootoday:\n/, "modootoday:\n  logo: brand\n"))
+      File.write("#{d}/src/logos.md", "---\nlayout: null\n---\n{% include modootoday/brand/logo.html size=\"64\" %}|{% include modootoday/brand/logo.html size=\"20\" %}")
+      out, st = Open3.capture2e("bundle", "exec", "jekyll", "build", "-q", "-s", "#{d}/src", "-d", "#{d}/s", chdir: ROOT)
+      assert st.success?, out
+      big, small = File.read("#{d}/s/logos/index.html").split("|")
+      assert_match(/mt-icon-brand mt-logo"[^>]*width="64"/, big)
+      assert_match(/mt-icon-brand-mark mt-logo"[^>]*width="20"/, small)
+    end
+  end
+
   def test_logo_path_and_favicon_options
     Dir.mktmpdir do |d|
       html = File.read("#{build(d, "modootoday: {logo: /img/logo.png, favicon: brand}\n")}/guide/index.html")
