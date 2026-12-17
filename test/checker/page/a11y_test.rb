@@ -35,6 +35,8 @@ class A11yCheckTest < Minitest::Test
     refute_match(/already prints the title/, run_on("# API reference\n", "title: API reference\nlayout: doc\n"))
     refute_match(/already prints the title/, run_on("Intro.\n\n# API reference\n", "title: API reference\nlayout: reference\nmembers: [{name: a}]\n"))
     refute_match(/already prints the title/, run_on("# Overview\n", "title: API reference\nlayout: reference\nmembers: [{name: a}]\n"))
+    # post.html prints the body's own h1 when it has one, so a post that opens with "# Title" is fine.
+    refute_match(/already prints the title/, run_on("# Hello\n\nText.\n", "title: Hello\nlayout: post\n"))
   end
 
   def test_code_is_ignored = refute_match(/without alt/, run_on("```html\n<img src=\"a.png\">\n```\n"))
