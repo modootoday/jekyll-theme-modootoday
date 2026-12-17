@@ -1,0 +1,7 @@
+{%- comment -%}Sets _llms_src to include.page's source path from the site root. A document's path leaves out collections_dir,
+so it is added back; include_relative and the folder filters need the real place (adr:modootoday/20261217005550).{%- endcomment -%}
+{%- assign _llms_src = include.page.path -%}
+{%- if include.page.collection and site.collections_dir and site.collections_dir != "" -%}
+  {%- assign _llms_cd = site.collections_dir | append: "/" -%}{%- assign _llms_cp = _llms_src | slice: 0, _llms_cd.size -%}
+  {%- if _llms_cp != _llms_cd -%}{%- assign _llms_src = _llms_cd | append: _llms_src -%}{%- endif -%}
+{%- endif -%}
