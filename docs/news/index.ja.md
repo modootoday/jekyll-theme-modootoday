@@ -5,7 +5,7 @@ source_rev: sha256:e632c0d06eaf
 title: ニュース
 description: "layout: news で作ったニュースのトップページの例です。"
 layout: news
-news_sections: [releases, guides]
+news_sections: [リリース, ガイド]
 ---
 # ニュース
 

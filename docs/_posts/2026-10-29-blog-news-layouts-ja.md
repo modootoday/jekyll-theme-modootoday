@@ -4,12 +4,12 @@ image: {path: /assets/images/news/city.webp, alt: "窓に明かりがともる�
 lang: ja
 permalink: /ja/releases/2026/10/29/blog-news-layouts/
 layout: news-article
-author: modootoday
-categories: [releases]
-tags: [release, blog, news]
+author: modootoday-ja
+categories: [リリース]
+tags: [リリース, ブログ, ニュース]
 deck: "新しい 5 つのレイアウトで、プラグインなしにドキュメントサイトをブログやニュースサイトにできます。"
 breaking: true
-description: "layout: blog, news, news-article, author, feed."
+description: "blog、news、news-article、author、feed レイアウトが加わりました。"
 ---
 # ブログとニュースのレイアウトを追加
 
