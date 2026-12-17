@@ -10,6 +10,9 @@ module Modootoday
         TICKETS = %w[url price currency].freeze
         PRICE_HINT = "tickets: give {url, price, currency} so the event offer has a price (a nested offer without one is an error in the next major version)"
         EMPLOYMENT = %w[full-time part-time contractor temporary intern volunteer per-diem other].freeze
+        ADDRESS = %w[street locality region postal_code country].freeze
+        EVENT_STATUS = %w[scheduled cancelled postponed rescheduled moved-online].freeze
+        COUNTRY_HINT = "address: {locality, country} gives the job location the addressCountry Google requires"
 
         module_function
 
@@ -26,11 +29,13 @@ module Modootoday
           errs << "#{where}: cta must be a map of label and url" unless cta.nil? || (cta.is_a?(Hash) && Shape.text?(cta["label"]) && Shape.url?(cta["url"]))
         end
 
-        def job(errs, where, fm, _ctx)
+        def job(errs, where, fm, ctx)
           Shape.need_date(errs, where, "date", fm["date"])
           Shape.need_date(errs, where, "deadline", fm["deadline"], optional: true)
           Shape.one_of(errs, where, "employment", fm["employment"], EMPLOYMENT)
           errs << "#{where}: set location: (a place) or remote: (the country applicants must live in)" unless Shape.text?(fm["location"]) || Shape.text?(fm["remote"])
+          address(errs, where, fm["address"])
+          ctx.warns << "#{where}: #{COUNTRY_HINT}" unless Shape.text?(fm["remote"]) || (fm["address"].is_a?(Hash) && Shape.text?(fm["address"]["country"]))
           errs << "#{where}: apply must be a site path, full URL or mailto: link" unless fm["apply"].nil? || Shape.url?(fm["apply"])
           s = fm["salary"]
           errs << "#{where}: salary must be text or a map of min, max, currency, unit" unless s.nil? || s.is_a?(String) || (s.is_a?(Hash) && s["min"].is_a?(Numeric) && Shape.text?(s["currency"]))
@@ -41,7 +46,17 @@ module Modootoday
           Shape.need_date(errs, where, "ends", fm["ends"], optional: true)
           errs << "#{where}: set venue: (a place) or online: (an https URL)" unless Shape.text?(fm["venue"]) || fm["online"].to_s.start_with?("https://")
           tickets(errs, where, fm["tickets"]) unless fm["tickets"].nil?
+          address(errs, where, fm["address"])
+          Shape.one_of(errs, where, "event_status", fm["event_status"], EVENT_STATUS) unless fm["event_status"].nil?
+          errs << "#{where}: performers must be a list of names" unless fm["performers"].nil? || fm["performers"].is_a?(Array)
           ctx.warns << "#{where}: #{PRICE_HINT}" unless fm["tickets"].nil? || priced?(fm)
+        end
+
+        # address: text, or a map of street, locality, region, postal_code and country (a PostalAddress in JSON-LD).
+        def address(errs, where, a)
+          return if a.nil? || Shape.text?(a)
+          return errs << "#{where}: address must be text or a map of #{ADDRESS.join(', ')}" unless a.is_a?(Hash)
+          (a.keys - ADDRESS).each { |k| errs << "#{where}: address has unknown key '#{k}' (#{ADDRESS.join(', ')})" }
         end
 
         # tickets: a site path or URL, or {url, price, currency} (price and currency together, or neither).

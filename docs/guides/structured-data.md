@@ -35,7 +35,7 @@ Dates are ISO 8601 with the site time zone; text is escaped so the block is safe
 | `course` | `Course`; `LearningResource` through `schema.type` or `schema.layouts` |
 | others | `WebPage` |
 
-Authors come from `author`/`authors` in front matter (ids looked up in `_data/authors.yml`, names, or a `{name, url}` map), else from `modootoday.schema.author`, else from the site's `author:`; the byline and the Atom feed show the same people.
+Authors come from `author`/`authors` in front matter (ids looked up in `_data/authors.yml`, names, or a `{name, url}` map), else from `modootoday.schema.author`, else from the site's `author:`; the byline and the Atom feed show the same people. A Person's `url` is the on-site author page (`page:` in `_data/authors.yml`) when there is one; an external `url:` and the `same_as:` entries become `sameAs`.
 
 ## Configuration
 
@@ -71,6 +71,12 @@ schema:
 ```
 
 Other supported types include `SoftwareApplication` with `offers: {type: Offer, price: 0, priceCurrency: USD}`, `Event`, `Course`, `PodcastEpisode`, `DefinedTermSet`, `ItemList` and `FAQPage` (`mainEntity:` list of `Question`). Top-level URLs starting with `/` are made absolute; URLs inside nested values must already be absolute.
+
+## Entities from front matter
+
+The [detail layouts](../layouts/detail/index.md) build their main entity from the front matter they show: a JobPosting with the page body as its HTML `description` and a PostalAddress, an Event with its own time offset, `eventStatus`, `organizer` and `performer`, and a PodcastEpisode in the PodcastSeries of the site's `podcast-feed` page. A property is printed only when the page states it.
+
+A page typed `SoftwareApplication` (through `schema.type`, or `schema.layouts` for its layout) takes `app_category` (applicationCategory), `os` (operatingSystem), `version` (softwareVersion), and `price` with `currency` (an ISO 4217 code) as its `Offer`. A `layout: pricing` page whose `schema.type` is `Product` or `SoftwareApplication` gets one `Offer` per plan with a number price, in `currency_code` (ISO 4217; `currency:` stays the symbol shown on the page). Plans with a text price, such as "Custom", are left out.
 
 ## FAQ, terms and learning resources
 

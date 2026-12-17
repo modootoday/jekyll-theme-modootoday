@@ -1,5 +1,6 @@
 # frozen_string_literal: true
-# modootoday-check: the event tickets: contract of the detail layouts (lib/modootoday/check/layouts/detail.rb).
+# modootoday-check: the event tickets: contract of the detail layouts (lib/modootoday/check/layouts/detail.rb), the
+# address, event_status and performers keys, the job country hint and the episode feed keys.
 require "minitest/autorun"
 require "tmpdir"
 require "fileutils"
@@ -73,5 +74,32 @@ class DetailCheckTest < Minitest::Test
       assert_equal 1, code, "#{t}#{o}"
       assert_includes o, "e.md: layout event: #{msg}", t
     end
+  end
+
+  def test_address_status_and_episode_keys
+    {
+      "address: {street: 1 Main St, city: Seoul}\n" => "address has unknown key 'city' (street, locality, region, postal_code, country)",
+      "address: [1, 2]\n" => "address must be text or a map of street, locality, region, postal_code, country",
+      "event_status: canceled\n" => "event_status must be one of scheduled, cancelled, postponed, rescheduled, moved-online",
+      "performers: Ana\n" => "performers must be a list of names",
+    }.each do |t, msg|
+      event t
+      o, code = check
+      assert_equal 1, code, "#{t}#{o}"
+      assert_includes o, "e.md: layout event: #{msg}", t
+    end
+    File.write(File.join(@src, "ep.md"), "---\ntitle: E\nlayout: episode\nepisode: 1\naudio_length: 12 MB\nexplicit: clean\n---\nB.\n")
+    o, = check
+    ["audio_length must be the file size in bytes (a number)", "explicit must be true or false"].each { |m| assert_includes o, "ep.md: layout episode: #{m}" }
+  end
+
+  def test_a_job_without_a_country_warns
+    job = "---\ntitle: J\nlayout: job\ndate: 2026-10-01\nlocation: Seoul\n"
+    File.write(File.join(@src, "j.md"), "#{job}---\nB.\n")
+    o, code = check
+    assert_equal 0, code, o
+    assert_includes o, "j.md: layout job: address: {locality, country} gives the job location the addressCountry Google requires"
+    File.write(File.join(@src, "j.md"), "#{job}address: {locality: Seoul, country: KR}\n---\nB.\n")
+    refute_includes check[0], "addressCountry"
   end
 end

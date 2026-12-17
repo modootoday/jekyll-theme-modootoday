@@ -1,0 +1,8 @@
+{%- comment -%}offers of a pricing page whose schema.type names the product (Product or SoftwareApplication): one Offer per
+plan with a number price (monthly), in currency_code (ISO 4217); "Custom" and other text prices are left out.{%- endcomment -%}
+{%- assign _po = "" | split: "" -%}
+{%- for _pl in page.plans -%}{%- assign _pm = _pl.monthly | default: _pl.price | append: "" | strip -%}{%- assign _pn = _pm | plus: 0 | append: "" -%}
+{%- if _pm != "" and _pn == _pm -%}{%- assign _po = _po | push: _pl -%}{%- endif -%}{%- endfor -%}
+{%- if _po.size > 0 -%}
+,"offers":[{% for _pl in _po %}{% unless forloop.first %},{% endunless %}{"@type":"Offer","name":{{ _pl.name | jsonify }},"price":{{ _pl.monthly | default: _pl.price | plus: 0 | jsonify }},"priceCurrency":{{ page.currency_code | jsonify }}}{% endfor %}]
+{%- endif -%}

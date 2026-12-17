@@ -1,7 +1,7 @@
 ---
 lang: ja
 permalink: /ja/guides/structured-data/
-source_rev: sha256:8900455eac5e
+source_rev: sha256:ac00c103292a
 nav_order: 80
 title: 構造化データ
 description: テーマが全ページに出力する schema.org JSON-LD グラフに何が入るかと、発行者、著者、ページの種類などの値を設定する方法を説明します。
@@ -41,7 +41,7 @@ description: テーマが全ページに出力する schema.org JSON-LD グラ�
 | `course` | `Course`。`schema.type` か `schema.layouts` で `LearningResource` |
 | その他 | `WebPage` |
 
-著者は front matter の `author`/`authors`(`_data/authors.yml` から引く id、名前、`{name, url}` のマップ)から取り、なければ `modootoday.schema.author`、次にサイトの `author:` から取ります。署名と Atom フィードも同じ人を表示します。
+著者は front matter の `author`/`authors`(`_data/authors.yml` から引く id、名前、`{name, url}` のマップ)から取り、なければ `modootoday.schema.author`、次にサイトの `author:` から取ります。署名と Atom フィードも同じ人を表示します。Person の `url` は、サイト内の著者ページ(`_data/authors.yml` の `page:`)があればそのアドレスで、外部の `url:` と `same_as:` の項目は `sameAs` になります。
 
 ## 設定
 
@@ -77,6 +77,12 @@ schema:
 ```
 
 `SoftwareApplication`(`offers: {type: Offer, price: 0, priceCurrency: USD}`)、`Event`、`Course`、`PodcastEpisode`、`DefinedTermSet`、`ItemList`、`FAQPage`(`mainEntity:` に `Question` のリスト)も使えます。最上位の `/` で始まる URL は絶対 URL に変換されますが、入れ子の値の中の URL は最初から絶対 URL で書いてください。
+
+## front matter から作るエンティティ
+
+[詳細ページのレイアウト](../layouts/detail/index.ja.md)は、画面に出る front matter から主エンティティを作ります。JobPosting の `description` はページ本文の HTML で、住所は PostalAddress です。Event には書いたときの時差(オフセット)、`eventStatus`、`organizer`、`performer` が入ります。PodcastEpisode はサイトの `podcast-feed` ページが説明する PodcastSeries に属します。プロパティはページが書いたものだけを出力します。
+
+`SoftwareApplication` 型のページ(`schema.type`、またはレイアウトごとの `schema.layouts`)には、`app_category`(applicationCategory)、`os`(operatingSystem)、`version`(softwareVersion)が入り、`price` と `currency`(ISO 4217 コード)が `Offer` になります。`schema.type` が `Product` か `SoftwareApplication` の `layout: pricing` ページには、価格が数値のプランごとに `currency_code`(ISO 4217)の通貨の `Offer` が 1 つずつ入ります。`currency:` は画面に出る記号のままです。「要相談」のように価格がテキストのプランは除きます。
 
 ## FAQ、用語、学習リソース
 
