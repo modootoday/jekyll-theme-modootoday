@@ -18,19 +18,22 @@ module Modootoday
         @s = source
       end
 
-      # { file relative to SRC => its text with the stamp }; files git does not track yet are left alone.
+      # { file relative to SRC => its text with the stamp }; files git does not track yet are left alone. A redirect has
+      # no content of its own to date, so it loses a stamp it had before it became one.
       def wanted
         guard!
         files.each_with_object({}) do |rel, out|
           next unless File.file?(@s.path(rel)) # a record page planned in this run is not written yet
 
           raw = File.read(@s.path(rel))
-          text = closed(raw)
-          fm = front_matter(rel, text)
-          next if fm.nil? || fm["last_modified_at"] == false || fm.key?("record") || fm["layout"] == "redirect" || Pwa.ours?(text)
+          fm = front_matter(rel, raw)
+          next if fm.nil? || fm["last_modified_at"] == false || fm.key?("record") || Pwa.ours?(raw)
 
-          date = changed(rel) or next
-          out[rel] = text == raw ? stamp(text, date) : stamp(text, date).chomp # the file keeps its missing final newline
+          if redirect?(rel, fm)
+            out[rel] = stamp(raw, nil) if fm.key?("last_modified_at")
+          elsif (date = changed(rel))
+            out[rel] = stamp(raw, date)
+          end
         end
       end
 
@@ -45,28 +48,28 @@ module Modootoday
         (@s.files("**/*.md") + docs.sort).uniq
       end
 
-      # The line keeps the file's newline style; it replaces the old stamp or goes before the closing ---.
+      # Jekyll's front matter: an optional BOM, "---" then the YAML, closed by "---" or "...", each fence line allowing
+      # trailing blanks; the closer may end the file without a newline.
+      HEAD = /\A(\uFEFF?---[ \t]*\r?\n)(.*?)^((?:---|\.\.\.)[ \t]*(?:\r?\n|\z))/m
+
+      # The line keeps the file's newline style; it replaces the old stamp or goes before the closer (no date: removed).
       def stamp(text, date)
-        head = text[Markdown::FM]
-        nl = head.include?("\r\n") ? "\r\n" : "\n"
-        line = "last_modified_at: #{date}#{nl}"
-        (head.match?(LINE) ? head.sub(LINE, line) : head.sub(/---\r?\n\z/, "#{line}---#{nl}")) + text[head.size..]
-      end
-
-      # Jekyll reads front matter whose closing --- ends the file without a newline; give it one to stamp it (a body that
-      # ends in --- is left alone: its front matter already closed).
-      def closed(text)
-        return text if text.match?(Markdown::FM) || !text.match?(/\A---\r?\n(.*?\r?\n)?---\z/m)
-
-        "#{text}#{text.include?("\r\n") ? "\r\n" : "\n"}"
+        m = text.match(HEAD)
+        open, yaml, close = m.captures
+        nl = open.end_with?("\r\n") ? "\r\n" : "\n"
+        line = date ? "last_modified_at: #{date}#{nl}" : ""
+        yaml = yaml.match?(LINE) ? yaml.sub(LINE, line) : "#{yaml}#{line}"
+        open + yaml + close + text[m.end(0)..]
       end
 
       private
 
-      def front_matter(rel, text)
-        return unless Markdown.front_matter?(text)
+      def redirect?(rel, fm) = (fm.key?("layout") ? fm["layout"] : @s.default(rel, "layout")) == "redirect"
 
-        fm = Markdown.fm(text)
+      def front_matter(rel, text)
+        return unless (m = text.match(HEAD))
+
+        fm = YAML.safe_load(m[2], permitted_classes: [Date, Time]) || {}
         fm.is_a?(Hash) ? fm : raise(DataError, "#{rel}: front matter is not a map")
       rescue Psych::Exception => e
         raise DataError, "#{rel}: front matter: #{e.message}"
