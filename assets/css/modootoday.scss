@@ -9,6 +9,7 @@ $mt-code-theme: {{ mt_code_theme }};
 $mt-font-langs: ({{ mt_langs | join: ", " }});
 $mt-color: ({{ mt_color }});
 $mt-view-transitions: {{ mt_view_transitions }};
+$mt-reading-progress: {{ mt_reading_progress }};
 @import "modootoday/core";
 {% for p in mt_core_partials %}{% assign c = p | split: "/" | last %}{% if mt_components contains c %}@import "modootoday/components/{{ p }}";
 {% endif %}{% endfor %}

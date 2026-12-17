@@ -1,7 +1,7 @@
 ---
 lang: ko
 permalink: /ko/guides/accessibility/
-source_rev: sha256:8d8f22ad1e29
+source_rev: sha256:e319c991cdfd
 nav_order: 70
 title: 접근성
 description: 키보드 사용, 스크린 리더, 휴대폰의 안전 영역, 터치 대상 크기, 고대비 모드, 동작 줄이기 설정을 테마가 어떻게 지원하는지 설명합니다.
@@ -53,6 +53,10 @@ description: 키보드 사용, 스크린 리더, 휴대폰의 안전 영역, 터
 - "동작 줄이기"를 켜면 전환 효과와 애니메이션이 꺼집니다.
 - 독자가 시스템에서 대비 높이기를 요청하면 모든 사이트가 대비를 높인 색 구성으로 바뀝니다. 테두리와 보조 글자가 진해지고, 포커스 링는 3px로 넓어집니다. `modootoday.color: {contrast: more}`로 모든 독자에게 켭니다([브랜드 토큰](../recipes/brand-tokens.ko.md#색-입력-세-가지) 참고).
 - 동작 줄이기는 사이트 페이지 사이의 크로스페이드(문서 간 뷰 전환)도 끕니다. `modootoday.view_transitions: false`로 모든 독자에게 끕니다.
+
+## 읽기 진행 표시
+
+`modootoday.reading_progress: true`로 하면 창 위쪽 가장자리에 기본 색의 가는 막대가 생기고, 독자가 페이지를 아래로 스크롤할수록 채워집니다. CSS만으로(스크롤 기반 애니메이션) 그리므로 요소를 더하지 않습니다. 스크린 리더가 읽지 않고, 포커스도 받지 않습니다. 화면에서만, 스크롤 기반 애니메이션을 지원하는 브라우저에서만 보이며, 독자가 "동작 줄이기"를 켜면 나타나지 않습니다. front matter `reading_progress: false`로 한 페이지에서 끕니다.
 
 ## 설정
 

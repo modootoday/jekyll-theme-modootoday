@@ -28,4 +28,14 @@ class CheckPageFeaturesTest < CheckerCase
     assert_equal 1, code
     assert_includes o, "zoom must be true or false"
   end
+
+  def test_reading_progress_is_a_switch
+    page "_config.yml", "modootoday:\n  reading_progress: true\n"
+    o, code = check("--strict")
+    assert_equal 0, code, o
+    page "_config.yml", "modootoday:\n  reading_progress: bar\n"
+    o, code = check
+    assert_equal 1, code
+    assert_includes o, "reading_progress must be true or false"
+  end
 end
