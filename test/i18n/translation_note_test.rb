@@ -81,6 +81,9 @@ class TranslationNoteTest < Minitest::Test
   def test_posts_find_their_original
     assert_includes note(read("2026/10/02/annyeong")), '<a href="/2026/10/01/hello/" hreflang="en">'
     assert_includes note(read("ko/news/one")), '<a href="/news/one/" hreflang="en">'
+    # A Liquid loop over every document on every translated post made the build quadratic; where runs in Ruby.
+    src = File.read(File.join(ROOT, "_includes/modootoday/doc/translation-note.html"))
+    refute_match(/for \w+ in site\.documents/, src)
   end
 
   def test_no_note_without_the_key_an_original_or_a_translation
