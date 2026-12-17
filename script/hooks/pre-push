@@ -42,8 +42,6 @@ for t in readme docs_moves docs_index component_names governance i18n_lint layou
   check "project test $t" ruby "test/project/${t}_test.rb"
 done
 check "i18n catalogs" ruby script/i18n-build --check
-check "docs index" ruby script/docs-index --check
-check "README commands" ruby script/readme-commands --check
 # Word splitting is intended: ranges holds git rev-list arguments.
 # shellcheck disable=SC2086
 check "commit messages" ruby script/commit-check $ranges
