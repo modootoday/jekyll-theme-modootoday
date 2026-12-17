@@ -1,0 +1,84 @@
+# Corrections to the CHANGELOG line of a pushed commit (adr:modootoday/20261217151339). script/changelog applies them.
+# <sha>: {why: <one sentence>, line: none | <replacement>, refs: <spec id or list>, visual: none | <replacement>}
+# A fix to a change made since the last release is none, and the final behaviour goes into the original change's line.
+
+# 1.13
+
+9bfc922b635f1f7b8a825e19c52e412b0a614643:
+  why: "The cover placeholder it added was taken out again in 7da02777 before release."
+  line: "Related posts show one divider with aligned card titles, tables that do not scroll show no edge line, and the subscribe field has a visible border."
+f9e58699dbf46d07039c8f422df9e3ca8185ce84:
+  why: "Folds in bc58fbcb, which fixed a date shift and a lost venue address this change introduced before release."
+  line: "JSON-LD states more of what pages say: JobPosting uses the page body as its description and an `address:` map as a PostalAddress, events keep their own time offset (a date written without a time stays a date, in the facts list and the directory too) and take `event_status`, `organizer` and `performers` (an event with only `venue:` uses it as the address), `SoftwareApplication` and pricing pages get Offers (a price may be numeric text), episodes name their PodcastSeries, and author `url` is the on-site author page."
+bc58fbcba7a4e2b381a57179dc7de9d7f44b4185:
+  why: "Fixes date shifts and the venue address that f9e58699 introduced in this release; folded into its line."
+  line: none
+107d3e2614e4772a7b06a2f47cbe109ba56c1c1b:
+  why: "3783736c (Changelog none) added the other robots directives; the line names them all."
+  line: "Front matter `robots:` sets the robots directives search engines document (`noindex` or `index: false`, `nofollow`, `noimageindex`, `notranslate`, `indexifembedded`, `none`, `all`, and the snippet controls `nosnippet`, `max_snippet`, `max_image_preview`, `max_video_preview`, `noarchive`, `unavailable_after`) as one robots meta, and `modootoday-check` reports any other key or value."
+172f8d403608c587510506b7b53d6aee14ae8ba3:
+  why: "1b680c3d removed box-decoration-break, so a wrapped span no longer keeps its padding on each line."
+  line: "Inline code in running text wraps as text instead of moving whole to its own line: at spaces, after hyphens and inside a token longer than the line, with the opening parenthesis kept before it."
+b9698b027602ecabc9ff29e1687067fbc035c014:
+  why: "Folds in 3a62c973 and 1dcb2df5, which placed the note on pages with a hero or without an h1 before release."
+  line: "Front matter `translation_of: true` prints a translation note that links the page's original in the default language (the page with the same `ref:`, else the same address without the language prefix); it sits under the title, after the hero on a page with `sections:`, or first on a page without an h1. The text is `translation.note` in every catalog."
+  refs: [adr:modootoday/20261217024902, adr:modootoday/20261217133252]
+55dd57ee9f69a852069251717f228ab2f3a52885:
+  why: "Folds in 10803cb8, which refined the grouping this change added before release."
+  line: "A job's salary in the facts list groups its digits in threes from five digits up, both ends of a range alike (\"9 500–12 000 USD / year\"), shows a lone maximum as \"Up to 70 000 USD\" and a lone minimum as \"From 50 000 USD\", and keeps \"/ year\" on the same line."
+10803cb8d45b68a3302deccd45e51ea28beb0b1b:
+  why: "Refines the salary grouping 55dd57ee added in this release; folded into its line."
+  line: none
+2cb9344f39af1b6b4de8bd3b8171238fc8510229:
+  why: "Folds in 5652c26b, which added the aliases, lists and their JSON-LD values before release."
+  line: "A job page's `employment:` prints as a label in the page's language (Full-time, 정규직, 正社員 ...) instead of the raw value; it also takes `contract` and `internship` and a list of values, which the JSON-LD writes as Google's employmentType values (`CONTRACTOR`, `INTERN`, or an array) and `modootoday-check` accepts."
+  refs: adr:modootoday/20261217144330
+51fcbe83b3bb2a45df9a661b80da9c45f5fdef1e:
+  why: "Folds in 9ff31a80 and f683fdcd, which fixed the 5:7 ratio, the title hook and the fallback of this change before release."
+  line: "A `c: split` section and a split hero go side by side once the section itself is 40rem wide (from a 48rem viewport in browsers without container queries), align both columns to the top, and scale a split hero's title with the section, up to the `hero-title-size` hook."
+9ff31a804ca5d202756ece41891020ee8ce072cd:
+  why: "Fixes the 5:7 ratio, the title hook and the fallback that 51fcbe83 broke in this release; folded into its line."
+  line: none
+f683fdcdb516cce4d71f6dc17555df969c5678f8:
+  why: "Settles the split title hook of 51fcbe83 in this release; folded into its line."
+  line: none
+5a7d5a617ba17f5bac7fd7004c590034eeacfcc5:
+  why: "Folds in 456c25b8, which narrowed both new warnings before release."
+  line: "`modootoday-check` warns when a page body opens with the `#` title its layout already prints as the h1, and when a site with `url:` has no sitemap (unless it is a showcase demo, its defaults noindex every page, or it has `sitemap_index.xml` or another `sitemap*.xml`)."
+456c25b8936b1855094275dd4383e9ba0cbee322:
+  why: "Narrows the two warnings 5a7d5a61 added in this release; folded into its line."
+  line: none
+3a62c973d963a26472e34d5cafd0a0a7a6ccd5ae:
+  why: "Places the translation note that b9698b02 added in this release; folded into its line."
+  line: none
+1dcb2df5e998b47ba32779b9345877fe3295e94d:
+  why: "Fixes the note placement of b9698b02 and the sidebar label of 28b90412, both added in this release."
+  line: none
+7da027775c55b697464d09b0ca9db57565b36c6c:
+  why: "Removes the cover placeholder 9bfc922b added in this release; a card without an image is as in 1.12."
+  line: none
+b405f849852cfe4f234dee5a133975553d675f89:
+  why: "Fixes the 48px switch 89a23380 added in this release."
+  line: none
+44267b492d0c3b0c33c342c68ac1890e2b38f2df:
+  why: "Fixes the scroll shades 9646c381 added in this release."
+  line: none
+5652c26bdfa2f67dda33dea9136335b910172bd9:
+  why: "Extends the employment labels 2cb9344f added in this release; folded into its line."
+  line: none
+28b90412742b56ec85f02708cfcf3686984a0155:
+  why: "The same commit takes the sidebar off archives, so its Visual line cannot show the archive disclosure."
+  line: "Author pages show a breadcrumb and category and tag archives drop the doc sidebar, so blog, author and archive pages share one chrome; the narrow-screen sidebar names the page's section, and nested sidebar groups use the same chevron."
+  visual: "docs categories/ loses the sidebar; authors/modootoday/ gains a breadcrumb; nested groups in the Layouts sidebar show chevrons; on posts at 360 the sidebar disclosure reads the section name."
+72c5b9922d690835e1d3c131c55da8c2bb9e3b7c:
+  why: "The line starts with the command name, which the template capitalized; code marks keep it as written."
+  line: "`modootoday-check` no longer reports a site's own layouts as missing when `_config.yml` sets `layouts_dir`."
+f7528f52b3f7fe99e2291603b3a4f3716597e56f:
+  why: "The line lacks its final period."
+  line: "The twenty translated docs home pages show the current install pin."
+393ef5f2ac59454e229d32c2ef6faeb360b95c57:
+  why: "The line lacks its final period."
+  line: "The RubyGems page links the documentation site."
+870477d777ce6aa5adb8f24118e221a275a86661:
+  why: "The line lacks its final period."
+  line: "The gem description names the five presets and the thirteen starter sites with live demos."
