@@ -39,6 +39,7 @@ Visual: studio, editorial and terminal starters: filter chips, tags, badges and 
 - RULES.md renders its component tables and the checker list on the docs site, not as raw pipes.
 - The gem description names the five presets and the thirteen starter sites with live demos
 - Opt-in content_visibility lets browsers skip drawing off-screen sections of long doc pages, archives and changelogs until the reader scrolls near them. (adr:modootoday/20261217050330)
+- The install guide's minimal configuration now sets `sass: {style: compressed}`, which the theme's size caps assume. (adr:modootoday/20261217090140)
 
 ### Fixed
 
@@ -72,6 +73,7 @@ Visual: studio, editorial and terminal starters: filter chips, tags, badges and 
 - Tag badges on posts and directory items escape the tag name, so a tag with `<` or `&` no longer breaks the page.
 - A page with `lang: all` that shares `ref:` with other pages no longer prints hreflang links for them or sends the language switcher to them.
 - Modootoday-check no longer reports a site's own layouts as missing when _config.yml sets layouts_dir.
+- In a narrow hero with the studio or editorial preset, the text-link action takes the same row height as the button below it. (adr:modootoday/20261216231716)
 
 ## [1.12.0] - 2026-12-16
 
