@@ -1,7 +1,7 @@
 ---
 lang: ko
 permalink: /ko/guides/configuration/
-source_rev: sha256:0c2c0aaa939b
+source_rev: sha256:278374bfa9bf
 nav_order: 20
 title: 설정
 description: _config.yml의 modootoday 키 아래에 두는 사이트 전체 설정을 모두 정리하고, 각 설정의 기본값, 바뀌는 점, 자세히 설명하는 페이지를 알려 줍니다.
@@ -186,6 +186,19 @@ github:
 ```
 
 `jekyll-seo-tag`를 쓰려면 `seo: false`로 두고 `_includes/head-custom.html`에 jekyll-seo-tag의 `seo` 태그를 넣으세요. front matter의 `last_modified_at:`으로 수정일을 표시할 수 있습니다. 이동 경로의 첫 항목은 홈 페이지 front matter에 `short_title:`이 있으면 그것을, 없으면 `title`을 보여 줍니다. 엄격한 콘텐츠 보안 정책은 [CSP](../recipes/csp.ko.md)를 보세요.
+
+### 스니펫 제어
+
+페이지는 front matter의 `robots:`로 검색 결과가 자신을 어떻게 인용할지 정합니다. 테마는 이 값과 `noindex: true`를 합쳐 `<meta name="robots">` 하나를 출력하며, 둘 다 없으면 태그를 넣지 않습니다. 검색 엔진이 문서로 밝힌 지시어만 출력합니다. `noindex`(또는 `index: false`), `nosnippet`, `max_snippet`(글자 수, `0`은 스니펫 없음, `-1`은 제한 없음), `max_image_preview`(`none`, `standard`, `large`), `max_video_preview`(초, `-1`은 제한 없음), `noarchive`, `unavailable_after`(날짜)입니다. Google의 AI 개요와 AI 모드도 같은 제어를 따릅니다. `noai`처럼 어느 검색 엔진도 문서로 밝히지 않은 키나 값은 `modootoday-check`가 알려 줍니다(adr:modootoday/20261217004808).
+
+```yaml
+---
+title: Release notes
+robots: {max_snippet: 160, max_image_preview: large, unavailable_after: 2027-06-30}
+---
+```
+
+폴더의 모든 페이지에 적용하려면 이 맵을 `defaults:`에 넣으세요. 페이지 일부만 스니펫에서 빼려면 레이아웃이나 include가 그 부분을 `data-nosnippet` 속성이 있는 요소로 감싸야 합니다. 페이지 본문은 순수 Markdown이므로 페이지 안에는 이 속성을 쓸 수 없습니다.
 
 ## 언어
 
