@@ -1,7 +1,7 @@
 ---
 lang: ja
 permalink: /ja/layouts/blog-news/
-source_rev: sha256:747ff24586cf
+source_rev: sha256:50a072721d9f
 nav_order: 50
 title: ブログとニュース
 description: ブログ一覧、ニュースのトップページ、記事の署名、著者ページ、言語ごとの Atom フィードを作るレイアウトと、それぞれの front matter を説明します。
@@ -133,7 +133,7 @@ modootoday:
 | `hidden`, `list: false` | post | 記事を一覧から外します |
 | `author`, `authors` | post, author, feed | `_data/authors.yml` の id、名前、`{name, url, picture}`。既定はサイトの `author` |
 | `series` | post | 記事を番号付きの連載にまとめます |
-| `image`, `image_alt`, `image_caption` | post | カバー（パスまたは `{path, alt, width, height}`）、代替テキスト、キャプション |
+| `image`, `image_alt`, `image_caption` | post | カバー（パスまたは `{path, alt, width, height}`）、代替テキスト、キャプション。カード一覧でカバーのない記事は文字だけのカードになります |
 | `categories`, `tags` | post | 記事の下に表示し、関連記事を選ぶのに使います |
 | `last_modified_at` | post | 最後に更新した日付 |
 | `deck` | post, news-article | タイトルの下の 1 文 |

@@ -90,7 +90,7 @@ class LayoutPolishTest < Minitest::Test
     css = all_css
     assert_match(/\.mt-related h2 ?\{ ?margin: 0; padding-block-start: 0; border-block-start: 0/, css)
     assert_match(/\.mt-card-post \.mt-card-post-title ?\{ ?margin: 0; padding: 0; border: 0/, css)
-    assert_match(/:not\(:has\(\.mt-card-post-cover\)\)::before ?\{ ?content: ""; display: block; aspect-ratio: 16 ?\/ ?9/, css)
+    refute_match(/mt-card-post[^{]*::before/, css, "no empty picture box on a card without an image")
     assert_match(/animation-timeline: scroll\(self inline\); background: none/, css, "no shade beside a table that does not scroll")
     assert_match(/\.mt-subscribe input ?\{[^}]*border: 1px solid var\(--mt-border-input\)/, css)
   end

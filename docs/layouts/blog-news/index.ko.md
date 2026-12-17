@@ -1,7 +1,7 @@
 ---
 lang: ko
 permalink: /ko/layouts/blog-news/
-source_rev: sha256:747ff24586cf
+source_rev: sha256:50a072721d9f
 nav_order: 50
 title: 블로그와 뉴스
 description: 블로그 목록, 뉴스 첫 화면, 글의 작성자 정보, 작성자 페이지, 언어별 Atom 피드를 만드는 레이아웃과 각 레이아웃의 front matter를 설명합니다.
@@ -133,7 +133,7 @@ modootoday:
 | `hidden`, `list: false` | post | 목록에서 글을 뺍니다 |
 | `author`, `authors` | post, author, feed | `_data/authors.yml`의 id, 이름, `{name, url, picture}`. 기본값은 사이트의 `author` |
 | `series` | post | 글을 번호 붙은 연재로 묶습니다 |
-| `image`, `image_alt`, `image_caption` | post | 표지(경로 또는 `{path, alt, width, height}`), 대체 텍스트, 설명 |
+| `image`, `image_alt`, `image_caption` | post | 표지(경로 또는 `{path, alt, width, height}`), 대체 텍스트, 설명. 카드 목록에서 표지가 없는 글은 글자만 있는 카드가 됩니다 |
 | `categories`, `tags` | post | 글 아래에 나오고 관련 글을 고르는 데 씁니다 |
 | `last_modified_at` | post | 마지막으로 고친 날짜 |
 | `deck` | post, news-article | 제목 아래 한 문장 |

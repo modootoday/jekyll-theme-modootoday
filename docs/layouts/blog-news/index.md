@@ -131,7 +131,7 @@ modootoday:
 | `hidden`, `list: false` | post | Leaves the post out of lists |
 | `author`, `authors` | post, author, feed | Ids from `_data/authors.yml`, names, or `{name, url, picture}`; default: the site's `author` |
 | `series` | post | Groups posts into numbered parts |
-| `image`, `image_alt`, `image_caption` | post | The cover (a path, or `{path, alt, width, height}`), its text alternative and its caption |
+| `image`, `image_alt`, `image_caption` | post | The cover (a path, or `{path, alt, width, height}`), its text alternative and its caption; in card lists a post without one is a text card |
 | `categories`, `tags` | post | Listed under the post and used to pick related posts |
 | `last_modified_at` | post | The date of the last update |
 | `deck` | post, news-article | A sentence under the title |

@@ -21,9 +21,6 @@
   .mt-card-post-excerpt { display: -webkit-box; margin: 0; overflow: hidden; color: mt(muted-foreground); font-size: mt-size(sm); line-height: mt-leading(sm);
     -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; }
   .mt-post-list[data-variant="list"] .mt-card-post-cover { display: none; }
-  // A grid with any cover reserves the 16:9 box on cards without one, so titles and meta line up across the row.
-  .mt-post-list:is([data-variant="grid"], [data-variant="magazine"]):has(.mt-card-post-cover) > .mt-card-post:not(.mt-card-post-featured):not(:has(.mt-card-post-cover))::before {
-    content: ""; display: block; aspect-ratio: 16 / 9; border: 1px solid mt(border); border-radius: mt(radius); background: mt(muted); }
   .mt-card-post-featured .mt-card-post-title { font-size: 1.5rem; line-height: 1.25; }
   @media (min-width: 48rem) {
     .mt-post-list[data-variant="list"] > .mt-card-post:has(.mt-card-post-cover) { flex-direction: row; gap: 1.5rem; }
@@ -49,12 +46,18 @@
       &:has(.mt-card-post-excerpt) > .mt-card-post { grid-row: span 3; }
       &:has(.mt-card-post-cover) {
         > .mt-card-post { grid-row: span 3; }
-        > .mt-card-post > .mt-card-post-cover, > .mt-card-post::before { grid-row: 1; }
+        > .mt-card-post > .mt-card-post-cover { grid-row: 1; }
         .mt-card-post-meta { grid-row: 2; }
         .mt-card-post-title { grid-row: 3; }
       }
       &:has(.mt-card-post-cover):has(.mt-card-post-excerpt) > .mt-card-post { grid-row: span 4; }
     }
+    // A story without an image is a text card: no empty picture box, its text starts at the top of the cell. Written
+    // flat: Ruby Sass drops a nested :not(:has()) that repeats the parent's :has().
+    $nc: unquote('.mt-post-list:is([data-variant="grid"], [data-variant="magazine"]):has(.mt-card-post-cover) > .mt-card-post:not(:has(.mt-card-post-cover))');
+    #{$nc} { display: flex; }
+    #{$nc} > .mt-card-post-body { display: flex; padding-block-start: 0; }
+    #{$nc} :is(.mt-card-post-meta, .mt-card-post-title, .mt-card-post-excerpt) { padding-block-start: 0; margin-block-start: 0; }
     @media (min-width: 48rem) {
       .mt-post-list[data-variant="magazine"] > .mt-card-post-featured { grid-template-rows: none; }
       .mt-post-list[data-variant="magazine"] > .mt-card-post-featured > .mt-card-post-body { display: flex; }

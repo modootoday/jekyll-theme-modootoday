@@ -49,6 +49,9 @@ class StarterFollowupsTest < Minitest::Test
     assert_match(/> \.mt-card-post-body ?\{ ?display: contents/, sub)
     # Each text item sits at the start of its shared track, so a one-line meta beside a wrapped one does not drop.
     assert_match(/\.#{l} :is\(\.mt-card-post-meta, \.mt-card-post-title, \.mt-card-post-excerpt\) ?\{ ?align-self: start/, sub)
+    # A card without an image in a list with covers is a text card at the top of its cell, not an empty picture box.
+    assert_match(/\.#{l}:has\(\.mt-card-post-cover\) > \.mt-card-post:not\(:has\(\.mt-card-post-cover\)\) ?\{ ?display: flex/, sub)
+    assert_match(/:not\(:has\(\.mt-card-post-cover\)\) > \.mt-card-post-body ?\{ ?display: flex; padding-block-start: 0/, sub)
     # The wide magazine lead keeps its own two columns.
     assert_match(/min-width: 48rem\) ?\{ ?\.mt-post-list\[data-variant="?magazine"?\] > \.mt-card-post-featured ?\{ ?grid-template-rows: none/, sub)
   end
