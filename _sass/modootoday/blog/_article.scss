@@ -5,6 +5,7 @@
   .mt-byline { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem 1rem; font-size: mt-size(sm); line-height: mt-leading(sm); color: mt(muted-foreground); }
   .mt-byline p { display: flex; flex-wrap: wrap; align-items: center; gap: .375rem; margin: 0; }
   .mt-byline a { color: mt(foreground); font-weight: 600; }
+  .mt-post-header > [data-part="terms"] { margin-block: .75rem 0; }
   .mt-dateline { color: mt(foreground); font-weight: 700; text-transform: uppercase; letter-spacing: .03em; }
   .mt-post-cover { margin: 1.5rem 0 0; }
   .mt-post-cover img { display: block; inline-size: 100%; block-size: auto; border: 1px solid mt(border); border-radius: mt(radius); }

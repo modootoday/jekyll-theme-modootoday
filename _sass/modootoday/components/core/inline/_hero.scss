@@ -6,6 +6,8 @@
   .mt-hero h1:is(:lang(ko), :lang(ja), :lang(zh)) { letter-spacing: 0; }
   .mt-hero > p:first-of-type { font-size: mt-size(lg); line-height: mt-leading(lg); color: mt(muted-foreground); max-width: 36rem; }
   .mt-hero .mt-actions > a { height: 3rem; padding: 0 1.5rem; }
+  // The hero's padding ends it; a trailing callout's or list's own margin would add a second gap before the first section.
+  .mt-hero > :last-child { margin-bottom: 0; }
   // A hero that is only a title (no lede or actions) keeps the page h1: size, gap and the first section's start.
   .mt-hero-plain { padding-block-start: 0; }
   .mt-hero-plain h1 { font-size: mt-size(3xl); font-weight: mt(heading-weight); letter-spacing: map-get($mt-tracking, heading); margin-bottom: .5em; }
