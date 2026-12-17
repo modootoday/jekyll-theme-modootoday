@@ -1,14 +1,17 @@
 {%- comment -%}The robots meta: noindex (page.noindex, a layout with mt_noindex, a showcase build) and the snippet controls of
-front matter robots: {noindex, nosnippet, max_snippet, max_image_preview, max_video_preview, noarchive, unavailable_after}.
-Only documented directives are printed; modootoday-check reports other keys (adr:modootoday/20261217004808).{%- endcomment -%}
+front matter robots: {noindex, nofollow, noimageindex, notranslate, indexifembedded, none, all, nosnippet, max_snippet,
+max_image_preview, max_video_preview, noarchive, unavailable_after}. Only documented directives are printed; modootoday-check
+reports other keys (adr:modootoday/20261217004808). data-mt-sample marks noindex: true, the sample-page flag the checker reads.{%- endcomment -%}
 {%- assign _rb = page.robots -%}{%- assign _rd = "" -%}
 {%- if page.noindex or layout.mt_noindex or mt_showcase or _rb.noindex == true or _rb.index == false -%}{%- assign _rd = _rd | append: ", noindex" -%}{%- endif -%}
+{%- assign _rf = "nofollow noimageindex notranslate indexifembedded none all" | split: " " -%}
+{%- for _f in _rf -%}{%- if _rb[_f] == true -%}{%- assign _rd = _rd | append: ", " | append: _f -%}{%- endif -%}{%- endfor -%}
 {%- if _rb.nosnippet == true -%}{%- assign _rd = _rd | append: ", nosnippet" -%}{%- endif -%}
 {%- if _rb.max_snippet != nil -%}{%- assign _rd = _rd | append: ", max-snippet:" | append: _rb.max_snippet -%}{%- endif -%}
 {%- if _rb.max_image_preview == "none" or _rb.max_image_preview == "standard" or _rb.max_image_preview == "large" -%}{%- assign _rd = _rd | append: ", max-image-preview:" | append: _rb.max_image_preview -%}{%- endif -%}
 {%- if _rb.max_video_preview != nil -%}{%- assign _rd = _rd | append: ", max-video-preview:" | append: _rb.max_video_preview -%}{%- endif -%}
 {%- if _rb.noarchive == true -%}{%- assign _rd = _rd | append: ", noarchive" -%}{%- endif -%}
-{%- if _rb.unavailable_after -%}{%- assign _ru = _rb.unavailable_after | date_to_xmlschema -%}{%- assign _rd = _rd | append: ", unavailable_after: " | append: _ru -%}{%- endif -%}
+{%- if _rb.unavailable_after -%}{%- assign _ru = _rb.unavailable_after | date: "%Y-%m-%dT%H:%M:%S%:z" -%}{%- assign _rd = _rd | append: ", unavailable_after: " | append: _ru -%}{%- endif -%}
 {%- if _rd != "" %}
-<meta name="robots" content="{{ _rd | remove_first: ", " | escape }}">
+<meta name="robots" content="{{ _rd | remove_first: ", " | escape }}"{% if page.noindex %} data-mt-sample{% endif %}>
 {%- endif -%}

@@ -30,8 +30,14 @@ class NewWindowCheckTest < Minitest::Test
   def test_normal_page_external_ok = refute_match(/leaves the sample/, run_on("[Docs](https://x.test/)\n"))
 
   def test_built_root_link_in_demo_warns
-    html = "<meta name=\"robots\" content=\"noindex\"><main><a href=\"/base/#\">A</a></main>"
+    html = "<meta name=\"robots\" content=\"noindex\" data-mt-sample><main><a href=\"/base/#\">A</a></main>"
     assert_match(/resolves to the site root/, run_on("A\n", html: html))
+  end
+
+  # robots: {noindex: true} on a real page prints the same content without the sample marker.
+  def test_built_noindex_page_that_is_no_sample_ok
+    html = "<meta name=\"robots\" content=\"noindex\"><main><a href=\"/base/\">Home</a></main>"
+    refute_match(/resolves to the site root/, run_on("A\n", html: html))
   end
 
   def test_built_offline_page_home_link_ok

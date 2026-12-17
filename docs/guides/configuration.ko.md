@@ -1,7 +1,7 @@
 ---
 lang: ko
 permalink: /ko/guides/configuration/
-source_rev: sha256:a8580f8fd7cf
+source_rev: sha256:86c7e5013264
 nav_order: 20
 title: 설정
 description: _config.yml의 modootoday 키 아래에 두는 사이트 전체 설정을 모두 정리하고, 각 설정의 기본값, 바뀌는 점, 자세히 설명하는 페이지를 알려 줍니다.
@@ -189,7 +189,7 @@ github:
 
 ### 스니펫 제어
 
-페이지는 front matter의 `robots:`로 검색 결과가 자신을 어떻게 인용할지 정합니다. 테마는 이 값과 `noindex: true`를 합쳐 `<meta name="robots">` 하나를 출력하며, 둘 다 없으면 태그를 넣지 않습니다. 검색 엔진이 문서로 밝힌 지시어만 출력합니다. `noindex`(또는 `index: false`), `nosnippet`, `max_snippet`(글자 수, `0`은 스니펫 없음, `-1`은 제한 없음), `max_image_preview`(`none`, `standard`, `large`), `max_video_preview`(초, `-1`은 제한 없음), `noarchive`, `unavailable_after`(날짜)입니다. Google의 AI 개요와 AI 모드도 같은 제어를 따릅니다. `noai`처럼 어느 검색 엔진도 문서로 밝히지 않은 키나 값은 `modootoday-check`가 알려 줍니다(adr:modootoday/20261217004808).
+페이지는 front matter의 `robots:`로 검색 결과가 자신을 어떻게 인용할지 정합니다. 테마는 이 값과 `noindex: true`를 합쳐 `<meta name="robots">` 하나를 출력하며, 둘 다 없으면 태그를 넣지 않습니다. 검색 엔진이 문서로 밝힌 지시어만 출력합니다. `noindex`(또는 `index: false`), `nofollow`, `noimageindex`, `notranslate`, `indexifembedded`, `none`, `all`(각각 `true`일 때 출력), `nosnippet`, `max_snippet`(글자 수, `0`은 스니펫 없음, `-1`은 제한 없음), `max_image_preview`(`none`, `standard`, `large`), `max_video_preview`(초, `-1`은 제한 없음), `noarchive`, `unavailable_after`(날짜)입니다. Google의 AI 개요와 AI 모드도 같은 제어를 따릅니다. `noai`처럼 어느 검색 엔진도 문서로 밝히지 않은 키나 값은 `modootoday-check`가 알려 줍니다(adr:modootoday/20261217004808).
 
 ```yaml
 ---

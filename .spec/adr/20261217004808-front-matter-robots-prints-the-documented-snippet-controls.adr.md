@@ -16,10 +16,12 @@ A page could only ask for `noindex` (front matter `noindex: true`, a layout with
 
 ## Decision
 
-- Front matter `robots:` is a map with the keys `noindex`, `index` (false is noindex), `nosnippet`, `max_snippet`, `max_image_preview` (`none`, `standard`, `large`), `max_video_preview`, `noarchive` and `unavailable_after` (a date). `_includes/modootoday/meta/robots.html` prints them, with the existing noindex sources, as one `<meta name="robots">` in that order; no directive means no tag.
+- Front matter `robots:` is a map with the keys `noindex`, `index` (false is noindex), Google's other documented rules `nofollow`, `noimageindex`, `notranslate`, `indexifembedded`, `none` and `all` (each printed when true), `nosnippet`, `max_snippet`, `max_image_preview` (`none`, `standard`, `large`), `max_video_preview`, `noarchive` and `unavailable_after` (a date). `_includes/modootoday/meta/robots.html` prints them, with the existing noindex sources, as one `<meta name="robots">` in that order; no directive means no tag.
 - Only these directives are printed. Other keys and values print nothing, and `modootoday-check` reports them as errors, so a typo is not silent.
 - Part of a page is kept out of snippets with the `data-nosnippet` attribute, which only a layout or include can write; page bodies stay plain Markdown.
 - A site default comes from Jekyll `defaults:`; there is no `modootoday` key for it.
+
+- `noindex: true`, the flag sample pages already use, adds `data-mt-sample` to the tag, so the checker's sample-link rules apply to sample pages and not to a real page with `robots: {noindex: true}`.
 
 ## Consequences
 
