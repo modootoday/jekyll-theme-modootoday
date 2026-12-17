@@ -35,6 +35,8 @@ class StarterFollowupsTest < Minitest::Test
     blog = css("modootoday-blog.css")
     sub = blog[/@supports \(grid-template-rows: ?subgrid\).*?(?=\.mt-badge\[data-variant)/]
     assert sub, "a subgrid block behind @supports"
+    # The span fixes use :has(); Firefox 78-120 has subgrid without :has(), so the block needs both or parts overlap.
+    assert_match(/\A@supports \(grid-template-rows: ?subgrid\) and selector\(:has\(\*\)\) ?\{/, sub)
     l = 'mt-post-list:is\(\[data-variant="?grid"?\], \[data-variant="?magazine"?\]\)'
     # Every card, the lead too, spans the same tracks, or a lead beside other cards staggers their rows.
     assert_match(/\.#{l} > \.mt-card-post ?\{ ?display: grid; grid-row: span 2; grid-template-rows: subgrid; row-gap: 0/, sub)
