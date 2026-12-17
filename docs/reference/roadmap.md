@@ -19,7 +19,7 @@ description: What the theme supports today, which stacks it runs on, and the the
 - Documentation in English, Korean and Japanese.
 - Five presets that restyle the whole site from one key, and three color inputs (accent, neutral, contrast); see [Presets](../guides/customize.md#presets) and [Brand tokens](../recipes/brand-tokens.md#three-color-inputs).
 - Thirteen starter sites, each a template repository with a live demo ([Starter sites](../guides/install.md#starter-sites)).
-- An installable site that can be read offline ([Installable site](../recipes/pwa.md)), feeds for blogs, releases and podcasts, release pages and download tables.
+- An installable site that can be read offline ([Installable site](../recipes/pwa.md)), feeds for blogs and releases, release pages and download tables.
 - Heading anchor links, page footer links (edit this page, report an issue, a feedback question), a print stylesheet and crossfading page transitions.
 
 ## Compatibility
@@ -32,6 +32,7 @@ description: What the theme supports today, which stacks it runs on, and the the
 The work planned next, in no promised order. New components and options are added without breaking existing sites.
 
 - Search controls: per-page snippet controls, a `robots.txt` with a choice of AI crawler policies, a last-updated date stamped from git, and checker warnings where structured data misses what Google Search asks for a rich result.
+- A podcast RSS feed written from episode pages, in the next release.
 - A notice on a translated page that lags its source.
 - Search results that open at the matching heading.
 - Image zoom and a reading progress bar without script, and "make available offline" in the page actions menu.
