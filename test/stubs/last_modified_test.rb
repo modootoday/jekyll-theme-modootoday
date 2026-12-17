@@ -62,4 +62,44 @@ class LastModifiedTest < StubsCase
     assert_equal 2, code
     assert_includes e, "not in a git repository"
   end
+
+  def test_planned_record_pages_are_left_to_records
+    config "modootoday:\n  records:\n    tools: {title: name}\n"
+    file "_data/tools.json", %([{"slug": "saw", "name": "Saw"}]\n)
+    commit "2026-02-01T00:00:00+00:00"
+    o, e, code = stubs("--records", "--last-modified", "--write")
+    assert_equal 0, code, o + e
+    refute_includes read("tools/saw.md"), "last_modified_at"
+  end
+
+  def test_keeps_crlf_and_stamps_front_matter_closed_at_the_end_of_the_file
+    file "crlf.md", "---\r\ntitle: C\r\n---\r\nC\r\n"
+    file "bare.md", "---\ntitle: Bare\n---"
+    commit "2026-02-01T00:00:00+00:00"
+    stubs("--last-modified", "--write")
+    assert_equal "---\r\ntitle: C\r\nlast_modified_at: 2026-02-01T00:00:00+00:00\r\n---\r\nC\r\n", read("crlf.md")
+    assert_equal "---\ntitle: Bare\nlast_modified_at: 2026-02-01T00:00:00+00:00\n---\n", read("bare.md")
+  end
+
+  def test_a_removed_line_that_looks_like_a_diff_header_is_an_edit
+    stubs("--last-modified", "--write")
+    commit "2026-02-01T00:00:00+00:00"
+    file "a.md", read("a.md") + "-- note\n"
+    commit "2026-02-02T00:00:00+00:00"
+    stubs("--last-modified", "--write")
+    commit "2026-02-03T00:00:00+00:00"
+    file "a.md", read("a.md").sub("-- note\n", "")
+    commit "2026-02-04T00:00:00+00:00"
+    stubs("--last-modified", "--write")
+    assert_includes read("a.md"), "last_modified_at: 2026-02-04T00:00:00+00:00\n"
+  end
+
+  def test_a_rename_keeps_the_date_of_the_last_edit
+    stubs("--last-modified", "--write")
+    commit "2026-02-01T00:00:00+00:00"
+    git("mv", "a.md", "renamed.md")
+    commit "2026-03-01T00:00:00+00:00"
+    stubs("--last-modified", "--write")
+    assert_includes read("renamed.md"), "last_modified_at: 2026-01-02T03:04:05+09:00\n"
+  end
 end
