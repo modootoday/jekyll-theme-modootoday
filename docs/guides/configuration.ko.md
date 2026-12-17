@@ -1,7 +1,7 @@
 ---
 lang: ko
 permalink: /ko/guides/configuration/
-source_rev: sha256:9c6c162fbeb0
+source_rev: sha256:b3f445f766fe
 nav_order: 20
 title: 설정
 description: _config.yml의 modootoday 키 아래에 두는 사이트 전체 설정을 모두 정리하고, 각 설정의 기본값, 바뀌는 점, 자세히 설명하는 페이지를 알려 줍니다.
@@ -185,7 +185,7 @@ github:
     html_url: https://github.com/OWNER/REPO/releases/tag/v1.2.0
 ```
 
-`jekyll-seo-tag`를 쓰려면 `seo: false`로 두고 `_includes/head-custom.html`에 jekyll-seo-tag의 `seo` 태그를 넣으세요. front matter의 `last_modified_at:`으로 수정일을 표시할 수 있습니다. 이동 경로의 첫 항목은 홈 페이지 front matter에 `short_title:`이 있으면 그것을, 없으면 `title`을 보여 줍니다. 엄격한 콘텐츠 보안 정책은 [CSP](../recipes/csp.ko.md)를 보세요.
+`jekyll-seo-tag`를 쓰려면 `seo: false`로 두고 `_includes/head-custom.html`에 jekyll-seo-tag의 `seo` 태그를 넣으세요. front matter의 `last_modified_at:`으로 수정일을 표시할 수 있으며, [`modootoday-stubs --last-modified`](#git으로-마지막-수정일-기록)가 git에서 이 값을 써 줍니다. 이동 경로의 첫 항목은 홈 페이지 front matter에 `short_title:`이 있으면 그것을, 없으면 `title`을 보여 줍니다. 엄격한 콘텐츠 보안 정책은 [CSP](../recipes/csp.ko.md)를 보세요.
 
 ### 스니펫 제어
 
@@ -213,6 +213,17 @@ disallow: [/drafts/]
 ```
 
 크롤러는 `https://example.com/robots.txt`처럼 호스트 루트에 있는 robots.txt만 읽습니다. `https://OWNER.github.io/REPO/`의 프로젝트 사이트에는 자기 호스트 루트가 없어서 robots.txt가 무시되며, `baseurl`이 있으면 `modootoday-check`가 경고합니다. 이런 사이트에서 정책을 정하려면 프로젝트에 사용자 지정 도메인을 쓰거나, `OWNER.github.io` 사용자 또는 조직 사이트에 robots.txt를 두고 `sitemaps:`에 각 프로젝트의 사이트맵을 적으세요. 어느 쪽이든 사이트맵을 Google Search Console과 Bing 웹마스터 도구에도 제출하세요.
+
+### git으로 마지막 수정일 기록
+
+front matter의 `last_modified_at:`은 페이지 메타 줄의 "마지막 수정" 날짜, 글 바이라인, `article:modified_time`, JSON-LD의 `dateModified`, 그리고 `jekyll-sitemap`이 있으면 사이트맵의 `lastmod`에 쓰입니다. GitHub Pages는 git을 실행하지 않으므로 테마가 날짜를 직접 읽을 수 없고, 대신 `modootoday-stubs`가 소스에 써 줍니다(adr:modootoday/20261217005305).
+
+```sh
+bundle exec modootoday-stubs . --last-modified --write
+git commit -am "chore: stamp last_modified_at"
+```
+
+front matter가 있는 모든 페이지, 모든 글, `output: true`인 컬렉션의 모든 문서에 `last_modified_at:`을 씁니다. 값은 그 파일의 다른 줄을 바꾼 가장 최근 커밋의 작성 날짜이므로, 이 값을 담은 커밋이 날짜를 옮기지 않습니다. 변경을 커밋한 뒤에 실행하세요. git이 아직 추적하지 않는 파일의 front matter는 그대로 둡니다. `last_modified_at: false`인 페이지는 건드리지 않고 날짜도 보여 주지 않습니다. CI에서 `--last-modified --check`는 값이 없거나 오래되면 실패합니다. 전체 기록이 필요하며(`actions/checkout`의 `fetch-depth: 0`), 얕은 클론에서는 실행을 거부합니다.
 
 ## 언어
 

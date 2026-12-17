@@ -1,0 +1,76 @@
+# frozen_string_literal: true
+
+require "open3"
+
+module Modootoday
+  module Stubs
+    # --last-modified: front matter last_modified_at for every page, post and output-collection document, from git: the
+    # author date of the newest commit that changed the file in any other line, so committing a stamp does not move it.
+    # GitHub Pages runs no git, so the date is committed data the theme reads (adr:modootoday/20261217005305).
+    class LastModified
+      LINE = /^last_modified_at:[^\n]*\n/
+
+      def initialize(source)
+        @s = source
+      end
+
+      # { file relative to SRC => its text with the stamp }; files git does not track yet are left alone.
+      def wanted
+        guard!
+        files.each_with_object({}) do |rel, out|
+          text = File.read(@s.path(rel))
+          fm = @s.front_matter_of(rel)
+          next if fm.nil? || fm["last_modified_at"] == false || fm.key?("record") || Pwa.ours?(text)
+
+          date = changed(rel) or next
+          out[rel] = stamp(text, date)
+        end
+      end
+
+      def orphans = []
+
+      # Pages, then _posts and the documents of collections with output: true (under collections_dir).
+      def files
+        cfg = @s.config
+        base = cfg["collections_dir"].to_s.empty? ? "" : "#{cfg['collections_dir'].to_s.chomp('/')}/"
+        sets = cfg["collections"].is_a?(Hash) ? cfg["collections"].select { |_, v| v.is_a?(Hash) && v["output"] == true }.keys : []
+        docs = (["posts"] | sets).flat_map { |l| Dir.glob("#{base}_#{l}/**/*.md", base: @s.root) }
+        (@s.pages.map(&:rel) + docs.sort).uniq
+      end
+
+      def stamp(text, date)
+        head = text[Markdown::FM]
+        line = "last_modified_at: #{date}\n"
+        (head.match?(LINE) ? head.sub(LINE, line) : head.sub(/---\r?\n\z/, "#{line}---\n")) + text[head.size..]
+      end
+
+      private
+
+      def guard!
+        out, ok = git("rev-parse", "--is-shallow-repository")
+        raise ConfigError, "#{@s.root}: not in a git repository (--last-modified reads the dates from git log)" unless ok
+        raise ConfigError, "#{@s.root}: a shallow clone has no history; fetch it all (actions/checkout fetch-depth: 0)" if out.strip == "true"
+      end
+
+      # Each commit's diff, newest first; the first one that touches a line other than the stamp gives the date.
+      def changed(rel)
+        out, ok = git("log", "--no-color", "--format=%x00%aI", "-p", "--unified=0", "--", rel)
+        return unless ok
+
+        out.split("\x00").drop(1).each do |chunk|
+          date, *lines = chunk.lines
+          edits = lines.select { |l| l.match?(/\A[+-](?![+-]{2} )/) }
+          return date.strip if edits.any? { |l| !l[1..].match?(/\Alast_modified_at:/) }
+        end
+        nil
+      end
+
+      def git(*args)
+        out, st = Open3.capture2("git", *args, chdir: @s.root, err: File::NULL)
+        [out, st.success?]
+      rescue SystemCallError
+        ["", false]
+      end
+    end
+  end
+end

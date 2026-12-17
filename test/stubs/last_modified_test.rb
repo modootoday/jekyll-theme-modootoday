@@ -1,0 +1,65 @@
+# frozen_string_literal: true
+# modootoday-stubs --last-modified: last_modified_at from the newest commit that changed a file other than in that line.
+require_relative "stubs_case"
+
+class LastModifiedTest < StubsCase
+  def git(*args, date: "2026-01-02T03:04:05+09:00")
+    env = { "GIT_AUTHOR_DATE" => date, "GIT_COMMITTER_DATE" => date, "GIT_AUTHOR_NAME" => "t", "GIT_AUTHOR_EMAIL" => "t@example.invalid",
+            "GIT_COMMITTER_NAME" => "t", "GIT_COMMITTER_EMAIL" => "t@example.invalid", "GIT_CONFIG_GLOBAL" => File::NULL }
+    out, st = Open3.capture2e(env, "git", *args, chdir: @src)
+    assert st.success?, out
+  end
+
+  def commit(date) = (git("add", "-A"); git("commit", "-q", "-m", "c", date: date))
+
+  def setup
+    super
+    git("init", "-q")
+    config "collections: {jobs: {output: true}, notes: {}}\n"
+    file "a.md", "---\ntitle: A\n---\n# A\n"
+    file "b.md", "---\ntitle: B\nlast_modified_at: 2020-01-01\n---\nB\n"
+    file "plain.md", "# no front matter\n"
+    file "off.md", "---\nlast_modified_at: false\n---\nOff\n"
+    file "_posts/2026-01-01-p.md", "---\n---\nP\n"
+    file "_jobs/j.md", "---\ntitle: J\n---\nJ\n"
+    file "_notes/n.md", "---\ntitle: N\n---\nN\n"
+    commit "2026-01-02T03:04:05+09:00"
+  end
+
+  def test_stamps_pages_posts_and_output_collections
+    o, e, code = stubs("--last-modified", "--write")
+    assert_equal 0, code, o + e
+    assert_equal "---\ntitle: A\nlast_modified_at: 2026-01-02T03:04:05+09:00\n---\n# A\n", read("a.md")
+    assert_equal "---\ntitle: B\nlast_modified_at: 2026-01-02T03:04:05+09:00\n---\nB\n", read("b.md"), "the stamp line is replaced in place"
+    assert_includes read("_posts/2026-01-01-p.md"), "last_modified_at: 2026-01-02T03:04:05+09:00\n"
+    assert_includes read("_jobs/j.md"), "last_modified_at: 2026-01-02T03:04:05+09:00\n"
+    refute_includes read("_notes/n.md"), "last_modified_at", "a collection without output has no pages"
+    assert_equal "# no front matter\n", read("plain.md")
+    assert_equal "---\nlast_modified_at: false\n---\nOff\n", read("off.md")
+  end
+
+  def test_committing_the_stamp_does_not_move_it_and_an_edit_does
+    stubs("--last-modified", "--write")
+    commit "2026-03-01T00:00:00+00:00"
+    assert_equal 0, stubs("--last-modified", "--check")[2], "a stamp-only commit is not a change"
+    file "a.md", read("a.md").sub("# A", "# A, edited")
+    file "new.md", "---\n---\nNew\n"
+    commit "2026-04-05T06:07:08+00:00"
+    _, e, code = stubs("--last-modified", "--check")
+    assert_equal 1, code
+    assert_includes e, "update a.md (stale)"
+    assert_includes e, "update new.md (stale)"
+    stubs("--last-modified", "--write")
+    assert_includes read("a.md"), "last_modified_at: 2026-04-05T06:07:08+00:00\n"
+    assert_includes read("b.md"), "last_modified_at: 2026-01-02T03:04:05+09:00\n"
+    file "untracked.md", "---\n---\nU\n"
+    assert_equal 0, stubs("--last-modified", "--check")[2], "an untracked file is left alone"
+  end
+
+  def test_needs_git_history
+    FileUtils.rm_rf(File.join(@src, ".git"))
+    _, e, code = stubs("--last-modified")
+    assert_equal 2, code
+    assert_includes e, "not in a git repository"
+  end
+end

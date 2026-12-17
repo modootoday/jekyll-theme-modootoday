@@ -12,7 +12,9 @@ name, url, description, image and inLanguage mirror the Open Graph tags; mainEnt
 {%- if page.layout == "hub" and page.cards and page.schema.hasPart == nil %},"hasPart":[{% for c in page.cards %}{% unless forloop.first %},{% endunless %}{"@type":"WebPage","name":{{ c.title | jsonify }},"url":{{ c.url | absolute_url | jsonify }}}{% endfor %}]{% endif -%}
 {%- if page.layout == "legal" -%}
 {%- if page.effective and page.schema.datePublished == nil %},"datePublished":{{ page.effective | date_to_xmlschema | jsonify }}{% endif -%}
-{%- if page.updated and page.schema.dateModified == nil %},"dateModified":{{ page.updated | date_to_xmlschema | jsonify }}{% endif -%}
 {%- endif -%}
+{%- comment -%}dateModified: a legal page's updated:, else last_modified_at (front matter, or modootoday-stubs --last-modified).{%- endcomment -%}
+{%- assign _ld_wm = page.last_modified_at -%}{%- if page.layout == "legal" and page.updated -%}{%- assign _ld_wm = page.updated -%}{%- endif -%}
+{%- if _ld_wm and page.schema.dateModified == nil %},"dateModified":{{ _ld_wm | date_to_xmlschema | jsonify }}{% endif -%}
 {%- if _ld_kind == "page" and page.schema -%}{%- include modootoday/jsonld/props.html -%}{%- endif -%}
 }

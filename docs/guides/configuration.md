@@ -179,7 +179,7 @@ github:
     html_url: https://github.com/OWNER/REPO/releases/tag/v1.2.0
 ```
 
-To use `jekyll-seo-tag` instead, set `seo: false` and put the jekyll-seo-tag `seo` tag in `_includes/head-custom.html`. A page can show its date with `last_modified_at:` in front matter. The first breadcrumb shows the home page `short_title:` (front matter) when set, otherwise its `title`. Strict Content Security Policy: see [CSP](../recipes/csp.md).
+To use `jekyll-seo-tag` instead, set `seo: false` and put the jekyll-seo-tag `seo` tag in `_includes/head-custom.html`. A page can show its date with `last_modified_at:` in front matter, which [`modootoday-stubs --last-modified`](#last-updated-from-git) can write from git. The first breadcrumb shows the home page `short_title:` (front matter) when set, otherwise its `title`. Strict Content Security Policy: see [CSP](../recipes/csp.md).
 
 ### Snippet controls
 
@@ -207,6 +207,17 @@ disallow: [/drafts/]
 ```
 
 Crawlers read robots.txt only at the root of a host, such as `https://example.com/robots.txt`. A project site at `https://OWNER.github.io/REPO/` has no host root of its own, so its robots.txt is ignored and `modootoday-check` warns when `baseurl` is set. To set a policy there, use a custom domain for the project, or put the robots.txt in the `OWNER.github.io` user or organization site and list each project's sitemap in its `sitemaps:`. Either way, submit the sitemap in Google Search Console and Bing Webmaster Tools too.
+
+### Last updated from git
+
+`last_modified_at:` in front matter feeds the "Last updated" date in the page meta row, the post byline, `article:modified_time`, `dateModified` in the JSON-LD and, with `jekyll-sitemap`, the sitemap's `lastmod`. GitHub Pages runs no git, so the theme cannot read the date itself; `modootoday-stubs` writes it into the source instead (adr:modootoday/20261217005305):
+
+```sh
+bundle exec modootoday-stubs . --last-modified --write
+git commit -am "chore: stamp last_modified_at"
+```
+
+It sets `last_modified_at:` on every page with front matter, every post and every document of a collection with `output: true`, to the author date of the newest commit that changed the file in any other line, so the commit that carries the stamp does not move it. Run it after committing your changes; files git does not track yet keep their front matter. A page with `last_modified_at: false` is left alone and shows no date. In CI, `--last-modified --check` fails while a stamp is missing or stale; it needs the whole history (`fetch-depth: 0` in `actions/checkout`), and a shallow clone is refused.
 
 ## Languages
 

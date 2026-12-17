@@ -1,7 +1,8 @@
 # frozen_string_literal: true
 # Search controls on the docs starter: the robots meta from front matter robots: (snippet controls) and the robots layout
-# (robots.txt with AI crawler presets).
+# (robots.txt with AI crawler presets), and last_modified_at in the page node and the visible date.
 require "minitest/autorun"
+require "time"
 require_relative "../../support/layout_site"
 require_relative "../../../lib/modootoday/check"
 
@@ -13,6 +14,7 @@ class SearchControlsTest < Minitest::Test
     "t/hidden.md" => ["title: Hidden\nnoindex: true\n"],
     "t/snip.md" => ["title: Snip\nrobots: {nosnippet: true, max_snippet: 0, max_image_preview: large, max_video_preview: -1, noarchive: true, unavailable_after: 2027-01-31}\n"],
     "t/both.md" => ["title: Both\nnoindex: true\nrobots: {max_image_preview: huge, noai: true}\n"],
+    "t/stamped.md" => ["title: Stamped\nlast_modified_at: 2026-12-01T10:00:00+09:00\n"],
     "robots.txt" => ["layout: robots\nai: block-training\ndisallow: [/drafts/]\nsitemaps: [/sitemap.xml, https://example.org/blog/sitemap.xml]\n", "# Contact: see /about/\n"],
     "t/all.txt" => ["layout: robots\nai: block-all-ai\nsitemaps: false\n", ""],
     "t/open.txt" => ["layout: robots\n", ""],
@@ -87,5 +89,13 @@ class SearchControlsTest < Minitest::Test
       assert_match(/ai must be allow-all, block-training, block-all-ai/, ctx.errs.join)
       assert_match(%r{under baseurl /repo it is ignored}, ctx.warns.join)
     end
+  end
+
+  def test_last_modified_at_reaches_the_page_node_and_the_page
+    s = built.last
+    page = graph(s, "t/stamped").find { |n| n["@id"].to_s.end_with?("#webpage") }
+    assert_equal Time.parse("2026-12-01T10:00:00+09:00"), Time.parse(page["dateModified"])
+    assert_match(/<time datetime="[^"]+">2026-12-01<\/time>/, html(s, "t/stamped"))
+    refute graph(s, "t/plain").find { |n| n["@id"].to_s.end_with?("#webpage") }.key?("dateModified")
   end
 end
