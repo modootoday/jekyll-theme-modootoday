@@ -1,13 +1,14 @@
 # frozen_string_literal: true
 # Component examples in a built docs site, checked in the HTML (the browser half is test/system/audit/features/components.mjs).
-# Usage: ruby test/system/docs/examples.rb SITE_DIR
+# Usage: ruby test/system/docs/examples.rb SITE_DIR [DOCS_DIR]
 # Fails on Markdown or Liquid that reached the page as text, an example whose source or front matter block is empty,
 # hidden or not valid YAML equal to the page's sections: entry, and a list form of a c: section with no rule in its sheet.
 require "nokogiri"
 require "yaml"
+require_relative "../../../lib/modootoday/markdown"
 
 site = File.expand_path(ARGV[0] || "docs/_site")
-docs = File.expand_path("../../../docs", __dir__)
+docs = File.expand_path(ARGV[1] || File.expand_path("../../../docs", __dir__))
 PAGES = { "components/index" => "components/", "components/kitchen-sink" => "components/kitchen-sink/",
           "components/kitchen-sink-rtl" => "components/kitchen-sink-rtl/", "recipes/figures/charts" => "recipes/figures/charts/",
           "recipes/figures/widgets" => "recipes/figures/widgets/", "recipes/figures/math-diagrams" => "recipes/figures/math-diagrams/" }.freeze
@@ -23,7 +24,7 @@ PAGES.each do |src, url|
     html = File.join(site, lang, url, "index.html")
     next unless File.exist?(file) && File.exist?(html)
 
-    entries = (YAML.safe_load(File.read(file)[/\A---\n(.*?)\n---/m, 1].to_s) || {})["sections"] || []
+    entries = Modootoday::Markdown.fm(File.read(file))["sections"] || []
     byname = entries.to_h { |e| [e.is_a?(Hash) ? e["name"] : e, e] }
     doc = Nokogiri::HTML(File.read(html))
     at = "/#{lang.empty? ? '' : "#{lang}/"}#{url}"
@@ -41,7 +42,7 @@ PAGES.each do |src, url|
         fm = code.at_css(".docs-ex-fm + div pre")
         if fm
           shown = begin
-            YAML.safe_load(fm.text)
+            YAML.safe_load(fm.text, permitted_classes: [Date, Time])
           rescue Psych::Exception => e
             "#{e.class}: #{e.message[0, 60]}"
           end

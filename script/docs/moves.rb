@@ -1,6 +1,7 @@
 # frozen_string_literal: true
 
 require "yaml"
+require "date"
 require_relative "../../lib/modootoday/i18n"
 require_relative "../starters/render"
 
@@ -81,7 +82,7 @@ module DocsIndex
       end
     end
 
-    def full = Array(YAML.safe_load(File.read("#{@t.root}/_config.yml")).dig("modootoday", "full_languages"))
+    def full = Array(YAML.safe_load(File.read("#{@t.root}/_config.yml"), permitted_classes: [Date, Time]).dig("modootoday", "full_languages"))
 
     MOVED = { "ko" => "%s 스타터의 데모로 옮겼습니다.", "ja" => "%s スターターのデモに移りました。" }.freeze
     # Stub titles per language, keyed by the moved page (Row#key); a page without one keeps the English title.
