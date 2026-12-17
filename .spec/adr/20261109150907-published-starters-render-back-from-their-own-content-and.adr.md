@@ -3,7 +3,7 @@ id: adr:modootoday/20261109150907
 title: Published starters render back from their own content and the docs demos move through script/docs-index
 status: active
 created: 2026-11-09T15:09:07Z
-updated: 2026-11-09T15:32:46Z
+updated: 2026-12-17T11:51:26Z
 rel:
   governs: [script/starters, script/docs/moves.rb, docs/_includes/live-demo.html, test/system/site/demos.mjs, docs/_layouts/layout-reference.html]
   depends_on: [adr:modootoday/20261104171142, adr:modootoday/20261104171141]
@@ -27,6 +27,7 @@ rel:
 - **New-window link.** The link takes the theme's own new-window attributes: `target`, `rel`, `data-mt-new-window` and `aria-describedby` pointing at the localized hint the default layout prints. It does not use a hidden span inside the link, because `modootoday-check` warns about a new-window link without the hint, and the docs then hold no second copy of the string.
 - **Other docs pages.** A page that links a moved demo, such as the shell layouts or the generated pages recipe, uses a plain Markdown link titled `new-window`. A test fails when a starter address in `docs/` is not the page of a moved row.
 - **Previews.** Each preview is an 800 by 500 WebP screenshot of the live demo, taken with a remote browser. A row without a committed preview shows only the link.
+- Amended by [[adr:modootoday/20261217113142]]: the previews are no longer taken by hand from the live demo. `script/docs/previews.mjs` writes a light and a dark 800 by 500 WebP for every reference row from fresh demo builds of this checkout, and `test/project/docs_moves_test.rb` fails on a reference row without both, so no row shows only the link.
 - **QA on demo builds.** The Starters workflow runs the starter audit: the showcase, then shots, overflow, axe, page types, offsets and CSP from the `STARTERS` lists in `test/system/audit/config.mjs`, each naming only `qa:` pages. Visual regression and Lighthouse on the demo builds run as their own jobs in `visual.yml` and `lighthouse.yml`, which the release check already starts. Lighthouse does not score SEO there, because a demo is `noindex`.
 - **Docs data removed.** The docs site's record set (`records:` in `docs/_config.yml` and `docs/_data/plugins.json`) moved with the records demo to the docs starter.
 

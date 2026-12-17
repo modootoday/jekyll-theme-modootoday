@@ -1,7 +1,8 @@
 # frozen_string_literal: true
 # The docs demo to starter map (sot:modootoday/docs-demo-to-starter-map, "Verification"): its rows, the pages of done
 # waves (a reference page with the live-demo include, or a redirect stub), the starter pages they point to, every layout
-# in section 6, and the QA lists, which name no moved docs URL and only starter pages the starter's qa: list has.
+# in section 6, the QA lists, which name no moved docs URL and only starter pages the starter's qa: list has, and the
+# layout previews, a light and a dark one per reference row.
 require "minitest/autorun"
 require "yaml"
 require_relative "../../script/docs/tree"
@@ -140,7 +141,7 @@ class DocsMovesTest < Minitest::Test
   end
 
   # The previews are written by script/docs/previews.mjs (adr:modootoday/20261217113142): a light and a dark WebP of 800 x 500 for
-  # every reference row, nothing else in the folder, and the live-demo include picks the dark one in a <picture>.
+  # every reference row, nothing else in the folder, and the live-demo include prints both for docs.css to pick by scheme.
   def test_every_reference_row_has_a_light_and_a_dark_preview
     names = moves.moved.select(&:ref?).map { |r| File.basename(r.key) }
     want = names.flat_map { |n| ["#{n}.webp", "#{n}-dark.webp"] }.sort
@@ -148,7 +149,11 @@ class DocsMovesTest < Minitest::Test
     assert_equal want, Dir.children(dir).sort
     want.each { |f| assert_equal [800, 500], webp_size(File.binread("#{dir}/#{f}")), f }
     inc = File.read("#{DOCS}/_includes/live-demo.html")
-    assert_includes inc, '<picture><source media="(prefers-color-scheme: dark)" srcset="{{ _ld.preview | replace: ".webp", "-dark.webp"'
+    assert_includes inc, '<img class="docs-preview-light" src="{{ _ld.preview | relative_url }}"'
+    assert_includes inc, '<img class="docs-preview-dark" src="{{ _ld.preview | replace: ".webp", "-dark.webp" | relative_url }}"'
+    css = File.read("#{DOCS}/assets/css/docs.css")
+    ['[data-theme="dark"] .docs-live-preview .docs-preview-dark { display: block; }',
+     ':root:not([data-theme="light"]) .docs-live-preview .docs-preview-dark { display: block; }'].each { |r| assert_includes css, r }
   end
 
   def webp_size(b)
