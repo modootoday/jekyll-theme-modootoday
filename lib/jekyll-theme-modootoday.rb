@@ -5,6 +5,7 @@
 # Enable with `plugins: [jekyll-theme-modootoday]`. For every Markdown page without a stub it adds the
 # same virtual page a hand-written stub would be:
 #   <name>.md.txt  {layout: twin, twin_of: <name>.md, permalink: /<name>/index.md}
+#   the same beside each Markdown post and output-collection document, at its URL with index.md, or .md for .html
 #   llms.txt / llms-full.txt at / and at /<lang>/ for each language with pages (layouts llms / llms-full)
 # so output is identical to the stub-based (GitHub Pages) setup. Existing pages/stubs always win.
 require "jekyll"
@@ -45,6 +46,11 @@ module JekyllThemeModootoday
           d = File.dirname(p.path)
           add.call(d == "." ? "" : d, "#{p.name}.txt", "layout" => "twin", "twin_of" => p.name, "permalink" => url)
         end
+        documents(site).each do |doc|
+          url = doc.url.end_with?("/") ? "#{doc.url}index.md" : "#{doc.url.delete_suffix('.html')}.md"
+          name = File.basename(doc.relative_path)
+          add.call(File.dirname(doc.relative_path), "#{name}.txt", "layout" => "twin", "twin_of" => name, "permalink" => url)
+        end
       end
       return unless cfg.fetch("llms", true)
 
@@ -54,6 +60,13 @@ module JekyllThemeModootoday
         dir = l.empty? || md.none? { |p| p.data["lang"] == l && p.relative_path.start_with?("#{l}/") } ? "" : l
         add.call(dir, "llms.txt", { "layout" => "llms", "permalink" => "#{url}llms.txt" }.merge(extra))
         add.call(dir, "llms-full.txt", { "layout" => "llms-full", "permalink" => "#{url}llms-full.txt" }.merge(extra))
+      end
+    end
+
+    # Posts and documents of output collections that are Markdown and want a twin (adr:modootoday/20261217005550).
+    def documents(site)
+      site.collections.values.select(&:write?).flat_map(&:docs).select do |d|
+        d.extname == ".md" && Modootoday::Stubs::Page.new(d.relative_path, d.data).twin? && d.data["layout"] != "redirect"
       end
     end
 

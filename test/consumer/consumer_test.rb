@@ -60,9 +60,13 @@ class ConsumerTest < Minitest::Test
         else
           assert st.success?, out
           build(ref_src, "#{d}/ref")
-          assert_equal files("#{d}/ref"), files("#{d}/out"), name
+          # The plugin also twins posts and collection documents, which stubs leave to their HTML (adr:modootoday/20261217005550).
+          extra = files("#{d}/out") - files("#{d}/ref")
+          assert_empty files("#{d}/ref") - files("#{d}/out"), name
+          assert extra.all? { |f| f.end_with?(".md") && File.exist?("#{d}/out/#{f.sub(/(index)?\.md\z/, '')}index.html") }, "#{name}: #{extra}"
           files("#{d}/ref").grep(/\.(md|txt)\z/).each do |f|
-            assert_equal File.binread("#{d}/ref/#{f}"), File.binread("#{d}/out/#{f}"), "#{name}: #{f}"
+            got = extra.reduce(File.binread("#{d}/out/#{f}")) { |t, x| t.gsub("/#{x})", "/#{x.delete_suffix('index.md')})") }
+            assert_equal File.binread("#{d}/ref/#{f}"), got, "#{name}: #{f}"
           end
           assert_includes File.read("#{d}/out/index.html"), 'rel="alternate" type="text/markdown"'
         end

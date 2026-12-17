@@ -1,4 +1,4 @@
-{%- comment -%}md-components v1: assigns _llms_pages = Markdown pages in the current page's directory tree and language (twin: false, layout: error/redirect and README.md excluded), sorted by url — or ordered by the active nav file when modootoday.llms.group_by is nav (adr:modootoday/20261130030201).{%- endcomment -%}
+{%- comment -%}md-components v1: assigns _llms_pages = Markdown pages in the current page's directory tree and language (twin: false, layout: error/redirect and README.md excluded), sorted by url, then the posts and documents of output collections under the same tree, by collection and url — or ordered by the active nav file when modootoday.llms.group_by is nav (adr:modootoday/20261130030201, adr:modootoday/20261217005550).{%- endcomment -%}
 {%- assign _llms_lang = page.lang | default: site.lang | default: "en" -%}
 {%- assign _llms_dir = page.path | split: "/" | pop | join: "/" -%}
 {%- if _llms_dir != "" -%}{%- assign _llms_dir = _llms_dir | append: "/" -%}{%- endif -%}
@@ -12,6 +12,14 @@
     {%- assign _llms_pages = _llms_pages | push: _p -%}
   {%- endif -%}
 {%- endfor -%}
+{%- for _c in site.collections -%}{%- if _c.output -%}{%- assign _cdocs = _c.docs | sort: "url" -%}{%- for _p in _cdocs -%}
+  {%- assign _pext = _p.path | split: "." | last -%}
+  {%- assign _plang = _p.lang | default: site.lang | default: "en" -%}
+  {%- assign _pstart = _p.path | slice: 0, _llms_dir.size -%}
+  {%- if _pext == "md" and _p.twin != false and _p.layout != "redirect" and _plang == _llms_lang and _pstart == _llms_dir -%}
+    {%- assign _llms_pages = _llms_pages | push: _p -%}
+  {%- endif -%}
+{%- endfor -%}{%- endif -%}{%- endfor -%}
 {%- assign _llms_cfg = site.modootoday.llms -%}
 {%- assign _llms_nav = nil -%}
 {%- if _llms_cfg.group_by == "nav" -%}
