@@ -107,4 +107,13 @@ class LayoutPolishTest < Minitest::Test
     assert_includes h, '<p class="mt-actions"><a href="/t/">Team</a> <a href="/j/">Jobs</a></p>'
     assert_includes h, '<p><a href="/a/">A</a> <a href="/b/">B</a></p>', "after the first h2 the paragraph stays text"
   end
+
+  # Review of #60: the wide intro row keeps a paragraph's gap, the download size sits at the card's end edge and the
+  # search button matches the input when the row wraps.
+  def test_wide_row_gap_download_size_and_search_button_height
+    pages = css("modootoday-pages.css")
+    assert_match(/\.mt-shell-wide > \.mt-actions ?\{ ?margin-block-end: 1\.5rem/, pages)
+    assert_match(/\.mt-search-form > \.mt-search-submit ?\{ ?min-height: 2\.75rem/, pages)
+    assert_match(/\.mt-main\.mt-mk-download \.mt-mk-table td:nth-child\(2\) ?\{ ?min-inline-size: 0; text-align: end/, css("modootoday-marketing.css"))
+  end
 end
