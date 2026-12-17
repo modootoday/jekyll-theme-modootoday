@@ -46,6 +46,7 @@ category: guides   # 任意の絞り込み。tag: も使えます
 
 [サンプルのブログ](../../blog/index.ja.md)で、このサイトの記事を表示した例を見られます。
 
+`jekyll-paginate` を有効にして `paginate:` を設定すると、ルートの `index.html` のブログページにページ送りのリンクが出ます。そうでなければ記事を `per_page` 件表示し、`archive_url` へのリンクを置きます。
 
 ## 記事
 
@@ -110,12 +111,14 @@ layout: feed
 ```yaml
 modootoday:
   blog:
-    variant: list
+    variant: list       # 既定の一覧の形
     per_page: 10
     excerpt: true
     reading_time: true
     related: 3          # 0 で関連記事を非表示
-    share: true
+    share: true         # リンクのコピーボタン
+  news:
+    sections: [releases]  # news_sections の既定値
 ```
 
 | front matter のキー | レイアウト | 意味 |

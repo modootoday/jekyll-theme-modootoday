@@ -46,6 +46,7 @@ category: guides   # 필요할 때만 넣습니다. tag: 도 쓸 수 있습니�
 
 [예시 블로그](../../blog/index.ko.md)에서 이 사이트의 글로 렌더링한 모습을 볼 수 있습니다.
 
+`jekyll-paginate`를 켜고 `paginate:`를 정하면 루트 `index.html` 블로그 페이지에 페이지 이동 링크가 나옵니다. 그렇지 않으면 글을 `per_page`개 보여 주고 `archive_url`로 가는 링크를 둡니다.
 
 ## 글
 
@@ -110,12 +111,14 @@ layout: feed
 ```yaml
 modootoday:
   blog:
-    variant: list
+    variant: list       # 기본 목록 모양
     per_page: 10
     excerpt: true
     reading_time: true
     related: 3          # 0이면 관련 글을 숨깁니다
-    share: true
+    share: true         # 링크 복사 버튼
+  news:
+    sections: [releases]  # news_sections의 기본값
 ```
 
 | front matter 키 | 레이아웃 | 뜻 |
