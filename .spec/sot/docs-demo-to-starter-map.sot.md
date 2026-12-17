@@ -129,6 +129,7 @@ Starters per layout. "+" lists further starters that also show it.
 | wide | saas + company |
 | search | docs + blog, help-center, marketplace |
 | redirect | docs |
+| robots | docs (its `robots.txt` stub lands with the WP6 starter update) |
 | blog, post | blog + saas, company |
 | archive | blog + conference, newsroom |
 | author | blog + course, newsroom |
