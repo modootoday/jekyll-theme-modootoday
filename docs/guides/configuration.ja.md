@@ -1,7 +1,7 @@
 ---
 lang: ja
 permalink: /ja/guides/configuration/
-source_rev: sha256:0c2c0aaa939b
+source_rev: sha256:278374bfa9bf
 nav_order: 20
 title: 設定
 description: _config.yml の modootoday キーに書くサイト全体の設定をすべてまとめ、それぞれの既定値、変わる点、詳しく説明しているページを示します。
@@ -186,6 +186,19 @@ github:
 ```
 
 代わりに `jekyll-seo-tag` を使うなら、`seo: false` にして jekyll-seo-tag の `seo` タグを `_includes/head-custom.html` に入れます。front matter の `last_modified_at:` でページに日付を表示できます。パンくずリストの最初の項目は、ホームページの front matter に `short_title:` があればそれを、なければ `title` を表示します。厳格な Content Security Policy については [CSP](../recipes/csp.ja.md) を参照してください。
+
+### スニペットの制御
+
+ページは front matter の `robots:` で、検索結果での引用のされ方を決めます。テーマはこの値と `noindex: true` をまとめて `<meta name="robots">` を 1 つ出力し、どちらもなければタグを入れません。出力するのは検索エンジンが文書化しているディレクティブだけです。`noindex`(または `index: false`)、`nosnippet`、`max_snippet`(文字数。`0` はスニペットなし、`-1` は無制限)、`max_image_preview`(`none`、`standard`、`large`)、`max_video_preview`(秒。`-1` は無制限)、`noarchive`、`unavailable_after`(日付)です。Google の AI による概要と AI モードも同じ制御に従います。`noai` のように、どの検索エンジンも文書化していないキーや値は `modootoday-check` が報告します(adr:modootoday/20261217004808)。
+
+```yaml
+---
+title: Release notes
+robots: {max_snippet: 160, max_image_preview: large, unavailable_after: 2027-06-30}
+---
+```
+
+フォルダー内のすべてのページに使うなら、このマップを `defaults:` に書きます。ページの一部だけをスニペットから外すには、レイアウトか include がその部分を `data-nosnippet` 属性のある要素で囲みます。ページ本文は素の Markdown なので、ページの中にはこの属性を書けません。
 
 ## 言語
 

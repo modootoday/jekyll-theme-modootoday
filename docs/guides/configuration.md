@@ -181,6 +181,19 @@ github:
 
 To use `jekyll-seo-tag` instead, set `seo: false` and put the jekyll-seo-tag `seo` tag in `_includes/head-custom.html`. A page can show its date with `last_modified_at:` in front matter. The first breadcrumb shows the home page `short_title:` (front matter) when set, otherwise its `title`. Strict Content Security Policy: see [CSP](../recipes/csp.md).
 
+### Snippet controls
+
+A page sets how search results quote it with `robots:` in front matter. The theme prints one `<meta name="robots">` from it, together with `noindex: true`; with neither there is no tag. Only directives search engines document are printed: `noindex` (or `index: false`), `nosnippet`, `max_snippet` (characters; `0` is no snippet, `-1` no limit), `max_image_preview` (`none`, `standard` or `large`), `max_video_preview` (seconds, `-1` no limit), `noarchive` and `unavailable_after` (a date). Google's AI Overviews and AI Mode follow the same controls. `modootoday-check` reports any other key or value, such as `noai`, which no search engine documents (adr:modootoday/20261217004808).
+
+```yaml
+---
+title: Release notes
+robots: {max_snippet: 160, max_image_preview: large, unavailable_after: 2027-06-30}
+---
+```
+
+For every page of a folder, put the map in `defaults:`. To keep only part of a page out of snippets, a layout or include wraps it in an element with `data-nosnippet`; page bodies stay plain Markdown, so that attribute cannot be written in a page.
+
 ## Languages
 
 For the steps in order, see [Translate your site](translate-site.md); this section is the full reference.
