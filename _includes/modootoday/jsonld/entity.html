@@ -5,7 +5,14 @@ the front matter schema: map adds the rest (schema.org property names, nested ma
 {%- unless page.schema.name or page.schema.title -%}
 {%- if _ld_type == "JobPosting" %},"title":{{ _ld_title | jsonify }}{% else %},"name":{{ _ld_title | jsonify }}{% endif -%}
 {%- endunless -%}
-{%- if _ld_desc != "" and page.schema.description == nil %},"description":{{ _ld_desc | jsonify }}{% endif -%}
+{%- assign _ld_edesc = _ld_desc -%}
+{%- if _ld_type == "JobPosting" and content contains '<div class="mt-detail-body">' -%}
+{%- comment -%}Google asks for the full job description in HTML: the body the detail layout printed, without its call to action.{%- endcomment -%}
+{%- assign _ld_body = content | split: '<div class="mt-detail-body">' | last | split: '<p class="mt-detail-cta">' | first | split: '</article>' | first | strip -%}
+{%- assign _ld_n = _ld_body.size | minus: 6 -%}{%- assign _ld_body = _ld_body | slice: 0, _ld_n | strip -%}
+{%- if _ld_body != "" -%}{%- assign _ld_edesc = _ld_body -%}{%- endif -%}
+{%- endif -%}
+{%- if _ld_edesc != "" and page.schema.description == nil %},"description":{{ _ld_edesc | jsonify }}{% endif -%}
 ,"url":{{ _ld_url | jsonify }}
 {%- if _ld_type == "JobPosting" and page.schema.datePosted == nil and page.date %},"datePosted":{{ page.date | date_to_xmlschema | jsonify }}{% endif -%}
 {%- if _ld_img and page.schema.image == nil %},"image":{{ _ld_img | absolute_url | jsonify }}{% endif -%}

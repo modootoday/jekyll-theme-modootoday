@@ -1,7 +1,12 @@
 {%- comment -%}"author" property: the page's authors as site/author.html resolves them (front matter, then
-site.modootoday.schema.author, then site.author). Each becomes a Person with name and, when known, an absolute url.{%- endcomment -%}
+site.modootoday.schema.author, then site.author). Each becomes a Person with name; url is the on-site author page (page:)
+when there is one, else url:; an external url: beside a page: and same_as: entries go to sameAs.{%- endcomment -%}
 {%- include modootoday/site/author.html -%}
 {%- if mt_authors.size > 0 -%},"author":[
 {%- for _ld_a in mt_authors -%}
-{"@type":"Person","name":{{ _ld_a.name | default: _ld_a | jsonify }}{% if _ld_a.url %},"url":{{ _ld_a.url | absolute_url | jsonify }}{% endif %}}{% unless forloop.last %},{% endunless %}
+{%- assign _ld_au = _ld_a.page | default: _ld_a.url -%}{%- assign _ld_as = "" | split: "" -%}
+{%- if _ld_a.same_as.first -%}{%- assign _ld_as = _ld_a.same_as -%}{%- elsif _ld_a.same_as -%}{%- assign _ld_as = _ld_as | push: _ld_a.same_as -%}{%- endif -%}
+{%- if _ld_a.page and _ld_a.url and _ld_a.url != _ld_a.page -%}{%- assign _ld_as = _ld_as | unshift: _ld_a.url -%}{%- endif -%}
+{"@type":"Person","name":{{ _ld_a.name | default: _ld_a | jsonify }}{% if _ld_au %},"url":{{ _ld_au | absolute_url | jsonify }}{% endif %}
+{%- if _ld_as.size > 0 %},"sameAs":[{% for _ld_s in _ld_as %}{% unless forloop.first %},{% endunless %}{{ _ld_s | absolute_url | jsonify }}{% endfor %}]{% endif %}}{% unless forloop.last %},{% endunless %}
 {%- endfor -%}]{%- endif -%}

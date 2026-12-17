@@ -1,7 +1,7 @@
 ---
 lang: ja
 permalink: /ja/layouts/detail/
-source_rev: sha256:4a271c0a0137
+source_rev: sha256:f0e0368da18b
 nav_order: 30
 title: 詳細ページ
 description: プロジェクト、事例、求人、イベント、ポッドキャストのエピソードを 1 件ずつ 1 ページで表示し、概要のリスト、行動喚起 1 つ、構造化データを備えます。
@@ -29,12 +29,13 @@ date: 2026-10-01          # datePosted
 deadline: 2026-12-01      # validThrough
 employment: full-time     # full-time, part-time, contractor, temporary, intern, volunteer, per-diem, other
 location: 東京            # または remote: Japan（応募者が居住すべき国）
+address: {locality: 東京, country: JP}   # street、region、postal_code も可
 salary: {min: 6000000, max: 8000000, currency: JPY, unit: year}
 apply: mailto:jobs@example.com
 ---
 ```
 
-採用組織はサイトの発行者（`modootoday.schema.publisher`）です。`date` がない、`location` と `remote` のどちらもない、未知の `employment` の値のときは `modootoday-check` が報告します。
+採用組織はサイトの発行者（`modootoday.schema.publisher`）です。JobPosting の `description` は Google の求めどおりページ本文の HTML で、`address:` は勤務地の PostalAddress になります(なければ `location` が地域名)。`date` がない、`location` と `remote` のどちらもない、未知の `employment` の値のときは `modootoday-check` が報告し、リモートでない求人に Google が必須とする `address.country` がなければ警告します。
 
 ## イベント
 
@@ -45,13 +46,16 @@ title: テーマ勉強会
 starts: 2026-11-20 19:00:00 +0900
 ends: 2026-11-20 21:00:00 +0900
 venue: Aホール            # 会場、オンライン URL、またはその両方
-address: 東京都千代田区丸の内1-1
+address: {street: 丸の内1-1, locality: 千代田区, region: 東京都, country: JP}   # または 1 行のテキスト
 online: https://example.com/live
+event_status: scheduled   # cancelled、postponed、rescheduled、moved-online
+organizer: 例示株式会社   # または {name, url}。既定: サイトの発行者
+performers: [山田花子]
 tickets: {url: https://example.com/tickets, price: 2000, currency: JPY}   # または URL だけ
 ---
 ```
 
-カレンダーのリンクは `data:` URL に入った .ics ファイルなので、サーバーなしで動きます。`tickets:` は「チケットを入手」ボタンのリンクで、イベントの `offers` にもなります。マップで書くと `price`(0 以上の数値)と `currency`(KRW や USD などの ISO 4217 コード)が販売情報と情報リストの料金の行に入り、0 は無料と表示されます。両方書くか、どちらも書かないでください。URL だけだと販売情報に価格がないため、`modootoday-check` が警告し(次のメジャーバージョンからはエラー)、マップの形を示します。`availability` や販売期間など、さらに書くときは販売情報を自分で書いてください。`schema: {offers: {type: Offer, price: 0, priceCurrency: JPY, availability: https://schema.org/InStock, url: https://example.com/tickets}}` は `tickets:` から作る販売情報の代わりになります。[イベントのデモ](event.ja.md)は自分の front matter を見せています。
+カレンダーのリンクは `data:` URL に入った .ics ファイルなので、サーバーなしで動きます。`starts` と `ends` は情報リストと構造化データで、書いたときの時差(オフセット)を保ちます。`address:` のマップは 1 行で表示され、PostalAddress になります。`address:` がなければ、構造化データの会場に住所はありません。`tickets:` は「チケットを入手」ボタンのリンクで、イベントの `offers` にもなります。マップで書くと `price`(0 以上の数値)と `currency`(KRW や USD などの ISO 4217 コード)が販売情報と情報リストの料金の行に入り、0 は無料と表示されます。両方書くか、どちらも書かないでください。URL だけだと販売情報に価格がないため、`modootoday-check` が警告し(次のメジャーバージョンからはエラー)、マップの形を示します。`availability` や販売期間など、さらに書くときは販売情報を自分で書いてください。`schema: {offers: {type: Offer, price: 0, priceCurrency: JPY, availability: https://schema.org/InStock, url: https://example.com/tickets}}` は `tickets:` から作る販売情報の代わりになります。[イベントのデモ](event.ja.md)は自分の front matter を見せています。
 
 ## エピソード
 

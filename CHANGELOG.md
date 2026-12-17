@@ -6,11 +6,13 @@ The content rules have their own version header (`md-components v1`) in [RULES.m
 
 ## [Unreleased]
 
-Visual: studio, editorial and terminal starters: filter chips, tags, badges and the brand mark take the preset's corners. studio and editorial marketing and detail pages: the primary action is a text link; product and stage: those actions and form submits are brand-filled; editorial h1 and h2 slightly larger. marketing layouts: the page title is smaller (h1 size) and takes the preset's weight and tracking. wide pages (company home and similar): intro paragraphs wrap at the measure. pricing pages and sections: only the recommended plan's button is filled, and that plan is ringed.
+Visual: studio, editorial and terminal starters: filter chips, tags, badges and the brand mark take the preset's corners. studio and editorial marketing and detail pages: the primary action is a text link; product and stage: those actions and form submits are brand-filled; editorial h1 and h2 slightly larger. marketing layouts: the page title is smaller (h1 size) and takes the preset's weight and tracking. wide pages (company home and similar): intro paragraphs wrap at the measure. pricing pages and sections: only the recommended plan's button is filled, and that plan is ringed. the docs blog demo and the blog starter's index show a Subscribe (Atom) link under the list. the conference schedule's cards read "10:00–10:40 · Hall A, Seoul"; the help-center ar footer copyright keeps its order.
 
 ### Added
 
 - New tokens `radius-pill` (default 999px) and `radius-mark` (default .4rem) shape pills, chips, tags, badges, the plan flag, the billing switch and the header brand mark; studio sets them to 0, editorial to 2px and 4px, terminal to 4px and 6px. (adr:modootoday/20261216231716)
+- New `layout: podcast-feed` writes a podcast RSS feed (enclosures, `itunes:*`, `podcast:guid`) from episode pages, and the head links `/feed.xml` (RSS or Atom) whenever that page exists unless `modootoday.feed` is `false`. (adr:modootoday/20261217001452)
+- JSON-LD states more of what pages say: JobPosting uses the page body as its description and an `address:` map as a PostalAddress, events keep their own time offset and take `event_status`, `organizer` and `performers`, `SoftwareApplication` and pricing pages get Offers, episodes name their PodcastSeries, and author `url` is the on-site author page. (adr:modootoday/20261217001452)
 
 ### Changed
 
@@ -29,6 +31,9 @@ Visual: studio, editorial and terminal starters: filter chips, tags, badges and 
 - Korean, Japanese and Chinese headings use Noto Sans CJK on Linux, so they render at the heading weight.
 - On wide pages a paragraph of links before the first section becomes an action row, and text-link presets space its links 1.5rem apart.
 - Studio and editorial text-link primary actions keep a 24px tap target.
+- The home page prints the site title once in `<title>`, `og:title` and JSON-LD, and `layout: error` pages are `noindex` with no canonical link, `hreflang` or JSON-LD. (adr:modootoday/20261217001452)
+- Translated posts link each other with `hreflang` (shared `ref:` or `translation_key:`, else a `-<lang>` file name suffix), and `og:locale` uses the territory form (`ko_KR`) with `og:locale:alternate` for the page's other languages. (adr:modootoday/20261217001452)
+- Events directory cards show the start and end times before the place, and the footer copyright line is isolated with `<bdi>` for right-to-left pages.
 
 ## [1.12.0] - 2026-12-16
 

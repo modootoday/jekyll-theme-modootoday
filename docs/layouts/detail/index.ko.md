@@ -1,7 +1,7 @@
 ---
 lang: ko
 permalink: /ko/layouts/detail/
-source_rev: sha256:4a271c0a0137
+source_rev: sha256:f0e0368da18b
 nav_order: 30
 title: 상세 페이지
 description: 프로젝트, 사례 연구, 채용 공고, 행사, 팟캐스트 에피소드를 한 페이지에 하나씩 보여 주며 정보 목록, 행동 유도 하나, 구조화 데이터를 갖춥니다.
@@ -29,12 +29,13 @@ date: 2026-10-01          # datePosted
 deadline: 2026-12-01      # validThrough
 employment: full-time     # full-time, part-time, contractor, temporary, intern, volunteer, per-diem, other
 location: 서울            # 또는 remote: South Korea (지원자가 거주해야 하는 국가)
+address: {locality: 서울, country: KR}   # street, region, postal_code도 가능
 salary: {min: 50000000, max: 70000000, currency: KRW, unit: year}
 apply: mailto:jobs@example.com
 ---
 ```
 
-채용 기관은 사이트 발행자(`modootoday.schema.publisher`)입니다. `date`가 없거나, `location`과 `remote`가 모두 없거나, 알 수 없는 `employment` 값이면 `modootoday-check`가 알려 줍니다.
+채용 기관은 사이트 발행자(`modootoday.schema.publisher`)입니다. JobPosting의 `description`은 Google이 요구하는 대로 페이지 본문 HTML이고, `address:`는 근무지의 PostalAddress가 됩니다(없으면 `location`이 지역명). `date`가 없거나, `location`과 `remote`가 모두 없거나, 알 수 없는 `employment` 값이면 `modootoday-check`가 알려 주고, 원격 근무가 아닌 공고에 Google이 요구하는 `address.country`가 없으면 경고합니다.
 
 ## 행사
 
@@ -45,13 +46,16 @@ title: 테마 밋업
 starts: 2026-11-20 19:00:00 +0900
 ends: 2026-11-20 21:00:00 +0900
 venue: A홀               # 장소, 온라인 URL, 또는 둘 다
-address: 서울시 중구 세종대로 1
+address: {street: 세종대로 1, locality: 서울, country: KR}   # 또는 한 줄 텍스트
 online: https://example.com/live
+event_status: scheduled   # cancelled, postponed, rescheduled, moved-online
+organizer: 예시 주식회사   # 또는 {name, url}. 기본값: 사이트 발행자
+performers: [김아나]
 tickets: {url: https://example.com/tickets, price: 15000, currency: KRW}   # 또는 URL만
 ---
 ```
 
-캘린더 링크는 `data:` URL에 담긴 .ics 파일이라 서버 없이 동작합니다. `tickets:`는 티켓 받기 버튼의 링크이자 행사의 `offers`가 됩니다. 맵으로 적으면 `price`(0 이상의 숫자)와 `currency`(KRW, USD 같은 ISO 4217 코드)가 판매 정보와 정보 목록의 가격 행에 들어가고, 0이면 무료로 표시됩니다. 둘 다 적거나 둘 다 빼세요. URL만 적으면 판매 정보에 가격이 없어 `modootoday-check`가 경고하고(다음 메이저 버전부터 오류) 맵 형식을 알려 줍니다. `availability`나 판매 기간처럼 더 많은 내용을 적으려면 판매 정보를 직접 쓰세요. `schema: {offers: {type: Offer, price: 0, priceCurrency: KRW, availability: https://schema.org/InStock, url: https://example.com/tickets}}`는 `tickets:`로 만든 판매 정보를 대신합니다. [행사 데모](event.ko.md)는 자기 front matter를 보여 줍니다.
+캘린더 링크는 `data:` URL에 담긴 .ics 파일이라 서버 없이 동작합니다. `starts`와 `ends`는 정보 목록과 구조화 데이터에서 적은 그대로의 시간대 오프셋을 유지합니다. `address:` 맵은 한 줄로 표시되고 PostalAddress가 됩니다. `address:`가 없으면 구조화 데이터의 장소에 주소가 없습니다. `tickets:`는 티켓 받기 버튼의 링크이자 행사의 `offers`가 됩니다. 맵으로 적으면 `price`(0 이상의 숫자)와 `currency`(KRW, USD 같은 ISO 4217 코드)가 판매 정보와 정보 목록의 가격 행에 들어가고, 0이면 무료로 표시됩니다. 둘 다 적거나 둘 다 빼세요. URL만 적으면 판매 정보에 가격이 없어 `modootoday-check`가 경고하고(다음 메이저 버전부터 오류) 맵 형식을 알려 줍니다. `availability`나 판매 기간처럼 더 많은 내용을 적으려면 판매 정보를 직접 쓰세요. `schema: {offers: {type: Offer, price: 0, priceCurrency: KRW, availability: https://schema.org/InStock, url: https://example.com/tickets}}`는 `tickets:`로 만든 판매 정보를 대신합니다. [행사 데모](event.ko.md)는 자기 front matter를 보여 줍니다.
 
 ## 에피소드
 

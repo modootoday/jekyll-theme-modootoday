@@ -26,12 +26,13 @@ date: 2026-10-01          # datePosted
 deadline: 2026-12-01      # validThrough
 employment: full-time     # full-time, part-time, contractor, temporary, intern, volunteer, per-diem, other
 location: Seoul           # or remote: South Korea (the country applicants must live in)
+address: {locality: Seoul, country: KR}   # also street, region, postal_code
 salary: {min: 50000, max: 70000, currency: USD, unit: year}
 apply: mailto:jobs@example.com
 ---
 ```
 
-The hiring organization is the site publisher (`modootoday.schema.publisher`). `modootoday-check` reports a job without `date`, without `location` or `remote`, or with an unknown `employment`.
+The hiring organization is the site publisher (`modootoday.schema.publisher`). The JobPosting `description` is the page body as HTML, as Google asks, and `address:` becomes the job location's PostalAddress (without it, `location` is its locality). `modootoday-check` reports a job without `date`, without `location` or `remote`, or with an unknown `employment`, and warns when a job that is not remote has no `address.country`, which Google requires.
 
 ## Event
 
@@ -42,13 +43,16 @@ title: Theme meetup
 starts: 2026-11-20 19:00:00 +0900
 ends: 2026-11-20 21:00:00 +0900
 venue: Hall A             # a place, an online URL, or both
-address: 1 Main St, Seoul
+address: {street: 1 Main St, locality: Seoul, country: KR}   # or one line of text
 online: https://example.com/live
+event_status: scheduled   # cancelled, postponed, rescheduled or moved-online
+organizer: Example Inc.   # or {name, url}; default: the site publisher
+performers: [Ana Kim]
 tickets: {url: https://example.com/tickets, price: 15000, currency: KRW}   # or only the URL
 ---
 ```
 
-The calendar link is an .ics file in a `data:` URL, so it works without a server. `tickets:` is the link of the Get tickets button and the event's `offers`. As a map, its `price` (a number, 0 or more) and `currency` (an ISO 4217 code such as KRW or USD) go into the offer and into a Price row of the facts, which reads Free for 0; give both or neither. With only a URL the offer has no price: `modootoday-check` warns about it (an error in the next major version) and names the map. To state more of the offer, such as `availability` or sale dates, write it yourself: `schema: {offers: {type: Offer, price: 0, priceCurrency: KRW, availability: https://schema.org/InStock, url: https://example.com/tickets}}` replaces the offer made from `tickets:`. The [Event demo](event.md) shows its own front matter.
+The calendar link is an .ics file in a `data:` URL, so it works without a server. `starts` and `ends` keep the offset they are written with, in the facts and in the structured data. An `address:` map is printed as one line and becomes a PostalAddress; without `address:` the place has no address in the structured data. `tickets:` is the link of the Get tickets button and the event's `offers`. As a map, its `price` (a number, 0 or more) and `currency` (an ISO 4217 code such as KRW or USD) go into the offer and into a Price row of the facts, which reads Free for 0; give both or neither. With only a URL the offer has no price: `modootoday-check` warns about it (an error in the next major version) and names the map. To state more of the offer, such as `availability` or sale dates, write it yourself: `schema: {offers: {type: Offer, price: 0, priceCurrency: KRW, availability: https://schema.org/InStock, url: https://example.com/tickets}}` replaces the offer made from `tickets:`. The [Event demo](event.md) shows its own front matter.
 
 ## Episode
 

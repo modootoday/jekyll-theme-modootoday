@@ -1,0 +1,14 @@
+{%- comment -%}Prints one address of a detail page: include.address, a string or a map {street, locality, region, postal_code,
+country}; include.locality fills locality when no address is given. A map prints only its stated parts, as a schema.org
+PostalAddress (include.as: json, the default) or as one line of text (include.as: text). A string prints as it is.{%- endcomment -%}
+{%- assign _ad = include.address -%}{%- assign _ad_v = "" | split: "" -%}
+{%- assign _ad_loc = _ad.locality | default: include.locality -%}{%- if _ad.locality == nil and _ad != nil -%}{%- assign _ad_loc = nil -%}{%- endif -%}
+{%- if _ad.street or _ad_loc or _ad.region or _ad.postal_code or _ad.country -%}
+{%- assign _ad_v = _ad_v | push: _ad.street | push: _ad_loc | push: _ad.region | push: _ad.postal_code | push: _ad.country -%}
+{%- if include.as == "text" -%}{{ _ad_v | compact | join: ", " }}
+{%- else -%}
+{%- assign _ad_k = "streetAddress addressLocality addressRegion postalCode addressCountry" | split: " " -%}
+{"@type":"PostalAddress"{% for _ad_x in _ad_v %}{% if _ad_x %},{{ _ad_k[forloop.index0] | jsonify }}:{{ _ad_x | append: "" | jsonify }}{% endif %}{% endfor %}}
+{%- endif -%}
+{%- elsif _ad -%}{% if include.as == "text" %}{{ _ad }}{% else %}{{ _ad | jsonify }}{% endif %}
+{%- endif -%}
