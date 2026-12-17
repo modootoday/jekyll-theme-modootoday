@@ -5,6 +5,7 @@
 require "minitest/autorun"
 require_relative "../../support/layout_site"
 require_relative "../../../lib/modootoday/check"
+require "jekyll"
 
 class AnswerTest < Minitest::Test
   include LayoutSite
@@ -21,7 +22,7 @@ class AnswerTest < Minitest::Test
     "t/quote.md" => ["title: Quote\n", "> **Note:** a body that starts with a quote.\n\nText.\n"],
     "t/legal.md" => ["layout: legal\ntitle: Terms\neffective: 2026-01-01\nsummary: Not shown here.\n#{SOURCES}"],
     "ko/t/folder.md" => ["title: Folder\nsummary: 폴더의 요약.\n#{SOURCES}", "본문.\n"],
-    "t/enc.md" => ["title: Enc\nsummary: Paths.\nsources:\n  - {title: G, url: /가이드/}\n  - {title: E, url: \"/\\\\evil\"}\n"],
+    "t/enc.md" => ["title: Enc\nsummary: Paths.\nsources:\n  - {title: G, url: /가이드/}\n  - {title: E, url: \"/\\\\evil\"}\n  - {title: \"B\\\\s [x]\", url: /b/}\n"],
     "t/spoof.md" => ["title: Spoof\nsummary: Real.\n#{SOURCES}", "Code `<p class=\"mt-summary\" data-part=\"summary\">` and " \
                      "`data-part=\"sources\"`, <span data-part=\"summary\" data-x=\"sources\">raw</span>.\n"],
     "t/legal2.md" => ["layout: legal\ntitle: Terms 2\neffective: 2026-01-01\nsummary: Hidden.\n#{SOURCES}",
@@ -97,7 +98,19 @@ class AnswerTest < Minitest::Test
     o, = check(*built, "--twins")
     refute_match(/twin must/, o)
     assert File.read("#{built.last}/ko/t/folder/index.md").start_with?("> **요약:** 폴더의 요약.\n\n"), "ko folder label via defaults"
-    assert_includes File.read("#{built.last}/t/enc/index.md"), "1. [G](<https://example.org/%EA%B0%80%EC%9D%B4%EB%93%9C/>)\n2. [E](<https://example.org/%5Cevil>)"
+    assert_includes File.read("#{built.last}/t/enc/index.md"), "1. [G](<https://example.org/%EA%B0%80%EC%9D%B4%EB%93%9C/>)\n2. [E](<https://example.org/%5Cevil>)\n" \
+                   "3. [B\\\\s \\[x\\]](<https://example.org/b/>)"
+  end
+
+  # The frame's site URLs are Liquid's absolute_url, rebuilt without Addressable (the checker runs outside any bundle).
+  def test_site_urls_match_what_jekyll_writes
+    site = Jekyll::Site.new(Jekyll.configuration("source" => built.first, "url" => "https://example.org", "baseurl" => "", "quiet" => true))
+    f = Object.new.extend(Jekyll::Filters::URLFilters)
+    f.instance_variable_set(:@context, Liquid::Context.new({}, {}, { site: site }))
+    ctx = Struct.new(:site_cfg, :site).new({ "url" => "https://example.org" }, built.last)
+    ["/가이드/", "/\\evil", "/café 2/", "/a+b/", "/100%/", "/50%41/", "/x%2fy/", "/a'b(c)!*/", "/q?x=1 2#f g", "/~u/[x]/", "/a|b^c`d{e}/", "/%e2%82%ac/"].each do |p|
+      assert_equal f.absolute_url(p), Modootoday::Check::AnswerFrame.site(ctx, p), p
+    end
   end
 
   WCtx = Struct.new(:src, :site_cfg, :errs, :warns)

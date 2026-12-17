@@ -1,7 +1,6 @@
 # frozen_string_literal: true
 
 require "yaml"
-require "addressable/uri"
 require_relative "../../../stubs/source"
 
 module Modootoday
@@ -38,16 +37,35 @@ module Modootoday
         st = su if st.empty?
         return norm(x.is_a?(Hash) ? x.to_s : x) if st.empty?
 
-        su.empty? ? st : "[#{st.gsub('[', '\[').gsub(']', '\]')}](<#{su}>)"
+        su.empty? ? st : "[#{st.gsub(/[\\\[\]]/) { "\\#{_1}" }}](<#{su}>)"
       end
 
-      # A site path as Liquid's absolute_url (relative_url without a url) writes it: normalized, so non-ASCII and "\\"
-      # are percent-encoded.
-      def site(ctx, path)
-        u = "#{TwinLinks.site_url(ctx)}#{TwinLinks.base(ctx)}#{path}"
-        Addressable::URI.parse(u).normalize.to_s
-      rescue Addressable::URI::InvalidURIError
-        u
+      # A site path as Liquid's absolute_url (relative_url without a url) writes it, which normalizes the URL the way
+      # Addressable does, with the standard library only (the checker runs outside any bundle).
+      def site(ctx, path) = "#{TwinLinks.site_url(ctx)}#{normalize(TwinLinks.base(ctx) + path)}"
+
+      KEEP = "A-Za-z0-9\\-._~!$&'()*+,;=:@/"
+      UNRESERVED = /\A[A-Za-z0-9\-._~]\z/
+
+      # Path, then ?query, then #fragment: a %XX that stands for an unreserved character is decoded and the rest
+      # upper-cased; every other byte outside unreserved, sub-delims, ":", "@" and "/" (and "?" after the path) is
+      # percent-encoded, a bare "%" and "\\" included.
+      def normalize(url)
+        rest, frag = url.split("#", 2)
+        path, query = rest.to_s.split("?", 2)
+        out = encode(path.to_s, "")
+        out += "?#{encode(query, '?')}" if query
+        out += "##{encode(frag, '?')}" if frag
+        out
+      end
+
+      def encode(part, extra)
+        part.gsub(/%[0-9A-Fa-f]{2}|[^#{KEEP}#{extra}]/) do |m|
+          next m.bytes.map { format("%%%02X", _1) }.join unless m.size == 3 && m.start_with?("%")
+
+          c = m[1, 2].hex.chr
+          UNRESERVED.match?(c) ? c : m.upcase
+        end
       end
 
       # The language the twin's labels use, as Jekyll resolves page.lang: the source's front matter, else its defaults:
