@@ -31,8 +31,18 @@ module Modootoday
         ctx.errs << "robots.txt: ai must be #{AI.join(', ')} (got #{fm['ai'].inspect})" unless fm["ai"].nil? || AI.include?(fm["ai"])
         ctx.errs << "robots.txt: disallow must be a list of site paths such as /drafts/" unless fm["disallow"].nil? || (fm["disallow"].is_a?(Array) && fm["disallow"].all? { |d| d.to_s.start_with?("/") })
         ctx.errs << "robots.txt: sitemaps must be a path, a URL, a list of them or false" unless [nil, false].include?(fm["sitemaps"]) || Array(fm["sitemaps"]).all?(String)
+        sitemap(ctx, fm)
         base = ctx.site_cfg["baseurl"].to_s.chomp("/")
         ctx.warns << "robots.txt: crawlers read robots.txt only at the host root, so under baseurl #{base} it is ignored; serve it from a custom domain or the <owner>.github.io site, and submit the sitemap in Search Console and Bing Webmaster Tools" unless base.empty?
+      end
+
+      # The layout writes a path as an absolute URL, so without url: it drops the line.
+      def sitemap(ctx, fm)
+        maps = fm["sitemaps"].nil? && (Array(ctx.site_cfg["plugins"]) + Array(ctx.site_cfg["gems"])).include?("jekyll-sitemap") ? ["/sitemap.xml"] : fm["sitemaps"]
+        paths = maps == false ? [] : Array(maps).grep(String).reject { |m| m.include?("://") }
+        return if paths.empty? || !ctx.site_cfg["url"].to_s.empty?
+
+        ctx.warns << "robots.txt: no Sitemap: line: url: is empty, so #{paths.join(', ')} cannot be written as a full URL; set url: in _config.yml"
       end
 
       def page(ctx, r, v)

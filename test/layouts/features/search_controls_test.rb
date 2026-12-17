@@ -62,6 +62,15 @@ class SearchControlsTest < Minitest::Test
       User-agent: CCBot
       Disallow: /
 
+      User-agent: meta-externalagent
+      Disallow: /
+
+      User-agent: Amazonbot
+      Disallow: /
+
+      User-agent: Bytespider
+      Disallow: /
+
       User-agent: *
       Disallow: /drafts/
 
@@ -71,7 +80,8 @@ class SearchControlsTest < Minitest::Test
       # Contact: see /about/
     TXT
     all = txt("t/all.txt")
-    %w[GPTBot OAI-SearchBot ChatGPT-User ClaudeBot Claude-SearchBot Claude-User PerplexityBot Perplexity-User Google-Extended Applebot-Extended CCBot].each do |ua|
+    %w[GPTBot OAI-SearchBot ChatGPT-User ClaudeBot Claude-SearchBot Claude-User PerplexityBot Perplexity-User Google-Extended Applebot-Extended CCBot
+       meta-externalagent meta-externalfetcher Amazonbot Amzn-SearchBot Amzn-User Bytespider].each do |ua|
       assert_includes all, "User-agent: #{ua}\nDisallow: /\n"
     end
     refute_match(/Sitemap|Googlebot|User-agent: Applebot\n/, all)
@@ -88,6 +98,13 @@ class SearchControlsTest < Minitest::Test
       assert_equal 3, ctx.errs.size, ctx.errs.join("\n")
       assert_match(/ai must be allow-all, block-training, block-all-ai/, ctx.errs.join)
       assert_match(%r{under baseurl /repo it is ignored}, ctx.warns.join)
+      File.write("#{d}/robots.txt", "---\nlayout: robots\n---\n")
+      ctx = RCtx.new(d, { "plugins" => ["jekyll-sitemap"] }, [], [], [])
+      Modootoday::Check::RobotsMeta.call(ctx)
+      assert_match(/no Sitemap: line: url: is empty/, ctx.warns.join)
+      ctx = RCtx.new(d, { "plugins" => ["jekyll-sitemap"], "url" => "https://e.org" }, [], [], [])
+      Modootoday::Check::RobotsMeta.call(ctx)
+      assert_empty ctx.warns
     end
   end
 
