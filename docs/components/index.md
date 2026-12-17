@@ -1,6 +1,7 @@
 ---
 nav_order: 0
 layout: examples
+zoom: true
 title: Components
 description: Every component with the Markdown that produces it and the live result.
 schema: {faq: auto}
@@ -225,6 +226,12 @@ Images, figures, diagrams, embedded frames and widgets.
 ![A Markdown source on the left becomes a styled page on the right](../assets/images/sample.svg)
 
 *Markdown on the left, the rendered page on the right.*
+
+With `zoom: true` in front matter, or `modootoday.zoom: true` for the whole site, a photo or screenshot alone in its paragraph opens larger when selected, in a popover that Esc, Close or a click outside closes. It needs no script; in a browser without popovers it stays a plain image.
+
+![A sunlit room with a plant and an armchair](../assets/images/gallery/room.webp)
+
+*Select the photo to see it larger.*
 
 ## Gallery
 

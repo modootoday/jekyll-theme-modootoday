@@ -1,9 +1,10 @@
 ---
 lang: ko
 permalink: /ko/components/
-source_rev: sha256:00dab9473ce6
+source_rev: sha256:d7c688e399a4
 nav_order: 0
 layout: examples
+zoom: true
 title: 컴포넌트
 description: 모든 컴포넌트를 만드는 Markdown 소스와 실제 렌더링 결과를 나란히 보여 주므로, 원하는 모양을 골라 소스를 그대로 복사해 쓸 수 있습니다.
 schema: {faq: auto}
@@ -231,6 +232,12 @@ theme: jekyll-theme-modootoday
 ![왼쪽 Markdown 소스가 오른쪽에서 스타일이 적용된 페이지로 바뀌는 모습](../assets/images/sample.svg)
 
 *왼쪽은 Markdown, 오른쪽은 렌더링된 페이지입니다.*
+
+front matter에 `zoom: true`를 쓰거나 사이트 전체에 `modootoday.zoom: true`를 설정하면, 문단에 홀로 있는 사진이나 스크린숏을 선택했을 때 팝오버로 크게 열립니다. Esc, 닫기 버튼, 바깥 클릭으로 닫힙니다. 스크립트가 필요 없고, 팝오버를 지원하지 않는 브라우저에서는 평범한 이미지로 남습니다.
+
+![화분과 안락의자가 있는 햇살 드는 방](../assets/images/gallery/room.webp)
+
+*사진을 선택하면 크게 볼 수 있습니다.*
 
 ## 갤러리
 

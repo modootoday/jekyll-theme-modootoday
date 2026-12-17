@@ -1,7 +1,7 @@
 ---
 lang: ja
 permalink: /ja/guides/configuration/
-source_rev: sha256:1eefd42ae843
+source_rev: sha256:bfea48a853c0
 nav_order: 20
 title: 設定
 description: _config.yml の modootoday キーに書くサイト全体の設定をすべてまとめ、それぞれの既定値、変わる点、詳しく説明しているページを示します。
@@ -63,6 +63,7 @@ modootoday:
 | `full_languages` | なし | すべてのページを翻訳する言語(例: `[ko, ja]`)。`modootoday-check --i18n-pages` が足りない翻訳を警告する。 |
 | `lists` | なし | `{link_chips: true, titled_items: true}` で、リンクだけのリストをチップに、`**タイトル**:` の項目を見出し付きの項目にする。 |
 | `heading_anchors` | `false` | **1.7** `true` で、ドキュメントと投稿の `##`・`###` 見出しの末尾に、その見出し自身へのリンクを付ける。ポインターを重ねるかフォーカスすると表示され、タッチ画面では常に表示される。 |
+| `zoom` | `false` | `true` にすると、段落や図に単独で置いた写真やスクリーンショットを読者がポップオーバーで大きく開けます。スクリプトは使いません。front matterの `zoom:` でページごとに決められます。[図](../components/index.ja.md#図)を参照。 |
 | `language_switcher` | なし | 言語メニューを `header`(地球儀ボタン)か `footer`(言語名の一覧)に表示する。 |
 | `og_image` | なし | **1.7** (マップの形) リンクプレビューの既定の画像。パス、または画像の代替テキスト(`og:image:alt`)とサイズを加える `{path, alt, width, height}`。ページの `image:` が優先し、次に hero の画像かポスター。ページの `image.alt` か `image_alt` がその画像の代替テキスト。 |
 | `feed` | `/feed.xml` があればオン | **1.7** すべてのページの head にサイトのフィード(`/feed.xml`、またはフィードがある言語のページでは `/<lang>/feed.xml`)を Atom として、`layout: podcast-feed` のページなら RSS としてリンクし、`category` も `tag` もないブログ一覧に購読リンクを加える。フィードのファイルは書かない。フィードは `layout: feed` の `feed.xml` ページがプラグインなしで書く([著者とフィード](../layouts/blog-news/index.ja.md#著者とフィード)を参照)。そのページと `jekyll-feed` はどちらも `/feed.xml` を書くので、一方だけを使う。未設定ならそのページがビルドにあるときにリンクし、`true` なら常に、`false` ならリンクしない。 |

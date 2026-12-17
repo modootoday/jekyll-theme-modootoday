@@ -13,7 +13,8 @@ Usage: {% include modootoday/markdown/components.html content=content lang=page.
 3) figure=true: a paragraph that is only an image, followed by a paragraph that is only *emphasis*
    → figure.mt-figure with figcaption. Images need alt text (checker). An .svg image (a diagram) becomes
    figure.mt-figure-svg with a focusable div.mt-figure-scroll named by diagram.label and the caption, not the alt text
-   (figure sheet: dark tone, horizontal scroll).
+   (figure sheet: dark tone, horizontal scroll). With modootoday.zoom or front matter zoom: true, a raster image alone in its
+   paragraph or figure opens larger in a popover (markdown/figures/zoom.html).
 4) Always: `file:`, `progress:`, `embed:` and footnote labels (modootoday/markdown/inline.html).
 Titles/labels: modootoday/i18n.html (site _data/i18n, theme catalog, English).
 {%- endcomment -%}
@@ -84,6 +85,8 @@ Titles/labels: modootoday/i18n.html (site _data/i18n, theme catalog, English).
     {%- endfor -%}{%- endcapture -%}
   {%- endif -%}{%- endfor -%}
 {%- endif -%}
+{%- assign _zm = false -%}{%- if site.modootoday.zoom == true -%}{%- assign _zm = true -%}{%- endif -%}
+{%- if page.zoom == true -%}{%- assign _zm = true -%}{%- elsif page.zoom == false -%}{%- assign _zm = false -%}{%- endif -%}
 {%- if include.figure and _c contains "<p><img " -%}
   {%- assign _bits = _c | split: "<p><img " -%}
   {%- capture _c -%}{{ _bits[0] }}{%- for _b in _bits offset: 1 -%}
@@ -99,15 +102,17 @@ Titles/labels: modootoday/i18n.html (site _data/i18n, theme catalog, English).
         {%- if _cap contains "<p" or _cap contains "</em>" -%}{%- assign _cap = "" -%}{%- endif -%}
       {%- endif -%}
     {%- endif -%}
+    {%- assign _src = _im | split: 'src="' | last | split: '"' | first | split: "?" | first | split: "#" | first | downcase -%}
+    {%- assign _ext = _src | slice: -4, 4 -%}
+    {%- assign _z = false -%}{%- if _zm and _gts == 1 and _ext != ".svg" -%}{%- assign _z = true -%}{% include modootoday/markdown/figures/zoom.html im=_im %}{%- endif -%}
     {%- if _cap != "" -%}{%- assign _rest = _a2 | remove_first: "<p><em>" | remove_first: _cap | remove_first: "</em></p>" -%}
-{%- assign _src = _im | split: 'src="' | last | split: '"' | first | split: "?" | first | split: "#" | first | downcase -%}
-{%- assign _ext = _src | slice: -4, 4 -%}
 {%- if _ext == ".svg" -%}{%- assign _alt = _cap | strip_html | strip | replace: '"', "&quot;" -%}
 {%- if _alt != "" -%}{%- assign _alt = mt_t_region_named | replace: "[label]", mt_t_diagram_label | replace: "[name]", _alt -%}{%- endif -%}
 <figure class="mt-figure mt-figure-svg"><div class="mt-figure-scroll" tabindex="0" role="region" aria-label="{{ _alt | default: mt_t_diagram_label }}"><img {{ _im }}</div><figcaption>{{ _cap }}</figcaption></figure>{{ _rest }}
 {%- else -%}
-<figure class="mt-figure"><img {{ _im }}<figcaption>{{ _cap }}</figcaption></figure>{{ _rest }}
+<figure class="mt-figure">{% if _z %}{{ mt_zoom_btn }}{{ mt_zoom_pop }}{% else %}<img {{ _im }}{% endif %}<figcaption>{{ _cap }}</figcaption></figure>{{ _rest }}
 {%- endif -%}
+    {%- elsif _z -%}<p>{{ mt_zoom_btn }}</p>{{ mt_zoom_pop }}{{ _after }}
     {%- else -%}<p><img {{ _b }}{%- endif -%}
   {%- endfor -%}{%- endcapture -%}
 {%- endif -%}
