@@ -7,4 +7,6 @@
     color: mt(foreground); font: inherit; font-size: mt-size(sm); line-height: mt-leading(sm); font-weight: 500; text-decoration: none; cursor: pointer; }
   .mt-shell-minimal .mt-actions > a:first-child, .mt-home .mt-actions > a:first-child, .mt-search-submit {
     background: mt-hook(button-primary-bg); border-color: mt-hook(button-primary-bg); color: mt-hook(button-primary-fg); }
+  // A wide page's intro row of links (wide.html) keeps the paragraph's gap to the block after it.
+  .mt-shell-wide > .mt-actions { margin-block-end: 1.5rem; }
 }
