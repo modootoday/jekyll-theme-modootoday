@@ -118,6 +118,16 @@ class LastModifiedTest < StubsCase
     assert_includes read("ko.md"), "last_modified_at: 2026-02-01T00:00:00+00:00\n"
   end
 
+  def test_redirect_pages_are_left_alone
+    file "moved.md", "---\ntitle: Moved\nlayout: redirect\nredirect_to: /a/\n---\n"
+    file "shells.md", "---\ntitle: Shells\n---\n| `redirect` |\n\nlayout: redirect\n"
+    commit "2026-02-01T00:00:00+00:00"
+    stubs("--last-modified", "--write")
+    refute_includes read("moved.md"), "last_modified_at"
+    assert_includes read("shells.md"), "last_modified_at: 2026-02-01T00:00:00+00:00\n", "only the front matter layout counts"
+    assert_equal 0, stubs("--last-modified", "--check")[2]
+  end
+
   # git 2.4x prints a UTC author date as Z, older git as +00:00; the stamp is the same either way and keeps an offset.
   def test_the_stamp_names_its_offset_whatever_git_prints
     iso = Modootoday::Stubs::LastModified.method(:iso)
