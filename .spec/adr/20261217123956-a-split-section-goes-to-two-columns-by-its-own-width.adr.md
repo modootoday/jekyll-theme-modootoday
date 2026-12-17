@@ -3,7 +3,7 @@ id: adr:modootoday/20261217123956
 title: A split section goes to two columns by its own width
 status: active
 created: 2026-12-17T12:39:56Z
-updated: 2026-12-17T12:39:56Z
+updated: 2026-12-17T17:00:00Z
 rel:
   governs: [_sass/modootoday/components/section/structure]
 ---
@@ -19,7 +19,7 @@ A `c: split` section switched to two columns on a 48rem viewport query, so besid
 - The section is a size container; its two columns start once the section itself is 40rem wide.
 - Both columns align to the top (`align-items: start`).
 - `.mt-split-5-7` sets its column variables on the section itself, outside the query: a container never matches its own `@container` rule.
-- A split hero's title is `clamp(2rem, 1rem + 3cqi, <hero-title-size hook>)`: relative to the section width, and never larger than the `hero-title-size` hook, so a site's hook value caps it (the hook keeps one fallback, its default).
+- A split hero's title is `clamp(min(2rem, <hook>), 1rem + 3cqi, <hook>)`, where `<hook>` is the `hero-title-size` hook: relative to the section width, and never larger than the hook, so a site's hook value caps it, even one below the 2rem floor (clamp lets its minimum win over its maximum). The hook appears twice with the same single fallback, its default.
 - Fallback: a browser without size containers (`@supports not (container-type: inline-size)`) gets the same two columns from a 48rem viewport, the rule before 1.13.
 
 ## Consequences
