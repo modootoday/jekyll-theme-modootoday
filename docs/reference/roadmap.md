@@ -17,6 +17,10 @@ description: What the theme supports today, which stacks it runs on, and the the
 - Pages generated from data files on classic GitHub Pages ([Generated pages](../recipes/generated-pages.md)), and header search with a list filter ([Search](../recipes/search.md)).
 - A strict Content Security Policy ([CSP](../recipes/csp.md)).
 - Documentation in English, Korean and Japanese.
+- Five presets that restyle the whole site from one key, and three color inputs (accent, neutral, contrast); see [Presets](../guides/customize.md#presets) and [Brand tokens](../recipes/brand-tokens.md#three-color-inputs).
+- Thirteen starter sites, each a template repository with a live demo ([Starter sites](../guides/install.md#starter-sites)).
+- An installable site that can be read offline ([Installable site](../recipes/pwa.md)), feeds for blogs, releases and podcasts, release pages and download tables.
+- Heading anchor links, page footer links (edit this page, report an issue, a feedback question), a print stylesheet and crossfading page transitions.
 
 ## Compatibility
 
@@ -27,10 +31,12 @@ description: What the theme supports today, which stacks it runs on, and the the
 
 The work planned next, in no promised order. New components and options are added without breaking existing sites.
 
-- Page footer links: edit this page, report an issue and a short feedback question, with no script and no analytics.
-- Heading anchor links, feed discovery links and a print stylesheet.
-- Release pages and download tables built from GitHub Releases.
-- Freshness: a last-updated date, a notice on translations that lag their source, and sitemap dates.
-- Code line highlighting, and search results that open at the matching heading.
-- Image zoom and a reading progress bar without script, and reading offline from an installed site.
-- Checker rules for image alt text and image sizes.
+- Search controls: per-page snippet controls, a `robots.txt` with a choice of AI crawler policies, a last-updated date stamped from git, and checker warnings where structured data misses what Google Search asks for a rich result.
+- A notice on a translated page that lags its source.
+- Search results that open at the matching heading.
+- Image zoom and a reading progress bar without script, and "make available offline" in the page actions menu.
+- A contributors section and repository figures built at build time; comments only behind a click-to-load facade, after a decision on its CSP and privacy.
+
+Later, each with its own design decision first: versioned docs, a command palette and web push.
+
+Held for the next major version, when the markup contract can change: code line marks and a script-free tab switch ([the decision](https://github.com/modootoday/jekyll-theme-modootoday/blob/main/.spec/adr/20261216141824-code-line-marks-and-script-free-tabs-stay-out-of-1-x.adr.md)), and nested structured-data problems reported as errors instead of warnings.
