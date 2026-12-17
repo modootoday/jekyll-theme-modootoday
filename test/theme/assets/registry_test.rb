@@ -45,4 +45,11 @@ class RegistryTest < Minitest::Test
     assert(sections.all? { |t| t.size == 1 }, "a section row's trigger is one sections: name")
     assert_equal sections.flatten.uniq, sections.flatten
   end
+
+  # Dart Sass resolves @import beside the importing file first, so a part that shares a page sheet's path
+  # pulls in that sheet (Liquid front matter) and breaks the bundle.
+  def test_no_sass_part_shares_a_page_sheet_path
+    clashes = rows.flat_map(&:parts).uniq.select { |p| File.file?(File.join(ROOT, "assets/css/modootoday#{p}.scss")) }
+    assert_empty clashes, "rename the _sass part so no assets/css/modootoday sheet has the same path"
+  end
 end

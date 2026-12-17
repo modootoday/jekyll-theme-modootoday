@@ -5,7 +5,7 @@ status: active
 created: 2026-12-17T04:55:30Z
 updated: 2026-12-17T06:00:00Z
 rel:
-  governs: [_includes/modootoday/markdown/figures/zoom.html, _includes/modootoday/markdown/components.html, _sass/modootoday/media/_zoom.scss]
+  governs: [_includes/modootoday/markdown/figures/zoom.html, _includes/modootoday/markdown/components.html, _sass/modootoday/media/_zoom-popover.scss]
 ---
 
 # Image zoom opens a popover with invoker commands and no script, opt in
@@ -22,7 +22,7 @@ Candidate 9 of [[research:modootoday/20261216220134]] (section 4.2): screenshots
 - **Closing and focus.** Esc, the Close button and a click on the dimmed page close it (popover `auto`); the browser returns focus to the image button.
 - **Fallback.** The sheet hides `.mt-zoom-pop` and shows it only under `:popover-open`, a selector a browser without popovers drops, so there the popover never shows. The button gets `visibility: hidden` with its image `visibility: visible`, and a rule whose selector names `:popover-open` (`.mt-zoom:not(:popover-open)`) makes the button visible again and adds the zoom cursor; a browser without popovers drops that rule, so there the button is hidden, which removes it from the Tab order and the accessibility tree, and only the image shows, with its alt text. `@supports selector()` would say this more directly, but it is a syntax error in Ruby Sass 3.7.4.
 - **Motion.** A short fade in, from `@starting-style`, only under `prefers-reduced-motion: no-preference`.
-- **Look.** A context sheet `media/zoom` (registry row `zoom`, probe `class="mt-zoom"`, Sass part `/media/zoom`, outside `components/` since zoom is a setting of the figure component, not a component of its own), linked only by pages that have a zoomable image. Its cap is 640 B: the unminified Jekyll 4 build measured 537 B gzip.
+- **Look.** A context sheet `media/zoom` (registry row `zoom`, probe `class="mt-zoom"`, Sass part `/media/zoom-popover`, outside `components/` since zoom is a setting of the figure component, not a component of its own), linked only by pages that have a zoomable image. Its cap is 640 B: the unminified Jekyll 4 build measured 537 B gzip.
 
 ## Consequences
 
