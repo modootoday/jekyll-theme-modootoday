@@ -2,6 +2,7 @@
 nav_order: 30
 title: Starter demo showcase
 description: Show a bar or a pill on a starter's live demo that names the theme and links back to its documentation, and keep it out of every copy.
+last_modified_at: 2026-12-17T03:22:26+00:00
 ---
 # Starter demo showcase
 

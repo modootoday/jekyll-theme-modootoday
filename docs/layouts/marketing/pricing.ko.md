@@ -8,6 +8,7 @@ title: 요금제 데모
 description: 요금제 레이아웃으로 만든 랜딩 스타터의 요금 페이지입니다. 요금제 카드의 월간과 연간 가격을 JavaScript 없이 바꿉니다.
 layout: layout-reference
 twin: true
+last_modified_at: 2026-12-17T12:27:03+00:00
 ---
 # 요금제 데모
 

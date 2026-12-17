@@ -13,6 +13,7 @@ limitations:
   - {content: Diagrams, reason: "they are images with a short text alternative, which can leave out detail", alternative: "the Markdown version of each page holds the diagram's source text", plan: "longer descriptions for complex diagrams"}
   - {content: Embedded videos, reason: "the player and its captions come from the other site", alternative: "each embed links to its source"}
 contact: {url: "https://github.com/modootoday/jekyll-theme-modootoday/issues"}
+last_modified_at: 2026-12-17T05:42:25+00:00
 ---
 This page is the statement of this documentation site and the demo of the `accessibility` layout; [Documents](index.md) lists its front matter.
 

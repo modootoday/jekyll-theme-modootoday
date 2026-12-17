@@ -6,6 +6,7 @@ source_rev: sha256:747ff24586cf
 nav_order: 50
 title: 블로그와 뉴스
 description: 블로그 목록, 뉴스 첫 화면, 글의 작성자 정보, 작성자 페이지, 언어별 Atom 피드를 만드는 레이아웃과 각 레이아웃의 front matter를 설명합니다.
+last_modified_at: 2026-12-17T12:23:43+00:00
 ---
 # 블로그와 뉴스
 

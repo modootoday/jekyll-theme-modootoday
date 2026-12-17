@@ -8,6 +8,7 @@ title: コースのデモ
 description: コースのレイアウトで作った講座用スターターのシラバスです。レベル、合計時間、番号付きのモジュールとレッスンを表示し、レッスンごとにリンクと時間を付けます。
 layout: layout-reference
 twin: true
+last_modified_at: 2026-12-17T12:27:03+00:00
 ---
 # コースのデモ
 

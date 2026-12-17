@@ -8,6 +8,7 @@ title: API 레퍼런스 데모
 description: 레퍼런스 레이아웃으로 만든 문서 스타터의 API 페이지입니다. 멤버를 그룹별로 묶는 사이드바와 API가 배포하는 파일 표가 있습니다.
 layout: layout-reference
 twin: true
+last_modified_at: 2026-12-17T12:23:43+00:00
 ---
 # API 레퍼런스 데모
 

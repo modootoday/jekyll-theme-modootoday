@@ -8,6 +8,7 @@ title: 링크 데모
 description: 링크 레이아웃으로 만든 포트폴리오 스타터의 링크 페이지입니다. 사이트 머리글 없이 그림, 이름, 한 줄 소개와 다른 곳으로 가는 큰 버튼을 보여 줍니다.
 layout: layout-reference
 twin: true
+last_modified_at: 2026-12-17T12:27:03+00:00
 ---
 # 링크 데모
 

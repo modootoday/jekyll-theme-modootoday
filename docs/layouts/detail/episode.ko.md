@@ -8,6 +8,7 @@ title: 에피소드 데모
 description: 에피소드 레이아웃으로 만든 팟캐스트 스타터의 에피소드 페이지입니다. 시즌과 회차, 길이, 오디오 플레이어, 방송 노트를 차례로 보여 줍니다.
 layout: layout-reference
 twin: true
+last_modified_at: 2026-12-17T12:27:03+00:00
 ---
 # 에피소드 데모
 

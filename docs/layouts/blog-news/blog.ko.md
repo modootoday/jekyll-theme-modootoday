@@ -8,6 +8,7 @@ title: 블로그 데모
 description: 블로그 레이아웃으로 만든 블로그 스타터의 첫 페이지입니다. 글을 목록, 격자, 매거진 카드로 보여 주고 페이지를 나누거나 보관함으로 연결합니다.
 layout: layout-reference
 twin: true
+last_modified_at: 2026-12-17T12:27:03+00:00
 ---
 # 블로그 데모
 

@@ -8,6 +8,7 @@ title: 후원사 데모
 description: 후원사 레이아웃으로 만든 오픈 소스 스타터의 후원사 페이지입니다. 등급별로 묶은 로고에 이름과 링크를 달고, 등급 필터를 둡니다.
 layout: layout-reference
 twin: true
+last_modified_at: 2026-12-17T12:27:03+00:00
 ---
 # 후원사 데모
 

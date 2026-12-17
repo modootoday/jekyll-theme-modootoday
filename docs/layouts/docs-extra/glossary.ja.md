@@ -8,6 +8,7 @@ title: 用語集のデモ
 description: 用語集のレイアウトで作ったヘルプセンター用スターターの用語集です。用語を自動で並べ替えて頭文字ごとにまとめ、用語ごとに定義とアンカーを付けて表示します。
 layout: layout-reference
 twin: true
+last_modified_at: 2026-12-17T12:27:03+00:00
 ---
 # 用語集のデモ
 

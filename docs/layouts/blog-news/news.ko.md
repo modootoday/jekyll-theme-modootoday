@@ -8,6 +8,7 @@ title: 뉴스 데모
 description: 뉴스 레이아웃으로 만든 뉴스룸 스타터의 첫 화면입니다. 머리기사, 보조 기사, 최신 목록, 분류마다 하나씩 있는 섹션을 차례로 보여 줍니다.
 layout: layout-reference
 twin: true
+last_modified_at: 2026-12-17T12:27:03+00:00
 ---
 # 뉴스 데모
 

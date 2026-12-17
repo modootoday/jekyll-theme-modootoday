@@ -8,6 +8,7 @@ title: 용어집 데모
 description: 용어집 레이아웃으로 만든 도움말 센터 스타터의 용어집입니다. 용어를 자동으로 정렬하고 용어마다 정의와 앵커를 붙여 보여 줍니다.
 layout: layout-reference
 twin: true
+last_modified_at: 2026-12-17T12:27:03+00:00
 ---
 # 용어집 데모
 

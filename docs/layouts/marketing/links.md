@@ -4,6 +4,7 @@ title: Links demo
 description: "The portfolio starter's link page, built with the links layout: a picture, a name, one line and large buttons to every other place, without the site header."
 layout: layout-reference
 twin: true
+last_modified_at: 2026-12-17T12:27:03+00:00
 ---
 # Links demo
 

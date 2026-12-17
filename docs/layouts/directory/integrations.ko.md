@@ -8,6 +8,7 @@ title: 연동 데모
 description: 연동 레이아웃으로 만든 문서 스타터의 플러그인 목록입니다. 로고와 분류가 있는 카드를 JavaScript 없이 분류별로 거릅니다.
 layout: layout-reference
 twin: true
+last_modified_at: 2026-12-17T12:27:03+00:00
 ---
 # 연동 데모
 

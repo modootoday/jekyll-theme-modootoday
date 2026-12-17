@@ -4,6 +4,7 @@ title: Glossary demo
 description: "The help center starter's glossary, built with the glossary layout: terms sorted for you, each with a definition and its own anchor."
 layout: layout-reference
 twin: true
+last_modified_at: 2026-12-17T12:27:03+00:00
 ---
 # Glossary demo
 

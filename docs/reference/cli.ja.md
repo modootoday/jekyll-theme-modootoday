@@ -6,6 +6,7 @@ source_rev: sha256:260de5ad59fa
 nav_order: 20
 title: コマンドライン
 description: チェッカー modootoday-check とスタブ作成の modootoday-stubs のすべてのオプションと、各終了コードの意味をまとめます。
+last_modified_at: 2026-12-17T12:23:43+00:00
 ---
 # コマンドライン
 

@@ -8,6 +8,7 @@ title: 다운로드 데모
 description: 다운로드 레이아웃으로 만든 랜딩 스타터의 다운로드 페이지입니다. 버전과 날짜, 파일마다 크기가 붙은 다운로드 링크를 보여 줍니다.
 layout: layout-reference
 twin: true
+last_modified_at: 2026-12-17T12:27:03+00:00
 ---
 # 다운로드 데모
 

@@ -6,6 +6,7 @@ source_rev: sha256:f4f8d8428aa4
 nav_order: 26
 title: グラフ
 description: Markdown の表をグラフの figure にしたり、データファイルをグラフとして表示したりします。表はすべての読者が受け取るテキストとして残ります。
+last_modified_at: 2026-12-17T12:23:43+00:00
 ---
 # グラフ
 

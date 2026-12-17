@@ -4,6 +4,7 @@ title: Pricing demo
 description: "The landing starter's pricing page, built with the pricing layout: plan cards with a monthly and yearly switch that needs no JavaScript."
 layout: layout-reference
 twin: true
+last_modified_at: 2026-12-17T12:27:03+00:00
 ---
 # Pricing demo
 

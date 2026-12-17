@@ -7,6 +7,7 @@ description: "layout: blog で作ったブログ一覧の例です。"
 layout: blog
 variant: magazine
 feed: /ja/feed.xml
+last_modified_at: 2026-11-14T22:33:25+00:00
 ---
 # ブログ
 

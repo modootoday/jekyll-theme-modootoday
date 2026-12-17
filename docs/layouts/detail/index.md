@@ -2,6 +2,7 @@
 nav_order: 30
 title: Detail pages
 description: One page per project, case study, job, event or podcast episode, with a facts list, one call to action and structured data.
+last_modified_at: 2026-12-17T01:34:22+00:00
 ---
 # Detail pages
 

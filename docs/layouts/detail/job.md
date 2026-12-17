@@ -4,6 +4,7 @@ title: Job demo
 description: "The company starter's job posting, built with the job layout: the role, the place, the salary range, the closing date and a way to apply, with JobPosting data."
 layout: layout-reference
 twin: true
+last_modified_at: 2026-12-17T12:27:03+00:00
 ---
 # Job demo
 

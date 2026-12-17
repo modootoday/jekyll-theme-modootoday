@@ -8,6 +8,7 @@ title: 기능 데모
 description: 기능 레이아웃으로 만든 SaaS 스타터의 기능 페이지입니다. 동작 버튼이 있는 머리글, 기능 격자, 마지막 행동 유도 버튼을 보여 줍니다.
 layout: layout-reference
 twin: true
+last_modified_at: 2026-12-17T12:27:03+00:00
 ---
 # 기능 데모
 

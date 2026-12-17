@@ -4,6 +4,7 @@ title: News demo
 description: "The newsroom starter's front page, built with the news layout: a lead story, secondary stories, the latest list and one section for each category."
 layout: layout-reference
 twin: true
+last_modified_at: 2026-12-17T12:27:03+00:00
 ---
 # News demo
 

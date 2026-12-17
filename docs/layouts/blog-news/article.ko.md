@@ -8,6 +8,7 @@ title: 뉴스 기사 데모
 description: 뉴스 기사 레이아웃으로 만든 뉴스룸 스타터의 기사입니다. 제목 아래 요약문, 실시간 배지, 정정 안내, 기사의 출처를 보여 줍니다.
 layout: layout-reference
 twin: true
+last_modified_at: 2026-12-17T12:27:03+00:00
 ---
 # 뉴스 기사 데모
 

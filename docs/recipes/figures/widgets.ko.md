@@ -7,6 +7,7 @@ nav_order: 28
 title: 위젯
 description: 직접 만든 custom element를 Markdown에서 페이지에 넣고, JavaScript가 없는 독자에게는 대신 읽을 텍스트를 줍니다.
 widget_props: {x-counter: {start: 10, step: 10, label: 10 더하기}}
+last_modified_at: 2026-12-17T12:23:43+00:00
 ---
 # 위젯
 

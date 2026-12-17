@@ -8,6 +8,7 @@ title: 프로젝트 데모
 description: 프로젝트 레이아웃으로 만든 포트폴리오 스타터의 프로젝트 페이지입니다. 그림, 고객, 맡은 역할, 연도, 사용한 도구와 전체 작업으로 돌아가는 링크를 보여 줍니다.
 layout: layout-reference
 twin: true
+last_modified_at: 2026-12-17T12:27:03+00:00
 ---
 # 프로젝트 데모
 

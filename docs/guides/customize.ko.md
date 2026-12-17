@@ -14,6 +14,7 @@ sections:
   - visuals
   - sass
   - shadow
+last_modified_at: 2026-12-17T12:23:43+00:00
 ---
 # 커스터마이즈
 

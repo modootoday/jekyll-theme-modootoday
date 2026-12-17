@@ -4,6 +4,7 @@ description: "Sample blog index built with layout: blog."
 layout: blog
 variant: magazine
 feed: /feed.xml
+last_modified_at: 2026-11-14T22:33:25+00:00
 ---
 # Blog
 

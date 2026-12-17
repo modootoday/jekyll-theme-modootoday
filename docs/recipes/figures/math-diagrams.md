@@ -5,6 +5,7 @@ title: Math and diagrams
 description: Show Mermaid diagrams and math as static SVG and MathML you commit, or render them with the built-in loaders or your own, and the cost to CSP and privacy.
 diagrams:
   - {name: recipes/flow, alt: "A Markdown page goes through the Jekyll build and becomes an HTML page, which modootoday-check then verifies", caption: "The build flow.", width: 818, height: 63, min_width: 40}
+last_modified_at: 2026-12-17T01:16:19+00:00
 ---
 # Math and diagrams
 

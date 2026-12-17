@@ -2,6 +2,7 @@
 nav_order: 0
 title: Layouts
 description: Page layouts the theme ships, from docs pages to blogs, directories and marketing pages, and when to use each, with a demo of every one.
+last_modified_at: 2026-12-17T05:42:25+00:00
 ---
 # Layouts
 
