@@ -2,7 +2,7 @@
 lang: ja
 permalink: /ja/layouts/shells/
 translation_of: true
-source_rev: sha256:db362d0ba0ac
+source_rev: sha256:72fd3a069c16
 nav_order: 10
 title: ページシェル
 description: ホーム、エラー、リダイレクト、検索など、ページの種類ごとのシェルと、各レイアウトが必要なページだけで読み込む任意のスタイルシートを説明します。
@@ -23,6 +23,28 @@ description: ホーム、エラー、リダイレクト、検索など、ペー�
 
 プロジェクト、メンバー、求人、イベント、スポンサー、連携のカード一覧は[ディレクトリレイアウト](directory/index.ja.md)にあります。
 
+## ミニマル
+
+```yaml
+---
+layout: minimal
+title: ご登録ありがとうございます
+---
+```
+
+本文だけを中央の狭い列に置き、ヘッダー、フッター、ページ情報、ページ送りはありません。単独のお知らせ、サインイン案内、リンク集に使います。リンクだけの段落はボタンの行になります。
+
+## ワイド
+
+```yaml
+---
+layout: wide
+title: 導入事例
+---
+```
+
+ヘッダーとフッターがすべてあり、読みやすさのための幅制限がないので、カードグリッド、幅の広い表、ギャラリーがコンテナの幅を使います。続く文章は読みやすい幅を保ちます。最初の `##` 見出しの前にあるリンクだけの段落は、ヒーローと同じくボタンの行になります。
+
 ## ホーム
 
 ```yaml
@@ -40,6 +62,10 @@ hero:
 最初のアクションが主ボタンになります。`hero.title` がない場合は本文だけを表示します。`home` は本文を書いたとおりに表示し、`sections:` は読まないため、カード、タブ、ボタンのセクションは適用されません。こうしたセクションを使うホームページには、このサイトのホームと同じく `layout: doc` に `hero:` と `sections:` を組み合わせます。 任意の `hero.image`(パス、または `{path, alt, width, height, srcset}`)を指定すると、アクションの下に横長の画像を表示します。装飾目的なら `alt` は空にします。ヒーロー用ビジュアル `showcase` も同じ `hero.image` キーを読み込みます([カスタマイズ](../guides/customize.ja.md)を参照)。
 
 `hero:` と `sections:` のないホームページは、サイトに記事があれば minima と同じく本文の下に最新の記事一覧を表示します。そのため `jekyll new` が作る `index.md` も一覧を保ちます。`posts: true` はどのホームページにも一覧を加え、`posts: false` は一覧を外します。`list_title:` は見出しを置き換え、`show_excerpts:`(ページ、次に `_config.yml`)は抜粋の表示と非表示を決めます。指定がなければ抜粋は `modootoday.blog.excerpt` に従います。`index.html` で jekyll-paginate を使うと一覧もページに分かれ、使わない場合は `modootoday.blog.per_page` 件を表示してアーカイブへリンクします。
+
+## ページ
+
+`layout: page` は Jekyll、minima、`jekyll new` が通常のページに付ける名前です。テーマはこれを `doc` として表示するので、minima から移したページはそのまま動き、本文に `# ` の見出しがなければ `title:` を `h1` として表示します。
 
 ## エラー
 

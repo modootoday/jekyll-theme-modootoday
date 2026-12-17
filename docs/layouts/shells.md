@@ -20,6 +20,28 @@ Set `layout:` in a page's front matter. The page shells below load an extra styl
 
 Card lists for projects, people, jobs, events, sponsors and integrations are on [Directory layouts](directory/index.md).
 
+## Minimal
+
+```yaml
+---
+layout: minimal
+title: Thanks for signing up
+---
+```
+
+The page is the body alone in a narrow centred column: no header, footer, page meta or pagination. Use it for a standalone notice, a sign-in note or a page of links; a paragraph that holds only links becomes a row of buttons.
+
+## Wide
+
+```yaml
+---
+layout: wide
+title: Customers
+---
+```
+
+The full header and footer with no reading-width cap, so card grids, wide tables and galleries take the container width while running text keeps the reading measure. A paragraph of links only before the first `##` heading becomes a row of buttons, as in a hero.
+
 ## Home
 
 ```yaml
@@ -37,6 +59,10 @@ hero:
 The first action is the primary button. Without `hero.title` the layout shows only the body. `home` renders the body as written and does not read `sections:`, so cards, tabs and buttons sections do not apply. For a rich home page with those, use `layout: doc` with `hero:` and `sections:`, as this site's home page does. An optional `hero.image` (a path, or `{path, alt, width, height, srcset}`) shows a wide picture under the actions; leave `alt` empty when it is decorative. The `showcase` hero visual reads the same `hero.image` key (see [Customize](../guides/customize.md)).
 
 A home page without `hero:` and `sections:` lists the latest posts under its body when the site has posts, as minima does, so the `index.md` of `jekyll new` keeps its list. `posts: true` adds the list to any home page and `posts: false` removes it; `list_title:` replaces the heading, and `show_excerpts:` (on the page, then in `_config.yml`) shows or hides the excerpts, which otherwise follow `modootoday.blog.excerpt`. With jekyll-paginate on an `index.html` the list pages with it; otherwise it shows `modootoday.blog.per_page` posts and links the archive.
+
+## Page
+
+`layout: page` is the name Jekyll, minima and `jekyll new` give a plain page. The theme renders it as `doc`, so pages moved from minima keep working, and it prints `title:` as the `h1` when the body has no `# ` heading.
 
 ## Error
 
