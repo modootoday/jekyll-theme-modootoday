@@ -1,5 +1,5 @@
 // Page features of 1.13 in Chromium, on a build of test/fixtures/sites/page-features: the reading bar (empty on a page
-// that cannot scroll, above the showcase, kept for reduced motion). Prints one line per problem; exit 1 on any, 2 without
+// that cannot scroll, above the showcase, kept for reduced motion) and content-visibility against :target. Prints one line per problem; exit 1 on any, 2 without
 // a browser. Run: node test/system/audit/features/page-features.mjs SITE
 import { serveSites } from "../../site/server.mjs";
 
@@ -48,6 +48,16 @@ await page.emulateMedia({ reducedMotion: "no-preference" });
 const z = await page.evaluate(() => Number(getComputedStyle(document.querySelector(".mt-showcase-region") || document.body).zIndex));
 const zb = (await bar()).z;
 expect(zb > z && zb < 30, `the bar's z-index ${zb} is not above the showcase region (${z}) and below the menus and dialogs (30)`);
+
+// content-visibility: off-screen sections skip, the one that holds :target renders.
+await page.goto(`${base}/long.html#deep-target`);
+await settle();
+const cv = await page.evaluate(() => {
+  const sec = (el) => getComputedStyle(el.closest("section")).contentVisibility;
+  return { target: sec(document.getElementById("deep-target")), other: sec(document.getElementById("section-3")) };
+});
+expect(cv.target == "visible", `the section that holds :target has content-visibility ${cv.target}`);
+expect(cv.other == "auto", `a plain section has content-visibility ${cv.other}, not auto`);
 
 await browser.close();
 server.close();

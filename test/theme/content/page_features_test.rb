@@ -112,7 +112,8 @@ class PageFeaturesTest < Minitest::Test
     rule = css[/@media screen ?\{[^@]*content-visibility: ?auto[^}]*\}/]
     refute_nil rule
     assert_includes rule, ".mt-section:not([data-c]):not(.mt-bleed):not(.mt-has-decor)"
-    assert_match(/contain-intrinsic-size: ?auto 30rem/, rule)
+    assert_match(/contain-intrinsic-size: ?auto 20rem/, rule)
+    assert_match(/:where\(\.mt-doc ?> ?\.mt-section/, rule)
     assert_match(/:has\(:target\) ?\{ ?content-visibility: ?visible/, css)
     refute_match(/@media print[^@]*content-visibility/, css)
   end
