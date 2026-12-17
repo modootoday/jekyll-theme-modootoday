@@ -18,6 +18,10 @@
   .mt-has-decor { position: relative; }
   .mt-section-decor { position: absolute; inset-block-start: 0; inset-inline-end: 0; pointer-events: none; }
   @media (max-width: 47.99rem) { .mt-section-decor { display: none; } }
-  // Narrow screens: one action per row on the start edge, so a third link never sits alone under a wrapped pair.
-  @media (max-width: 29.99rem) { .mt-hero .mt-actions { flex-direction: column; align-items: flex-start; } }
+  // Narrow screens: one action per row on the start edge, so a third link never sits alone under a wrapped pair; the
+  // home layout's centred hero (pages/_shells.scss) centres the stack under its title.
+  @media (max-width: 29.99rem) {
+    .mt-hero .mt-actions { flex-direction: column; align-items: flex-start; }
+    .mt-home > .mt-hero > .mt-actions { align-items: center; }
+  }
 }
