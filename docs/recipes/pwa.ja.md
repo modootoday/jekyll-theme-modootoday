@@ -2,10 +2,12 @@
 lang: ja
 permalink: /ja/recipes/pwa/
 translation_of: true
-source_rev: sha256:0d9d3af1bd35
+source_rev: sha256:40af19fd0ee1
 nav_order: 29
 title: インストールできるサイト
 description: すでにある設定から作るウェブアプリマニフェストと、選んでオンにするサービスワーカーで、ブラウザーがサイトをアプリとしてインストールし、オフラインでも読めるようにする方法を説明します。
+diagrams:
+  - {name: recipes/pwa-pages-ja, alt: "ワーカーはページをまずネットワークから取得してコピーを保存し、オフラインのときは保存したコピーを、コピーがなければオフラインページを表示します", caption: "ワーカーがページへのリクエストに応える流れ。", width: 683, height: 750}
 ---
 # インストールできるサイト
 
@@ -141,6 +143,17 @@ sections:
 | Markdown 版、`llms.txt`、フィード、`sitemap.xml`、マニフェスト、`sw.js` | 何もしません。常にネットワークから取得します。 |
 | サイト自身の CSS と JavaScript(`site_css`、`scripts`) | まず取得し、オフラインなら保存したコピーを返します。 |
 | 画像とフォント | 保存したコピーを返し、新しいコピーを取得します。最大 60 ファイルまで保存します。 |
+
+ページへのリクエストには、ワーカーが次のように応えます。
+
+```mermaid
+flowchart TD
+  open[読者がページを開く] --> net{ネットワークが応答する?}
+  net -->|はい| fresh[最新のページを表示してコピーを保存]
+  net -->|いいえ、オフライン| kept{保存したコピーがある?}
+  kept -->|はい| copy[保存したコピーを表示]
+  kept -->|いいえ| off[オフラインページを表示]
+```
 
 ワーカーはインストール時に、オフラインページとそのページがリンクするファイル、通知のシートとスクリプト、`start_url`、`pwa.precache` のパス、front matter に `pwa: precache` があるページを保存します。
 

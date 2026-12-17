@@ -2,10 +2,12 @@
 lang: ko
 permalink: /ko/recipes/pwa/
 translation_of: true
-source_rev: sha256:0d9d3af1bd35
+source_rev: sha256:40af19fd0ee1
 nav_order: 29
 title: 설치할 수 있는 사이트
 description: 이미 있는 사이트 설정으로 만든 웹 앱 매니페스트와 선택해서 켜는 서비스 워커로 브라우저가 사이트를 앱처럼 설치하고 오프라인에서도 읽을 수 있게 하는 방법을 설명합니다.
+diagrams:
+  - {name: recipes/pwa-pages-ko, alt: "워커는 페이지를 먼저 네트워크에서 가져와 사본을 보관하고, 오프라인이면 보관한 사본을, 사본이 없으면 오프라인 페이지를 보여 줍니다", caption: "워커가 페이지 요청에 답하는 방식.", width: 663, height: 700}
 ---
 # 설치할 수 있는 사이트
 
@@ -141,6 +143,17 @@ sections:
 | Markdown 버전, `llms.txt`, 피드, `sitemap.xml`, 매니페스트, `sw.js` | 없음. 항상 네트워크에서 가져옵니다. |
 | 사이트 자신의 CSS와 JavaScript(`site_css`, `scripts`) | 먼저 가져오고, 오프라인이면 보관한 사본을 줍니다. |
 | 이미지와 글꼴 | 보관한 사본을 주고 새 사본을 가져옵니다. 최대 60개 파일을 보관합니다. |
+
+페이지 요청에는 워커가 다음과 같이 답합니다.
+
+```mermaid
+flowchart TD
+  open[독자가 페이지를 엶] --> net{네트워크가 응답하나?}
+  net -->|예| fresh[최신 페이지를 보여 주고 사본을 보관]
+  net -->|아니요, 오프라인| kept{보관한 사본이 있나?}
+  kept -->|예| copy[보관한 사본을 보여 줌]
+  kept -->|아니요| off[오프라인 페이지를 보여 줌]
+```
 
 워커는 설치될 때 오프라인 페이지와 그 페이지가 연결하는 파일, 알림의 시트와 스크립트, `start_url`, `pwa.precache`의 경로, front matter에 `pwa: precache`가 있는 페이지를 저장합니다.
 

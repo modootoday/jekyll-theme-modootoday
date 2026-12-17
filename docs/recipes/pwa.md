@@ -2,6 +2,8 @@
 nav_order: 29
 title: Installable site
 description: Let browsers install the site as an app and keep it readable offline, with a manifest built from the settings you already have and a service worker.
+diagrams:
+  - {name: recipes/pwa-pages, alt: "The worker fetches a page from the network first and keeps a copy; offline, it shows the kept copy, or the offline page when there is none", caption: "How the worker answers a page request.", width: 606, height: 608}
 ---
 # Installable site
 
@@ -137,6 +139,17 @@ The worker handles only `GET` requests to your own site inside its scope. Everyt
 | Markdown twins, `llms.txt`, feeds, `sitemap.xml`, the manifest and `sw.js` | nothing; always fetched |
 | Your own CSS and JavaScript (`site_css`, `scripts`) | fetches first, kept copy when offline |
 | Images and fonts | serves the kept copy and fetches a fresh one, at most 60 files |
+
+For a page, the worker answers like this:
+
+```mermaid
+flowchart TD
+  open[A reader opens a page] --> net{Network answers?}
+  net -->|yes| fresh[Show the latest page and keep a copy]
+  net -->|no, offline| kept{Kept copy?}
+  kept -->|yes| copy[Show the kept copy]
+  kept -->|no| off[Show the offline page]
+```
 
 When the worker installs, it saves the offline pages and the files they link, the notice's sheet and script, `start_url`, the paths in `pwa.precache` and the pages whose front matter has `pwa: precache`:
 
