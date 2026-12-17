@@ -1,7 +1,7 @@
 ---
 lang: ja
 permalink: /ja/guides/configuration/
-source_rev: sha256:9d5bb13952a0
+source_rev: sha256:3d3daef33077
 nav_order: 20
 title: 設定
 description: _config.yml の modootoday キーに書くサイト全体の設定をすべてまとめ、それぞれの既定値、変わる点、詳しく説明しているページを示します。
@@ -116,7 +116,7 @@ modootoday:
 - `lists`: 通常のセクションとページで、リンクだけのリストは `ul.mt-chips` に、`**タイトル**:` で始まる項目は `strong.mt-item-title` になります。任意のシート `lists` がこれらと `hero: {checks: true}` を整え、使うページにだけ読み込まれます。
 - `heading_anchors`: リンクは見出しの中、テキストの後に付く `a.mt-anchor` で、名前はページの言語の「セクション「[見出し]」へのリンク」です。スクリプトは要りません。コンポーネントセクション(`c:`)の見出しはそのままで、目次、検索、Markdown 版も変わりません。`components` のリストを使うときは `anchor` を入れると残ります。任意のシート `anchor` がリンクを整え、使うページにだけ読み込まれます。
 - `language_switcher`: 各リンクはこのページの翻訳、なければその言語のトップページに移動します。ヘッダーのメニューは言語数によらず幅が一定で、言語が 2 つ未満なら表示しません。メニューは JavaScript なしで開き、`menu.js` が Esc、矢印キー、外側のクリックで閉じる動作を加えます。
-- `logo`, `favicon`: `brand` のマークは `currentColor`(`brand` トークンなのでライト・ダークに追従)で描き、文字が読めない 48 px 未満では文字のない六角形で描きます。独自のロゴ画像は装飾扱い(`alt=""`)です。別のロゴを描くには `modootoday/brand/logo.html` を上書きします。`brand` のファビコンは SVG、32px PNG、Apple タッチアイコンをリンクします。
+- `logo`, `favicon`: `brand` のマークは `currentColor`(`brand` トークンなのでライト・ダークに追従)で描きます。`brand` のロゴは、文字が読めない 48 px 未満では文字のない六角形で描きます。独自のロゴ画像は装飾扱い(`alt=""`)です。別のロゴを描くには `modootoday/brand/logo.html` を上書きします。`brand` のファビコンは SVG、32px PNG、Apple タッチアイコンをリンクします。
 - `header`: 画面の幅が 30rem(480px)より狭いと、`logo` のあるサイトはヘッダーにロゴだけを表示します。スクリーンリーダーはサイト名をそのまま読み上げます。`logo` がなければ名前は常に表示されます。
 - `diagrams`: ページは front matter の `diagrams:` に、```` ```mermaid ```` フェンスごとに項目を一つずつ並べます。`dir` はサイトのパスです。`dark: false` なら図ごとに SVG を一つ使い、ほかの `.svg` の図と同じように暗くします。`source: none` ならフェンスは HTML から外れます。
 - `mermaid`, `math`: 設定は `{enabled: true, src:, integrity:, theme: auto}` と `{enabled: true, engine: katex, src:, css:, integrity: {js:, css:}, auto_render_src:, auto_render_integrity:, inline: false}` で、ブロックのあるページでだけ読み込みます。`src` はバージョンを固定した https URL と SRI の `integrity` ハッシュ、またはサイト内のパスです。`inline: true` なら `$…$` も描画します。`base: /assets/vendor/katex/` は、KaTeX の `dist/` フォルダーを自分でホストするときに `src`、`css`、`auto_render_src` の代わりになります。`mode: static`（既定は `client`）はスクリプトを読み込まず、各ブロックを `_data/math/<key>.yml` の n 番目の項目に置き換えます。このファイルは `modootoday-check SRC --math` が一覧にし、`script/figures/math.mjs` が書き出します。`enabled`、`src`、`integrity` は不要で、`enabled: false` で無効になります。CDN を使うと `script-src`(数式は `style-src` と `font-src` も)にそのオリジンが加わり、訪問者の IP アドレスが CDN に送られます。
