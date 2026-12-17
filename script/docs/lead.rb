@@ -16,13 +16,27 @@ module DocsIndex
 
     def call(text)
       codes = []
-      t = cut(mask(text, codes)).strip.sub(/[.,:]\z/, "")
+      masked = mask(text.gsub(/[\t\n\r]/, " ").gsub(/[\u0000-\u001f\u007f]/, ""), codes)
+      t = cut(masked).strip.sub(/[.,:]\z/, "")
       long = width(t, codes) > LEAD
       t = shorten(t, codes) if long
       t, open = balance(t)
       t = t.rstrip.sub(/[\s,;:–—-]+\z/, "")
+      t, long = first(masked, codes) if t.strip.empty? # never an empty lead while the item has a word
       t = t.gsub(MARK) { codes[Regexp.last_match(1).to_i] }
       long || open ? "#{t} …" : t
+    end
+
+    # The item's first word or code span, cut to LEAD inside the span's own delimiters when it alone is too long.
+    def first(masked, codes)
+      w = masked.strip.split.first.to_s
+      w = w.delete('()[]{}"') unless w.delete('()[]{}"').empty? # the word alone, without an opener left open
+      code = w[/\A#{MARK}\z/] && codes[w[MARK, 1].to_i]
+      return [w, false] if width(w, codes) <= LEAD
+      return [w[0, LEAD - 1], true] unless code
+
+      d = code[/\A`+/]
+      [d + code[d.size, LEAD - 2 * d.size - 2].sub(/[\s`]+\z/, "") + "…" + d, true]
     end
 
     # Code spans become placeholders, so cuts, widths and brackets see each span as one word.
@@ -34,11 +48,10 @@ module DocsIndex
         next (out << text[i]; i += 1) unless run
 
         close = text.index(/(?<!`)`{#{run.size}}(?!`)/, i + run.size)
-        next (out << run; i += run.size) unless close
-
-        codes << text[i...(close + run.size)]
+        d = "`" * (run.size + 1) # a run that never closes prints as itself, so it becomes a span showing it
+        codes << (close ? text[i...(close + run.size)] : "#{d} #{run} #{d}")
         out << "\u0001#{codes.size - 1}\u0001"
-        i = close + run.size
+        i = close ? close + run.size : i + run.size
       end
       out
     end
@@ -55,7 +68,7 @@ module DocsIndex
 
         depth = 0
         close = (i + 1...t.size).find { |j| (depth += { "(" => 1, ")" => -1 }.fetch(t[j], 0)).zero? }
-        return t[0, i] unless close
+        next pos = i + 2 unless close # an open paren to the end: balance cuts before it and marks the cut
 
         t = t[0, i] + t[(close + 1)..]
         pos = i
