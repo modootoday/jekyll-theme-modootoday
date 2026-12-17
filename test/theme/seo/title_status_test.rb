@@ -1,6 +1,6 @@
 # frozen_string_literal: true
 # The home title printed once (<title>, og:title, the page node's name) and the error layout's head: noindex with no
-# canonical, hreflang or JSON-LD, so a 404 served under any URL never claims an address. Built on the docs starter.
+# canonical, og:url, hreflang or JSON-LD, so a 404 served under any URL never claims an address. Built on the docs starter.
 require "minitest/autorun"
 require_relative "../../support/layout_site"
 
@@ -38,6 +38,7 @@ class TitleStatusTest < Minitest::Test
     h = File.read("#{s}/404.html")
     assert_includes h, '<meta name="robots" content="noindex">'
     refute_includes h, 'rel="canonical"'
+    refute_includes h, "og:url"
     refute_includes h, "hreflang="
     refute_includes h, "application/ld+json"
     assert_includes html(s, "guide-x.md"), 'rel="canonical"'
