@@ -11,3 +11,6 @@ nav:
   label: 주 메뉴
 archive:
   empty: 아직 글이 없습니다.
+# The docs pages speak 합니다체, so the note under a translated page does too (the theme catalog uses 해요체).
+translation:
+  note: "이 페이지는 [original]의 번역입니다. 내용이 다르면 원문이 우선합니다."
