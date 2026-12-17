@@ -2,10 +2,13 @@
 
 module Modootoday
   module Check
-    # 5. Built site: unconverted Markdown markers in HTML (a chart: paragraph only with modootoday.chart.enabled), CSS
+    # 5. Built site: unconverted Markdown markers in HTML (a chart: paragraph only with modootoday.chart.enabled, a table
+    #    left as a paragraph of pipes), CSS
     #    that GitHub Pages' Ruby Sass passes through or leaves undefined, and the size of search.json.
     module BuildOutput
       MARKS = /\[!(NOTE|TIP|IMPORTANT|WARNING|CAUTION)\]/i
+      # A row line then a delimiter row inside one paragraph: Markdown met the table without a blank line before it.
+      PIPE_TABLE = /^[ \t]*\|[^\n]*\|[ \t]*\n[ \t]*\|?[ \t]*:?-+:?[ \t]*\|/
 
       module_function
 
@@ -17,7 +20,14 @@ module Modootoday
           t = t.gsub(%r{<code\b.*?</code>}m) { |c| c.include?("status:") ? c : "" }
           t.scan(MARKS) { ctx.errs << "#{f}: unconverted alert marker [!#{$1}]" }
           ctx.errs << "#{f}: unconverted status badge (<code>status:)" if t =~ /<code[^>]*>status:/
+          t.scan(%r{<p\b[^>]*>(.*?)</p>}m) { |(para)| pipe_table(ctx, f, para) }
         end
+      end
+
+      def pipe_table(ctx, f, para)
+        return unless para.match?(PIPE_TABLE)
+        row = para[/^[ \t]*\|[^\n]*/].strip[0, 60]
+        ctx.errs << "#{f}: broken table: a paragraph holds the rows #{row.inspect}...; add a blank line before the table in the source"
       end
 
       # A line with an unknown type or option is already a source error, so only a valid one left as code is reported.

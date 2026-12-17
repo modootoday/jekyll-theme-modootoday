@@ -36,6 +36,18 @@ class CheckBuildTest < CheckerCase
     assert_match(/unconverted alert marker \[!note\]/, check[0])
   end
 
+  def test_a_table_left_as_a_paragraph_of_pipes
+    page "a.md", "---\n---\n# A\n"
+    out "a/index.html", "<h2>Keys</h2>\n<p>| Key | Does |\n|---|---|\n| <code>a</code> | b |</p>"
+    o, code = check
+    assert_equal 1, code
+    assert_match(/broken table: a paragraph holds the rows "\| Key \| Does \|"\.\.\.; add a blank line before the table/, o)
+    out "a/index.html", "<p>Text\n| a | b |\n| :-- | --: |</p>"
+    assert_match(/broken table/, check[0])
+    out "a/index.html", "<p>a | b is a pipe</p><pre><code>| a |\n|---|</code></pre><table><tr><td>x</td></tr></table>"
+    assert_equal 0, check[1]
+  end
+
   def test_built_css_portability_and_undefined_tokens
     out "a.css", "@use \"x\";\n:root { --mt-a: 1px; --mt-b: $v; }\na { margin: var(--mt-a); color: var(--mt-missing); }\n"
     out "i.html", "<style id=\"mt-tokens\">:root{--mt-inline:red}</style><style>a{}</style>"
