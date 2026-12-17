@@ -34,7 +34,7 @@ class LlmsDocumentsTest < Minitest::Test
     src = File.join(dir, "src")
     FileUtils.mkdir_p(src)
     FileUtils.cp_r(%w[_layouts _includes].map { |d| File.join(ROOT, d) }, src)
-    docs = FILES.transform_keys { |k| cdir && k.start_with?("_") ? "#{cdir}/#{k}" : k }
+    docs = FILES.transform_keys { |k| cdir && k.start_with?("_") ? "#{cdir.chomp("/")}/#{k}" : k }
     write(src, docs.merge(files).merge("_config.yml" => "#{CONFIG}#{"collections_dir: #{cdir}\n" if cdir}#{extra}"))
     cfg = Jekyll.configuration("source" => src, "destination" => File.join(dir, "_site"), "quiet" => true)
     Jekyll.logger.log_level = :error
@@ -58,6 +58,17 @@ class LlmsDocumentsTest < Minitest::Test
     end
   end
 
+  # collections_dir with a trailing slash (coll/) names the same folder. (Jekyll itself reads no posts then, so only
+  # the collection document is checked.)
+  def test_collections_dir_with_a_trailing_slash
+    Dir.mktmpdir do |dir|
+      stub = { "twins/dev.md.txt" => "---\nlayout: twin\ntwin_of: dev.md\npath: coll/_jobs/dev.md.txt\npermalink: /jobs/dev/index.md\n---\n" }
+      site = build_stubs(dir, cdir: "coll/", files: stub)
+      assert_includes File.read(File.join(site, "llms-full.txt")), "Source: https://example.org/jobs/dev/\n\nDev body.\n"
+      assert_equal "Dev body.\n", File.read(File.join(site, "jobs/dev/index.md"))
+    end
+  end
+
   def test_a_root_post_in_another_language_is_listed_in_that_language
     Dir.mktmpdir do |dir|
       ko = { "ko/index.md" => "---\ntitle: 홈\nlang: ko\n---\n# 홈\n", "_posts/2026-01-03-annyeong.md" => "---\ntitle: 안녕\nlang: ko\n---\n안녕 본문\n",
@@ -78,7 +89,7 @@ class LlmsDocumentsTest < Minitest::Test
     Dir.mktmpdir do |d|
       cfg = "#{CONFIG}theme: jekyll-theme-modootoday\nplugins: [jekyll-theme-modootoday]\nsass: {silence_deprecations: [import, global-builtin]}\n" \
             "defaults: [{scope: {type: posts}, values: {layout: post}}]\n#{"collections_dir: #{cdir}\n" if cdir}"
-      docs = FILES.reject { |k, _| k.start_with?("llms") }.transform_keys { |k| cdir && k.start_with?("_") ? "#{cdir}/#{k}" : k }
+      docs = FILES.reject { |k, _| k.start_with?("llms") }.transform_keys { |k| cdir && k.start_with?("_") ? "#{cdir.chomp("/")}/#{k}" : k }
       write("#{d}/src", docs.merge("_config.yml" => cfg))
       out, st = Open3.capture2e("bundle", "exec", "jekyll", "build", "-q", "-s", "#{d}/src", "-d", "#{d}/out", chdir: ROOT)
       assert st.success?, out
