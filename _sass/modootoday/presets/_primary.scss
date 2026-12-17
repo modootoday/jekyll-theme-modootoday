@@ -4,11 +4,12 @@
 $mt-primary-links: ".mt-actions > a:first-child, .mt-home .mt-actions > a:first-child, .mt-shell-minimal .mt-actions > a:first-child, a.mt-mk-btn:first-child, a.mt-detail-btn:first-child";
 $mt-primary-all: "#{$mt-primary-links}, button.mt-mk-btn:first-child, .mt-search-submit";
 
-// Text-link look; the preset's @content adds its rule or underline. An action row puts 1.5rem between its links so two
-// text links never read as one phrase.
+// Text-link look; the preset's @content adds its rule or underline. The link keeps a 24px target (WCAG 2.5.8), and an
+// action row puts 1.5rem between its links so two text links never read as one phrase.
 @mixin mt-preset-primary-text {
   #{$mt-primary-links} {
-    &, &:hover { height: auto; min-height: 0; padding: 0; background: none; border: 0; border-radius: 0; color: mt(foreground); }
+    &, &:hover { display: inline-flex; align-items: center; height: auto; min-block-size: 1.5rem; padding: 0;
+      background: none; border: 0; border-radius: 0; color: mt(foreground); }
     @content;
   }
   .mt-main :is(.mt-actions, .mt-mk-actions) { column-gap: 1.5rem; } // outranks .mt-home .mt-actions; the preset sheet comes last

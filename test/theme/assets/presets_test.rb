@@ -86,12 +86,14 @@ class PresetsTest < Minitest::Test
     end
   end
 
-  # N2: an action row of text links has a 1.5rem gap.
+  # A1 and N2: a text-link primary keeps a 24px target, and an action row of text links has a 1.5rem gap.
   def test_text_presets_keep_a_target_and_a_gap
     sheets = self.class.build("modootoday: {preset: studio}\n")[1]
     %w[studio editorial].each do |name|
+      LINKS.each { |s| assert_includes rule_selectors(sheets[name], "min-block-size: 1.5rem"), s, name }
       assert_match(/\.mt-main :is\(\.mt-actions, ?\.mt-mk-actions\) ?\{ ?column-gap: 1\.5rem/, sheets[name].gsub(/\s+/, " "), name)
     end
+    %w[product stage].each { |name| refute_includes sheets[name], "min-block-size: 1.5rem", name }
   end
 
   def test_brand_presets_fill_every_primary_action
