@@ -1,0 +1,7 @@
+{%- comment -%}Sets mt_hl_pick to the post with slug include.slug in language include.lang: the only one, else the only one
+dated in include.year, else nil (two posts can share a slug in different years).{%- endcomment -%}
+{%- assign mt_hl_pick = nil -%}{%- assign _hk_def = site.lang | default: "en" -%}
+{%- assign _hk_all = site.posts | where: "slug", include.slug -%}{%- assign _hk = "" | split: "" -%}{%- assign _hk_y = "" | split: "" -%}
+{%- for _hk_p in _hk_all -%}{%- assign _hk_l = _hk_p.lang | default: _hk_def -%}{%- if _hk_l == include.lang -%}{%- assign _hk = _hk | push: _hk_p -%}
+{%- assign _hk_py = _hk_p.date | date: "%Y" -%}{%- if _hk_py == include.year -%}{%- assign _hk_y = _hk_y | push: _hk_p -%}{%- endif -%}{%- endif -%}{%- endfor -%}
+{%- if _hk.size == 1 -%}{%- assign mt_hl_pick = _hk.first -%}{%- elsif _hk_y.size == 1 -%}{%- assign mt_hl_pick = _hk_y.first -%}{%- endif -%}

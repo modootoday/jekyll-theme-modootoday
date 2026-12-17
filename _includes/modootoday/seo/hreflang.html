@@ -1,6 +1,8 @@
 {%- comment -%}hreflang alternates (needs site.url and modootoday.languages). Sets mt_hreflangs, the languages linked, for
 og:locale:alternate. A page pairs by ref: (ref-url.html), else by path (/<lang>/ prefix). A post pairs by ref: or
-translation_key: among the posts, else by its slug: <slug> in the default language and <slug>-<lang> in the others.{%- endcomment -%}
+translation_key: among the posts, else by its slug: <slug> in the default language and <slug>-<lang> in the others (a
+post in another language pairs only when its slug ends in -<lang>); a slug two posts share is settled by the year, and a
+pair is linked only when each side picks the other.{%- endcomment -%}
 {%- assign mt_hreflangs = "" | split: "" -%}
 {%- assign _hl_langs = site.modootoday.languages -%}
 {%- if _hl_langs and site.url and site.url != "" -%}
@@ -10,9 +12,9 @@ translation_key: among the posts, else by its slug: <slug> in the default langua
 {%- if _hl_post -%}
 {%- if _hl_key -%}{%- assign _hl_pool = site.posts | where: "ref", _hl_key -%}{%- if _hl_pool.size == 0 -%}{%- assign _hl_pool = site.posts | where: "translation_key", _hl_key -%}{%- endif -%}
 {%- else -%}
-{%- assign _hl_base = page.slug | append: "" -%}
-{%- if _hl_pl != _hl_def -%}{%- assign _hl_suf = "-" | append: _hl_pl | downcase -%}{%- assign _hl_n = _hl_suf.size -%}{%- assign _hl_neg = 0 | minus: _hl_n -%}
-{%- assign _hl_end = _hl_base | slice: _hl_neg, _hl_n -%}{%- if _hl_end == _hl_suf -%}{%- assign _hl_cut = _hl_base.size | minus: _hl_n -%}{%- assign _hl_base = _hl_base | slice: 0, _hl_cut -%}{%- endif -%}
+{%- assign _hl_base = page.slug | append: "" -%}{%- assign _hl_slugok = true -%}{%- assign _hl_year = page.date | date: "%Y" -%}
+{%- if _hl_pl != _hl_def -%}{%- assign _hl_slugok = false -%}{%- assign _hl_suf = "-" | append: _hl_pl | downcase -%}{%- assign _hl_n = _hl_suf.size -%}{%- assign _hl_neg = 0 | minus: _hl_n -%}
+{%- assign _hl_end = _hl_base | slice: _hl_neg, _hl_n -%}{%- if _hl_end == _hl_suf and _hl_base.size > _hl_n -%}{%- assign _hl_cut = _hl_base.size | minus: _hl_n -%}{%- assign _hl_base = _hl_base | slice: 0, _hl_cut -%}{%- assign _hl_slugok = true -%}{%- endif -%}
 {%- endif -%}
 {%- endif -%}
 {%- else -%}
@@ -25,10 +27,11 @@ translation_key: among the posts, else by its slug: <slug> in the default langua
 {%- if _hl_post and _l == _hl_pl -%}{%- assign _hl_alt = page.url -%}
 {%- elsif _hl_post -%}
 {%- if _hl_key -%}{%- for _hp in _hl_pool -%}{%- assign _hpl = _hp.lang | default: _hl_def -%}{%- if _hpl == _l -%}{%- assign _hl_alt = _hp.url -%}{%- break -%}{%- endif -%}{%- endfor -%}
-{%- else -%}
+{%- elsif _hl_slugok -%}
 {%- assign _hl_cand = _hl_base -%}{%- if _l != _hl_def -%}{%- assign _hl_cand = _hl_base | append: "-" | append: _l | downcase -%}{%- endif -%}
-{%- assign _hp = site.posts | where: "slug", _hl_cand | first -%}{%- assign _hpl = _hp.lang | default: _hl_def -%}
-{%- if _hp and _hpl == _l -%}{%- assign _hl_alt = _hp.url -%}{%- endif -%}
+{%- include modootoday/seo/hreflang-pick.html slug=_hl_cand lang=_l year=_hl_year -%}{%- assign _hp = mt_hl_pick -%}
+{%- if _hp -%}{%- assign _hp_y = _hp.date | date: "%Y" -%}{%- include modootoday/seo/hreflang-pick.html slug=page.slug lang=_hl_pl year=_hp_y -%}
+{%- if mt_hl_pick.url == page.url -%}{%- assign _hl_alt = _hp.url -%}{%- endif -%}{%- endif -%}
 {%- endif -%}
 {%- else -%}
 {%- if page.ref -%}{%- include modootoday/ref-url.html ref=page.ref lang=_l exact=true -%}{%- assign _hl_c = mt_ref_url | default: "/-none-/" -%}

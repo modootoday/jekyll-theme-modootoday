@@ -1,14 +1,15 @@
-{%- comment -%}og:locale in the language_TERRITORY form Open Graph asks for: a code with a region keeps it (pt-BR: pt_BR),
-a bare code takes its usual territory (ko: ko_KR), an unknown one prints as written. og:locale:alternate repeats it for
+{%- comment -%}og:locale in the language_TERRITORY form Open Graph asks for: a code with a two-letter region keeps it, upper
+case (pt-br: pt_BR), zh-Hant and zh-Hans read as zh_TW and zh_CN, a bare code or one with a numeric region (es-419)
+takes the language's usual territory (ko: ko_KR), and an unknown language prints its code. og:locale:alternate repeats it for
 every other language hreflang links (mt_hreflangs, from seo/hreflang.html).{%- endcomment -%}
 {%- assign _ol_map = "ar:ar_AR de:de_DE el:el_GR en:en_US es:es_ES fa:fa_IR fr:fr_FR he:he_IL hi:hi_IN id:id_ID it:it_IT ja:ja_JP ko:ko_KR ml:ml_IN nl:nl_NL pl:pl_PL pt:pt_PT ro:ro_RO ru:ru_RU sv:sv_SE th:th_TH tr:tr_TR uk:uk_UA ur:ur_PK vi:vi_VN zh:zh_CN" | split: " " -%}
 {%- assign _ol_all = "" | split: "" | push: include.lang -%}
 {%- for _ol_l in mt_hreflangs -%}{%- unless _ol_l == include.lang -%}{%- assign _ol_all = _ol_all | push: _ol_l -%}{%- endunless -%}{%- endfor -%}
 {%- for _ol_l in _ol_all -%}
-{%- assign _ol_p = _ol_l | split: "-" -%}{%- assign _ol_v = _ol_l | replace: "-", "_" -%}
-{%- assign _ol_r = _ol_p[1] | default: "" -%}
-{%- if _ol_r.size == 2 -%}{%- assign _ol_v = _ol_p[0] | append: "_" | append: _ol_r -%}
-{%- else -%}{%- assign _ol_k = _ol_p[0] | append: ":" -%}{%- for _ol_e in _ol_map -%}{%- if _ol_e contains _ol_k -%}{%- assign _ol_c = _ol_e | slice: 0, _ol_k.size -%}{%- if _ol_c == _ol_k -%}{%- assign _ol_v = _ol_e | remove_first: _ol_k -%}{%- break -%}{%- endif -%}{%- endif -%}{%- endfor -%}
+{%- assign _ol_p = _ol_l | split: "-" -%}{%- assign _ol_g = _ol_p[0] | downcase -%}{%- assign _ol_v = _ol_g -%}
+{%- assign _ol_r = _ol_p[1] | default: "" -%}{%- if _ol_r.size == 4 -%}{%- assign _ol_s = _ol_r | downcase -%}{%- assign _ol_r = _ol_p[2] | default: "" -%}{%- if _ol_r == "" and _ol_g == "zh" -%}{%- if _ol_s == "hant" -%}{%- assign _ol_r = "TW" -%}{%- elsif _ol_s == "hans" -%}{%- assign _ol_r = "CN" -%}{%- endif -%}{%- endif -%}{%- endif -%}
+{%- if _ol_r.size == 2 -%}{%- assign _ol_rr = _ol_r | upcase -%}{%- assign _ol_v = _ol_g | append: "_" | append: _ol_rr -%}
+{%- else -%}{%- assign _ol_k = _ol_g | append: ":" -%}{%- for _ol_e in _ol_map -%}{%- if _ol_e contains _ol_k -%}{%- assign _ol_c = _ol_e | slice: 0, _ol_k.size -%}{%- if _ol_c == _ol_k -%}{%- assign _ol_v = _ol_e | remove_first: _ol_k -%}{%- break -%}{%- endif -%}{%- endif -%}{%- endfor -%}
 {%- endif %}
 <meta property="og:locale{% unless forloop.first %}:alternate{% endunless %}" content="{{ _ol_v }}">
 {%- endfor -%}
