@@ -9,5 +9,5 @@ $mt-hooks: (
   "code-radius": unquote("var(--mt-radius)"),
   "button-primary-bg": unquote("var(--mt-foreground)"),
   "button-primary-fg": unquote("var(--mt-background)"),
-  "hero-title-size": unquote("clamp(2.5rem, 1.5rem + 3vw, 3.5rem)")
+  "hero-title-size": unquote("clamp(2.25rem, 1.5rem + 3vw, 3.5rem)")
 ) !default;

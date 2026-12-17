@@ -56,7 +56,8 @@ class CodeTokensTest < Minitest::Test
         before = BEFORE[token] == "currentColor" ? "currentColor" : resolve(map, map.fetch(BEFORE[token]))
         assert_equal before, resolve(map, map.fetch("code-#{token}")), "#{name} #{token}"
       end
-      assert_equal "var(--mt-muted)", map["code-background"], "#{name} code block background"
+      # Dark code blocks sit one grey step above the page (gray-800), so they stand apart from it (audit L33).
+      assert_equal name == "mt-dark" ? "var(--mt-p-gray-800)" : "var(--mt-muted)", map["code-background"], "#{name} code block background"
     end
   end
 
