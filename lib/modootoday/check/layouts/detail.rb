@@ -50,6 +50,17 @@ module Modootoday
           Shape.one_of(errs, where, "event_status", fm["event_status"], EVENT_STATUS) unless fm["event_status"].nil?
           errs << "#{where}: performers must be a list of names" unless fm["performers"].nil? || fm["performers"].is_a?(Array)
           ctx.warns << "#{where}: #{PRICE_HINT}" unless fm["tickets"].nil? || priced?(fm)
+          utc_times(ctx, where)
+        end
+
+        # YAML reads an unquoted time with seconds and no offset as UTC, so the page would show another hour.
+        def utc_times(ctx, where)
+          path = File.join(ctx.src, where.split(": layout ").first)
+          return unless File.file?(path)
+
+          File.read(path)[Markdown::FM].to_s.scan(/^(starts|ends):[ \t]*(\d{4}-\d\d-\d\d[ Tt]\d\d?:\d\d:\d\d(?:\.\d+)?)[ \t]*(?:#.*)?$/) do |k, v|
+            ctx.warns << "#{where}: #{k}: #{v} has no UTC offset, so YAML reads it as UTC; add one (#{v} +0900) or quote it"
+          end
         end
 
         # address: text, or a map of street, locality, region, postal_code and country (a PostalAddress in JSON-LD).
@@ -73,13 +84,14 @@ module Modootoday
         # The offer gets a price from the tickets map, or the page gives its own schema.offers.
         def priced?(fm) = (fm["tickets"].is_a?(Hash) && !fm["tickets"]["price"].nil?) || (fm["schema"].is_a?(Hash) && fm["schema"].key?("offers"))
 
-        def episode(errs, where, fm, _ctx)
+        def episode(errs, where, fm, ctx)
           errs << "#{where}: episode must be a number" unless fm["episode"].is_a?(Integer)
           errs << "#{where}: season must be a number" unless fm["season"].nil? || fm["season"].is_a?(Integer)
           errs << "#{where}: duration must be minutes (a number)" unless fm["duration"].nil? || fm["duration"].is_a?(Integer)
           %w[audio transcript].each { |k| errs << "#{where}: #{k} must be a site path or full URL" unless fm[k].nil? || Shape.url?(fm[k]) }
           errs << "#{where}: audio_length must be the file size in bytes (a number)" unless fm["audio_length"].nil? || fm["audio_length"].is_a?(Integer)
           errs << "#{where}: explicit must be true or false" unless fm["explicit"].nil? || [true, false].include?(fm["explicit"])
+          ctx.warns << "#{where}: audio_length (the file size in bytes) is missing, so the podcast feed's enclosure says 0" if fm["audio"] && fm["audio_length"].nil?
         end
       end
     end

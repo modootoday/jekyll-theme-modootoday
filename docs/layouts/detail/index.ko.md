@@ -1,7 +1,7 @@
 ---
 lang: ko
 permalink: /ko/layouts/detail/
-source_rev: sha256:f0e0368da18b
+source_rev: sha256:daf95e3c679a
 nav_order: 30
 title: 상세 페이지
 description: 프로젝트, 사례 연구, 채용 공고, 행사, 팟캐스트 에피소드를 한 페이지에 하나씩 보여 주며 정보 목록, 행동 유도 하나, 구조화 데이터를 갖춥니다.
@@ -55,7 +55,7 @@ tickets: {url: https://example.com/tickets, price: 15000, currency: KRW}   # 또
 ---
 ```
 
-캘린더 링크는 `data:` URL에 담긴 .ics 파일이라 서버 없이 동작합니다. `starts`와 `ends`는 정보 목록과 구조화 데이터에서 적은 그대로의 시간대 오프셋을 유지합니다. `address:` 맵은 한 줄로 표시되고 PostalAddress가 됩니다. `address:`가 없으면 구조화 데이터의 장소에 주소가 없습니다. `tickets:`는 티켓 받기 버튼의 링크이자 행사의 `offers`가 됩니다. 맵으로 적으면 `price`(0 이상의 숫자)와 `currency`(KRW, USD 같은 ISO 4217 코드)가 판매 정보와 정보 목록의 가격 행에 들어가고, 0이면 무료로 표시됩니다. 둘 다 적거나 둘 다 빼세요. URL만 적으면 판매 정보에 가격이 없어 `modootoday-check`가 경고하고(다음 메이저 버전부터 오류) 맵 형식을 알려 줍니다. `availability`나 판매 기간처럼 더 많은 내용을 적으려면 판매 정보를 직접 쓰세요. `schema: {offers: {type: Offer, price: 0, priceCurrency: KRW, availability: https://schema.org/InStock, url: https://example.com/tickets}}`는 `tickets:`로 만든 판매 정보를 대신합니다. [행사 데모](event.ko.md)는 자기 front matter를 보여 줍니다.
+캘린더 링크는 `data:` URL에 담긴 .ics 파일이라 서버 없이 동작합니다. `starts`와 `ends`는 정보 목록과 구조화 데이터에서 적은 그대로의 시간대 오프셋을 유지하고, 날짜만 적으면(`2026-11-20`) 날짜로 남습니다. 시간은 오프셋과 함께(`2026-11-20 19:00:00 +0900`) 쓰거나 따옴표로 감싼 텍스트(`"2026-11-20 19:00"`, 사이트의 `timezone`으로 읽음)로 쓰세요. YAML은 따옴표 없이 초까지 적고 오프셋이 없는 시간을 UTC로 읽으며, `modootoday-check`가 이를 경고합니다. `address:` 맵은 한 줄로 표시되고 PostalAddress가 됩니다. `address:`가 없으면 장소 이름이 주소가 됩니다. `tickets:`는 티켓 받기 버튼의 링크이자 행사의 `offers`가 됩니다. 맵으로 적으면 `price`(0 이상의 숫자)와 `currency`(KRW, USD 같은 ISO 4217 코드)가 판매 정보와 정보 목록의 가격 행에 들어가고, 0이면 무료로 표시됩니다. 둘 다 적거나 둘 다 빼세요. URL만 적으면 판매 정보에 가격이 없어 `modootoday-check`가 경고하고(다음 메이저 버전부터 오류) 맵 형식을 알려 줍니다. `availability`나 판매 기간처럼 더 많은 내용을 적으려면 판매 정보를 직접 쓰세요. `schema: {offers: {type: Offer, price: 0, priceCurrency: KRW, availability: https://schema.org/InStock, url: https://example.com/tickets}}`는 `tickets:`로 만든 판매 정보를 대신합니다. [행사 데모](event.ko.md)는 자기 front matter를 보여 줍니다.
 
 ## 에피소드
 
@@ -94,7 +94,7 @@ explicit: false
 ---
 ```
 
-`show_type`(`episodic` 또는 `serial`), `guid`(`podcast:guid`), `locked`(`owner.email` 필요), `copyright`, `home`(프로그램 페이지)은 선택입니다. 항목에는 에피소드가 적은 값만 들어갑니다. `audio_length`(없으면 RSS가 허용하는 길이 0), `audio_type`, `duration`(초로), `season`, `episode`, `episode_type`(`full`, `trailer`, `bonus`), `explicit`, `image`, `transcript`입니다. 그 페이지가 있으면 모든 페이지의 head가 `/feed.xml`을 RSS로 연결합니다([설정](../../guides/configuration.ko.md)). `modootoday-check`는 올바른 XML이 아닌 피드를 알립니다.
+`show_type`(`episodic` 또는 `serial`), `guid`(`podcast:guid`), `locked`(`owner.email` 필요), `copyright`, `home`(프로그램 페이지)은 선택입니다. 항목에는 에피소드가 적은 값만 들어갑니다. `audio_length`(없으면 RSS가 허용하는 길이 0), `audio_type`, `duration`(초로), `season`, `episode`, `episode_type`(`full`, `trailer`, `bonus`), `explicit`, `image`, `transcript`입니다(자막 형식은 `transcript_type`, 없으면 확장자 `.vtt`, `.srt`, `.json`, `.txt`에서 읽고, 그 밖에는 `text/html`). 피드 페이지에 Apple Podcasts가 요구하는 `image`, `category`, `explicit`가 없거나, `audio`가 있는 에피소드에 `audio_length`가 없으면 `modootoday-check`가 경고합니다. 그 페이지가 있으면 모든 페이지의 head가 `/feed.xml`을 RSS로 연결합니다([설정](../../guides/configuration.ko.md)). `modootoday-check`는 올바른 XML이 아닌 피드를 알립니다.
 
 ## 프로젝트와 사례 연구
 
