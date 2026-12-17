@@ -126,8 +126,8 @@ GitHub Actions에서는 빌드 다음 단계에 같은 두 줄을 넣습니다. 
 | --- | --- | --- | --- |
 | [docs](https://github.com/modootoday/jekyll-theme-modootoday-docs-starter) | 가이드, 데이터에서 만드는 페이지, `ko/`와 `ja/`의 한국어·일본어 | `terminal` | [라이브 데모](https://modootoday.github.io/jekyll-theme-modootoday-docs-starter/ "new-window") |
 | [blog](https://github.com/modootoday/jekyll-theme-modootoday-blog-starter) | 글, 작성자 페이지, 보관함, 피드 | `editorial` | [라이브 데모](https://modootoday.github.io/jekyll-theme-modootoday-blog-starter/ "new-window") |
-| [landing](https://github.com/modootoday/jekyll-theme-modootoday-landing-starter) | 히어로, 요금제, 약관 페이지 | `product` | [라이브 데모](https://modootoday.github.io/jekyll-theme-modootoday-landing-starter/ "new-window") |
-| [saas](https://github.com/modootoday/jekyll-theme-modootoday-saas-starter) | 기능, 요금제, 고객 사례, 변경 이력, 로드맵 | `product` | [라이브 데모](https://modootoday.github.io/jekyll-theme-modootoday-saas-starter/ "new-window") |
+| [landing](https://github.com/modootoday/jekyll-theme-modootoday-landing-starter) | 히어로, 요금, 법적 고지 페이지 | `product` | [라이브 데모](https://modootoday.github.io/jekyll-theme-modootoday-landing-starter/ "new-window") |
+| [saas](https://github.com/modootoday/jekyll-theme-modootoday-saas-starter) | 기능, 요금, 고객 사례, 변경 이력, 로드맵 | `product` | [라이브 데모](https://modootoday.github.io/jekyll-theme-modootoday-saas-starter/ "new-window") |
 | [help-center](https://github.com/modootoday/jekyll-theme-modootoday-help-center-starter) | 주제 허브, 글, 자주 묻는 질문, 영어·한국어·일본어 용어집 | 없음(기본 모습) | [라이브 데모](https://modootoday.github.io/jekyll-theme-modootoday-help-center-starter/ "new-window") |
 | [portfolio](https://github.com/modootoday/jekyll-theme-modootoday-portfolio-starter) | 프로젝트 페이지가 있는 작업 목록, 이력서, 링크 페이지, 연락 양식 | `studio` | [라이브 데모](https://modootoday.github.io/jekyll-theme-modootoday-portfolio-starter/ "new-window") |
 | [company](https://github.com/modootoday/jekyll-theme-modootoday-company-starter) | 팀 페이지, 채용 공고 | `studio` | [라이브 데모](https://modootoday.github.io/jekyll-theme-modootoday-company-starter/ "new-window") |

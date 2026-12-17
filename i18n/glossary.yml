@@ -59,10 +59,11 @@ terms:
   # English spelling and docs terms: one word per concept on the English pages too.
   - {en: color, ko: 색, ja: 色, avoid: {en: [colour, Colour]}, note: "American spelling in prose; token and key names are unchanged"}
   - {en: optional stylesheet, ko: 선택 시트, ja: 任意シート, avoid: {en: [optional sheet, pages bundle, optional bundle]}, note: "a theme sheet that only pages using it link"}
-  - {en: starter site, ko: 스타터, ja: スターターサイト, note: "a template repository with its live demo; ko: 스타터 사이트 where the word stands alone"}
-  - {en: changelog, ko: 변경 이력, ja: 変更履歴}
-  - {en: legal page (layout legal), ko: 법적 고지, ja: 法的ページ, note: "약관 and 規約 name terms of service only"}
-  - {en: pricing (page), ko: 요금, ja: 料金, note: "a plan on it is 요금제 / プラン"}
+  - {en: starter site, ko: 스타터, ja: スターターサイト, avoid: {ko: [시작 사이트]}, note: "a template repository with its live demo; ko: 스타터 사이트 where the word stands alone"}
+  - {en: changelog, ko: 변경 이력, ja: 変更履歴, avoid: {ko: [변경 기록], ja: [変更記録]}}
+  - {en: legal page (layout legal), ko: 법적 고지, ja: 法的ページ, avoid: {ko: [약관 페이지, 약관 데모, 약관 레이아웃], ja: [規約ページ, 規約のデモ, 規約のレイアウト]}, note: "약관 and 規約 name terms of service only"}
+  - {en: pricing (page), ko: 요금, ja: 料金, avoid: {ko: [가격 페이지], ja: [価格ページ]}, note: "요금 페이지 / 料金ページ; plans, the pricing component and layout: pricing are 요금제 / 料金プラン"}
+  - {en: focus ring, ko: 포커스 링, ja: フォーカスリング, avoid: {ko: [포커스 테두리, 초점 링], ja: [フォーカスの枠]}}
   - {en: AI agents (the guide), ko: AI 에이전트, ja: AI エージェント, avoid: {en: [For agents, Agents guide, Agent-readable Markdown]}}
   - {en: Migrate and upgrade (the guide), ko: 마이그레이션과 업그레이드, ja: 移行とアップグレード, avoid: {ko: [이전과 업그레이드]}}
   # Component display names: a heading shows the name; the id (what an author types) follows in its first line.

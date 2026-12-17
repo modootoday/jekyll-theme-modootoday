@@ -69,7 +69,7 @@
     - title: 文書
       url: /ja/layouts/documents/
       items:
-        - {title: 規約のデモ, url: /ja/layouts/documents/legal/}
+        - {title: 法的ページのデモ, url: /ja/layouts/documents/legal/}
         - {title: 履歴書のデモ, url: /ja/layouts/documents/resume/}
 - title: レシピ
   url: /ja/recipes/
