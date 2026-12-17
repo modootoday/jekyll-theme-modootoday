@@ -54,20 +54,42 @@ category: guides   # 任意の絞り込み。tag: も使えます
 title: 1.0 リリース
 author: kim            # または authors: [kim, lee]。_data/authors.yml の id、名前、{name, url, picture}
 image: /assets/cover.png
+image_alt: リリースのダッシュボード
 series: launch         # 同じ series の記事に「全 3 回中 2 回目」とリンクが付きます
 last_modified_at: 2026-10-30
 ---
 ```
 
-著者情報は `_data/authors.yml` に書きます。このファイルにない id は書いたとおりに表示されるので、`author: Kim Lee` のように名前だけでも使えます。`author:` にはカンマ区切りの一覧や、`name`、`url`、`picture` のあるマップ(jekyll-seo-tag の形)も書けます。どちらもない記事は `modootoday.schema.author`、次にサイトの `author:`(名前、または minima の `{name, email}` のようなマップ)を使います。署名、Atom フィード、JSON-LD は同じ一覧を読みます。各記事は `BlogPosting` JSON-LD と `article:*` Open Graph タグを出力します。
+著者情報は `_data/authors.yml` に書きます。
+
+```yaml
+kim: {name: Kim, url: "https://example.com", page: /authors/kim/, bio: ドキュメントを書いています。}
+```
+
+このファイルにない id は書いたとおりに表示されるので、`author: Kim Lee` のように名前だけでも使えます。`author:` にはカンマ区切りの一覧や、`name`、`url`、`picture` のあるマップ（jekyll-seo-tag の形）も書けます。どちらもない記事は `modootoday.schema.author`、次にサイトの `author:`（名前、または minima の `{name, email}` のようなマップ）を使います。署名、Atom フィード、JSON-LD は同じ一覧を読みます。
+
+各記事は `BlogPosting` JSON-LD と `article:*` Open Graph タグを出力します。関連記事は、共通するタグとカテゴリーで点数を付けて選びます。
 
 ## ニュース
 
-`layout: news` に `news_sections: [releases, guides]` を書くとトップページになります。カテゴリーのセクションは、それより上にすでに出た記事を除いて最大4件を表示し、残りがなければセクションごと省きます。記事が少ないニュースサイトでも各記事は一度だけ表示されます。記事は `layout: news-article` を使い、`deck:`、`breaking: true`、`live: true`、`correction:`、`sources:`、`credits:` を指定できます。[サンプルのトップページ](../../news/index.ja.md)をご覧ください。
+```markdown
+---
+title: ニュース
+layout: news
+news_sections: [releases, guides]
+---
+```
+
+カテゴリーのセクションは、それより上にすでに出た記事を除いて最大4件を表示し、残りがなければセクションごと省きます。記事が少ないニュースサイトでも各記事は一度だけ表示されます。記事は `layout: news-article` を使い、`deck:`、`breaking: true` または `live: true`、`correction:`、`sources: [...]`、`credits:` を加えます。記事は `NewsArticle` JSON-LD を出力します。[サンプルのトップページ](../../news/index.ja.md)と[サンプルの記事](../../_posts/2026-10-29-blog-news-layouts-ja.md)をご覧ください。
 
 ## 著者とフィード
 
-著者ページは `layout: author` と `author: kim` で作ります。
+```markdown
+---
+layout: author
+author: kim
+---
+```
 
 フィードは `layout: feed` のページです。テーマが Liquid で書くので、プラグインは要らず GitHub Pages でそのままビルドできます。サイトのルートに front matter だけの `feed.xml` を置き、言語フォルダーごとに(`/ko/feed.xml`)一つずつ置くと、言語別の Atom フィードができます。全文を載せるには `feed_content: full` を指定します。
 

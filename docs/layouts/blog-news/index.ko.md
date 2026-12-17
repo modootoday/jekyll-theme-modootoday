@@ -54,20 +54,42 @@ category: guides   # 필요할 때만 넣습니다. tag: 도 쓸 수 있습니�
 title: 1.0 출시
 author: kim            # 또는 authors: [kim, lee]. _data/authors.yml의 id, 이름, {name, url, picture}를 씁니다
 image: /assets/cover.png
+image_alt: 릴리스 대시보드
 series: launch         # 같은 series 글에는 "3편 중 2편"과 이동 링크가 붙습니다
 last_modified_at: 2026-10-30
 ---
 ```
 
-작성자 정보는 `_data/authors.yml`에 넣습니다. 이 파일에 없는 id는 쓴 그대로 나오므로 `author: Kim Lee`처럼 이름만 써도 됩니다. `author:`에는 쉼표 목록이나 `name`, `url`, `picture`가 있는 맵(jekyll-seo-tag 형식)도 쓸 수 있습니다. 둘 다 없는 글은 `modootoday.schema.author`, 그다음 사이트의 `author:`(이름, 또는 minima의 `{name, email}` 같은 맵)를 씁니다. 작성자 줄, Atom 피드, JSON-LD가 같은 목록을 읽습니다. 글마다 `BlogPosting` JSON-LD와 `article:*` Open Graph 태그가 나갑니다.
+작성자 정보는 `_data/authors.yml`에 넣습니다.
+
+```yaml
+kim: {name: Kim, url: "https://example.com", page: /authors/kim/, bio: 문서를 씁니다.}
+```
+
+이 파일에 없는 id는 쓴 그대로 나오므로 `author: Kim Lee`처럼 이름만 써도 됩니다. `author:`에는 쉼표 목록이나 `name`, `url`, `picture`가 있는 맵(jekyll-seo-tag 형식)도 쓸 수 있습니다. 둘 다 없는 글은 `modootoday.schema.author`, 그다음 사이트의 `author:`(이름, 또는 minima의 `{name, email}` 같은 맵)를 씁니다. 작성자 줄, Atom 피드, JSON-LD가 같은 목록을 읽습니다.
+
+글마다 `BlogPosting` JSON-LD와 `article:*` Open Graph 태그가 나갑니다. 관련 글은 공유하는 태그와 카테고리로 점수를 매깁니다.
 
 ## 뉴스
 
-`layout: news`에 `news_sections: [releases, guides]`를 넣으면 첫 화면이 됩니다. 분류 섹션은 그 위에 이미 나온 기사를 빼고 최대 네 개를 보여 주며, 남은 기사가 없으면 섹션을 생략합니다. 그래서 기사가 적은 뉴스룸에서도 기사는 한 번만 나옵니다. 기사는 `layout: news-article`을 쓰고 `deck:`, `breaking: true`, `live: true`, `correction:`, `sources:`, `credits:`를 넣을 수 있습니다. [예시 첫 화면](../../news/index.ko.md)을 보세요.
+```markdown
+---
+title: 뉴스
+layout: news
+news_sections: [releases, guides]
+---
+```
+
+분류 섹션은 그 위에 이미 나온 기사를 빼고 최대 네 개를 보여 주며, 남은 기사가 없으면 섹션을 생략합니다. 그래서 기사가 적은 뉴스룸에서도 기사는 한 번만 나옵니다. 기사는 `layout: news-article`을 쓰고 `deck:`, `breaking: true` 또는 `live: true`, `correction:`, `sources: [...]`, `credits:`를 더합니다. 기사는 `NewsArticle` JSON-LD를 냅니다. [예시 첫 화면](../../news/index.ko.md)과 [예시 기사](../../_posts/2026-10-29-blog-news-layouts-ko.md)를 보세요.
 
 ## 작성자와 피드
 
-작성자 페이지는 `layout: author`와 `author: kim`으로 만듭니다.
+```markdown
+---
+layout: author
+author: kim
+---
+```
 
 피드는 `layout: feed`를 쓴 페이지입니다. 테마가 Liquid로 쓰므로 플러그인이 필요 없고 GitHub Pages에서 그대로 빌드됩니다. 사이트 루트에 front matter만 담은 `feed.xml`을 두고, 언어 폴더마다(`/ko/feed.xml`) 하나씩 두면 언어별 Atom 피드가 생깁니다. 전문을 담으려면 `feed_content: full`을 씁니다.
 
