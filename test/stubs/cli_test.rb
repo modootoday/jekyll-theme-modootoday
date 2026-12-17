@@ -61,4 +61,11 @@ class StubsCliTest < StubsCase
     assert_match(/exit status: 0 .* 1 --check found drift; 2 .*\n3 data error/, o)
     assert_match(/\A\| Option \| Does \|/, stubs("--help=markdown")[0])
   end
+
+  def test_version_names_the_gem_and_the_rules
+    o, _, code = stubs("--version")
+    assert_equal 0, code
+    gem = File.read(File.expand_path("../../jekyll-theme-modootoday.gemspec", __dir__))[/spec\.version\s*=\s*"([^"]+)"/, 1]
+    assert_equal "modootoday-stubs #{gem} (rules md-components v1)\n", o
+  end
 end
