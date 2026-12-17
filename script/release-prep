@@ -38,6 +38,7 @@ def prepare(version)
   abort "release-prep: no changelog lines since v#{current}; nothing to release" unless entry.include?("\n### ")
   File.write(Release::Changelog::FILE, log.release(version, entry))
   changed = ["CHANGELOG.md"] + Release::Pins.bump(version)
+  changed << File.basename(Release::Overrides::FILE) if Release::Overrides.reset
   %w[script/version-include script/docs-index].each { |s| system(RbConfig.ruby, File.join(ROOT, s)) or abort "release-prep: #{s} failed" }
   problems = gem_files_problems
   abort "release-prep: #{problems.join("; ")}" unless problems.empty?
