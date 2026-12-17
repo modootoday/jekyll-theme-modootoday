@@ -35,6 +35,7 @@ module Modootoday
         Dir.glob(File.join(ctx.src, "**", "*.xml")).sort.each do |f|
           next if ctx.rel(f).match?(SKIP)
           fm = (Markdown.fm(File.read(f)) rescue nil)
+          podcast(ctx, ctx.rel(f), fm) if fm.is_a?(Hash) && fm["layout"] == "podcast-feed"
           next unless fm.is_a?(Hash) && fm.key?("feed_source")
           source = fm["feed_source"]
           next if source == "data"
@@ -44,6 +45,13 @@ module Modootoday
           end
           page = File.join(ctx.site, source, source.end_with?("/") ? "index.html" : "")
           ctx.errs << "#{ctx.rel(f)}: feed_source: #{source} is not in the build" unless File.file?(page) || File.file?("#{page}.html")
+        end
+      end
+
+      # Apple Podcasts requires channel artwork, a category and the explicit flag.
+      def podcast(ctx, rel, fm)
+        { "image" => "the artwork (itunes:image)", "category" => "an Apple category (itunes:category)", "explicit" => "true or false (itunes:explicit)" }.each do |k, what|
+          ctx.warns << "#{rel}: layout podcast-feed: set #{k}: #{what}; Apple Podcasts requires it" if fm[k].nil?
         end
       end
 

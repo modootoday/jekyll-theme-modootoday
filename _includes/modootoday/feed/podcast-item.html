@@ -1,5 +1,6 @@
 {%- comment -%}One <item> of layout: podcast-feed for include.ep. The enclosure length is audio_length (bytes), else 0, which RSS
-allows when the size is unknown; the type is audio_type, else read from the file extension. duration is in minutes.{%- endcomment -%}
+allows when the size is unknown; the type is audio_type, else read from the file extension. duration is in minutes. The transcript type is
+transcript_type, else read from its extension (vtt, srt, json, txt), else text/html (a page).{%- endcomment -%}
 {%- assign _ep = include.ep -%}{%- assign _ep_url = _ep.url | absolute_url -%}{%- assign _ep_audio = _ep.audio | absolute_url -%}
 {%- assign _ep_ext = _ep.audio | split: "?" | first | split: "." | last | downcase -%}
 {%- case _ep_ext -%}
@@ -35,7 +36,10 @@ allows when the size is unknown; the type is audio_type, else read from the file
 {%- if _ep_img %}
 <itunes:image href="{{ _ep_img | absolute_url | xml_escape }}"/>
 {%- endif -%}
-{%- if _ep.transcript %}
-<podcast:transcript url="{{ _ep.transcript | absolute_url | xml_escape }}" type="text/html"/>
+{%- if _ep.transcript -%}
+{%- assign _ep_tx = _ep.transcript | split: "?" | first | split: "#" | first | split: "." | last | downcase -%}
+{%- case _ep_tx -%}{%- when "vtt" -%}{%- assign _ep_tt = "text/vtt" -%}{%- when "srt" -%}{%- assign _ep_tt = "application/x-subrip" -%}
+{%- when "json" -%}{%- assign _ep_tt = "application/json" -%}{%- when "txt" -%}{%- assign _ep_tt = "text/plain" -%}{%- else -%}{%- assign _ep_tt = "text/html" -%}{%- endcase %}
+<podcast:transcript url="{{ _ep.transcript | absolute_url | xml_escape }}" type="{{ _ep.transcript_type | default: _ep_tt | xml_escape }}"/>
 {%- endif %}
 </item>

@@ -1,5 +1,6 @@
-{%- comment -%}A visible Subscribe link to the page's Atom feed (meta/feed-url.html), on blog, author and archive pages.{%- endcomment -%}
+{%- comment -%}A visible Subscribe link to the page's feed (meta/feed-url.html; RSS for a podcast-feed page, else Atom), on blog, author and archive pages.{%- endcomment -%}
 {%- include modootoday/meta/feed-url.html -%}
-{%- if mt_feed_url != "" %}
-<p class="mt-feed-subscribe">{% include modootoday/brand/icon.html name="rss" size=14 %} <a href="{{ mt_feed_url | relative_url }}" type="{% if mt_feed_url == mt_site_feed %}{{ mt_feed_type }}{% else %}application/atom+xml{% endif %}">{{ mt_t_blog_subscribe }}</a></p>
+{%- if mt_feed_url != "" -%}
+{%- include modootoday/lookup/page.html url=mt_feed_url -%}{%- assign _mt_sft = "application/atom+xml" -%}{%- if mt_lookup_page.layout == "podcast-feed" -%}{%- assign _mt_sft = "application/rss+xml" -%}{%- endif %}
+<p class="mt-feed-subscribe">{% include modootoday/brand/icon.html name="rss" size=14 %} <a href="{{ mt_feed_url | relative_url }}" type="{{ _mt_sft }}">{{ mt_t_blog_subscribe }}</a></p>
 {%- endif -%}
