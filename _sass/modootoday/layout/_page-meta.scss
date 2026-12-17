@@ -10,4 +10,8 @@
   .mt-page-feedback { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem .5rem; margin: 1rem 0 0; font-size: .875rem; color: mt(muted-foreground); }
   .mt-page-feedback a { color: mt(muted-foreground); }
   .mt-page-feedback a:hover { color: mt(primary); }
+  // The separator belongs to the item after it, so a wrapped row never ends in a lone dot; inline-block keeps a link's
+  // underline off it.
+  .mt-page-meta > * + *::before, .mt-page-feedback > * + *::before { content: "\00B7"; display: inline-block; margin-inline-end: .5rem;
+    color: mt(muted-foreground); }
 }

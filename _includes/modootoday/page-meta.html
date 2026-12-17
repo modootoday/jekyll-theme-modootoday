@@ -16,9 +16,8 @@ Optional page footer line (needs modootoday/config.html first).
 {%- if _pm_edit or _pm_built or page.last_modified_at %}
 <p class="mt-page-meta">
 {%- if page.last_modified_at -%}<span>{{ mt_t_page_updated }} <time datetime="{{ page.last_modified_at | date_to_xmlschema }}">{{ page.last_modified_at | date: "%Y-%m-%d" }}</time></span>{%- endif -%}
-{%- if _pm_edit and page.last_modified_at %} · {% endif -%}
 {%- if _pm_edit -%}<a href="{{ _pm_edit }}" rel="nofollow">{% include modootoday/brand/icon.html name="edit" size=14 %} {{ mt_t_page_edit }}</a>{%- endif -%}
-{%- if _pm_built -%}{%- if _pm_edit or page.last_modified_at %} · {% endif -%}<a href="{{ mt_gh_repo }}/commit/{{ mt_gh_rev }}" rel="nofollow">{{ mt_t_page_built | replace: "[commit]", _pm_built }}</a>{%- endif -%}
+{%- if _pm_built -%}<a href="{{ mt_gh_repo }}/commit/{{ mt_gh_rev }}" rel="nofollow">{{ mt_t_page_built | replace: "[commit]", _pm_built }}</a>{%- endif -%}
 </p>
 {%- endif -%}
 {%- include modootoday/meta/feedback.html -%}
@@ -28,7 +27,7 @@ Optional page footer line (needs modootoday/config.html first).
 {%- capture _pf_q -%}&amp;body={{ _pf_body | url_encode }}{%- if mt_fb_labels != "" -%}&amp;labels={{ mt_fb_labels | url_encode }}{%- endif -%}{%- endcapture %}
 <p class="mt-page-feedback">
 {%- if mt_fb_issues != "" -%}<a href="{{ mt_fb_issues }}/new?title={{ _pf_title | url_encode }}{{ _pf_q }}" rel="nofollow">{{ mt_t_page_issue }}</a>{%- endif -%}
-{%- if mt_fb_helpful -%}{%- if mt_fb_issues != "" %} · {% endif -%}<span>{{ mt_t_page_helpful }} <a href="{{ mt_fb_issues }}/new?title={{ "Helpful: " | append: _pf_title | url_encode }}{{ _pf_q }}" rel="nofollow">{{ mt_t_page_helpful_yes }}</a> <a href="{{ mt_fb_issues }}/new?title={{ "Not helpful: " | append: _pf_title | url_encode }}{{ _pf_q }}" rel="nofollow">{{ mt_t_page_helpful_no }}</a></span>{%- endif -%}
-{%- if mt_fb_discuss != "" -%}{%- if mt_fb_issues != "" %} · {% endif -%}<a href="{{ mt_fb_discuss }}" rel="nofollow">{{ mt_t_page_discuss }}</a>{%- endif -%}
+{%- if mt_fb_helpful -%}<span>{{ mt_t_page_helpful }} <a href="{{ mt_fb_issues }}/new?title={{ "Helpful: " | append: _pf_title | url_encode }}{{ _pf_q }}" rel="nofollow">{{ mt_t_page_helpful_yes }}</a> <a href="{{ mt_fb_issues }}/new?title={{ "Not helpful: " | append: _pf_title | url_encode }}{{ _pf_q }}" rel="nofollow">{{ mt_t_page_helpful_no }}</a></span>{%- endif -%}
+{%- if mt_fb_discuss != "" -%}<a href="{{ mt_fb_discuss }}" rel="nofollow">{{ mt_t_page_discuss }}</a>{%- endif -%}
 </p>
 {%- endif -%}
