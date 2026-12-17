@@ -33,7 +33,7 @@ class SheetCapsTest < Minitest::Test
   [false, true].each do |layers|
     define_method("test_every_built_file_fits_its_cap_with_css_layers_#{layers}") do
       sizes = self.class.sizes(layers)
-      assert_equal AssetRegistry.rows.size, sizes.size, "every registry row builds a file"
+      assert_empty AssetRegistry.rows.map(&:path) - sizes.keys.map(&:path), "registry rows that build no file"
       over = sizes.select { |r, gz| gz > r.cap }.map { |r, gz| "#{r.path}: #{gz} B gzip > cap #{r.cap} (cap to use: #{cap_for(gz)})" }
       assert_empty over, "css_layers: #{layers}, #{Jekyll::VERSION}"
     end
