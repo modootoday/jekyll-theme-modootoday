@@ -1,7 +1,7 @@
 ---
 lang: fa
 permalink: /fa/
-source_rev: sha256:819c86ebc0b1
+source_rev: sha256:cf7f8802f73a
 toc: false
 hero: {visual: showcase}
 title: خانه
@@ -14,7 +14,7 @@ sections:
 ---
 # مستنداتی که Markdown ساده می‌مانند
 
-jekyll-theme-modootoday فایل‌های استاندارد GitHub Flavored Markdown را به یک سایت مستندات مرتب تبدیل می‌کند. همان فایل در github.com، در GitHub Pages و به‌صورت نسخهٔ Markdown برای عامل‌های هوش مصنوعی خوانا است.
+`jekyll-theme-modootoday` فایل‌های استاندارد GitHub Flavored Markdown را به یک سایت مستندات مرتب تبدیل می‌کند. همان فایل در github.com، در GitHub Pages و به‌صورت نسخهٔ Markdown برای عامل‌های هوش مصنوعی خوانا است.
 
 [شروع کنید](../guides/install.md) [مرور مؤلفه‌ها](../components/index.md) [GitHub](https://github.com/modootoday/jekyll-theme-modootoday)
 

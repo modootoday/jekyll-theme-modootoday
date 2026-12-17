@@ -54,6 +54,8 @@ function tabify(doc, sec, g, groups) {
     const panel = h.nextElementSibling;
     const base = `mt-tabs-${g}-${h.id || i}`;
     const b = Object.assign(doc.createElement("button"), { type: "button", role: "tab", id: base + "-tab", textContent: h.textContent, _panel: panel });
+    // A label such as "_config.yml" keeps its own direction on a right-to-left page.
+    b.dir = "auto";
     panel.id ||= base + "-panel";
     Object.assign(panel, { role: "tabpanel", tabIndex: 0 }).setAttribute("aria-labelledby", b.id);
     b.setAttribute("aria-controls", panel.id);

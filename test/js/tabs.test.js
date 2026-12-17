@@ -79,3 +79,8 @@ test("RTL: ArrowLeft moves to the next tab (visual order)", async () => {
   key(g[1], "ArrowRight");
   assert.strictEqual(d.activeElement, g[0]);
 });
+
+test("tab labels take their own direction, so an LTR name such as _config.yml stays whole in RTL pages", async () => {
+  const { groups } = await load(true);
+  assert.ok(groups.flat().every((t) => t.getAttribute("dir") == "auto"));
+});
