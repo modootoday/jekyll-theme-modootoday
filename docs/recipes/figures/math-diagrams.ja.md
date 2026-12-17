@@ -63,9 +63,9 @@ flowchart LR
 ```yaml
 modootoday:
   diagrams:
-    dir: /assets/diagrams/  # SVG を置くサイトのパス (既定値)
-    dark: true              # 図ごとに .dark.svg もある (既定値)
-    source: details         # details (既定値) または none
+    dir: /assets/diagrams/  # SVG を置くサイトのパス （既定値）
+    dark: true              # 図ごとに .dark.svg もある （既定値）
+    source: details         # details （既定値） または none
 ```
 
 Mermaid CLI で各フェンスを 2 回描画します。Mermaid の `default` テーマと `dark` テーマ、透明な背景で描き、両方のファイルをコミットします。`flow.mmd` にはフェンスの行の間の内容を入れます。CLI はこのマシンにヘッドレスの Chromium をダウンロードして起動します。リモートのブラウザーと CI は[ブラウザーを動かす場所](#ブラウザーを動かす場所)を参照してください。

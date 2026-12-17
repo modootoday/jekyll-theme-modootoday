@@ -8,11 +8,11 @@ description: 製品、会社、ドキュメント、個人、コミュニティ�
 ---
 # サイトの種類
 
-各節では、1 種類のサイトを作るレイアウトとその組み合わせ方を説明します。節ごとにリンクしたレイアウトのグループに、すべての front matter のキーとレイアウトごとのライブデモがあります。
+各節では、1種類のサイトを作るレイアウトとその組み合わせ方を説明します。節ごとにリンクしたレイアウトのグループに、すべての front matter のキーとレイアウトごとのライブデモがあります。
 
 ## 製品サイト
 
-`/` を `feature` ページにし、`actions:` で `/pricing/` と `/download/` にリンクします。料金プランは 1 つの `pricing` ページにまとめ、`download` の `version` と `date` はリリースに合わせて設定し、フッターから `brand` ページにリンクします。4 ページは `modootoday-marketing.css` を共有するので、訪問者が読み込むのは 1 回だけです。
+`/` を `feature` ページにし、`actions:` で `/pricing/` と `/download/` にリンクします。料金プランは 1つの `pricing` ページにまとめ、`download` の `version` と `date` はリリースに合わせて設定し、フッターから `brand` ページにリンクします。4ページは `modootoday-marketing.css` を共有するので、訪問者が読み込むのは 1回だけです。
 
 レイアウト: `feature`, `pricing`, `download`, `brand`。[マーケティングページ](../layouts/marketing/index.ja.md)にあります。
 
@@ -24,13 +24,13 @@ description: 製品、会社、ドキュメント、個人、コミュニティ�
 
 ## ドキュメントサイト
 
-ドキュメントのホームはセクションごとにカードを 1 枚置いた `hub` にします。`reference` の members は CLI や API から生成し、リリースごとに `changelog` に追記し、共通の言葉は 1 つの `glossary` にまとめてガイドから `/glossary/#term` でリンクします。これらのページは `modootoday-docs-extra.css` を読み込み、ガイドのページは基本のシートだけを使います。
+ドキュメントのホームはセクションごとにカードを 1 枚置いた `hub` にします。`reference` の members は CLI や API から生成し、リリースごとに `changelog` に追記し、共通の言葉は 1つの `glossary` にまとめてガイドから `/glossary/#term` でリンクします。これらのページは `modootoday-docs-extra.css` を読み込み、ガイドのページは基本のシートだけを使います。
 
 レイアウト: `hub`, `reference`, `changelog`, `glossary`。[ドキュメント拡張](../layouts/docs-extra/index.ja.md)にあります。
 
 ## 個人サイト
 
-`/` に `links` ページ、`/cv/` に `resume`、作品は `portfolio` と `project` ページに置きます。リンクページと履歴書で同じ `display_name` を使えば、2 つの ProfilePage が 1 人の Person を表します。履歴書はブラウザーから印刷するときれいな PDF になります。
+`/` に `links` ページ、`/cv/` に `resume`、作品は `portfolio` と `project` ページに置きます。リンクページと履歴書で同じ `display_name` を使えば、2つの ProfilePage が 1 人の Person を表します。履歴書はブラウザーから印刷するときれいな PDF になります。
 
 レイアウト: `links` は[マーケティングページ](../layouts/marketing/index.ja.md)、`resume` は[文書](../layouts/documents/index.ja.md)、`portfolio` は[ディレクトリレイアウト](../layouts/directory/index.ja.md)、`project` は[詳細ページ](../layouts/detail/index.ja.md)にあります。
 

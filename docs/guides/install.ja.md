@@ -71,7 +71,7 @@ defaults:
 ```
 
 > [!TIP]
-> `remote_theme` を使う場合は、`theme:` の行を GitHub Pages タブにある `remote_theme` の 2 行に置き換えてください。
+> `remote_theme` を使う場合は、`theme:` の行を GitHub Pages タブにある `remote_theme` の 2行に置き換えてください。
 >
 > このサイトを手元の github-pages gem でビルドするには、`repository: <owner>/<name>`（GitHub のリポジトリ）も追加するか、環境変数 `PAGES_REPO_NWO=<owner>/<name>` を設定します。どちらもなく、GitHub の `origin` リモートがあるクローンの外でビルドすると、「No repo name found. Specify using PAGES_REPO_NWO environment variables, 'repository' in your configuration, or set up an 'origin' git remote pointing to your github.com repository.」というエラーで止まります。GitHub Pages ではこの値が自動で設定されます。
 
@@ -81,7 +81,7 @@ defaults:
 
 ## ビルドを確認する
 
-`--twins` は、テーマが AI エージェント向けに公開するファイルも確認します（[AI エージェント](agents.ja.md)）。ページごとの Markdown 版と、`llms.txt`、`llms-full.txt` です。Jekyll 4 では `plugins: [jekyll-theme-modootoday]` を追加すると、ビルドが作ります。従来の GitHub Pages では、`modootoday-stubs . --twins --write` を一度実行して各ページの横に Markdown 版のスタブを追加し、サイトのルートに front matter だけを書いた 2 つのファイルを置きます。`layout: llms` の `llms.txt` と `layout: llms-full` の `llms-full.txt` です。エラーページ（`404.md` などの `layout: error`）には Markdown 版を作りません。ほかに Markdown 版が要らないページには `twin: false` を付けます。Markdown だけを確認するには `--twins` を外します。
+`--twins` は、テーマが AI エージェント向けに公開するファイルも確認します（[AI エージェント](agents.ja.md)）。ページごとの Markdown 版と、`llms.txt`、`llms-full.txt` です。Jekyll 4 では `plugins: [jekyll-theme-modootoday]` を追加すると、ビルドが作ります。従来の GitHub Pages では、`modootoday-stubs . --twins --write` を一度実行して各ページの横に Markdown 版のスタブを追加し、サイトのルートに front matter だけを書いた 2つのファイルを置きます。`layout: llms` の `llms.txt` と `layout: llms-full` の `llms-full.txt` です。エラーページ（`404.md` などの `layout: error`）には Markdown 版を作りません。ほかに Markdown 版が要らないページには `twin: false` を付けます。Markdown だけを確認するには `--twins` を外します。
 
 ```sh
 bundle exec jekyll build
@@ -114,9 +114,9 @@ ruby /tmp/jekyll-theme-modootoday-1.12.0/exe/modootoday-check . _site --twins
 
 `remote_theme` の行に書いたタグを使います。
 
-GitHub Actions では、ビルドの次のステップに同じ 2 行を入れます。例: `run: gem install jekyll-theme-modootoday -v '~> 1.12' && modootoday-check docs docs/_site --twins`。
+GitHub Actions では、ビルドの次のステップに同じ 2行を入れます。例: `run: gem install jekyll-theme-modootoday -v '~> 1.12' && modootoday-check docs docs/_site --twins`。
 
-`github-pages` gem が出す次の 2 つの警告は問題ありません。`To use retry middleware with Faraday v2.0+, install faraday-retry gem` が出てもリモートテーマは正しく取得されます。`@import` に関する Sass の通知は、GitHub Pages の Sass が `sass: silence_deprecations` の設定を読まない古い版のため、`_config.yml` で設定しても表示されます。どちらの場合もビルド結果は正しいです。
+`github-pages` gem が出す次の 2つの警告は問題ありません。`To use retry middleware with Faraday v2.0+, install faraday-retry gem` が出てもリモートテーマは正しく取得されます。`@import` に関する Sass の通知は、GitHub Pages の Sass が `sass: silence_deprecations` の設定を読まない古い版のため、`_config.yml` で設定しても表示されます。どちらの場合もビルド結果は正しいです。
 
 ## スターターサイト
 
@@ -124,7 +124,7 @@ GitHub Actions では、ビルドの次のステップに同じ 2 行を入れ�
 
 ## 次のリリースを試す
 
-これは任意です。main ブランチに入ったがまだリリースされていない変更を試すには、リリースの代わりに `main` を指定します。この行はテーマの既存の行に加えるのではなく、その行と置き換えます。同じ gem が 2 回書かれた Gemfile は Bundler が受け付けません。
+これは任意です。main ブランチに入ったがまだリリースされていない変更を試すには、リリースの代わりに `main` を指定します。この行はテーマの既存の行に加えるのではなく、その行と置き換えます。同じ gem が 2回書かれた Gemfile は Bundler が受け付けません。
 
 ```ruby
 # Gemfile

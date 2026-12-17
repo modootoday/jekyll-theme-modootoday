@@ -11,9 +11,9 @@ description: JSON や YAML のデータファイルにあるレコードごと�
 > [!NOTE]
 > このページは[英語の原文](generated-pages.md)の翻訳です。内容が異なる場合は英語版が優先されます。
 
-カタログ、プラグイン一覧、用語集は、1 つのデータファイルから始まることがよくあります。Jekyll 4 のプラグインならレコードごとにページを作れますが、クラシックな GitHub Pages はサイト独自のプラグインを実行しないため、ページごとにリポジトリ内のファイルが必要です。そのファイルは `modootoday-stubs --records` が書きます。レコードごとに front matter だけの短いページを作り、残りの内容はサイトのビルド時にレイアウトがデータファイルから読み込みます。
+カタログ、プラグイン一覧、用語集は、1つのデータファイルから始まることがよくあります。Jekyll 4 のプラグインならレコードごとにページを作れますが、クラシックな GitHub Pages はサイト独自のプラグインを実行しないため、ページごとにリポジトリ内のファイルが必要です。そのファイルは `modootoday-stubs --records` が書きます。レコードごとに front matter だけの短いページを作り、残りの内容はサイトのビルド時にレイアウトがデータファイルから読み込みます。
 
-[docs スターターのプラグイン一覧](https://modootoday.github.io/jekyll-theme-modootoday-docs-starter/plugins/ "new-window")で確認できます。1 つの JSON ファイルにある 5 件のレコードにそれぞれページがあり、絞り込めるリストにまとまっています。
+[docs スターターのプラグイン一覧](https://modootoday.github.io/jekyll-theme-modootoday-docs-starter/plugins/ "new-window")で確認できます。1つの JSON ファイルにある 5件のレコードにそれぞれページがあり、絞り込めるリストにまとまっています。
 
 ## レコードセットの宣言
 
@@ -55,7 +55,7 @@ modootoday-stubs . --records --write   # write them
 modootoday-stubs . --records --check   # CI: exit 1 when a page is missing, out of date or left over
 ```
 
-1 つのページは `plugins/lantern.md` です。
+1つのページは `plugins/lantern.md` です。
 
 ```yaml
 ---
@@ -110,6 +110,6 @@ front matter のないファイルはそのままコピーされるので、JSON
 
 ## 制限
 
-- レコードごとにリポジトリにファイルが 1 つあります。CI はテーマを変更するたびに GitHub Pages のビルダーでレコード 1,000 件をビルドし、Pages の上限の半分である 300 秒を超えると失敗します。
+- レコードごとにリポジトリにファイルが 1つあります。CI はテーマを変更するたびに GitHub Pages のビルダーでレコード 1,000件をビルドし、Pages の上限の半分である 300秒を超えると失敗します。
 - リストの末尾以外にレコードを加えると、その後ろのページの `record_index` が変わり、`--write` がそれらを書き直します。コミットを小さくするには、新しいレコードを末尾に加えてください。
 - 検索インデックスに入るのはレコードのページのタイトル、説明、front matter のフィールドで、本文のフィールドは入りません。
