@@ -53,7 +53,11 @@ export function init(root) {
     }
   });
   doc.addEventListener("keydown", (e) => {
-    const t = e.target;
+    // Another handler took the key, or an IME is composing; the first composed target sees into an open shadow root.
+    if (e.defaultPrevented || e.isComposing) {
+      return;
+    }
+    const t = e.composedPath?.()[0] || e.target;
     const typing = t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName);
     const mod = e.ctrlKey || e.metaKey;
     if ((e.key == "/" && !typing && !mod && !e.altKey) || (mod && e.key.toLowerCase() == "k")) {

@@ -79,3 +79,21 @@ test("?q= hydrates and renders live results on a search page form", async () => 
     ["Install"],
   );
 });
+
+test("/ is left alone when another handler took it, an IME composes, or it is typed in a shadow DOM field", async () => {
+  const { w, input } = await page();
+  const p = w.document.getElementById("p");
+  const taken = new w.KeyboardEvent("keydown", { key: "/", bubbles: true, cancelable: true });
+  p.addEventListener("keydown", (e) => e.preventDefault(), { once: true });
+  p.dispatchEvent(taken);
+  assert.notStrictEqual(w.document.activeElement, input);
+  p.dispatchEvent(new w.KeyboardEvent("keydown", { key: "/", bubbles: true, isComposing: true }));
+  assert.notStrictEqual(w.document.activeElement, input);
+  const host = w.document.createElement("div");
+  w.document.body.append(host);
+  const field = host.attachShadow({ mode: "open" }).appendChild(w.document.createElement("input"));
+  field.dispatchEvent(new w.KeyboardEvent("keydown", { key: "/", bubbles: true, composed: true }));
+  assert.notStrictEqual(w.document.activeElement, input, "typing / in a field inside a shadow root");
+  p.dispatchEvent(new w.KeyboardEvent("keydown", { key: "/", bubbles: true }));
+  assert.strictEqual(w.document.activeElement, input);
+});
