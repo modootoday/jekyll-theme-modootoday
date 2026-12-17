@@ -21,12 +21,14 @@ module Modootoday
       end
 
       # The translation note doc/translation-note.html writes after the summary on a translation_of page, its link
-      # target left open (the original is resolved at build time); nil when the page sets no translation_of.
-      def note(ctx, fm, lang)
-        return unless fm["translation_of"] && fm["translation_of"] != "false"
+      # target left open (the original is resolved at build time); nil when translation_of, from front matter or
+      # defaults: as Jekyll merges them, is unset, false or "false".
+      def note(ctx, fm, lang, rel)
+        on = fm.key?("translation_of") ? fm["translation_of"] : Stubs::Source.default_in(ctx.site_cfg, rel, "translation_of", root: ctx.src)
+        return if !on || on == "false"
 
         text, original = label(ctx, lang, "translation", "note").to_s, label(ctx, lang, "translation", "original").to_s
-        link = Regexp.escape("[#{original.gsub(/[\[\]]/) { "\\#{_1}" }}]") + '\(<[^>\n]+>\)'
+        link = Regexp.escape("[#{original.gsub(/[\\\[\]]/) { "\\#{_1}" }}]") + '\(<[^>\n]+>\)'
         Regexp.new("\\A> \\[!NOTE\\]\n> #{text.split('[original]', -1).map { Regexp.escape(_1) }.join(link)}\n\n".b, Regexp::NOENCODING)
       end
 

@@ -150,6 +150,11 @@ class DocsChecksTest < Minitest::Test
     found = translations_found("_config.yml" => "modootoday: {languages: [en, ko], full_languages: [ko]}\ndefaults:\n  - {scope: {path: guides}, values: {layout: redirect}}\n",
                                "guides/a.ko.md" => "---\nlang: ko\ntitle: A\n---\n")
     assert_empty found, "the layout comes from defaults"
+    found = translations_found("_config.yml" => "modootoday: {languages: [en, ko], full_languages: [ko]}\ndefaults:\n  - {scope: {path: guides}, values: {layout: doc, translation_of: true}}\n",
+                               "guides/a.ko.md" => "---\nlang: ko\ntitle: A\n---\n# A\n")
+    assert_empty found, "translation_of comes from defaults"
+    found = translations_found("guides/a.ko.md" => "---\nlang: ko\ntranslation_of: \"false\"\ntitle: A\n---\n# A\n")
+    assert_equal({ "Translations: translation_of on translated pages" => 1 }, found, "the string \"false\" is false")
   end
 
   def test_the_layout_chain_decides_whether_the_note_prints
