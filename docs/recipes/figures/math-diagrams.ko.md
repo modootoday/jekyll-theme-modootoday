@@ -8,6 +8,7 @@ title: 수식과 다이어그램
 description: Mermaid 다이어그램과 수식을 커밋한 정적 SVG와 MathML로 보여 주거나, 내장 로더나 직접 만든 로더로 다이어그램과 KaTeX 수식을 렌더링하는 방법과 각 방법이 CSP와 개인정보에 미치는 영향.
 diagrams:
   - {name: recipes/flow-ko, alt: "Markdown 페이지가 Jekyll 빌드를 거쳐 HTML 페이지가 되고, modootoday-check가 이를 검사합니다", caption: "빌드 흐름.", width: 840, height: 63, min_width: 40}
+last_modified_at: 2026-12-17T12:23:43+00:00
 ---
 # 수식과 다이어그램
 

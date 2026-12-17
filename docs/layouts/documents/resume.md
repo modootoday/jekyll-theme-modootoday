@@ -4,6 +4,7 @@ title: Resume demo
 description: "The portfolio starter's resume, built with the resume layout: experience, education and skills on one page that prints on A4 or Letter and fits a phone."
 layout: layout-reference
 twin: true
+last_modified_at: 2026-12-17T12:27:03+00:00
 ---
 # Resume demo
 

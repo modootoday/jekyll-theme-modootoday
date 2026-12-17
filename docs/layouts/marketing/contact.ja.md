@@ -8,6 +8,7 @@ title: お問い合わせのデモ
 description: お問い合わせのレイアウトで作った SaaS 用スターターのお問い合わせページです。チームへの連絡方法と、指定したアドレスに送るフォームを示します。
 layout: layout-reference
 twin: true
+last_modified_at: 2026-12-17T12:27:03+00:00
 ---
 # お問い合わせのデモ
 

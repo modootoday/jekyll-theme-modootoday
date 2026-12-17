@@ -4,6 +4,7 @@ title: Legal demo
 description: "The landing starter's privacy policy, built with the legal layout: dates and a version above the text, a contents list, and a clean print."
 layout: layout-reference
 twin: true
+last_modified_at: 2026-12-17T12:27:03+00:00
 ---
 # Legal demo
 

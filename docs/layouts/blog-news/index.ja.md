@@ -6,6 +6,7 @@ source_rev: sha256:50a072721d9f
 nav_order: 50
 title: ブログとニュース
 description: ブログ一覧、ニュースのトップページ、記事の署名、著者ページ、言語ごとの Atom フィードを作るレイアウトと、それぞれの front matter を説明します。
+last_modified_at: 2026-12-17T12:23:43+00:00
 ---
 # ブログとニュース
 

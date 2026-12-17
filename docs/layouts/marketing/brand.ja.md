@@ -8,6 +8,7 @@ title: ブランドのデモ
 description: ブランドのレイアウトで作った SaaS 用スターターのブランドページです。コピーする色の値と、ダウンロードするロゴのファイルを形式ごとに示します。
 layout: layout-reference
 twin: true
+last_modified_at: 2026-12-17T12:27:03+00:00
 ---
 # ブランドのデモ
 

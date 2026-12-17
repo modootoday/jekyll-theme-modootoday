@@ -4,6 +4,7 @@ title: Jobs demo
 description: "The company starter's careers page, built with the jobs layout: open positions with the place and the kind of contract, and a department filter."
 layout: layout-reference
 twin: true
+last_modified_at: 2026-12-17T12:27:03+00:00
 ---
 # Jobs demo
 

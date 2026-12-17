@@ -6,6 +6,7 @@ source_rev: sha256:f4f8d8428aa4
 nav_order: 26
 title: 차트
 description: Markdown 표를 차트 figure로 바꾸거나 데이터 파일을 차트로 보여 주고, 표는 모든 독자가 받는 텍스트로 남깁니다.
+last_modified_at: 2026-12-17T12:23:43+00:00
 ---
 # 차트
 

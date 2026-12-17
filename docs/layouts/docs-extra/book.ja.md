@@ -8,6 +8,7 @@ title: 書籍のデモ
 description: 書籍のレイアウトで作った講座用スターターのハンドブックです。表紙、著者、ISBN、ページ数を表示し、各章を番号付きの目次として一覧で表示します。
 layout: layout-reference
 twin: true
+last_modified_at: 2026-12-17T12:27:03+00:00
 ---
 # 書籍のデモ
 

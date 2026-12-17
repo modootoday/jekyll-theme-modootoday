@@ -16,6 +16,7 @@ sections:
   - {c: timeline, name: timeline}
   - {c: cta, name: cta}
   - {c: features, name: cards, cols: 3}
+last_modified_at: 2026-11-14T22:33:25+00:00
 ---
 # صفحة العرض من اليمين إلى اليسار
 

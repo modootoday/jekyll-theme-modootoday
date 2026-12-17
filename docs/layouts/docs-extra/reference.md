@@ -4,6 +4,7 @@ title: Reference demo
 description: "The docs starter's command reference, built with the reference layout: one entry per command with its signature, text and version."
 layout: layout-reference
 twin: true
+last_modified_at: 2026-12-17T12:27:03+00:00
 ---
 # Reference demo
 

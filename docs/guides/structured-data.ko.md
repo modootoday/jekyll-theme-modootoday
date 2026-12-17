@@ -10,6 +10,7 @@ summary: "_config.yml에 url:을 설정하면 모든 페이지가 레이아웃�
 sources:
   - {title: "schema.org vocabulary", url: "https://schema.org/docs/full.html"}
   - {title: "Google Search Central: General structured data guidelines", url: "https://developers.google.com/search/docs/appearance/structured-data/sd-policies"}
+last_modified_at: 2026-12-17T12:27:03+00:00
 ---
 # 구조화 데이터
 

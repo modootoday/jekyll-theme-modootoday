@@ -7,6 +7,7 @@ description: "layout: blog로 만든 블로그 목록 예시입니다."
 layout: blog
 variant: magazine
 feed: /ko/feed.xml
+last_modified_at: 2026-11-14T22:33:25+00:00
 ---
 # 블로그
 

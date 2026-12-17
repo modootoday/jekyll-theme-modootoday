@@ -8,6 +8,7 @@ title: 허브 데모
 description: 허브 레이아웃으로 만든 도움말 센터 스타터의 첫 페이지입니다. 주제마다 카드를 하나씩 두고 무엇이 있는지 한 줄로 알려 줍니다.
 layout: layout-reference
 twin: true
+last_modified_at: 2026-12-17T12:27:03+00:00
 ---
 # 허브 데모
 

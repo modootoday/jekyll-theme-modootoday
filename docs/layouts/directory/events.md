@@ -4,6 +4,7 @@ title: Events demo
 description: "The conference starter's schedule, built with the events layout: sessions with a date tile, a room or an online link, and an add-to-calendar file."
 layout: layout-reference
 twin: true
+last_modified_at: 2026-12-17T12:27:03+00:00
 ---
 # Events demo
 

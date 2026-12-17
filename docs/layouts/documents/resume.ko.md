@@ -8,6 +8,7 @@ title: 이력서 데모
 description: 이력서 레이아웃으로 만든 포트폴리오 스타터의 이력서입니다. 경력, 학력, 기술을 한 페이지에 담고 A4나 Letter 용지로 인쇄되며 휴대폰 화면에도 맞춰집니다.
 layout: layout-reference
 twin: true
+last_modified_at: 2026-12-17T12:27:03+00:00
 ---
 # 이력서 데모
 

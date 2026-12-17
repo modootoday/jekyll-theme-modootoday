@@ -8,6 +8,7 @@ title: 求人票のデモ
 description: 求人票のレイアウトで作った企業サイト用スターターの求人です。職種、勤務地、給与の範囲、締め切り、応募の方法を表示し、JobPosting のデータを入れます。
 layout: layout-reference
 twin: true
+last_modified_at: 2026-12-17T12:27:03+00:00
 ---
 # 求人票のデモ
 

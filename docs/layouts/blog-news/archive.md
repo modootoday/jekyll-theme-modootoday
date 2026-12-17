@@ -4,6 +4,7 @@ title: Archive demo
 description: "The blog starter's archive page, built with the archive layout: every post grouped by year, newest first."
 layout: layout-reference
 twin: true
+last_modified_at: 2026-12-17T12:27:03+00:00
 ---
 # Archive demo
 

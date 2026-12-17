@@ -8,6 +8,7 @@ title: 법적 고지 데모
 description: 법적 고지 레이아웃으로 만든 랜딩 스타터의 개인정보 처리방침입니다. 본문 위에 날짜와 버전, 목차가 있고 깔끔하게 인쇄됩니다.
 layout: layout-reference
 twin: true
+last_modified_at: 2026-12-17T12:27:03+00:00
 ---
 # 법적 고지 데모
 

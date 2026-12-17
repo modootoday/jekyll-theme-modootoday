@@ -8,6 +8,7 @@ title: 포트폴리오 데모
 description: 포트폴리오 레이아웃으로 만든 포트폴리오 스타터의 작업 페이지입니다. 그림, 짧은 글, 태그가 있는 프로젝트 카드와 JavaScript 없이 동작하는 태그 필터를 보여 줍니다.
 layout: layout-reference
 twin: true
+last_modified_at: 2026-12-17T12:27:03+00:00
 ---
 # 포트폴리오 데모
 

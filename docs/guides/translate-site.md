@@ -2,6 +2,7 @@
 nav_order: 85
 title: Translate your site
 description: The steps to publish your own site in more than one language, from the language list to the check that finds missing and outdated translations.
+last_modified_at: 2026-12-17T02:49:17+00:00
 ---
 # Translate your site
 

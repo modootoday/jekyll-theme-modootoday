@@ -4,6 +4,7 @@ title: Project demo
 description: "The portfolio starter's project page, built with the project layout: a picture, the client, the role, the year, the tools used and a link back to all work."
 layout: layout-reference
 twin: true
+last_modified_at: 2026-12-17T12:27:03+00:00
 ---
 # Project demo
 

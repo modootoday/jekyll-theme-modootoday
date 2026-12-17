@@ -5,6 +5,7 @@ description: Give the theme your brand's colors and fonts through the token brid
 site_css: [/assets/css/brand-demo.css]
 preload:
   - {href: /assets/fonts/fraunces/fraunces-600-latin.woff2, as: font, type: font/woff2}
+last_modified_at: 2026-12-16T03:14:54+09:00
 ---
 # Brand tokens
 

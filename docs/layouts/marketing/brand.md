@@ -4,6 +4,7 @@ title: Brand demo
 description: "The SaaS starter's brand page, built with the brand layout: the colors with their values to copy and the logo files to download."
 layout: layout-reference
 twin: true
+last_modified_at: 2026-12-17T12:27:03+00:00
 ---
 # Brand demo
 

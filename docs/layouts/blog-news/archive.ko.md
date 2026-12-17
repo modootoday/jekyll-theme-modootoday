@@ -8,6 +8,7 @@ title: 아카이브 데모
 description: 아카이브 레이아웃으로 만든 블로그 스타터의 아카이브 페이지입니다. 모든 글을 발행 연도별로 묶어 날짜, 제목과 함께 최신 글부터 보여 줍니다.
 layout: layout-reference
 twin: true
+last_modified_at: 2026-12-17T12:27:03+00:00
 ---
 # 아카이브 데모
 

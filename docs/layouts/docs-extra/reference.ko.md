@@ -8,6 +8,7 @@ title: 레퍼런스 데모
 description: 레퍼런스 레이아웃으로 만든 문서 스타터의 명령 레퍼런스 페이지입니다. 명령마다 시그니처, 설명, 버전이 담긴 항목을 하나씩 둡니다.
 layout: layout-reference
 twin: true
+last_modified_at: 2026-12-17T12:27:03+00:00
 ---
 # 레퍼런스 데모
 

@@ -8,6 +8,7 @@ title: 행사 데모
 description: 행사 목록 레이아웃으로 만든 콘퍼런스 스타터의 일정입니다. 날짜 타일, 장소나 온라인 링크, 캘린더에 추가하는 파일이 있는 세션을 보여 줍니다.
 layout: layout-reference
 twin: true
+last_modified_at: 2026-12-17T12:27:03+00:00
 ---
 # 행사 데모
 

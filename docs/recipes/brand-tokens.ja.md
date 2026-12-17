@@ -9,6 +9,7 @@ description: トークンブリッジでブランドの色とフォントをテ�
 site_css: [/assets/css/brand-demo.css]
 preload:
   - {href: /assets/fonts/fraunces/fraunces-600-latin.woff2, as: font, type: font/woff2}
+last_modified_at: 2026-12-17T12:23:43+00:00
 ---
 # ブランドトークン
 

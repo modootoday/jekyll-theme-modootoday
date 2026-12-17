@@ -4,6 +4,7 @@ title: Integrations demo
 description: "The docs starter's plugin list, built with the integrations layout: cards with a logo and a category, filtered by category without JavaScript."
 layout: layout-reference
 twin: true
+last_modified_at: 2026-12-17T12:27:03+00:00
 ---
 # Integrations demo
 

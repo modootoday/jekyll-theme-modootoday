@@ -2,6 +2,7 @@
 nav_order: 10
 title: Figures and widgets
 description: Show diagrams, math and charts as figures that work without a script, and place your own interactive elements.
+last_modified_at: 2026-11-14T22:33:25+00:00
 ---
 # Figures and widgets
 
