@@ -10,7 +10,7 @@ page.cta a record page (records/lookup.html ran) takes its record's cta: {label,
 {%- elsif page.record and mt_rec -%}
 {%- assign _rcl = mt_rec.cta.label | default: mt_t_page_actions_source -%}{%- include modootoday/records/url.html url=mt_rec.cta.url -%}
 {%- unless mt_rec_url %}{% assign _rcl = mt_t_page_actions_source %}{% include modootoday/records/url.html url=mt_rec.source %}{% endunless -%}
-{%- if mt_rec_url %}<a class="mt-detail-btn" href="{{ mt_rec_url | relative_url | escape }}">{{ _rcl | escape }}<span class="mt-sr-only">: {{ page.title | escape }}</span></a>{% endif -%}
+{%- if mt_rec_url %}<a class="mt-detail-btn" href="{{ mt_rec_url | escape }}">{{ _rcl | escape }}<span class="mt-sr-only">: {{ page.title | escape }}</span></a>{% endif -%}
 {%- endif -%}
 {%- endcapture -%}
 {%- assign _a = _a | strip -%}

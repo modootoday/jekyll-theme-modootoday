@@ -21,8 +21,9 @@ chip again (audit S8).
 
 - Without a page `cta:`, a record page's call to action comes from its record: `cta: {label, url}`, else `source:`
   (a URL) labelled Source. A fact `<field>` becomes a link when the record has `<field>_url`. Record data can come
-  from anywhere, so these URLs are used only when they are a site path or an `http(s)` URL; other schemes print
-  nothing.
+  from anywhere, so these URLs are used only when they are a site path (one `/`, not `//`) or a well-formed
+  `http(s)` URL: whitespace, control characters, quotes, angle brackets and brackets outside an IPv6 host are refused,
+  and an absolute URL is printed as written, not through `relative_url`. Anything else prints nothing.
 - The `detail` layout, and so `project`, `case-study`, `job`, `event` and `episode`, prints the breadcrumb above the
   article, as `doc` and `blog` do.
 - Facet chips (`filter: {facet: n}`) start with an "All" chip (the `layouts.all` string, written as `data-all` on the
