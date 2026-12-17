@@ -2,6 +2,7 @@
 title: ブログとニュースのレイアウトを追加
 image: {path: /assets/images/news/city.webp, alt: "窓に明かりがともる夕暮れの街並み", width: 1024, height: 576}
 lang: ja
+permalink: /ja/releases/2026/10/29/blog-news-layouts/
 layout: news-article
 author: modootoday
 categories: [releases]
