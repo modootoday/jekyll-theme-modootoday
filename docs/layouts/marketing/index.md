@@ -18,6 +18,20 @@ These layouts build the pages around a product: what it does, what it costs, whe
 
 For product data, add a `schema:` map (for example `type: SoftwareApplication` with `offers`) and the page prints it as the main entity.
 
+## Feature
+
+```yaml
+---
+layout: feature
+actions: [{label: Start free, url: /signup/}]
+features:
+  - {title: Reports, text: Weekly numbers by e-mail.}
+cta: {label: See pricing, url: /pricing/}
+---
+```
+
+The header shows the title, the `description:` lead and the `actions`. Each item of `features:` becomes a card in a grid, the body follows, and `cta` closes the page with one button.
+
 ## Pricing
 
 ```yaml
@@ -31,6 +45,24 @@ plans:
 ```
 
 Plan cards use the pricing component styles. When plans have `yearly`, a Monthly/Yearly switch made of two radio buttons changes the prices with CSS alone. Set `yearly` on every plan or none; only one plan can be `recommended`, and it is labelled in text.
+
+## Download
+
+```yaml
+---
+layout: download
+version: 2.4.0
+date: 2026-12-01
+downloads:
+  - {label: macOS, url: /files/app-2.4.0.dmg, size: 48 MB, checksum: "sha256:..."}
+---
+```
+
+The version and its date sit under the title. `downloads:` becomes a table with one row per file: its label, size, checksum (shortened) and a download link. The body follows the table, for example the install steps.
+
+## Brand
+
+Swatches are SVG fills, so the page needs no inline style under a strict Content Security Policy, and each color also shows its hex code as text. `modootoday-check` reports a color that is not `#rgb` or `#rrggbb`.
 
 ## Links
 
@@ -50,7 +82,3 @@ form:
 ```
 
 GitHub Pages cannot receive form posts, so the form appears only when `form.action` is set. Every field has a visible label and `autocomplete`.
-
-## Brand
-
-Swatches are SVG fills, so the page needs no inline style under a strict Content Security Policy, and each color also shows its hex code as text. `modootoday-check` reports a color that is not `#rgb` or `#rrggbb`.

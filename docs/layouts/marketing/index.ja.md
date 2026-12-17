@@ -1,7 +1,7 @@
 ---
 lang: ja
 permalink: /ja/layouts/marketing/
-source_rev: sha256:298817148f93
+source_rev: sha256:ac43affce2b2
 nav_order: 40
 title: マーケティングページ
 description: 機能、料金、ダウンロード、ブランド、リンク、お問い合わせのページを共通の任意スタイルシートで作るレイアウトと、それぞれの front matter を説明します。
@@ -21,6 +21,20 @@ description: 機能、料金、ダウンロード、ブランド、リンク、�
 
 製品情報を構造化データにするには `schema:` マップ（例: `type: SoftwareApplication` と `offers`）を追加します。メインエンティティとして出力されます。
 
+## 機能
+
+```yaml
+---
+layout: feature
+actions: [{label: 無料で始める, url: /signup/}]
+features:
+  - {title: レポート, text: 毎週メールで届く数値。}
+cta: {label: 料金を見る, url: /pricing/}
+---
+```
+
+ヘッダーにはタイトル、`description:` のリード、`actions` が並びます。`features:` の項目はそれぞれグリッドのカードになり、その後に本文が続き、`cta` のボタンひとつでページが終わります。
+
 ## 料金
 
 ```yaml
@@ -34,6 +48,24 @@ plans:
 ```
 
 プランのカードは料金コンポーネントのスタイルを使います。プランに `yearly` があると、2つのラジオボタンでできた月額／年額の切り替えが CSS だけで価格を切り替えます。`yearly` はすべてのプランに付けるか、どれにも付けないでください。`recommended` は1つだけで、文字でも示されます。
+
+## ダウンロード
+
+```yaml
+---
+layout: download
+version: 2.4.0
+date: 2026-12-01
+downloads:
+  - {label: macOS, url: /files/app-2.4.0.dmg, size: 48 MB, checksum: "sha256:..."}
+---
+```
+
+タイトルの下にバージョンと日付が表示されます。`downloads:` はファイルごとに1行の表になり、名前、サイズ、チェックサム（短縮）、ダウンロードリンクを示します。本文は表の後に続き、インストール手順などを書きます。
+
+## ブランド
+
+色見本は SVG の塗りなので、厳格なコンテンツセキュリティポリシー（CSP）でもインラインスタイルは不要です。各色は16進コードも文字で表示します。`#rgb` や `#rrggbb` でない色は `modootoday-check` が報告します。
 
 ## リンク
 
@@ -53,7 +85,3 @@ form:
 ```
 
 GitHub Pages はフォームの送信を受け取れないため、`form.action` を設定したときだけフォームが表示されます。すべての入力欄に見えるラベルと `autocomplete` があります。
-
-## ブランド
-
-色見本は SVG の塗りなので、厳格なコンテンツセキュリティポリシー（CSP）でもインラインスタイルは不要です。各色は16進コードも文字で表示します。`#rgb` や `#rrggbb` でない色は `modootoday-check` が報告します。
