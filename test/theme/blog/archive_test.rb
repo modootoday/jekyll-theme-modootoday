@@ -15,6 +15,7 @@ class ArchiveTest < Minitest::Test
       src = File.join(dir, "src")
       FileUtils.mkdir_p(File.join(src, "_posts"))
       FileUtils.mkdir_p(File.join(src, "ko"))
+      FileUtils.mkdir_p(File.join(src, "_data"))
       FileUtils.cp_r(%w[_layouts _includes _sass assets].map { |d| File.join(ROOT, d) }, src)
       File.write(File.join(src, "_config.yml"), "title: Site\nlang: en\nmarkdown: kramdown\nkramdown: {input: GFM}\npermalink: pretty\nsass: {silence_deprecations: [import, global-builtin]}\n" \
                                                 "modootoday: {archive: {tags: /tags/, categories: /categories/}}\n" \
@@ -23,10 +24,13 @@ class ArchiveTest < Minitest::Test
       File.write(File.join(src, "categories.md"), "---\ntitle: Categories\nlayout: archive\narchive: categories\n---\n# Categories\n")
       File.write(File.join(src, "all.md"), "---\ntitle: All\nlayout: archive\narchive_lang: all\n---\n# All\n")
       File.write(File.join(src, "ko/tags.md"), "---\ntitle: 태그\nlayout: archive\n---\n# 태그\n")
+      File.write(File.join(src, "ko/categories.md"), "---\ntitle: 분류\nlayout: archive\narchive: categories\n---\n# 분류\n")
+      File.write(File.join(src, "ko/blog.md"), "---\ntitle: 블로그\nlayout: blog\n---\n# 블로그\n")
+      File.write(File.join(src, "_data/categories.yml"), "guides: {en: Guides, ko: 가이드}\n")
       File.write(File.join(src, "inc.md"), "---\ntitle: Inc\n---\n# Inc\n\n{% include modootoday/archive.html by=\"categories\" %}\n")
       File.write(File.join(src, "_posts/2026-10-01-a.md"), "---\ntitle: A & B\ncategories: [guides]\ntags: [news, Big Data]\n---\n# A\n")
-      File.write(File.join(src, "_posts/2026-10-05-b.md"), "---\ntitle: B\ntags: [news]\n---\n# B\n")
-      File.write(File.join(src, "_posts/2026-10-06-k.md"), "---\ntitle: 가\nlang: ko\ntags: [소식]\n---\n# 가\n")
+      File.write(File.join(src, "_posts/2026-10-05-b.md"), "---\ntitle: B\ncategories: [notes]\ntags: [news]\n---\n# B\n")
+      File.write(File.join(src, "_posts/2026-10-06-k.md"), "---\ntitle: 가\nlang: ko\ncategories: [guides]\ntags: [소식]\n---\n# 가\n")
       cfg = Jekyll.configuration("source" => src, "destination" => File.join(dir, "_site"), "quiet" => true)
       Jekyll.logger.log_level = :error
       Dir.chdir(src) { Jekyll::Site.new(cfg).process }
@@ -60,16 +64,26 @@ class ArchiveTest < Minitest::Test
   def test_category_archive_layout_and_include
     [read("categories/index.html"), read("inc/index.html")].each do |h|
       assert_includes h, '<div class="mt-archive" data-by="categories">'
-      assert_includes h, '<h2 id="categories-guides">guides</h2>'
+      assert_includes h, '<h2 id="categories-guides">Guides</h2>'
+      assert_includes h, '<h2 id="categories-notes">notes</h2>', "a category without a label shows its name"
     end
+  end
+
+  # _data/categories.yml labels a category per language; anchors and links keep the name.
+  def test_category_labels_follow_the_page_language
+    ko = read("ko/categories/index.html")
+    assert_match %r{href="#categories-guides"><svg[^>]*>.*?</svg>가이드 <span}, ko
+    assert_includes ko, '<h2 id="categories-guides">가이드</h2>'
+    assert_includes read("ko/blog/index.html"), '<span class="mt-card-post-kicker">가이드</span>'
+    assert_includes read("guides/2026/10/06/k/index.html"), '#categories-guides">가이드</a>'
   end
 
   def test_post_footer_links
     h = read("guides/2026/10/01/a/index.html")
     assert_includes h, '<footer class="mt-post-terms">'
-    assert_includes h, 'href="/categories/#categories-guides">guides</a>'
+    assert_includes h, 'href="/categories/#categories-guides">Guides</a>'
     assert_includes h, 'href="/tags/#tags-big-data">Big Data</a>'
-    assert_includes read("2026/10/06/k/index.html"), 'href="/ko/tags/#tags-소식"'
+    assert_includes read("guides/2026/10/06/k/index.html"), 'href="/ko/tags/#tags-소식"'
   end
 
   def test_checker_rejects_bad_archive_config
