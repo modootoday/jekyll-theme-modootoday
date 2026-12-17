@@ -115,6 +115,8 @@ layouts:
   location: "സ്ഥലം"
   employment: "ജോലി തരം"
   salary: "ശമ്പളം"
+  salary_from: "[n] മുതൽ"
+  salary_up_to: "[n] വരെ"
   posted: "പ്രസിദ്ധീകരിച്ചത്"
   deadline: "അപേക്ഷിക്കേണ്ട അവസാന തീയതി"
   apply: "അപേക്ഷിക്കുക"

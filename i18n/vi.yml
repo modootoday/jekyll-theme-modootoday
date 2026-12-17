@@ -115,6 +115,8 @@ layouts:
   location: "Địa điểm"
   employment: "Hình thức làm việc"
   salary: "Mức lương"
+  salary_from: "Từ [n]"
+  salary_up_to: "Tối đa [n]"
   posted: "Ngày đăng"
   deadline: "Hạn nộp"
   apply: "Ứng tuyển"

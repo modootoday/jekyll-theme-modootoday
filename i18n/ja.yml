@@ -115,6 +115,8 @@ layouts:
   location: "場所"
   employment: "雇用形態"
   salary: "給与"
+  salary_from: "最低 [n]"
+  salary_up_to: "最高 [n]"
   posted: "掲載日"
   deadline: "応募締切"
   apply: "応募する"

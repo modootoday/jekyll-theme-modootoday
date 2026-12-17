@@ -115,6 +115,8 @@ layouts:
   location: "Місце"
   employment: "Тип зайнятості"
   salary: "Зарплата"
+  salary_from: "Від [n]"
+  salary_up_to: "До [n]"
   posted: "Опубліковано"
   deadline: "Подати до"
   apply: "Відгукнутися"

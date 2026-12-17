@@ -115,6 +115,8 @@ layouts:
   location: "地點"
   employment: "僱用類型"
   salary: "薪資"
+  salary_from: "最低 [n]"
+  salary_up_to: "最高 [n]"
   posted: "發布日期"
   deadline: "截止日期"
   apply: "應徵"

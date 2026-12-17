@@ -116,6 +116,8 @@ layouts:
   location: "Location"
   employment: "Employment type"
   salary: "Salary"
+  salary_from: "From [n]"
+  salary_up_to: "Up to [n]"
   posted: "Posted"
   deadline: "Apply by"
   apply: "Apply"

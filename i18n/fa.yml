@@ -115,6 +115,8 @@ layouts:
   location: "مکان"
   employment: "نوع همکاری"
   salary: "حقوق"
+  salary_from: "از [n]"
+  salary_up_to: "تا [n]"
   posted: "تاریخ انتشار"
   deadline: "مهلت درخواست"
   apply: "درخواست"

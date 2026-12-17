@@ -115,6 +115,8 @@ layouts:
   location: "الموقع"
   employment: "نوع التوظيف"
   salary: "الراتب"
+  salary_from: "من [n]"
+  salary_up_to: "حتى [n]"
   posted: "تاريخ النشر"
   deadline: "آخر موعد للتقديم"
   apply: "قدّم الآن"

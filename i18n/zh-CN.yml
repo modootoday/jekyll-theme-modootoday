@@ -115,6 +115,8 @@ layouts:
   location: "地点"
   employment: "雇佣类型"
   salary: "薪资"
+  salary_from: "最低 [n]"
+  salary_up_to: "最高 [n]"
   posted: "发布日期"
   deadline: "截止日期"
   apply: "申请"

@@ -115,6 +115,8 @@ layouts:
   location: "위치"
   employment: "고용 형태"
   salary: "급여"
+  salary_from: "최소 [n]"
+  salary_up_to: "최대 [n]"
   posted: "게시일"
   deadline: "지원 마감"
   apply: "지원하기"

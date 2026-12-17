@@ -115,6 +115,8 @@ layouts:
   location: "Τοποθεσία"
   employment: "Τύπος απασχόλησης"
   salary: "Μισθός"
+  salary_from: "Από [n]"
+  salary_up_to: "Έως [n]"
   posted: "Δημοσιεύτηκε"
   deadline: "Αιτήσεις έως"
   apply: "Υποβολή αίτησης"
