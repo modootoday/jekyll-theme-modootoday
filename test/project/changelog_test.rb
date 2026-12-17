@@ -16,7 +16,8 @@ class ChangelogTest < Minitest::Test
     "1.1.0" => %w[Added Documentation],
     "1.2.3" => %w[Changed Fixed Documentation],
   }.freeze
-  PAST_EDITS = { "1.0.0" => "tagged with an undated heading; the date and the publish note came after the tag" }.freeze
+  PAST_EDITS = { "1.0.0" => "tagged with an undated heading; the date and the publish note came after the tag, " \
+                            "and its links to moved docs files now point at the docs site" }.freeze
   VISUAL_SINCE = Gem::Version.new("1.5.0") # the first entry that opens with a Visual: line
   LOCAL = [%r{(?:^|[\s`'"(=])/(?:home|tmp|Users|root|private|var/folders)/}, /\.spec\.local/, %r{file://}, /\b[A-Z]:\\/,
            /[\w.+-]+@[\w-]+(?:\.[a-z]{2,})+\b/].freeze
