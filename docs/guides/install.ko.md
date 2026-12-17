@@ -1,10 +1,10 @@
 ---
 lang: ko
 permalink: /ko/guides/install/
-source_rev: sha256:8be8e2668dba
+source_rev: sha256:e5d403cda559
 nav_order: 10
 title: 설치
-description: 기본 GitHub Pages 사이트나 Jekyll 4 사이트에 테마를 추가하고, 시작 사이트 템플릿에서 출발하며, 테마의 검사기로 빌드 결과를 확인합니다.
+description: 기본 GitHub Pages 사이트나 Jekyll 4 사이트에 테마를 추가하고, 스타터 템플릿에서 출발하며, 테마의 검사기로 빌드 결과를 확인합니다.
 sections:
   - requirements
   - {c: tabs, name: methods}
@@ -118,9 +118,27 @@ GitHub Actions에서는 빌드 다음 단계에 같은 두 줄을 넣습니다. 
 
 `github-pages` gem이 내는 경고 두 가지는 무시해도 됩니다. `To use retry middleware with Faraday v2.0+, install faraday-retry gem`이 나와도 원격 테마는 정상으로 내려받습니다. `@import`에 관한 Sass 안내는 GitHub Pages의 Sass가 `sass: silence_deprecations` 옵션을 읽지 않는 이전 버전이라서 `_config.yml`에 설정해도 계속 나옵니다. 어느 쪽이든 빌드 결과는 정상입니다.
 
-## 시작 사이트
+## 스타터 사이트
 
-테마에는 시작 사이트 열세 개가 있고, 각각 라이브 데모가 딸린 GitHub 템플릿 저장소입니다. [docs](https://github.com/modootoday/jekyll-theme-modootoday-docs-starter)(가이드, 데이터에서 만드는 페이지, `ko/`와 `ja/`의 한국어·일본어), [blog](https://github.com/modootoday/jekyll-theme-modootoday-blog-starter)(글, 작성자 페이지, 보관함, 피드), [landing](https://github.com/modootoday/jekyll-theme-modootoday-landing-starter)(히어로, 요금제, 약관 페이지), [saas](https://github.com/modootoday/jekyll-theme-modootoday-saas-starter)(기능, 요금제, 고객 사례, 변경 이력, 로드맵), [help-center](https://github.com/modootoday/jekyll-theme-modootoday-help-center-starter)(주제 허브, 글, 자주 묻는 질문, 영어·한국어·일본어 용어집), [portfolio](https://github.com/modootoday/jekyll-theme-modootoday-portfolio-starter)(프로젝트 페이지가 있는 작업 목록, 이력서, 링크 페이지, 연락 양식), [company](https://github.com/modootoday/jekyll-theme-modootoday-company-starter)(팀 페이지, 채용 공고), [oss](https://github.com/modootoday/jekyll-theme-modootoday-oss-starter)(설치 방법, 릴리스, 후원사), [course](https://github.com/modootoday/jekyll-theme-modootoday-course-starter)(강의 목차, 레슨, 핸드북), [newsroom](https://github.com/modootoday/jekyll-theme-modootoday-newsroom-starter)(첫 화면, 섹션, 기사), [conference](https://github.com/modootoday/jekyll-theme-modootoday-conference-starter)(일정, 세션 페이지, 장소), [podcast](https://github.com/modootoday/jekyll-theme-modootoday-podcast-starter)(오디오와 방송 노트가 있는 에피소드, 구독 페이지), [marketplace](https://github.com/modootoday/jekyll-theme-modootoday-marketplace-starter)(필터가 있는 플러그인과 스킬, 퍼블리셔, 정책)입니다. 하나로 시작하려면 그 저장소에서 **Use this template**을 고르고, GitHub Pages의 소스를 GitHub Actions로 켭니다. 복사본은 `remote_theme`으로 테마를 불러오고, `Gemfile`, `README.md`, 스텁, 그리고 사이트를 빌드하고 `modootoday-check`를 실행한 뒤 배포하는 Pages 워크플로가 들어 있습니다. `_config.demo.yml`도 함께 들어 있는데, 그 스타터 자체 라이브 데모의 설정([쇼케이스](../reference/showcase.ko.md) 바나 필, `noindex`)입니다. 워크플로는 스타터 자신의 저장소에서만 이 설정을 빌드에 합치므로 복사본은 이 설정 없이 빌드되고, 파일을 지워도 됩니다. 테마 gem을 쓰는 Jekyll 4로 시작하려면 테마 저장소를 `--recurse-submodules`로 복제한 곳에서 `bundle exec rake starters:render`를 실행하고 `pkg/starters/jekyll4/<name>/`을 복사합니다.
+테마에는 스타터 사이트 열세 개가 있습니다. 각각 라이브 데모가 딸린 GitHub 템플릿 저장소이고, 대부분 [프리셋](customize.ko.md#프리셋) 하나를 씁니다.
+
+| 스타터 | 보여 주는 것 | 프리셋 | 라이브 데모 |
+| --- | --- | --- | --- |
+| [docs](https://github.com/modootoday/jekyll-theme-modootoday-docs-starter) | 가이드, 데이터에서 만드는 페이지, `ko/`와 `ja/`의 한국어·일본어 | `terminal` | [라이브 데모](https://modootoday.github.io/jekyll-theme-modootoday-docs-starter/ "new-window") |
+| [blog](https://github.com/modootoday/jekyll-theme-modootoday-blog-starter) | 글, 작성자 페이지, 보관함, 피드 | `editorial` | [라이브 데모](https://modootoday.github.io/jekyll-theme-modootoday-blog-starter/ "new-window") |
+| [landing](https://github.com/modootoday/jekyll-theme-modootoday-landing-starter) | 히어로, 요금제, 약관 페이지 | `product` | [라이브 데모](https://modootoday.github.io/jekyll-theme-modootoday-landing-starter/ "new-window") |
+| [saas](https://github.com/modootoday/jekyll-theme-modootoday-saas-starter) | 기능, 요금제, 고객 사례, 변경 이력, 로드맵 | `product` | [라이브 데모](https://modootoday.github.io/jekyll-theme-modootoday-saas-starter/ "new-window") |
+| [help-center](https://github.com/modootoday/jekyll-theme-modootoday-help-center-starter) | 주제 허브, 글, 자주 묻는 질문, 영어·한국어·일본어 용어집 | 없음(기본 모습) | [라이브 데모](https://modootoday.github.io/jekyll-theme-modootoday-help-center-starter/ "new-window") |
+| [portfolio](https://github.com/modootoday/jekyll-theme-modootoday-portfolio-starter) | 프로젝트 페이지가 있는 작업 목록, 이력서, 링크 페이지, 연락 양식 | `studio` | [라이브 데모](https://modootoday.github.io/jekyll-theme-modootoday-portfolio-starter/ "new-window") |
+| [company](https://github.com/modootoday/jekyll-theme-modootoday-company-starter) | 팀 페이지, 채용 공고 | `studio` | [라이브 데모](https://modootoday.github.io/jekyll-theme-modootoday-company-starter/ "new-window") |
+| [oss](https://github.com/modootoday/jekyll-theme-modootoday-oss-starter) | 설치 방법, 릴리스, 후원사 | `terminal` | [라이브 데모](https://modootoday.github.io/jekyll-theme-modootoday-oss-starter/ "new-window") |
+| [course](https://github.com/modootoday/jekyll-theme-modootoday-course-starter) | 강의 목차, 레슨, 핸드북 | 없음(기본 모습) | [라이브 데모](https://modootoday.github.io/jekyll-theme-modootoday-course-starter/ "new-window") |
+| [newsroom](https://github.com/modootoday/jekyll-theme-modootoday-newsroom-starter) | 첫 화면, 섹션, 기사 | `editorial` | [라이브 데모](https://modootoday.github.io/jekyll-theme-modootoday-newsroom-starter/ "new-window") |
+| [conference](https://github.com/modootoday/jekyll-theme-modootoday-conference-starter) | 일정, 세션 페이지, 장소 | `stage` | [라이브 데모](https://modootoday.github.io/jekyll-theme-modootoday-conference-starter/ "new-window") |
+| [podcast](https://github.com/modootoday/jekyll-theme-modootoday-podcast-starter) | 오디오와 방송 노트가 있는 에피소드, 구독 페이지 | `stage` | [라이브 데모](https://modootoday.github.io/jekyll-theme-modootoday-podcast-starter/ "new-window") |
+| [marketplace](https://github.com/modootoday/jekyll-theme-modootoday-marketplace-starter) | 필터가 있는 플러그인과 스킬, 퍼블리셔, 정책 | `product` | [라이브 데모](https://modootoday.github.io/jekyll-theme-modootoday-marketplace-starter/ "new-window") |
+
+하나로 시작하려면 그 저장소에서 **Use this template**을 고르고, GitHub Pages의 소스를 GitHub Actions로 켭니다. 복사본은 `remote_theme`으로 테마를 불러오고, `Gemfile`, `README.md`, 스텁, 그리고 사이트를 빌드하고 `modootoday-check`를 실행한 뒤 배포하는 Pages 워크플로가 들어 있습니다. `_config.demo.yml`도 함께 들어 있는데, 그 스타터 자체 라이브 데모의 설정([쇼케이스](../reference/showcase.ko.md) 바나 필, `noindex`)입니다. 워크플로는 스타터 자신의 저장소에서만 이 설정을 빌드에 합치므로 복사본은 이 설정 없이 빌드되고, 파일을 지워도 됩니다. 테마 gem을 쓰는 Jekyll 4로 시작하려면 테마 저장소를 `--recurse-submodules`로 복제한 곳에서 `bundle exec rake starters:render`를 실행하고 `pkg/starters/jekyll4/<name>/`을 복사합니다.
 
 ## 다음 릴리스 미리 써 보기
 

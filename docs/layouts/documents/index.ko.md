@@ -12,7 +12,7 @@ description: 날짜, 버전, 목차가 있는 법적 고지 페이지와 인쇄�
 
 | 레이아웃 | front matter 키 | 번들 | 구조화 데이터 | 데모 |
 |---|---|---|---|---|
-| `legal` | `effective`(필수), `updated`, `version`, `toc: false` | pages | 날짜가 있는 WebPage | [약관](legal.ko.md) |
+| `legal` | `effective`(필수), `updated`, `version`, `toc: false` | pages | 날짜가 있는 WebPage | [법적 고지](legal.ko.md) |
 | `resume` | `display_name`, `headline`, `email`, `phone`, `location`, `links`, `experience`, `education`, `skills` | resume | ProfilePage + Person | [이력서](resume.ko.md) |
 
 ## 법적 고지

@@ -64,8 +64,8 @@ GitHub Pages는 `Cache-Control: max-age=600`을 보냅니다. 앞단에 CDN을 �
 | 항목 | 값 |
 |---|---|
 | 조건 | URI 경로가 `/assets/css/modootoday` 또는 `/assets/js/modootoday`로 시작하고, 쿼리 문자열에 `v=`가 있음 |
-| Edge TTL | 1년, 원본의 캐시 헤더 무시 |
-| Browser TTL | 1년 |
+| Edge TTL(에지 캐시 유지 시간) | 1년, 원본의 캐시 헤더 무시 |
+| Browser TTL(브라우저 캐시 유지 시간) | 1년 |
 | 캐시 키 | 쿼리 문자열 포함(기본값) |
 
 HTML은 TTL을 짧게 두어야 배포 뒤 새 `?v=`가 빨리 퍼집니다.
