@@ -9,7 +9,7 @@
 {%- endcomment -%}
 {%- if site.modootoday.languages.size > 1 -%}
 {%- assign _ls_def = site.lang | default: "en" -%}
-{%- assign _ls_cur = page.lang | default: _ls_def -%}
+{%- assign _ls_cur = page.lang | default: _ls_def -%}{%- if _ls_cur == "all" -%}{%- assign _ls_cur = site.lang | default: "en" -%}{%- endif -%}
 {%- assign _ls_base = page.url -%}
 {%- if _ls_cur != _ls_def -%}{%- assign _ls_pre = "/" | append: _ls_cur -%}{%- assign _ls_base = page.url | remove_first: _ls_pre -%}{%- endif -%}
 {%- include modootoday/i18n.html lang=_ls_cur -%}{%- assign _ls_label = mt_t_languages_label -%}

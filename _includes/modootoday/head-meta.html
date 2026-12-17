@@ -63,7 +63,7 @@ SEO and theme-init head tags (needs modootoday/config.html first). Liquid only, 
 {%- if site.url and site.url != "" and layout.mt_status_page != true %}
 <meta property="og:url" content="{{ _mt_url }}">
 {%- endif -%}
-{%- assign _mt_ogl = page.lang | default: site.lang | default: "en" -%}{%- include modootoday/seo/og-locale.html lang=_mt_ogl -%}
+{%- assign _mt_ogl = page.lang | default: site.lang | default: "en" -%}{%- if _mt_ogl == "all" -%}{%- assign _mt_ogl = site.lang | default: "en" -%}{%- endif -%}{%- include modootoday/seo/og-locale.html lang=_mt_ogl -%}
 {%- include modootoday/meta/og-image.html -%}
 {%- if mt_og_img != "" %}
 <meta property="og:image" content="{{ mt_og_img | absolute_url }}">

@@ -17,7 +17,7 @@ class ArchiveTest < Minitest::Test
       FileUtils.mkdir_p(File.join(src, "ko"))
       FileUtils.mkdir_p(File.join(src, "_data"))
       FileUtils.cp_r(%w[_layouts _includes _sass assets].map { |d| File.join(ROOT, d) }, src)
-      File.write(File.join(src, "_config.yml"), "title: Site\nlang: en\nmarkdown: kramdown\nkramdown: {input: GFM}\npermalink: pretty\nsass: {silence_deprecations: [import, global-builtin]}\n" \
+      File.write(File.join(src, "_config.yml"), "title: Site\nlang: en\nurl: https://example.org\nmarkdown: kramdown\nkramdown: {input: GFM}\npermalink: pretty\nsass: {silence_deprecations: [import, global-builtin]}\n" \
                                                 "modootoday: {archive: {tags: /tags/, categories: /categories/}}\n" \
                                                 "defaults: [{scope: {path: ''}, values: {layout: doc}}, {scope: {path: ko}, values: {lang: ko}}, {scope: {type: posts}, values: {layout: post}}]\n")
       File.write(File.join(src, "tags.md"), "---\ntitle: Tags\nlayout: archive\n---\n# Tags\n")
@@ -87,6 +87,17 @@ class ArchiveTest < Minitest::Test
     refute_match(/data-part="(title|excerpt)" lang="all"/, every)
     assert_includes read("categories/index.html"), '<h2 id="categories-q-a">Q&amp;A &lt;tips&gt;</h2>'
     assert_includes read("notes/q-a/2026/10/05/b/index.html"), '#categories-q-a">Q&amp;A &lt;tips&gt;</a>'
+  end
+
+  # "all" is a post filter, not a language: every tag the page prints reads the site language.
+  def test_all_languages_page_prints_the_site_language
+    every = read("every/index.html")
+    assert_match(/<html lang="en"[ >]/, every)
+    assert_includes every, '<meta property="og:locale" content="en_US">'
+    assert_includes every, '"inLanguage":"en"'
+    assert_includes every, '<a class="mt-site-title" href="/">'
+    bad = every[/.{60}(?:lang="all"|content="all"|"inLanguage":"all").{30}/m]
+    assert_nil bad
   end
 
   # A card for a post in another language tags its title, so line breaking follows that language.

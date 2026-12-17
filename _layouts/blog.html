@@ -5,7 +5,7 @@ layout: default
   Front matter: variant (list | grid | magazine), featured (true: first card leads), category / tag (filter), lang ("all" mixes languages).
   Pagination: with jekyll-paginate (paginate: N in _config.yml) on index.html the paginator's posts are used;
   otherwise the newest modootoday.blog.per_page posts are shown and an older-posts link goes to archive_url (default the tag archive).{%- endcomment -%}
-{%- assign _lang = page.lang | default: site.lang | default: "en" -%}
+{%- assign _lang = page.lang | default: site.lang | default: "en" -%}{%- if _lang == "all" -%}{%- assign _lang = site.lang | default: "en" -%}{%- endif -%}
 {%- include modootoday/i18n.html lang=_lang -%}
 {%- include modootoday/blog/config.html -%}
 {%- include modootoday/config.html -%}

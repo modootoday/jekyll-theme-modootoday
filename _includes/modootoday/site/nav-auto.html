@@ -3,7 +3,7 @@
   layouts. Liquid keeps nothing between pages and this runs on each one, so only sites of up to 100 HTML pages get it.
   Jekyll 3's sort raises on values that do not compare: titles sort as text, numeric nav_order by number, others as text.{%- endcomment -%}
 {%- if site.html_pages.size <= 100 -%}
-{%- assign _nl = page.lang | default: site.lang | default: "en" -%}{%- assign _nd = site.lang | default: "en" -%}
+{%- assign _nl = page.lang | default: site.lang | default: "en" -%}{%- if _nl == "all" -%}{%- assign _nl = site.lang | default: "en" -%}{%- endif -%}{%- assign _nd = site.lang | default: "en" -%}
 {%- assign _nskip = "|home|redirect|error|twin|llms|llms-full|feed|null|none|" -%}
 {%- assign _nord = "" | split: "" -%}{%- assign _ntxt = "" | split: "" -%}{%- assign _nrest = "" | split: "" -%}
 {%- assign _ntop = site.html_pages | group_by_exp: "p", "p.url | split: '/' | size" | where: "name", 2 | first -%}

@@ -51,7 +51,7 @@ loader = <<~LIQ
     site.data.i18n[lang], then the theme catalog for the language (exact code, else its first subtag; loaded
     lazily from i18n/<code>.html), then English. mt_t_direction is set only from the site catalog or where the
     theme catalog differs from the layout's code-based default (e.g. ur-Latn ltr), never from English.{%- endcomment -%}
-  {%- assign _tl = include.lang | default: page.lang | default: site.lang | default: "en" -%}
+  {%- assign _tl = include.lang | default: page.lang | default: site.lang | default: "en" -%}{%- if _tl == "all" -%}{%- assign _tl = site.lang | default: "en" -%}{%- endif -%}
   {%- unless mt_t_lang == _tl -%}
   {%- assign mt_t_lang = _tl -%}
   #{pack(cats["en"], keys, "_te")}

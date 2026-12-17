@@ -3,7 +3,7 @@
   its leading /<lang>/; a site path names the original. Text: translation.note with [original] as a link labelled translation.original.
   Nothing prints on a default-language page, when the original is not found or is this page. Needs modootoday/i18n.html first.{%- endcomment -%}
 {%- assign _tn = page.translation_of -%}{%- assign _tn_def = site.lang | default: "en" -%}{%- assign _tn_u = nil -%}
-{%- assign _tn_l = page.lang | default: _tn_def -%}{%- if _tn == "true" -%}{%- assign _tn = true -%}{%- endif -%}
+{%- assign _tn_l = page.lang | default: _tn_def -%}{%- if _tn_l == "all" -%}{%- assign _tn_l = site.lang | default: "en" -%}{%- endif -%}{%- if _tn == "true" -%}{%- assign _tn = true -%}{%- endif -%}
 {%- if _tn and _tn_l != _tn_def -%}
 {%- if _tn == true -%}
 {%- if page.ref -%}{%- include modootoday/ref-url.html ref=page.ref lang=_tn_def exact=true -%}{%- assign _tn_u = mt_ref_url -%}

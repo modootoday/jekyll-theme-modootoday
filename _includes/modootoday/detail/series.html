@@ -1,6 +1,6 @@
 {%- comment -%}partOfSeries of an episode: the show a layout: podcast-feed page describes (the one in the episode's language,
 else the first), named by its title and linked to its home: and its feed; without a feed page, the site itself.{%- endcomment -%}
-{%- assign _sr_l = page.lang | default: site.lang | default: "en" -%}
+{%- assign _sr_l = page.lang | default: site.lang | default: "en" -%}{%- if _sr_l == "all" -%}{%- assign _sr_l = site.lang | default: "en" -%}{%- endif -%}
 {%- assign _sr_all = site.pages | where: "layout", "podcast-feed" -%}{%- assign _sr = _sr_all.first -%}
 {%- for _sr_p in _sr_all -%}{%- assign _sr_pl = _sr_p.lang | default: site.lang | default: "en" -%}{%- if _sr_pl == _sr_l -%}{%- assign _sr = _sr_p -%}{%- break -%}{%- endif -%}{%- endfor -%}
 {%- if _sr -%}
