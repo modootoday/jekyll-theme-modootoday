@@ -15,4 +15,4 @@ columns:
     items:
       - {title: GitHub, url: "https://github.com/modootoday/jekyll-theme-modootoday"}
       - {title: RubyGems, url: "https://rubygems.org/gems/jekyll-theme-modootoday"}
-copyright: modoo.today theme · MIT ライセンス
+copyright: modoo.today テーマ · MIT ライセンス

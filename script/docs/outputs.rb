@@ -46,8 +46,8 @@ module DocsIndex
 
     def prefix(lang) = lang == @t.default_lang ? "" : "/#{lang}"
 
-    # One nav file per language whose menu differs from the default one; the others use main.yml
-    # (the theme falls back to it), so a language with only a localized home adds no nav file.
+    # One nav file per language whose menu differs from the default one; the others use main.yml (the theme falls
+    # back to it). A language with only a localized home differs by its section titles in _data/sections.yml.
     def nav_files
       main = nav(@t.default_lang)
       @t.langs.each_with_object({}) do |lang, h|

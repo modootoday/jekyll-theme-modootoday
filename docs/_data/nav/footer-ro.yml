@@ -1,0 +1,18 @@
+# Site footer for the ro home (see footer.yml): labels translated; the linked pages are English.
+columns:
+  - title: Documentație
+    items:
+      - {title: Instalare, url: /guides/install/}
+      - {title: Configurare, url: /guides/configuration/}
+      - {title: Componente, url: /components/}
+      - {title: Aspecte, url: /layouts/}
+  - title: Referință
+    items:
+      - {title: API public, url: /reference/api/}
+      - {title: Rețete, url: /recipes/}
+      - {title: Jurnal de modificări, url: /reference/changelog/}
+  - title: Proiect
+    items:
+      - {title: GitHub, url: "https://github.com/modootoday/jekyll-theme-modootoday"}
+      - {title: RubyGems, url: "https://rubygems.org/gems/jekyll-theme-modootoday"}
+copyright: Tema modoo.today · Licență MIT

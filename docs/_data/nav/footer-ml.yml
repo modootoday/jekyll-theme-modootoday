@@ -1,0 +1,18 @@
+# Site footer for the ml home (see footer.yml): labels translated; the linked pages are English.
+columns:
+  - title: ഡോക്യുമെന്റേഷൻ
+    items:
+      - {title: ഇൻസ്റ്റാളേഷൻ, url: /guides/install/}
+      - {title: ക്രമീകരണം, url: /guides/configuration/}
+      - {title: ഘടകങ്ങൾ, url: /components/}
+      - {title: ലേഔട്ടുകൾ, url: /layouts/}
+  - title: റഫറൻസ്
+    items:
+      - {title: പബ്ലിക് API, url: /reference/api/}
+      - {title: റെസിപ്പികൾ, url: /recipes/}
+      - {title: മാറ്റങ്ങളുടെ ലോഗ്, url: /reference/changelog/}
+  - title: പ്രോജക്റ്റ്
+    items:
+      - {title: GitHub, url: "https://github.com/modootoday/jekyll-theme-modootoday"}
+      - {title: RubyGems, url: "https://rubygems.org/gems/jekyll-theme-modootoday"}
+copyright: modoo.today തീം · MIT ലൈസൻസ്

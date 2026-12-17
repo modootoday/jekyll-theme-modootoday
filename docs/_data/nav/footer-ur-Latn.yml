@@ -1,0 +1,18 @@
+# Site footer for the ur-Latn home (see footer.yml): labels translated; the linked pages are English.
+columns:
+  - title: Dastavezat
+    items:
+      - {title: Installation, url: /guides/install/}
+      - {title: Configuration, url: /guides/configuration/}
+      - {title: Components, url: /components/}
+      - {title: Layouts, url: /layouts/}
+  - title: Hawala
+    items:
+      - {title: Public API, url: /reference/api/}
+      - {title: Tarkeebein, url: /recipes/}
+      - {title: Tabdeeliyon ki fehrist, url: /reference/changelog/}
+  - title: Project
+    items:
+      - {title: GitHub, url: "https://github.com/modootoday/jekyll-theme-modootoday"}
+      - {title: RubyGems, url: "https://rubygems.org/gems/jekyll-theme-modootoday"}
+copyright: modoo.today theme · MIT License

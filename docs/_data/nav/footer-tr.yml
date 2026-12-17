@@ -1,0 +1,18 @@
+# Site footer for the tr home (see footer.yml): labels translated; the linked pages are English.
+columns:
+  - title: Belgeler
+    items:
+      - {title: Kurulum, url: /guides/install/}
+      - {title: Yapılandırma, url: /guides/configuration/}
+      - {title: Bileşenler, url: /components/}
+      - {title: Düzenler, url: /layouts/}
+  - title: Başvuru
+    items:
+      - {title: Herkese açık API, url: /reference/api/}
+      - {title: Tarifler, url: /recipes/}
+      - {title: Değişiklik günlüğü, url: /reference/changelog/}
+  - title: Proje
+    items:
+      - {title: GitHub, url: "https://github.com/modootoday/jekyll-theme-modootoday"}
+      - {title: RubyGems, url: "https://rubygems.org/gems/jekyll-theme-modootoday"}
+copyright: modoo.today teması · MIT Lisansı

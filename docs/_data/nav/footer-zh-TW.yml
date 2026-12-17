@@ -1,0 +1,18 @@
+# Site footer for the zh-TW home (see footer.yml): labels translated; the linked pages are English.
+columns:
+  - title: 文件
+    items:
+      - {title: 安裝, url: /guides/install/}
+      - {title: 設定, url: /guides/configuration/}
+      - {title: 元件, url: /components/}
+      - {title: 版面配置, url: /layouts/}
+  - title: 參考資料
+    items:
+      - {title: 公開 API, url: /reference/api/}
+      - {title: 範例, url: /recipes/}
+      - {title: 更新紀錄, url: /reference/changelog/}
+  - title: 專案
+    items:
+      - {title: GitHub, url: "https://github.com/modootoday/jekyll-theme-modootoday"}
+      - {title: RubyGems, url: "https://rubygems.org/gems/jekyll-theme-modootoday"}
+copyright: modoo.today 主題 · MIT 授權條款

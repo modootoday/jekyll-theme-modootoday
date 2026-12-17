@@ -1,0 +1,18 @@
+# Site footer for the id home (see footer.yml): labels translated; the linked pages are English.
+columns:
+  - title: Dokumentasi
+    items:
+      - {title: Instalasi, url: /guides/install/}
+      - {title: Konfigurasi, url: /guides/configuration/}
+      - {title: Komponen, url: /components/}
+      - {title: Tata letak, url: /layouts/}
+  - title: Referensi
+    items:
+      - {title: API publik, url: /reference/api/}
+      - {title: Resep, url: /recipes/}
+      - {title: Catatan perubahan, url: /reference/changelog/}
+  - title: Proyek
+    items:
+      - {title: GitHub, url: "https://github.com/modootoday/jekyll-theme-modootoday"}
+      - {title: RubyGems, url: "https://rubygems.org/gems/jekyll-theme-modootoday"}
+copyright: Tema modoo.today · Lisensi MIT

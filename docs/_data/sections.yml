@@ -1,8 +1,8 @@
 # Docs information architecture: the only list of sections. A page belongs to the section named by its first
 # directory (docs/<section>/ or docs/<lang>/<section>/); `nav_order:` in its front matter places it.
 # script/docs-index builds _data/nav/main*.yml, section index lists, and the .md.txt twins and llms files under generated/, from these and front matter.
-- {id: guides, title: {en: Guides, ko: 가이드, ja: ガイド}}
-- {id: components, title: {en: Components, ko: 컴포넌트, ja: コンポーネント}}
-- {id: layouts, title: {en: Layouts, ko: 레이아웃, ja: レイアウト}}
-- {id: recipes, title: {en: Recipes, ko: 레시피, ja: レシピ}}
-- {id: reference, title: {en: Reference, ko: 레퍼런스, ja: リファレンス}}
+- {id: guides, title: {en: Guides, ko: 가이드, ja: ガイド, zh-CN: 指南, zh-TW: 指南, tr: Kılavuzlar, ru: Руководства, vi: Hướng dẫn, th: คู่มือ, de: Anleitungen, es: Guías, fr: Guides, uk: Посібники, pl: Przewodniki, pt-BR: Guias, ar: الأدلة, fa: راهنماها, id: Panduan, it: Guide, el: Οδηγοί, ml: ഗൈഡുകൾ, ur-Latn: Rehnumai, ro: Ghiduri}}
+- {id: components, title: {en: Components, ko: 컴포넌트, ja: コンポーネント, zh-CN: 组件, zh-TW: 元件, tr: Bileşenler, ru: Компоненты, vi: Thành phần, th: คอมโพเนนต์, de: Komponenten, es: Componentes, fr: Composants, uk: Компоненти, pl: Komponenty, pt-BR: Componentes, ar: المكوّنات, fa: مؤلفه‌ها, id: Komponen, it: Componenti, el: Στοιχεία, ml: ഘടകങ്ങൾ, ur-Latn: Components, ro: Componente}}
+- {id: layouts, title: {en: Layouts, ko: 레이아웃, ja: レイアウト, zh-CN: 布局, zh-TW: 版面配置, tr: Düzenler, ru: Макеты, vi: Bố cục, th: เลย์เอาต์, de: Layouts, es: Diseños, fr: Mises en page, uk: Макети, pl: Układy, pt-BR: Layouts, ar: التخطيطات, fa: چیدمان‌ها, id: Tata letak, it: Layout, el: Διατάξεις, ml: ലേഔട്ടുകൾ, ur-Latn: Layouts, ro: Aspecte}}
+- {id: recipes, title: {en: Recipes, ko: 레시피, ja: レシピ, zh-CN: 示例, zh-TW: 範例, tr: Tarifler, ru: Рецепты, vi: Công thức, th: สูตรการใช้งาน, de: Rezepte, es: Recetas, fr: Recettes, uk: Рецепти, pl: Przepisy, pt-BR: Receitas, ar: الوصفات, fa: دستورالعمل‌ها, id: Resep, it: Ricette, el: Συνταγές, ml: റെസിപ്പികൾ, ur-Latn: Tarkeebein, ro: Rețete}}
+- {id: reference, title: {en: Reference, ko: 레퍼런스, ja: リファレンス, zh-CN: 参考, zh-TW: 參考資料, tr: Başvuru, ru: Справочник, vi: Tham khảo, th: ข้อมูลอ้างอิง, de: Referenz, es: Referencia, fr: Référence, uk: Довідник, pl: Informacje techniczne, pt-BR: Referência, ar: المرجع, fa: مرجع, id: Referensi, it: Riferimento, el: Αναφορά, ml: റഫറൻസ്, ur-Latn: Hawala, ro: Referință}}
