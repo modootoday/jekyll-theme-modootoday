@@ -12,5 +12,3 @@ breadcrumb:
   label: 現在位置
 pagination:
   label: ページ移動
-post:
-  date_format: "%Y年%m月%d日"
