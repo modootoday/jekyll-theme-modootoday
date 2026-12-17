@@ -1,0 +1,70 @@
+{%- comment -%}Podcast RSS 2.0 feed with the iTunes and Podcast Index namespaces (Liquid only, no plugin). Create feed.xml:
+  ---
+  layout: podcast-feed
+  title: Example Radio            # channel title (feed_title wins; default site.title)
+  description: ...                # default site.description
+  image: /assets/cover.jpg        # square artwork, 1400 to 3000 px (a path, or {path})
+  author: Example Radio
+  owner: {name: Example Radio, email: radio@example.com}
+  category: Technology            # Apple category, "Parent/Child" for a subcategory, or a list
+  explicit: false
+  ---
+  Optional: show_type (episodic or serial), guid (podcast:guid), locked (true needs owner.email), copyright, home (the show's
+  page, default /), feed_lang (default page.lang or site.lang; "all" mixes), limit (default 100). Items: every
+  layout: episode page or document with a date and an audio, newest first; each prints only what it states
+  (audio_length, audio_type, duration, episode, season, episode_type, explicit, image, transcript).{%- endcomment -%}
+{%- assign _pf_def = site.lang | default: "en" -%}{%- assign _pf_l = page.feed_lang | default: page.lang | default: _pf_def -%}
+{%- assign _pf_eps = site.pages | where: "layout", "episode" -%}{%- assign _pf_docs = site.documents | where: "layout", "episode" -%}
+{%- assign _pf_eps = _pf_eps | concat: _pf_docs | where_exp: "e", "e.date" | where_exp: "e", "e.audio" | sort: "date" | reverse -%}
+{%- assign _pf_img = page.image.path | default: page.image -%}{%- assign _pf_home = page.home | default: "/" | absolute_url -%}
+{%- assign _pf_title = page.feed_title | default: page.title | default: site.title -%}
+<?xml version="1.0" encoding="utf-8"?>
+<rss version="2.0" xmlns:itunes="http://www.itunes.com/dtds/podcast-1.0.dtd" xmlns:podcast="https://podcastindex.org/namespace/1.0" xmlns:atom="http://www.w3.org/2005/Atom">
+<channel>
+<title>{{ _pf_title | xml_escape }}</title>
+<link>{{ _pf_home | xml_escape }}</link>
+<atom:link href="{{ page.url | absolute_url | xml_escape }}" rel="self" type="application/rss+xml"/>
+<description>{{ page.description | default: site.description | strip_html | normalize_whitespace | xml_escape }}</description>
+{%- unless _pf_l == "all" %}
+<language>{{ _pf_l | xml_escape }}</language>
+{%- endunless -%}
+{%- if page.copyright %}
+<copyright>{{ page.copyright | xml_escape }}</copyright>
+{%- endif -%}
+{%- if _pf_img %}
+<image><url>{{ _pf_img | absolute_url | xml_escape }}</url><title>{{ _pf_title | xml_escape }}</title><link>{{ _pf_home | xml_escape }}</link></image>
+<itunes:image href="{{ _pf_img | absolute_url | xml_escape }}"/>
+{%- endif -%}
+{%- if page.author %}
+<itunes:author>{{ page.author.name | default: page.author | xml_escape }}</itunes:author>
+{%- endif -%}
+{%- if page.owner.email %}
+<itunes:owner>{% if page.owner.name %}<itunes:name>{{ page.owner.name | xml_escape }}</itunes:name>{% endif %}<itunes:email>{{ page.owner.email | xml_escape }}</itunes:email></itunes:owner>
+{%- endif -%}
+{%- assign _pf_cats = page.category -%}{%- if _pf_cats.first == nil and _pf_cats -%}{%- assign _pf_cats = "" | split: "" | push: page.category -%}{%- endif -%}
+{%- for _pf_c in _pf_cats -%}{%- assign _pf_cp = _pf_c | split: "/" %}
+<itunes:category text="{{ _pf_cp[0] | strip | xml_escape }}">{% if _pf_cp[1] %}<itunes:category text="{{ _pf_cp[1] | strip | xml_escape }}"/>{% endif %}</itunes:category>
+{%- endfor -%}
+{%- if page.explicit != nil %}
+<itunes:explicit>{% if page.explicit %}true{% else %}false{% endif %}</itunes:explicit>
+{%- endif -%}
+{%- if page.show_type %}
+<itunes:type>{{ page.show_type | xml_escape }}</itunes:type>
+{%- endif -%}
+{%- if page.guid %}
+<podcast:guid>{{ page.guid | xml_escape }}</podcast:guid>
+{%- endif -%}
+{%- if page.locked != nil and page.owner.email %}
+<podcast:locked owner="{{ page.owner.email | xml_escape }}">{% if page.locked %}yes{% else %}no{% endif %}</podcast:locked>
+{%- endif -%}
+{%- if _pf_eps.size > 0 %}
+<lastBuildDate>{{ _pf_eps.first.date | date_to_rfc822 }}</lastBuildDate>
+{%- endif -%}
+{%- assign _pf_n = 0 -%}{%- assign _pf_lim = page.limit | default: 100 -%}
+{%- for _e in _pf_eps -%}
+{%- assign _pf_el = _e.lang | default: _pf_def -%}{%- if _pf_l != "all" and _pf_el != _pf_l -%}{%- continue -%}{%- endif -%}
+{%- assign _pf_n = _pf_n | plus: 1 -%}{%- if _pf_n > _pf_lim -%}{%- break -%}{%- endif -%}
+{%- include modootoday/feed/podcast-item.html ep=_e -%}
+{%- endfor %}
+</channel>
+</rss>

@@ -1,7 +1,7 @@
 ---
 lang: ja
 permalink: /ja/reference/api/
-source_rev: sha256:d3fd625d8893
+source_rev: sha256:208adefa2443
 nav_order: 10
 title: 公開 API
 description: このテーマがサイト向けに文書化している名前、クラス、include、ファイルをまとめます。メジャーバージョンの中では変わらず、変わるときの決まりも説明します。
@@ -61,7 +61,7 @@ description: このテーマがサイト向けに文書化している名前、�
 | [レイアウト](../layouts/index.ja.md) | `default`, `doc`, `page`, `post`, `archive` |
 | [ページシェル](../layouts/shells.ja.md) | `home`, `wide`, `minimal`, `error`, `redirect`, `search` |
 | [ディレクトリレイアウト](../layouts/directory/index.ja.md) | `directory`, `team`, `jobs`, `events`, `sponsors`, `portfolio`, `integrations` |
-| [詳細ページ](../layouts/detail/index.ja.md) | `project`, `case-study`, `job`, `event`, `episode` |
+| [詳細ページ](../layouts/detail/index.ja.md) | `project`, `case-study`, `job`, `event`, `episode`, `podcast-feed` |
 | [マーケティングページ](../layouts/marketing/index.ja.md) | `feature`, `pricing`, `download`, `brand`, `links`, `contact` |
 | [ブログとニュース](../layouts/blog-news/index.ja.md) | `blog`, `news`, `news-article`, `author`, `feed` |
 | [ドキュメント拡張](../layouts/docs-extra/index.ja.md) | `reference`, `changelog`, `roadmap`, `glossary`, `hub`, `course`, `book` |

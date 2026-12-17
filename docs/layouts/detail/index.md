@@ -61,11 +61,33 @@ season: 1
 episode: 3
 duration: 42              # minutes
 audio: /media/ep3.mp3
+audio_length: 40370112    # bytes, for the feed's enclosure
+audio_type: audio/mpeg    # default: from the file extension
+explicit: false
 transcript: /podcast/3/transcript/
 ---
 ```
 
-The player is the browser's own `<audio controls>`; it loads nothing until it is played.
+The player is the browser's own `<audio controls>`; it loads nothing until it is played. Search engines read the episode as a schema.org PodcastEpisode, part of the show a `podcast-feed` page describes (else the site).
+
+### Podcast feed
+
+Podcast apps and directories read an RSS feed with one enclosure per episode. A page with `layout: podcast-feed` writes it with no plugin; every `episode` page or document with a `date` and an `audio` file becomes an item, newest first:
+
+```yaml
+---
+layout: podcast-feed      # in feed.xml
+title: Example Radio
+description: A show about small websites.
+image: /assets/cover.jpg  # square, 1400 to 3000 px
+author: Example Radio
+owner: {name: Example Radio, email: radio@example.com}
+category: Technology      # an Apple category; "Parent/Child" or a list
+explicit: false
+---
+```
+
+`show_type` (`episodic` or `serial`), `guid` (`podcast:guid`), `locked` (needs `owner.email`), `copyright` and `home` (the show's page) are optional. An item prints only what its episode states: `audio_length` (else a length of 0, which RSS allows), `audio_type`, `duration` (as seconds), `season`, `episode`, `episode_type` (`full`, `trailer` or `bonus`), `explicit`, `image` and `transcript`. The head of every page links `/feed.xml` as RSS once that page exists ([Configuration](../../guides/configuration.md)). `modootoday-check` reports a feed that is not well-formed XML.
 
 ## Project and case study
 

@@ -5,7 +5,8 @@ SEO and theme-init head tags (needs modootoday/config.html first). Liquid only, 
   site.modootoday.languages  list of language codes for hreflang, e.g. [en, ko]; site.lang is unprefixed, others live under /<lang>/
                              (a page with front matter ref: links the pages sharing that ref instead, whatever their paths;
                              posts pair by ref:, translation_key: or a -<lang> slug suffix: modootoday/seo/hreflang.html)
-  site.modootoday.feed       true adds the Atom link to /feed.xml, or /<lang>/feed.xml when that page exists (jekyll-feed or layout: feed);
+  site.modootoday.feed       the feed link to /feed.xml, or /<lang>/feed.xml when that page exists (jekyll-feed, layout: feed or
+                             podcast-feed): unset links it when the page is in the build, true always, false never;
                              front matter feed: adds the page's own feed (modootoday/meta/feeds.html)
   site.modootoday.csp        strict loads the pre-paint script (theme, showcase dismissal) from a file instead of inline
   site.modootoday.favicon    brand links the theme's modootoday mark (SVG, 32px PNG, apple-touch); a path links your own icon

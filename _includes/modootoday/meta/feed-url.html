@@ -1,11 +1,16 @@
-{%- comment -%}Sets mt_site_feed (the language's Atom feed when modootoday.feed is true, else "") and mt_feed_url (this
-  page's own feed, else ""), without a pass over site.pages. Front matter feed: a site path (kept only when that page
-  exists; modootoday-check reports one that does not) or false. Without it a blog index with no category or tag
-  filter uses mt_site_feed.{%- endcomment -%}
-{%- assign mt_site_feed = "" -%}{%- assign mt_feed_url = "" -%}
-{%- if site.modootoday.feed == true -%}
-{%- assign mt_site_feed = "/feed.xml" -%}{%- assign _mt_fd = site.lang | default: "en" -%}{%- assign _mt_fl = page.lang | default: _mt_fd -%}
-{%- if _mt_fl != _mt_fd -%}{%- assign _mt_lf = "/" | append: _mt_fl | append: "/feed.xml" -%}{%- include modootoday/lookup/urls.html -%}{%- assign _mt_lfk = "|" | append: _mt_lf | append: "|" -%}{%- if mt_page_urls contains _mt_lfk -%}{%- assign mt_site_feed = _mt_lf -%}{%- endif -%}{%- endif -%}
+{%- comment -%}Sets mt_site_feed (the language's feed, else "") and mt_feed_url (this page's own feed, else ""), without a pass
+over site.pages. modootoday.feed: true links /feed.xml (or /<lang>/feed.xml when that page exists) always; unset, only
+when that page is in the build; false never. Front matter feed: a site path (kept only when that page exists;
+modootoday-check reports one that does not) or false. Without it a blog index with no category or tag filter uses
+mt_site_feed. mt_feed_type: the MIME type of mt_site_feed (RSS for a layout: podcast-feed page, else Atom).{%- endcomment -%}
+{%- assign mt_site_feed = "" -%}{%- assign mt_feed_url = "" -%}{%- assign mt_feed_type = "application/atom+xml" -%}
+{%- assign _mt_fon = site.modootoday.feed -%}
+{%- if _mt_fon == true or _mt_fon == nil -%}
+{%- include modootoday/lookup/urls.html -%}
+{%- if _mt_fon == true or mt_page_urls contains "|/feed.xml|" -%}{%- assign mt_site_feed = "/feed.xml" -%}{%- endif -%}
+{%- assign _mt_fd = site.lang | default: "en" -%}{%- assign _mt_fl = page.lang | default: _mt_fd -%}
+{%- if _mt_fl != _mt_fd -%}{%- assign _mt_lf = "/" | append: _mt_fl | append: "/feed.xml" -%}{%- assign _mt_lfk = "|" | append: _mt_lf | append: "|" -%}{%- if mt_page_urls contains _mt_lfk -%}{%- assign mt_site_feed = _mt_lf -%}{%- endif -%}{%- endif -%}
+{%- if mt_site_feed != "" -%}{%- include modootoday/lookup/page.html url=mt_site_feed -%}{%- if mt_lookup_page.layout == "podcast-feed" -%}{%- assign mt_feed_type = "application/rss+xml" -%}{%- endif -%}{%- endif -%}
 {%- endif -%}
 {%- if page.feed == false -%}{%- assign mt_feed_url = "" -%}
 {%- elsif page.feed -%}{%- include modootoday/lookup/urls.html -%}{%- assign _mt_pfk = "|" | append: page.feed | append: "|" -%}{%- if mt_page_urls contains _mt_pfk -%}{%- assign mt_feed_url = page.feed -%}{%- endif -%}

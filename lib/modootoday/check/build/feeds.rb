@@ -6,7 +6,7 @@ module Modootoday
   module Check
     # Front matter feed: on a page names its Atom feed (meta/feed-url.html): false, or a site path to an .xml page that
     # exists in the build. The theme drops a feed it cannot find, so a wrong path would lose the link without a word.
-    # A feed page's feed_source: is "data" or a built page; every built Atom feed must be well-formed XML.
+    # A feed page's feed_source: is "data" or a built page; every built Atom or RSS feed must be well-formed XML.
     module Feeds
       SKIP = %r{(?:\A|/)(?:_site|node_modules|vendor|\.[^/]+)/}
 
@@ -50,11 +50,12 @@ module Modootoday
       def built(ctx)
         Dir.glob(File.join(ctx.site, "**", "*.xml")).sort.each do |f|
           text = File.read(f)
-          next unless text.include?("<feed")
+          kind = text.include?("<feed") ? "Atom" : ("RSS" if text.include?("<rss"))
+          next unless kind
           begin
             REXML::Document.new(text)
           rescue REXML::ParseException => e
-            ctx.errs << "#{ctx.rel(f)}: the Atom feed is not well-formed XML: #{e.message.lines.first.to_s.strip}"
+            ctx.errs << "#{ctx.rel(f)}: the #{kind} feed is not well-formed XML: #{e.message.lines.first.to_s.strip}"
           end
         end
       end
