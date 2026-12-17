@@ -42,6 +42,17 @@ class DetailLayoutsTest < Minitest::Test
     end
   end
 
+  # employment: the schema.org employmentType values print as the page language's label; others as written, escaped.
+  def test_employment_labels_follow_the_page_language
+    pages = { "en.md" => "title: A\nlayout: job\nemployment: full-time\n", "ko.md" => "title: B\nlayout: job\nlang: ko\nemployment: part-time\n",
+              "x.md" => "title: C\nlayout: job\nemployment: \"<b>gig</b>\"\n" }
+    Dir.mktmpdir do |d|
+      s = build_site(d, pages)[1]
+      dd = ->(n) { html(s, n)[%r{<dt>[^<]*</dt><dd>([^<]*(?:&lt;[^<]*)*)</dd>}, 1] }
+      assert_equal ["Full-time", "파트타임", "&lt;b&gt;gig&lt;/b&gt;"], %w[en.md ko.md x.md].map(&dd)
+    end
+  end
+
   def test_checker_contracts
     Dir.mktmpdir do |d|
       bad = { "j.md" => "title: J\nlayout: job\nemployment: forever\n", "e.md" => "title: E\nlayout: event\n", "ep.md" => "title: Ep\nlayout: episode\n" }
