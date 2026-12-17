@@ -1,7 +1,7 @@
 ---
 lang: ko
 permalink: /ko/guides/agents/
-source_rev: sha256:b06006eb6c65
+source_rev: sha256:348988333450
 nav_order: 60
 title: AI 에이전트
 description: 페이지마다 Markdown 버전, URL 별칭, llms.txt, llms-full.txt를 게시해 AI 에이전트가 사이트를 쓴 그대로 읽게 합니다.
@@ -80,7 +80,7 @@ modootoday:
 
 `/llms.txt`는 [llmstxt.org](https://llmstxt.org) 형식으로 한 언어의 모든 페이지를 나열하며, 빌드에 Markdown 버전이 있으면 그 URL을, 없으면 HTML URL을 연결합니다. `/llms-full.txt`는 사이트 제목과 요약으로 시작해 `Source:` 구분자와 함께 모든 페이지 본문, 바뀐 링크, 차트 데이터 표를 이어 붙입니다. 플러그인이 둘 다 추가하고, 기본 GitHub Pages에서는 사이트 루트에 front matter만 담은 파일 두 개, `llms.txt`와 `llms-full.txt`로 만듭니다.
 
-글과 `output: true`인 컬렉션의 문서도 같은 언어와 폴더 조건으로 페이지 뒤에 나열하고, 본문은 `llms-full.txt`에 들어갑니다. 플러그인을 쓰면 이 문서들도 URL 뒤에 `index.md`를 붙인 주소(`.html`이면 `.md`로 바꾼 주소)에 Markdown 버전이 생깁니다. 스텁 파일과 소스 모드는 페이지만 다루므로, 기본 GitHub Pages에서는 이 문서들의 `llms.txt` 줄이 HTML 페이지를 연결합니다(adr:modootoday/20261217005550).
+글과 `output: true`인 컬렉션의 문서도 같은 언어와 폴더 조건으로 페이지 뒤에 나열하고(루트 `_posts`의 `lang: ko` 글은 `/ko/llms.txt`에 들어갑니다), 본문은 그 폴더 아래에 있을 때 `llms-full.txt`에 들어갑니다. `collections_dir`도 반영합니다. 플러그인을 쓰면 이 문서들도 URL 뒤에 `index.md`를 붙인 주소(`.html`이면 `.md`로 바꾼 주소)에 Markdown 버전이 생깁니다. 스텁 파일과 소스 모드는 페이지만 다루므로, 기본 GitHub Pages에서는 이 문서들의 `llms.txt` 줄이 HTML 페이지를 연결합니다(adr:modootoday/20261217005550).
 
 ```yaml
 # llms.txt (llms-full.txt는 layout: llms-full로 같게)
