@@ -116,6 +116,7 @@ class DocsIndexTest < Minitest::Test
       r["sections"].each { |s| assert_equal s["count"], s["items"].count { |i| !i.strip.empty? }, "#{r["version"]} #{s["name"]}" }
     end
     assert_equal versions, File.read("#{DOCS}/reference/changelog.md").scan(/^### \[(\d+\.\d+\.\d+)\]/).flatten
+    assert_equal versions.map { |v| v[/\A\d+\.\d+/] }.uniq, File.read("#{DOCS}/reference/changelog.md").scan(/^## (\d+\.\d+)$/).flatten
     translations = Dir.glob("#{DOCS}/reference/changelog.*.md")
     refute_empty translations
     translations.each do |page|
@@ -123,6 +124,7 @@ class DocsIndexTest < Minitest::Test
       assert_empty body.scan(/^### \[\d+\.\d+\.\d+\]/), "#{page}: no English release list"
       refute_includes body, Modootoday::Markdown::INDEX_MARK % "begin", page
       assert_includes body, "](changelog.md)", "#{page}: links the English Changelog page"
+      assert_includes body, "[#{data.first["version"]}](#{data.first["url"]}) – #{data.first["date"]}", "#{page}: names the latest release"
     end
   end
 

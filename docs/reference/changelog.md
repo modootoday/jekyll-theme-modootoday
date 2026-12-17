@@ -9,9 +9,9 @@ releases_feed: https://github.com/modootoday/jekyll-theme-modootoday/releases.at
 
 Every release, newest first, with the opening words of each change. The full entries, with the reasons and the decisions they cite, are in [CHANGELOG.md](https://github.com/modootoday/jekyll-theme-modootoday/blob/main/CHANGELOG.md); each version links its release on GitHub. To move a site to a newer release, read [Migrate and upgrade](../guides/upgrade.md). Feed readers can follow [this list as Atom](../changelog.xml), one entry per release, or [GitHub's releases feed](https://github.com/modootoday/jekyll-theme-modootoday/releases.atom).
 
-## Releases
-
 <!-- spec:docs-index:begin -->
+## 1.12
+
 ### [1.12.0](https://github.com/modootoday/jekyll-theme-modootoday/releases/tag/v1.12.0) – 2026-12-16
 
 - **Added (1)**
@@ -22,17 +22,21 @@ Every release, newest first, with the opening words of each change. The full ent
 - **Fixed (1)**
   - The studio, editorial, product and stage presets now style the first action on home pages …
 
+## 1.11
+
 ### [1.11.0](https://github.com/modootoday/jekyll-theme-modootoday/releases/tag/v1.11.0) – 2026-12-16
 
 - **Added (8)**
   - A site sets its color with `modootoday.color`
-  - The focus ring reads --mt-focus-color, --mt-focus-width and --mt-focus-offset, and widens …
+  - The focus ring reads `--mt-focus-color`, `--mt-focus-width` and `--mt-focus-offset`, and widens …
   - Pages crossfade with a cross-document view transition, the header and the doc sidebar …
   - `c: details` and `c: faq` take `exclusive: true`, which keeps one item open without a …
   - `modootoday.embed_consent: true` shows each embed as a link naming the other site, and …
   - `modootoday.preset: studio` gives a site square corners, larger lighter headings, a …
   - `modootoday.preset` also takes editorial
   - `modootoday.preset: stage` starts the site dark
+
+## 1.10
 
 ### [1.10.0](https://github.com/modootoday/jekyll-theme-modootoday/releases/tag/v1.10.0) – 2026-12-15
 
@@ -47,6 +51,8 @@ Every release, newest first, with the opening words of each change. The full ent
   - The starter Theme update workflow no longer fails on a release, which changed the Pages …
   - An episode's kicker reads Season 1, not Season [n] 1
 
+## 1.9
+
 ### [1.9.0](https://github.com/modootoday/jekyll-theme-modootoday/releases/tag/v1.9.0) – 2026-12-11
 
 - **Added (1)**
@@ -58,6 +64,8 @@ Every release, newest first, with the opening words of each change. The full ent
   - Theme update reads the latest release with the repository token
   - A table with screen-reader text in its cells no longer widens a narrow page
   - The copy button no longer covers a long reference signature
+
+## 1.8
 
 ### [1.8.2](https://github.com/modootoday/jekyll-theme-modootoday/releases/tag/v1.8.2) – 2026-12-10
 
@@ -78,22 +86,24 @@ Every release, newest first, with the opening words of each change. The full ent
 - **Fixed (1)**
   - Exclude utility layouts from /search.json, emit an H1 heading and Source delimiters in …
 
+## 1.7
+
 ### [1.7.1](https://github.com/modootoday/jekyll-theme-modootoday/releases/tag/v1.7.1) – 2026-11-16
 
 - **Added (3)**
-  - Modootoday-check warns when banner release
+  - modootoday-check warns when banner release
   - Markdown twins and llms-full.txt point links that name a source file
-  - Modootoday-check --links names the jekyll-relative-links plugin for a relative .md link …
+  - modootoday-check `--links` names the jekyll-relative-links plugin for a relative .md link …
 - **Changed (3)**
   - List components A-Z by English title inside each purpose group, in every language
   - The docs say how to try the main branch, which keys 1.7 added, how hreflang needs url: …
   - The Install guide's Jekyll 4 Gemfile adds jekyll-relative-links, so links that name a …
 - **Fixed (8)**
-  - Modootoday-check --links fails with an error that says to add gem "nokogiri" when …
-  - Modootoday-check --i18n-pages no longer asks for source_rev on the offline pages that …
-  - Modootoday-check names github
-  - The modootoday-check --links error without nokogiri says gem install nokogiri only for a …
-  - Modootoday-check no longer reads the SITE folder or other underscore folders such as …
+  - modootoday-check `--links` fails with an error that says to add gem "nokogiri" when …
+  - modootoday-check `--i18n-pages` no longer asks for source_rev on the offline pages that …
+  - modootoday-check names github
+  - The modootoday-check `--links` error without nokogiri says gem install nokogiri only for a …
+  - modootoday-check no longer reads the SITE folder or other underscore folders such as …
   - The release banner drops a leading v of the tag, so v1.2.0 reads 1.2.0 is out
   - Footnote references carry role="doc-noteref" on their link instead of sup on GitHub …
   - The Korean release banner no longer shows the 이(가) particle placeholder
@@ -115,7 +125,7 @@ Every release, newest first, with the opening words of each change. The full ent
   - The web app manifest takes `modootoday.pwa.shortcuts`
   - Starter sites rebuild when a release is published, so release data from site.github is …
   - Heading anchor links
-  - Diagrams
+  - A `diagrams:` entry takes `min_width`
   - `modootoday-check --links` reports same-site links to missing pages and `#` links to …
   - Blog, author and archive pages link their Atom feed in the head and with a Subscribe link
   - `edit_url: auto` builds the Edit this page link from the repository GitHub Pages builds …
@@ -152,6 +162,8 @@ Every release, newest first, with the opening words of each change. The full ent
   - The header is complete in the first frame when the theme's stylesheets are cached and the …
   - `modootoday-check` no longer warns that `modootoday.feed: true` needs jekyll-feed when a …
 
+## 1.6
+
 ### [1.6.0](https://github.com/modootoday/jekyll-theme-modootoday/releases/tag/v1.6.0) – 2026-11-09
 
 - **Added (7)**
@@ -160,7 +172,7 @@ Every release, newest first, with the opening words of each change. The full ent
   - Static math
   - Charts from Markdown tables
   - Charts are drawn by the site's Chart.js
-  - Widgets
+  - A `c: widget` section
   - Starter demo showcase
 - **Changed (3)**
   - Rendered starters
@@ -179,6 +191,8 @@ Every release, newest first, with the opening words of each change. The full ent
   - A `list` post list
   - The list form of a `c: timeline` section
   - A `c: widget` section whose body ends in a `[data-mt-result]` box, the hook a `c: cta` …
+
+## 1.5
 
 ### [1.5.0](https://github.com/modootoday/jekyll-theme-modootoday/releases/tag/v1.5.0) – 2026-11-04
 
@@ -209,14 +223,14 @@ Every release, newest first, with the opening words of each change. The full ent
   - `modootoday.site_css`
   - `modootoday.code_theme: github` colours code blocks with GitHub's light and dark palettes
   - `modootoday.asset_version`
-  - Docs QA
+  - A CSP audit opens sample pages, among them a new strict CSP demo page, with a strict …
   - Starter sites
 - **Changed (41)**
   - Layout widths
   - Blog in the flat style
   - Heroes and pricing in the flat style
   - Buttons, badges, tabs and cards in the flat style
-  - Docs
+  - The upgrade guide explains how 1.5 pages load the theme
   - The header search loads on first use
   - Theme scripts are ES modules
   - The core sheet is capped at 4,608 bytes gzip
@@ -225,7 +239,7 @@ Every release, newest first, with the opening words of each change. The full ent
   - The core sheet sheds the inline content components
   - The optional theme sheets move once to their final context paths …
   - Callouts, quotes and figures in the flat style
-  - Tables
+  - Every table in the page body is wrapped in `div.mt-table` when the page is rendered, and …
   - Opt-in table variants by kramdown attribute list
   - Docs QA budgets are per file
   - Code blocks are 14px on a 24px line with 1rem padding, and their corners follow the new …
@@ -249,10 +263,10 @@ Every release, newest first, with the opening words of each change. The full ent
   - The docs site sets `modootoday.csp: strict`, so its pre-paint theme script comes from …
   - Ruby 3.3 is now the oldest supported Ruby
   - Faster builds on large sites
-  - CI
+  - Pushes to `main` run only the fast jobs
   - The optional stylesheets and theme scripts now come from one table …
   - `modootoday-check` source is grouped by context under `lib/modootoday/check/`
-  - Contributors
+  - The system audits moved from `qa/` to `test/system/`
 - **Deprecated (1)**
   - `--mt-p-space-3`
 - **Fixed (44)**
@@ -274,14 +288,14 @@ Every release, newest first, with the opening words of each change. The full ent
   - A `jekyll new` site switched to the theme lost its page headings
   - Search results
   - The header name no longer hides a dotted brand at 360px
-  - Footer
+  - At desktop widths about 260px of blank space sat between the link columns and the …
   - A `c: cta` section was the last tinted surface in the flat docs
   - `cols: 3` and `cols: 4` card grids showed two columns in a doc page's 45rem text column …
   - A status badge showed two symbols before its label, the CSS dot and the old text glyph
   - Doc sidebar group titles
   - In a table of two or three columns, a short code span such as `header` no longer breaks …
   - A table of four or more columns whose later cells hold long code no longer scrolls inside …
-  - Starters
+  - The docs starter, which ships English, Korean and Japanese pages, sets …
   - The error layout ran a body paragraph of links
   - `url: ""`
   - A long site name no longer ends in a cut letter in the header
@@ -301,6 +315,8 @@ Every release, newest first, with the opening words of each change. The full ent
   - `modootoday-check` accepts `figure-svg` in `modootoday.components`. The theme already …
   - The feature request form and a JSON-LD test fixture quote flow-mapping values that hold …
 
+## 1.4
+
 ### [1.4.1](https://github.com/modootoday/jekyll-theme-modootoday/releases/tag/v1.4.1) – 2026-10-31
 
 - **Fixed (1)**
@@ -313,7 +329,9 @@ Every release, newest first, with the opening words of each change. The full ent
 - **Fixed (3)**
   - `reference` layout
   - Package table
-  - Docs
+  - The package table include is for your own layouts and HTML pages
+
+## 1.3
 
 ### [1.3.0](https://github.com/modootoday/jekyll-theme-modootoday/releases/tag/v1.3.0) – 2026-10-31
 
@@ -322,6 +340,8 @@ Every release, newest first, with the opening words of each change. The full ent
   - `reference` layout, opt-in package table
   - `modootoday-check` reports a `sidebar:` that is not true or false, a package with no …
   - API reference demo
+
+## 1.2
 
 ### [1.2.3](https://github.com/modootoday/jekyll-theme-modootoday/releases/tag/v1.2.3) – 2026-10-31
 
@@ -332,9 +352,9 @@ Every release, newest first, with the opening words of each change. The full ent
   - On a site without search the header's language menu and theme toggle sit at the inline …
   - `modootoday-check` accepts a link whose text is a code span, such as `file.tsx`
 - **Documentation (3)**
-  - README
+  - The page layout families, section options
   - Migrate and upgrade
-  - Install
+  - Running the checker on a `remote_theme` site, where `bundle exec modootoday-check` is not …
 
 ### [1.2.2](https://github.com/modootoday/jekyll-theme-modootoday/releases/tag/v1.2.2) – 2026-10-31
 
@@ -354,6 +374,8 @@ Every release, newest first, with the opening words of each change. The full ent
   - `hero: {c: split, visual: <name>, side: start|end, ratio: "1:1"|"5:7"}`
   - `visual: code` on a `c: split` section or a split hero
 
+## 1.1
+
 ### [1.1.1](https://github.com/modootoday/jekyll-theme-modootoday/releases/tag/v1.1.1) – 2026-10-31
 
 - **Added (12)**
@@ -368,29 +390,31 @@ Every release, newest first, with the opening words of each change. The full ent
   - `modootoday.full_languages` and `modootoday-check --i18n-pages`
   - `c: split` section
   - `visual:` include
-  - Docs
+  - Moving from `jekyll-seo-tag` to the kit's SEO tags
 - **Changed (2)**
-  - Brand
+  - The visible site name is now modoo.today theme
   - Size budgets have a little more headroom
 - **Fixed (2)**
-  - Checker
-  - Checker
+  - Specfold value markers with arguments after the name
+  - JSON-LD between the `jekyll-seo-tag` comments
 
 ### [1.1.0](https://github.com/modootoday/jekyll-theme-modootoday/releases/tag/v1.1.0) – 2026-10-31
 
 - **Added (7)**
-  - Checker
-  - Cards
-  - Diagrams
-  - Math
-  - Checker
-  - Figures
-  - Budgets
+  - one-line specfold value markers `<!-- spec:name -->` and `<!-- /spec:name -->` are …
+  - `cols: 4` for `c: features` sections
+  - `modootoday.mermaid`
+  - `modootoday.math`
+  - Validates `modootoday.mermaid` and `modootoday.math`
+  - An `.svg` figure
+  - Each `assets/js/modootoday-<name>.js` bundle has its own 2 KB budget and does not count …
 - **Documentation (4)**
   - Math and diagrams
   - Install guide
   - Page shells
-  - Twins
+  - `twin_of` examples, relative to the stub
+
+## 1.0
 
 ### [1.0.0](https://github.com/modootoday/jekyll-theme-modootoday/releases/tag/v1.0.0) – 2026-10-30
 
@@ -398,7 +422,7 @@ Every release, newest first, with the opening words of each change. The full ent
   - Links that open a new window
   - Blog and news demos
   - Screen readers
-  - Accessibility
+  - Safe areas on notched phones
   - Docs site structure
   - Structured data
   - Per-component stylesheets
@@ -409,7 +433,7 @@ Every release, newest first, with the opening words of each change. The full ent
   - Detail layouts
   - Marketing layouts
   - Docs extras
-  - Documents
+  - `legal`
   - Recipes by site type
   - Directory layouts
   - Doc sidebar
@@ -419,10 +443,10 @@ Every release, newest first, with the opening words of each change. The full ent
   - Result container for CTA sections
   - `visual: <name>` on a `sections:` item and `hero: {visual: <name>}` render a site-provided
   - `full_width: true` front matter removes the reading-column width of `main`
-  - Breadcrumb
+  - The home crumb uses the home page `short_title:` when set
   - `modootoday-check` accepts tool region markers alone on a line
   - `modootoday.hreflang` keeps `hreflang` alternates when `seo: false`
-  - Icons
+  - `modootoday/brand/icon.html` renders inline SVG icons
   - Logo and favicon
   - Built-in translations
   - Language switcher
@@ -431,13 +455,13 @@ Every release, newest first, with the opening words of each change. The full ent
   - Tag and category archives
   - Slot contract
   - Slot contract
-  - Right-to-left
+  - `dir="rtl"` from `lang` for RTL languages, `direction:` front matter override, logical …
   - Math and diagrams guide
   - Japanese documentation on the docs site
   - Guide pages in Korean and Japanese on the example site, with twins and `llms.txt` entries
 - **Fixed (5)**
   - Pages no longer flash on load
-  - Tabs
+  - The tab list no longer shows a vertical scrollbar
   - Search on a page whose language has no other pages
   - The table of contents sits a fixed gap after the text at wide widths instead of being …
   - The header site title links to the current language's home
@@ -459,39 +483,39 @@ Every release, newest first, with the opening words of each change. The full ent
   - The public API is documented on the docs site
   - `modootoday-check` also warns on `md-*` classes and `var(--md-*)` in the site's own …
 - **Pre-release history (52)**
-  - Layout
+  - header, content and footer share one alignment line
   - Brand colour
   - Head metadata on by default
   - `modootoday.csp: strict` loads the pre-paint script from …
   - Optional "Last updated"
   - Checker validates `seo`, `feed`, `csp`, `languages` and `edit_url`, and warns on `md-*` …
-  - Docs
+  - Public API, migrate/upgrade guide, CSP guide, roadmap with non-goals
   - SECURITY.md
   - CI job for the Jekyll 3.9 floor
   - Front-matter-less twin mode
-  - Checker
+  - `modootoday.twins` value check
   - Visual refresh
-  - Tokens
+  - `line-height`, `container`, `header-height`, `space-section`, `radius-lg`, `shadow-sm` …
   - An alert
   - Feature cards no longer show a stray "—" before the description
   - Header nav no longer wraps into several lines on narrow screens
   - QA CSS budget raised from 20 KB to 32 KB
   - P2 components
   - Read-only DTCG `tokens.json` generated in CI from the Sass maps
-  - Checker
+  - Kbd value format
   - Example site
   - `_data/components.yml` slot contract
   - P1 components
-  - Checker
+  - Tag value format, images without alt text
   - Status/tag badges are also turned off when `badge` is not in `modootoday.components`
   - Three-layer design tokens
   - Sass split into `_sass/modootoday/{_settings,_core}.scss`, `tools/`, `tokens/` …
   - `modootoday:` config
-  - Components
+  - Navigation
   - `_includes/footer-custom.html` hook
-  - Checker
-  - Tests
-  - CI
+  - Rejects `@use`/`@forward`/`@supports selector()` in Sass and built CSS, `--x: $var` …
+  - Theme CSS built with all/minimal/layers configs on both engines
+  - github-pages job on Ruby 3.3.4 with the production gem set
   - `required_ruby_version` is now `>= 3.2`
   - `badges: false` in `modootoday:` is honoured
   - `_sass/modootoday/{_tokens,_base,_components}.scss`
@@ -506,9 +530,9 @@ Every release, newest first, with the opening words of each change. The full ent
   - Checker `--twins`
   - `test/consumer_test.rb`
   - Sections split only on top-level `<h2>`
-  - Docs
+  - Alerts are a GitHub extension outside the GFM spec
   - Checker messages for `##` and alerts nested in quotes/lists explain why and what to use …
   - `required_ruby_version` raised to 3.0
-  - Example
+  - `sass.silence_deprecations: [import]` for Dart Sass
   - Raw `<name>.md` copies in `_site` on GitHub Pages
 <!-- spec:docs-index:end -->
