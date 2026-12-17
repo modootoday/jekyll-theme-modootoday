@@ -10,7 +10,7 @@
   .mt-mk-grid, .mt-mk-swatches, .mt-mk-files, .mt-mk-linklist { margin: 0 0 2rem; padding: 0; list-style: none; }
   :is(.mt-mk-grid, .mt-mk-swatches, .mt-mk-files, .mt-mk-linklist) > li { margin: 0; }
   .mt-mk-grid { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); }
-  .mt-mk-grid li { padding: 1.5rem; border: 1px solid mt(border); border-radius: mt(radius-lg); background: mt(card); }
+  .mt-mk-grid li { padding: 1.5rem; border: 1px solid mt(border); border-radius: mt(radius-lg); background: mt(card); --mt-scroll-bg: #{mt(card)}; }
   .mt-mk-grid h2 { margin: 0 0 .5rem; font-size: mt-size(base); line-height: 1.5rem; }
   .mt-mk-grid p { margin: 0; color: mt(muted-foreground); }
   .mt-mk-meta { color: mt(muted-foreground); }

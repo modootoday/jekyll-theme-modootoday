@@ -6,7 +6,7 @@
     list-style: none; padding: 0; margin: 1.5rem 0 0; display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); }
   .mt-c-features > ul:not(:last-child) { margin-bottom: 1.5rem; } // text after the grid keeps its distance
   .mt-c-features > ul > li { margin: 0; border: 1px solid mt(border); border-radius: mt(radius-lg); padding: var(--mt-card-padding);
-    background: mt(card); color: mt(muted-foreground); font-size: mt-size(sm); line-height: mt-leading(sm);
+    background: mt(card); --mt-scroll-bg: #{mt(card)}; color: mt(muted-foreground); font-size: mt-size(sm); line-height: mt-leading(sm);
     transition: border-color .15s; }
   .mt-c-features > ul > li code { white-space: nowrap; }
   .mt-c-features > ul > li:hover { border-color: mt(border-input); }

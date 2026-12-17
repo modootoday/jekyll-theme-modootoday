@@ -16,7 +16,7 @@
   .mt-dx-cat { font-size: .8125rem; text-transform: uppercase; letter-spacing: .04em; }
   .mt-dx-warn { color: mt(caution); }
   .mt-dx-cols, .mt-dx-cards { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); margin-bottom: 2rem; }
-  .mt-dx-col { padding: 1rem; border-radius: mt(radius-lg); background: mt(muted); }
+  .mt-dx-col { padding: 1rem; border-radius: mt(radius-lg); background: mt(muted); --mt-scroll-bg: #{mt(muted)}; }
   .mt-dx-col h2 { margin: 0 0 .75rem; font-size: 1rem; }
   .mt-dx-col li, .mt-dx-cards li { margin-top: .5rem; padding: .75rem 1rem; border: 1px solid mt(border); border-radius: mt(radius); background: mt(card); }
   .mt-dx-col h3, .mt-dx-cards h2 { margin: 0; font-size: 1rem; }
