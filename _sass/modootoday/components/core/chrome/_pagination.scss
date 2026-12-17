@@ -7,6 +7,8 @@
   .mt-pagination a:hover { border-color: mt(border-input); }
   .mt-pagination [rel="next"] { grid-column: 2; text-align: end; }
   .mt-pagination [rel="next"] small { justify-content: flex-end; }
+  // Below 30rem the links stack: half a phone column splits a long title mid-word (a Japanese word in two).
+  @media (max-width: 29.99rem) { .mt-pagination { grid-template-columns: minmax(0, 1fr); } .mt-pagination [rel="next"] { grid-column: 1; } }
   .mt-pagination small { display: inline-flex; align-items: center; gap: .25rem; color: mt(muted-foreground); font-weight: 400;
     font-size: mt-size(xs); line-height: mt-leading(xs); }
 }

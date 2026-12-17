@@ -20,6 +20,7 @@
   [lang|="ko"] { word-break: keep-all; overflow-wrap: break-word; }
   :lang(ja) { line-break: strict; }
   @supports (word-break: auto-phrase) { :lang(ja) { word-break: auto-phrase; } }
+  :is(p, li):lang(zh) { text-wrap: pretty; } // no one- or two-character last line in Chinese
   hr { border: 0; border-top: 1px solid mt(border); margin: 3rem 0; }
   strong { font-weight: 600; }
   // Section rhythm in documents: a hairline above each h2 (except the first) separates dense pages like the kitchen sink.
