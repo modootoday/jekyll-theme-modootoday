@@ -14,7 +14,7 @@ Usage: {% include modootoday/markdown/components.html content=content lang=page.
    → figure.mt-figure with figcaption. Images need alt text (checker). An .svg image (a diagram) becomes
    figure.mt-figure-svg with a focusable div.mt-figure-scroll named by diagram.label and the caption, not the alt text
    (figure sheet: dark tone, horizontal scroll). With modootoday.zoom or front matter zoom: true, a raster image alone in its
-   paragraph or figure opens larger in a popover (markdown/figures/zoom.html).
+   paragraph or figure, with alt text, opens larger in a popover (markdown/figures/zoom.html).
 4) Always: `file:`, `progress:`, `embed:` and footnote labels (modootoday/markdown/inline.html).
 Titles/labels: modootoday/i18n.html (site _data/i18n, theme catalog, English).
 {%- endcomment -%}
@@ -104,7 +104,9 @@ Titles/labels: modootoday/i18n.html (site _data/i18n, theme catalog, English).
     {%- endif -%}
     {%- assign _src = _im | split: 'src="' | last | split: '"' | first | split: "?" | first | split: "#" | first | downcase -%}
     {%- assign _ext = _src | slice: -4, 4 -%}
-    {%- assign _z = false -%}{%- if _zm and _gts == 1 and _ext != ".svg" -%}{%- assign _z = true -%}{% include modootoday/markdown/figures/zoom.html im=_im %}{%- endif -%}
+    {%- assign _zalt = "" -%}{%- if _im contains ' alt="' -%}{%- assign _zalt = _im | split: ' alt="' | last | split: '"' | first | strip -%}{%- endif -%}
+    {%- comment -%}An image with empty or no alt text is decorative: no control (WCAG 4.1.2).{%- endcomment -%}
+    {%- assign _z = false -%}{%- if _zm and _gts == 1 and _ext != ".svg" and _zalt != "" -%}{%- assign _z = true -%}{% include modootoday/markdown/figures/zoom.html im=_im alt=_zalt %}{%- endif -%}
     {%- if _cap != "" -%}{%- assign _rest = _a2 | remove_first: "<p><em>" | remove_first: _cap | remove_first: "</em></p>" -%}
 {%- if _ext == ".svg" -%}{%- assign _alt = _cap | strip_html | strip | replace: '"', "&quot;" -%}
 {%- if _alt != "" -%}{%- assign _alt = mt_t_region_named | replace: "[label]", mt_t_diagram_label | replace: "[name]", _alt -%}{%- endif -%}

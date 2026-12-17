@@ -55,6 +55,7 @@ blog:
   authors: "Musannifeen"
 filetree: {label: File ka dhaancha}
 gallery: {close: Band karein}
+zoom: {open: "[name], bara karke dekhein"}
 embed: {title: Embed kiya gaya mawaad, notice: "Sirf chunne par load hota hai. Zariya:"}
 pricing: {recommended: Tajweez karda}
 banner: {label: Elaan, release: "[version] aa gaya hai.", release_link: "Naya kya hai"}

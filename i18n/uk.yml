@@ -55,6 +55,7 @@ blog:
   authors: "Автори"
 filetree: {label: Структура файлів}
 gallery: {close: Закрити}
+zoom: {open: "[name], збільшити"}
 embed: {title: Вбудований вміст, notice: "Завантажується, лише коли ви його виберете. Джерело:"}
 pricing: {recommended: Рекомендовано}
 banner: {label: Оголошення, release: "Вийшла версія [version].", release_link: "Що нового"}

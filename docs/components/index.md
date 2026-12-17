@@ -227,7 +227,7 @@ Images, figures, diagrams, embedded frames and widgets.
 
 *Markdown on the left, the rendered page on the right.*
 
-With `zoom: true` in front matter, or `modootoday.zoom: true` for the whole site, a photo or screenshot alone in its paragraph opens larger when selected, in a popover that Esc, Close or a click outside closes. It needs no script; in a browser without popovers it stays a plain image.
+With `zoom: true` in front matter, or `modootoday.zoom: true` for the whole site, a photo or screenshot alone in its paragraph opens larger when selected (an image with empty alt text is decorative and stays as it is), in a popover that Esc, Close or a click outside closes. It needs no script; in a browser without popovers it stays a plain image.
 
 ![A sunlit room with a plant and an armchair](../assets/images/gallery/room.webp)
 

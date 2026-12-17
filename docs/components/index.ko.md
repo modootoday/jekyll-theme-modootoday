@@ -1,7 +1,7 @@
 ---
 lang: ko
 permalink: /ko/components/
-source_rev: sha256:d7c688e399a4
+source_rev: sha256:d58c95817467
 nav_order: 0
 layout: examples
 zoom: true
@@ -233,7 +233,7 @@ theme: jekyll-theme-modootoday
 
 *왼쪽은 Markdown, 오른쪽은 렌더링된 페이지입니다.*
 
-front matter에 `zoom: true`를 쓰거나 사이트 전체에 `modootoday.zoom: true`를 설정하면, 문단에 홀로 있는 사진이나 스크린숏을 선택했을 때 팝오버로 크게 열립니다. Esc, 닫기 버튼, 바깥 클릭으로 닫힙니다. 스크립트가 필요 없고, 팝오버를 지원하지 않는 브라우저에서는 평범한 이미지로 남습니다.
+front matter에 `zoom: true`를 쓰거나 사이트 전체에 `modootoday.zoom: true`를 설정하면, 문단에 홀로 있는 사진이나 스크린숏을 선택했을 때 팝오버로 크게 열립니다(대체 텍스트가 빈 이미지는 장식으로 보고 그대로 둡니다). Esc, 닫기 버튼, 바깥 클릭으로 닫힙니다. 스크립트가 필요 없고, 팝오버를 지원하지 않는 브라우저에서는 평범한 이미지로 남습니다.
 
 ![화분과 안락의자가 있는 햇살 드는 방](../assets/images/gallery/room.webp)
 

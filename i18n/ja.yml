@@ -55,6 +55,7 @@ blog:
   authors: "著者一覧"
 filetree: {label: ファイル構成}
 gallery: {close: 閉じる}
+zoom: {open: "[name]、拡大して表示"}
 embed: {title: 埋め込みコンテンツ, notice: "選択したときだけ読み込みます。読み込み元:"}
 pricing: {recommended: おすすめ}
 banner: {label: お知らせ, release: "[version] を公開しました。", release_link: "新機能"}
