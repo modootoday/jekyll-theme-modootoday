@@ -68,3 +68,21 @@ test("a wide window stacks nothing until it narrows below 40rem", async () => {
   phone.fire();
   assert.strictEqual(d.querySelector("table").classList.contains("mt-table--stack"), true);
 });
+
+test("columns count by colspan, and a table in a closed details is measured when it opens", async () => {
+  const span = "<thead><tr><th>Key</th><th colspan=\"2\">Value</th></tr></thead><tbody><tr><td>a</td><td>b</td><td>c</td></tr></tbody>";
+  const two = "<thead><tr><th>Key</th><th>Effect</th></tr></thead><tbody><tr><td><code>badges</code></td><td>Status</td></tr></tbody>";
+  const d = await run(`<div class="mt-table" data-w="100"><table id="span">${span}</table></div>` +
+    `<details id="d"><div class="mt-table" id="wrap"><table id="late">${two}</table></div></details>`, media(true));
+  assert.strictEqual(d.getElementById("span").classList.contains("mt-table--stack"), true, "two cells spanning three columns");
+  const late = d.getElementById("late");
+  assert.strictEqual(late.classList.contains("mt-table--stack"), false, "closed: no width to judge");
+  const wrap = d.getElementById("wrap");
+  Object.defineProperty(wrap, "scrollWidth", { value: 300 });
+  Object.defineProperty(wrap, "clientWidth", { value: 100 });
+  const det = d.getElementById("d");
+  det.open = true;
+  det.dispatchEvent(new d.defaultView.Event("toggle"));
+  assert.strictEqual(late.classList.contains("mt-table--stack"), true);
+});
+
