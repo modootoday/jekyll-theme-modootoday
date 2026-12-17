@@ -82,6 +82,8 @@ A page typed `SoftwareApplication` (through `schema.type`, or `schema.layouts` f
 
 **FAQPage from the page.** Set `faq: auto` under `modootoday.schema` for every page, or `schema: {faq: auto}` in one page's front matter. A page with a `c: faq` section then becomes an `FAQPage`: each `###` question of that section is a `Question`, and the text under it is the `Answer`. The visible text is the only source, so the structured data always matches what readers see; code blocks are left out of the answer, and `c: details` sections are not read. `schema.type` and `schema.mainEntity` in front matter still win, and `schema: {faq: false}` turns it off for one page. The [Components](../components/index.md) page uses it.
 
+**No rich result follows.** The markup describes the page; Google Search decides what it shows. Since August 2023 it has shown FAQ rich results only for well-known government and health sites, and in 2026 it stopped showing them. The sitelinks search box that `SearchAction` fed was retired in November 2024, and the Course info rich result in 2025 (a Course list on a summary page remains). The theme keeps `FAQPage`, `SearchAction` and `Course` because they still describe the page to other readers of schema.org.
+
 **A page per term.** `schema: {type: DefinedTerm}` makes the page a `DefinedTerm` named by its title. `term_set:` with the glossary page's path links it to that page's `DefinedTermSet` (an absolute URL is printed as it is), and `term_code:` adds `termCode`. On the glossary, `url:` on an entry of `terms:` adds the term page's URL to that `DefinedTerm`.
 
 ```yaml
