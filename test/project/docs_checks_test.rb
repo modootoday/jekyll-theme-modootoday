@@ -74,4 +74,25 @@ class DocsChecksTest < Minitest::Test
     end
     assert_empty bad
   end
+
+  # A configuration key added since the last release tag starts its description with the next minor in bold, in every
+  # language, and the page's intro names it (the convention the configuration page states for readers).
+  def test_new_configuration_keys_carry_the_next_release_marker
+    tag = Open3.capture2("git", "tag", "--list", "v*", "--sort=-v:refname", chdir: ROOT).first.split.first
+    skip "no release tags in this checkout (a shallow clone)" unless tag
+    old, st = Open3.capture2("git", "show", "#{tag}:docs/guides/configuration.md", chdir: ROOT)
+    skip "#{tag} has no configuration page" unless st.success?
+    major, minor = tag.delete_prefix("v").split(".").map(&:to_i)
+    mark = "**#{major}.#{minor + 1}**"
+    keys = ->(text) { text.scan(/^\| `([^`]+)` \|/).flatten }
+    %w[md ko.md ja.md].each do |ext|
+      text = File.read(File.join(ROOT, "docs/guides/configuration.#{ext}"))
+      intro = text[/^.*#{Regexp.escape(mark)}.*$/].to_s
+      (keys.(text) - keys.(old)).each do |k|
+        row = /^\| `#{Regexp.escape(k)}` \|[^|]*\| #{Regexp.escape(mark)} /
+        assert text.match?(row), "#{ext}: `#{k}` is new since #{tag}; start its description with #{mark}"
+        assert_includes intro, "`#{k}`", "#{ext}: the intro lists `#{k}` under #{mark}"
+      end
+    end
+  end
 end
