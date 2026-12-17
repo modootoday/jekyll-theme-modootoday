@@ -253,11 +253,10 @@ GitHub Pages cannot send the ping itself. When the site deploys with GitHub Acti
         env:
           SITE: https://example.com     # your url:, at the host root
           KEY: 3f9c2a7e5b1d4c8a         # the key file's name; public by design
-          BEFORE: ${{ github.event.before }}
         run: |
           set -euo pipefail
-          # First push (all zeros), a force push or a manual run: only the last commit.
-          base=$BEFORE
+          # The push's previous head, from the event; first push (all zeros), a force push or a manual run: the last commit.
+          base=$(jq -r '.before // empty' "$GITHUB_EVENT_PATH")
           if ! git cat-file -e "$base^{commit}" 2>/dev/null || ! git merge-base --is-ancestor "$base" HEAD; then
             base=$(git rev-parse -q --verify HEAD~1 || git hash-object -t tree /dev/null)
           fi

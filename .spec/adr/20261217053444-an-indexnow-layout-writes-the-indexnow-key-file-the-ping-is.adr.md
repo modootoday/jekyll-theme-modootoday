@@ -18,7 +18,7 @@ IndexNow (https://www.indexnow.org/documentation) lets a site notify participati
 
 - `_layouts/indexnow.html` prints the key of a stub `<key>.txt` (front matter `layout: indexnow`, no body): the key is the file name without `.txt`, so the file name and its contents cannot differ.
 - `modootoday-check` reports a file name that is not a valid key or a stub with a body, and warns when the file is in a folder, when there is more than one, and when `baseurl` is set; in those cases engines find the file only through `keyLocation`.
-- The ping is a documented GitHub Actions job after the deploy job, in the Configuration guide: the Markdown files changed by every commit of the push (`github.event.before` to `HEAD`, the last commit alone on a first or forced push) mapped to URLs, posted as JSON to `https://api.indexnow.org/indexnow`. The repository holds no secret: the key is public by design, since the engines read it from the site. The key file proves only that whoever controls the host authorized the key, not who sends a ping; engines still crawl every URL they are sent.
+- The ping is a documented GitHub Actions job after the deploy job, in the Configuration guide: the Markdown files changed by every commit of the push (the event's `before`, read from `$GITHUB_EVENT_PATH` so the docs page holds no `${{ }}` that Liquid would render, to `HEAD`, the last commit alone on a first or forced push) mapped to URLs, posted as JSON to `https://api.indexnow.org/indexnow`. The repository holds no secret: the key is public by design, since the engines read it from the site. The key file proves only that whoever controls the host authorized the key, not who sends a ping; engines still crawl every URL they are sent.
 
 ## Consequences
 

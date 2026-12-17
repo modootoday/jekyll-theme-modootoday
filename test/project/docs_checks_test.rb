@@ -95,4 +95,12 @@ class DocsChecksTest < Minitest::Test
       end
     end
   end
+
+  # Jekyll renders docs pages with Liquid, but their Markdown twins and llms-full.txt carry the source as written, so a
+  # "{{" or "{%" in a page (a GitHub Actions ${{ }} expression, say) makes the two differ and the twins check fail.
+  def test_docs_pages_hold_no_liquid_delimiters
+    pages = Dir.glob("docs/**/*.md", base: ROOT).reject { |f| f.match?(%r{\Adocs/(_|generated/)|/_}) }
+    hits = pages.select { |f| File.read(File.join(ROOT, f)).match?(/\{\{|\{%/) }
+    assert_empty hits, "Liquid delimiters in docs pages; write the sample without them"
+  end
 end

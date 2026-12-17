@@ -1,7 +1,7 @@
 ---
 lang: ja
 permalink: /ja/guides/configuration/
-source_rev: sha256:8b7eb08676fa
+source_rev: sha256:9a54d93103c5
 nav_order: 20
 title: 設定
 description: _config.yml の modootoday キーに書くサイト全体の設定をすべてまとめ、それぞれの既定値、変わる点、詳しく説明しているページを示します。
@@ -259,11 +259,10 @@ GitHub Pages は通知を自分では送れません。サイトを GitHub Actio
         env:
           SITE: https://example.com     # your url:, at the host root
           KEY: 3f9c2a7e5b1d4c8a         # the key file's name; public by design
-          BEFORE: ${{ github.event.before }}
         run: |
           set -euo pipefail
-          # First push (all zeros), a force push or a manual run: only the last commit.
-          base=$BEFORE
+          # The push's previous head, from the event; first push (all zeros), a force push or a manual run: the last commit.
+          base=$(jq -r '.before // empty' "$GITHUB_EVENT_PATH")
           if ! git cat-file -e "$base^{commit}" 2>/dev/null || ! git merge-base --is-ancestor "$base" HEAD; then
             base=$(git rev-parse -q --verify HEAD~1 || git hash-object -t tree /dev/null)
           fi
