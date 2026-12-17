@@ -17,7 +17,7 @@ applicationCategory, operatingSystem, softwareVersion, offers. CreativeWork (pro
 {%- elsif _sc.jobLocation == nil and page.location or _sc.jobLocation == nil and page.address -%}
 ,"jobLocation":{"@type":"Place","address":{% include modootoday/detail/address.html address=page.address locality=page.location %}}
 {%- endif -%}
-{%- if page.salary.min and _sc.baseSalary == nil %},"baseSalary":{"@type":"MonetaryAmount","currency":{{ page.salary.currency | jsonify }},"value":{"@type":"QuantitativeValue","minValue":{{ page.salary.min | jsonify }}{% if page.salary.max %},"maxValue":{{ page.salary.max | jsonify }}{% endif %},"unitText":{{ page.salary.unit | default: "YEAR" | upcase | jsonify }}}}{% endif -%}
+{%- if page.salary.min != nil or page.salary.max != nil -%}{%- if _sc.baseSalary == nil %},"baseSalary":{"@type":"MonetaryAmount","currency":{{ page.salary.currency | jsonify }},"value":{"@type":"QuantitativeValue"{% if page.salary.min != nil %},"minValue":{{ page.salary.min | jsonify }}{% endif %}{% if page.salary.max != nil %},"maxValue":{{ page.salary.max | jsonify }}{% endif %},"unitText":{{ page.salary.unit | default: "YEAR" | upcase | jsonify }}}}{% endif -%}{%- endif -%}
 {%- when "Event" -%}
 {%- if page.starts and _sc.startDate == nil %},"startDate":"{% include modootoday/detail/iso.html value=page.starts %}"{% endif -%}
 {%- if page.ends and _sc.endDate == nil %},"endDate":"{% include modootoday/detail/iso.html value=page.ends %}"{% endif -%}

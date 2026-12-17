@@ -12,7 +12,18 @@ Dates use the language's post date format; times print when the value has one, i
 {%- when "job" -%}
 {%- if page.location %}<div><dt>{{ mt_t_layouts_location }}</dt><dd>{{ page.location }}</dd></div>{% endif -%}
 {%- if page.employment %}<div><dt>{{ mt_t_layouts_employment }}</dt><dd>{{ page.employment }}</dd></div>{% endif -%}
-{%- if page.salary %}<div><dt>{{ mt_t_layouts_salary }}</dt><dd>{% if page.salary.min %}{% include modootoday/detail/grouped.html value=page.salary.min %}{{ mt_grouped }}{% if page.salary.max %}{% include modootoday/detail/grouped.html value=page.salary.max %}–{{ mt_grouped }}{% endif %} {{ page.salary.currency }}{% if page.salary.unit %} / {{ page.salary.unit | downcase }}{% endif %}{% else %}{{ page.salary }}{% endif %}</dd></div>{% endif -%}
+{%- assign _sy = page.salary -%}{%- assign _sy_v = nil -%}
+{%- if _sy.min != nil or _sy.max != nil -%}
+{%- comment -%}A range groups both ends when either needs it, so 9500–12000 never reads "9500–12 000".{%- endcomment -%}
+{%- include modootoday/detail/grouped.html value=_sy.min -%}{%- assign _sy_a = mt_grouped -%}{%- include modootoday/detail/grouped.html value=_sy.max -%}{%- assign _sy_b = mt_grouped -%}
+{%- if _sy_a contains "&#8239;" or _sy_b contains "&#8239;" -%}{%- include modootoday/detail/grouped.html value=_sy.min all=true -%}{%- assign _sy_a = mt_grouped -%}{%- include modootoday/detail/grouped.html value=_sy.max all=true -%}{%- assign _sy_b = mt_grouped -%}{%- endif -%}
+{%- if _sy.min == nil -%}{%- assign _sy_t = mt_t_layouts_salary_up_to -%}{%- assign _sy_a = _sy_b -%}{%- elsif _sy.max == nil -%}{%- assign _sy_t = mt_t_layouts_salary_from -%}{%- else -%}{%- assign _sy_t = "[n]" -%}{%- if _sy_a != _sy_b -%}{%- assign _sy_a = _sy_a | append: "–" | append: _sy_b -%}{%- endif -%}{%- endif -%}
+{%- if _sy.currency -%}{%- assign _sy_c = _sy.currency | append: "" | escape -%}{%- assign _sy_a = _sy_a | append: " " | append: _sy_c -%}{%- endif -%}
+{%- assign _sy_v = _sy_t | replace: "[n]", _sy_a -%}
+{%- if _sy.unit -%}{%- assign _sy_u = _sy.unit | append: "" | downcase | escape -%}{%- assign _sy_v = _sy_v | append: "&nbsp;/&nbsp;" | append: _sy_u -%}{%- endif -%}
+{%- elsif _sy.currency == nil and _sy.unit == nil -%}{%- assign _sy_v = _sy | escape -%}
+{%- endif -%}
+{%- if _sy_v and _sy_v != "" %}<div><dt>{{ mt_t_layouts_salary }}</dt><dd>{{ _sy_v }}</dd></div>{% endif -%}
 {%- if page.date %}<div><dt>{{ mt_t_layouts_posted }}</dt><dd><time datetime="{{ page.date | date: '%Y-%m-%d' }}">{{ page.date | date: _df }}</time></dd></div>{% endif -%}
 {%- if page.deadline %}<div><dt>{{ mt_t_layouts_deadline }}</dt><dd><time datetime="{{ page.deadline | date: '%Y-%m-%d' }}">{{ page.deadline | date: _df }}</time></dd></div>{% endif -%}
 {%- when "event" -%}

@@ -115,6 +115,8 @@ layouts:
   location: "Locație"
   employment: "Tip de angajare"
   salary: "Salariu"
+  salary_from: "De la [n]"
+  salary_up_to: "Până la [n]"
   posted: "Publicat"
   deadline: "Aplică până la"
   apply: "Aplică"

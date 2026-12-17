@@ -38,7 +38,7 @@ module Modootoday
           ctx.warns << "#{where}: #{COUNTRY_HINT}" unless Shape.text?(fm["remote"]) || (fm["address"].is_a?(Hash) && Shape.text?(fm["address"]["country"]))
           errs << "#{where}: apply must be a site path, full URL or mailto: link" unless fm["apply"].nil? || Shape.url?(fm["apply"])
           s = fm["salary"]
-          errs << "#{where}: salary must be text or a map of min, max, currency, unit" unless s.nil? || s.is_a?(String) || (s.is_a?(Hash) && s["min"].is_a?(Numeric) && Shape.text?(s["currency"]))
+          errs << "#{where}: salary must be text or a map of min and/or max, currency, unit" unless s.nil? || s.is_a?(String) || salary?(s)
         end
 
         def event(errs, where, fm, ctx)
@@ -72,6 +72,9 @@ module Modootoday
         end
 
         # The offer gets a price from the tickets map, or the page gives its own schema.offers.
+        # JobPosting takes minValue, maxValue or both, so either bound alone is a salary.
+        def salary?(s) = s.is_a?(Hash) && (s.key?("min") || s.key?("max")) && %w[min max].all? { |k| s[k].nil? || s[k].is_a?(Numeric) } && Shape.text?(s["currency"])
+
         def priced?(fm) = (fm["tickets"].is_a?(Hash) && !fm["tickets"]["price"].nil?) || (fm["schema"].is_a?(Hash) && fm["schema"].key?("offers"))
 
         def episode(errs, where, fm, ctx)

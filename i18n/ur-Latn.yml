@@ -115,6 +115,8 @@ layouts:
   location: "Maqaam"
   employment: "Mulazmat ki qism"
   salary: "Tankhwah"
+  salary_from: "Kam az kam [n]"
+  salary_up_to: "Zyada se zyada [n]"
   posted: "Shaya hua"
   deadline: "Aakhri tareekh"
   apply: "Darkhwast dein"

@@ -115,6 +115,8 @@ layouts:
   location: "Konum"
   employment: "Çalışma şekli"
   salary: "Maaş"
+  salary_from: "En az [n]"
+  salary_up_to: "En fazla [n]"
   posted: "Yayın tarihi"
   deadline: "Son başvuru"
   apply: "Başvur"

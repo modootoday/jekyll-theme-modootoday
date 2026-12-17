@@ -115,6 +115,8 @@ layouts:
   location: "Luogo"
   employment: "Tipo di contratto"
   salary: "Retribuzione"
+  salary_from: "Da [n]"
+  salary_up_to: "Fino a [n]"
   posted: "Pubblicato"
   deadline: "Candidature entro"
   apply: "Candidati"

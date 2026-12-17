@@ -1,7 +1,7 @@
 ---
 lang: ko
 permalink: /ko/layouts/detail/
-source_rev: sha256:6e4e71e157f4
+source_rev: sha256:5853091bb6be
 nav_order: 30
 title: 상세 페이지
 description: 프로젝트, 사례 연구, 채용 공고, 행사, 팟캐스트 에피소드를 한 페이지에 하나씩 보여 주며 정보 목록, 행동 유도 하나, 구조화 데이터를 갖춥니다.
@@ -37,7 +37,7 @@ apply: mailto:jobs@example.com
 
 채용 기관은 사이트 발행자(`modootoday.schema.publisher`)입니다. JobPosting의 `description`은 Google이 요구하는 대로 페이지 본문 HTML이고, `address:`는 근무지의 PostalAddress가 됩니다(없으면 `location`이 지역명). `date`가 없거나, `location`과 `remote`가 모두 없거나, 알 수 없는 `employment` 값이면 `modootoday-check`가 알려 주고, 원격 근무가 아닌 공고에 Google이 요구하는 `address.country`가 없으면 경고합니다.
 
-사실 목록은 다섯 자리 이상의 급여를 세 자리씩 좁은 줄바꿈 없는 공백으로 나눠 씁니다(`50 000 000–70 000 000 KRW / year`). SI와 ISO 80000-1이 권하는 방식이라 어느 언어에서나 같게 읽힙니다. JobPosting 데이터에는 숫자를 그대로 둡니다.
+사실 목록은 다섯 자리 이상의 급여를 세 자리씩 좁은 줄바꿈 없는 공백으로 나눠 씁니다(`50 000 000–70 000 000 KRW / year`). SI와 ISO 80000-1이 권하는 방식이라 어느 언어에서나 같게 읽힙니다. 범위의 한쪽이 다섯 자리 이상이면 양쪽을 모두 나눕니다(`9 500–12 000`). `min`만 있으면 "최소 50 000 USD", `max`만 있으면 "최대 70 000 USD"로 씁니다. `50,000`처럼 숫자만으로 된 값이 아니면 쓴 그대로 보여 줍니다. JobPosting 데이터에는 숫자를 그대로 둡니다.
 
 ## 행사
 

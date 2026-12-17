@@ -115,6 +115,8 @@ layouts:
   location: "สถานที่"
   employment: "ประเภทการจ้างงาน"
   salary: "เงินเดือน"
+  salary_from: "ตั้งแต่ [n]"
+  salary_up_to: "สูงสุด [n]"
   posted: "วันที่ประกาศ"
   deadline: "สมัครภายใน"
   apply: "สมัคร"

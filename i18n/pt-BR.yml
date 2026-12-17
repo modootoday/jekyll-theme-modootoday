@@ -115,6 +115,8 @@ layouts:
   location: "Local"
   employment: "Tipo de contratação"
   salary: "Salário"
+  salary_from: "A partir de [n]"
+  salary_up_to: "Até [n]"
   posted: "Publicado em"
   deadline: "Inscrições até"
   apply: "Candidatar-se"

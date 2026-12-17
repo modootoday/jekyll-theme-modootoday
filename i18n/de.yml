@@ -115,6 +115,8 @@ layouts:
   location: "Ort"
   employment: "Anstellungsart"
   salary: "Gehalt"
+  salary_from: "Ab [n]"
+  salary_up_to: "Bis [n]"
   posted: "Veröffentlicht"
   deadline: "Bewerbung bis"
   apply: "Bewerben"

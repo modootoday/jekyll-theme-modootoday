@@ -1,12 +1,15 @@
-{%- comment -%}Sets mt_grouped to include.value with the digits of a whole part over four digits grouped in threes by a narrow
-no-break space (&#8239;, as SI and ISO 80000-1 advise), which reads the same in every language. Other values stay as given.{%- endcomment -%}
-{%- assign mt_grouped = include.value | append: "" | strip -%}{%- assign _gp_p = mt_grouped | split: "." -%}{%- assign _gp_i = _gp_p[0] | default: "" -%}
-{%- assign _gp_r = _gp_i | remove: "0" | remove: "1" | remove: "2" | remove: "3" | remove: "4" | remove: "5" | remove: "6" | remove: "7" | remove: "8" | remove: "9" -%}
-{%- assign _gp_n = _gp_i | size -%}
-{%- if _gp_r == "" and _gp_n > 4 and _gp_p.size < 3 -%}
+{%- comment -%}Sets mt_grouped to include.value (digits with at most one inner point) with its whole part grouped in threes by a
+narrow no-break space when over four digits, or over three with include.all, so one range groups both ends alike.
+Anything else (signs, commas, spaces, exponents) is the value as given, escaped (adr:modootoday/20261217112940).{%- endcomment -%}
+{%- assign _gp_s = include.value | append: "" -%}{%- assign mt_grouped = _gp_s | escape -%}
+{%- assign _gp_p = _gp_s | split: "." -%}{%- assign _gp_j = _gp_p | join: "." -%}
+{%- assign _gp_i = _gp_p[0] | default: "" -%}{%- assign _gp_f = _gp_p[1] | default: "" -%}
+{%- assign _gp_r = _gp_i | append: _gp_f | remove: "0" | remove: "1" | remove: "2" | remove: "3" | remove: "4" | remove: "5" | remove: "6" | remove: "7" | remove: "8" | remove: "9" -%}
+{%- assign _gp_n = _gp_i | size -%}{%- assign _gp_min = 5 -%}{%- if include.all -%}{%- assign _gp_min = 4 -%}{%- endif -%}
+{%- if _gp_j == _gp_s and _gp_r == "" and _gp_p.size < 3 and _gp_n >= _gp_min -%}
 {%- assign _gp_o = "" -%}
 {%- assign _gp_c = _gp_i | split: "" -%}
 {%- for _gp_d in _gp_c -%}{%- assign _gp_left = _gp_n | minus: forloop.index0 | modulo: 3 -%}{%- if forloop.index0 > 0 and _gp_left == 0 -%}{%- assign _gp_o = _gp_o | append: "&#8239;" -%}{%- endif -%}{%- assign _gp_o = _gp_o | append: _gp_d -%}{%- endfor -%}
-{%- if _gp_p.size == 2 -%}{%- assign _gp_o = _gp_o | append: "." | append: _gp_p[1] -%}{%- endif -%}
+{%- if _gp_p.size == 2 -%}{%- assign _gp_o = _gp_o | append: "." | append: _gp_f -%}{%- endif -%}
 {%- assign mt_grouped = _gp_o -%}
 {%- endif -%}

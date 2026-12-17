@@ -27,7 +27,7 @@ class DetailLayoutsTest < Minitest::Test
       assert_equal "https://example.org/#publisher", j["hiringOrganization"]["@id"]
       assert_equal 50_000, j["baseSalary"]["value"]["minValue"]
       # The facts group digits with a narrow no-break space; the JSON-LD keeps plain numbers.
-      assert_includes html(s, "j.md"), "<dd>50&#8239;000–70&#8239;000 USD / year</dd>"
+      assert_includes html(s, "j.md"), "<dd>50&#8239;000–70&#8239;000 USD&nbsp;/&nbsp;year</dd>"
       e = main_node(s, "e.md")
       assert_equal %w[Place VirtualLocation], e["location"].map { |l| l["@type"] }
       assert_equal "https://schema.org/MixedEventAttendanceMode", e["eventAttendanceMode"]
@@ -143,6 +143,43 @@ class DetailLayoutsTest < Minitest::Test
       refute_includes relay, "evil.example"
       assert_match(%r{<nav class="mt-breadcrumb" aria-label="Breadcrumb"><ol>\s*<li><a href="/">.*<a href="/plugins/">Plugins</a>.*<span aria-current="page">Lantern</span>}m, lantern)
       assert_operator lantern.index("mt-breadcrumb"), :<, lantern.index("mt-detail-head")
+    end
+  end
+
+  # grouped.html over each value shape: [front matter value, include.all, expected mt_grouped].
+  NN = "&#8239;"
+  GROUPED = [
+    ["50000", false, "50#{NN}000"], ["50000.5", false, "50#{NN}000.5"], ['"50,000"', false, "50,000"], ['"+50000"', false, "+50000"],
+    ["-50000", false, "-50000"], ["0", false, "0"], ["100000000000000000000", false, "100#{([NN + "000"] * 6).join}"],
+    ["1.0e+20", false, "1.0e+20"], ["1e20", false, "1e20"], ['"1.2.3"', false, "1.2.3"], ['".5"', false, ".5"], ["~", false, ""],
+    ['"50000."', false, "50000."], ['" 60000 "', false, " 60000 "], ["9500", false, "9500"], ["9500", true, "9#{NN}500"],
+    ["950", true, "950"], ['"<b>"', false, "&lt;b&gt;"]
+  ].freeze
+
+  SALARIES = {
+    "range.md" => "{min: 9500, max: 12000, currency: EUR, unit: month}", "max.md" => "{max: 70000, currency: USD, unit: year}",
+    "min.md" => "{min: 50000, currency: USD}", "same.md" => "{min: 4000, max: 4000, currency: GBP, unit: Month}",
+    "bare.md" => "{min: 50000}", "text.md" => '"<b>Competitive</b>"',
+  }.freeze
+
+  def test_salary_grouping_and_bounds
+    Dir.mktmpdir do |d|
+      fm = "layout: null\npermalink: /g.html\ncases: [#{GROUPED.map(&:first).join(", ")}]\nall: [#{GROUPED.map { |c| c[1] }.join(", ")}]\n"
+      body = "{% for c in page.cases %}{% assign a = page.all[forloop.index0] %}[{% include modootoday/detail/grouped.html value=c all=a %}{{ mt_grouped }}]{% endfor %}"
+      jobs = SALARIES.to_h { |n, v| [n, "title: J\nlayout: job\ndate: 2026-10-01\nremote: South Korea\nsalary: #{v}\n"] }
+      src, s = build_site(d, jobs.merge("g.html" => [fm, body]))
+      assert_equal GROUPED.map { |c| "[#{c[2]}]" }.join, File.read("#{s}/g.html").strip
+      dd = ->(n) { html(s, n)[%r{<dt>Salary</dt><dd>(.*?)</dd>}, 1] }
+      assert_equal "9#{NN}500–12#{NN}000 EUR&nbsp;/&nbsp;month", dd["range.md"], "a range groups both ends alike"
+      assert_equal "Up to 70#{NN}000 USD&nbsp;/&nbsp;year", dd["max.md"]
+      assert_equal "From 50#{NN}000 USD", dd["min.md"]
+      assert_equal "4000 GBP&nbsp;/&nbsp;month", dd["same.md"]
+      assert_equal "From 50#{NN}000", dd["bare.md"], "no double space without a currency"
+      assert_equal "&lt;b&gt;Competitive&lt;/b&gt;", dd["text.md"]
+      assert_equal({ "@type" => "QuantitativeValue", "maxValue" => 70_000, "unitText" => "YEAR" }, main_node(s, "max.md")["baseSalary"]["value"])
+      out, = check(src, s)
+      refute_match(/max\.md.*salary must/, out)
+      assert_match(/bare\.md.*salary must/, out, "a map without a currency stays a checker error")
     end
   end
 end

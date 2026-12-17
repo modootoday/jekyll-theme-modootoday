@@ -115,6 +115,8 @@ layouts:
   location: "Lokasi"
   employment: "Jenis pekerjaan"
   salary: "Gaji"
+  salary_from: "Mulai [n]"
+  salary_up_to: "Hingga [n]"
   posted: "Diterbitkan"
   deadline: "Lamar sebelum"
   apply: "Lamar"
