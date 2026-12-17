@@ -19,11 +19,11 @@ adr:modootoday/20261104053146 sets each registry cap from the docs QA build: git
 
 - A cap holds for every supported build: github-pages and Jekyll 4, each with `css_layers` off and on, with `sass: {style: compressed}`. The cap formula is unchanged and takes the largest of the four sizes.
 - `test/theme/assets/sheet_caps_test.rb` builds a site with no pages from the theme twice (layers off, on) and fails when a registry file's gzip size passes its cap, printing the cap to use. `rake test` runs on both stacks in CI, so the two Sass compilers are covered without a second docs build; the two builds take a few seconds per stack.
-- Compressed CSS is the supported, measured configuration: the install guide's minimal configuration sets `sass: {style: compressed}`, and the install and performance guides say that the caps and page weights assume it. Expanded output is not measured.
+- Compressed CSS is the supported, measured configuration: the install guide's minimal configuration sets `sass: {style: compressed}`, and the install and performance guides say that the caps and page weights assume it. Expanded and compact output are not measured.
 - `modootoday.css: bundle` has no cap: it trades the per-sheet caps for one request, and its size is the sum of the components the site turns on. The performance guide says so.
 - The docs QA check of adr:modootoday/20261104053146 stays as it is: it measures what the docs site ships, warns near a cap and catches files without a row.
 - The test gzips with Ruby's zlib, which reads a few bytes above Node's for the same file, so it errs on the strict side.
 
 ## Consequences
 
-Seven caps rose by the formula to their worst build: `marketing/hero.css`, `chrome/footer.css`, `chrome/search.css`, `showcase/card.css`, `structure/timeline.css`, `presets/editorial.css` and `modootoday-pages.css`. A change that fits the docs build but not a Jekyll 4 or layered build now fails in the stack that builds it. A site that leaves `sass: style` at its default ships expanded CSS, larger than the caps; the starters set `style: compressed` in a later round, and until then they ship expanded CSS.
+Seven caps rose by the formula to their worst build: `marketing/hero.css`, `chrome/footer.css`, `chrome/search.css`, `showcase/card.css`, `structure/timeline.css`, `presets/editorial.css` and `modootoday-pages.css`. A change that fits the docs build but not a Jekyll 4 or layered build now fails in the stack that builds it. A site that leaves `sass: style` at its default ships larger CSS from a local build (expanded on Jekyll 4, compact on Jekyll 3); GitHub Pages builds, including the starters' demos built by actions/jekyll-build-pages, are compressed by the github-pages defaults.

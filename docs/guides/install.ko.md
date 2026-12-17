@@ -1,7 +1,7 @@
 ---
 lang: ko
 permalink: /ko/guides/install/
-source_rev: sha256:5bb62cf603a4
+source_rev: sha256:2c83e1e89a5d
 nav_order: 10
 title: 설치
 description: 기본 GitHub Pages 사이트나 Jekyll 4 사이트에 테마를 추가하고, 스타터 템플릿에서 출발하며, 테마의 검사기로 빌드 결과를 확인합니다.
@@ -75,7 +75,7 @@ defaults:
 >
 > 이 사이트를 내 컴퓨터에서 github-pages gem으로 빌드하려면 `repository: <owner>/<name>`(GitHub 저장소)도 추가하거나 환경 변수 `PAGES_REPO_NWO=<owner>/<name>`을 설정하세요. 둘 다 없고 GitHub `origin` 원격이 있는 복제본 밖에서 빌드하면 "No repo name found. Specify using PAGES_REPO_NWO environment variables, 'repository' in your configuration, or set up an 'origin' git remote pointing to your github.com repository." 오류로 멈춥니다. GitHub Pages에서는 이 값을 자동으로 정합니다.
 
-`sass:` 줄은 압축한 CSS를 씁니다. 테마의 크기 상한과 [성능](performance.ko.md)의 페이지 무게는 이 설정을 전제로 합니다. 이 줄이 없으면 Jekyll은 더 큰 펼친 CSS를 씁니다. 또 Jekyll 4 빌드에서 `@import`에 관한 Dart Sass 안내가 수천 줄 출력되지 않게 합니다.
+`sass:` 줄은 압축한 CSS를 씁니다. 테마의 크기 상한과 [성능](performance.ko.md)의 페이지 무게는 이 설정을 전제로 합니다. 이 줄이 없으면 Jekyll 4 빌드는 펼친 CSS를, 로컬의 Jekyll 3 빌드는 compact CSS를 써서 둘 다 더 큽니다. GitHub Pages는 스스로 압축합니다. 또 Jekyll 4 빌드에서 `@import`에 관한 Dart Sass 안내가 수천 줄 출력되지 않게 합니다.
 
 `upgrade.md`처럼 Markdown 파일을 가리키는 링크는 github.com에서 열리고, 빌드에서는 jekyll-relative-links 플러그인이 페이지 URL로 바꿉니다. GitHub Pages는 이 플러그인을 알아서 실행하지만 Jekyll 4는 실행하지 않으므로, Jekyll 4 탭의 Gemfile에 넣었습니다. 이 플러그인이 없으면 그런 링크가 HTML에 `.md`로 남아 어느 페이지에도 닿지 않고, `modootoday-check --links`가 이를 알려 줍니다.
 
