@@ -15,6 +15,7 @@ module Modootoday
           errs << "#{where}: filter must be an item field name or false" unless fm["filter"].nil? || fm["filter"] == false || fm["filter"].is_a?(String)
           items = items(errs, where, fm, ctx)
           return if items.nil?
+          Shape.utc_times(ctx.warns, where, fm.key?("items") ? Shape.front_matter(ctx.src, where) : @data_text, %w[date end])
           events = fm["layout"] == "events" || fm["preset"] == "events"
           Shape.list(errs, where, "items", items, any: %w[title name]) do |it, i|
             Shape.need_date(errs, where, "items[#{i}].date", it["date"], optional: !events)
@@ -23,12 +24,14 @@ module Modootoday
         end
 
         def items(errs, where, fm, ctx)
+          @data_text = nil
           return fm["items"] if fm.key?("items")
           return records(errs, where, fm, ctx) if fm["records"] && !fm["data"]
           return errs << "#{where}: set items: (a list), data: (a file in _data) or records: (a record set)" && nil unless fm["data"]
           f = Dir.glob("#{ctx.src}/_data/#{fm['data']}.{yml,yaml,json}").first
           return errs << "#{where}: data: #{fm['data']} has no file in _data" && nil unless f
-          d = YAML.safe_load(File.read(f), permitted_classes: [Date, Time])
+          @data_text = File.read(f)
+          d = YAML.safe_load(@data_text, permitted_classes: [Date, Time])
           d.is_a?(Hash) ? d["items"] : d
         end
 

@@ -27,8 +27,12 @@ class DetailJsonldTest < Minitest::Test
     "_posts/2026-10-01-by-ana.md" => "title: By Ana\nlayout: post\nauthor: {name: Ana, url: 'https://ana.example/', page: /about/}\n",
     "sched.md" => "title: Schedule\nlayout: events\nitems:\n  - {title: Opening, date: '2026-11-20 10:00 +0900', end: '2026-11-20 10:40 +0900', location: Hall A}\n" \
                   "  - {title: Day two, date: 2026-11-21, location: Online}\n",
+    "sched2.md" => "title: Bare\nlayout: events\nitems:\n  - {title: Flow, date: 2026-11-20 10:00:00, end: 2026-11-20 11:00:00}\n" \
+                   "  - title: Block\n    date: 2026-11-21 09:30:00 # doors\n",
+    "sched3.md" => "title: From data\nlayout: events\ndata: talks\n",
   }.freeze
-  FEED = { "feed.xml" => "---\nlayout: podcast-feed\ntitle: Example Radio\nhome: /episodes/\n---\n" }.freeze
+  FEED = { "feed.xml" => "---\nlayout: podcast-feed\ntitle: Example Radio\nhome: /episodes/\n---\n",
+           "_data/talks.yml" => "- title: Keynote\n  date: 2026-11-22 13:00:00\n  end: '2026-11-22 14:00:00'\n" }.freeze
 
   def self.built = @built ||= {}
 
@@ -109,5 +113,9 @@ class DetailJsonldTest < Minitest::Test
     assert_includes out, "free.md: SoftwareApplication: version 1.2 is a number to YAML"
     assert_includes out, "ask.md: SoftwareApplication: price \"Contact us\" is not a number"
     refute_match(/\bapp\.md: SoftwareApplication/, out)
+    # Directory items, in front matter (flow or block style) or in the _data file, get the same warning.
+    ["sched2.md: layout events: date: 2026-11-20 10:00:00", "sched2.md: layout events: end: 2026-11-20 11:00:00",
+     "sched2.md: layout events: date: 2026-11-21 09:30:00", "sched3.md: layout events: date: 2026-11-22 13:00:00"].each { |w| assert_includes out, w }
+    refute_match(/sched3\.md: layout events: end:|\bsched\.md: layout events: (date|end):/, out)
   end
 end
