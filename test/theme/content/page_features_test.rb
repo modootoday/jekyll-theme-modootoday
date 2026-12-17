@@ -13,7 +13,7 @@ class PageFeaturesTest < Minitest::Test
   TABS = "---\nlayout: doc\ntitle: Tabs\nsections: [{c: tabs, name: a, group: os}, {c: tabs, name: b}]\n---\n" \
          "## A\n\n### macOS\n\n```sh\nbrew x\n```\n\n### Linux\n\n```sh\napt x\n```\n\n" \
          "## B\n\n### macOS\n\n```sh\nbrew y\n```\n\n### Linux\n\n```sh\napt y\n```\n"
-  ZOOM = "# Zoom\n\n![A photo](/a.png)\n\n*The caption*\n\n![Alone](/b.webp)\n\n![A diagram](/c.svg)\n\nText with ![inline](/d.png) in it.\n\n![](/e.png)\n"
+  ZOOM = "# Zoom\n\n![A photo](/a.png)\n\n*The caption*\n\n![Alone](/b.webp)\n\n![A diagram](/c.svg)\n\nText with ![inline](/d.png) in it.\n\n![](/e.png)\n\n![&nbsp;](/f.png)\n\n![\u00a0](/g.png)\n\n![&#xa0;](/h.png)\n\n![&#xA0;](/i.png)\n\n![&#x00a0;](/j.png)\n"
   PAGES = { "tabs.md" => TABS, "zoom.md" => "---\nlayout: doc\ntitle: Zoom\n---\n#{ZOOM}",
             "zoom-on.md" => "---\nlayout: doc\ntitle: Zoom on\nzoom: true\n---\n#{ZOOM}", "zoom-off.md" => "---\nlayout: doc\ntitle: Zoom off\nzoom: false\nreading_progress: false\n---\n#{ZOOM}",
             "long.md" => "---\nlayout: doc\ntitle: Long\nsections: [one, two]\n---\n# Long\n\n## One\n\nText.\n\n## Two\n\nMore.\n" }.freeze
@@ -77,6 +77,8 @@ class PageFeaturesTest < Minitest::Test
     assert_includes html, '<img src="/c.svg" alt="A diagram" />'
     assert_includes html, 'Text with <img src="/d.png" alt="inline" /> in it.'
     assert_includes html, '<p><img src="/e.png" alt="" /></p>', "an image without alt text is decorative, not a control"
+    refute_match(/<button[^>]*aria-label="[\s\u00a0]*(&nbsp;)?[\s\u00a0]*,/, html, "a blank alt (&nbsp; or NBSP) is decorative too")
+    assert_equal 2, html.scan(/class="mt-zoom-pop"/).size
     assert_empty zooms(self.class.build("modootoday: {zoom: true}\n")["zoom-off"]), "front matter zoom: false wins"
   end
 

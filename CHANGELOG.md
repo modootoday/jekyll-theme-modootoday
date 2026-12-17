@@ -6,7 +6,7 @@ The content rules have their own version header (`md-components v1`) in [RULES.m
 
 ## [Unreleased]
 
-Visual: studio, editorial and terminal starters: filter chips, tags, badges and the brand mark take the preset's corners. studio and editorial marketing and detail pages: the primary action is a text link; product and stage: those actions and form submits are brand-filled; editorial h1 and h2 slightly larger. marketing layouts: the page title is smaller (h1 size) and takes the preset's weight and tracking. wide pages (company home and similar): intro paragraphs wrap at the measure. pricing pages and sections: only the recommended plan's button is filled, and that plan is ringed. the docs blog demo and the blog starter's index show a Subscribe (Atom) link under the list. the conference schedule's cards read "10:00–10:40 · Hall A, Seoul"; the help-center ar footer copyright keeps its order.
+Visual: studio, editorial and terminal starters: filter chips, tags, badges and the brand mark take the preset's corners. studio and editorial marketing and detail pages: the primary action is a text link; product and stage: those actions and form submits are brand-filled; editorial h1 and h2 slightly larger. marketing layouts: the page title is smaller (h1 size) and takes the preset's weight and tracking. wide pages (company home and similar): intro paragraphs wrap at the measure. pricing pages and sections: only the recommended plan's button is filled, and that plan is ringed. the docs blog demo and the blog starter's index show a Subscribe (Atom) link under the list. the conference schedule's cards read "10:00–10:40 · Hall A, Seoul"; the help-center ar footer copyright keeps its order. the components page's Figure section gains a photo that opens larger when selected.
 
 ### Added
 
@@ -25,12 +25,16 @@ Visual: studio, editorial and terminal starters: filter chips, tags, badges and 
 - News front page sections leave out stories already shown above them, and a section with none left is skipped. (adr:modootoday/20261217012937)
 - A post category shows its label in the page's language from `_data/categories.yml` (`guides: {ko: 가이드}`) in card kickers, the post footer and the category archive; links keep the category name. (adr:modootoday/20261217024610)
 - Front matter `translation_of: true` prints a translated note under a page's title that links its original in the default language (the page with the same `ref:`, else the same address without the language prefix); the text is `translation.note` in every catalog. (adr:modootoday/20261217024902)
+- Tab groups with the same group: key switch together on a page; modootoday.tabs_sync also pairs groups with the same tab names (page) and remembers the reader's choice on later pages (true). (adr:modootoday/20261217045130)
+- Opt-in image zoom (modootoday.zoom or zoom: in front matter) opens a photo alone in its paragraph or figure larger in a popover, with no script. (adr:modootoday/20261217045530)
+- Opt-in reading progress bar (modootoday.reading_progress) along the top of the window, drawn by CSS alone and hidden from screen readers. (adr:modootoday/20261217050041)
 
 ### Changed
 
 - The RubyGems page links the documentation site
 - RULES.md renders its component tables and the checker list on the docs site, not as raw pipes.
 - The gem description names the five presets and the thirteen starter sites with live demos
+- Opt-in content_visibility lets browsers skip drawing off-screen sections of long doc pages, archives and changelogs until the reader scrolls near them. (adr:modootoday/20261217050330)
 
 ### Fixed
 

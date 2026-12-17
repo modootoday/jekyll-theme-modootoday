@@ -23,7 +23,8 @@ module Modootoday
         text.scan(/`kbd:([^`]*)`/) do |(v)|
           errs << "#{r}: `kbd:#{v}` must be keys joined by '+' without spaces (e.g. `kbd:Ctrl+K`)" unless v =~ /\A[^\s+]+(\+[^\s+]+)*\z/
         end
-        errs << "#{r}: image without alt text (![](...)); write ![description](...)" if text.gsub(/`[^`\n]*`/, "") =~ /!\[\s*\]\(/
+        blank_alt = text.gsub(/`[^`\n]*`/, "") =~ /!\[(?:\s|\u00a0|&nbsp;|&#0*160;|&#x0*a0;)*\]\(/i
+        errs << "#{r}: image without alt text (![](...)); write ![description](...)" if blank_alt
       end
     end
   end

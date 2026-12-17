@@ -105,8 +105,9 @@ Titles/labels: modootoday/i18n.html (site _data/i18n, theme catalog, English).
     {%- assign _src = _im | split: 'src="' | last | split: '"' | first | split: "?" | first | split: "#" | first | downcase -%}
     {%- assign _ext = _src | slice: -4, 4 -%}
     {%- assign _zalt = "" -%}{%- if _im contains ' alt="' -%}{%- assign _zalt = _im | split: ' alt="' | last | split: '"' | first | strip -%}{%- endif -%}
+    {%- assign _zblank = _zalt | downcase | replace: "&nbsp;", "" | replace: "&#160;", "" | replace: "&#xa0;", "" | replace: "&#x00a0;", "" | replace: " ", "" | strip -%}
     {%- comment -%}An image with empty or no alt text is decorative: no control (WCAG 4.1.2).{%- endcomment -%}
-    {%- assign _z = false -%}{%- if _zm and _gts == 1 and _ext != ".svg" and _zalt != "" -%}{%- assign _z = true -%}{% include modootoday/markdown/figures/zoom.html im=_im alt=_zalt %}{%- endif -%}
+    {%- assign _z = false -%}{%- if _zm and _gts == 1 and _ext != ".svg" and _zblank != "" -%}{%- assign _z = true -%}{% include modootoday/markdown/figures/zoom.html im=_im alt=_zalt %}{%- endif -%}
     {%- if _cap != "" -%}{%- assign _rest = _a2 | remove_first: "<p><em>" | remove_first: _cap | remove_first: "</em></p>" -%}
 {%- if _ext == ".svg" -%}{%- assign _alt = _cap | strip_html | strip | replace: '"', "&quot;" -%}
 {%- if _alt != "" -%}{%- assign _alt = mt_t_region_named | replace: "[label]", mt_t_diagram_label | replace: "[name]", _alt -%}{%- endif -%}
