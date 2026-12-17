@@ -1,7 +1,7 @@
 ---
 lang: ko
 permalink: /ko/components/
-source_rev: sha256:b48561f1511d
+source_rev: sha256:b4d794f8d59c
 nav_order: 0
 layout: examples
 title: 컴포넌트
@@ -538,7 +538,7 @@ tags: [release]
 
 ## 이전·다음
 
-`status:available` 내비게이션에 있는 페이지에는 내비게이션 순서대로 이전·다음 링크가 붙습니다. 숨기려면 front matter에 `pagination: false`를 쓰세요. 이 페이지 아래쪽이 그 결과입니다.
+`status:available` 내비게이션에 있는 페이지에는 내비게이션 순서대로 이전·다음 링크가 붙습니다. 숨기려면 front matter에 `pagination: false`를 쓰세요. 30rem보다 좁은 화면에서는 두 링크가 위아래로 쌓여, 긴 제목이 좁은 반쪽 칸에서 쪼개지지 않습니다. 이 페이지 아래쪽이 그 결과입니다.
 
 ```yaml
 ---

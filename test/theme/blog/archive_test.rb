@@ -26,6 +26,7 @@ class ArchiveTest < Minitest::Test
       File.write(File.join(src, "ko/tags.md"), "---\ntitle: 태그\nlayout: archive\n---\n# 태그\n")
       File.write(File.join(src, "ko/categories.md"), "---\ntitle: 분류\nlayout: archive\narchive: categories\n---\n# 분류\n")
       File.write(File.join(src, "ko/blog.md"), "---\ntitle: 블로그\nlayout: blog\n---\n# 블로그\n")
+      File.write(File.join(src, "ko/mix.md"), "---\ntitle: 모두\nlayout: blog\nposts_lang: all\n---\n# 모두\n")
       File.write(File.join(src, "_data/categories.yml"), "guides: {en: Guides, ko: 가이드}\n")
       File.write(File.join(src, "inc.md"), "---\ntitle: Inc\n---\n# Inc\n\n{% include modootoday/archive.html by=\"categories\" %}\n")
       File.write(File.join(src, "_posts/2026-10-01-a.md"), "---\ntitle: A & B\ncategories: [guides]\ntags: [news, Big Data]\n---\n# A\n")
@@ -76,6 +77,13 @@ class ArchiveTest < Minitest::Test
     assert_includes ko, '<h2 id="categories-guides">가이드</h2>'
     assert_includes read("ko/blog/index.html"), '<span class="mt-card-post-kicker">가이드</span>'
     assert_includes read("guides/2026/10/06/k/index.html"), '#categories-guides">가이드</a>'
+  end
+
+  # A card for a post in another language tags its title, so line breaking follows that language.
+  def test_card_of_another_language_tags_its_title
+    mix = read("ko/mix/index.html")
+    assert_match %r{class="mt-card-post-title" data-part="title" lang="en"><a href="/guides/2026/10/01/a/">}, mix
+    assert_match %r{class="mt-card-post-title" data-part="title"><a href="/guides/2026/10/06/k/">}, mix
   end
 
   def test_post_footer_links

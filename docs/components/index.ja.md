@@ -1,7 +1,7 @@
 ---
 lang: ja
 permalink: /ja/components/
-source_rev: sha256:b48561f1511d
+source_rev: sha256:b4d794f8d59c
 nav_order: 0
 layout: examples
 title: コンポーネント
@@ -538,7 +538,7 @@ tags: [release]
 
 ## 前後のページ
 
-`status:available` ナビゲーションにあるページには、ナビゲーションの順に前後のページへのリンクが付きます。隠すには front matter に `pagination: false` と書きます。このページの下部がその表示結果です。
+`status:available` ナビゲーションにあるページには、ナビゲーションの順に前後のページへのリンクが付きます。隠すには front matter に `pagination: false` と書きます。30rem より狭い画面では2つのリンクを縦に重ね、長いタイトルが狭い半分の幅で途中から折り返さないようにします。このページの下部がその表示結果です。
 
 ```yaml
 ---

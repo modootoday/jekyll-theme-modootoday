@@ -532,7 +532,7 @@ tags: [release]
 
 ## Previous and next
 
-`status:available` Pages listed in the nav get previous and next links in nav order. Set `pagination: false` in front matter to hide them. The result is at the bottom of this page.
+`status:available` Pages listed in the nav get previous and next links in nav order. Set `pagination: false` in front matter to hide them. Below 30rem the two links stack, so a long title is not split into a narrow half column. The result is at the bottom of this page.
 
 ```yaml
 ---

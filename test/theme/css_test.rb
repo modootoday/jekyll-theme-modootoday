@@ -68,6 +68,13 @@ class CssTest < Minitest::Test
     assert_match(/max-width:\s*29\.99rem\)\s*\{\s*\.mt-hero \.mt-actions\s*\{\s*flex-direction:\s*column;\s*align-items:\s*flex-start/, hero)
   end
 
+  # Prev/next links stack on a phone column, and Chinese paragraphs avoid a one-character last line.
+  def test_narrow_pagination_stacks_and_chinese_text_wraps_pretty
+    core, _, sheets = self.class.build("all")
+    assert_match(/max-width:\s*29\.99rem\)\s*\{\s*\.mt-pagination\s*\{\s*grid-template-columns:\s*minmax\(0,\s*1fr\)/, sheets.fetch("chrome/doc-nav.css"))
+    assert_match(/:is\(p,\s*li\):lang\(zh\)\s*\{\s*text-wrap:\s*pretty/, core)
+  end
+
   # Hooks (registry/_hooks.scss) are read with their default as the var() fallback and never declared by the theme.
   def test_hooks_are_fallbacks_only
     hooks = File.read(File.join(ROOT, "_sass/modootoday/registry/_hooks.scss")).scan(/^  "([\w-]+)": ([^\n]+?),?$/)
