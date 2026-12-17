@@ -42,7 +42,7 @@ module Modootoday
       # demo or a site whose defaults noindex every page wants no sitemap.
       def no_sitemap(ctx)
         cfg = ctx.site_cfg
-        return if cfg["url"].to_s.empty? || cfg.dig("modootoday", "showcase", "enabled") == true || all_noindex?(cfg)
+        return if cfg["url"].to_s.empty? || Config::Showcase.enabled?(ctx) || all_noindex?(cfg)
         return if (Array(cfg["plugins"]) + Array(cfg["gems"])).include?("jekyll-sitemap")
         return if Dir.glob("#{ctx.src}/sitemap*.xml").any? || (ctx.site && Dir.glob(File.join(ctx.site, "sitemap*.xml")).any?)
 

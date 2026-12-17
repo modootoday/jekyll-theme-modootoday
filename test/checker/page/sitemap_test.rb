@@ -18,6 +18,12 @@ class SitemapCheckTest < CheckerCase
   def test_site_without_url_is_not_judged = refute_includes(site("title: Draft\n"), MSG)
 
   def test_showcase_demo_is_not_judged = refute_includes(site("url: https://example.org\nmodootoday: {showcase: {enabled: true}}\n"), MSG)
+
+  # A showcase: that is not a map is the config check's error; this check must not crash on it.
+  def test_showcase_that_is_not_a_map_still_judges
+    assert_includes site("url: https://example.org\nmodootoday: {showcase: true}\n"), MSG
+    refute_includes site("url: https://example.org\n", "_config.demo.yml" => "modootoday: {showcase: {enabled: true}}\n"), MSG
+  end
   def test_noindex_defaults_for_every_path_are_not_judged
     refute_includes site("url: https://example.org\ndefaults: [{scope: {path: ''}, values: {noindex: true}}]\n"), MSG
     refute_includes site("url: https://example.org\ndefaults: [{scope: {path: ''}, values: {robots: {index: false}}}]\n"), MSG
