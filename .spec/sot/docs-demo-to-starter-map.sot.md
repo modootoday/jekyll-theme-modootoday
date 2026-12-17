@@ -144,7 +144,7 @@ Starters per layout. "+" lists further starters that also show it.
 | detail | docs (records) + marketplace |
 | project | portfolio + company |
 | case-study | saas + portfolio, company |
-| episode | podcast |
+| episode, podcast-feed | podcast (the feed page lands with the WP6 starter update) |
 | feature | saas + company |
 | pricing | landing + saas, conference |
 | download | landing + oss |

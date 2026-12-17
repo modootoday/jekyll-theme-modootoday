@@ -3,5 +3,7 @@
   "accessibility": 100,
   "best-practices": 100,
   "seo": 100,
-  "performance": { "desktop": 90, "mobile": 80 }
+  "performance": { "desktop": 90, "mobile": 80 },
+  "_noindex": "Pages noindex on purpose (the error layout): their SEO score is not budgeted, since Lighthouse's is-crawlable audit fails any noindex page.",
+  "noindex": ["404.html"]
 }
