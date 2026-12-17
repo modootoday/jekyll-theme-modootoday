@@ -29,7 +29,7 @@ The theme sends a page only the CSS and JavaScript it uses, and gives every them
 | Your `site_css` sheets and `preload` hints | every page, plus the pages whose front matter lists more |
 | Your `scripts` modules (with their sheet and the theme helpers they import) | pages whose hero or a section names one with `script:` |
 
-`data/table-stack.js` stacks `c: params` tables, tables with the `mt-table--stack` or `mt-table--dl` class, and, below 40rem, any table that does not fit.
+`data/table-stack.js` stacks `c: params` tables, tables with the `mt-table--stack` or `mt-table--dl` class, and, below 40rem, every table of three or more columns and a two-column table that would scroll.
 
 `chrome/footer` loads when `_data/nav/footer.yml` (or the page language's `footer-<lang>.yml`) has columns.
 
