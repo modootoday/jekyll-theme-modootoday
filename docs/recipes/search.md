@@ -5,7 +5,7 @@ description: Turn on the header search, choose what the index holds and how quer
 ---
 # Search
 
-The header search reads one `search.json` file that Liquid builds, so it works on classic GitHub Pages with no plugin and no outside service. The search script and the file load the first time a reader focuses the search box or presses `/` or Ctrl+K, so a visit that never searches loads neither.
+The header search reads one `search.json` file that Liquid builds, so it works on classic GitHub Pages with no plugin and no outside service. The search script and the file load the first time a reader focuses the search box or presses `/` or Ctrl+K, so a visit that never searches loads neither. The shortcut works anywhere except while typing in a field; from 48rem, with a mouse or trackpad, the empty box shows a `/` hint that hides once it has focus or text.
 
 ## Turn it on
 

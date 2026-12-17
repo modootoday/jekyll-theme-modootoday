@@ -27,15 +27,24 @@
   // Below 48rem a 2.5rem icon field; while it has focus it covers the header row, and the results hang from it.
   @media (max-width: 47.99rem) {
     .mt-search:not(:focus-within) input { padding: 0; cursor: pointer; }
-    .mt-search:not(:focus-within) > .mt-icon { inset-inline-start: 50%; translate: -50% -50%; }
+    // Physical left: translate is physical too, so a logical start would push the icon out of the box in RTL.
+    .mt-search:not(:focus-within) > .mt-icon { inset-inline: auto; left: 50%; translate: -50% -50%; }
     .mt-search:not(:focus-within) ::placeholder { color: transparent; }
     .mt-search:focus-within { position: absolute; z-index: 1; inset-inline: calc(var(--mt-gutter) + var(--mt-safe-left)); top: calc(var(--mt-safe-top) + (#{mt(header-height)} - 2.5rem) / 2); }
     .mt-search:focus-within input { width: 100%; }
     .mt-search-results { inset-inline: 0; width: auto; max-width: none; }
   }
   @media (min-width: 48rem) { .mt-search input { height: 2rem; width: 15rem; } }
-  // From 64rem the nav shares the row: let search shrink so it never overlaps the nav (WCAG 2.2 target-size).
-  @media (min-width: 64rem) { .mt-search { flex: 0 1 15rem; min-width: 5rem; } .mt-search input { width: 100%; } }
+  // The "/" shortcut hint (chrome/search-keys.js): only for a pointer that implies a keyboard, while the box is empty and unfocused.
+  .mt-search-kbd { display: none; position: absolute; inset-inline-end: .5rem; top: 50%; translate: 0 -50%; padding: 0 .375rem; border: 1px solid mt(border);
+    border-radius: var(--mt-p-radius-sm); font: .75rem/1.125rem mt(font-mono); color: mt(muted-foreground); pointer-events: none; }
+  @media (min-width: 48rem) and (pointer: fine) {
+    .mt-search:not(:focus-within) input:placeholder-shown + .mt-search-kbd { display: block; }
+    .mt-search input { padding-inline-end: 2rem; }
+  }
+  // From 64rem the nav shares the row: let search shrink so it never overlaps the nav (WCAG 2.2 target-size), and before
+  // the site title does, so the title keeps one line.
+  @media (min-width: 64rem) { .mt-search { flex: 0 8 15rem; min-width: 5rem; } .mt-search input { width: 100%; } }
   // Coarse pointers and forced colors (here, not in core _access, because this sheet loads after core).
   @media (pointer: coarse) { .mt-search input { height: 2.75rem; min-width: 2.75rem; font-size: 1rem; } }
   @media (forced-colors: active) { .mt-search input { border-color: ButtonText; } }
