@@ -23,22 +23,22 @@ modootoday:
   nav: main
 ```
 
-A description that starts with **1.7** marks a key, or the newest form of an older one (such as `edit_url: auto`), that is new in that release; a site pinned to an older gem does not have it yet. The keys marked **1.7** are `heading_anchors`, `og_image`, `feed`, `pwa`, `edit_url`, `feedback`, `build_link`, `banner` and `print`. [Migrate and upgrade](upgrade.md#upgrading) lists what each release added.
+A description that starts with a release number in bold marks a key, or the newest form of an older one (such as `edit_url: auto`), that is new in the release that added it; a site pinned to an older gem does not have it yet. The keys marked **1.7** are `heading_anchors`, `og_image`, `feed`, `pwa`, `edit_url`, `feedback`, `build_link`, `banner` and `print`; the keys marked **1.11** are `color`, `view_transitions`, `embed_consent` and `preset`. [Migrate and upgrade](upgrade.md#upgrading) lists what each release added.
 
 | Key | Default | What it does |
 |---|---|---|
 | `badges` | `true` | Shows status code spans as badges. `false` keeps them as code. |
 | `code_theme` | `theme` | Code block colors: the theme's (`theme`) or GitHub's (`github`). See [Code colors](customize.md#code-colors). |
-| `color` | none | Three color inputs: `accent` (a `#hex` color), `neutral` (`neutral`, `warm` or `cool`) and `contrast` (`standard` or `more`). See [Brand tokens](../recipes/brand-tokens.md#three-color-inputs). |
+| `color` | none | **1.11** Three color inputs: `accent` (a `#hex` color), `neutral` (`neutral`, `warm` or `cool`) and `contrast` (`standard` or `more`). See [Brand tokens](../recipes/brand-tokens.md#three-color-inputs). |
 | `color_scheme` | `auto` | Light or dark mode. `auto` follows the device; `auto-dark` and `auto-light` pick a start; `light` and `dark` fix one. |
 | `components` | all | Limits which component CSS and JS the site ships. |
 | `css_layers` | `false` | Wraps the theme CSS in `@layer mt.*`. |
 | `nav` | `main` | The menu file in `_data/nav/`. An entry with `items:` becomes a group. |
 | `sidebar` | `auto` | Side menu on `doc` pages: `auto` when the menu has groups, `true` always, `false` never. |
 | `page_actions` | `true` | A menu to copy the page or view it as Markdown. `false` turns it off. |
-| `view_transitions` | `true` | Crossfades between pages of the site in browsers that support it, keeping the header and the sidebar in place. Readers who ask for less motion get none. `false` turns it off. |
-| `embed_consent` | `false` | `true` shows each embed as a link that names the other site. The frame, and anything that site sets, loads only when the reader selects it; without JavaScript the link opens the source. |
-| `preset` | none | One of five looks. `stage`: starts dark (unless `color_scheme` is set), with heavy uppercase headings and a brand-colored primary button. `studio`: square corners, larger and lighter headings, a narrower text column and a text-link primary button. `editorial`: serif headings for Latin scripts, a paper background and an underlined primary link. `product`: rounder corners, heavier headings and a brand-colored primary button. `terminal`: monospace headings and a faint gray page. It is one extra stylesheet; the site's own `tokens` and sheets still win. |
+| `view_transitions` | `true` | **1.11** Crossfades between pages of the site in browsers that support it, keeping the header and the sidebar in place. Readers who ask for less motion get none. `false` turns it off. |
+| `embed_consent` | `false` | **1.11** `true` shows each embed as a link that names the other site. The frame, and anything that site sets, loads only when the reader selects it; without JavaScript the link opens the source. |
+| `preset` | none | **1.11** One of five looks, each one extra stylesheet; your `tokens` and stylesheets still win. [Presets](customize.md#presets) compares them and links the starter demos that use each. `studio`: square corners, larger and lighter headings, a narrower text column, a text-link primary action. `editorial`: serif headings for Latin scripts, a paper background, an underlined primary link. `product`: rounder corners, heavier and tighter headings a step larger, a brand-filled primary button. `terminal`: monospace headings for Latin scripts, small corners, a wider text column, gray surfaces. `stage`: starts dark unless `color_scheme` is set, heavy uppercase headings, a brand-filled primary button. Not the same as the `preset:` front matter of a `layout: directory` page, which picks a directory kind. It is one extra stylesheet; the site's own `tokens` and sheets still win. |
 | `tokens` | theme values | Changes theme colors and other design tokens. On a strict CSP site, use the [token bridge](customize.md#token-bridge). |
 | `tokens_dark` | theme values | The same for dark mode only. |
 | `site_css` | none | Your own stylesheets, such as `[/assets/css/site.css]`, loaded after the theme's. See [Brand tokens](../recipes/brand-tokens.md). |
@@ -79,7 +79,7 @@ A description that starts with **1.7** marks a key, or the newest form of an old
 | `authors` | `true` | `false` hides the bylines on posts and post cards; author data stays in `_data/authors.yml`. |
 | `news` | none | News settings, such as `sections:` for the front page. See [Blog and news](../layouts/blog-news/index.md#settings). |
 | `css` | `split` | `split` loads only the CSS a page uses; `bundle` loads one sheet with everything. |
-| `banner` | none | **1.7** `{text: "…", url: /path/, link: "Read more"}` shows an announcement bar on every page. Without `text`, `release: latest` announces the repository's latest release ("1.7.0 is out." and a What's new link, a leading `v` of the tag dropped) from `site.github` at build time, or outside GitHub Pages from a `github:` map with `latest_release` (example under Head and SEO), and `release: {version, url}` does the same from the values given. A map kept in a second config file is passed to the checker too (`modootoday-check --config=_config.yml,<file>`). |
+| `banner` | none | **1.7** `{text: "…", url: /path/, link: "Read more"}` shows an announcement bar on every page. Without `text`, `release: latest` announces the repository's latest release ("X.Y.Z is out." with its version, and a What's new link, a leading `v` of the tag dropped) from `site.github` at build time, or outside GitHub Pages from a `github:` map with `latest_release` (example under Head and SEO), and `release: {version, url}` does the same from the values given. A map kept in a second config file is passed to the checker too (`modootoday-check --config=_config.yml,<file>`). |
 | `back_to_top` | `false` | `true` adds a Back to top link at the end of every page. |
 | `print` | `false` | **1.7** `true` adds a print stylesheet, loaded only for printing: it leaves out the header, menus, banner, update notice, install section and page footer links, prints black on white, prints every tab panel, adds each link's address after it, and keeps figures, code and tables on one page. A `details`, accordion or FAQ item prints only its summary unless a reader opens it first. |
 | `loading` | `false` | `true` loads the spinner and skeleton styles on every page, for your own scripts. |

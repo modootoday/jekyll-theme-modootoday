@@ -29,22 +29,22 @@ modootoday:
   nav: main
 ```
 
-説明が **1.7** で始まる行は、リリース 1.7 で追加されたキー、または既存のキーの新しい形(`edit_url: auto` など)です。古い gem に固定したサイトにはまだありません。**1.7** の印が付いたキーは `heading_anchors`、`og_image`、`feed`、`pwa`、`edit_url`、`feedback`、`build_link`、`banner`、`print` です。リリースごとの追加内容は[移行とアップグレード](upgrade.ja.md#アップグレード)にあります。
+説明が太字のリリース番号で始まる行は、その番号のリリースで追加されたキー、または既存のキーの新しい形(`edit_url: auto` など)です。古い gem に固定したサイトにはまだありません。**1.7** の印が付いたキーは `heading_anchors`、`og_image`、`feed`、`pwa`、`edit_url`、`feedback`、`build_link`、`banner`、`print`、**1.11** の印が付いたキーは `color`、`view_transitions`、`embed_consent`、`preset` です。リリースごとの追加内容は[移行とアップグレード](upgrade.ja.md#アップグレード)にあります。
 
 | キー | 既定値 | 役割 |
 |---|---|---|
 | `badges` | `true` | ステータスのコードスパンをバッジで表示する。`false` ならコードのまま。 |
 | `code_theme` | `theme` | コードブロックの色。テーマの色(`theme`)か GitHub の色(`github`)を選ぶ。[コードの色](customize.ja.md#コードの色)を参照。 |
-| `color` | なし | 三つの色の入力。`accent`(`#hex` の色)、`neutral`(`neutral`、`warm`、`cool`)、`contrast`(`standard`、`more`)。[ブランドトークン](../recipes/brand-tokens.ja.md#三つの色の入力)を参照。 |
+| `color` | なし | **1.11** 三つの色の入力。`accent`(`#hex` の色)、`neutral`(`neutral`、`warm`、`cool`)、`contrast`(`standard`、`more`)。[ブランドトークン](../recipes/brand-tokens.ja.md#三つの色の入力)を参照。 |
 | `color_scheme` | `auto` | ライト・ダークの表示。`auto` は端末に合わせ、`auto-dark`・`auto-light` は開始時の表示を、`light`・`dark` は固定の表示を決める。 |
 | `components` | すべて | サイトが配信するコンポーネントの CSS と JS を絞る。 |
 | `css_layers` | `false` | テーマの CSS を `@layer mt.*` で包む。 |
 | `nav` | `main` | メニューを作る `_data/nav/` のファイル。`items:` がある項目はグループになる。 |
 | `sidebar` | `auto` | `doc` ページのサイドメニュー。`auto` はメニューにグループがあるとき、`true` は常に表示、`false` は表示しない。 |
 | `page_actions` | `true` | ページのコピーや Markdown 表示ができるメニュー。`false` で消える。 |
-| `view_transitions` | `true` | 対応するブラウザーでサイト内のページを移るとき画面をなめらかに切り替え、ヘッダーとサイドバーはそのまま残す。動きを減らす設定の読者には使わない。`false` で無効にする。 |
-| `embed_consent` | `false` | `true` にすると、各埋め込みが相手のサイト名を示すリンクとして表示される。フレームとそのサイトが残すものは、読者が選択したときだけ読み込む。JavaScript がなければリンクが元の URL を開く。 |
-| `preset` | なし | 五つの見た目から一つを選ぶ。`stage`: `color_scheme` を設定していなければダークモードで始まり、見出しが太い大文字になり、主ボタンがブランド色で塗られる。`studio`: 角が四角くなり、見出しが大きく細くなり、本文の幅が狭まり、主ボタンが下線付きのリンクになる。`editorial`: ラテン文字の見出しがセリフ体になり、紙色の背景で主ボタンが下線付きのリンクになる。`product`: 角がより丸くなり、見出しが太くなり、主ボタンがブランド色で塗られる。`terminal`: 見出しが等幅フォントになり、ページが淡いグレーになる。スタイルシートが一つ増えるだけで、サイトの `tokens` と独自のシートが引き続き優先される。 |
+| `view_transitions` | `true` | **1.11** 対応するブラウザーでサイト内のページを移るとき画面をなめらかに切り替え、ヘッダーとサイドバーはそのまま残す。動きを減らす設定の読者には使わない。`false` で無効にする。 |
+| `embed_consent` | `false` | **1.11** `true` にすると、各埋め込みが相手のサイト名を示すリンクとして表示される。フレームとそのサイトが残すものは、読者が選択したときだけ読み込む。JavaScript がなければリンクが元の URL を開く。 |
+| `preset` | なし | **1.11** 5つの見た目から1つを選ぶ。どれもスタイルシートが1つ増えるだけで、サイトの `tokens` と独自のシートが引き続き優先される。[プリセット](customize.ja.md#プリセット)で比べられ、それぞれを使うスターターのデモも見られる。`studio`: 四角い角、大きく細い見出し、狭い本文の幅、テキストリンクの主な操作。`editorial`: ラテン文字のセリフ体の見出し、紙色の背景、下線付きの主なリンク。`product`: より丸い角、一段大きく太く詰まった見出し、ブランド色で塗った主ボタン。`terminal`: ラテン文字の等幅の見出し、小さな角、広い本文の幅、グレーの面。`stage`: `color_scheme` を設定していなければダークモードで始まる、太い大文字の見出し、ブランド色で塗った主ボタン。`layout: directory` のページの front matter の `preset:` とは別物で、そちらはディレクトリの種類を選ぶ。 |
 | `tokens` | テーマの値 | テーマの色などのデザイントークンを変える。厳格な CSP のサイトでは[トークンブリッジ](customize.ja.md#トークンブリッジ)を使う。 |
 | `tokens_dark` | テーマの値 | 同じことをダークモードだけで行う。 |
 | `site_css` | なし | `[/assets/css/site.css]` のような独自のスタイルシートを、テーマのシートの後に読み込む。[ブランドトークン](../recipes/brand-tokens.ja.md)を参照。 |
@@ -85,7 +85,7 @@ modootoday:
 | `authors` | `true` | `false` で記事と記事カードの署名を隠す。著者のデータは `_data/authors.yml` に残す。 |
 | `news` | なし | トップページの `sections:` などのニュース設定。[ブログとニュース](../layouts/blog-news/index.ja.md#設定)を参照。 |
 | `css` | `split` | `split` はページが使う CSS だけを、`bundle` はすべてを含むシート 1 つを読み込む。 |
-| `banner` | なし | **1.7** `{text: "…", url: /path/, link: "詳しく"}` で、すべてのページにお知らせバーを表示する。`text` がないとき、`release: latest` はビルド時に `site.github` からリポジトリーの最新リリースを知らせ(「1.7.0 を公開しました。」と「新機能」リンク。タグの先頭の `v` は除く)、GitHub Pages の外では `latest_release` がある `github:` マップから読む(例は head と SEO にある)。`release: {version, url}` は指定した値で同じバーを作る。マップを別の設定ファイルに置いたときは、チェッカーにも一緒に渡す(`modootoday-check --config=_config.yml,<ファイル>`)。 |
+| `banner` | なし | **1.7** `{text: "…", url: /path/, link: "詳しく"}` で、すべてのページにお知らせバーを表示する。`text` がないとき、`release: latest` はビルド時に `site.github` からリポジトリーの最新リリースを知らせ(バージョンを入れた「X.Y.Z を公開しました。」と「新機能」リンク。タグの先頭の `v` は除く)、GitHub Pages の外では `latest_release` がある `github:` マップから読む(例は head と SEO にある)。`release: {version, url}` は指定した値で同じバーを作る。マップを別の設定ファイルに置いたときは、チェッカーにも一緒に渡す(`modootoday-check --config=_config.yml,<ファイル>`)。 |
 | `print` | `false` | **1.7** `true` で、印刷のときだけ読み込む印刷用スタイルシートを加える。ヘッダー、メニュー、バナー、更新のお知らせ、インストールのセクション、ページ下のリンクを除き、白地に黒で印刷し、タブのパネルをすべて印刷し、リンクの後にアドレスを付け、図・コード・表をページの境目で分けない。`details`、アコーディオン、FAQ の項目は、読者が先に開かなければ要約だけを印刷する。 |
 | `back_to_top` | `false` | `true` ですべてのページの末尾に「先頭へ戻る」リンクを追加する。 |
 | `loading` | `false` | `true` で、独自スクリプトのためにスピナーとスケルトンのスタイルを全ページで読み込む。 |

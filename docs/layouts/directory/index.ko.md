@@ -1,7 +1,7 @@
 ---
 lang: ko
 permalink: /ko/layouts/directory/
-source_rev: sha256:471e5ce27565
+source_rev: sha256:72b1cac116a6
 nav_order: 20
 title: 디렉터리 레이아웃
 description: 프로젝트, 구성원, 채용, 행사, 후원사, 연동을 카드 목록으로 보여 주고, JavaScript 없이 동작하는 필터로 독자가 원하는 카드만 골라 보게 합니다.
@@ -30,7 +30,7 @@ description: 프로젝트, 구성원, 채용, 행사, 후원사, 연동을 카�
 | `items` | 카드 목록: `title` 또는 `name`, `url`, `text`, `image`, `alt`, `width`, `height`, 아래의 프리셋 필드 |
 | `data` | `items` 대신 카드를 읽어 올 `_data` 파일 이름 |
 | `records` | `modootoday.records`의 레코드 세트. 카드마다 레코드 페이지로 연결됩니다 |
-| `preset` | `layout: directory`에서 위 표의 레이아웃 이름 하나 |
+| `preset` | `layout: directory`에서 위 표의 레이아웃 이름 하나. 사이트 전체의 모습을 고르는 `modootoday.preset`과는 다릅니다([프리셋](../../guides/customize.ko.md#프리셋) 참고) |
 | `filter` | `false`면 필터 버튼을 숨기고, 다른 필드 이름을 주면 그 필드로 거릅니다 |
 | `filter_text` | `true`면 입력하는 대로 카드를 좁히는 검색 칸을 더합니다 |
 

@@ -1,7 +1,7 @@
 ---
 lang: ja
 permalink: /ja/layouts/directory/
-source_rev: sha256:471e5ce27565
+source_rev: sha256:72b1cac116a6
 nav_order: 20
 title: ディレクトリレイアウト
 description: プロジェクト、メンバー、求人、イベント、スポンサー、連携をカード一覧で表示し、JavaScript なしで動く絞り込みで読者が見たいカードだけを選べるようにします。
@@ -30,7 +30,7 @@ description: プロジェクト、メンバー、求人、イベント、スポ�
 | `items` | カードの一覧: `title` または `name`、`url`、`text`、`image`、`alt`、`width`、`height`、下のプリセットのフィールド |
 | `data` | `items` の代わりにカードを読み込む `_data` のファイル名 |
 | `records` | `modootoday.records` のレコードのセット。カードごとにレコードのページへリンクします |
-| `preset` | `layout: directory` で、上の表のレイアウト名のどれか |
+| `preset` | `layout: directory` で、上の表のレイアウト名のどれか。サイト全体の見た目を選ぶ `modootoday.preset` とは別物（[プリセット](../../guides/customize.ja.md#プリセット)を参照） |
 | `filter` | `false` で絞り込みボタンを隠し、別のフィールド名を渡すとそのフィールドで絞り込みます |
 | `filter_text` | `true` で、入力に合わせてカードを絞る検索欄を加えます |
 
