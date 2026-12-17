@@ -23,8 +23,10 @@ export const VIEWS = { "": [["light", 360], ["light", 1440], ["dark", 360], ["da
 export function declaredSections(docs, src, lang) {
   const file = path.join(docs, `${src}${lang ? "." + lang.slice(0, -1) : ""}.md`);
   if (!fs.existsSync(file)) return [];
-  const ruby = "fm = File.read(ARGV[0])[/\\A---\\n(.*?)\\n---/m, 1]; s = (YAML.safe_load(fm.to_s) || {})['sections'] || []; puts JSON.generate(s.map { |x| x.is_a?(Hash) ? x['name'] : x })";
-  return JSON.parse(execFileSync("ruby", ["-ryaml", "-rjson", "-e", ruby, file]).toString());
+  // The shared front matter parser, which takes the unquoted dates of last_modified_at.
+  const lib = new URL("../../../../lib/modootoday/markdown.rb", import.meta.url).pathname;
+  const ruby = "s = Modootoday::Markdown.fm(File.read(ARGV[0]))['sections'] || []; puts JSON.generate(s.map { |x| x.is_a?(Hash) ? x['name'] : x })";
+  return JSON.parse(execFileSync("ruby", ["-rjson", "-r", lib, "-e", ruby, file]).toString());
 }
 
 // One page in one view: rows of {id, c, issues}, page-level errors, interactions, and element shots when asked.

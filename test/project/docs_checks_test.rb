@@ -2,6 +2,7 @@
 # The docs checks that need no built site run with the tests, so every push runs them; each script also runs alone.
 require "minitest/autorun"
 require "open3"
+require "json"
 require "tmpdir"
 require "fileutils"
 require_relative "../system/docs/rules/pages"
@@ -109,6 +110,29 @@ class DocsChecksTest < Minitest::Test
         assert_includes intro, "`#{k}`", "#{ext}: the intro lists `#{k}` under #{mark}"
       end
     end
+  end
+
+  # Stamps are unquoted YAML timestamps (modootoday-stubs --last-modified), as users write dates; every docs parser
+  # takes them: the examples check, the browser audit's section list, the docs tree and the translation rules.
+  STAMPED = "---\ntitle: C\nlast_modified_at: 2026-12-17T10:00:00+00:00\nsections:\n  - {name: a, c: callout}\n---\n# C\n"
+
+  def test_parsers_take_an_unquoted_last_modified_at
+    Dir.mktmpdir do |d|
+      FileUtils.mkdir_p(["#{d}/docs/components", "#{d}/site/components"])
+      File.write("#{d}/docs/components/index.md", STAMPED)
+      File.write("#{d}/site/components/index.html", "<main></main>\n")
+      o, st = Open3.capture2e(RbConfig.ruby, File.join(ROOT, "test/system/docs/examples.rb"), "#{d}/site", "#{d}/docs")
+      assert st.success?, o
+      assert_includes o, "component examples: 0 failures"
+      js = "import(process.argv[1]).then((m) => console.log(JSON.stringify(m.declaredSections(process.argv[2], 'components/index', ''))))"
+      o, st = Open3.capture2e("node", "-e", js, File.join(ROOT, "test/system/audit/features/components.mjs"), "#{d}/docs")
+      assert st.success?, o
+      assert_equal ["a"], JSON.parse(o)
+    end
+    found = translations_found("_config.yml" => "modootoday: {languages: [en, ko], full_languages: [ko]}\nbuilt: 2026-12-17\n" \
+                                                "defaults:\n  - {scope: {path: \"\"}, values: {layout: doc}}\n",
+                               "guides/a.md" => STAMPED, "guides/a.ko.md" => STAMPED.sub("title: C", "lang: ko\ntranslation_of: true"))
+    assert_empty found
   end
 
   # A tiny docs source for the translation rules: the English original a.md and the files given (path => text).

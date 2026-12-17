@@ -1,6 +1,7 @@
 # frozen_string_literal: true
 
 require "yaml"
+require "date"
 require_relative "../../lib/modootoday/i18n"
 require_relative "../../lib/modootoday/stubs/page"
 
@@ -24,7 +25,7 @@ module DocsIndex
 
     def initialize(root)
       @root = root
-      @langs = Array(YAML.safe_load(File.read("#{root}/_config.yml")).dig("modootoday", "languages"))
+      @langs = Array(YAML.safe_load(File.read("#{root}/_config.yml"), permitted_classes: [Date, Time]).dig("modootoday", "languages"))
       @sections = YAML.safe_load(File.read("#{root}/_data/sections.yml"))
       @page_lang = Modootoday::I18n::PageLang.new(@langs, default_lang)
       files = Dir.glob("#{root}/**/*.md").reject { |f| f.delete_prefix("#{root}/").start_with?("_", "vendor/", "#{GENERATED}/") }.sort
