@@ -28,13 +28,15 @@ class AnswerTest < Minitest::Test
                      "`data-part=\"sources\"`, <span data-part=\"summary\" data-x=\"sources\">raw</span>.\n"],
     "t/legal2.md" => ["layout: legal\ntitle: Terms 2\neffective: 2026-01-01\nsummary: Hidden.\n#{SOURCES}",
                       "Code `<section class=\"mt-sources\" data-part=\"sources\">` <span data-part=\"summary\">raw</span>\n"],
-    "t/long.md" => ["title: Long\nsummary: \"#{'word ' * 70}\"\n"]
+    "t/long.md" => ["title: Long\nsummary: \"#{'word ' * 70}\"\n"],
+    "ko/t/answer.md" => ["title: 답\ntranslation_of: true\nsummary: 짧은 답.\n", "# 답\n\n본문.\n"]
   }.freeze
   FILES = { "t/answer.md.txt" => "---\nlayout: twin\ntwin_of: answer.md\npermalink: /t/answer/index.md\n---\n",
             "t/quote.md.txt" => "---\nlayout: twin\ntwin_of: quote.md\npermalink: /t/quote/index.md\n---\n",
             "ko/t/folder.md.txt" => "---\nlayout: twin\ntwin_of: folder.md\npermalink: /ko/t/folder/index.md\n---\n",
             "t/enc.md.txt" => "---\nlayout: twin\ntwin_of: enc.md\npermalink: /t/enc/index.md\n---\n",
-            "t/multi.md.txt" => "---\nlayout: twin\ntwin_of: multi.md\npermalink: /t/multi/index.md\n---\n" }.freeze
+            "t/multi.md.txt" => "---\nlayout: twin\ntwin_of: multi.md\npermalink: /t/multi/index.md\n---\n",
+            "ko/t/answer.md.txt" => "---\nlayout: twin\ntwin_of: answer.md\npermalink: /ko/t/answer/index.md\n---\n" }.freeze
 
   def self.cache = @cache ||= {}
 
@@ -115,6 +117,16 @@ class AnswerTest < Minitest::Test
     assert File.read("#{built.last}/ko/t/folder/index.md").start_with?("> **요약:** 폴더의 요약.\n\n"), "ko folder label via defaults"
     assert_includes File.read("#{built.last}/t/enc/index.md"), "1. [G](<https://example.org/%EA%B0%80%EC%9D%B4%EB%93%9C/>)\n2. [E](<https://example.org/%5Cevil>)\n" \
                    "3. [B\\\\s \\[x\\]](<https://example.org/b/>)"
+  end
+
+  # A translation_of page's twin carries the note its HTML page prints, after the summary; the checker accepts it.
+  def test_a_translated_twin_keeps_the_translation_note
+    note = YAML.safe_load(File.read(File.join(ROOT, "i18n/ko.yml")))["translation"]
+    line = note["note"].sub("[original]", "[#{note['original']}](<https://example.org/t/answer/>)")
+    assert File.read("#{built.last}/ko/t/answer/index.md").start_with?("> **요약:** 짧은 답.\n\n> [!NOTE]\n> #{line}\n\n# 답\n")
+    assert_includes File.read("#{built.last}/ko/llms-full.txt"), "> [!NOTE]\n> #{line}\n\n# 답\n"
+    o, = check(*built, "--twins")
+    refute_match(%r{ko/t/answer}, o)
   end
 
   # The frame's site URLs are Liquid's absolute_url, rebuilt without Addressable (the checker runs outside any bundle).

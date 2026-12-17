@@ -97,7 +97,9 @@ module Modootoday
         head, tail = AnswerFrame.head(ctx, fm, lang).b, AnswerFrame.tail(ctx, fm, lang).b
         return [tw, "start with #{head.lines.first.strip.inspect}"] unless tw.start_with?(head)
         return [tw, "end with the Sources list #{tail.strip.inspect}"] unless tw.end_with?(tail)
-        [tw[head.size...(tw.size - tail.size)], nil]
+        tw = tw[head.size...(tw.size - tail.size)]
+        note = AnswerFrame.note(ctx, fm, lang)&.match(tw)
+        [note ? tw[note[0].size..] : tw, nil]
       end
 
       def chart_datasets(ctx, fm)
