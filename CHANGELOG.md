@@ -28,6 +28,7 @@ Visual: studio, editorial and terminal starters: filter chips, tags, badges and 
 
 - The RubyGems page links the documentation site
 - RULES.md renders its component tables and the checker list on the docs site, not as raw pipes.
+- The gem description names the five presets and the thirteen starter sites with live demos
 
 ### Fixed
 
