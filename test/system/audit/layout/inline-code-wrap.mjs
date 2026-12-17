@@ -42,14 +42,32 @@ export async function checkInlineCodeWrap(page, scheme, url, fails) {
     box.append(narrow);
     const edge = narrow.getBoundingClientRect().right + 1;
     const hyphenOver = [...narrow.querySelector("code").getClientRects()].some((r) => r.right > edge);
+    // Punctuation stays with the code beside it: no line starts with "," or ")" and none ends with "(" (an inline-block
+    // span moved to the next line whole and left them behind).
+    const names = ["GPTBot", "Google-Extended", "meta-externalagent", "Webzio-Extended", "OAI-SearchBot", "Amzn-User", "jekyll-sitemap"];
+    const list = Object.assign(document.createElement("p"), { innerHTML: `Crawlers (${names.map((n) => `<code>${n}</code>`).join(", ")}); then (<code>/sitemap.xml</code>).` });
+    box.append(list);
+    const chars = [];
+    const walk = document.createTreeWalker(list, NodeFilter.SHOW_TEXT);
+    for (let n; (n = walk.nextNode()); ) {
+      for (let i = 0; i < n.data.length; i++) {
+        const rg = document.createRange();
+        rg.setStart(n, i);
+        rg.setEnd(n, i + 1);
+        const rects = rg.getClientRects();
+        if (rects.length) chars.push([n.data[i], rects[rects.length - 1].top]);
+      }
+    }
+    const orphans = chars.filter((c, i) => i && c[1] > chars[i - 1][1] + 4 && (/[,.;)]/.test(c[0]) || chars[i - 1][0] === "(")).length;
     const pre = box.querySelector("pre");
     const preScrolls = pre.scrollWidth > pre.clientWidth;
     box.remove();
-    return { over, wide, preScrolls, hyphenOver };
+    return { over, wide, preScrolls, hyphenOver, orphans };
   }, LONG);
   if (r.over > 1) fails.push(`inline code: horizontal overflow ${r.over}px at ${W}px ${scheme} ${url}`);
   for (const t of r.wide) fails.push(`inline code in <${t}> runs past its column at ${W}px ${scheme} ${url}`);
   if (r.hyphenOver) fails.push(`inline code: a hyphenated span runs past a narrow column at ${W}px ${scheme} ${url}`);
+  if (r.orphans) fails.push(`inline code: ${r.orphans} line(s) start with punctuation or end with "(" at ${W}px ${scheme} ${url}`);
   if (!r.preScrolls) fails.push(`inline code: fenced block no longer scrolls on its own at ${W}px ${scheme} ${url}`);
   await page.setViewportSize({ width: 1024, height: 900 });
 }
