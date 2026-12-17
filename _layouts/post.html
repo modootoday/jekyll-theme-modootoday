@@ -5,7 +5,7 @@ layout: doc
   the doc pipeline, news notes (correction, sources, credits), tag/category footer, share, previous/next post, related posts, JSON-LD.
   Links point at the archive pages set in _config.yml: modootoday.archive: {tags: /tags/, categories: /categories/}.
   For a post whose lang is not site.lang the URL is prefixed with /<lang> (/ko/tags/). Without the setting there is no footer.{%- endcomment -%}
-{%- assign _lang = page.lang | default: site.lang | default: "en" -%}
+{%- assign _lang = page.lang | default: site.lang | default: "en" -%}{%- if _lang == "all" -%}{%- assign _lang = site.lang | default: "en" -%}{%- endif -%}
 {%- include modootoday/i18n.html lang=_lang -%}
 {%- assign _fmt = mt_t_post_date_format -%}
 {%- assign _site_lang = site.lang | default: "en" -%}

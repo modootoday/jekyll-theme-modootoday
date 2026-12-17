@@ -3,7 +3,7 @@
   paginator on index.html.{%- endcomment -%}
 {%- include modootoday/blog/home-posts.html -%}
 {%- if mt_home_posts -%}
-{%- assign _lang = page.lang | default: site.lang | default: "en" -%}
+{%- assign _lang = page.lang | default: site.lang | default: "en" -%}{%- if _lang == "all" -%}{%- assign _lang = site.lang | default: "en" -%}{%- endif -%}
 {%- include modootoday/i18n.html lang=_lang -%}
 {%- include modootoday/blog/config.html -%}
 {%- assign _hx = page.show_excerpts -%}{%- if _hx == nil -%}{%- assign _hx = site.show_excerpts -%}{%- endif -%}

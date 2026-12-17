@@ -4,7 +4,7 @@ layout: default
 {%- comment -%}mt news front page: page body (masthead or intro), then lead story, secondary grid, latest list and category sections.
   Front matter: news_sections (category names; default modootoday.news.sections), secondary (default 4), latest (default 6),
   category (a section page: only that category, as a blog-style list), lang ("all" mixes languages).{%- endcomment -%}
-{%- assign _lang = page.lang | default: site.lang | default: "en" -%}
+{%- assign _lang = page.lang | default: site.lang | default: "en" -%}{%- if _lang == "all" -%}{%- assign _lang = site.lang | default: "en" -%}{%- endif -%}
 {%- include modootoday/i18n.html lang=_lang -%}
 {%- include modootoday/blog/config.html -%}
 <div class="mt-news">

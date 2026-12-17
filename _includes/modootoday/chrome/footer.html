@@ -3,7 +3,7 @@
   with another landmark's name (the sidebar's "Docs"). With modootoday.language_switcher: footer the switcher
   closes it. Renders nothing without either.
   The theme's footer-custom.html includes it; a site's own footer-custom.html replaces both.{%- endcomment -%}
-{%- assign _fl = page.lang | default: site.lang | default: "en" -%}
+{%- assign _fl = page.lang | default: site.lang | default: "en" -%}{%- if _fl == "all" -%}{%- assign _fl = site.lang | default: "en" -%}{%- endif -%}
 {%- assign _fk = "footer-" | append: _fl -%}
 {%- assign _fd = site.data.nav[_fk] | default: site.data.nav.footer -%}
 {%- assign _fsw = false -%}{%- if site.modootoday.language_switcher == "footer" and site.modootoday.languages -%}{%- assign _fsw = true -%}{%- endif -%}

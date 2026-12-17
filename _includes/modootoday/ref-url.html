@@ -4,7 +4,7 @@ default-language page, unless include.exact is true; mt_ref_url is nil when noth
 A page's language is its lang: (front matter or defaults), else site.lang.{%- endcomment -%}
 {%- assign mt_ref_url = nil -%}
 {%- assign _rf_def = site.lang | default: "en" -%}
-{%- assign _rf_lang = include.lang | default: page.lang | default: _rf_def -%}
+{%- assign _rf_lang = include.lang | default: page.lang | default: _rf_def -%}{%- if _rf_lang == "all" -%}{%- assign _rf_lang = site.lang | default: "en" -%}{%- endif -%}
 {%- comment -%}hreflang and the switcher call this once per language, so a string ref searches the pages that have a ref,
 collected in one pass; other values keep the full where, whose nil, array and hash rules differ between Jekyll versions.{%- endcomment -%}
 {%- assign _rf_k = include.ref | append: "" -%}

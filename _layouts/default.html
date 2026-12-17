@@ -1,6 +1,6 @@
 <!doctype html>
 {%- comment -%}md-components v1 — jekyll-theme-modootoday base layout. Liquid only (GitHub Pages safe).{%- endcomment -%}
-{%- assign _lang = page.lang | default: site.lang | default: "en" -%}
+{%- assign _lang = page.lang | default: site.lang | default: "en" -%}{%- if _lang == "all" -%}{%- assign _lang = site.lang | default: "en" -%}{%- endif -%}
 {%- include modootoday/config.html -%}
 {%- include modootoday/i18n.html lang=_lang -%}
 {%- comment -%}mt_site_title: the brand name shown in the header, <title>, og:site_name and JSON-LD; site.data.i18n[lang].site_title localises it, else site.title.{%- endcomment -%}

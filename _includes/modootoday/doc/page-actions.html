@@ -5,7 +5,7 @@ page_actions: false. Labels: i18n keys page_actions.*.{%- endcomment -%}
 {%- if mt_components contains "page-actions" and _paon != false and site.modootoday.page_actions != false -%}
 {%- include modootoday/doc/twin.html -%}
 {%- if mt_twin -%}
-{%- assign _lang = page.lang | default: site.lang | default: "en" -%}
+{%- assign _lang = page.lang | default: site.lang | default: "en" -%}{%- if _lang == "all" -%}{%- assign _lang = site.lang | default: "en" -%}{%- endif -%}
 {%- include modootoday/i18n.html lang=_lang -%}
 <details class="mt-menu mt-page-actions" data-mt-twin="{{ mt_twin | relative_url }}" data-mt-source="{{ mt_t_page_actions_source }}" data-mt-url="{{ page.url | absolute_url }}"><summary>{{ mt_t_page_actions_label }}</summary><ul>
 <li hidden><button type="button" data-mt-act="copy">{{ mt_t_page_actions_copy }}</button></li>

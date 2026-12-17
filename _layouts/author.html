@@ -2,7 +2,7 @@
 layout: default
 ---
 {%- comment -%}mt author page: front matter author: <id> (from _data/authors.yml: name, bio, avatar, url), then that author's posts.{%- endcomment -%}
-{%- assign _lang = page.lang | default: site.lang | default: "en" -%}
+{%- assign _lang = page.lang | default: site.lang | default: "en" -%}{%- if _lang == "all" -%}{%- assign _lang = site.lang | default: "en" -%}{%- endif -%}
 {%- include modootoday/i18n.html lang=_lang -%}
 {%- include modootoday/blog/config.html -%}
 {%- assign _au = site.data.authors[page.author] -%}

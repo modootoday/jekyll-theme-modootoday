@@ -6,7 +6,7 @@ pair is linked only when each side picks the other.{%- endcomment -%}
 {%- assign mt_hreflangs = "" | split: "" -%}
 {%- assign _hl_langs = site.modootoday.languages -%}
 {%- if _hl_langs and site.url and site.url != "" -%}
-{%- assign _hl_def = site.lang | default: "en" -%}{%- assign _hl_pl = page.lang | default: _hl_def -%}
+{%- assign _hl_def = site.lang | default: "en" -%}{%- assign _hl_pl = page.lang | default: _hl_def -%}{%- if _hl_pl == "all" -%}{%- assign _hl_pl = site.lang | default: "en" -%}{%- endif -%}
 {%- assign _hl_post = false -%}{%- if page.collection == "posts" -%}{%- assign _hl_post = true -%}{%- endif -%}
 {%- assign _hl_key = page.ref | default: page.translation_key -%}
 {%- if _hl_post -%}

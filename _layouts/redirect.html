@@ -1,6 +1,6 @@
 {%- comment -%}redirect: standalone page that sends visitors to page.redirect.to (jekyll-redirect-from) or page.redirect_to (meta refresh, no script, so it
   works under a strict CSP), with a canonical link for search engines and a visible link for everyone else.{%- endcomment -%}
-{%- assign _lang = page.lang | default: site.lang | default: "en" -%}
+{%- assign _lang = page.lang | default: site.lang | default: "en" -%}{%- if _lang == "all" -%}{%- assign _lang = site.lang | default: "en" -%}{%- endif -%}
 {%- include modootoday/i18n.html lang=_lang -%}
 {%- include modootoday/site/dir.html lang=_lang -%}{%- assign _dir = mt_dir -%}
 {%- comment -%}jekyll-redirect-from gives page.redirect.to already resolved (site.url + baseurl); a hand-written
