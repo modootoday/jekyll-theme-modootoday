@@ -109,6 +109,10 @@ cta: {label: Contact us, url: /contact/}
 ---
 ```
 
+## Cover
+
+The cover box is the column width at 4:3, and 21:9 from 48rem, cropped to fit. The column is up to 1152px wide, so give a cover at least 2304px wide for a sharp 21:9 cover on a 2x screen. When `image.width` is below 1152, the image shows at its own size instead, centred and not cropped, so a small screenshot is neither enlarged nor cut.
+
 ## Accessibility
 
 The article is labelled by its heading, facts are a description list, and links that repeat (Apply, Tickets) name the page for screen readers. Print hides the call to action and the player.
