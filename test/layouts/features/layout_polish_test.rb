@@ -18,6 +18,7 @@ class LayoutPolishTest < Minitest::Test
     "x/arch-toc.md" => ["title: Arch toc\nlayout: archive\ntoc: true\n", "# Arch\n\n## A\n\nx\n\n## B\n\ny\n"],
     "x/brand.md" => ["title: Brand\nlayout: brand\ncolors: [{name: Ink, hex: \"#111111\"}]\n", "Use it.\n"],
     "x/ep.md" => ["title: Ep\nlayout: episode\naudio: /a.wav\n", "Notes.\n"],
+    "x/wide.md" => ["title: Wide\nlayout: wide\n", "# Wide\n\nIntro.\n\n[Team](/t/) [Jobs](/j/)\n\n## More\n\n[A](/a/) [B](/b/)\n"],
   }.freeze
 
   def built
@@ -98,5 +99,12 @@ class LayoutPolishTest < Minitest::Test
     css = all_css
     assert_match(/Noto Sans KR, Noto Sans CJK KR, Malgun Gothic/, css)
     assert_match(/Noto Sans JP, Noto Sans CJK JP, BIZ UDPGothic/, css)
+  end
+
+  # N2: on a page that uses wide itself, a paragraph of links only before the first h2 is an action row.
+  def test_wide_pages_mark_intro_link_rows_as_actions
+    h = html(built, "x/wide.md")
+    assert_includes h, '<p class="mt-actions"><a href="/t/">Team</a> <a href="/j/">Jobs</a></p>'
+    assert_includes h, '<p><a href="/a/">A</a> <a href="/b/">B</a></p>', "after the first h2 the paragraph stays text"
   end
 end

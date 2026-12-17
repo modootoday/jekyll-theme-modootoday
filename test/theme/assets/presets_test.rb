@@ -86,6 +86,14 @@ class PresetsTest < Minitest::Test
     end
   end
 
+  # N2: an action row of text links has a 1.5rem gap.
+  def test_text_presets_keep_a_target_and_a_gap
+    sheets = self.class.build("modootoday: {preset: studio}\n")[1]
+    %w[studio editorial].each do |name|
+      assert_match(/\.mt-main :is\(\.mt-actions, ?\.mt-mk-actions\) ?\{ ?column-gap: 1\.5rem/, sheets[name].gsub(/\s+/, " "), name)
+    end
+  end
+
   def test_brand_presets_fill_every_primary_action
     sheets = self.class.build("modootoday: {preset: studio}\n")[1]
     %w[product stage].each do |name|
