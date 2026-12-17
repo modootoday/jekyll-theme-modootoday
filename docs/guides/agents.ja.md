@@ -2,7 +2,7 @@
 lang: ja
 permalink: /ja/guides/agents/
 translation_of: true
-source_rev: sha256:348988333450
+source_rev: sha256:8fc7af65c7b8
 nav_order: 60
 title: AI エージェント
 description: ページごとの Markdown 版、URL エイリアス、llms.txt、llms-full.txt を公開し、AI エージェントがサイトを書いたとおりに読めるようにします。
@@ -18,7 +18,7 @@ last_modified_at: 2026-12-17T12:23:43+00:00
 
 ## Markdown 版
 
-`guide.md` というページは `/guide/index.md` でも配信され、本文とバイト単位で同一です。ただし `[Setup](setup.md)` や `[Limits](../limits/)` のようにソースファイルやディレクトリ URL を指す相対リンクは、リンク先の Markdown 版のサイト URL（ない場合はページかファイルの URL）に書き換えられ、`_data/charts/` を使う `c: chart` セクションはデータ表を Markdown として末尾に添えます。Markdown 版を公開する方法を三つから一つ選んでください。切り替えてもページ本文は変わりません。
+`guide.md` というページは `/guide/index.md` でも配信され、本文とバイト単位で同一です。ただし `[Setup](setup.md)` や `[Limits](../limits/)` のようにソースファイルやディレクトリ URL を指す相対リンクは、リンク先の Markdown 版のサイト URL（ない場合はページかファイルの URL）に書き換えられ、`_data/charts/` を使う `c: chart` セクションはデータ表を Markdown として末尾に添えます。本文の前後に付くものもあと二つあります。front matter の `summary:` と `sources:` は引用の 1 行目と末尾の出典リストを加え、`translation_of` を指定したページはその行の後に翻訳の注記を `> [!NOTE]` のアラートとして入れます。Markdown 版を公開する方法を三つから一つ選んでください。切り替えてもページ本文は変わりません。
 
 - **スタブファイル** (既定、クラシックな GitHub Pages): ページごとに小さな `<page>.md.txt` を一つ。下で説明します。
 - **プラグイン** (Jekyll 4 または GitHub Actions): `plugins: [jekyll-theme-modootoday]` がスタブなしで Markdown 版と `llms.txt` を作ります。

@@ -2,7 +2,7 @@
 lang: ko
 permalink: /ko/guides/agents/
 translation_of: true
-source_rev: sha256:348988333450
+source_rev: sha256:8fc7af65c7b8
 nav_order: 60
 title: AI 에이전트
 description: 페이지마다 Markdown 버전, URL 별칭, llms.txt, llms-full.txt를 게시해 AI 에이전트가 사이트를 쓴 그대로 읽게 합니다.
@@ -18,7 +18,7 @@ last_modified_at: 2026-12-17T12:23:43+00:00
 
 ## Markdown 버전
 
-`guide.md` 페이지는 `/guide/index.md`에서도 제공되며 본문과 바이트 단위로 똑같습니다. 단, `[Setup](setup.md)`나 `[Limits](../limits/)`처럼 소스 파일이나 디렉터리 URL을 가리키는 상대 링크는 대상의 Markdown 버전 사이트 URL(없으면 페이지나 파일의 URL)로 바뀌고, `_data/charts/` 데이터를 쓰는 `c: chart` 섹션은 표를 Markdown으로 덧붙입니다. Markdown 버전을 게시하는 세 가지 방법 중 하나를 고르세요. 방법을 바꿔도 페이지 본문은 바뀌지 않습니다.
+`guide.md` 페이지는 `/guide/index.md`에서도 제공되며 본문과 바이트 단위로 똑같습니다. 단, `[Setup](setup.md)`나 `[Limits](../limits/)`처럼 소스 파일이나 디렉터리 URL을 가리키는 상대 링크는 대상의 Markdown 버전 사이트 URL(없으면 페이지나 파일의 URL)로 바뀌고, `_data/charts/` 데이터를 쓰는 `c: chart` 섹션은 표를 Markdown으로 덧붙입니다. 본문 앞뒤에 붙는 것도 두 가지 있습니다. front matter의 `summary:`와 `sources:`는 인용한 첫 줄과 마지막 출처 목록을 더하고, `translation_of`를 둔 페이지는 그 줄 다음에 번역 안내를 `> [!NOTE]` 알림으로 넣습니다. Markdown 버전을 게시하는 세 가지 방법 중 하나를 고르세요. 방법을 바꿔도 페이지 본문은 바뀌지 않습니다.
 
 - **스텁 파일** (기본, 기본 GitHub Pages): 페이지마다 작은 `<page>.md.txt` 하나. 아래에서 설명합니다.
 - **플러그인** (Jekyll 4 또는 GitHub Actions): `plugins: [jekyll-theme-modootoday]`가 스텁 없이 Markdown 버전과 `llms.txt`를 만듭니다.

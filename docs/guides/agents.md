@@ -14,7 +14,7 @@ Every page is published twice: as HTML for people and as its original Markdown f
 
 ## Markdown twins
 
-A page `guide.md` is also served at `/guide/index.md`, byte-identical to its body except that relative links to source files or directory URLs (such as `[Setup](setup.md)` or `[Limits](../limits/)`) point at the site URL of their target's twin (or the page or file when it has none), and `c: chart` sections backed by `_data/charts/` append their data as Markdown tables. Pick one of three ways to publish twins; switching between them does not change page bodies:
+A page `guide.md` is also served at `/guide/index.md`, byte-identical to its body except that relative links to source files or directory URLs (such as `[Setup](setup.md)` or `[Limits](../limits/)`) point at the site URL of their target's twin (or the page or file when it has none), and `c: chart` sections backed by `_data/charts/` append their data as Markdown tables. Two more additions frame the body: front matter `summary:` and `sources:` add a quoted first line and a closing Sources list, and a page with `translation_of` starts with its translation note as a `> [!NOTE]` alert after that line. Pick one of three ways to publish twins; switching between them does not change page bodies:
 
 - **Stub files** (default, classic GitHub Pages): one small `<page>.md.txt` per page, shown below.
 - **Plugin** (Jekyll 4 or GitHub Actions): `plugins: [jekyll-theme-modootoday]` creates twins and `llms.txt` without stubs.
