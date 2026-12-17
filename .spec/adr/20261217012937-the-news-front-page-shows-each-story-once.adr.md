@@ -21,7 +21,7 @@ shown above it, a third of the width each (audit S16).
 - A category section shows only stories not already on the page: not the lead, the secondary stories, the latest
   list or an earlier section. It still shows at most four.
 - A section with no story left is left out.
-- The "more in this section" link still depends on the category's full count.
+- The "more in this section" link shows only when stories of the category remain that the page does not show.
 
 ## Consequences
 

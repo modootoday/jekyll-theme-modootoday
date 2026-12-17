@@ -1,7 +1,8 @@
 {%- comment -%}News front page: lead story, secondary grid, latest list, then one section per category.
   lead / secondary / latest: counts (defaults 1 / 4 / 6). sections: category names (default modootoday.news.sections, else none).
   A post with featured: true leads; otherwise the newest does. posts: override the selection (default: this language's posts).
-  A section shows only stories not already on the page above it (top, latest, earlier sections); with none left it is skipped.{%- endcomment -%}
+  A section shows only stories not already on the page above it (top, latest, earlier sections); with none left it is skipped.
+  Its "more" link shows when stories of the category remain that the page does not show.{%- endcomment -%}
 {%- assign _fp = include.posts -%}{%- unless _fp -%}{%- include modootoday/blog/select.html -%}{%- assign _fp = mt_posts -%}{%- endunless -%}
 {%- assign _fs = include.secondary | default: 4 -%}{%- assign _fl = include.latest | default: 6 -%}
 {%- assign _flead = _fp | where: "featured", true | first | default: _fp.first -%}
@@ -29,7 +30,7 @@
 {%- assign _cid = _fc | slugify | prepend: "mt-news-" -%}
 <section class="mt-news-section" data-part="section" data-category="{{ _fc | slugify }}" aria-labelledby="{{ _cid }}"><h2 id="{{ _cid }}">{{ _fc }}</h2>
 {% include modootoday/blog/list.html posts=_fnew limit=4 variant="grid" heading="h3" excerpt=false %}
-{%- if mt_posts.size > 4 and site.modootoday.archive.categories %}<p class="mt-news-more"><a href="{{ site.modootoday.archive.categories | relative_url }}#categories-{{ _fc | slugify }}">{{ mt_t_blog_more | replace: "[section]", _fc }}</a></p>{% endif %}
+{%- if _fnew.size > 4 and site.modootoday.archive.categories %}<p class="mt-news-more"><a href="{{ site.modootoday.archive.categories | relative_url }}#categories-{{ _fc | slugify }}">{{ mt_t_blog_more | replace: "[section]", _fc }}</a></p>{% endif %}
 </section>
 {%- endif -%}
 {%- endfor -%}
