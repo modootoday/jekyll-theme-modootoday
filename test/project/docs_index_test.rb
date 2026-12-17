@@ -128,6 +128,19 @@ class DocsIndexTest < Minitest::Test
     end
   end
 
+  # A lead cut that would leave a stub ("Docs", "`legal`") drops the parenthesis or keeps the colon and reads on.
+  def test_changelog_leads_keep_a_phrase
+    r = DocsIndex::Releases.allocate
+    {
+      "Docs (en, ko, ja) after the 1.6.0 audit (audit:x): the recipe says more." => "Docs after the 1.6.0 audit",
+      "**Documents:** `legal` (required `effective` date) and `resume` (print-first CV)." => "`legal` and `resume`",
+      "Checker `--twins`: stubs no longer required when the twin exists (plugin); clearer hint." =>
+        "Checker `--twins`: stubs no longer required when the twin exists",
+      "Static math (adr:x): `mode: static` swaps fences. More." => "Static math: `mode: static` swaps fences",
+      "A long enough lead stops here (with a note)." => "A long enough lead stops here"
+    }.each { |item, want| assert_equal want, r.send(:lead, item), item }
+  end
+
   def test_rules_page_carries_every_rules_heading_in_every_language
     heads = File.read("#{ROOT}/RULES.md").scan(/^## .+$/)
     pages = Dir.glob("#{DOCS}/reference/rules{,.*}.md")

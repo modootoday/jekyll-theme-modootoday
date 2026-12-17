@@ -14,6 +14,7 @@ module DocsIndex
     LEAD = 90 # characters of an item kept as its lead
     LATEST = { "ko" => "최신 릴리스", "ja" => "最新リリース" }.freeze
     LATEST_MARK = "<!-- docs-index:latest:%s -->"
+    MIN_WORDS = 4 # a cut with fewer words before it reads as a stub ("Docs", "`legal`"), so the lead goes on
 
     def initialize(tree, read)
       @t = tree
@@ -54,17 +55,13 @@ module DocsIndex
     end
 
     # The item's opening words: links as their text, cut outside code at the first sentence end, colon or
-    # parenthesis, then at a word end within LEAD characters.
+    # parenthesis that has MIN_WORDS words before it, then at a word end within LEAD characters.
     def lead(item)
       t = Modootoday::Markdown.plain_badge_prefixes(item.gsub(/\s+/, " ")).gsub(/\[([^\]]+)\]\([^)]+\)/, '\1').gsub(/\*\*([^*]+)\*\*/, '\1').strip
       t = unscope(t)
-      parts = t.split(/(`[^`]*`)/)
-      out = +""
-      parts.each_with_index do |s, i|
-        cut = i.even? && s.index(/(?<=[\w)"])\. |: | \(|;/)
-        out << (cut ? s[0, cut] : s)
-        break if cut || out.size > LEAD
-      end
+      codes = []
+      t = t.gsub(/`[^`]*`/) { |c| codes << c; "\u0000#{codes.size - 1}\u0000" }
+      out = cut(t).gsub(/\u0000(\d+)\u0000/) { codes[Regexp.last_match(1).to_i] }
       out = out.strip.sub(/[.,:]\z/, "")
       out = "#{shorten(out).rstrip.sub(/[,;:]\z/, "")} …" if out.size > LEAD
       codify(out)
@@ -80,6 +77,23 @@ module DocsIndex
 
     # A bare flag or custom property (--links, --mt-x) outside code becomes code, or kramdown prints an en dash.
     def codify(text) = text.split(/(`[^`]*`)/).each_with_index.map { |s, i| i.even? ? s.gsub(/(?<![\w`-])(--[a-z][\w-]*)/, '`\1`') : s }.join
+
+    # Before MIN_WORDS words a parenthesis goes with its contents and a colon stays, so "Docs (en, ko, ja) after the
+    # audit" leads "Docs after the audit" and "Checker `--twins`: stubs ..." keeps what follows the colon.
+    def cut(text)
+      t = text.dup
+      pos = 0
+      while (i = t.index(/(?<=[\w)"])\. |: | \(|;/, pos))
+        return t[0, i] if t[i] =~ /[.;]/ || t[0, i].split.size >= MIN_WORDS
+        next pos = i + 2 if t[i] == ":"
+        depth = 0
+        close = (i + 1...t.size).find { |j| (depth += { "(" => 1, ")" => -1 }.fetch(t[j], 0)).zero? }
+        return t[0, i] unless close
+        t = t[0, i] + t[(close + 1)..]
+        pos = i
+      end
+      t
+    end
 
     def shorten(text)
       out = +""
