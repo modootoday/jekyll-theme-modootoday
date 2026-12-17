@@ -161,3 +161,6 @@ pwa:
   close: "Zamknij"
   install: "Zainstaluj"
   install_hint: "Tę witrynę możesz też zainstalować z menu przeglądarki lub menu udostępniania."
+translation:
+  note: "Ta strona jest tłumaczeniem [original]; w razie rozbieżności obowiązuje oryginał."
+  original: "oryginału"

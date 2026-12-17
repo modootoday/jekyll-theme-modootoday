@@ -161,3 +161,6 @@ pwa:
   close: "Đóng"
   install: "Cài đặt"
   install_hint: "Bạn cũng có thể cài đặt trang web này từ menu hoặc menu chia sẻ của trình duyệt."
+translation:
+  note: "Trang này được dịch từ [original]; nếu có khác biệt, bản gốc được ưu tiên."
+  original: "bản gốc"

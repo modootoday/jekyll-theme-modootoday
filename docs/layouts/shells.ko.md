@@ -1,6 +1,7 @@
 ---
 lang: ko
 permalink: /ko/layouts/shells/
+translation_of: true
 source_rev: sha256:db362d0ba0ac
 nav_order: 10
 title: 페이지 셸

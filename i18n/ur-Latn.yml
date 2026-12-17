@@ -161,3 +161,6 @@ pwa:
   close: "Band karein"
   install: "Install karein"
   install_hint: "Aap yeh site browser ke menu ya share menu se bhi install kar sakte hain."
+translation:
+  note: "Yeh page [original] ka tarjuma hai; farq ho to original maana jaye ga."
+  original: "original page"

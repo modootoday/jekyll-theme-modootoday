@@ -1,6 +1,7 @@
 ---
 lang: ja
 permalink: /ja/recipes/figures/
+translation_of: true
 source_rev: sha256:e242e2dd1f34
 nav_order: 10
 title: 図とウィジェット

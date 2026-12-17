@@ -1,6 +1,7 @@
 ---
 lang: ja
 permalink: /ja/reference/
+translation_of: true
 source_rev: sha256:76c84548b8d9
 nav_order: 0
 title: リファレンス

@@ -161,3 +161,6 @@ pwa:
   close: "Tutup"
   install: "Pasang"
   install_hint: "Anda juga dapat memasang situs ini dari menu atau menu berbagi browser."
+translation:
+  note: "Halaman ini diterjemahkan dari [original]; jika ada perbedaan, naskah asli yang berlaku."
+  original: "naskah asli"
