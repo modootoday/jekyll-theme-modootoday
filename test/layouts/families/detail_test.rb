@@ -53,12 +53,28 @@ class DetailLayoutsTest < Minitest::Test
     end
   end
 
+  # contract and internship are aliases of the schema.org values, padding and case are ignored, and a list prints each
+  # label and becomes a JSON-LD array; the checker accepts the same forms.
+  def test_employment_aliases_and_lists
+    pages = { "al.md" => "title: A\nlayout: job\nemployment: \" Contract \"\n",
+              "arr.md" => "title: B\nlayout: job\nemployment: [full-time, internship]\n" }
+    Dir.mktmpdir do |d|
+      src, s = build_site(d, pages)
+      dd = ->(n) { html(s, n)[%r{<dt>Employment type</dt><dd>([^<]*)</dd>}, 1] }
+      assert_equal ["Contract", "Full-time, Internship"], %w[al.md arr.md].map(&dd)
+      job = ->(n) { graph(s, n).find { |x| x["@type"] == "JobPosting" }["employmentType"] }
+      assert_equal ["CONTRACTOR", %w[FULL_TIME INTERN]], %w[al.md arr.md].map(&job)
+      refute_includes check(src, s)[0], "employment must be one of"
+    end
+  end
+
   def test_checker_contracts
     Dir.mktmpdir do |d|
-      bad = { "j.md" => "title: J\nlayout: job\nemployment: forever\n", "e.md" => "title: E\nlayout: event\n", "ep.md" => "title: Ep\nlayout: episode\n" }
+      bad = { "j.md" => "title: J\nlayout: job\nemployment: forever\n", "j2.md" => "title: J2\nlayout: job\nemployment: [full-time, forever]\n", "e.md" => "title: E\nlayout: event\n", "ep.md" => "title: Ep\nlayout: episode\n" }
       src, s = build_site(d, bad)
       out, st = check(src, s)
       refute st.success?
+      assert_includes out, 'employment must be one of full-time, part-time, contractor, temporary, intern, volunteer, per-diem, other, or a list of them (got ["full-time", "forever"])'
       ["employment must be one of", "set location:", "starts must be a date", "set venue:", "episode must be a number"].each { |m| assert_includes out, m }
     end
   end

@@ -29,10 +29,18 @@ module Modootoday
           errs << "#{where}: cta must be a map of label and url" unless cta.nil? || (cta.is_a?(Hash) && Shape.text?(cta["label"]) && Shape.url?(cta["url"]))
         end
 
+        # One value or a list (schema.org allows several); case, spaces and _ are ignored, contract and internship are aliases.
+        def employment(errs, where, val)
+          return if val.nil?
+
+          bad = Array(val).reject { |v| v.is_a?(String) && (EMPLOYMENT + %w[contract internship]).include?(v.strip.downcase.tr(" _", "--")) }
+          errs << "#{where}: employment must be one of #{EMPLOYMENT.join(', ')}, or a list of them (got #{val.inspect})" unless bad.empty? && !(val.is_a?(Array) && val.empty?)
+        end
+
         def job(errs, where, fm, ctx)
           Shape.need_date(errs, where, "date", fm["date"])
           Shape.need_date(errs, where, "deadline", fm["deadline"], optional: true)
-          Shape.one_of(errs, where, "employment", fm["employment"], EMPLOYMENT)
+          employment(errs, where, fm["employment"])
           errs << "#{where}: set location: (a place) or remote: (the country applicants must live in)" unless Shape.text?(fm["location"]) || Shape.text?(fm["remote"])
           address(errs, where, fm["address"])
           ctx.warns << "#{where}: #{COUNTRY_HINT}" unless Shape.text?(fm["remote"]) || (fm["address"].is_a?(Hash) && Shape.text?(fm["address"]["country"]))

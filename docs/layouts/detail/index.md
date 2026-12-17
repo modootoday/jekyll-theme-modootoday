@@ -24,7 +24,7 @@ title: Technical writer
 description: Write and maintain the product documentation.
 date: 2026-10-01          # datePosted
 deadline: 2026-12-01      # validThrough
-employment: full-time     # full-time, part-time, contractor, temporary, intern, volunteer, per-diem, other
+employment: full-time     # full-time, part-time, contractor (or contract), temporary, intern (or internship), volunteer, per-diem, other, or a list
 location: Seoul           # or remote: South Korea (the country applicants must live in)
 address: {locality: Seoul, country: KR}   # also street, region, postal_code
 salary: {min: 50000, max: 70000, currency: USD, unit: year}
