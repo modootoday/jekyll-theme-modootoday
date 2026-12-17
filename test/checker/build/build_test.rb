@@ -1,6 +1,7 @@
 # frozen_string_literal: true
 # Built site rules (lib/modootoday/check/build/): residue, built parts, CSS, twins. Run: bundle exec rake test
 require_relative "../checker_case"
+require_relative "../../../lib/modootoday/check"
 
 class CheckBuildTest < CheckerCase
   def test_parts_exist_in_built_html
@@ -58,6 +59,17 @@ class CheckBuildTest < CheckerCase
     assert_match(/broken table/, check[0])
     out "a/index.html", kramdown("a | b is a pipe -- and --- dashes\n\n```\n| a |\n|---|\n```\n\n| x | y |\n|---|---|\n| 1 | 2 |\n")
     assert_equal 0, check[1]
+  end
+
+  # The rule reads built HTML it did not write, so a hostile paragraph must not make it slow.
+  def test_the_pipe_table_rule_is_linear
+    errs = []
+    ctx = Struct.new(:errs).new(errs)
+    para = "||\n#{"\t" * 50_000}"
+    t = Process.clock_gettime(Process::CLOCK_MONOTONIC)
+    Modootoday::Check::BuildOutput.pipe_table(ctx, "a.html", para)
+    assert_operator Process.clock_gettime(Process::CLOCK_MONOTONIC) - t, :<, 0.5
+    assert_empty errs
   end
 
   def test_built_css_portability_and_undefined_tokens
