@@ -131,3 +131,18 @@ test("back above the first heading, the sticky column scrolls to its start", asy
   assert.deepStrictEqual(marked(".mt-toc"), []);
   assert.strictEqual(column.scrollTop, 0);
 });
+
+test("the sticky column scrolls by the least amount that brings the marked link into view", async () => {
+  const { d, scroll, marked } = await load();
+  const column = d.querySelector(".mt-doc-aside .mt-toc");
+  column.getBoundingClientRect = () => ({ top: 100, bottom: 300 });
+  const link = (id) => column.querySelector(`a[href="#${id}"]`);
+  link("usage").getBoundingClientRect = () => ({ top: 320, bottom: 340 });
+  column.scrollTop = 10;
+  await scroll(2650, at(2650));
+  assert.deepStrictEqual(marked(".mt-toc"), [["usage", "location"]]);
+  assert.strictEqual(column.scrollTop, 50, "below the visible part: down by 40px");
+  link("faq").getBoundingClientRect = () => ({ top: 60, bottom: 80 });
+  await scroll(3250, at(3250));
+  assert.strictEqual(column.scrollTop, 10, "above it: up by 40px");
+});

@@ -13,7 +13,6 @@
   .mt-search-results { position: absolute; inset-inline-end: 0; top: 100%; z-index: 30; list-style: none; margin: .4rem 0 0; padding: .35rem; width: 22rem; max-width: calc(100vw - 2rem);
     background: mt(card); color: mt(card-foreground); border: 1px solid mt(border); border-radius: mt(radius-lg); box-shadow: mt(shadow); }
   .mt-search-results:empty { display: none; }
-  .mt-search-results li + li { margin-top: 0; }
   .mt-search-results a { display: block; padding: .4rem .6rem; border-radius: var(--mt-p-radius-sm); text-decoration: none; font-size: .9rem; color: mt(foreground); }
   .mt-search-title { display: block; font-weight: 600; }
   // The accent fill was 1.1:1 on the popover; an underline carries the match, a light tint helps, and the word takes the
@@ -35,13 +34,9 @@
     .mt-search-results { inset-inline: 0; width: auto; max-width: none; }
   }
   @media (min-width: 48rem) { .mt-search input { height: 2rem; width: 15rem; } }
-}
-@include mt-layer(components) {
   // From 64rem the nav shares the row: let search shrink so it never overlaps the nav (WCAG 2.2 target-size).
   @media (min-width: 64rem) { .mt-search { flex: 0 1 15rem; min-width: 5rem; } .mt-search input { width: 100%; } }
-}
-// Coarse pointers and forced colors (here, not in core _access, because this sheet loads after core).
-@include mt-layer(components) {
+  // Coarse pointers and forced colors (here, not in core _access, because this sheet loads after core).
   @media (pointer: coarse) { .mt-search input { height: 2.75rem; min-width: 2.75rem; font-size: 1rem; } }
-  @media (forced-colors: active) { .mt-search input { border: 1px solid ButtonText; } }
+  @media (forced-colors: active) { .mt-search input { border-color: ButtonText; } }
 }

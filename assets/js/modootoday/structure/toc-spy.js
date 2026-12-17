@@ -3,7 +3,7 @@
 const decode = (s) => {
   try {
     return decodeURIComponent(s);
-  } catch (e) {
+  } catch {
     return s;
   }
 };
@@ -37,9 +37,8 @@ export function init(root) {
   let pin = -1;
   let queued;
   const line = () => {
-    const header = doc.querySelector(".mt-header");
     const rem = parseFloat(win.getComputedStyle(html).fontSize) || 16;
-    return Math.max(0, header ? header.getBoundingClientRect().bottom : 0) + rem;
+    return Math.max(0, doc.querySelector(".mt-header")?.getBoundingClientRect().bottom || 0) + rem;
   };
   const mark = (i) => {
     const id = i < 0 ? null : heads[i][0];
@@ -50,18 +49,12 @@ export function init(root) {
     for (const { list, column, map } of lists) {
       list.querySelectorAll("[aria-current]").forEach((a) => a.removeAttribute("aria-current"));
       const a = map.get(id);
-      if (a) {
-        a.setAttribute("aria-current", "location");
-      }
-      // The column scrolls on its own; the marked link is kept inside its visible part, without smooth scrolling.
-      if (a && column) {
-        const r = a.getBoundingClientRect();
+      a?.setAttribute("aria-current", "location");
+      // The column scrolls on its own: it keeps the marked link in view, or its start above the first heading.
+      if (column) {
+        const r = a?.getBoundingClientRect();
         const b = list.getBoundingClientRect();
-        list.scrollTop += Math.min(0, r.top - b.top) || Math.max(0, r.bottom - b.bottom);
-      }
-      // Back above the first heading, the column shows its start again.
-      if (!a && column) {
-        list.scrollTop = 0;
+        list.scrollTop = a ? list.scrollTop + (Math.min(0, r.top - b.top) || Math.max(0, r.bottom - b.bottom)) : 0;
       }
     }
   };
@@ -73,10 +66,7 @@ export function init(root) {
     let at = -1;
     heads.forEach((h, i) => {
       // A heading with no box (in a closed tab panel) reports a top of 0 and would read as already passed.
-      if (!h[1].getClientRects().length) {
-        return;
-      }
-      if (top(i) <= y || (bottom && win.scrollY > 0 && top(i) < view)) {
+      if (h[1].getClientRects().length && (top(i) <= y || (bottom && win.scrollY > 0 && top(i) < view))) {
         at = i;
       }
     });
