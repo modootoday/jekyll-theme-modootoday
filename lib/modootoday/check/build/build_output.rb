@@ -7,10 +7,9 @@ module Modootoday
     #    that GitHub Pages' Ruby Sass passes through or leaves undefined, and the size of search.json.
     module BuildOutput
       MARKS = /\[!(NOTE|TIP|IMPORTANT|WARNING|CAUTION)\]/i
-      # A row line then a delimiter row inside one paragraph: Markdown met the table without a blank line before it.
-      # kramdown's typographic symbols print --- and -- in the delimiter row as em and en dashes (or their entities).
-      DASH = "(?:-|\u2014|\u2013|&[mn]dash;|&#821[12];)"
-      PIPE_TABLE = /^[ \t]*\|[^\n]*\|[ \t]*\n[ \t]*\|?[ \t]*:?#{DASH}+:?[ \t]*\|/
+      # kramdown's typographic symbols print --- and -- in a delimiter row as em and en dashes (or their entities).
+      # Matched on a stripped line with no leading pipe, so no two parts of the pattern compete for the same blanks.
+      DELIMITER = /\A:?(?:-|\u2014|\u2013|&[mn]dash;|&#821[12];)+:?[ \t]*\|/
 
       module_function
 
@@ -26,9 +25,14 @@ module Modootoday
         end
       end
 
+      # A row line then a delimiter row inside one paragraph: Markdown met the table without a blank line before it.
+      # A line scan, because the paragraph is built HTML the checker did not write.
       def pipe_table(ctx, f, para)
-        return unless para.match?(PIPE_TABLE)
-        row = para[/^[ \t]*\|[^\n]*/].strip[0, 60]
+        lines = para.split("\n").map(&:strip)
+        at = lines.each_cons(2).find_index { |a, b| a.size > 1 && a.start_with?("|") && a.end_with?("|") && b.delete_prefix("|").lstrip.match?(DELIMITER) }
+        return unless at
+
+        row = lines[at][0, 60]
         ctx.errs << "#{f}: broken table: a paragraph holds the rows #{row.inspect}...; add a blank line before the table in the source"
       end
 
