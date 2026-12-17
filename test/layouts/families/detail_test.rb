@@ -48,7 +48,7 @@ class DetailLayoutsTest < Minitest::Test
               "x.md" => "title: C\nlayout: job\nemployment: \"<b>gig</b>\"\n" }
     Dir.mktmpdir do |d|
       s = build_site(d, pages)[1]
-      dd = ->(n) { html(s, n)[%r{<dt>[^<]*</dt><dd>([^<]*(?:&lt;[^<]*)*)</dd>}, 1] }
+      dd = ->(n) { html(s, n)[%r{<dt>[^<]*</dt><dd>([^<]*)</dd>}, 1] } # escaped markup has no "<"
       assert_equal ["Full-time", "파트타임", "&lt;b&gt;gig&lt;/b&gt;"], %w[en.md ko.md x.md].map(&dd)
     end
   end
