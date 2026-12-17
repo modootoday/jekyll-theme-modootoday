@@ -24,7 +24,7 @@ description: 프로젝트, 구성원, 채용, 행사, 후원사, 연동을 카�
 
 다른 테마에서 온 사이트는 `defaults`에서 컬렉션에 같은 이름의 레이아웃을 붙이는 경우가 많습니다. 그래서 `_portfolio/atlas.md`는 `portfolio`가 됩니다. `items:`, `data:`, `records:`가 없는 문서는 목록이 아니라 항목 하나이므로, 이 레이아웃들은 그 문서를 짝이 되는 상세 페이지로 그립니다. `portfolio`는 `project`, `jobs`는 `job`, `events`는 `event`, 나머지는 `detail`이 되고 구조화 데이터도 그 페이지를 따릅니다. 레이아웃이 아예 없는 컬렉션 문서는 테마 없이 출력됩니다(jekyll-default-layout은 페이지와 글에만 레이아웃을 붙입니다). `modootoday-check`가 이를 경고하고 `defaults`에 넣을 레이아웃을 알려 줍니다.
 
-## front matter
+## front matter 키
 
 | 키 | 용도 |
 |---|---|

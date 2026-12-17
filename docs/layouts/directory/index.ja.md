@@ -24,7 +24,7 @@ description: プロジェクト、メンバー、求人、イベント、スポ�
 
 ほかのテーマから移ったサイトは、`defaults` でコレクションに同じ名前のレイアウトを付けることがよくあります。そのため `_portfolio/atlas.md` は `portfolio` になります。`items:`、`data:`、`records:` のない文書は一覧ではなく一つの項目なので、これらのレイアウトは対応する詳細ページとして描きます。`portfolio` は `project`、`jobs` は `job`、`events` は `event`、それ以外は `detail` になり、構造化データもそのページに従います。レイアウトがまったくないコレクション文書はテーマなしで出力されます(jekyll-default-layout はページと記事にだけレイアウトを付けます)。`modootoday-check` はこれを警告し、`defaults` に入れるレイアウトを示します。
 
-## front matter
+## front matter のキー
 
 | キー | 用途 |
 |---|---|
