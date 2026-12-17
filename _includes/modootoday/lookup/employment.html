@@ -1,0 +1,19 @@
+{%- comment -%}One job employment value (detail/facts.html, detail/jsonld.html). Sets mt_emp_key: full-time, part-time, contractor,
+  temporary, intern, volunteer, per-diem or other (case, spaces and _ ignored; contract and internship are aliases), else "";
+  upcased with _ for - it is the schema.org employmentType. Sets mt_emp_label: the label in the page language (needs
+  modootoday/i18n.html first), else the value escaped.{%- endcomment -%}
+{%- assign _emv = include.value | append: "" | strip -%}{%- assign mt_emp_key = _emv | downcase | replace: " ", "-" | replace: "_", "-" -%}
+{%- if mt_emp_key == "contract" -%}{%- assign mt_emp_key = "contractor" -%}{%- elsif mt_emp_key == "internship" -%}{%- assign mt_emp_key = "intern" -%}{%- endif -%}
+{%- assign mt_emp_label = nil -%}
+{%- case mt_emp_key -%}
+{%- when "full-time" -%}{%- assign mt_emp_label = mt_t_layouts_employment_full_time -%}
+{%- when "part-time" -%}{%- assign mt_emp_label = mt_t_layouts_employment_part_time -%}
+{%- when "contractor" -%}{%- assign mt_emp_label = mt_t_layouts_employment_contractor -%}
+{%- when "temporary" -%}{%- assign mt_emp_label = mt_t_layouts_employment_temporary -%}
+{%- when "intern" -%}{%- assign mt_emp_label = mt_t_layouts_employment_intern -%}
+{%- when "volunteer" -%}{%- assign mt_emp_label = mt_t_layouts_employment_volunteer -%}
+{%- when "per-diem" -%}{%- assign mt_emp_label = mt_t_layouts_employment_per_diem -%}
+{%- when "other" -%}{%- assign mt_emp_label = mt_t_layouts_employment_other -%}
+{%- else -%}{%- assign mt_emp_key = "" -%}
+{%- endcase -%}
+{%- unless mt_emp_label -%}{%- assign mt_emp_label = _emv | escape -%}{%- endunless -%}

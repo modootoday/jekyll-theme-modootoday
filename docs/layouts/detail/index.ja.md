@@ -1,7 +1,7 @@
 ---
 lang: ja
 permalink: /ja/layouts/detail/
-source_rev: sha256:5853091bb6be
+source_rev: sha256:51cd9e2b771b
 nav_order: 30
 title: 詳細ページ
 description: プロジェクト、事例、求人、イベント、ポッドキャストのエピソードを 1 件ずつ 1 ページで表示し、概要のリスト、行動喚起 1 つ、構造化データを備えます。
@@ -27,7 +27,7 @@ title: テクニカルライター
 description: 製品ドキュメントを執筆・管理します。
 date: 2026-10-01          # datePosted
 deadline: 2026-12-01      # validThrough
-employment: full-time     # full-time, part-time, contractor, temporary, intern, volunteer, per-diem, other
+employment: full-time     # full-time, part-time, contractor (or contract), temporary, intern (or internship), volunteer, per-diem, other, or a list
 location: 東京            # または remote: Japan（応募者が居住すべき国）
 address: {locality: 東京, country: JP}   # street、region、postal_code も可
 salary: {min: 6000000, max: 8000000, currency: JPY, unit: year}

@@ -1,7 +1,7 @@
 ---
 lang: ko
 permalink: /ko/layouts/detail/
-source_rev: sha256:5853091bb6be
+source_rev: sha256:51cd9e2b771b
 nav_order: 30
 title: 상세 페이지
 description: 프로젝트, 사례 연구, 채용 공고, 행사, 팟캐스트 에피소드를 한 페이지에 하나씩 보여 주며 정보 목록, 행동 유도 하나, 구조화 데이터를 갖춥니다.
@@ -27,7 +27,7 @@ title: 테크니컬 라이터
 description: 제품 문서를 쓰고 관리합니다.
 date: 2026-10-01          # datePosted
 deadline: 2026-12-01      # validThrough
-employment: full-time     # full-time, part-time, contractor, temporary, intern, volunteer, per-diem, other
+employment: full-time     # full-time, part-time, contractor (or contract), temporary, intern (or internship), volunteer, per-diem, other, or a list
 location: 서울            # 또는 remote: South Korea (지원자가 거주해야 하는 국가)
 address: {locality: 서울, country: KR}   # street, region, postal_code도 가능
 salary: {min: 50000000, max: 70000000, currency: KRW, unit: year}
