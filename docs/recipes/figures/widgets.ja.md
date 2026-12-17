@@ -87,7 +87,7 @@ props は要素名をキーにして front matter から取ります。`widget_p
 - コントロールは代替テキストの後に追加し、代替テキストは要素の中に残します。
 - コントロールは `var(--mt-primary)` や `var(--mt-border)` などのテーマのトークンで装飾してライトモードとダークモードに従わせ、フォーカスが見えるようにします。
 
-このページのカウンターは 30 行のモジュール [x-counter.js](https://github.com/modootoday/jekyll-theme-modootoday/blob/main/docs/assets/js/widgets/x-counter.js) と 7 行のシートです。
+このページのカウンターは 30行のモジュール [x-counter.js](https://github.com/modootoday/jekyll-theme-modootoday/blob/main/docs/assets/js/widgets/x-counter.js) と 7行のシートです。
 
 ## 読者が受け取るもの
 

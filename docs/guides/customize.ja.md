@@ -23,7 +23,7 @@ sections:
 
 ## プリセット
 
-プリセットは、テーマの見た目を数か所だけ変えるスタイルシート 1 枚です。`modootoday.preset` で 1 つ選び、基本の見た目にするならキーを省きます。サイトのトークンとスタイルシートはプリセットより優先されます。
+プリセットは、テーマの見た目を数か所だけ変えるスタイルシート 1 枚です。`modootoday.preset` で 1つ選び、基本の見た目にするならキーを省きます。サイトのトークンとスタイルシートはプリセットより優先されます。
 
 ```yaml
 modootoday:
@@ -125,7 +125,7 @@ modootoday:
 
 ## セクションのビジュアルと全幅ページ
 
-`sections:` の項目に `visual: <name>` を書くと、そのセクションの末尾にサイトの `_includes/sections/<name>.html` が描画されます。 include は項目を `include.section` として受け取るので、`scene:` のような追加キーも渡ります。front matter の `hero: {visual: <name>}` は最初の `##` より前の部分に同じことをします（`sections:` が必要です）。 include がないと `modootoday-check` が失敗します。
+`sections:` の項目に `visual: <name>` を書くと、そのセクションの末尾にサイトの `_includes/sections/<name>.html` が描画されます。include は項目を `include.section` として受け取るので、`scene:` のような追加キーも渡ります。front matter の `hero: {visual: <name>}` は最初の `##` より前の部分に同じことをします（`sections:` が必要です）。include がないと `modootoday-check` が失敗します。
 
 ```yaml
 ---
@@ -135,7 +135,7 @@ sections: [{c: features, name: why, visual: chart, scene: night}, faq]
 ---
 ```
 
-テーマにはヒーロー用ビジュアル `showcase` が 1 つ付属しています。やわらかな背景画像、トークンによるオーバーレイ、SVG で描いた UI シーンのアニメーションを重ねて表示します。スタイルシートはこのビジュアルを使うページにだけ読み込まれ、JavaScript を使わず 5 秒以内に動きが止まります。視差効果を減らす設定では最後の場面だけを表示します。ダークモードでは同じ画像を CSS filter で暗くし、`--mt-img-filter-dark` で調整できます。独自の画像を使うには `hero.image` にパスか `{path, srcset, width, height}` を指定してください。ホームレイアウトのヒーローと同じ `hero.image` キーです。[ホーム](../index.ja.md)で実際の表示を確認できます。
+テーマにはヒーロー用ビジュアル `showcase` が 1つ付属しています。やわらかな背景画像、トークンによるオーバーレイ、SVG で描いた UI シーンのアニメーションを重ねて表示します。スタイルシートはこのビジュアルを使うページにだけ読み込まれ、JavaScript を使わず 5秒以内に動きが止まります。視差効果を減らす設定では最後の場面だけを表示します。ダークモードでは同じ画像を CSS filter で暗くし、`--mt-img-filter-dark` で調整できます。独自の画像を使うには `hero.image` にパスか `{path, srcset, width, height}` を指定してください。ホームレイアウトのヒーローと同じ `hero.image` キーです。[ホーム](../index.ja.md)で実際の表示を確認できます。
 
 ```yaml
 hero: {visual: showcase}
@@ -166,7 +166,7 @@ hero: {c: split, visual: orbit-stage, script: orbit, poster: {path: /assets/hero
 - 最初の場面を描いたら `[data-mt-script]` の列に `data-mt-ready` を付けます。するとテーマがポスターを隠します。
 - 設定は `readConfig`（`/assets/js/modootoday/dom/config.js`）で `data-*` 属性から読み、ライトとダークの切り替えには `onThemeChange`（`/assets/js/modootoday/theme/current.js`、[イベント](../reference/api.ja.md#イベント)を参照）で追従します。`../modootoday/dom/config.js` のように相対パスで読み込んでください。
 
-[ヒーローモジュールのデモ](../layouts/demo/orbit.ja.md)は、この契約に従う 40 行のモジュールです。
+[ヒーローモジュールのデモ](../layouts/demo/orbit.ja.md)は、この契約に従う 40行のモジュールです。
 
 `element: <name>` を付けた項目は、ビジュアルを描く代わりに custom element を定義します。その要素があるページは `script:` なしでモジュールを読み込みます。[ウィジェット](../recipes/figures/widgets.ja.md)は、そうした要素を Markdown から代替テキスト付きで置きます。
 

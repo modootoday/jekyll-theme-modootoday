@@ -43,7 +43,7 @@ GitHub のアカウントがある読者は、リポジトリで Watch、Custom 
 
 ## リリースのバー
 
-`modootoday.banner: {release: latest}` は、すべてのページに「1.7.0 を公開しました。」とそのリリースへの「新機能」リンクを表示します。値はサイトのビルド時に `site.github` から読み、プレリリースは除かれます。読むフィールドは `site.github.latest_release`(その `tag_name` と `html_url`)です。タグの先頭の `v` は除くので、`v1.7.0` も 1.7.0 と表示されます。リポジトリーにまだ公開したリリースがない、またはビルドに GitHub のメタデータがないために最新リリースを読めないときはバーが表示されず、`modootoday-check` がビルドしたホームページにリリースのバーがないと警告します。サイトを再ビルドしないと変わらないので、リリースごとの再ビルド(下記)と組み合わせてください。GitHub Pages の外では、`_config.yml` に `latest_release` がある `github:` マップを置いて `site.github` の代わりにする([head と SEO の例](../guides/configuration.ja.md#head-と-seo)を参照)か、代わりに `release: {version, url}` を書きます。
+`modootoday.banner: {release: latest}` は、すべてのページに「1.7.0 を公開しました。」とそのリリースへの「新機能」リンクを表示します。値はサイトのビルド時に `site.github` から読み、プレリリースは除かれます。読むフィールドは `site.github.latest_release`(その `tag_name` と `html_url`)です。タグの先頭の `v` は除くので、`v1.7.0` も 1.7.0 と表示されます。リポジトリーにまだ公開したリリースがない、またはビルドに GitHub のメタデータがないために最新リリースを読めないときはバーが表示されず、`modootoday-check` がビルドしたホームページにリリースのバーがないと警告します。サイトを再ビルドしないと変わらないので、リリースごとの再ビルド（下記）と組み合わせてください。GitHub Pages の外では、`_config.yml` に `latest_release` がある `github:` マップを置いて `site.github` の代わりにする([head と SEO の例](../guides/configuration.ja.md#head-と-seo)を参照)か、代わりに `release: {version, url}` を書きます。
 
 ## プッシュがない理由
 
@@ -66,5 +66,5 @@ on:
 ```
 
 - リリースで始まった実行はリリースのタグで動き、`github-pages` 環境は通常デフォルトブランチだけにデプロイを許します。そのためスターターのワークフローは、タグをビルドせず、デフォルトブランチで自分をもう一度起動します(`gh workflow run pages.yml --ref main`。`permissions: actions: write` が必要です)。
-- 公開リポジトリで 60 日間活動がないと、GitHub は予定されたワークフローを止めます。Actions タブでもう一度オンにしてください。
+- 公開リポジトリで 60日間活動がないと、GitHub は予定されたワークフローを止めます。Actions タブでもう一度オンにしてください。
 - GitHub がブランチからビルドするサイト(Settings、Pages、Deploy from a branch)には、トリガーを追加するワークフローがありません。リリースのあとにコミットをプッシュするか、Pages のソースを GitHub Actions に切り替えてください。
