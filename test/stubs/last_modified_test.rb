@@ -128,6 +128,40 @@ class LastModifiedTest < StubsCase
     assert_equal 0, stubs("--last-modified", "--check")[2]
   end
 
+  def test_a_redirect_set_in_defaults_is_left_alone
+    config "defaults:\n  - {scope: {path: old}, values: {layout: redirect}}\n"
+    file "old/x.md", "---\ntitle: X\nredirect_to: /a/\n---\n"
+    commit "2026-02-01T00:00:00+00:00"
+    stubs("--last-modified", "--write")
+    refute_includes read("old/x.md"), "last_modified_at"
+  end
+
+  def test_a_page_that_became_a_redirect_loses_its_stamp
+    stubs("--last-modified", "--write")
+    commit "2026-02-01T00:00:00+00:00"
+    file "a.md", read("a.md").sub("title: A\n", "title: A\nlayout: redirect\nredirect_to: /b/\n")
+    commit "2026-02-02T00:00:00+00:00"
+    _, e, code = stubs("--last-modified", "--check")
+    assert_equal 1, code
+    assert_includes e, "update a.md (stale)"
+    stubs("--last-modified", "--write")
+    assert_equal "---\ntitle: A\nlayout: redirect\nredirect_to: /b/\n---\n# A\n", read("a.md")
+  end
+
+  # Jekyll reads front matter after a BOM, with blanks after a fence and with a "..." closer.
+  def test_jekyll_front_matter_variants
+    file "bom.md", "﻿---\ntitle: Bom\n---\nB\n"
+    file "blanks.md", "--- \ntitle: Blanks\n---  \nB\n"
+    file "dots.md", "---\ntitle: Dots\n...\nB\n"
+    commit "2026-02-01T00:00:00+00:00"
+    stubs("--last-modified", "--write")
+    assert_equal "﻿---\ntitle: Bom\nlast_modified_at: 2026-02-01T00:00:00+00:00\n---\nB\n", read("bom.md")
+    assert_equal "--- \ntitle: Blanks\nlast_modified_at: 2026-02-01T00:00:00+00:00\n---  \nB\n", read("blanks.md")
+    assert_equal "---\ntitle: Dots\nlast_modified_at: 2026-02-01T00:00:00+00:00\n...\nB\n", read("dots.md")
+    commit "2026-03-01T00:00:00+00:00"
+    assert_equal 0, stubs("--last-modified", "--check")[2]
+  end
+
   # git 2.4x prints a UTC author date as Z, older git as +00:00; the stamp is the same either way and keeps an offset.
   def test_the_stamp_names_its_offset_whatever_git_prints
     iso = Modootoday::Stubs::LastModified.method(:iso)
