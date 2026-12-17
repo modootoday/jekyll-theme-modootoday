@@ -1,11 +1,17 @@
-{%- comment -%}One call to action after the body: job apply, event tickets and calendar, or page.cta {label, url} on any kind.{%- endcomment -%}
+{%- comment -%}One call to action after the body: job apply, event tickets and calendar, or page.cta {label, url} on any kind; without
+page.cta a record page (records/lookup.html ran) takes its record's cta: {label, url}, else its source: URL, labelled Source.{%- endcomment -%}
 {%- capture _a -%}
 {%- if include.kind == "job" and page.apply %}<a class="mt-detail-btn" href="{{ page.apply | relative_url }}">{{ mt_t_layouts_apply }}<span class="mt-sr-only">: {{ page.title | escape }}</span></a>{% endif -%}
 {%- if include.kind == "event" -%}
 {%- if mt_tickets_url %}<a class="mt-detail-btn" href="{{ mt_tickets_url | relative_url }}">{{ mt_t_layouts_tickets }}<span class="mt-sr-only">: {{ page.title | escape }}</span></a>{% endif -%}
 {%- if page.starts %}{% include modootoday/directory/ics.html title=page.title start=page.starts end=page.ends location=page.venue url=page.url %}{% endif -%}
 {%- endif -%}
-{%- if page.cta.url %}<a class="mt-detail-btn" href="{{ page.cta.url | relative_url }}">{{ page.cta.label }}</a>{% endif -%}
+{%- if page.cta.url %}<a class="mt-detail-btn" href="{{ page.cta.url | relative_url }}">{{ page.cta.label }}</a>
+{%- elsif page.record and mt_rec -%}
+{%- assign _rcl = mt_rec.cta.label | default: mt_t_page_actions_source -%}{%- include modootoday/records/url.html url=mt_rec.cta.url -%}
+{%- unless mt_rec_url %}{% assign _rcl = mt_t_page_actions_source %}{% include modootoday/records/url.html url=mt_rec.source %}{% endunless -%}
+{%- if mt_rec_url %}<a class="mt-detail-btn" href="{{ mt_rec_url | relative_url | escape }}">{{ _rcl | escape }}<span class="mt-sr-only">: {{ page.title | escape }}</span></a>{% endif -%}
+{%- endif -%}
 {%- endcapture -%}
 {%- assign _a = _a | strip -%}
 {%- if _a != "" %}

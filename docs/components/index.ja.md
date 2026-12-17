@@ -1,7 +1,7 @@
 ---
 lang: ja
 permalink: /ja/components/
-source_rev: sha256:40673f63d0dd
+source_rev: sha256:434744a05812
 nav_order: 0
 layout: examples
 title: コンポーネント
@@ -267,7 +267,7 @@ theme: jekyll-theme-modootoday
 
 ## 絞り込み
 
-`status:available` `sections:` の項目に `filter: true` と書くと、そのセクションの最初のリストか表の上に検索欄ができます。入力した語をすべて含む項目だけが残り、表示中の件数を知らせます。`filter: {facet: 2}` は表の 2列目の値ごとにボタンも追加します。`sections:` のないページでは front matter に `filter:` を、ディレクトリページでは `filter_text: true` を書きます。JavaScript がなければすべての項目が表示されます。[マーケットプレイス用スターターの登録案内ページ](https://modootoday.github.io/jekyll-theme-modootoday-marketplace-starter/submit/)と[検索のレシピ](../recipes/search.ja.md)を参照してください。
+`status:available` `sections:` の項目に `filter: true` と書くと、そのセクションの最初のリストか表の上に検索欄ができます。入力した語をすべて含む項目だけが残り、表示中の件数を知らせます。`filter: {facet: 2}` は、すべての行を表示する「すべて」ボタンに続けて、表の 2列目の値ごとにボタンも追加します。`sections:` のないページでは front matter に `filter:` を、ディレクトリページでは `filter_text: true` を書きます。JavaScript がなければすべての項目が表示されます。[マーケットプレイス用スターターの登録案内ページ](https://modootoday.github.io/jekyll-theme-modootoday-marketplace-starter/submit/)と[検索のレシピ](../recipes/search.ja.md)を参照してください。
 
 ## パラメーター表
 

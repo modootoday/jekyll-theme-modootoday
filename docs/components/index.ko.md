@@ -1,7 +1,7 @@
 ---
 lang: ko
 permalink: /ko/components/
-source_rev: sha256:40673f63d0dd
+source_rev: sha256:434744a05812
 nav_order: 0
 layout: examples
 title: 컴포넌트
@@ -267,7 +267,7 @@ theme: jekyll-theme-modootoday
 
 ## 필터
 
-`status:available` `sections:` 항목에 `filter: true`를 쓰면 그 섹션의 첫 목록이나 표 위에 검색 필드가 생깁니다. 입력한 단어가 모두 들어 있는 항목만 남고, 몇 개가 보이는지 알려 줍니다. `filter: {facet: 2}`는 표의 두 번째 열 값마다 버튼도 추가합니다. `sections:`가 없는 페이지는 front matter에 `filter:`를, 디렉터리 페이지는 `filter_text: true`를 쓰세요. JavaScript가 없으면 모든 항목이 보입니다. [마켓플레이스 스타터의 등록 안내 페이지](https://modootoday.github.io/jekyll-theme-modootoday-marketplace-starter/submit/)와 [검색 레시피](../recipes/search.ko.md)를 보세요.
+`status:available` `sections:` 항목에 `filter: true`를 쓰면 그 섹션의 첫 목록이나 표 위에 검색 필드가 생깁니다. 입력한 단어가 모두 들어 있는 항목만 남고, 몇 개가 보이는지 알려 줍니다. `filter: {facet: 2}`는 모든 행을 보여 주는 "전체" 버튼과 함께 표의 두 번째 열 값마다 버튼도 추가합니다. `sections:`가 없는 페이지는 front matter에 `filter:`를, 디렉터리 페이지는 `filter_text: true`를 쓰세요. JavaScript가 없으면 모든 항목이 보입니다. [마켓플레이스 스타터의 등록 안내 페이지](https://modootoday.github.io/jekyll-theme-modootoday-marketplace-starter/submit/)와 [검색 레시피](../recipes/search.ko.md)를 보세요.
 
 ## 매개변수 표
 

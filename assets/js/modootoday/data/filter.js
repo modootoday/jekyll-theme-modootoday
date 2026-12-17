@@ -33,7 +33,7 @@ export function initFilter(root) {
     box.append(chips(target, facet, rows, (value) => {
       chosen = value;
       apply();
-    }));
+    }, box.dataset.all));
   }
   input.addEventListener("input", apply);
   input.addEventListener("keydown", (e) => {

@@ -116,4 +116,24 @@ class DetailLayoutsTest < Minitest::Test
       assert_operator css.index(".mt-detail-cover--fit img"), :>, (css =~ /aspect-ratio:\s*21\s*\/\s*9/), "the fit rule follows the 21:9 media rule"
     end
   end
+
+  # Record cta: / source: (only site paths and http(s) URLs), a fact's <field>_url, and the breadcrumb above the article.
+  def test_record_actions_and_breadcrumb
+    Dir.mktmpdir do |d|
+      data = JSON.parse(File.read(File.join(Starters::Sources.path("docs"), "_data/plugins.json")))
+      data[0]["source"] = "https://example.com/lantern"
+      data[1].merge!("cta" => { "label" => "Install", "url" => "/install/" }, "category_url" => "/plugins/", "source" => "https://example.com/x")
+      data[2]["source"] = "javascript:alert(1)"
+      _, s = build_site(d, {}, files: { "_data/plugins.json" => JSON.generate(data) })
+      lantern, ledger, compass = %w[lantern ledger compass].map { |n| html(s, "plugins/#{n}.md") }
+      assert_includes lantern, '<p class="mt-detail-cta"><a class="mt-detail-btn" href="https://example.com/lantern">Source<span class="mt-sr-only">: Lantern</span></a></p>'
+      assert_includes ledger, '<a class="mt-detail-btn" href="/install/">Install<span class="mt-sr-only">: Ledger</span></a>'
+      refute_includes ledger, "example.com/x"
+      assert_includes ledger, '<div><dt>Category</dt><dd><a href="/plugins/">Publishing</a></dd></div>'
+      refute_includes compass, "mt-detail-cta"
+      refute_includes compass, "javascript:"
+      assert_match(%r{<nav class="mt-breadcrumb" aria-label="Breadcrumb"><ol>\s*<li><a href="/">.*<a href="/plugins/">Plugins</a>.*<span aria-current="page">Lantern</span>}m, lantern)
+      assert_operator lantern.index("mt-breadcrumb"), :<, lantern.index("mt-detail-head")
+    end
+  end
 end

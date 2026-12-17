@@ -1,0 +1,5 @@
+{%- comment -%}Sets mt_rec_url to include.url when it is a site path or an http(s) URL, else nil: record data can come from anywhere,
+so a field never becomes a link with another scheme.{%- endcomment -%}
+{%- assign mt_rec_url = nil -%}{%- assign _ru = include.url | strip -%}
+{%- assign _ru1 = _ru | slice: 0, 1 -%}{%- assign _ru7 = _ru | slice: 0, 7 | downcase -%}{%- assign _ru8 = _ru | slice: 0, 8 | downcase -%}
+{%- if _ru1 == "/" or _ru7 == "http://" or _ru8 == "https://" -%}{%- assign mt_rec_url = _ru -%}{%- endif -%}
