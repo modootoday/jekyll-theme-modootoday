@@ -1,7 +1,7 @@
 ---
 lang: ja
 permalink: /ja/components/kitchen-sink/
-source_rev: sha256:1552f299cb53
+source_rev: sha256:d0493fa8440b
 nav_order: 10
 title: キッチンシンク
 description: 実装済みのすべてのコンポーネントとバリエーションを 1 ページに集め、ライトとダーク、画面の幅ごとに見た目が崩れていないかを目で確認します。
@@ -147,6 +147,8 @@ sections:
 
 区切り線の後のテキストです。
 
+下の番号付きの箱は、通常の Markdown リストをグリッドに並べたものです。コンテナーの `mt-flat-list` が項目間の余白をなくします。
+
 [^1]: 脚注です。
 
 ## ブロック
@@ -256,7 +258,7 @@ flowchart LR
 
 ## ギャラリー
 
-3 つのサムネイル。
+6 つのサムネイル。
 
 - ![植物とアームチェアのある日当たりのよい部屋](../assets/images/gallery/room.webp)
 - ![低い太陽の下のピンク色の砂丘](../assets/images/gallery/dunes.webp)
@@ -498,7 +500,7 @@ gem install jekyll bundler
 
 ## 料金プラン
 
-3 つのプラン。2 つ目がおすすめです。
+2 つのプラン。2 つ目がおすすめです。
 
 ### 無料
 

@@ -1,7 +1,7 @@
 ---
 lang: ko
 permalink: /ko/components/kitchen-sink/
-source_rev: sha256:1552f299cb53
+source_rev: sha256:d0493fa8440b
 nav_order: 10
 title: 키친싱크
 description: 구현된 모든 컴포넌트와 변형을 한 페이지에 모아, 라이트·다크 모드와 화면 너비마다 모양이 어긋나지 않는지 눈으로 점검합니다.
@@ -147,6 +147,8 @@ sections:
 
 구분선 다음의 글입니다.
 
+아래 번호 상자는 일반 Markdown 목록을 그리드로 배치한 것입니다. 컨테이너의 `mt-flat-list`가 항목 사이의 간격을 없앱니다.
+
 [^1]: 각주입니다.
 
 ## 블록
@@ -256,7 +258,7 @@ flowchart LR
 
 ## 갤러리
 
-썸네일 세 개.
+썸네일 여섯 개.
 
 - ![화분과 안락의자가 있는 햇살 드는 방](../assets/images/gallery/room.webp)
 - ![낮은 해 아래 분홍빛 모래 언덕](../assets/images/gallery/dunes.webp)
@@ -498,7 +500,7 @@ gem install jekyll bundler
 
 ## 요금제
 
-요금제 세 개. 두 번째를 추천합니다.
+요금제 두 개. 두 번째를 추천합니다.
 
 ### 무료
 

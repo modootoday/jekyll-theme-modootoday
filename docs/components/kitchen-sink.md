@@ -141,6 +141,8 @@ Paragraph text with **bold**, *italic*, ~~strikethrough~~, `code` and a link to 
 
 Text after a thematic break.
 
+The numbered boxes below are a plain Markdown list laid out as a grid; `mt-flat-list` on the container drops the gap between its items.
+
 [^1]: A footnote.
 
 ## Blocks
@@ -250,7 +252,7 @@ flowchart LR
 
 ## Gallery
 
-Three thumbnails.
+Six thumbnails.
 
 - ![A sunlit room with a plant and an armchair](../assets/images/gallery/room.webp)
 - ![Pink sand dunes under a low sun](../assets/images/gallery/dunes.webp)
@@ -492,7 +494,7 @@ Two link cards.
 
 ## Pricing
 
-Three plans; the second is recommended.
+Two plans; the second is recommended.
 
 ### Free
 
