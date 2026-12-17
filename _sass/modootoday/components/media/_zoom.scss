@@ -1,0 +1,20 @@
+// Image zoom (zoom sheet; adr:modootoday/20261217045530): the button around the image draws as the image; the popover shows
+// it up to the viewport size over a dimmed page. Without popover support the button stays an image and the popover never
+// shows, since :popover-open is then an unknown selector.
+@include mt-layer(components) {
+  .mt-zoom { display: inline-block; max-width: 100%; padding: 0; border: 0; border-radius: mt(radius); background: none; color: inherit; font: inherit; vertical-align: top; }
+  .mt-figure .mt-zoom { display: block; }
+  .mt-zoom > img { display: block; }
+  // :popover-open makes the rule void where popovers are unknown (a selector test in @supports breaks Ruby Sass).
+  .mt-zoom:not(:popover-open) { cursor: zoom-in; }
+  .mt-zoom-pop { display: none; }
+  .mt-zoom-pop:popover-open { display: flex; flex-direction: column; align-items: flex-end; gap: .5rem; max-width: 96vw; max-height: 96vh; padding: 0; border: 0; background: none; overflow: visible; }
+  .mt-zoom-pop::backdrop { background: rgba(0, 0, 0, .8); }
+  .mt-zoom-pop img { max-width: 96vw; max-height: calc(96vh - 3.25rem); width: auto; height: auto; border-radius: mt(radius); }
+  .mt-zoom-close { min-height: 2.75rem; padding: .5rem 1rem; border: 1px solid mt(border); border-radius: mt(radius); background: mt(background); color: mt(foreground); font: inherit; font-size: mt-size(sm); cursor: pointer; }
+  @media (prefers-reduced-motion: no-preference) {
+    .mt-zoom-pop:popover-open { transition: opacity .15s; }
+    @starting-style { .mt-zoom-pop:popover-open { opacity: 0; } }
+  }
+  @media (forced-colors: active) { .mt-zoom-close { border-color: ButtonText; } }
+}

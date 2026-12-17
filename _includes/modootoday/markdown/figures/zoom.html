@@ -1,0 +1,8 @@
+{%- comment -%}Image zoom (modootoday.zoom or front matter zoom:, adr:modootoday/20261217045530). include.im is what follows "<img " of
+  an image alone in its paragraph or figure. Sets mt_zoom_btn (the image in a button that opens popover mt-zoom-<n>) and
+  mt_zoom_pop (the popover: a Close button, then the image again, lazy, with the same alt text). commandfor runs where
+  invoker commands exist, popovertarget where only popover does; without popover the button stays a plain image.{%- endcomment -%}
+{%- assign mt_zoom_n = mt_zoom_n | plus: 1 -%}{%- assign _zid = "mt-zoom-" | append: mt_zoom_n -%}
+{%- assign _zim = include.im | strip | remove: "/>" | strip -%}
+{%- capture mt_zoom_btn %}<button type="button" class="mt-zoom" commandfor="{{ _zid }}" command="show-popover" popovertarget="{{ _zid }}" popovertargetaction="show"><img {{ _zim }} /></button>{% endcapture -%}
+{%- capture mt_zoom_pop %}<div class="mt-zoom-pop" id="{{ _zid }}" popover><button type="button" class="mt-zoom-close" commandfor="{{ _zid }}" command="hide-popover" popovertarget="{{ _zid }}" popovertargetaction="hide" autofocus>{{ mt_t_gallery_close }}</button><img {{ _zim }} loading="lazy" decoding="async" /></div>{% endcapture -%}

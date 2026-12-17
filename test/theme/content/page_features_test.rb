@@ -1,5 +1,6 @@
 # frozen_string_literal: true
-# Page features of 1.13 built with the active bundle's Jekyll: synced tabs (adr:modootoday/20261217045130).
+# Page features of 1.13 built with the active bundle's Jekyll: synced tabs (adr:modootoday/20261217045130) and image zoom
+# (adr:modootoday/20261217045530).
 require "minitest/autorun"
 require "tmpdir"
 require "fileutils"
@@ -10,7 +11,9 @@ class PageFeaturesTest < Minitest::Test
   TABS = "---\nlayout: doc\ntitle: Tabs\nsections: [{c: tabs, name: a, group: os}, {c: tabs, name: b}]\n---\n" \
          "## A\n\n### macOS\n\n```sh\nbrew x\n```\n\n### Linux\n\n```sh\napt x\n```\n\n" \
          "## B\n\n### macOS\n\n```sh\nbrew y\n```\n\n### Linux\n\n```sh\napt y\n```\n"
-  PAGES = { "tabs.md" => TABS }.freeze
+  ZOOM = "# Zoom\n\n![A photo](/a.png)\n\n*The caption*\n\n![Alone](/b.webp)\n\n![A diagram](/c.svg)\n\nText with ![inline](/d.png) in it.\n"
+  PAGES = { "tabs.md" => TABS, "zoom.md" => "---\nlayout: doc\ntitle: Zoom\n---\n#{ZOOM}",
+            "zoom-on.md" => "---\nlayout: doc\ntitle: On\nzoom: true\n---\n#{ZOOM}", "zoom-off.md" => "---\nlayout: doc\ntitle: Off\nzoom: false\n---\n#{ZOOM}" }.freeze
 
   # Builds the theme with config (YAML under modootoday:) and returns {"tabs" => html, ..., "css" => core sheet}.
   def self.build(config)
@@ -26,7 +29,8 @@ class PageFeaturesTest < Minitest::Test
       Dir.chdir(src) { Jekyll::Site.new(conf).process }
       at_exit { FileUtils.rm_rf(dir) }
       out = PAGES.keys.to_h { |n| [File.basename(n, ".md"), File.read(File.join(dir, "_site", n.sub(".md", ".html")))] }
-      out.merge("css" => File.read(File.join(dir, "_site/assets/css/modootoday.css")).gsub(/\s+/, " "))
+      css = ->(f) { File.read(File.join(dir, "_site/assets/css", f)).gsub(/\s+/, " ") }
+      out.merge("css" => css.("modootoday.css"), "zoom.css" => css.("modootoday/media/zoom.css"))
     end
   end
 
@@ -45,5 +49,35 @@ class PageFeaturesTest < Minitest::Test
       assert_equal 2, secs.size
       secs.each { |s| assert_includes s, %(data-tabs-sync="#{attr}") }
     end
+  end
+
+  def zooms(html) = html.scan(/<button type="button" class="mt-zoom" [^>]*>/)
+
+  def test_zoom_is_off_by_default_and_on_per_page
+    off = self.class.build("")
+    assert_empty zooms(off["zoom"])
+    refute_includes off["zoom"], "media/zoom.css"
+    assert_equal 2, zooms(off["zoom-on"]).size
+    assert_includes off["zoom-on"], "/assets/css/modootoday/media/zoom.css"
+  end
+
+  def test_zoom_markup_for_figures_and_lone_images
+    html = self.class.build("modootoday: {zoom: true}\n")["zoom"]
+    assert_equal 2, zooms(html).size, "the svg and the inline image stay as they are"
+    assert_includes html, '<figure class="mt-figure"><button type="button" class="mt-zoom" commandfor="mt-zoom-1" command="show-popover" popovertarget="mt-zoom-1" popovertargetaction="show"><img src="/a.png" alt="A photo" /></button>'
+    assert_includes html, '<div class="mt-zoom-pop" id="mt-zoom-1" popover><button type="button" class="mt-zoom-close" commandfor="mt-zoom-1" command="hide-popover" popovertarget="mt-zoom-1" popovertargetaction="hide" autofocus>Close</button><img src="/a.png" alt="A photo" loading="lazy" decoding="async" /></div><figcaption>The caption</figcaption></figure>'
+    assert_match(%r{<p><button [^>]*popovertarget="mt-zoom-2"[^>]*><img src="/b.webp" alt="Alone" /></button></p>\s*<div class="mt-zoom-pop" id="mt-zoom-2" popover>}, html)
+    assert_includes html, '<img src="/c.svg" alt="A diagram" />'
+    assert_includes html, 'Text with <img src="/d.png" alt="inline" /> in it.'
+    assert_empty zooms(self.class.build("modootoday: {zoom: true}\n")["zoom-off"]), "front matter zoom: false wins"
+  end
+
+  def test_zoom_sheet_hides_the_popover_until_open_and_honours_reduced_motion
+    css = self.class.build("")["zoom.css"]
+    assert_match(/\.mt-zoom-pop ?\{ ?display: ?none;? ?\}/, css)
+    assert_match(/\.mt-zoom-pop:popover-open ?\{ ?display: ?flex/, css)
+    assert_match(/\.mt-zoom:not\(:popover-open\) ?\{ ?cursor: ?zoom-in/, css)
+    refute_match(/@supports\s+selector/, css)
+    assert_match(/@media \(prefers-reduced-motion: ?no-preference\) ?\{[^@]*transition: ?opacity[^@]*@starting-style/, css)
   end
 end

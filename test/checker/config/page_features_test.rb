@@ -14,4 +14,18 @@ class CheckPageFeaturesTest < CheckerCase
     assert_equal 1, code
     assert_includes o, "tabs_sync must be true, page or false"
   end
+
+  def test_zoom_is_a_switch_that_needs_the_figure_component
+    page "_config.yml", "modootoday:\n  zoom: true\n"
+    o, code = check("--strict")
+    assert_equal 0, code, o
+    page "_config.yml", "modootoday:\n  zoom: true\n  components: [toc]\n"
+    o, code = check("--strict")
+    assert_equal 1, code
+    assert_includes o, "zoom: true has no effect while modootoday.components leaves out figure"
+    page "_config.yml", "modootoday:\n  zoom: lightbox\n"
+    o, code = check
+    assert_equal 1, code
+    assert_includes o, "zoom must be true or false"
+  end
 end

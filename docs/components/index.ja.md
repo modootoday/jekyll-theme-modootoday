@@ -1,9 +1,10 @@
 ---
 lang: ja
 permalink: /ja/components/
-source_rev: sha256:00dab9473ce6
+source_rev: sha256:d7c688e399a4
 nav_order: 0
 layout: examples
+zoom: true
 title: コンポーネント
 description: すべてのコンポーネントについて、元の Markdown と実際の表示結果を並べて紹介します。欲しい見た目を選び、そのソースをそのままコピーして使えます。
 schema: {faq: auto}
@@ -231,6 +232,12 @@ theme: jekyll-theme-modootoday
 ![左の Markdown ソースが右のスタイル付きページになる](../assets/images/sample.svg)
 
 *左が Markdown、右が表示結果です。*
+
+front matterに `zoom: true` を書くか、サイト全体で `modootoday.zoom: true` にすると、段落に単独で置いた写真やスクリーンショットを選んだときにポップオーバーで大きく開きます。Esc、閉じるボタン、外側のクリックで閉じます。スクリプトは不要で、ポップオーバーに対応しないブラウザーでは普通の画像のままです。
+
+![植物とアームチェアのある日当たりのよい部屋](../assets/images/gallery/room.webp)
+
+*写真を選ぶと大きく表示されます。*
 
 ## ギャラリー
 
