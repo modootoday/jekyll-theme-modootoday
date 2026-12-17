@@ -8,7 +8,7 @@ sections:
   - head
   - i18n
   - registry
-last_modified_at: 2026-12-17T11:22:37+00:00
+last_modified_at: 2026-12-17T13:25:19+00:00
 ---
 # Configuration
 
@@ -302,7 +302,7 @@ bundle exec modootoday-stubs . --last-modified --write
 git commit -am "chore: stamp last_modified_at"
 ```
 
-It sets `last_modified_at:` on every page with front matter, every post and every document of a collection with `output: true`, to the author date of the newest commit that changed the file in any other line, so the commit that carries the stamp does not move it. Run it after committing your changes; files git does not track yet keep their front matter. A page with `last_modified_at: false` is left alone and shows no date. In CI, `--last-modified --check` fails while a stamp is missing or stale; it needs the whole history (`fetch-depth: 0` in `actions/checkout`), and a shallow clone is refused.
+It sets `last_modified_at:` on every page with front matter, every post and every document of a collection with `output: true`, to the author date of the newest commit that changed the file in any other line, so the commit that carries the stamp does not move it. Run it after committing your changes; files git does not track yet keep their front matter. A page with `last_modified_at: false` is left alone and shows no date, and so is a `layout: redirect` page. In CI, `--last-modified --check` fails while a stamp is missing or stale; it needs the whole history (`fetch-depth: 0` in `actions/checkout`), and a shallow clone is refused.
 
 ## Languages
 

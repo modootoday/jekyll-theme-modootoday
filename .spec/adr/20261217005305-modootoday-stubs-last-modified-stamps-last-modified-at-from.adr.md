@@ -3,7 +3,7 @@ id: adr:modootoday/20261217005305
 title: "modootoday-stubs --last-modified stamps last_modified_at from git for the sitemap, JSON-LD and the visible date"
 status: active
 created: 2026-12-17T00:53:05Z
-updated: 2026-12-17T00:53:05Z
+updated: 2026-12-17T13:24:38Z
 rel:
   governs: [lib/modootoday/stubs]
 ---
@@ -17,7 +17,7 @@ Docs and help pages had no `dateModified`, no visible "Last updated" and no site
 ## Decision
 
 - `modootoday-stubs SRC --last-modified` writes `last_modified_at:` into the front matter of every page with front matter, every post and every document of a collection with `output: true`. The value is the ISO 8601 author date of the newest commit that changed the file in any line other than `last_modified_at:`, so the commit that carries a stamp does not move it, and a rebase keeps it.
-- The line is replaced in place or added before the closing `---`; nothing else in the file changes. Files git does not track, record pages, PWA stubs and `last_modified_at: false` are left alone.
+- The line is replaced in place or added before the closing `---`; nothing else in the file changes. Files git does not track, record pages, pages whose front matter sets `layout: redirect` (they have no content of their own to date), PWA stubs and `last_modified_at: false` are left alone.
 - It follows the stub writer's modes: preview by default, `--write`, and `--check` (exit 1 when a stamp is missing or stale). It refuses to run outside a git repository or in a shallow clone, where every file would get the same date.
 - The theme reads the value where it already did (the visible "Last updated" in the page meta row, the byline, `article:modified_time`, the article node's `dateModified`, the feed's `updated`), and now also in the page node's `dateModified`. `jekyll-sitemap` writes it as `lastmod`. Nothing new is shown on a page that did not show a date before.
 

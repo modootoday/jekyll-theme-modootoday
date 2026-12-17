@@ -76,6 +76,8 @@ Visual: studio, editorial and terminal starters: filter chips, tags, badges and 
 - In a narrow hero with the studio or editorial preset, the text-link action takes the same row height as the button below it. (adr:modootoday/20261216231716)
 - A job's salary in the facts list groups its digits in threes ("50 000–70 000 USD / year"). (adr:modootoday/20261217112940)
 - A job's salary groups digits only from five digits up, groups both ends of a range alike ("9 500–12 000"), shows a lone max as "Up to 70 000 USD" and a lone min as "From 50 000 USD" instead of raw data, and keeps "/ year" on the same line. (adr:modootoday/20261217112940)
+- `modootoday-stubs --check` no longer reports a stub or stamped page with non-ASCII text as out of date right after `--write`. (adr:modootoday/20261217005305)
+- `modootoday-stubs --last-modified` no longer stamps pages whose front matter sets `layout: redirect`. (adr:modootoday/20261217005305)
 
 ## [1.12.0] - 2026-12-16
 

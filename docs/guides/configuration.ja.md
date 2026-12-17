@@ -2,7 +2,7 @@
 lang: ja
 permalink: /ja/guides/configuration/
 translation_of: true
-source_rev: sha256:14f634e38ccd
+source_rev: sha256:294f7bca8b3f
 nav_order: 20
 title: 設定
 description: _config.yml の modootoday キーに書くサイト全体の設定をすべてまとめ、それぞれの既定値、変わる点、詳しく説明しているページを示します。
@@ -12,7 +12,7 @@ sections:
   - head
   - i18n
   - registry
-last_modified_at: 2026-12-17T12:24:10+00:00
+last_modified_at: 2026-12-17T13:25:19+00:00
 ---
 # 設定
 
@@ -306,7 +306,7 @@ bundle exec modootoday-stubs . --last-modified --write
 git commit -am "chore: stamp last_modified_at"
 ```
 
-front matter のあるすべてのページ、すべての記事、`output: true` のコレクションのすべてのドキュメントに `last_modified_at:` を書きます。値はそのファイルのほかの行を変えた最新のコミットの作成日なので、この値を含むコミットが日付を動かすことはありません。変更をコミットしてから実行します。git がまだ追跡していないファイルの front matter はそのままです。`last_modified_at: false` のページには触れず、日付も表示しません。CI では `--last-modified --check` が、値がないか古いと失敗します。全履歴が必要で(`actions/checkout` の `fetch-depth: 0`)、浅いクローンでは実行を拒否します。
+front matter のあるすべてのページ、すべての記事、`output: true` のコレクションのすべてのドキュメントに `last_modified_at:` を書きます。値はそのファイルのほかの行を変えた最新のコミットの作成日なので、この値を含むコミットが日付を動かすことはありません。変更をコミットしてから実行します。git がまだ追跡していないファイルの front matter はそのままです。`last_modified_at: false` のページには触れず、日付も表示しません。`layout: redirect` のページにも触れません。CI では `--last-modified --check` が、値がないか古いと失敗します。全履歴が必要で(`actions/checkout` の `fetch-depth: 0`)、浅いクローンでは実行を拒否します。
 
 ## 言語
 
