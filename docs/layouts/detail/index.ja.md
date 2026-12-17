@@ -1,7 +1,7 @@
 ---
 lang: ja
 permalink: /ja/layouts/detail/
-source_rev: sha256:5bd5bbb86b45
+source_rev: sha256:6e4e71e157f4
 nav_order: 30
 title: 詳細ページ
 description: プロジェクト、事例、求人、イベント、ポッドキャストのエピソードを 1 件ずつ 1 ページで表示し、概要のリスト、行動喚起 1 つ、構造化データを備えます。
@@ -36,6 +36,8 @@ apply: mailto:jobs@example.com
 ```
 
 採用組織はサイトの発行者（`modootoday.schema.publisher`）です。JobPosting の `description` は Google の求めどおりページ本文の HTML で、`address:` は勤務地の PostalAddress になります(なければ `location` が地域名)。`date` がない、`location` と `remote` のどちらもない、未知の `employment` の値のときは `modootoday-check` が報告し、リモートでない求人に Google が必須とする `address.country` がなければ警告します。
+
+事実の一覧は 5 桁以上の給与を 3 桁ごとに狭い改行なしスペースで区切って書きます（`6 000 000–8 000 000 JPY / year`）。SI と ISO 80000-1 が勧める書き方で、どの言語でも同じに読めます。JobPosting のデータには数値をそのまま入れます。
 
 ## イベント
 

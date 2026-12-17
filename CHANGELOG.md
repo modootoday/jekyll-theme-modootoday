@@ -74,6 +74,7 @@ Visual: studio, editorial and terminal starters: filter chips, tags, badges and 
 - A page with `lang: all` that shares `ref:` with other pages no longer prints hreflang links for them or sends the language switcher to them.
 - Modootoday-check no longer reports a site's own layouts as missing when _config.yml sets layouts_dir.
 - In a narrow hero with the studio or editorial preset, the text-link action takes the same row height as the button below it. (adr:modootoday/20261216231716)
+- A job's salary in the facts list groups its digits in threes ("50 000–70 000 USD / year"). (adr:modootoday/20261217112940)
 
 ## [1.12.0] - 2026-12-16
 

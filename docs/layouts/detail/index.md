@@ -34,6 +34,8 @@ apply: mailto:jobs@example.com
 
 The hiring organization is the site publisher (`modootoday.schema.publisher`). The JobPosting `description` is the page body as HTML, as Google asks, and `address:` becomes the job location's PostalAddress (without it, `location` is its locality). `modootoday-check` reports a job without `date`, without `location` or `remote`, or with an unknown `employment`, and warns when a job that is not remote has no `address.country`, which Google requires.
 
+The facts list writes a salary of five or more digits in groups of three, split by a narrow no-break space (`50 000–70 000 USD / year`), as SI and ISO 80000-1 advise, so it reads the same in every language; the JobPosting data keeps the plain numbers.
+
 ## Event
 
 ```yaml

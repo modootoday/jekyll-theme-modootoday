@@ -12,7 +12,7 @@ Dates use the language's post date format; times print when the value has one, i
 {%- when "job" -%}
 {%- if page.location %}<div><dt>{{ mt_t_layouts_location }}</dt><dd>{{ page.location }}</dd></div>{% endif -%}
 {%- if page.employment %}<div><dt>{{ mt_t_layouts_employment }}</dt><dd>{{ page.employment }}</dd></div>{% endif -%}
-{%- if page.salary %}<div><dt>{{ mt_t_layouts_salary }}</dt><dd>{% if page.salary.min %}{{ page.salary.min }}{% if page.salary.max %}–{{ page.salary.max }}{% endif %} {{ page.salary.currency }}{% if page.salary.unit %} / {{ page.salary.unit | downcase }}{% endif %}{% else %}{{ page.salary }}{% endif %}</dd></div>{% endif -%}
+{%- if page.salary %}<div><dt>{{ mt_t_layouts_salary }}</dt><dd>{% if page.salary.min %}{% include modootoday/detail/grouped.html value=page.salary.min %}{{ mt_grouped }}{% if page.salary.max %}{% include modootoday/detail/grouped.html value=page.salary.max %}–{{ mt_grouped }}{% endif %} {{ page.salary.currency }}{% if page.salary.unit %} / {{ page.salary.unit | downcase }}{% endif %}{% else %}{{ page.salary }}{% endif %}</dd></div>{% endif -%}
 {%- if page.date %}<div><dt>{{ mt_t_layouts_posted }}</dt><dd><time datetime="{{ page.date | date: '%Y-%m-%d' }}">{{ page.date | date: _df }}</time></dd></div>{% endif -%}
 {%- if page.deadline %}<div><dt>{{ mt_t_layouts_deadline }}</dt><dd><time datetime="{{ page.deadline | date: '%Y-%m-%d' }}">{{ page.deadline | date: _df }}</time></dd></div>{% endif -%}
 {%- when "event" -%}
