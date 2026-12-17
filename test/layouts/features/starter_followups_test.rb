@@ -31,11 +31,20 @@ class StarterFollowupsTest < Minitest::Test
   # L10: grid cards line titles up through subgrid rows, only where subgrid is supported.
   def test_grid_cards_share_rows_through_subgrid
     blog = css("modootoday-blog.css")
-    sub = blog[/@supports \(grid-template-rows: ?subgrid\) ?\{.*?\} ?\}/]
+    sub = blog[/@supports \(grid-template-rows: ?subgrid\).*?(?=\.mt-badge\[data-variant)/]
     assert sub, "a subgrid block behind @supports"
-    assert_match(/> \.mt-card-post:not\(\.mt-card-post-featured\) ?\{ ?display: grid; grid-row: span 4; grid-template-rows: subgrid; row-gap: 0/, sub)
+    l = 'mt-post-list:is\(\[data-variant="?grid"?\], \[data-variant="?magazine"?\]\)'
+    # Every card, the lead too, spans the same tracks, or a lead beside other cards staggers their rows.
+    assert_match(/\.#{l} > \.mt-card-post ?\{ ?display: grid; grid-row: span 2; grid-template-rows: subgrid; row-gap: 0/, sub)
+    refute_includes sub, ":not(.mt-card-post-featured)"
+    # A card spans only the tracks its list uses: an empty track still costs the list's 2rem row gap.
+    assert_match(/\.#{l}:has\(\.mt-card-post-excerpt\) > \.mt-card-post ?\{ ?grid-row: span 3/, sub)
+    assert_match(/\.#{l}:has\(\.mt-card-post-cover\) > \.mt-card-post ?\{ ?grid-row: span 3/, sub)
+    assert_match(/\.#{l}:has\(\.mt-card-post-cover\):has\(\.mt-card-post-excerpt\) > \.mt-card-post ?\{ ?grid-row: span 4/, sub)
+    assert_match(/\.mt-card-post-excerpt ?\{ ?grid-row: -2/, sub)
     assert_match(/> \.mt-card-post-body ?\{ ?display: contents/, sub)
-    assert_match(/\.mt-card-post-title ?\{ ?grid-row: 3/, sub)
+    # The wide magazine lead keeps its own two columns.
+    assert_match(/min-width: 48rem\) ?\{ ?\.mt-post-list\[data-variant="?magazine"?\] > \.mt-card-post-featured ?\{ ?grid-template-rows: none/, sub)
   end
 
   # N7: inline code stays inline (no block-like chip) and a wrapped span keeps its padding on each line.
