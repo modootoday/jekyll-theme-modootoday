@@ -61,6 +61,13 @@ for (const scheme of SCHEMES) {
       await page.evaluate(() => document.fonts.ready);
       // A full-page shot is taller than the viewport: pictures below it would load and decode or not by timing.
       await page.evaluate(() => Promise.all([...document.images].map((i) => { i.loading = "eager"; return i.decode().catch(() => null); })));
+      // A player shows its duration (0:00 / 0:03, not 0:00 / 0:00) only once metadata loads: wait for it, an error or 10s.
+      await page.evaluate(() => Promise.all([...document.querySelectorAll("audio, video")].map((m) => (m.readyState >= 1 || m.error ? null : new Promise((done) => {
+        m.addEventListener("loadedmetadata", done, { once: true });
+        m.addEventListener("error", done, { once: true });
+        setTimeout(done, 10000);
+        if (m.preload == "none") { m.preload = "metadata"; m.load(); }
+      })))));
       const buf = await page.screenshot({ fullPage: true, animations: "disabled", caret: "hide" });
       if (update) { fs.writeFileSync(path.join(baseline, name + ".png"), buf); rows.push({ name, status: "updated" }); continue; }
       const bp = path.join(baseline, name + ".png");
