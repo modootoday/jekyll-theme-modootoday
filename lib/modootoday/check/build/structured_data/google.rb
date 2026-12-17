@@ -12,11 +12,11 @@ module Modootoday
           "Course" => "the Course info rich result was retired from Google Search in 2025; a Course list (an ItemList of courses on a summary page) remains",
         }.freeze
         # Rich results Google phased out in June 2025, keyed by the node that carried them (adr:modootoday/20261217004557).
+        # The vehicle listing is not named: its Car with offers is also a valid product snippet.
         PHASED_OUT = {
           "ClaimReview" => ["ClaimReview", ->(_) { true }],
           "SpecialAnnouncement" => ["SpecialAnnouncement", ->(_) { true }],
           "Occupation" => ["estimated salary", ->(n) { n.key?("estimatedSalary") }],
-          "Car" => ["vehicle listing", ->(n) { n.key?("offers") }],
           "VideoObject" => ["learning video", ->(n) { n.key?("learningResourceType") || n.key?("educationalAlignment") }],
           "Book" => ["Book Actions", ->(n) { n.key?("potentialAction") }],
         }.freeze

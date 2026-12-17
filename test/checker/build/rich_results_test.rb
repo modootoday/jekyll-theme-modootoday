@@ -93,10 +93,11 @@ class RichResultsTest < Minitest::Test
       { "@type" => "ClaimReview", "claimReviewed" => "x" } => "ClaimReview",
       { "@type" => "SpecialAnnouncement", "name" => "x" } => "SpecialAnnouncement",
       { "@type" => "Occupation", "name" => "x", "estimatedSalary" => [] } => "estimated salary",
-      { "@type" => "Car", "name" => "x", "offers" => { "@type" => "Offer", "price" => 1, "priceCurrency" => "USD" } } => "vehicle listing",
       { "@type" => "VideoObject", "name" => "x", "learningResourceType" => "lecture" } => "learning video",
       { "@type" => "Book", "name" => "x", "potentialAction" => { "@type" => "ReadAction" } } => "Book Actions",
     }.each { |node, word| assert_match(/#{word}.*retired from Google Search in 2025/i, warns(node).join, word) }
     assert_empty warns({ "@type" => "VideoObject", "name" => "x" }), "a plain video keeps its rich result"
+    car = { "@type" => "Car", "name" => "x", "offers" => { "@type" => "Offer", "price" => 1, "priceCurrency" => "USD" } }
+    refute_match(/retired/, warns(car).join, "a Car with offers can still be a product snippet")
   end
 end
