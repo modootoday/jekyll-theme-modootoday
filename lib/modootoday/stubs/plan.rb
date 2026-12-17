@@ -36,7 +36,8 @@ module Modootoday
       def change(path, body)
         file = @s.path(path)
         return Change.new(path, body, "missing") unless File.exist?(file)
-        Change.new(path, body, "stale") unless File.binread(file) == body
+        # Bytes on both sides: a UTF-8 body never equals a binary read of the same non-ASCII file.
+        Change.new(path, body, "stale") unless File.binread(file) == body.b
       end
     end
   end
