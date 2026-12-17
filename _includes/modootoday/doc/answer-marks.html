@@ -1,5 +1,6 @@
 {%- comment -%}The opening tags of the summary and Sources blocks, the one source for printing them (doc/summary.html,
-  doc/sources.html) and for finding them in rendered HTML (doc.html, jsonld/answer.html). Whole tags start with "<", which
+  doc/sources.html, and news/notes.html for a news article's own Sources) and for finding them in rendered HTML (doc.html, jsonld/answer.html). Whole tags start with "<", which
   Markdown text and code spans escape, so a page cannot fake a block by quoting its attribute.{%- endcomment -%}
 {%- assign mt_mark_summary = '<p class="mt-summary" data-part="summary">' -%}
 {%- assign mt_mark_sources = '<section class="mt-sources" data-part="sources"' -%}
+{%- assign mt_mark_news_sources = '<section class="mt-news-sources" data-part="sources"' -%}
