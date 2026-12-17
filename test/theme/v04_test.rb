@@ -61,7 +61,7 @@ class V04Test < Minitest::Test
     assert(idx.any? { _1["title"] == "Home" && _1["url"] == "/" })
     assert(idx.any? { _1["title"] == "Hello" && _1["text"].include?("Body text") })
     h = read("index.html")
-    assert_includes h, 'class="mt-search" role="search" data-index="/search.json"'
+    assert_includes h, '<search class="mt-search" data-index="/search.json"'
     assert_includes h, "search.js"
   end
 

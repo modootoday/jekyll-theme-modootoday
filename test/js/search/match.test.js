@@ -18,8 +18,8 @@ const INDEX = [
 
 // A page with the header box (extra attributes on .mt-search) whose index fetch returns a copy of index.
 async function page(attrs = "", index = INDEX, lang = "en") {
-  const html = `<!doctype html><html lang="${lang}"><body><div class="mt-search" data-index="/search.json" data-lang="en"${attrs} hidden>` +
-    `<input type="search"><ul class="mt-search-results"></ul></div></body></html>`;
+  const html = `<!doctype html><html lang="${lang}"><body><search class="mt-search" data-index="/search.json" data-lang="en"${attrs} hidden>` +
+    `<input type="search"><ul class="mt-search-results"></ul></search></body></html>`;
   const w = new JSDOM(html, { runScripts: "outside-only", url: "https://x.test/" }).window;
   w.fetch = async () => ({ json: async () => JSON.parse(JSON.stringify(index)) });
   await run("chrome/search.js", w);

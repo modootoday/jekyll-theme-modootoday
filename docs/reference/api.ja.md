@@ -1,7 +1,7 @@
 ---
 lang: ja
 permalink: /ja/reference/api/
-source_rev: sha256:8492d47eb041
+source_rev: sha256:4e05332f88cf
 nav_order: 10
 title: 公開 API
 description: このテーマがサイト向けに文書化している名前、クラス、include、ファイルをまとめます。メジャーバージョンの中では変わらず、変わるときの決まりも説明します。
@@ -122,7 +122,7 @@ description: このテーマがサイト向けに文書化している名前、�
 | 記事フッター | `article.mt-doc` | `.mt-share` ボタン、`nav.mt-post-nav`、`section.mt-related`、`.mt-news-correction`、`.mt-news-sources` | `[data-part]` = share, post-nav, related, sources |
 | 記事カード | `article.mt-card-post` | `.mt-card-post-cover`、`.mt-card-post-meta`、`.mt-card-post-title`、`.mt-card-post-excerpt` | `.mt-card-post-featured`、`[data-kind=news]`、`.mt-post-list[data-variant=list\|grid\|magazine]` |
 | ニューストップ | `div.mt-news-top` | `.mt-news-lead`、`.mt-news-secondary`、`section.mt-news-latest`、`section.mt-news-section` | `[data-category]`、`.mt-badge[data-variant=breaking\|live]` |
-| 検索 | `div.mt-search[role=search]` | 入力欄、`.mt-search-results` | `[data-match=terms]`、`[data-compact]`、`[data-results]` |
+| 検索 | `search.mt-search` | 入力欄、`.mt-search-results` | `[data-match=terms]`、`[data-compact]`、`[data-results]` |
 | 絞り込み | `[data-mt-filter]` | `div.mt-filter`、`.mt-filter-chips[role=group]` > `button[aria-pressed]` | `[data-facet]`、外れた項目の `[hidden]` |
 | グラフ | `figure.mt-chart` | `.mt-chart-canvas`（グラフのモジュールがキャプションを名前にした `canvas[role=img]` を描くまで `[hidden]`）、`.mt-chart-data` > `div.mt-table` > `table`（`figure.mt-chart table`。描いた後は `details` > `summary` の中に畳まれる）、`figcaption` | `[data-type]`、`[data-opts]`、色のフック `--mt-chart-1`〜`--mt-chart-8`、`--mt-chart-grid`、`--mt-chart-text` |
 | ウィジェット | `section.mt-c-widget`、`.mt-widget` を付けたサイトの custom element | `.mt-widget-fallback`（セクションのテキスト、または `widget.fallback` の文。要素が定義されると隠れる） | `[data-props]`（props の JSON） |

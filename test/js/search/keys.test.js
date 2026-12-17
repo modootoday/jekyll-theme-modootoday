@@ -8,8 +8,8 @@ const { run } = require("../support/module.js");
 const INDEX = [{ title: "Install", url: "/install/", lang: "en", text: "Add the gem." }];
 
 async function page() {
-  const html = '<!doctype html><html lang="en"><body><p id="p">x</p><a id="after" href="#">after</a><div class="mt-search" data-index="/search.json" hidden>' +
-    '<input type="search"><ul class="mt-search-results"></ul></div></body></html>';
+  const html = '<!doctype html><html lang="en"><body><p id="p">x</p><a id="after" href="#">after</a><search class="mt-search" data-index="/search.json" hidden>' +
+    '<input type="search"><ul class="mt-search-results"></ul></search></body></html>';
   const w = new JSDOM(html, { url: "https://x.test/" }).window;
   let fetched = 0;
   w.fetch = async () => {
@@ -65,8 +65,8 @@ test("Tab out of the box closes the results, and focus back in shows them again"
 });
 
 test("?q= hydrates and renders live results on a search page form", async () => {
-  const html = '<!doctype html><html lang="en"><body><div class="mt-search" data-index="/search.json" hidden>' +
-    '<input type="search"><ul class="mt-search-results"></ul></div>' +
+  const html = '<!doctype html><html lang="en"><body><search class="mt-search" data-index="/search.json" hidden>' +
+    '<input type="search"><ul class="mt-search-results"></ul></search>' +
     '<form class="mt-search-form" action="https://duckduckgo.com/"><input id="mt-search-q" type="search" name="q"></form></body></html>';
   const w = new JSDOM(html, { url: "https://x.test/search/?q=install" }).window;
   w.fetch = async () => ({ json: async () => JSON.parse(JSON.stringify(INDEX)) });
