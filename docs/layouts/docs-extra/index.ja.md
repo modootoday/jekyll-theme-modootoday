@@ -2,7 +2,7 @@
 lang: ja
 permalink: /ja/layouts/docs-extra/
 translation_of: true
-source_rev: sha256:03c0c9e287e5
+source_rev: sha256:d13433960d79
 nav_order: 60
 title: ドキュメント拡張
 description: リファレンス、変更履歴、ロードマップ、用語集、ハブ、コース、書籍のページを共通の任意スタイルシート 1 つで作るレイアウトと、それぞれの front matter を説明します。
@@ -54,7 +54,7 @@ feed_title: My project releases
 
 各項目はリリースの `url` に、なければ `home:`(既定は `feed_source` のページ)にあるそのバージョンの見出しにリンクします。項目の id はサイトのホスト、リリースの日付、バージョンから作るので、フィードリーダーに同じリリースが二度出ることはありません。
 
-`feed_source: data` はページの代わりに `_data/releases.yml` を読みます。テーマはこのファイルを書きません。手で書くか自分のスクリプトで作り、`home:` にはリリースを並べるページを書いてください。このファイルは新しい順のリストで、各項目に `version`、`date`、省略できる `url`、そして `sections`(それぞれ `name` とその `items`)か変更履歴レイアウトの五つのキーのどちらかを置きます。
+`feed_source: data` はページの代わりに `_data/releases.yml` を読みます。テーマはこのファイルを書きません。手で書くか自分のスクリプトで作り、`home:` にはリリースを並べるページを書いてください。このファイルは新しい順のリストで、各項目に `version`、`date`、省略できる `url`、そして `sections`(それぞれ `name` とその `items`)か `changelog` レイアウトの五つのキーのどちらかを置きます。
 
 ```yaml
 # _data/releases.yml

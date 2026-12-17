@@ -2,7 +2,7 @@
 lang: ko
 permalink: /ko/layouts/docs-extra/
 translation_of: true
-source_rev: sha256:03c0c9e287e5
+source_rev: sha256:d13433960d79
 nav_order: 60
 title: 문서 확장
 description: 레퍼런스, 변경 이력, 로드맵, 용어집, 허브, 강좌, 책 페이지를 공유 선택 스타일시트 하나로 만드는 레이아웃과 각 레이아웃의 front matter를 설명합니다.
@@ -54,7 +54,7 @@ feed_title: My project releases
 
 항목은 릴리스의 `url`로 연결되고, 없으면 `home:`(기본은 `feed_source` 페이지)의 그 버전 제목으로 연결됩니다. 항목 id는 사이트 호스트, 릴리스 날짜, 버전으로 만들어지므로 피드 리더에 같은 릴리스가 두 번 나오지 않습니다.
 
-`feed_source: data`는 페이지 대신 `_data/releases.yml`을 읽습니다. 테마는 이 파일을 쓰지 않습니다. 직접 쓰거나 자신의 스크립트로 만들고, `home:`에는 릴리스를 나열하는 페이지를 적으세요. 이 파일은 최신순 목록이고, 항목마다 `version`, `date`, 선택인 `url`, 그리고 `sections`(각각 `name`과 그 `items`)를 두거나 그 대신 변경 이력 레이아웃의 다섯 키를 둡니다.
+`feed_source: data`는 페이지 대신 `_data/releases.yml`을 읽습니다. 테마는 이 파일을 쓰지 않습니다. 직접 쓰거나 자신의 스크립트로 만들고, `home:`에는 릴리스를 나열하는 페이지를 적으세요. 이 파일은 최신순 목록이고, 항목마다 `version`, `date`, 선택인 `url`, 그리고 `sections`(각각 `name`과 그 `items`)를 두거나 그 대신 `changelog` 레이아웃의 다섯 키를 둡니다.
 
 ```yaml
 # _data/releases.yml
