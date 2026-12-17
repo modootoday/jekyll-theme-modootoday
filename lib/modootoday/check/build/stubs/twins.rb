@@ -9,7 +9,8 @@ module Modootoday
     # 7. --twins: every Markdown page (except README.md, `twin: false` and `layout: error`) has /<page>/index.md
     #    (/index.md for index.md), byte-identical to its source body except for rewritten relative links (TwinLinks).
     #    A reference page's packages: table and any c: chart data: tables are included as Markdown (adr:modootoday/20261130030201);
-    #    summary: and sources: frame the whole as a quoted first line and a last ## section (adr:modootoday/20261217053059).
+    #    summary: and sources: frame the whole as a quoted first line and a last ## section (adr:modootoday/20261217053059),
+    #    and a translation_of page's note follows that line as a > [!NOTE] alert (adr:modootoday/20261217024902).
     #    llms.txt / llms-full.txt exist at / and at /<lang>/ for each language with pages; every same-site link in llms.txt
     #    must reach a file in the built site, and llms-full.txt contains every page body of its language.
     module Twins
@@ -98,7 +99,7 @@ module Modootoday
         return [tw, "start with #{head.lines.first.strip.inspect}"] unless tw.start_with?(head)
         return [tw, "end with the Sources list #{tail.strip.inspect}"] unless tw.end_with?(tail)
         tw = tw[head.size...(tw.size - tail.size)]
-        note = AnswerFrame.note(ctx, fm, lang)&.match(tw)
+        note = AnswerFrame.note(ctx, fm, lang, rel)&.match(tw)
         [note ? tw[note[0].size..] : tw, nil]
       end
 

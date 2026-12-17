@@ -29,18 +29,30 @@ class AnswerTest < Minitest::Test
     "t/legal2.md" => ["layout: legal\ntitle: Terms 2\neffective: 2026-01-01\nsummary: Hidden.\n#{SOURCES}",
                       "Code `<section class=\"mt-sources\" data-part=\"sources\">` <span data-part=\"summary\">raw</span>\n"],
     "t/long.md" => ["title: Long\nsummary: \"#{'word ' * 70}\"\n"],
-    "ko/t/answer.md" => ["title: 답\ntranslation_of: true\nsummary: 짧은 답.\n", "# 답\n\n본문.\n"]
+    "ko/t/answer.md" => ["title: 답\ntranslation_of: true\nsummary: 짧은 답.\n", "# 답\n\n본문.\n"],
+    "t/def.md" => ["title: Def\n", "# Def\n"],
+    "ko/t/def.md" => ["title: 기본값\n", "# 기본값\n"],
+    "ko/t/off.md" => ["title: 끔\ntranslation_of: \"false\"\n", "# 끔\n"],
+    "t/off.md" => ["title: Off\n", "# Off\n"]
   }.freeze
   FILES = { "t/answer.md.txt" => "---\nlayout: twin\ntwin_of: answer.md\npermalink: /t/answer/index.md\n---\n",
             "t/quote.md.txt" => "---\nlayout: twin\ntwin_of: quote.md\npermalink: /t/quote/index.md\n---\n",
             "ko/t/folder.md.txt" => "---\nlayout: twin\ntwin_of: folder.md\npermalink: /ko/t/folder/index.md\n---\n",
             "t/enc.md.txt" => "---\nlayout: twin\ntwin_of: enc.md\npermalink: /t/enc/index.md\n---\n",
             "t/multi.md.txt" => "---\nlayout: twin\ntwin_of: multi.md\npermalink: /t/multi/index.md\n---\n",
-            "ko/t/answer.md.txt" => "---\nlayout: twin\ntwin_of: answer.md\npermalink: /ko/t/answer/index.md\n---\n" }.freeze
+            "ko/t/answer.md.txt" => "---\nlayout: twin\ntwin_of: answer.md\npermalink: /ko/t/answer/index.md\n---\n",
+            "ko/t/def.md.txt" => "---\nlayout: twin\ntwin_of: def.md\npermalink: /ko/t/def/index.md\n---\n",
+            "ko/t/off.md.txt" => "---\nlayout: twin\ntwin_of: off.md\npermalink: /ko/t/off/index.md\n---\n" }.freeze
+
+  # translation_of through defaults: for one page, after the starter's own defaults.
+  def self.defaults
+    cfg = YAML.safe_load(File.read("#{Starters::Sources.path('docs')}/_config.yml"), permitted_classes: [Date, Time])
+    YAML.dump("defaults" => Array(cfg["defaults"]) + [{ "scope" => { "path" => "ko/t/def.md" }, "values" => { "translation_of" => true } }])
+  end
 
   def self.cache = @cache ||= {}
 
-  def built = self.class.cache[:site] ||= Dir.mktmpdir.then { |dir| at_exit { FileUtils.rm_rf(dir) }; build_site(dir, PAGES, files: FILES) }
+  def built = self.class.cache[:site] ||= Dir.mktmpdir.then { |dir| at_exit { FileUtils.rm_rf(dir) }; build_site(dir, PAGES, files: FILES, config: self.class.defaults) }
 
   def test_doc_prints_the_summary_under_the_title_and_the_sources_at_the_end
     h = html(built.last, "t/answer")
@@ -125,8 +137,21 @@ class AnswerTest < Minitest::Test
     line = note["note"].sub("[original]", "[#{note['original']}](<https://example.org/t/answer/>)")
     assert File.read("#{built.last}/ko/t/answer/index.md").start_with?("> **요약:** 짧은 답.\n\n> [!NOTE]\n> #{line}\n\n# 답\n")
     assert_includes File.read("#{built.last}/ko/llms-full.txt"), "> [!NOTE]\n> #{line}\n\n# 답\n"
+    assert File.read("#{built.last}/ko/t/def/index.md").start_with?("> [!NOTE]\n> "), "translation_of from defaults"
+    refute_includes File.read("#{built.last}/ko/t/off/index.md"), "[!NOTE]", "the string \"false\" is false"
+    refute_includes html(built.last, "ko/t/off"), 'data-part="translation"'
     o, = check(*built, "--twins")
-    refute_match(%r{ko/t/answer}, o)
+    refute_match(%r{ko/t/(answer|def|off)}, o)
+  end
+
+  # The checker escapes the link label as translation-note.html does (\\, [ and ]), and "false" turns the note off.
+  def test_the_twin_note_rule_escapes_the_label_as_the_include_does
+    cat = { "ko" => { "translation" => { "note" => "N [original].", "original" => "a\\b [x]" } } }
+    ctx = Struct.new(:i18n, :site_cfg, :src).new(cat, {}, Dir.pwd)
+    re = Modootoday::Check::AnswerFrame.note(ctx, { "translation_of" => true }, "ko", "p.md")
+    assert_match re, "> [!NOTE]\n> N [a\\\\b \\[x\\]](<https://e.org/p/>).\n\nBody".b
+    refute_match re, "> [!NOTE]\n> N [a\\b [x]](<https://e.org/p/>).\n\nBody".b
+    assert_nil Modootoday::Check::AnswerFrame.note(ctx, { "translation_of" => "false" }, "ko", "p.md")
   end
 
   # The frame's site URLs are Liquid's absolute_url, rebuilt without Addressable (the checker runs outside any bundle).

@@ -1,10 +1,10 @@
 {%- comment -%}The note that a page is a translation, printed under its h1 when front matter sets translation_of (adr:modootoday/20261217024902).
-  true (or "true"): the original is the default-language page, post or document sharing page.ref, else this URL without
+  true (or "true"; "false" is false): the original is the default-language page, post or document sharing page.ref, else this URL without
   its leading /<lang>/; a site path names the original. Text: translation.note with [original] as a link labelled translation.original.
   Nothing prints on a default-language page, when the original is not found or is this page. Needs modootoday/i18n.html first.
   include.page (default: page) is the translated page; format="md" writes a GFM note alert for Markdown twins and llms-full.{%- endcomment -%}
 {%- assign _tp = include.page | default: page -%}{%- assign _tn = _tp.translation_of -%}{%- assign _tn_def = site.lang | default: "en" -%}{%- assign _tn_u = nil -%}
-{%- assign _tn_l = _tp.lang | default: _tn_def -%}{%- if _tn_l == "all" -%}{%- assign _tn_l = site.lang | default: "en" -%}{%- endif -%}{%- if _tn == "true" -%}{%- assign _tn = true -%}{%- endif -%}
+{%- assign _tn_l = _tp.lang | default: _tn_def -%}{%- if _tn_l == "all" -%}{%- assign _tn_l = site.lang | default: "en" -%}{%- endif -%}{%- if _tn == "true" -%}{%- assign _tn = true -%}{%- elsif _tn == "false" -%}{%- assign _tn = false -%}{%- endif -%}
 {%- if _tn and _tn_l != _tn_def -%}
 {%- if _tn == true -%}
 {%- if _tp.ref -%}{%- include modootoday/ref-url.html ref=_tp.ref lang=_tn_def exact=true -%}{%- assign _tn_u = mt_ref_url -%}
@@ -24,7 +24,7 @@
 {%- if _tn == _tp.url -%}{%- assign _tn = nil -%}{%- endif -%}
 {%- if _tn and _tn != "" and include.format == "md" -%}
 {%- if site.url and site.url != "" -%}{%- assign _tn_m = _tn | absolute_url -%}{%- else -%}{%- assign _tn_m = _tn | relative_url -%}{%- endif -%}
-{%- capture _tn_a %}[{{ mt_t_translation_original | replace: "[", "\[" | replace: "]", "\]" }}](<{{ _tn_m }}>){% endcapture -%}
+{%- capture _tn_a %}[{{ mt_t_translation_original | replace: "\", "\\\\" | replace: "[", "\[" | replace: "]", "\]" }}](<{{ _tn_m }}>){% endcapture -%}
 > [!NOTE]
 > {{ mt_t_translation_note | replace: "[original]", _tn_a }}
 

@@ -24,7 +24,8 @@ module DocsRules
         layout = p.fm.key?("layout") ? p.fm["layout"] : Modootoday::Stubs::Source.default_in(config, p.rel, "layout", root: root)
         next if layout.to_s == "redirect" || !original?(pages, p)
 
-        unless p.fm["translation_of"]
+        on = p.fm.key?("translation_of") ? p.fm["translation_of"] : Modootoday::Stubs::Source.default_in(config, p.rel, "translation_of", root: root)
+        if !on || on == "false"
           out["Translations: translation_of on translated pages"] << "#{p.rel}: set translation_of: true so the layout prints the translation note"
           next
         end
