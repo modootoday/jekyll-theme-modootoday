@@ -1,8 +1,8 @@
 @include mt-layer(base) {
   code, pre, kbd { font-family: mt(font-mono); }
-  // Inline, so "(" stays with the code after it and a span wraps like text: at spaces and after hyphens (accepted, L23),
-  // and anywhere in a token longer than the line. No box-decoration-break: clone, as Chromium then lets each broken line
-  // run its padding and border past the column and out of stacked table cells.
+  // Inline, so punctuation stays beside the code and a span wraps like text: at spaces, after hyphens (L23) and anywhere in
+  // a token longer than the line; a span plus its punctuation wider than the whole line may still break before the latter.
+  // No box-decoration-break: clone: Chromium then runs each broken line's padding and border out of the column.
   :not(pre) > code { font-size: .875em; background: mt(accent); border: 1px solid mt(border); padding: 0 .25rem; border-radius: var(--mt-p-radius-sm); overflow-wrap: anywhere; }
   pre { font-size: mt-size(sm); line-height: 1.5rem; background: mt(code-background); color: mt(code-foreground); border: 1px solid mt(border); border-radius: mt-hook(code-radius);
     padding: 1rem; margin: 0 0 1.25rem; overflow-x: auto; tab-size: 2; }
