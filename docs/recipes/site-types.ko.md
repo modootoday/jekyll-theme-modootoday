@@ -1,14 +1,14 @@
 ---
 lang: ko
 permalink: /ko/recipes/site-types/
-source_rev: sha256:4cf52508b28d
+source_rev: sha256:a189302ba5d6
 nav_order: 30
 title: 사이트 유형
-description: 제품, 회사, 문서, 개인, 커뮤니티 사이트를 어떤 레이아웃으로 만드는지, 그리고 모든 사이트에 필요한 시스템 페이지를 정리합니다.
+description: 제품, 회사, 문서, 블로그·뉴스, 개인, 커뮤니티 사이트를 어떤 레이아웃으로 만드는지, 그리고 모든 사이트에 필요한 시스템 페이지를 정리합니다.
 ---
 # 사이트 유형
 
-각 절은 한 종류의 사이트를 이루는 레이아웃과 그 조합 방법을 알려 줍니다. 절마다 연결한 레이아웃 그룹에 모든 front matter 키와 레이아웃별 라이브 데모가 있습니다.
+각 절은 한 종류의 사이트를 이루는 레이아웃과 그 조합 방법을 알려 줍니다. 절마다 연결한 레이아웃 그룹에 모든 front matter 키와 레이아웃별 라이브 데모가 있습니다. 동작하는 사이트에서 시작하려면 [스타터 사이트](../guides/install.ko.md#스타터-사이트) 열세 개 중 하나를 복사하세요. 스타터마다 아래 종류 하나를 조합해 두었고 라이브 데모가 따로 있습니다.
 
 ## 제품 사이트
 
@@ -27,6 +27,12 @@ description: 제품, 회사, 문서, 개인, 커뮤니티 사이트를 어떤 �
 문서 홈은 섹션마다 카드 하나가 있는 `hub`로 만드세요. `reference`의 members는 CLI나 API에서 생성하고, 릴리스마다 `changelog`에 추가하며, 공통 낱말은 `glossary` 하나에 모아 가이드에서 `/glossary/#term`으로 연결하세요. 이 페이지들은 `modootoday-docs-extra.css`를 불러오고 가이드 페이지는 기본 시트만 씁니다.
 
 레이아웃: `hub`, `reference`, `changelog`, `glossary`. [문서 확장](../layouts/docs-extra/index.ko.md)에 있습니다.
+
+## 블로그나 뉴스 사이트
+
+홈을 `blog` 페이지로 만들고, `_posts`에 글을 쓰면서 `author:`에 `_data/authors.yml`의 id를 적고, `archive` 페이지와 `layout: feed`를 쓴 `feed.xml`을 더해 독자가 구독할 수 있게 하세요. 뉴스룸은 첫 화면에 `news`를, 기사마다 `news-article`을 쓰고, 팟캐스트는 `episode` 페이지와 `podcast-feed`를 더합니다. blog, newsroom, podcast 스타터에서 각각 동작하는 모습을 볼 수 있습니다.
+
+레이아웃: `blog`, `post`, `archive`, `author`, `feed`, `news`, `news-article`은 [블로그와 뉴스](../layouts/blog-news/index.ko.md), `episode`는 [상세 페이지](../layouts/detail/index.ko.md)에 있습니다.
 
 ## 개인 사이트
 

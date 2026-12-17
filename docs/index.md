@@ -4,7 +4,7 @@ hero: {visual: showcase}
 title: Home
 description: Plain Markdown in, polished docs out — on GitHub, GitHub Pages and for AI agents.
 sections:
-  - {c: features, name: why, cols: 3}
+  - {c: features, name: why, cols: 2}
   - {c: tabs, name: quickstart}
   - journey
   - {c: cta, name: start}
@@ -20,6 +20,7 @@ jekyll-theme-modootoday turns standard GitHub Flavored Markdown into a clean doc
 - **Only standard Markdown** — Alerts, tables, lists and code blocks. No HTML, no Liquid, no kramdown extras in your pages.
 - **Works on GitHub Pages** — Liquid-only theme for the classic `github-pages` build, and Jekyll 4 for everything else.
 - **Agent-readable** — Every page has a Markdown twin of its source text, plus `llms.txt` and `llms-full.txt`.
+- **Presets and starters** — Five [presets](guides/customize.md#presets) restyle a site from one key, and thirteen [starter sites](guides/install.md#starter-sites) run as template repositories with live demos.
 
 ## Quick start
 

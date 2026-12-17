@@ -1,13 +1,13 @@
 ---
 lang: ko
 permalink: /ko/
-source_rev: sha256:409aa7acbeb8
+source_rev: sha256:cf7f8802f73a
 toc: false
 hero: {visual: showcase}
 title: 홈
 description: 평범한 Markdown을 그대로 두고, GitHub·GitHub Pages·AI 에이전트 모두에서 잘 읽히는 문서를 만듭니다.
 sections:
-  - {c: features, name: why, cols: 3}
+  - {c: features, name: why, cols: 2}
   - {c: tabs, name: quickstart}
   - journey
   - {c: cta, name: start}
@@ -23,6 +23,7 @@ jekyll-theme-modootoday는 표준 GitHub Flavored Markdown을 깔끔한 문서 �
 - **표준 Markdown만** — 알림, 표, 목록, 코드 블록. 페이지에 HTML, Liquid, kramdown 전용 문법이 없습니다.
 - **GitHub Pages에서 동작** — 기본 `github-pages` 빌드용 Liquid 전용 테마이고, 그 밖에는 Jekyll 4를 지원합니다.
 - **에이전트가 읽기 쉬움** — 모든 페이지에 원본 텍스트 그대로인 Markdown 버전과 `llms.txt`, `llms-full.txt`가 있습니다.
+- **프리셋과 스타터** — [프리셋](guides/customize.ko.md#프리셋) 다섯 가지가 키 하나로 사이트의 모습을 바꾸고, [스타터](guides/install.ko.md#스타터-사이트) 열세 개가 라이브 데모가 딸린 템플릿 저장소로 동작합니다.
 
 ## 빠른 시작
 

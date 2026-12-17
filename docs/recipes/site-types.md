@@ -2,11 +2,11 @@
 moved_from: [recipes/marketing/index.md, recipes/company/index.md, recipes/docs/index.md, recipes/personal/index.md, recipes/community/index.md, recipes/system/index.md]
 nav_order: 30
 title: Site types
-description: Which layouts make a product, company, documentation, personal or community site, and the system pages every site needs.
+description: Which layouts make a product, company, documentation, blog or news, personal or community site, and the system pages every site needs.
 ---
 # Site types
 
-Each section names the layouts one kind of site is built from and how they fit together. The layout group it links documents every front matter key and has a live demo of each layout.
+Each section names the layouts one kind of site is built from and how they fit together. The layout group it links documents every front matter key and has a live demo of each layout. To start from a working site instead, copy one of the thirteen [starter sites](../guides/install.md#starter-sites): each puts one of these kinds together and has its own live demo.
 
 ## Product site
 
@@ -25,6 +25,12 @@ Layouts: `team` and `jobs` in [Directory layouts](../layouts/directory/index.md)
 Make the docs home a `hub` with one card per section. Generate `reference` members from your CLI or API, append each release to the `changelog`, and keep shared words in one `glossary` so guides can link to `/glossary/#term`. These pages load `modootoday-docs-extra.css`; guide pages stay on the core sheet.
 
 Layouts: `hub`, `reference`, `changelog`, `glossary`, in [Docs extras](../layouts/docs-extra/index.md).
+
+## Blog or news site
+
+Make the home a `blog` page, write posts in `_posts` with an `author:` from `_data/authors.yml`, and add an `archive` page and a `feed.xml` with `layout: feed` so readers can subscribe. A newsroom uses `news` as its front page and `news-article` for each story; a podcast adds `episode` pages and a `podcast-feed`. The blog, newsroom and podcast starters show each one running.
+
+Layouts: `blog`, `post`, `archive`, `author`, `feed`, `news`, `news-article`, in [Blog and news](../layouts/blog-news/index.md); `episode` in [Detail pages](../layouts/detail/index.md).
 
 ## Personal site
 
