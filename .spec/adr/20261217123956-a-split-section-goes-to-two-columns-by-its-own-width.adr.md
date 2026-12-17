@@ -1,0 +1,25 @@
+---
+id: adr:modootoday/20261217123956
+title: A split section goes to two columns by its own width
+status: active
+created: 2026-12-17T12:39:56Z
+updated: 2026-12-17T12:39:56Z
+rel:
+  governs: [_sass/modootoday/components/section/structure]
+---
+
+# A split section goes to two columns by its own width
+
+## Context
+
+A `c: split` section switched to two columns on a 48rem viewport query, so beside a sidebar and a table of contents its text column was about 290px wide with clipped code, the visual was centred against 900px of text, and a split hero kept the full hero title size in half a column ("Kitchen / sink" on two lines; audit L31).
+
+## Decision
+
+- The section is a size container; its two columns start once the section itself is 40rem wide.
+- Both columns align to the top (`align-items: start`).
+- A split hero's title is `clamp(2rem, 1rem + 3cqi, 3rem)`, relative to the section width, inside the same query.
+
+## Consequences
+
+Split sections stay stacked in narrow doc columns and go side by side on wide pages. Sites that relied on the 48rem viewport switch see the stack in narrow columns. `container-type: inline-size` on the section means its width never depends on its content, which a full-width section never did.
