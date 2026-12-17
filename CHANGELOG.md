@@ -23,6 +23,12 @@ Visual: studio, editorial and terminal starters: filter chips, tags, badges and 
 - Marketing page titles (brand, contact, download, feature, links and pricing layouts) are sized and weighted like every other h1, so they follow the preset; the hero size is kept for heroes. (adr:modootoday/20261216231716) Upgrade: a site that set --mt-hero-title-size to size marketing page titles sets .mt-mk-head h1 in its own stylesheet instead.
 - On `layout: wide` pages, paragraphs, quotes and plain lists stop at the reading measure; tables, grids and sections keep the full width. (adr:modootoday/20261216231716)
 - Pricing grids (`layout: pricing` and `c: pricing`) show one primary button, on the recommended plan, which also gets a 2px ring in the primary color; the other plans' links are outlined. (adr:modootoday/20261216231716)
+- Every layout starts its column at the header logo; the page-actions menu shares the breadcrumb row; title-only heroes keep the page title size; chrome-less pages drop the footer; archive pages leave out doc-only extras; the header nav marks the section of a post or detail page; the header name stays on one line on phones; legal dates no longer wrap. (adr:modootoday/20261216234526)
+- Download rows stack as cards on phones, brand swatches fill their box, the pricing note keeps its gap, episode players show the duration, the Subscribe underline covers the label only, directory and search ledes are muted and the search field matches its button.
+- Related posts show one divider with aligned card titles, grid cards without a cover keep the cover space, tables that do not scroll show no edge line, and the subscribe field has a visible border.
+- Korean, Japanese and Chinese headings use Noto Sans CJK on Linux, so they render at the heading weight.
+- On wide pages a paragraph of links before the first section becomes an action row, and text-link presets space its links 1.5rem apart.
+- Studio and editorial text-link primary actions keep a 24px tap target.
 
 ## [1.12.0] - 2026-12-16
 
