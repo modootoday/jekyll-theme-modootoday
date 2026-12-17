@@ -27,7 +27,7 @@ starters:
     languages: [en]
     stacks: [github-pages, jekyll4]
     check: [--twins]
-    showcase: {style: pill}
+    showcase: {style: bar}
     qa: ["", authors/alex/, notes/2026/10/20/hello-blog/, archive/]
   - name: landing
     repo: modootoday/jekyll-theme-modootoday-landing-starter
@@ -51,7 +51,7 @@ starters:
     languages: [en, ko, ja]
     stacks: [github-pages, jekyll4]
     check: [--twins]
-    showcase: {style: pill}
+    showcase: {style: bar}
     qa: ["", articles/getting-started/, faq/, glossary/, contact/, ko/, ja/glossary/, ar/404.html]
   - name: portfolio
     repo: modootoday/jekyll-theme-modootoday-portfolio-starter
@@ -59,7 +59,7 @@ starters:
     languages: [en]
     stacks: [github-pages, jekyll4]
     check: [--twins]
-    showcase: {style: pill}
+    showcase: {style: bar}
     qa: ["", work/, work/harbor-app/, resume/, links/, contact/]
   - name: company
     repo: modootoday/jekyll-theme-modootoday-company-starter
@@ -75,7 +75,7 @@ starters:
     languages: [en]
     stacks: [github-pages, jekyll4]
     check: [--twins]
-    showcase: {style: pill}
+    showcase: {style: bar}
     qa: ["", install/, releases/, sponsors/]
   - name: course
     repo: modootoday/jekyll-theme-modootoday-course-starter
@@ -83,7 +83,7 @@ starters:
     languages: [en]
     stacks: [github-pages, jekyll4]
     check: [--twins]
-    showcase: {style: pill}
+    showcase: {style: bar}
     qa: ["", course/, lessons/install-ruby/, handbook/]
   - name: newsroom
     repo: modootoday/jekyll-theme-modootoday-newsroom-starter
@@ -107,7 +107,7 @@ starters:
     languages: [en]
     stacks: [github-pages, jekyll4]
     check: [--twins]
-    showcase: {style: pill}
+    showcase: {style: bar}
     qa: ["", episodes/, episodes/3/, subscribe/]
   - name: marketplace
     repo: modootoday/jekyll-theme-modootoday-marketplace-starter
