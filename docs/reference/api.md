@@ -61,6 +61,7 @@ Every layout the theme ships, by the page that documents its front matter. The n
 | [Docs extras](../layouts/docs-extra/index.md) | `reference`, `changelog`, `roadmap`, `glossary`, `hub`, `course`, `book` |
 | [Documents](../layouts/documents/index.md) | `legal`, `resume` |
 | [AI agents](../guides/agents.md) | `twin`, `llms`, `llms-full` |
+| [Configuration: robots.txt](../guides/configuration.md#robotstxt-and-ai-crawlers) | `robots` |
 | Internal | `detail`, the base the detail pages extend; use one of them instead |
 
 ## Markdown rules

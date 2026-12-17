@@ -1,7 +1,7 @@
 ---
 lang: ja
 permalink: /ja/guides/configuration/
-source_rev: sha256:278374bfa9bf
+source_rev: sha256:9c6c162fbeb0
 nav_order: 20
 title: 設定
 description: _config.yml の modootoday キーに書くサイト全体の設定をすべてまとめ、それぞれの既定値、変わる点、詳しく説明しているページを示します。
@@ -199,6 +199,20 @@ robots: {max_snippet: 160, max_image_preview: large, unavailable_after: 2027-06-
 ```
 
 フォルダー内のすべてのページに使うなら、このマップを `defaults:` に書きます。ページの一部だけをスニペットから外すには、レイアウトか include がその部分を `data-nosnippet` 属性のある要素で囲みます。ページ本文は素の Markdown なので、ページの中にはこの属性を書けません。
+
+### robots.txt と AI クローラー
+
+サイトのルートに `layout: robots` の `robots.txt` スタブを置くと、front matter からファイルを作ります。`ai:` で AI クローラーの方針を選びます。`allow-all`(既定値)は AI クローラーを書きません。`block-training` は学習データを集めるクローラー(`GPTBot`、`ClaudeBot`、`Google-Extended`、`Applebot-Extended`、`CCBot`)を拒否し、`block-all-ai` は AI 検索と回答のクローラー、ユーザーが始める取得(`OAI-SearchBot`、`ChatGPT-User`、`Claude-SearchBot`、`Claude-User`、`PerplexityBot`、`Perplexity-User`)も拒否します。どのプリセットも Googlebot と Applebot は拒否しないので、検索結果は変わりません。AI 検索のクローラーを拒否すると、そのサービスの回答にサイトが出なくなることがあります。`disallow:` にはどのクローラーにも取得させないパスを、`sitemaps:` にはサイトマップのパスか URL を書きます(`jekyll-sitemap` プラグインがあれば既定値は `/sitemap.xml`、出さないなら `false`)。本文に書いた内容は末尾に加わります(adr:modootoday/20261217005009)。
+
+```yaml
+---
+layout: robots
+ai: block-training
+disallow: [/drafts/]
+---
+```
+
+クローラーが読むのは `https://example.com/robots.txt` のようにホストのルートにある robots.txt だけです。`https://OWNER.github.io/REPO/` のプロジェクトサイトには自分のホストのルートがないので robots.txt は無視され、`baseurl` があると `modootoday-check` が警告します。こうしたサイトで方針を決めるには、プロジェクトにカスタムドメインを使うか、`OWNER.github.io` のユーザーまたは組織サイトに robots.txt を置いて `sitemaps:` に各プロジェクトのサイトマップを書きます。どちらの場合も、サイトマップを Google Search Console と Bing Web マスターツールにも送信します。
 
 ## 言語
 

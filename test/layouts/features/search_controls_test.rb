@@ -1,7 +1,9 @@
 # frozen_string_literal: true
-# Search controls on the docs starter: the robots meta from front matter robots: (snippet controls).
+# Search controls on the docs starter: the robots meta from front matter robots: (snippet controls) and the robots layout
+# (robots.txt with AI crawler presets).
 require "minitest/autorun"
 require_relative "../../support/layout_site"
+require_relative "../../../lib/modootoday/check"
 
 class SearchControlsTest < Minitest::Test
   include LayoutSite
@@ -11,6 +13,9 @@ class SearchControlsTest < Minitest::Test
     "t/hidden.md" => ["title: Hidden\nnoindex: true\n"],
     "t/snip.md" => ["title: Snip\nrobots: {nosnippet: true, max_snippet: 0, max_image_preview: large, max_video_preview: -1, noarchive: true, unavailable_after: 2027-01-31}\n"],
     "t/both.md" => ["title: Both\nnoindex: true\nrobots: {max_image_preview: huge, noai: true}\n"],
+    "robots.txt" => ["layout: robots\nai: block-training\ndisallow: [/drafts/]\nsitemaps: [/sitemap.xml, https://example.org/blog/sitemap.xml]\n", "# Contact: see /about/\n"],
+    "t/all.txt" => ["layout: robots\nai: block-all-ai\nsitemaps: false\n", ""],
+    "t/open.txt" => ["layout: robots\n", ""],
   }.freeze
 
   def self.cache = @cache ||= {}
@@ -32,5 +37,55 @@ class SearchControlsTest < Minitest::Test
     assert_match(%r{t/both\.md: robots\.max_image_preview must be none, standard or large \(got "huge"\)}, o)
     assert_match(%r{t/both\.md: robots\.noai is not a robots directive search engines document}, o)
     refute_match(%r{t/snip\.md: robots}, o)
+  end
+
+  def txt(name) = File.read("#{built.last}/#{name}")
+
+  def test_robots_layout_presets
+    assert_equal <<~TXT, txt("robots.txt")
+      # AI crawler policy: block-training
+
+      User-agent: GPTBot
+      Disallow: /
+
+      User-agent: ClaudeBot
+      Disallow: /
+
+      User-agent: Google-Extended
+      Disallow: /
+
+      User-agent: Applebot-Extended
+      Disallow: /
+
+      User-agent: CCBot
+      Disallow: /
+
+      User-agent: *
+      Disallow: /drafts/
+
+      Sitemap: https://example.org/sitemap.xml
+      Sitemap: https://example.org/blog/sitemap.xml
+
+      # Contact: see /about/
+    TXT
+    all = txt("t/all.txt")
+    %w[GPTBot OAI-SearchBot ChatGPT-User ClaudeBot Claude-SearchBot Claude-User PerplexityBot Perplexity-User Google-Extended Applebot-Extended CCBot].each do |ua|
+      assert_includes all, "User-agent: #{ua}\nDisallow: /\n"
+    end
+    refute_match(/Sitemap|Googlebot|User-agent: Applebot\n/, all)
+    assert_equal "# AI crawler policy: allow-all\n\nUser-agent: *\nAllow: /\n", txt("t/open.txt")
+  end
+
+  RCtx = Struct.new(:src, :site_cfg, :errs, :warns, :mds)
+
+  def test_the_checker_reads_the_robots_stub
+    Dir.mktmpdir do |d|
+      File.write("#{d}/robots.txt", "---\nlayout: robots\nai: block-everything\ndisallow: drafts\nsitemaps: {a: 1}\n---\n")
+      ctx = RCtx.new(d, { "baseurl" => "/repo" }, [], [], [])
+      Modootoday::Check::RobotsMeta.call(ctx)
+      assert_equal 3, ctx.errs.size, ctx.errs.join("\n")
+      assert_match(/ai must be allow-all, block-training, block-all-ai/, ctx.errs.join)
+      assert_match(%r{under baseurl /repo it is ignored}, ctx.warns.join)
+    end
   end
 end

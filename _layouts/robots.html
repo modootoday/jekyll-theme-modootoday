@@ -1,0 +1,37 @@
+{%- comment -%}md-components v1 robots.txt, from a stub robots.txt at the site root with front matter layout: robots. ai: allow-all
+(default), block-training or block-all-ai; disallow: paths no crawler may fetch; sitemaps: paths or URLs (default /sitemap.xml
+with jekyll-sitemap), or false; the body is appended. Crawlers read it only at the host root (adr:modootoday/20261217005009).{%- endcomment -%}
+{%- assign _ai = page.ai | default: "allow-all" -%}
+{%- assign _train = "GPTBot ClaudeBot Google-Extended Applebot-Extended CCBot" | split: " " -%}
+{%- assign _answer = "OAI-SearchBot ChatGPT-User Claude-SearchBot Claude-User PerplexityBot Perplexity-User" | split: " " -%}
+{%- assign _block = "" | split: "" -%}
+{%- if _ai == "block-training" or _ai == "block-all-ai" -%}{%- assign _block = _train -%}{%- endif -%}
+{%- if _ai == "block-all-ai" -%}{%- assign _block = _block | concat: _answer -%}{%- endif -%}
+{%- assign _maps = page.sitemaps -%}
+{%- if _maps == nil -%}{%- assign _maps = "" | split: "" -%}{%- if site.plugins contains "jekyll-sitemap" or site.gems contains "jekyll-sitemap" -%}{%- assign _maps = "/sitemap.xml" | split: "," -%}{%- endif -%}
+{%- elsif _maps == false -%}{%- assign _maps = "" | split: "" -%}
+{%- elsif _maps.first == nil -%}{%- assign _maps = _maps | split: "," -%}{%- endif -%}
+# AI crawler policy: {{ _ai }}
+{%- for _ua in _block %}
+
+User-agent: {{ _ua }}
+Disallow: /
+{%- endfor %}
+
+User-agent: *
+{%- if page.disallow -%}{%- for _d in page.disallow %}
+Disallow: {{ _d | relative_url }}
+{%- endfor -%}{%- else %}
+Allow: /
+{%- endif -%}
+{%- assign _sm = "" -%}
+{%- for _m in _maps -%}{%- if _m contains "://" -%}{%- assign _sm = _sm | append: "
+Sitemap: " | append: _m -%}{%- elsif site.url and site.url != "" -%}{%- assign _mu = _m | absolute_url -%}{%- assign _sm = _sm | append: "
+Sitemap: " | append: _mu -%}{%- endif -%}{%- endfor -%}
+{%- if _sm != "" %}
+{{ _sm }}
+{%- endif -%}
+{%- assign _body = content | strip -%}{%- if _body != "" %}
+
+{{ _body }}
+{%- endif %}
