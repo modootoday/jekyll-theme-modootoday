@@ -7,6 +7,10 @@
   .mt-legal-lead { margin-block-start: 1rem; font-size: 1.0625rem; }
   .mt-legal .mt-toc { margin-bottom: 2rem; padding: 1rem 1.25rem; border: 1px solid mt(border); border-radius: mt(radius-lg); }
   .mt-legal .mt-toc ol { margin: 0; }
+  // Accessibility statement facts (layout: accessibility): label and value side by side, the label column at most 40%.
+  .mt-a11y-facts { display: grid; grid-template-columns: fit-content(40%) 1fr; gap: .375rem 1rem; margin: 0 0 2rem; }
+  .mt-a11y-facts dt { font-weight: 600; }
+  .mt-a11y-facts dd { margin: 0; }
   // One narrow column at the container's start edge, under the logo: title, dates, contents and body.
   .mt-main.mt-legal > article { max-inline-size: mt(narrow); }
   @media print {

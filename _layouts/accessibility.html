@@ -1,0 +1,64 @@
+---
+layout: default
+mt_bundle: pages
+mt_main: mt-legal
+---
+{%- include modootoday/config.html -%}{%- include modootoday/i18n.html -%}
+{%- comment -%}accessibility: an accessibility statement after the W3C WAI statement generator's fields (adr:modootoday/20261217054116).
+  conformance: {standard (WCAG 2.2), level (AA), status: full | partial | non | not-assessed}, date (required), assessment:
+  self and/or external, technologies, report (URL), limitations ({content, reason, alternative, plan} or text), contact: {email,
+  phone, url, address}, response_time, complaints; organization (default: the site title), limitations' plan, compatible
+  and incompatible (environments). The body (commitment, measures) follows the facts; everything is escaped, and report
+  and contact.url link only when links/href.html accepts them.{%- endcomment -%}
+{%- assign _df = mt_t_post_date_format | default: "%Y-%m-%d" -%}{%- assign _c = page.conformance -%}
+{%- assign _st = _c.status | default: "not-assessed" -%}
+{%- case _st -%}{%- when "full" -%}{%- assign _stl = mt_t_a11y_full -%}{%- when "partial" -%}{%- assign _stl = mt_t_a11y_partial -%}{%- when "non" -%}{%- assign _stl = mt_t_a11y_non -%}{%- else -%}{%- assign _stl = mt_t_a11y_not_assessed -%}{%- endcase -%}
+<article aria-labelledby="mt-legal-title">
+<header class="mt-legal-head">
+<h1 id="mt-legal-title">{{ page.title | escape }}</h1>
+{%- if page.date %}<p class="mt-legal-meta">{% capture _v %}<time datetime="{{ page.date | date: '%Y-%m-%d' }}">{{ page.date | date: _df }}</time>{% endcapture %}{{ mt_t_a11y_pair | replace: "[label]", mt_t_a11y_date | replace: "[text]", _v }}{% if page.last_modified_at %} · {% capture _v %}<time datetime="{{ page.last_modified_at | date: '%Y-%m-%d' }}">{{ page.last_modified_at | date: _df }}</time>{% endcapture %}{{ mt_t_a11y_pair | replace: "[label]", mt_t_page_updated | replace: "[text]", _v }}{% endif %}</p>{% endif %}
+{%- if page.description %}<p class="mt-legal-lead">{{ page.description | escape }}</p>{% endif %}
+</header>
+<div class="mt-legal-body">
+<dl class="mt-a11y-facts" data-status="{{ _st | escape }}">
+<dt>{{ mt_t_a11y_organization }}</dt><dd>{{ page.organization | default: mt_site_title | default: site.title | escape }}</dd>
+<dt>{{ mt_t_a11y_standard }}</dt><dd>{{ _c.standard | default: "WCAG 2.2" | escape }} {{ _c.level | default: "AA" | escape }}</dd>
+<dt>{{ mt_t_a11y_status }}</dt><dd>{{ _stl }}</dd>
+{%- if page.assessment %}{%- assign _as = page.assessment -%}{%- if _as.first == nil -%}{%- assign _as = _as | split: "," -%}{%- endif %}
+<dt>{{ mt_t_a11y_assessment }}</dt><dd>{% for _a in _as %}{% assign _aa = _a | strip %}{% unless forloop.first %}, {% endunless %}{% if _aa == "self" %}{{ mt_t_a11y_self }}{% elsif _aa == "external" %}{{ mt_t_a11y_external }}{% else %}{{ _aa | escape }}{% endif %}{% endfor %}</dd>
+{%- endif -%}
+{%- if page.technologies.size > 0 %}
+<dt>{{ mt_t_a11y_technologies }}</dt><dd>{{ page.technologies | join: ", " | escape }}</dd>
+{%- endif -%}
+{%- if page.compatible.size > 0 %}
+<dt>{{ mt_t_a11y_compatible }}</dt><dd>{{ page.compatible | join: ", " | escape }}</dd>
+{%- endif -%}
+{%- if page.incompatible.size > 0 %}
+<dt>{{ mt_t_a11y_incompatible }}</dt><dd>{{ page.incompatible | join: ", " | escape }}</dd>
+{%- endif -%}
+{%- if page.report %}{%- include modootoday/links/href.html url=page.report %}
+<dt>{{ mt_t_a11y_report }}</dt><dd>{% if mt_href != "" %}<a href="{{ mt_href | escape }}">{{ page.report | escape }}</a>{% else %}{{ page.report | escape }}{% endif %}</dd>
+{%- endif %}
+</dl>
+{{ content }}
+{%- if page.limitations.first %}
+<h2 id="mt-a11y-limitations">{{ mt_t_a11y_limitations }}</h2>
+<ul>{% for _l in page.limitations %}<li>{% if _l.content %}<strong>{{ _l.content | escape }}</strong>{% if _l.reason or _l.alternative or _l.plan %}<ul>{% if _l.reason %}{% assign _v = _l.reason | escape %}<li>{{ mt_t_a11y_pair | replace: "[label]", mt_t_a11y_reason | replace: "[text]", _v }}</li>{% endif %}{% if _l.alternative %}{% assign _v = _l.alternative | escape %}<li>{{ mt_t_a11y_pair | replace: "[label]", mt_t_a11y_alternative | replace: "[text]", _v }}</li>{% endif %}{% if _l.plan %}{% assign _v = _l.plan | escape %}<li>{{ mt_t_a11y_pair | replace: "[label]", mt_t_a11y_plan | replace: "[text]", _v }}</li>{% endif %}</ul>{% endif %}{% else %}{{ _l | escape }}{% endif %}</li>{% endfor %}</ul>
+{%- endif -%}
+{%- assign _k = page.contact -%}
+{%- if _k.email or _k.phone or _k.url or _k.address or page.response_time %}
+<h2 id="mt-a11y-feedback">{{ mt_t_a11y_feedback }}</h2>
+<ul>
+{%- if _k.email %}{% capture _v %}<a href="mailto:{{ _k.email | escape }}">{{ _k.email | escape }}</a>{% endcapture %}<li>{{ mt_t_a11y_pair | replace: "[label]", mt_t_layouts_email | replace: "[text]", _v }}</li>{% endif -%}
+{%- if _k.phone %}{% capture _v %}<a href="tel:{{ _k.phone | remove: ' ' | escape }}">{{ _k.phone | escape }}</a>{% endcapture %}<li>{{ mt_t_a11y_pair | replace: "[label]", mt_t_a11y_phone | replace: "[text]", _v }}</li>{% endif -%}
+{%- if _k.url %}{%- include modootoday/links/href.html url=_k.url -%}{% capture _v %}{% if mt_href != "" %}<a href="{{ mt_href | escape }}">{{ _k.url | escape }}</a>{% else %}{{ _k.url | escape }}{% endif %}{% endcapture %}<li>{{ mt_t_a11y_pair | replace: "[label]", mt_t_layouts_contact | replace: "[text]", _v }}</li>{% endif -%}
+{%- if _k.address %}<li>{{ _k.address | escape }}</li>{% endif -%}
+</ul>
+{%- if page.response_time %}{% assign _v = page.response_time | escape %}<p>{{ mt_t_a11y_pair | replace: "[label]", mt_t_a11y_response | replace: "[text]", _v }}</p>{% endif -%}
+{%- endif -%}
+{%- if page.complaints %}
+<h2 id="mt-a11y-complaints">{{ mt_t_a11y_complaints }}</h2>
+<p>{{ page.complaints | escape }}</p>
+{%- endif %}
+</div>
+</article>

@@ -68,6 +68,31 @@ widget: {fallback: "Questo contenuto interattivo richiede JavaScript."}
 region: {named: "[label], [name]", nth: "[name] [n]"}
 loading: {label: Caricamento…}
 answer: {summary: "Sintesi"}
+a11y:
+  standard: "Standard"
+  status: "Stato di conformità"
+  full: "Pienamente conforme"
+  partial: "Parzialmente conforme"
+  non: "Non conforme"
+  not_assessed: "Non valutato"
+  assessment: "Metodo di valutazione"
+  self: "Autovalutazione"
+  external: "Valutazione esterna"
+  technologies: "Tecnologie utilizzate"
+  report: "Rapporto di valutazione"
+  date: "Data della dichiarazione"
+  limitations: "Limitazioni note"
+  reason: "Motivo"
+  pair: "[label]: [text]"
+  alternative: "Alternativa"
+  feedback: "Feedback"
+  phone: "Telefono"
+  response: "Tempi di risposta"
+  complaints: "Reclami formali"
+  organization: "Organizzazione"
+  plan: "Cosa stiamo facendo"
+  compatible: "Compatibile con"
+  incompatible: "Non compatibile con"
 pages:
   not_found: "Pagina non trovata"
   not_found_text: "La pagina richiesta non esiste o è stata spostata."

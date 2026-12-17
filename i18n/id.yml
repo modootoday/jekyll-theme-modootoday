@@ -68,6 +68,31 @@ widget: {fallback: "Konten interaktif ini memerlukan JavaScript."}
 region: {named: "[label], [name]", nth: "[name] [n]"}
 loading: {label: Memuat…}
 answer: {summary: "Ringkasan"}
+a11y:
+  standard: "Standar"
+  status: "Status kesesuaian"
+  full: "Sepenuhnya sesuai"
+  partial: "Sebagian sesuai"
+  non: "Tidak sesuai"
+  not_assessed: "Belum dinilai"
+  assessment: "Metode penilaian"
+  self: "Penilaian mandiri"
+  external: "Penilaian eksternal"
+  technologies: "Teknologi yang digunakan"
+  report: "Laporan penilaian"
+  date: "Tanggal pernyataan"
+  limitations: "Keterbatasan yang diketahui"
+  reason: "Alasan"
+  pair: "[label]: [text]"
+  alternative: "Alternatif"
+  feedback: "Masukan"
+  phone: "Telepon"
+  response: "Waktu tanggapan"
+  complaints: "Pengaduan resmi"
+  organization: "Organisasi"
+  plan: "Yang sedang kami lakukan"
+  compatible: "Kompatibel dengan"
+  incompatible: "Tidak kompatibel dengan"
 pages:
   not_found: "Halaman tidak ditemukan"
   not_found_text: "Halaman yang Anda minta tidak ada atau sudah dipindahkan."

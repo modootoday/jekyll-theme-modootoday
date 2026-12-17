@@ -1,7 +1,7 @@
 ---
 lang: ja
 permalink: /ja/reference/api/
-source_rev: sha256:1aa4c3b545b6
+source_rev: sha256:a02b805163c5
 nav_order: 10
 title: 公開 API
 description: このテーマがサイト向けに文書化している名前、クラス、include、ファイルをまとめます。メジャーバージョンの中では変わらず、変わるときの決まりも説明します。
@@ -65,7 +65,7 @@ description: このテーマがサイト向けに文書化している名前、�
 | [マーケティングページ](../layouts/marketing/index.ja.md) | `feature`, `pricing`, `download`, `brand`, `links`, `contact` |
 | [ブログとニュース](../layouts/blog-news/index.ja.md) | `blog`, `news`, `news-article`, `author`, `feed` |
 | [ドキュメント拡張](../layouts/docs-extra/index.ja.md) | `reference`, `changelog`, `roadmap`, `glossary`, `hub`, `course`, `book` |
-| [文書](../layouts/documents/index.ja.md) | `legal`, `resume` |
+| [文書](../layouts/documents/index.ja.md) | `legal`, `accessibility`, `resume` |
 | [AI エージェント](../guides/agents.ja.md) | `twin`, `llms`, `llms-full` |
 | [設定: robots.txt](../guides/configuration.ja.md#robotstxt-と-ai-クローラー) | `robots` |
 | [設定: IndexNow](../guides/configuration.ja.md#indexnow) | `indexnow` |

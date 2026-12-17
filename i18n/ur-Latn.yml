@@ -68,6 +68,31 @@ widget: {fallback: "Is interactive content ke liye JavaScript zaroori hai."}
 region: {named: "[label], [name]", nth: "[name] [n]"}
 loading: {label: Load ho raha hai…}
 answer: {summary: "Khulasa"}
+a11y:
+  standard: "Mayaar"
+  status: "Mutabiqat ki surat-e-haal"
+  full: "Mukammal mutabiq"
+  partial: "Juzvi mutabiq"
+  non: "Ghair mutabiq"
+  not_assessed: "Jaiza nahin liya gaya"
+  assessment: "Jaize ka tariqa"
+  self: "Khud jaiza"
+  external: "Bairooni jaiza"
+  technologies: "Istemal shuda technology"
+  report: "Jaize ki report"
+  date: "Bayan ki tareekh"
+  limitations: "Maloom hudood"
+  reason: "Wajah"
+  pair: "[label]: [text]"
+  alternative: "Mutabadil"
+  feedback: "Raye"
+  phone: "Fon"
+  response: "Jawab ka waqt"
+  complaints: "Rasmi shikayaat"
+  organization: "Idara"
+  plan: "Hum is par kya kar rahe hain"
+  compatible: "In ke saath kaam karta hai"
+  incompatible: "In ke saath kaam nahin karta"
 pages:
   not_found: "Safha nahin mila"
   not_found_text: "Jo safha aap ne manga woh maujood nahin ya muntaqil ho chuka hai."

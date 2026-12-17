@@ -68,6 +68,31 @@ widget: {fallback: "Nội dung tương tác này cần JavaScript."}
 region: {named: "[label], [name]", nth: "[name] [n]"}
 loading: {label: Đang tải…}
 answer: {summary: "Tóm tắt"}
+a11y:
+  standard: "Tiêu chuẩn"
+  status: "Mức độ tuân thủ"
+  full: "Tuân thủ hoàn toàn"
+  partial: "Tuân thủ một phần"
+  non: "Không tuân thủ"
+  not_assessed: "Chưa đánh giá"
+  assessment: "Phương pháp đánh giá"
+  self: "Tự đánh giá"
+  external: "Đánh giá bên ngoài"
+  technologies: "Công nghệ sử dụng"
+  report: "Báo cáo đánh giá"
+  date: "Ngày tuyên bố"
+  limitations: "Hạn chế đã biết"
+  reason: "Lý do"
+  pair: "[label]: [text]"
+  alternative: "Phương án thay thế"
+  feedback: "Góp ý"
+  phone: "Điện thoại"
+  response: "Thời gian phản hồi"
+  complaints: "Khiếu nại chính thức"
+  organization: "Tổ chức"
+  plan: "Chúng tôi đang làm gì"
+  compatible: "Tương thích với"
+  incompatible: "Không tương thích với"
 pages:
   not_found: "Không tìm thấy trang"
   not_found_text: "Trang bạn yêu cầu không tồn tại hoặc đã được chuyển đi."

@@ -25,7 +25,7 @@ export const PAGE_TYPES = {
 export const GUIDE = { css: 8 * 1024, js: 6 * 1024, sheets: 6, skip: ["components", "chart"] };
 // Pages the CSP audit (csp.mjs) opens under a strict Content-Security-Policy header; a feature with a demo page adds it here.
 // The kitchen sink stays out: it embeds a third-party frame and aligned table columns (kramdown writes style attributes).
-export const CSP_PAGES = ["components/", "", "guides/configuration/", "guides/structured-data/", "blog/", "recipes/brand-tokens/", "layouts/demo/orbit/", "recipes/figures/math-diagrams/", "recipes/figures/charts/", "recipes/figures/widgets/", "recipes/pwa/", "offline/"];
+export const CSP_PAGES = ["components/", "", "guides/configuration/", "guides/structured-data/", "layouts/documents/accessibility/", "blog/", "recipes/brand-tokens/", "layouts/demo/orbit/", "recipes/figures/math-diagrams/", "recipes/figures/charts/", "recipes/figures/widgets/", "recipes/pwa/", "offline/"];
 // Pages whose token palette the contrast check (contrast.mjs) measures in each scheme: the theme default, the brand tokens recipe,
 // the GitHub code colours (code_theme: github) and the chart series colours.
 export const CONTRAST_PAGES = ["", "recipes/brand-tokens/", "recipes/figures/charts/"];

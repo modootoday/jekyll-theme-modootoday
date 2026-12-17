@@ -68,6 +68,31 @@ widget: {fallback: "このインタラクティブなコンテンツには JavaS
 region: {named: "[label]（[name]）", nth: "[name] [n]"}
 loading: {label: 読み込み中…}
 answer: {summary: "要約"}
+a11y:
+  standard: "規格"
+  status: "適合状況"
+  full: "完全に適合"
+  partial: "一部適合"
+  non: "非適合"
+  not_assessed: "未評価"
+  assessment: "評価方法"
+  self: "自己評価"
+  external: "外部評価"
+  technologies: "依存する技術"
+  report: "評価報告書"
+  date: "声明の作成日"
+  limitations: "既知の制限"
+  reason: "理由"
+  pair: "[label]: [text]"
+  alternative: "代替手段"
+  feedback: "フィードバック"
+  phone: "電話"
+  response: "回答までの期間"
+  complaints: "正式な苦情申し立て"
+  organization: "組織"
+  plan: "対応の予定"
+  compatible: "対応環境"
+  incompatible: "非対応環境"
 pages:
   not_found: "ページが見つかりません"
   not_found_text: "お探しのページは存在しないか、移動しました。"

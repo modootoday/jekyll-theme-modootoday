@@ -1,0 +1,7 @@
+---
+layout: twin
+twin_of: accessibility.ko.md
+lang: ko
+path: layouts/documents/accessibility.ko.md.txt
+permalink: /ko/layouts/documents/accessibility/index.md
+---

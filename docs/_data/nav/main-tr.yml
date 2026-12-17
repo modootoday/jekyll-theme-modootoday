@@ -71,6 +71,7 @@
       items:
         - {title: Legal demo, url: /layouts/documents/legal/}
         - {title: Resume demo, url: /layouts/documents/resume/}
+        - {title: Accessibility statement, url: /layouts/documents/accessibility/}
 - title: Tarifler
   url: /recipes/
   items:

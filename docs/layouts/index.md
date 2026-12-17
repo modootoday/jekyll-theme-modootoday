@@ -21,5 +21,5 @@ Set a layout with `layout:` in front matter. Pages without one use `doc`. Each g
 - [Marketing pages](marketing/index.md) — Feature, pricing, download, brand, link and contact pages with a shared optional stylesheet.
 - [Blog and news](blog-news/index.md) — Blog indexes, news front pages, article bylines, author pages and Atom feeds.
 - [Docs extras](docs-extra/index.md) — Reference, changelog, roadmap, glossary, hub, course and book pages with one shared optional stylesheet.
-- [Documents](documents/index.md) — Legal pages with dates, a version and a contents list, and a print-first resume, two layouts for pages that people keep or print.
+- [Documents](documents/index.md) — Legal pages with dates, a version and a contents list, an accessibility statement and a print-first resume, three layouts for pages that people keep or print.
 <!-- spec:docs-index:end -->

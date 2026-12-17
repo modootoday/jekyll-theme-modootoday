@@ -68,6 +68,31 @@ widget: {fallback: "Acest conținut interactiv are nevoie de JavaScript."}
 region: {named: "[label], [name]", nth: "[name] [n]"}
 loading: {label: Se încarcă…}
 answer: {summary: "Rezumat"}
+a11y:
+  standard: "Standard"
+  status: "Stadiul conformității"
+  full: "Complet conform"
+  partial: "Parțial conform"
+  non: "Neconform"
+  not_assessed: "Neevaluat"
+  assessment: "Metoda de evaluare"
+  self: "Autoevaluare"
+  external: "Evaluare externă"
+  technologies: "Tehnologii utilizate"
+  report: "Raport de evaluare"
+  date: "Data declarației"
+  limitations: "Limitări cunoscute"
+  reason: "Motiv"
+  pair: "[label]: [text]"
+  alternative: "Alternativă"
+  feedback: "Feedback"
+  phone: "Telefon"
+  response: "Termen de răspuns"
+  complaints: "Reclamații formale"
+  organization: "Organizație"
+  plan: "Ce facem în acest sens"
+  compatible: "Compatibil cu"
+  incompatible: "Incompatibil cu"
 pages:
   not_found: "Pagina nu a fost găsită"
   not_found_text: "Pagina cerută nu există sau a fost mutată."

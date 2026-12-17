@@ -68,6 +68,31 @@ widget: {fallback: "Для цього інтерактивного вмісту 
 region: {named: "[label], [name]", nth: "[name] [n]"}
 loading: {label: Завантаження…}
 answer: {summary: "Коротко"}
+a11y:
+  standard: "Стандарт"
+  status: "Статус відповідності"
+  full: "Повністю відповідає"
+  partial: "Частково відповідає"
+  non: "Не відповідає"
+  not_assessed: "Не оцінювалося"
+  assessment: "Метод оцінювання"
+  self: "Самооцінка"
+  external: "Зовнішнє оцінювання"
+  technologies: "Використані технології"
+  report: "Звіт про оцінювання"
+  date: "Дата заяви"
+  limitations: "Відомі обмеження"
+  reason: "Причина"
+  pair: "[label]: [text]"
+  alternative: "Альтернатива"
+  feedback: "Зворотний зв'язок"
+  phone: "Телефон"
+  response: "Строк відповіді"
+  complaints: "Офіційні скарги"
+  organization: "Організація"
+  plan: "Що ми робимо"
+  compatible: "Сумісно з"
+  incompatible: "Несумісно з"
 pages:
   not_found: "Сторінку не знайдено"
   not_found_text: "Запитаної сторінки не існує або її переміщено."

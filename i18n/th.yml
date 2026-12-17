@@ -68,6 +68,31 @@ widget: {fallback: "เนื้อหาแบบโต้ตอบนี้ต
 region: {named: "[label] [name]", nth: "[name] [n]"}
 loading: {label: กำลังโหลด…}
 answer: {summary: "สรุป"}
+a11y:
+  standard: "มาตรฐาน"
+  status: "สถานะความสอดคล้อง"
+  full: "สอดคล้องทั้งหมด"
+  partial: "สอดคล้องบางส่วน"
+  non: "ไม่สอดคล้อง"
+  not_assessed: "ยังไม่ได้ประเมิน"
+  assessment: "วิธีการประเมิน"
+  self: "ประเมินตนเอง"
+  external: "ประเมินโดยหน่วยงานภายนอก"
+  technologies: "เทคโนโลยีที่ใช้"
+  report: "รายงานการประเมิน"
+  date: "วันที่จัดทำแถลงการณ์"
+  limitations: "ข้อจำกัดที่ทราบ"
+  reason: "เหตุผล"
+  pair: "[label]: [text]"
+  alternative: "ทางเลือกอื่น"
+  feedback: "ความคิดเห็น"
+  phone: "โทรศัพท์"
+  response: "ระยะเวลาตอบกลับ"
+  complaints: "การร้องเรียนอย่างเป็นทางการ"
+  organization: "องค์กร"
+  plan: "สิ่งที่เรากำลังทำ"
+  compatible: "ใช้งานได้กับ"
+  incompatible: "ใช้งานไม่ได้กับ"
 pages:
   not_found: "ไม่พบหน้า"
   not_found_text: "ไม่มีหน้าที่คุณต้องการ หรือหน้านั้นถูกย้ายแล้ว"

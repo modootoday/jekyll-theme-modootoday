@@ -1,0 +1,8 @@
+{%- comment -%}A front matter URL made safe to link: url= an http(s) address (any case) stays, a site path ("/x", not "//host")
+  gets relative_url, anything else (javascript:, data:, //host, plain text) sets mt_href to "" so the caller prints text.
+  The checker's url rules accept the same set.{%- endcomment -%}
+{%- assign _hu = include.url | append: "" | strip -%}{%- assign mt_href = "" -%}
+{%- assign _h7 = _hu | slice: 0, 7 | downcase -%}{%- assign _h8 = _hu | slice: 0, 8 | downcase -%}
+{%- assign _h1 = _hu | slice: 0, 1 -%}{%- assign _h2 = _hu | slice: 0, 2 -%}
+{%- if _h7 == "http://" or _h8 == "https://" -%}{%- assign mt_href = _hu -%}
+{%- elsif _h1 == "/" and _h2 != "//" -%}{%- assign mt_href = _hu | relative_url -%}{%- endif -%}

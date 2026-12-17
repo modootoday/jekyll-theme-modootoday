@@ -71,6 +71,7 @@
       items:
         - {title: 法的ページのデモ, url: /ja/layouts/documents/legal/}
         - {title: 履歴書のデモ, url: /ja/layouts/documents/resume/}
+        - {title: アクセシビリティ方針, url: /ja/layouts/documents/accessibility/}
 - title: レシピ
   url: /ja/recipes/
   items:

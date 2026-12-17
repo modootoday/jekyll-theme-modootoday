@@ -68,6 +68,31 @@ widget: {fallback: "Для этого интерактивного содерж�
 region: {named: "[label], [name]", nth: "[name] [n]"}
 loading: {label: Загрузка…}
 answer: {summary: "Кратко"}
+a11y:
+  standard: "Стандарт"
+  status: "Статус соответствия"
+  full: "Полностью соответствует"
+  partial: "Частично соответствует"
+  non: "Не соответствует"
+  not_assessed: "Не оценивалось"
+  assessment: "Метод оценки"
+  self: "Самооценка"
+  external: "Внешняя оценка"
+  technologies: "Используемые технологии"
+  report: "Отчёт об оценке"
+  date: "Дата заявления"
+  limitations: "Известные ограничения"
+  reason: "Причина"
+  pair: "[label]: [text]"
+  alternative: "Альтернатива"
+  feedback: "Обратная связь"
+  phone: "Телефон"
+  response: "Срок ответа"
+  complaints: "Официальные жалобы"
+  organization: "Организация"
+  plan: "Что мы делаем"
+  compatible: "Совместимо с"
+  incompatible: "Несовместимо с"
 pages:
   not_found: "Страница не найдена"
   not_found_text: "Запрошенная страница не существует или была перемещена."

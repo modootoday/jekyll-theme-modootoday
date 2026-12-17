@@ -12,6 +12,7 @@ require_relative "layouts/profile"
 require_relative "layouts/software"
 require_relative "layouts/answer"
 require_relative "layouts/indexnow"
+require_relative "layouts/accessibility"
 
 module Modootoday
   module Check
@@ -21,6 +22,7 @@ module Modootoday
       def self.contracts
         @contracts ||= {
           "error" => Shells.method(:error), "redirect" => Shells.method(:redirect), "home" => Shells.method(:home),
+          "accessibility" => Accessibility.method(:call),
         }.merge(Directory::LAYOUTS.to_h { |l| [l, Directory.method(:call)] })
           .merge(Detail::LAYOUTS.to_h { |l| [l, Detail.method(:call)] })
           .merge(Marketing::LAYOUTS.to_h { |l| [l, Marketing.method(:call)] })
