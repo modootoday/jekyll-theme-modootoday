@@ -1,7 +1,7 @@
 ---
 lang: ko
 permalink: /ko/guides/upgrade/
-source_rev: sha256:648362c6ed51
+source_rev: sha256:8b78fc5f0e6a
 nav_order: 30
 title: 마이그레이션과 업그레이드
 description: 다른 Jekyll 테마에서 사이트를 옮기는 방법, 기존 프로젝트에 테마를 도입하는 방법, 버전 사이에서 업그레이드할 때 바꿀 점을 단계별로 설명합니다.
@@ -60,6 +60,12 @@ Markdown 버전은 스텁 파일, 플러그인, 소스 모드 중 하나로 만�
 | 1.4 | 1.5 | `~> 1.5`로 고정합니다(`remote_theme`은 `@v1.5.0`). |
 | 1.5 | 1.6 | `~> 1.6`으로 고정합니다(`remote_theme`은 `@v1.6.0`). |
 | 1.6 | 1.7 | `~> 1.7`로 고정합니다(`remote_theme`은 `@v1.7.0`). |
+| 1.7 | 1.8 | `~> 1.8`로 고정합니다(`remote_theme`은 `@v1.8.2`). |
+| 1.8 | 1.9 | `~> 1.9`로 고정합니다(`remote_theme`은 `@v1.9.0`). |
+| 1.9 | 1.10 | `~> 1.10`으로 고정합니다(`remote_theme`은 `@v1.10.0`). |
+| 1.10 | 1.11 | `~> 1.11`로 고정합니다(`remote_theme`은 `@v1.11.0`). |
+| 1.11 | 1.12 | `~> 1.12`로 고정합니다(`remote_theme`은 `@v1.12.0`). |
+| 1.12 | 1.13 | 릴리스되면 `~> 1.13`으로 고정합니다(`remote_theme`은 `@v1.13.0`). `--mt-hero-title-size`로 마케팅 페이지 제목 크기를 정하던 사이트는 대신 자체 스타일시트에서 `.mt-mk-head h1`을 지정합니다. |
 
 어느 업그레이드도 페이지를 고칠 필요가 없습니다. 버전마다 더해진 것:
 
@@ -71,6 +77,13 @@ Markdown 버전은 스텁 파일, 플러그인, 소스 모드 중 하나로 만�
 - 1.7: 행사의 `tickets:`에 `{url, price, currency}` 맵도 쓸 수 있어 판매 정보에 가격이 들어가고 정보 목록에 가격 행이 생깁니다([상세 페이지](../layouts/detail/index.ko.md#행사) 참고). `schema.offers` 없이 `tickets:`에 URL만 적으면 `modootoday-check`가 맵 형식을 알려 주는 경고를 냅니다. URL만 적은 페이지도 이전과 똑같이 빌드됩니다. `modootoday.pwa`(기본값 꺼짐)로 사이트를 설치할 수 있습니다. `enabled: true`와 `modootoday-stubs . --pwa --write`로 사이트 제목, `theme_color`, 브랜드 마크나 직접 지정한 아이콘으로 만든 웹 앱 매니페스트를 연결합니다([설치할 수 있는 사이트](../recipes/pwa.ko.md) 참고). `enabled: true`면 서비스 워커가 테마 파일과 방문한 페이지를 보관해 오프라인에서 읽을 수 있고(스텁 작성기가 `sw.js`와 오프라인 페이지도 씁니다), `enabled: kill`은 방문자 기기에서 워커를 제거합니다. 테마 파일이 바뀌는 배포는 독자에게 새로고침 버튼이 있는 알림을 띄우고, 페이지만 바뀐 배포는 알림 없이 적용됩니다. 이 키가 없는 사이트는 같은 HTML로 빌드되며, gem에는 `assets/modootoday/` 아래 아이콘 파일 세 개가 더해집니다.
   - 1.7에서 직접 켜는 기능은 이 밖에도 있습니다([설정](configuration.ko.md)의 키). 설치한 앱을 위한 `c: install` 섹션과 `pwa.shortcuts`, `pwa.screenshots`, 각 `##`·`###` 제목 끝에 자기 링크를 다는 `modootoday.heading_anchors: true`, `diagrams:` 항목의 `min_width`와 번역 페이지 자신의 다이어그램 쌍([수식과 다이어그램](../recipes/figures/math-diagrams.ko.md#정적-다이어그램) 참고), `modootoday-check --links`, 피드를 위한 블로그·작성자·아카이브·문서 확장 페이지의 front matter `feed:`와 `author:`, `feed_source:`, `releases_feed:`([작성자와 피드](../layouts/blog-news/index.ko.md#작성자와-피드) 참고), `edit_url: auto`와 `build_link: true`, 피드백 링크 줄인 `modootoday.feedback`, `modootoday.banner: {release: latest}`, `modootoday.print: true`입니다. 설정하기 전에는 아무것도 바뀌지 않으며, 피드백 줄과 제목 앵커도 켰을 때만 나타납니다.
   - 다음은 새 설정 없이도 기존 사이트의 출력을 바꿉니다. `modootoday.feed: true`인 사이트에서는 `category`나 `tag`가 없는 블로그 목록의 소개 아래에 피드 구독 링크가 생깁니다(front matter `feed: false`로 뺄 수 있습니다). `image:` 없이 히어로 이미지나 포스터가 있는 페이지는 이제 `og_image`보다 그 그림을 `og:image`로 쓰고, 알 수 있으면 `og:image:alt`와 이미지 크기도 더합니다. 목차 목록은 지금 읽는 섹션을 표시하며, 목록이 있는 페이지에서 작은 스크립트를 불러옵니다. 사이드바가 있는 문서 페이지에는 body 클래스 `mt-body-sidebar`가 붙습니다. `_layouts/default.html`을 덮어쓴 사이트는 넓은 문서 틀을 그대로 유지하고, 이 클래스를 출력하면 첫 화면도 같아집니다.
+- 1.8: `llms.txt`를 위한 `modootoday.llms`(`group_by: nav`와 `optional:` 링크). 선택 사항입니다. 설정이 없어도 `llms.txt`는 Markdown 버전이 있을 때만 그 버전을 링크하고(없으면 페이지 URL), `/search.json`은 오류·리디렉션·Markdown 버전·llms·피드 페이지를 빼며, `llms-full.txt`는 제목으로 시작하고 페이지마다 출처를 표시합니다. 1.8.1: `/search/?q=` 링크로 검색 페이지에 결과가 채워지고, 행이 많은 가로 차트는 모든 행 이름이 보이도록 높아집니다.
+- 1.9와 1.10: 새 키는 없습니다. saas·help-center 스타터(1.9)와 마지막 여덟 개(1.10)가 라이브 데모가 있는 템플릿 저장소가 되었습니다([스타터 사이트](install.ko.md#스타터-사이트) 참고). 기존 사이트에는 레이아웃 수정만 들어갑니다.
+- 1.11: 선택 사항인 `modootoday.color`(색 입력 세 가지, [브랜드 토큰](../recipes/brand-tokens.ko.md#색-입력-세-가지) 참고), `modootoday.preset`(다섯 가지 모습, [프리셋](customize.ko.md#프리셋) 참고), `modootoday.embed_consent`, `c: details`와 `c: faq`의 `exclusive: true`. 포커스 링은 `--mt-focus-color`, `--mt-focus-width`, `--mt-focus-offset`으로 정하는 윤곽선 하나입니다.
+  - 다음은 새 설정 없이도 기존 사이트의 출력을 바꿉니다. 지원하는 브라우저에서는 페이지가 문서 간 뷰 전환으로 서서히 바뀝니다(동작 줄이기를 요청한 독자에게는 없고, `modootoday.view_transitions: false`로 끕니다). 모든 사이트가 독자의 대비 높이기 설정을 따라 더 강한 색 구성을 쓰고, 그때 포커스 링은 3px로 넓어집니다. 브라우저가 자동 높이로 애니메이션할 수 있으면 세부 정보와 FAQ 패널이 부드럽게 열립니다.
+- 1.12: `modootoday.color.accent`를 설정하면 차트 계열 색이 그 색을 따르고, `accent_foreground` 때문에 계열 1의 대비가 3:1보다 낮으면 `modootoday-check`가 경고합니다. 프리셋을 쓰면 studio, editorial, product, stage가 홈 페이지와 최소 셸의 첫 동작도 꾸밉니다.
+- 1.13(다음 릴리스, 지금은 main 브랜치): `radius-pill`과 `radius-mark` 토큰이 알약 모양 요소, 칩, 태그, 배지, 브랜드 마크의 모서리를 정합니다. `layout: podcast-feed`가 팟캐스트 RSS 피드를 씁니다([팟캐스트 피드](../layouts/detail/index.ko.md#팟캐스트-피드) 참고). JSON-LD가 페이지 내용을 더 많이 담습니다([구조화 데이터](structured-data.ko.md) 참고).
+  - 다음은 새 설정 없이도 기존 사이트의 출력을 바꿉니다. 프리셋을 쓰면 버튼 줄의 첫 링크만이 아니라 모든 주요 동작이 프리셋을 따릅니다. 마케팅 페이지 제목은 h1 크기와 프리셋의 굵기를 씁니다. `layout: wide` 페이지의 본문은 읽기 폭에서 줄바꿈됩니다. 가격 그리드는 추천 요금제의 버튼만 채우고 그 요금제에 테두리를 두릅니다. 모든 레이아웃의 열이 헤더 로고에서 시작하고, 크롬이 없는 페이지는 푸터를 뺍니다. `modootoday.feed`가 `false`가 아니면 `/feed.xml` 페이지가 있을 때마다 head가 그 피드를 링크합니다. `og:locale`은 지역 형식(`ko_KR`)을 쓰고 페이지의 다른 언어를 `og:locale:alternate`로 적으며, 번역한 글은 `hreflang`으로 서로 링크하고, `layout: error` 페이지는 `noindex`입니다.
 
 `sections:` 항목이 `##` 제목보다 적어도 되던 1.0 이전 초안을 쓰고 있었다면, 남은 제목마다 `notes` 같은 이름만 추가하세요. 이제 개수가 같아야 하고, `modootoday-check`가 페이지와 두 개수를 알려 줍니다.
 
