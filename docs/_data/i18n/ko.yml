@@ -9,7 +9,5 @@ breadcrumb:
   label: 현재 위치
 nav:
   label: 주 메뉴
-post:
-  date_format: "%Y년 %m월 %d일"
 archive:
   empty: 아직 글이 없습니다.
