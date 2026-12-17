@@ -1,7 +1,7 @@
 ---
 lang: ja
 permalink: /ja/guides/install/
-source_rev: sha256:5bb62cf603a4
+source_rev: sha256:2c83e1e89a5d
 nav_order: 10
 title: インストール
 description: 従来の GitHub Pages のサイトや Jekyll 4 のサイトにテーマを追加し、スターターのテンプレートから始め、テーマのチェッカーでビルドを確認します。
@@ -75,7 +75,7 @@ defaults:
 >
 > このサイトを手元の github-pages gem でビルドするには、`repository: <owner>/<name>`（GitHub のリポジトリ）も追加するか、環境変数 `PAGES_REPO_NWO=<owner>/<name>` を設定します。どちらもなく、GitHub の `origin` リモートがあるクローンの外でビルドすると、「No repo name found. Specify using PAGES_REPO_NWO environment variables, 'repository' in your configuration, or set up an 'origin' git remote pointing to your github.com repository.」というエラーで止まります。GitHub Pages ではこの値が自動で設定されます。
 
-`sass:` の行は圧縮した CSS を書き出します。テーマのサイズ上限と [パフォーマンス](performance.ja.md) のページの重さは、この設定を前提にしています。この行がないと、Jekyll はより大きい展開形式の CSS を書き出します。また、Jekyll 4 のビルドで `@import` に関する Dart Sass の通知が何千行も出力されないようにします。
+`sass:` の行は圧縮した CSS を書き出します。テーマのサイズ上限と [パフォーマンス](performance.ja.md) のページの重さは、この設定を前提にしています。この行がないと、Jekyll 4 のビルドは展開形式の CSS を、ローカルの Jekyll 3 のビルドは compact 形式の CSS を書き出し、どちらも大きくなります。GitHub Pages は自動で圧縮します。また、Jekyll 4 のビルドで `@import` に関する Dart Sass の通知が何千行も出力されないようにします。
 
 `upgrade.md` のように Markdown ファイルを指すリンクは github.com で開け、ビルドでは jekyll-relative-links プラグインがページの URL に変えます。GitHub Pages はこのプラグインを自動で実行しますが、Jekyll 4 は実行しないため、Jekyll 4 タブの Gemfile に追加しています。プラグインがないと、そうしたリンクは HTML に `.md` のまま残ってどのページにも届かず、`modootoday-check --links` がそれを報告します。
 
