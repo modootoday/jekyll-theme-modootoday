@@ -33,6 +33,10 @@ class DirectoryLayoutsTest < Minitest::Test
     assert_match(/@for \$i from 1 through 12/, read("_sass/modootoday/directory/_filter.scss"))
   end
 
+  def test_item_tags_print_escaped
+    assert_includes read("_includes/modootoday/directory/item.html"), "<span>{{ t | escape }}</span>"
+  end
+
   def test_calendar_link_names_the_event
     assert_includes read("_includes/modootoday/directory/ics.html"), '<span class="mt-sr-only">: {{ include.title }}</span>'
   end

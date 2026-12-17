@@ -19,7 +19,7 @@ layout: doc
 {%- assign _deck = page.deck | default: page.subtitle -%}{%- if _news -%}{%- assign _deck = _deck | default: page.description -%}{%- endif -%}
 {%- if _deck %}<p class="mt-post-deck" data-part="deck">{{ _deck }}</p>{% endif %}
 {% include modootoday/meta/byline.html %}
-{%- unless _tu or _cu %}{% if page.tags.size > 0 %}<p class="mt-post-meta" data-part="terms">{% for t in page.tags %}<span class="mt-badge mt-badge-tag" data-variant="tag">{{ t }}</span>{% endfor %}</p>{% endif %}{% endunless %}
+{%- unless _tu or _cu %}{% if page.tags.size > 0 %}<p class="mt-post-meta" data-part="terms">{% for t in page.tags %}<span class="mt-badge mt-badge-tag" data-variant="tag">{{ t | escape }}</span>{% endfor %}</p>{% endif %}{% endunless %}
 {%- assign _cov = page.image.path | default: page.image -%}
 {%- if _cov and page.cover != false %}
 <figure class="mt-post-cover" data-part="cover"><img src="{{ _cov | relative_url }}" alt="{{ page.image.alt | default: page.image_alt | escape }}"{% if page.image.width %} width="{{ page.image.width }}" height="{{ page.image.height }}"{% endif %} decoding="async" fetchpriority="high">
@@ -44,7 +44,7 @@ layout: doc
 <p><span class="mt-post-terms-label">{{ mt_t_archive_categories }}</span>{% for c in page.categories %}{% include modootoday/blog/category.html name=c %} <a href="{{ _cu }}#categories-{{ c | slugify }}">{{ mt_category_label | escape }}</a>{% endfor %}</p>
 {%- endif -%}
 {%- if _tu and page.tags.size > 0 %}
-<p><span class="mt-post-terms-label">{{ mt_t_archive_tags }}</span>{% for t in page.tags %} <a class="mt-badge mt-badge-tag" data-variant="tag" href="{{ _tu }}#tags-{{ t | slugify }}">{{ t }}</a>{% endfor %}</p>
+<p><span class="mt-post-terms-label">{{ mt_t_archive_tags }}</span>{% for t in page.tags %} <a class="mt-badge mt-badge-tag" data-variant="tag" href="{{ _tu }}#tags-{{ t | slugify }}">{{ t | escape }}</a>{% endfor %}</p>
 {%- endif %}
 </footer>
 {%- endif -%}{%- endif -%}

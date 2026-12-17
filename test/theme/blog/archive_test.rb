@@ -31,7 +31,7 @@ class ArchiveTest < Minitest::Test
       File.write(File.join(src, "_data/categories.yml"), "guides: {en: Guides, ko: 가이드}\nq-a: {en: \"Q&A <tips>\"}\n")
       File.write(File.join(src, "inc.md"), "---\ntitle: Inc\n---\n# Inc\n\n{% include modootoday/archive.html by=\"categories\" %}\n")
       File.write(File.join(src, "_posts/2026-10-01-a.md"), "---\ntitle: A & B\ncategories: [guides]\ntags: [news, Big Data]\n---\n# A\n")
-      File.write(File.join(src, "_posts/2026-10-05-b.md"), "---\ntitle: B\ncategories: [notes, q-a]\ntags: [news]\n---\n# B\n")
+      File.write(File.join(src, "_posts/2026-10-05-b.md"), "---\ntitle: B\ncategories: [notes, q-a]\ntags: [news, \"Q&A <x>\"]\n---\n# B\n")
       File.write(File.join(src, "_posts/2026-10-06-k.md"), "---\ntitle: 가\nlang: ko\ncategories: [guides]\ntags: [소식]\n---\n# 가\n")
       cfg = Jekyll.configuration("source" => src, "destination" => File.join(dir, "_site"), "quiet" => true)
       Jekyll.logger.log_level = :error
@@ -87,6 +87,14 @@ class ArchiveTest < Minitest::Test
     refute_match(/data-part="(title|excerpt)" lang="all"/, every)
     assert_includes read("categories/index.html"), '<h2 id="categories-q-a">Q&amp;A &lt;tips&gt;</h2>'
     assert_includes read("notes/q-a/2026/10/05/b/index.html"), '#categories-q-a">Q&amp;A &lt;tips&gt;</a>'
+  end
+
+  # A tag prints escaped on the post and in the archive, and both point at the same anchor.
+  def test_tag_badges_are_escaped_and_match_the_archive
+    post = read("notes/q-a/2026/10/05/b/index.html")
+    assert_includes post, '<a class="mt-badge mt-badge-tag" data-variant="tag" href="/tags/#tags-q-a-x">Q&amp;A &lt;x&gt;</a>'
+    refute_includes post, "<x>"
+    assert_match(%r{<h2 id="tags-q-a-x">Q&amp;A &lt;x&gt;</h2>}, read("tags/index.html"))
   end
 
   # "all" is a post filter, not a language: every tag the page prints reads the site language.
