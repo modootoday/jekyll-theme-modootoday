@@ -30,7 +30,7 @@ class ChromeRulesTest < Minitest::Test
 
   def test_language_button_shows_the_code_inside_its_name
     h = html(site, "extra/deep.md")
-    assert_match(%r{<summary aria-label="[^"]+: English \(EN\)"[^>]*><svg[^>]*>.*?</svg><span class="mt-lang-code" aria-hidden="true">EN</span></summary>}m, h)
+    assert_match(%r{<summary aria-label="EN, [^"]+: English"[^>]*><svg[^>]*>.*?</svg><span class="mt-lang-code" aria-hidden="true">EN</span></summary>}m, h)
     assert_includes File.read("#{site}/ko/index.html"), '<span class="mt-lang-code" aria-hidden="true">KO</span>'
   end
 
@@ -70,7 +70,7 @@ class ChromeRulesTest < Minitest::Test
     split = css("modootoday/structure/split.css")
     assert_match(/\}\.mt-split-5-7\{--mt-split-body:5fr;--mt-split-visual:7fr\}@container/, split)
     hook = "var(--mt-hero-title-size,clamp(2.25rem,1.5rem+3vw,3.5rem))" # a hook below the 2rem floor still caps the title
-    assert_includes split, ".mt-hero.mt-c-split h1{font-size:clamp(min(2rem,#{hook}),1rem+3cqi,#{hook})}"
+    assert_includes split, ".mt-hero.mt-c-splith1{font-size:clamp(min(2rem,#{hook}),1rem+3cqi,#{hook})}" # css() drops spaces
     assert_match(/@supportsnot\(container-type:inline-size\)\{@media\(min-width:48rem\)\{\.mt-c-split>\.mt-section-in\{/, split)
     assert_match(/\.mt-hero-plain\+\[data-part="?translation"?\]\+\.mt-section/, css("modootoday/marketing/hero.css"))
   end
