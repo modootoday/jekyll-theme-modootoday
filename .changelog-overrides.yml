@@ -31,8 +31,8 @@
 
 - subject: "feat(i18n): translation_of prints the translation note under the h1"
   date: "2026-12-17T02:49:17+00:00"
-  why: "Folds in 'fix(i18n): put the translation note after a hero, not inside it' and 'fix(doc): escape the sidebar section name, and place the note on pages without an h1', which placed the note on pages with a hero or without an h1 before release."
-  line: "Front matter `translation_of: true` prints a translation note that links the page's original in the default language (the page with the same `ref:`, else the same address without the language prefix); it sits under the title, after the hero on a page with `sections:`, or first on a page without an h1. The text is `translation.note` in every catalog."
+  why: "Folds in 'fix(i18n): put the translation note after a hero, not inside it', 'fix(doc): escape the sidebar section name, and place the note on pages without an h1' and 'fix(i18n): the translation note follows any hero and prints in every layout', which placed the note before release."
+  line: "Front matter `translation_of: true` prints a translation note that links the page's original in the default language (the page with the same `ref:`, else the same address without the language prefix); every layout prints it once, under the title, after the hero when the title is in one, or first on a page without an h1. The text is `translation.note` in every catalog."
   refs: [adr:modootoday/20261217024902, adr:modootoday/20261217133252]
 
 - subject: "fix(detail): a job's salary groups its digits in threes"

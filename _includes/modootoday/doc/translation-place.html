@@ -1,0 +1,28 @@
+{%- comment -%}Places the translation note (doc/translation-note.html) once in a layout's rendered HTML, for every layout on
+  default (adr:modootoday/20261217133252): after the hero (section or header .mt-hero) when the first h1 sits in one,
+  else under the first h1, else first in the first .mt-prose, else first. Sets mt_tn_html.{%- endcomment -%}
+{%- assign mt_tn_html = include.html -%}
+{%- if page.translation_of -%}{%- capture _tn %}{% include modootoday/doc/translation-note.html %}{% endcapture -%}{%- assign _tn = _tn | strip -%}
+{%- if _tn != "" -%}
+{%- if mt_tn_html contains "</h1>" -%}
+{%- assign _tnx = mt_tn_html | replace_first: "</h1>", "</h1><!--mt-tn-->" | split: "<!--mt-tn-->" -%}
+{%- assign _tna = _tnx[0] -%}{%- assign _tnb = _tnx[1] | default: "" -%}{%- assign _tno = "" -%}
+{%- assign _tntags = "section,header" | split: "," -%}{%- for _tag in _tntags -%}{%- assign _tnk = "<" | append: _tag | append: ' class="mt-hero' -%}
+{%- assign _tns = _tna | split: _tnk -%}{%- assign _tne = "</" | append: _tag | append: ">" -%}
+{%- if _tns.size > 1 -%}{%- assign _tnl = _tns | last -%}{%- unless _tnl contains _tne -%}{%- assign _tno = _tag -%}{%- endunless -%}{%- endif -%}{%- endfor -%}
+{%- if _tno != "" -%}
+{%- comment -%}The hero's own closing tag: the first one not closing an element of the same kind opened inside it.{%- endcomment -%}
+{%- assign _tne = "</" | append: _tno | append: ">" -%}{%- assign _tnp = "<" | append: _tno -%}
+{%- assign _tnq = _tnb | append: "<!--mt-tn-end-->" | split: _tne -%}{%- assign _tnd = 0 -%}{%- assign _tnr = "" -%}{%- assign _tnt = "" -%}
+{%- for _p in _tnq -%}
+{%- assign _tnn = _p | append: "x" | split: _tnp | size | minus: 1 -%}{%- assign _tnd = _tnd | plus: _tnn -%}
+{%- if _tnt == "" -%}{%- assign _tnr = _tnr | append: _p -%}{%- if forloop.index0 == _tnd -%}{%- assign _tnt = "done" -%}{%- assign _tnr = _tnr | append: _tne | append: _tn -%}{%- elsif forloop.last == false -%}{%- assign _tnr = _tnr | append: _tne -%}{%- endif -%}
+{%- else -%}{%- assign _tnr = _tnr | append: _p -%}{%- unless forloop.last -%}{%- assign _tnr = _tnr | append: _tne -%}{%- endunless -%}{%- endif -%}
+{%- endfor -%}
+{%- if _tnt != "" -%}{%- assign _tnb = _tnr | remove: "<!--mt-tn-end-->" -%}{%- assign _tn = "" -%}{%- endif -%}
+{%- endif -%}
+{%- assign mt_tn_html = _tna | append: _tn | append: _tnb -%}
+{%- elsif mt_tn_html contains '<div class="mt-prose">' -%}
+{%- assign _tn = '<div class="mt-prose">' | append: _tn -%}{%- assign mt_tn_html = mt_tn_html | replace_first: '<div class="mt-prose">', _tn -%}
+{%- else -%}{%- assign mt_tn_html = _tn | append: mt_tn_html -%}{%- endif -%}
+{%- endif -%}{%- endif -%}
