@@ -1,7 +1,7 @@
 ---
 lang: ko
 permalink: /ko/layouts/detail/
-source_rev: sha256:0a9c1f47a2c2
+source_rev: sha256:4a271c0a0137
 nav_order: 30
 title: 상세 페이지
 description: 프로젝트, 사례 연구, 채용 공고, 행사, 팟캐스트 에피소드를 한 페이지에 하나씩 보여 주며 정보 목록, 행동 유도 하나, 구조화 데이터를 갖춥니다.
@@ -64,11 +64,33 @@ season: 1
 episode: 3
 duration: 42              # 분
 audio: /media/ep3.mp3
+audio_length: 40370112    # 바이트, 피드의 enclosure용
+audio_type: audio/mpeg    # 기본값: 파일 확장자에서
+explicit: false
 transcript: /podcast/3/transcript/
 ---
 ```
 
-플레이어는 브라우저 기본 `<audio controls>`이며, 재생하기 전에는 아무것도 내려받지 않습니다.
+플레이어는 브라우저 기본 `<audio controls>`이며, 재생하기 전에는 아무것도 내려받지 않습니다. 검색 엔진은 에피소드를 schema.org PodcastEpisode로 읽고, `podcast-feed` 페이지가 설명하는 프로그램(없으면 사이트)의 일부로 봅니다.
+
+### 팟캐스트 피드
+
+팟캐스트 앱과 디렉터리는 에피소드마다 enclosure가 하나씩 있는 RSS 피드를 읽습니다. `layout: podcast-feed`를 쓴 페이지가 플러그인 없이 이 피드를 씁니다. `date`와 `audio` 파일이 있는 `episode` 페이지나 문서가 모두 항목이 되고, 최신 순입니다.
+
+```yaml
+---
+layout: podcast-feed      # feed.xml에
+title: Example Radio
+description: 작은 웹사이트 이야기
+image: /assets/cover.jpg  # 정사각형, 1400~3000px
+author: Example Radio
+owner: {name: Example Radio, email: radio@example.com}
+category: Technology      # Apple 카테고리. "상위/하위" 또는 목록
+explicit: false
+---
+```
+
+`show_type`(`episodic` 또는 `serial`), `guid`(`podcast:guid`), `locked`(`owner.email` 필요), `copyright`, `home`(프로그램 페이지)은 선택입니다. 항목에는 에피소드가 적은 값만 들어갑니다. `audio_length`(없으면 RSS가 허용하는 길이 0), `audio_type`, `duration`(초로), `season`, `episode`, `episode_type`(`full`, `trailer`, `bonus`), `explicit`, `image`, `transcript`입니다. 그 페이지가 있으면 모든 페이지의 head가 `/feed.xml`을 RSS로 연결합니다([설정](../../guides/configuration.ko.md)). `modootoday-check`는 올바른 XML이 아닌 피드를 알립니다.
 
 ## 프로젝트와 사례 연구
 

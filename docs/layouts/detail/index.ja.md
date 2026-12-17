@@ -1,7 +1,7 @@
 ---
 lang: ja
 permalink: /ja/layouts/detail/
-source_rev: sha256:0a9c1f47a2c2
+source_rev: sha256:4a271c0a0137
 nav_order: 30
 title: 詳細ページ
 description: プロジェクト、事例、求人、イベント、ポッドキャストのエピソードを 1 件ずつ 1 ページで表示し、概要のリスト、行動喚起 1 つ、構造化データを備えます。
@@ -64,11 +64,33 @@ season: 1
 episode: 3
 duration: 42              # 分
 audio: /media/ep3.mp3
+audio_length: 40370112    # バイト。フィードの enclosure 用
+audio_type: audio/mpeg    # 既定: ファイルの拡張子から
+explicit: false
 transcript: /podcast/3/transcript/
 ---
 ```
 
-プレーヤーはブラウザー標準の `<audio controls>` で、再生するまで何も読み込みません。
+プレーヤーはブラウザー標準の `<audio controls>` で、再生するまで何も読み込みません。検索エンジンはエピソードを schema.org の PodcastEpisode として読み、`podcast-feed` ページが説明する番組(なければサイト)の一部とみなします。
+
+### ポッドキャストフィード
+
+ポッドキャストアプリとディレクトリーは、エピソードごとに enclosure が 1 つある RSS フィードを読みます。`layout: podcast-feed` のページがプラグインなしでこのフィードを書きます。`date` と `audio` ファイルのある `episode` ページや文書がすべて項目になり、新しい順に並びます。
+
+```yaml
+---
+layout: podcast-feed      # feed.xml に
+title: Example Radio
+description: 小さなウェブサイトの番組
+image: /assets/cover.jpg  # 正方形、1400〜3000 px
+author: Example Radio
+owner: {name: Example Radio, email: radio@example.com}
+category: Technology      # Apple のカテゴリー。"親/子" かリスト
+explicit: false
+---
+```
+
+`show_type`(`episodic` か `serial`)、`guid`(`podcast:guid`)、`locked`(`owner.email` が必要)、`copyright`、`home`(番組のページ)は任意です。項目にはエピソードが書いた値だけが入ります。`audio_length`(なければ RSS が認める長さ 0)、`audio_type`、`duration`(秒で)、`season`、`episode`、`episode_type`(`full`、`trailer`、`bonus`)、`explicit`、`image`、`transcript` です。そのページがあれば、すべてのページの head が `/feed.xml` を RSS としてリンクします([設定](../../guides/configuration.ja.md))。`modootoday-check` は整形式の XML でないフィードを報告します。
 
 ## プロジェクトと事例
 

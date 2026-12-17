@@ -63,6 +63,8 @@ module Modootoday
           errs << "#{where}: season must be a number" unless fm["season"].nil? || fm["season"].is_a?(Integer)
           errs << "#{where}: duration must be minutes (a number)" unless fm["duration"].nil? || fm["duration"].is_a?(Integer)
           %w[audio transcript].each { |k| errs << "#{where}: #{k} must be a site path or full URL" unless fm[k].nil? || Shape.url?(fm[k]) }
+          errs << "#{where}: audio_length must be the file size in bytes (a number)" unless fm["audio_length"].nil? || fm["audio_length"].is_a?(Integer)
+          errs << "#{where}: explicit must be true or false" unless fm["explicit"].nil? || [true, false].include?(fm["explicit"])
         end
       end
     end

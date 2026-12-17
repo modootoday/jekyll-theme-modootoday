@@ -1,0 +1,41 @@
+{%- comment -%}One <item> of layout: podcast-feed for include.ep. The enclosure length is audio_length (bytes), else 0, which RSS
+allows when the size is unknown; the type is audio_type, else read from the file extension. duration is in minutes.{%- endcomment -%}
+{%- assign _ep = include.ep -%}{%- assign _ep_url = _ep.url | absolute_url -%}{%- assign _ep_audio = _ep.audio | absolute_url -%}
+{%- assign _ep_ext = _ep.audio | split: "?" | first | split: "." | last | downcase -%}
+{%- case _ep_ext -%}
+{%- when "mp3" -%}{%- assign _ep_t = "audio/mpeg" -%}{%- when "m4a" -%}{%- assign _ep_t = "audio/x-m4a" -%}{%- when "aac" -%}{%- assign _ep_t = "audio/aac" -%}
+{%- when "ogg", "oga" -%}{%- assign _ep_t = "audio/ogg" -%}{%- when "opus" -%}{%- assign _ep_t = "audio/opus" -%}{%- when "wav" -%}{%- assign _ep_t = "audio/wav" -%}
+{%- when "flac" -%}{%- assign _ep_t = "audio/flac" -%}{%- when "mp4", "m4v" -%}{%- assign _ep_t = "video/mp4" -%}{%- when "mov" -%}{%- assign _ep_t = "video/quicktime" -%}
+{%- else -%}{%- assign _ep_t = "audio/mpeg" -%}{%- endcase -%}
+{%- assign _ep_img = _ep.image.path | default: _ep.image %}
+<item>
+<title>{{ _ep.title | strip_html | xml_escape }}</title>
+<link>{{ _ep_url | xml_escape }}</link>
+<guid isPermaLink="true">{{ _ep_url | xml_escape }}</guid>
+<pubDate>{{ _ep.date | date_to_rfc822 }}</pubDate>
+{%- if _ep.description %}
+<description>{{ _ep.description | strip_html | normalize_whitespace | xml_escape }}</description>
+{%- endif %}
+<enclosure url="{{ _ep_audio | xml_escape }}" length="{{ _ep.audio_length | default: 0 }}" type="{{ _ep.audio_type | default: _ep_t | xml_escape }}"/>
+{%- if _ep.duration %}
+<itunes:duration>{{ _ep.duration | times: 60 }}</itunes:duration>
+{%- endif -%}
+{%- if _ep.episode %}
+<itunes:episode>{{ _ep.episode }}</itunes:episode>
+{%- endif -%}
+{%- if _ep.season %}
+<itunes:season>{{ _ep.season }}</itunes:season>
+{%- endif -%}
+{%- if _ep.episode_type %}
+<itunes:episodeType>{{ _ep.episode_type | xml_escape }}</itunes:episodeType>
+{%- endif -%}
+{%- if _ep.explicit != nil %}
+<itunes:explicit>{% if _ep.explicit %}true{% else %}false{% endif %}</itunes:explicit>
+{%- endif -%}
+{%- if _ep_img %}
+<itunes:image href="{{ _ep_img | absolute_url | xml_escape }}"/>
+{%- endif -%}
+{%- if _ep.transcript %}
+<podcast:transcript url="{{ _ep.transcript | absolute_url | xml_escape }}" type="text/html"/>
+{%- endif %}
+</item>

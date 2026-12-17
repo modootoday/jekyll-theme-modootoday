@@ -55,7 +55,7 @@ Every layout the theme ships, by the page that documents its front matter. The n
 | [Layouts](../layouts/index.md) | `default`, `doc`, `page`, `post`, `archive` |
 | [Page shells](../layouts/shells.md) | `home`, `wide`, `minimal`, `error`, `redirect`, `search` |
 | [Directory layouts](../layouts/directory/index.md) | `directory`, `team`, `jobs`, `events`, `sponsors`, `portfolio`, `integrations` |
-| [Detail pages](../layouts/detail/index.md) | `project`, `case-study`, `job`, `event`, `episode` |
+| [Detail pages](../layouts/detail/index.md) | `project`, `case-study`, `job`, `event`, `episode`, `podcast-feed` |
 | [Marketing pages](../layouts/marketing/index.md) | `feature`, `pricing`, `download`, `brand`, `links`, `contact` |
 | [Blog and news](../layouts/blog-news/index.md) | `blog`, `news`, `news-article`, `author`, `feed` |
 | [Docs extras](../layouts/docs-extra/index.md) | `reference`, `changelog`, `roadmap`, `glossary`, `hub`, `course`, `book` |

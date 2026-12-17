@@ -3,13 +3,13 @@
 module Modootoday
   module Check
     module Config
-      # A layout: feed page at /feed.xml writes the feed in Liquid, so feed: true then needs no plugin.
+      # A layout: feed (or podcast-feed) page at /feed.xml writes the feed in Liquid, so feed: true then needs no plugin.
       feed_page = lambda do |ctx|
         Dir.glob(File.join(ctx.src, "**", "*.xml")).any? do |f|
           rel = ctx.rel(f)
           next false if rel.match?(Feeds::SKIP) || ctx.skipped?(f)
           fm = (Markdown.fm(File.read(f)) rescue nil)
-          fm.is_a?(Hash) && fm["layout"] == "feed" && (fm["permalink"] || "/#{rel}") == "/feed.xml"
+          fm.is_a?(Hash) && %w[feed podcast-feed].include?(fm["layout"]) && (fm["permalink"] || "/#{rel}") == "/feed.xml"
         end
       end
       feed_plugin = lambda do |ctx, path, v|

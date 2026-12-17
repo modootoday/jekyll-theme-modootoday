@@ -1,12 +1,13 @@
-{%- comment -%}Atom alternates in the head: the site feed (modootoday.feed: true, per language), the page's own feed
-  (meta/feed-url.html) when it differs, titled with the page, and with releases_feed: (true or a URL) GitHub's
-  releases.atom (meta/releases-feed.html).{%- endcomment -%}
+{%- comment -%}Feed alternates in the head: the site feed (meta/feed-url.html: /feed.xml or /<lang>/feed.xml when that page
+exists, unless modootoday.feed is false), the page's own feed when it differs, titled with the page, and with
+releases_feed: (true or a URL) GitHub's releases.atom (meta/releases-feed.html). A layout: podcast-feed page is RSS.{%- endcomment -%}
 {%- include modootoday/meta/feed-url.html -%}
 {%- if mt_site_feed != "" %}
-<link rel="alternate" type="application/atom+xml" title="{{ site.title | escape }}" href="{{ mt_site_feed | relative_url }}">
+<link rel="alternate" type="{{ mt_feed_type }}" title="{{ site.title | escape }}" href="{{ mt_site_feed | relative_url }}">
 {%- endif -%}
-{%- if mt_feed_url != "" and mt_feed_url != mt_site_feed %}
-<link rel="alternate" type="application/atom+xml" title="{{ site.title | escape }} – {{ page.title | escape }}" href="{{ mt_feed_url | relative_url }}">
+{%- if mt_feed_url != "" and mt_feed_url != mt_site_feed -%}
+{%- include modootoday/lookup/page.html url=mt_feed_url -%}{%- assign _mt_pft = "application/atom+xml" -%}{%- if mt_lookup_page.layout == "podcast-feed" -%}{%- assign _mt_pft = "application/rss+xml" -%}{%- endif %}
+<link rel="alternate" type="{{ _mt_pft }}" title="{{ site.title | escape }} – {{ page.title | escape }}" href="{{ mt_feed_url | relative_url }}">
 {%- endif -%}
 {%- include modootoday/meta/releases-feed.html -%}
 {%- if mt_releases_feed != "" %}
