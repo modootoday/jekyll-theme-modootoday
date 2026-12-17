@@ -1,7 +1,7 @@
 ---
 lang: ko
 permalink: /ko/guides/translate-site/
-source_rev: sha256:dc04e00f34bc
+source_rev: sha256:613a4a28dda9
 nav_order: 85
 title: 사이트 번역하기
 description: 내 사이트를 여러 언어로 게시하는 순서를 언어 목록, 페이지 번역, 언어별 홈 페이지와 메뉴부터 빠지거나 오래된 번역을 찾는 검사까지 단계별로 정리합니다.
@@ -16,7 +16,7 @@ description: 내 사이트를 여러 언어로 게시하는 순서를 언어 목
 ## 단계
 
 1. `_config.yml`에 언어를 적습니다. `lang:`은 기본 언어이고, `languages`에는 `[en, ko]`처럼 사이트의 모든 언어를 적습니다. 검색 엔진에 번역을 알리는 `hreflang` 링크는 `url:`도 있을 때만 만들어집니다. GitHub Pages는 이 값을 채워 주고, 다른 빌드에서는 `_config.yml`에 적어야 합니다. 테마의 레이블은 이미 23개 언어로 들어 있으므로 복사할 것은 없습니다.
-2. 각 페이지를 Markdown으로 번역합니다. 원문 옆에 두거나(`guides/start.md` 옆의 `guides/start.ko.md`, `lang: ko`와 `permalink: /ko/guides/start/`), 언어 폴더에 둡니다(`ko/guides/start.md`, `path: ko`에 `lang: ko`를 주는 `defaults` 범위). 경로가 다른 페이지끼리는 같은 `ref:`를 씁니다. `translation_of: true`를 적으면 페이지 제목 아래에 번역 페이지라는 안내와 원문 링크가 나옵니다. 원문은 `ref:`가 같은 기본 언어 페이지이고, 없으면 언어 접두사를 뺀 같은 주소입니다(`/guides/start/` 같은 사이트 경로를 적으면 그 페이지). `defaults` 범위로 한 언어 전체에 줄 수 있으며, 손으로 쓴 안내가 이미 있는 페이지에는 적지 않아야 안내가 두 번 나오지 않습니다.
+2. 각 페이지를 Markdown으로 번역합니다. 원문 옆에 두거나(`guides/start.md` 옆의 `guides/start.ko.md`, `lang: ko`와 `permalink: /ko/guides/start/`), 언어 폴더에 둡니다(`ko/guides/start.md`, `path: ko`에 `lang: ko`를 주는 `defaults` 범위). 경로가 다른 페이지끼리는 같은 `ref:`를 씁니다. `translation_of: true`를 적으면 페이지 제목 아래(`sections:`가 있는 페이지에서는 히어로 다음)에 번역 페이지라는 안내와 원문 링크가 나옵니다. 원문은 `ref:`가 같은 기본 언어 페이지이고, 없으면 언어 접두사를 뺀 같은 주소입니다(`/guides/start/` 같은 사이트 경로를 적으면 그 페이지). `defaults` 범위로 한 언어 전체에 줄 수 있으며, 손으로 쓴 안내가 이미 있는 페이지에는 적지 않아야 안내가 두 번 나오지 않습니다.
 3. 언어마다 `/<lang>/`에 홈 페이지를 둡니다. 예를 들어 `lang: ko`와 `permalink: /ko/`를 쓴 `index.ko.md`입니다. 언어 메뉴는 번역이 없는 페이지에서 독자를 이 페이지로 보냅니다.
 4. `language_switcher: header`나 `footer`로 언어 메뉴를 켭니다.
 5. `tabs.label`처럼 사이트에 속한 레이블은 언어마다 `_data/i18n/<lang>.yml`에 둡니다. 테마 레이블의 표현을 바꾸고 싶을 때도 여기에 둡니다. 점으로 이은 이름은 중첩 키입니다. `tabs.label`은 `tabs: {label: ...}`로 적으며, [설정](configuration.ko.md#언어)의 카탈로그 예시와 같습니다. 글의 카테고리는 적은 그대로 보입니다. 번역해서 보이려면 `_data/categories.yml`에 카테고리마다 언어별 레이블을 적습니다(`guides: {ko: 가이드, ja: ガイド}`). 카드 위의 분류 표시, 글 아래의 분류 목록, 카테고리 아카이브가 이 레이블을 보여 주고, 링크와 앵커는 원래 이름을 씁니다.

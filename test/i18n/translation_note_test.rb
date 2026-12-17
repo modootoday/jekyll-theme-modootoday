@@ -20,6 +20,7 @@ class TranslationNoteTest < Minitest::Test
     "blog/guide.md" => "title: Blog guide\n",
     "mid.md" => "title: Meio\nlang: ko\npermalink: /blog/ko/guide/\ntranslation_of: true\n",
     "ko/self.md" => "title: 자기\ntranslation_of: /ko/self/\n",
+    "ko/hero.md" => "title: 히어로\ntranslation_of: /guide/\nsections: [part]\n",
     "string.md" => "title: String\n",
     "ko/string.md" => "title: 문자열\ntranslation_of: \"true\"\n",
     "_posts/2026-10-01-hello.md" => "title: Hello\nref: hello\n",
@@ -84,6 +85,14 @@ class TranslationNoteTest < Minitest::Test
     # A Liquid loop over every document on every translated post made the build quadratic; where runs in Ruby.
     src = File.read(File.join(ROOT, "_includes/modootoday/doc/translation-note.html"))
     refute_match(/for \w+ in site\.documents/, src)
+  end
+
+  # With sections the h1 sits in the hero, so the note follows the hero instead of joining its text column.
+  def test_note_follows_the_hero_on_a_page_with_sections
+    h = read("ko/hero")
+    refute_includes h[%r{<section class="mt-hero.*?</section>}m], 'data-part="translation"'
+    assert_match %r{</section>\s*<blockquote class="mt-callout mt-callout-note"[^>]*data-part="translation"}, h
+    assert_equal 1, h.scan('data-part="translation"').size
   end
 
   def test_no_note_without_the_key_an_original_or_a_translation
