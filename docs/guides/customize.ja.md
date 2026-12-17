@@ -1,7 +1,7 @@
 ---
 lang: ja
 permalink: /ja/guides/customize/
-source_rev: sha256:7aba80da093a
+source_rev: sha256:5a5764a7b0da
 nav_order: 50
 title: カスタマイズ
 description: 5つのプリセットから1つを選び、トークンとトークンブリッジで色、角丸、フォントを変え、独自のスタイルシートを足したり Sass パーシャルを上書きしたりして、テーマをサイトに合わせる方法を説明します。
@@ -73,7 +73,7 @@ modootoday:
 | `--mt-code-radius` | `var(--mt-radius)` | コードブロックとタイトルの行の角 |
 | `--mt-button-primary-bg` | `var(--mt-foreground)` | 主要な操作(ヒーローや `c: cta` のボタンの行の最初のリンク)の塗りと枠線 |
 | `--mt-button-primary-fg` | `var(--mt-background)` | 主要な操作の文字 |
-| `--mt-hero-title-size` | `clamp(2.5rem, 1.5rem + 3vw, 3.5rem)` | ヒーローの見出しとマーケティングページの見出しの大きさ |
+| `--mt-hero-title-size` | `clamp(2.25rem, 1.5rem + 3vw, 3.5rem)` | ヒーローの見出しとマーケティングページの見出しの大きさ |
 
 ```css
 :root { --mt-sidebar-width: 16rem; }

@@ -39,7 +39,7 @@ $mt-dark: (
   shadow-sm: none, shadow: 0 4px 12px rgba(0, 0, 0, 0.5),
   code-keyword: var(--mt-p-red-400), code-string: var(--mt-p-teal-400), code-comment: var(--mt-p-gray-400),
   code-function: var(--mt-p-purple-400), code-constant: var(--mt-p-orange-400),
-  code-background: var(--mt-muted), code-foreground: currentColor, code-variable: var(--mt-code-constant),
+  code-background: var(--mt-p-gray-800), code-foreground: currentColor, code-variable: var(--mt-code-constant),
   code-type: var(--mt-code-function), code-number: var(--mt-code-constant), code-operator: var(--mt-code-foreground),
   code-tag: var(--mt-code-keyword), code-attribute: var(--mt-code-constant), code-inserted: var(--mt-tip), code-deleted: var(--mt-caution)
 ) !default;
