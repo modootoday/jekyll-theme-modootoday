@@ -49,7 +49,8 @@ module JekyllThemeModootoday
         documents(site).each do |doc|
           url = doc.url.end_with?("/") ? "#{doc.url}index.md" : "#{doc.url.delete_suffix('.html')}.md"
           name = File.basename(doc.relative_path)
-          add.call(File.dirname(doc.relative_path), "#{name}.txt", "layout" => "twin", "twin_of" => name, "permalink" => url)
+          add.call(File.dirname(File.join(*[site.config["collections_dir"].to_s, doc.relative_path].reject(&:empty?))), "#{name}.txt",
+                   "layout" => "twin", "twin_of" => name, "permalink" => url)
         end
       end
       return unless cfg.fetch("llms", true)

@@ -29,32 +29,57 @@ class LlmsDocumentsTest < Minitest::Test
     end
   end
 
+  # A stub-mode build (no plugin) in-process; files under coll/ when collections_dir is set.
+  def build_stubs(dir, extra: "", files: {}, cdir: nil)
+    src = File.join(dir, "src")
+    FileUtils.mkdir_p(src)
+    FileUtils.cp_r(%w[_layouts _includes].map { |d| File.join(ROOT, d) }, src)
+    docs = FILES.transform_keys { |k| cdir && k.start_with?("_") ? "#{cdir}/#{k}" : k }
+    write(src, docs.merge(files).merge("_config.yml" => "#{CONFIG}#{"collections_dir: #{cdir}\n" if cdir}#{extra}"))
+    cfg = Jekyll.configuration("source" => src, "destination" => File.join(dir, "_site"), "quiet" => true)
+    Jekyll.logger.log_level = :error
+    Dir.chdir(src) { Jekyll::Site.new(cfg).process }
+    File.join(dir, "_site")
+  end
+
   def test_llms_lists_posts_and_documents_and_llms_full_holds_their_bodies
+    [nil, "coll"].each do |cdir|
+      Dir.mktmpdir do |dir|
+        site = build_stubs(dir, cdir: cdir)
+        llms = File.read(File.join(site, "llms.txt"))
+        assert_includes llms, "- [Hello](https://example.org/2026/01/02/hello/): First post"
+        assert_includes llms, "- [Developer](https://example.org/jobs/dev/)"
+        refute_match(/Quiet|Note/, llms)
+        assert_operator llms.index("[Home]"), :<, llms.index("[Hello]"), "pages first, then documents"
+        full = File.read(File.join(site, "llms-full.txt"))
+        assert_includes full, "Source: https://example.org/2026/01/02/hello/\n\nHello body.\n", cdir.inspect
+        assert_includes full, "Source: https://example.org/jobs/dev/\n\nDev body.\n"
+      end
+    end
+  end
+
+  def test_a_root_post_in_another_language_is_listed_in_that_language
     Dir.mktmpdir do |dir|
-      src = File.join(dir, "src")
-      FileUtils.mkdir_p(src)
-      FileUtils.cp_r(%w[_layouts _includes].map { |d| File.join(ROOT, d) }, src)
-      write(src, FILES.merge("_config.yml" => CONFIG))
-      cfg = Jekyll.configuration("source" => src, "destination" => File.join(dir, "_site"), "quiet" => true)
-      Jekyll.logger.log_level = :error
-      Dir.chdir(src) { Jekyll::Site.new(cfg).process }
-      llms = File.read(File.join(dir, "_site/llms.txt"))
-      assert_includes llms, "- [Hello](https://example.org/2026/01/02/hello/): First post"
-      assert_includes llms, "- [Developer](https://example.org/jobs/dev/)"
-      refute_match(/Quiet|Note/, llms)
-      assert_operator llms.index("[Home]"), :<, llms.index("[Hello]"), "pages first, then documents"
-      full = File.read(File.join(dir, "_site/llms-full.txt"))
-      assert_includes full, "Source: https://example.org/2026/01/02/hello/\n\nHello body.\n"
-      assert_includes full, "Source: https://example.org/jobs/dev/\n\nDev body.\n"
+      ko = { "ko/index.md" => "---\ntitle: 홈\nlang: ko\n---\n# 홈\n", "_posts/2026-01-03-annyeong.md" => "---\ntitle: 안녕\nlang: ko\n---\n안녕 본문\n",
+             "ko/llms.txt" => "---\nlayout: llms\nlang: ko\npermalink: /ko/llms.txt\n---\n", "ko/llms-full.txt" => "---\nlayout: llms-full\nlang: ko\npermalink: /ko/llms-full.txt\n---\n" }
+      site = build_stubs(dir, files: ko)
+      assert_includes File.read(File.join(site, "ko/llms.txt")), "- [안녕](https://example.org/2026/01/03/annyeong/)"
+      refute_includes File.read(File.join(site, "llms.txt")), "안녕"
+      refute_includes File.read(File.join(site, "ko/llms-full.txt")), "안녕 본문", "llms-full holds only bodies under its folder"
     end
   end
 
   def test_the_plugin_writes_twins_for_posts_and_documents
     skip "github-pages does not run the plugin" if GH_PAGES
+    [nil, "coll"].each { |cdir| plugin_build(cdir) }
+  end
+
+  def plugin_build(cdir)
     Dir.mktmpdir do |d|
       cfg = "#{CONFIG}theme: jekyll-theme-modootoday\nplugins: [jekyll-theme-modootoday]\nsass: {silence_deprecations: [import, global-builtin]}\n" \
-            "defaults: [{scope: {type: posts}, values: {layout: post}}]\n"
-      write("#{d}/src", FILES.reject { |k, _| k.start_with?("llms") }.merge("_config.yml" => cfg))
+            "defaults: [{scope: {type: posts}, values: {layout: post}}]\n#{"collections_dir: #{cdir}\n" if cdir}"
+      docs = FILES.reject { |k, _| k.start_with?("llms") }.transform_keys { |k| cdir && k.start_with?("_") ? "#{cdir}/#{k}" : k }
+      write("#{d}/src", docs.merge("_config.yml" => cfg))
       out, st = Open3.capture2e("bundle", "exec", "jekyll", "build", "-q", "-s", "#{d}/src", "-d", "#{d}/out", chdir: ROOT)
       assert st.success?, out
       assert_equal "Hello body.\n", File.read("#{d}/out/2026/01/02/hello/index.md")

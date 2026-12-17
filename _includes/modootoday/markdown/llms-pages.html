@@ -12,12 +12,16 @@
     {%- assign _llms_pages = _llms_pages | push: _p -%}
   {%- endif -%}
 {%- endfor -%}
+{%- comment -%}Documents: the same tree, or any place when this file is its language's folder (<lang>/llms.txt), so a post
+in the root _posts with lang: ko is listed in /ko/llms.txt (llms-full.txt can hold only those under its folder).{%- endcomment -%}
+{%- assign _llms_lf = _llms_lang | append: "/" -%}
 {%- for _c in site.collections -%}{%- if _c.output -%}{%- assign _cdocs = _c.docs | sort: "url" -%}{%- for _p in _cdocs -%}
   {%- assign _pext = _p.path | split: "." | last -%}
   {%- assign _plang = _p.lang | default: site.lang | default: "en" -%}
-  {%- assign _pstart = _p.path | slice: 0, _llms_dir.size -%}
-  {%- if _pext == "md" and _p.twin != false and _p.layout != "redirect" and _plang == _llms_lang and _pstart == _llms_dir -%}
-    {%- assign _llms_pages = _llms_pages | push: _p -%}
+  {%- include modootoday/markdown/llms/path.html page=_p -%}
+  {%- assign _pstart = _llms_src | slice: 0, _llms_dir.size -%}
+  {%- if _pext == "md" and _p.twin != false and _p.layout != "redirect" and _plang == _llms_lang -%}
+    {%- if _pstart == _llms_dir or _llms_dir == _llms_lf -%}{%- assign _llms_pages = _llms_pages | push: _p -%}{%- endif -%}
   {%- endif -%}
 {%- endfor -%}{%- endif -%}{%- endfor -%}
 {%- assign _llms_cfg = site.modootoday.llms -%}

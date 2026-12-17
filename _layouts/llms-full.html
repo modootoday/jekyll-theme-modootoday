@@ -8,7 +8,9 @@
 > {{ _desc }}
 {%- endif -%}
 {%- for _p in _llms_pages -%}
-{%- assign _rel = _p.path | remove_first: _llms_dir -%}
+{%- include modootoday/markdown/llms/path.html page=_p -%}{%- assign _lstart = _llms_src | slice: 0, _llms_dir.size -%}
+{%- if _lstart != _llms_dir -%}{%- continue -%}{%- endif -%}
+{%- assign _rel = _llms_src | remove_first: _llms_dir -%}
 {%- if site.url and site.url != "" -%}{%- assign _href = _p.url | absolute_url -%}{%- else -%}{%- assign _href = _p.url | relative_url -%}{%- endif %}
 
 ---
