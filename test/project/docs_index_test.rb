@@ -137,8 +137,23 @@ class DocsIndexTest < Minitest::Test
       "Checker `--twins`: stubs no longer required when the twin exists (plugin); clearer hint." =>
         "Checker `--twins`: stubs no longer required when the twin exists",
       "Static math (adr:x): `mode: static` swaps fences. More." => "Static math: `mode: static` swaps fences",
-      "A long enough lead stops here (with a note)." => "A long enough lead stops here"
+      "A long enough lead stops here (with a note)." => "A long enough lead stops here",
+      # Backtick runs of any length are one span; a lead never ends inside one or inside an open bracket.
+      "Diagrams: `modootoday.mermaid` (off by default) renders ```` ```mermaid ```` fences on the pages that have one, " \
+      "from a version-pinned URL." => "`modootoday.mermaid` renders ```` ```mermaid ```` fences on the pages that have one, from …",
+      "Math: `modootoday.math` renders ```` ```math ```` fences and `$$` blocks with KaTeX (`inline: true` adds `$…$`) on " \
+      "the pages." => "`modootoday.math` renders ```` ```math ```` fences and `$$` blocks with KaTeX",
+      "Modootoday-check names github: {latest_release: {tag_name, html_url}} as the stand-in for banner: {release: latest}, " \
+      "and warns (audit:x)" => "modootoday-check names github: {latest_release: {tag_name, html_url}} as the stand-in for …",
+      "Wide tables: a long `x` value [with a note that runs on past the lead limit of ninety characters and more] here." =>
+        "Wide tables: a long `x` value …"
     }.each { |item, want| assert_equal want, r.send(:lead, item), item }
+    YAML.safe_load(File.read("#{DOCS}/_data/releases.yml")).flat_map { |v| v["sections"].flat_map { |s| s["items"] } }.each do |l|
+      rest = l.gsub(/(`+)(?!`).*?(?<!`)\1(?!`)/, "")
+      refute_includes rest, "`", l
+      %w[() [] {}].map(&:chars).each { |o, c| assert_equal rest.count(o), rest.count(c), l }
+      assert rest.count('"').even?, l
+    end
   end
 
   def test_rules_page_carries_every_rules_heading_in_every_language

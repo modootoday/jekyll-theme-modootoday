@@ -124,8 +124,8 @@
     count: 3
     items:
     - List components A-Z by English title inside each purpose group, in every language
-    - 'The docs say how to try the main branch, which keys 1.7 added, how hreflang
-      needs url: …'
+    - The docs say how to try the main branch, which keys 1.7 added, how hreflang
+      needs url …
     - The Install guide's Jekyll 4 Gemfile adds jekyll-relative-links, so links that
       name a …
   - name: Fixed
@@ -135,7 +135,8 @@
       when …
     - modootoday-check `--i18n-pages` no longer asks for source_rev on the offline
       pages that …
-    - 'modootoday-check names github: {latest_release'
+    - 'modootoday-check names github: {latest_release: {tag_name, html_url}} as the
+      stand-in for …'
     - The modootoday-check `--links` error without nokogiri says gem install nokogiri
       only for a …
     - modootoday-check no longer reads the SITE folder or other underscore folders
@@ -240,7 +241,7 @@
     - 'Fresh diagrams: `modootoday-check` reports a diagram SVG whose `data-mt-src`
       no longer …'
     - 'Static math: `modootoday.math.mode: static` replaces the n-th ```` ```math
-      ```` fence or ` …'
+      ```` fence or …'
     - Charts from Markdown tables
     - Charts are drawn by the site's Chart.js
     - 'A `c: widget` section or a paragraph holding only `` `widget:<element>` ``'
@@ -397,8 +398,8 @@
       while the …
     - 'A `reveal: true` section stayed invisible until it scrolled into view, so a
       page that is …'
-    - '`modootoday-check` printed "OK" on a `jekyll new` site, whose pages are `.markdown`
-      files …'
+    - '`modootoday-check` printed "OK (0 pages)" on a `jekyll new` site, whose pages
+      are …'
     - The error page's home button, and the buttons of the minimal and home shells
       and the …
     - The stacked-table classes no longer contradict the rules
@@ -588,9 +589,9 @@
     - one-line specfold value markers `<!-- spec:name -->` and `<!-- /spec:name -->`
       are …
     - "`cols: 4` for `c: features` sections"
-    - "`modootoday.mermaid` renders ```` ```mermaid ``` …"
-    - "`modootoday.math` renders ```` ```math ```` fences and `$$` blocks with KaTeX
-      (`inline"
+    - "`modootoday.mermaid` renders ```` ```mermaid ```` fences on the pages that
+      have one, from …"
+    - "`modootoday.math` renders ```` ```math ```` fences and `$$` blocks with KaTeX"
     - Validates `modootoday.mermaid` and `modootoday.math`
     - An `.svg` figure reads in dark mode from one file
     - Each `assets/js/modootoday-<name>.js` bundle has its own 2 KB budget and does
