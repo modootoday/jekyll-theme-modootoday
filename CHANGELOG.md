@@ -13,6 +13,12 @@ Visual: studio, editorial and terminal starters: filter chips, tags, badges and 
 - New tokens `radius-pill` (default 999px) and `radius-mark` (default .4rem) shape pills, chips, tags, badges, the plan flag, the billing switch and the header brand mark; studio sets them to 0, editorial to 2px and 4px, terminal to 4px and 6px. (adr:modootoday/20261216231716)
 - New `layout: podcast-feed` writes a podcast RSS feed (enclosures, `itunes:*`, `podcast:guid`) from episode pages, and the head links `/feed.xml` (RSS or Atom) whenever that page exists unless `modootoday.feed` is `false`. (adr:modootoday/20261217001452)
 - JSON-LD states more of what pages say: JobPosting uses the page body as its description and an `address:` map as a PostalAddress, events keep their own time offset and take `event_status`, `organizer` and `performers`, `SoftwareApplication` and pricing pages get Offers, episodes name their PodcastSeries, and author `url` is the on-site author page. (adr:modootoday/20261217001452)
+- `modootoday-check` reports a table left as a paragraph of pipes in the built HTML (a table with no blank line before it) and names the fix.
+- `modootoday-check --rich-results` warns where JSON-LD misses what Google Search requires for a rich result (job postings, events, breadcrumbs, software, products, profile pages) and notes markup for retired rich results (FAQ, HowTo, Course info, sitelinks search box). (adr:modootoday/20261217004557)
+- Front matter `robots:` sets the snippet controls search engines document (`nosnippet`, `max_snippet`, `max_image_preview`, `max_video_preview`, `noarchive`, `unavailable_after`, `noindex`) as one robots meta, and `modootoday-check` reports any other key or value. (adr:modootoday/20261217004808)
+- A `robots` layout writes `robots.txt` from front matter with AI crawler presets (`allow-all`, `block-training`, `block-all-ai`), disallowed paths and `Sitemap:` lines; `modootoday-check` warns that it is ignored under a `baseurl`, and the configuration guide gives the custom-domain and user-site routes. (adr:modootoday/20261217005009)
+- `modootoday-stubs --last-modified` writes `last_modified_at:` from git into pages, posts and collection documents (preview, `--write`, `--check`), and the page node's JSON-LD `dateModified` reads it, alongside the visible date, the article dates and the sitemap `lastmod`. (adr:modootoday/20261217005305)
+- `llms.txt` and `llms-full.txt` list posts and the documents of collections with `output: true`, and with `plugins: [jekyll-theme-modootoday]` they get Markdown twins too. (adr:modootoday/20261217005550)
 
 ### Changed
 
@@ -41,6 +47,7 @@ Visual: studio, editorial and terminal starters: filter chips, tags, badges and 
 - The Roman Urdu (ur-Latn) catalog translates the note alert label.
 - Chart captions sit directly under the chart instead of below the "Chart data" disclosure.
 - The Japanese and Chinese "Was this page helpful?" label ends with a full-width question mark.
+- `modootoday-stubs --version` and `modootoday-check --version` print the gem version and the rules version, and the checker help lists the `modootoday.color` and `modootoday.preset` checks and says that other color contrast needs a browser audit.
 
 ## [1.12.0] - 2026-12-16
 
