@@ -2,7 +2,7 @@
 lang: ko
 permalink: /ko/layouts/shells/
 translation_of: true
-source_rev: sha256:db362d0ba0ac
+source_rev: sha256:72fd3a069c16
 nav_order: 10
 title: 페이지 셸
 description: 홈, 오류, 리디렉션, 검색처럼 페이지 종류마다 쓰는 셸과, 각 레이아웃이 필요한 페이지에서만 따로 불러오는 선택 스타일시트를 설명합니다.
@@ -23,6 +23,28 @@ description: 홈, 오류, 리디렉션, 검색처럼 페이지 종류마다 쓰�
 
 프로젝트, 구성원, 채용, 행사, 후원사, 연동 카드 목록은 [디렉터리 레이아웃](directory/index.ko.md)에 있습니다.
 
+## 미니멀
+
+```yaml
+---
+layout: minimal
+title: 가입해 주셔서 감사합니다
+---
+```
+
+본문만 좁은 가운데 칸에 놓이고 헤더, 푸터, 페이지 정보, 페이지 이동은 없습니다. 단독 공지, 로그인 안내, 링크 모음에 씁니다. 링크만 있는 문단은 버튼 줄이 됩니다.
+
+## 와이드
+
+```yaml
+---
+layout: wide
+title: 고객
+---
+```
+
+헤더와 푸터가 모두 있고 읽기 폭 제한이 없어서, 카드 그리드와 넓은 표, 갤러리가 컨테이너 폭을 씁니다. 이어지는 글은 읽기 폭을 지킵니다. 첫 `##` 제목 앞에 링크만 있는 문단은 히어로처럼 버튼 줄이 됩니다.
+
 ## 홈
 
 ```yaml
@@ -40,6 +62,10 @@ hero:
 첫 번째 액션이 주 버튼이 됩니다. `hero.title`이 없으면 본문만 보여 줍니다. `home`은 본문을 쓴 그대로 보여 주고 `sections:`를 읽지 않으므로 카드, 탭, 버튼 섹션은 적용되지 않습니다. 이런 섹션이 있는 홈 페이지는 이 사이트의 홈처럼 `layout: doc`에 `hero:`와 `sections:`를 함께 씁니다. 선택 항목인 `hero.image`(경로 또는 `{path, alt, width, height, srcset}`)를 주면 액션 아래에 넓은 그림을 보여 줍니다. 장식용이면 `alt`를 비워 두세요. 히어로 비주얼 `showcase`도 같은 `hero.image` 키를 읽습니다([커스터마이즈](../guides/customize.ko.md) 참고).
 
 `hero:`와 `sections:`가 없는 홈 페이지는 사이트에 글이 있으면 minima처럼 본문 아래에 최근 글 목록을 보여 줍니다. 그래서 `jekyll new`가 만든 `index.md`도 목록을 그대로 유지합니다. `posts: true`는 어느 홈 페이지에나 목록을 더하고 `posts: false`는 목록을 뺍니다. `list_title:`은 목록 제목을 바꾸고, `show_excerpts:`(페이지, 그다음 `_config.yml`)는 요약을 보이거나 숨깁니다. 이 키가 없으면 요약은 `modootoday.blog.excerpt`를 따릅니다. `index.html`에서 jekyll-paginate를 쓰면 목록도 함께 페이지가 나뉘고, 그렇지 않으면 `modootoday.blog.per_page`개를 보여 준 뒤 아카이브로 연결합니다.
+
+## 페이지
+
+`layout: page`는 Jekyll, minima, `jekyll new`가 일반 페이지에 붙이는 이름입니다. 테마는 이를 `doc`으로 표시하므로 minima에서 옮겨 온 페이지가 그대로 동작하고, 본문에 `# ` 제목이 없으면 `title:`을 `h1`로 표시합니다.
 
 ## 오류
 
