@@ -48,7 +48,7 @@ class ReadmeTest < Minitest::Test
 
   def test_english_is_declared_canonical
     assert_match(/English is the canonical language/, read("README.md"))
-    assert_match(/영어가 우선/, read("README.ko.md"))
+    assert_match(/영어(?: 문서)?가 우선/, read("README.ko.md"))
     assert_match(/英語版が優先/, read("README.ja.md"))
     assert_match(/English is the canonical language/, read("CONTRIBUTING.md"))
   end

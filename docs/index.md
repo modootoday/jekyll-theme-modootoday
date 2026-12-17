@@ -45,10 +45,10 @@ permalink: pretty
 
 ## Your path through the docs
 
-1. [Install](guides/install.md) the theme on GitHub Pages or Jekyll 4.
+1. [Install](guides/install.md) the theme on GitHub Pages or Jekyll 4, or copy one of the thirteen [starter sites](guides/install.md#starter-sites) and its live demo.
 2. [Write your first page](guides/first-page.md) with plain Markdown.
 3. Pick from the [components](components/index.md) and the [kitchen sink](components/kitchen-sink.md).
-4. Tune it in [configuration](guides/configuration.md) and [customize](guides/customize.md) the look with tokens and `_sass`.
+4. Tune it in [configuration](guides/configuration.md), pick one of five [presets](guides/customize.md#presets), and [customize](guides/customize.md) the look with tokens and `_sass`.
 5. Make it [readable by agents](guides/agents.md) with twins and `llms.txt`.
 
 ## Start now

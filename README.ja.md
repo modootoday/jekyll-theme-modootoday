@@ -16,7 +16,8 @@
 - **ページには標準の Markdown だけ。** GFM と GitHub のアラートだけを使うので、同じファイルが github.com でもそのまま読めます。
 - **GitHub Pages で動く。** レイアウトと include は Liquid だけなので、従来のビルドの `remote_theme` でも、Jekyll 4 でも動きます。
 - **マークアップなしのコンポーネント。** アラート、ステータスバッジ、カード、タブ、ボタン、アコーディオン、ステップ、タイムラインなどが、ふつうの Markdown のパターンから作られます。
-- **ページの種類。** ドキュメント以外にも多くのレイアウトがあります（[一覧](https://modootoday.github.io/jekyll-theme-modootoday/ja/reference/api/)）。ホーム、ブログとニュース、ディレクトリ（チーム、求人、イベント、スポンサー、ポートフォリオ）、詳細ページ、マーケティング（料金、機能、お問い合わせ、リンク集）、文書（規約、履歴書）、ドキュメント拡張（リファレンス、変更履歴、ロードマップ、用語集、講座、書籍）です。
+- **ページの種類。** ドキュメント以外にも多くのレイアウトがあります（[一覧](https://modootoday.github.io/jekyll-theme-modootoday/ja/reference/api/#レイアウト)）。ホーム、ブログとニュース、ディレクトリ（チーム、求人、イベント、スポンサー、ポートフォリオ）、詳細ページ、マーケティング（料金、機能、お問い合わせ、リンク集）、文書（規約、履歴書）、ドキュメント拡張（リファレンス、変更履歴、ロードマップ、用語集、講座、書籍）です。
+- **プリセットとスターター。** 5つのプリセット（studio、editorial、product、terminal、stage）がキー1つでサイトの見た目を変え（[カスタマイズ > プリセット](https://modootoday.github.io/jekyll-theme-modootoday/ja/guides/customize/#プリセット)）、13のスターターサイトはライブデモ付きのテンプレートリポジトリです（[インストール > スターターサイト](https://modootoday.github.io/jekyll-theme-modootoday/ja/guides/install/#スターターサイト)）。
 - **デザインされたようなセクション。** `sections:` の項目には、`visual:` の include やコードと組み合わせる `c: split`、全幅の `bleed:` の帯、`reveal:` のフェードイン、4 列のカードなどを指定でき、分割ヒーローも同じように書けます。
 - **23 言語、LTR と RTL。** テーマの文言は 23 言語にローカライズされ、言語メニュー、`hreflang`、右から左に書くレイアウトに対応します。
 - **エージェントが読みやすい。** ページごとに原文そのままの Markdown 版と、`llms.txt`、`llms-full.txt` を置けます。
@@ -130,7 +131,7 @@ bundle exec modootoday-check . _site
 
 - [ドキュメントサイト](https://modootoday.github.io/jekyll-theme-modootoday/ja/)（[`docs/`](docs/) からこのテーマでビルド）
 - [インストール](https://modootoday.github.io/jekyll-theme-modootoday/ja/guides/install/) · [最初のページ](https://modootoday.github.io/jekyll-theme-modootoday/ja/guides/first-page/) · [コンポーネント](https://modootoday.github.io/jekyll-theme-modootoday/ja/components/) · [設定](https://modootoday.github.io/jekyll-theme-modootoday/ja/guides/configuration/) · [カスタマイズ](https://modootoday.github.io/jekyll-theme-modootoday/ja/guides/customize/) · [レイアウト](https://modootoday.github.io/jekyll-theme-modootoday/ja/layouts/) · [ブログとニュース](https://modootoday.github.io/jekyll-theme-modootoday/ja/layouts/blog-news/) · [レシピ](https://modootoday.github.io/jekyll-theme-modootoday/ja/recipes/) · [数式と図](https://modootoday.github.io/jekyll-theme-modootoday/ja/recipes/figures/math-diagrams/) · [チャート](https://modootoday.github.io/jekyll-theme-modootoday/ja/recipes/figures/charts/) · [ウィジェット](https://modootoday.github.io/jekyll-theme-modootoday/ja/recipes/figures/widgets/) · [生成ページ](https://modootoday.github.io/jekyll-theme-modootoday/ja/recipes/generated-pages/) · [検索](https://modootoday.github.io/jekyll-theme-modootoday/ja/recipes/search/) · [ブランドトークン](https://modootoday.github.io/jekyll-theme-modootoday/ja/recipes/brand-tokens/) · [AI エージェント](https://modootoday.github.io/jekyll-theme-modootoday/ja/guides/agents/) · [翻訳のルール](https://modootoday.github.io/jekyll-theme-modootoday/ja/guides/translation/) · [構造化データ](https://modootoday.github.io/jekyll-theme-modootoday/ja/guides/structured-data/) · [公開 API](https://modootoday.github.io/jekyll-theme-modootoday/ja/reference/api/) · [コマンドライン](https://modootoday.github.io/jekyll-theme-modootoday/ja/reference/cli/) · [移行とアップグレード](https://modootoday.github.io/jekyll-theme-modootoday/ja/guides/upgrade/) · [CSP](https://modootoday.github.io/jekyll-theme-modootoday/ja/recipes/csp/) · [アクセシビリティ](https://modootoday.github.io/jekyll-theme-modootoday/ja/guides/accessibility/) · [パフォーマンス](https://modootoday.github.io/jekyll-theme-modootoday/ja/guides/performance/) · [ロードマップ](https://modootoday.github.io/jekyll-theme-modootoday/ja/reference/roadmap/) · [変更履歴](https://modootoday.github.io/jekyll-theme-modootoday/ja/reference/changelog/)（[CHANGELOG.md](CHANGELOG.md)） · [セキュリティポリシー](SECURITY.md) · [行動規範](CODE_OF_CONDUCT.md)
-- 対応するスタック: 従来の GitHub Pages と Jekyll 4。バージョンは[インストール > 要件](https://modootoday.github.io/jekyll-theme-modootoday/ja/guides/install/)にあります。
+- 対応するスタック: 従来の GitHub Pages と Jekyll 4。バージョンは[インストール > 要件](https://modootoday.github.io/jekyll-theme-modootoday/ja/guides/install/#動作要件)にあります。
 
 ## 終了コード
 
@@ -143,7 +144,7 @@ bundle exec modootoday-check . _site
 
 ## コントリビュート
 
-Issue とプルリクエストを歓迎します。[CONTRIBUTING.md](CONTRIBUTING.md) をご覧ください。この文書は英語の [README.md](README.md) の翻訳で、内容が異なる場合は英語版が優先されます。13 のスターターサイト（`docs`、`blog`、`landing`、`saas`、`help-center`、`portfolio`、`company`、`oss`、`course`、`newsroom`、`conference`、`podcast`、`marketplace`）はライブデモ付きのテンプレートリポジトリで、一覧は `example/starters.yml` に、リポジトリは [`example/`](example/) に git サブモジュールとしてあります（`--recurse-submodules` でクローンします）。`bundle exec rake starters:render` は各サイトを GitHub Pages（`remote_theme`）用と Jekyll 4 用に書き出し、`Gemfile`、`README.md`、`modootoday-check` を実行する Pages のワークフロー、スタブも一緒に書きます。
+Issue とプルリクエストを歓迎します。[CONTRIBUTING.md](CONTRIBUTING.md) をご覧ください。13 のスターターサイト（`docs`、`blog`、`landing`、`saas`、`help-center`、`portfolio`、`company`、`oss`、`course`、`newsroom`、`conference`、`podcast`、`marketplace`）はライブデモ付きのテンプレートリポジトリで、一覧は `example/starters.yml` に、リポジトリは [`example/`](example/) に git サブモジュールとしてあります（`--recurse-submodules` でクローンします）。`bundle exec rake starters:render` は各サイトを GitHub Pages（`remote_theme`）用と Jekyll 4 用に書き出し、`Gemfile`、`README.md`、`modootoday-check` を実行する Pages のワークフロー、スタブも一緒に書きます。
 
 ## ライセンス
 
