@@ -1,6 +1,7 @@
 ---
 lang: ko
 permalink: /ko/layouts/directory/
+translation_of: true
 source_rev: sha256:72b1cac116a6
 nav_order: 20
 title: 디렉터리 레이아웃

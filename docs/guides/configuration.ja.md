@@ -1,6 +1,7 @@
 ---
 lang: ja
 permalink: /ja/guides/configuration/
+translation_of: true
 source_rev: sha256:14f634e38ccd
 nav_order: 20
 title: 設定
@@ -15,9 +16,6 @@ sections:
 # 設定
 
 すべて省略できます。設定は一つの `modootoday:` キーの下にまとまっているので、ほかのプラグインとぶつかりません。
-
-> [!NOTE]
-> このページは[英語の原文](configuration.md)の翻訳です。内容が異なる場合は英語版が優先されます。
 
 ## キー
 

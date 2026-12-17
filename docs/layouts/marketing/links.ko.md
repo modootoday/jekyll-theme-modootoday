@@ -1,6 +1,7 @@
 ---
 lang: ko
 permalink: /ko/layouts/marketing/links/
+translation_of: true
 source_rev: sha256:38860223f2cb
 nav_order: 5
 title: 링크 데모

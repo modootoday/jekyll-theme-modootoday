@@ -1,6 +1,7 @@
 ---
 lang: ko
 permalink: /ko/recipes/csp/
+translation_of: true
 source_rev: sha256:ea53ca74b580
 nav_order: 20
 nav_title: CSP
@@ -8,9 +9,6 @@ title: 콘텐츠 보안 정책
 description: unsafe-inline 없이 엄격한 콘텐츠 보안 정책에서 테마를 쓰는 방법입니다. 보낼 헤더와 모든 페이지가 제대로 동작하게 하는 설정을 설명합니다.
 ---
 # 콘텐츠 보안 정책
-
-> [!NOTE]
-> 이 페이지는 [영어 원문](csp.md)의 번역입니다. 내용이 다르면 영어 문서가 우선합니다.
 
 ## 인라인 항목
 

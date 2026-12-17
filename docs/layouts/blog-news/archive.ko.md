@@ -1,6 +1,7 @@
 ---
 lang: ko
 permalink: /ko/layouts/blog-news/archive/
+translation_of: true
 source_rev: sha256:5218da2c65e8
 nav_order: 5
 title: 아카이브 데모

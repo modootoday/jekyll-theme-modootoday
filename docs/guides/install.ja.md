@@ -1,6 +1,7 @@
 ---
 lang: ja
 permalink: /ja/guides/install/
+translation_of: true
 source_rev: sha256:2c83e1e89a5d
 nav_order: 10
 title: インストール
@@ -16,9 +17,6 @@ sections:
 # インストール
 
 いま使っているビルド方法を選んでください。三つとも同じ Markdown を読みます。
-
-> [!NOTE]
-> このページは[英語の原文](install.md)の翻訳です。内容が異なる場合は英語版が優先されます。
 
 ## 動作要件
 

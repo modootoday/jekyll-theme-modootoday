@@ -1,6 +1,7 @@
 ---
 lang: ja
 permalink: /ja/recipes/figures/math-diagrams/
+translation_of: true
 source_rev: sha256:05310d0c1a7a
 nav_order: 10
 title: 数式と図
@@ -9,9 +10,6 @@ diagrams:
   - {name: recipes/flow-ja, alt: "Markdown のページが Jekyll のビルドを経て HTML のページになり、modootoday-check がそれを検査します", caption: "ビルドの流れ。", width: 904, height: 63, min_width: 40}
 ---
 # 数式と図
-
-> [!NOTE]
-> このページは[英語の原文](math-diagrams.md)の翻訳です。内容が異なる場合は英語版が優先されます。
 
 ```` ```math ```` や ```` ```mermaid ```` のフェンスは、レンダラーを有効にするまでコードブロックとして表示され、github.com では GitHub が描画します。サイトに表示する方法は三つあります。
 

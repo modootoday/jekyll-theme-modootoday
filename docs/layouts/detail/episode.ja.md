@@ -1,6 +1,7 @@
 ---
 lang: ja
 permalink: /ja/layouts/detail/episode/
+translation_of: true
 source_rev: sha256:9075a49345ad
 nav_order: 5
 title: エピソードのデモ

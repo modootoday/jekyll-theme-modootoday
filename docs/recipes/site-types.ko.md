@@ -1,6 +1,7 @@
 ---
 lang: ko
 permalink: /ko/recipes/site-types/
+translation_of: true
 source_rev: sha256:a189302ba5d6
 nav_order: 30
 title: 사이트 유형

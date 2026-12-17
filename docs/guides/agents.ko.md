@@ -1,6 +1,7 @@
 ---
 lang: ko
 permalink: /ko/guides/agents/
+translation_of: true
 source_rev: sha256:348988333450
 nav_order: 60
 title: AI 에이전트
@@ -13,9 +14,6 @@ sections:
 # AI 에이전트
 
 모든 페이지는 두 번 게시됩니다. 사람을 위한 HTML과 에이전트를 위한 원본 Markdown입니다.
-
-> [!NOTE]
-> 이 페이지는 [영어 원문](agents.md)의 번역입니다. 내용이 다르면 영어 문서가 우선합니다.
 
 ## Markdown 버전
 

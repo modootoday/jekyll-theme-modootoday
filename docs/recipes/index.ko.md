@@ -1,6 +1,7 @@
 ---
 lang: ko
 permalink: /ko/recipes/
+translation_of: true
 source_rev: sha256:c54d63f6760b
 nav_order: 0
 title: 레시피

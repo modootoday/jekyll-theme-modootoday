@@ -1,6 +1,7 @@
 ---
 lang: ko
 permalink: /ko/layouts/marketing/contact/
+translation_of: true
 source_rev: sha256:dfff6ab61acf
 nav_order: 6
 title: 문의 데모

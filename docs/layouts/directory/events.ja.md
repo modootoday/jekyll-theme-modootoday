@@ -1,6 +1,7 @@
 ---
 lang: ja
 permalink: /ja/layouts/directory/events/
+translation_of: true
 source_rev: sha256:a653733f6cec
 nav_order: 4
 title: イベントのデモ

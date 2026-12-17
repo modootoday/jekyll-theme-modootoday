@@ -1,6 +1,7 @@
 ---
 lang: ja
 permalink: /ja/layouts/marketing/brand/
+translation_of: true
 source_rev: sha256:3ba2b7eceec8
 nav_order: 4
 title: ブランドのデモ

@@ -1,6 +1,7 @@
 ---
 lang: ko
 permalink: /ko/layouts/docs-extra/
+translation_of: true
 source_rev: sha256:0b821b7ed354
 nav_order: 60
 title: 문서 확장

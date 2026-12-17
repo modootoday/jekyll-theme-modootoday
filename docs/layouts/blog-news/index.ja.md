@@ -1,6 +1,7 @@
 ---
 lang: ja
 permalink: /ja/layouts/blog-news/
+translation_of: true
 source_rev: sha256:747ff24586cf
 nav_order: 50
 title: ブログとニュース

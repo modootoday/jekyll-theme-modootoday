@@ -1,6 +1,7 @@
 ---
 lang: ko
 permalink: /ko/layouts/blog-news/
+translation_of: true
 source_rev: sha256:747ff24586cf
 nav_order: 50
 title: 블로그와 뉴스

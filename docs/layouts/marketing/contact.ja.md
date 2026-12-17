@@ -1,6 +1,7 @@
 ---
 lang: ja
 permalink: /ja/layouts/marketing/contact/
+translation_of: true
 source_rev: sha256:dfff6ab61acf
 nav_order: 6
 title: お問い合わせのデモ

@@ -1,6 +1,7 @@
 ---
 lang: ja
 permalink: /ja/layouts/marketing/download/
+translation_of: true
 source_rev: sha256:b9cf9ed57d83
 nav_order: 3
 title: ダウンロードのデモ

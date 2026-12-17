@@ -1,6 +1,7 @@
 ---
 lang: ja
 permalink: /ja/guides/customize/
+translation_of: true
 source_rev: sha256:7aba80da093a
 nav_order: 50
 title: カスタマイズ
@@ -17,9 +18,6 @@ sections:
 # カスタマイズ
 
 まずはトークンから。トークンで足りないときだけ Sass パーシャルを使います。
-
-> [!NOTE]
-> このページは[英語の原文](customize.md)の翻訳です。内容が異なる場合は英語版が優先されます。
 
 ## プリセット
 

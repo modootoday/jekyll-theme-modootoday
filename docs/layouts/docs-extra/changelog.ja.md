@@ -1,6 +1,7 @@
 ---
 lang: ja
 permalink: /ja/layouts/docs-extra/changelog/
+translation_of: true
 source_rev: sha256:37a9bc80191e
 nav_order: 2
 title: 変更履歴のデモ

@@ -1,6 +1,7 @@
 ---
 lang: ja
 permalink: /ja/layouts/docs-extra/glossary/
+translation_of: true
 source_rev: sha256:1a30df89e7fd
 nav_order: 4
 title: 用語集のデモ

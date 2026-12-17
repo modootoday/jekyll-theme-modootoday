@@ -1,15 +1,13 @@
 ---
 lang: ko
 permalink: /ko/reference/api/
+translation_of: true
 source_rev: sha256:a02b805163c5
 nav_order: 10
 title: 공개 API
 description: 이 테마가 사이트용으로 문서화한 이름, 클래스, include, 파일을 정리합니다. 이들은 메이저 버전 안에서 그대로 유지되며, 바뀌는 방식도 설명합니다.
 ---
 # 공개 API
-
-> [!NOTE]
-> 이 페이지는 [영어 원문](api.md)의 번역입니다. 내용이 다르면 영어 문서가 우선합니다.
 
 공개 API는 이 페이지에 정리되어 있고, 변경 사항은 `CHANGELOG.md`에 기록됩니다. 목록에 없는 것(내부 include, Sass 파셜 경로, 비공개 `--mt-p-*` 기본 토큰, 규칙에 없는 HTML 세부)은 어느 릴리스에서든 바뀔 수 있습니다.
 

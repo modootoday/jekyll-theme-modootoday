@@ -1,6 +1,7 @@
 ---
 lang: ja
 permalink: /ja/recipes/brand-tokens/
+translation_of: true
 source_rev: sha256:b1a307b104f6
 nav_order: 15
 title: ブランドトークン
@@ -10,9 +11,6 @@ preload:
   - {href: /assets/fonts/fraunces/fraunces-600-latin.woff2, as: font, type: font/woff2}
 ---
 # ブランドトークン
-
-> [!NOTE]
-> このページは[英語の原文](brand-tokens.md)の翻訳です。内容が異なる場合は英語版が優先されます。
 
 このページには、架空のティール色のブランドと、セルフホストした見出しフォントを適用しています。ライトとダークを切り替えて、二つの配色を確認してください。ほかのドキュメントは既定の見た目のままです。
 

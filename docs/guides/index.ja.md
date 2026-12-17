@@ -1,6 +1,7 @@
 ---
 lang: ja
 permalink: /ja/guides/
+translation_of: true
 source_rev: sha256:757c59e09039
 nav_order: 0
 title: ガイド

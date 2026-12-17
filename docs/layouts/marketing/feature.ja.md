@@ -1,6 +1,7 @@
 ---
 lang: ja
 permalink: /ja/layouts/marketing/feature/
+translation_of: true
 source_rev: sha256:b3019e0675da
 nav_order: 1
 title: 機能のデモ

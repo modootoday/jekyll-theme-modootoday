@@ -1,6 +1,7 @@
 ---
 lang: ko
 permalink: /ko/guides/customize/
+translation_of: true
 source_rev: sha256:7aba80da093a
 nav_order: 50
 title: 커스터마이즈
@@ -17,9 +18,6 @@ sections:
 # 커스터마이즈
 
 토큰부터 시작하세요. 토큰으로 부족할 때만 Sass 파셜을 씁니다.
-
-> [!NOTE]
-> 이 페이지는 [영어 원문](customize.md)의 번역입니다. 내용이 다르면 영어 문서가 우선합니다.
 
 ## 프리셋
 

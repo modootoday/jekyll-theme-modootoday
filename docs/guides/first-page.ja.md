@@ -1,6 +1,7 @@
 ---
 lang: ja
 permalink: /ja/guides/first-page/
+translation_of: true
 source_rev: sha256:7b5c5644d682
 nav_order: 40
 nav_title: "最初のページ"
@@ -15,9 +16,6 @@ sections:
 # 最初のページを書く
 
 ページは先頭に小さな front matter ブロックがある Markdown ファイルです。残りはテーマが引き受けます。
-
-> [!NOTE]
-> このページは[英語の原文](first-page.md)の翻訳です。内容が異なる場合は英語版が優先されます。
 
 ## Front matter
 

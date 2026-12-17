@@ -1,6 +1,7 @@
 ---
 lang: ko
 permalink: /ko/guides/install/
+translation_of: true
 source_rev: sha256:2c83e1e89a5d
 nav_order: 10
 title: 설치
@@ -16,9 +17,6 @@ sections:
 # 설치
 
 이미 쓰는 빌드 방식을 고르세요. 세 방식 모두 같은 Markdown을 읽습니다.
-
-> [!NOTE]
-> 이 페이지는 [영어 원문](install.md)의 번역입니다. 내용이 다르면 영어 문서가 우선합니다.
 
 ## 요구 사항
 

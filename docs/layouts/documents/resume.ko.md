@@ -1,6 +1,7 @@
 ---
 lang: ko
 permalink: /ko/layouts/documents/resume/
+translation_of: true
 source_rev: sha256:b26930537f3d
 nav_order: 2
 title: 이력서 데모

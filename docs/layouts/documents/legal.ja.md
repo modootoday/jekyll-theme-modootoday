@@ -1,6 +1,7 @@
 ---
 lang: ja
 permalink: /ja/layouts/documents/legal/
+translation_of: true
 source_rev: sha256:190b964fbc4f
 nav_order: 1
 title: 法的ページのデモ

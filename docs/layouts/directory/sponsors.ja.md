@@ -1,6 +1,7 @@
 ---
 lang: ja
 permalink: /ja/layouts/directory/sponsors/
+translation_of: true
 source_rev: sha256:0b50f21d63d4
 nav_order: 5
 title: スポンサーのデモ

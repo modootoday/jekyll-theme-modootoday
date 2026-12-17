@@ -1,6 +1,7 @@
 ---
 lang: ja
 permalink: /ja/layouts/detail/case-study/
+translation_of: true
 source_rev: sha256:0c644a1243e0
 nav_order: 2
 title: 事例のデモ

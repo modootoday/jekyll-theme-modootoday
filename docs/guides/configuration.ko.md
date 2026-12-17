@@ -1,6 +1,7 @@
 ---
 lang: ko
 permalink: /ko/guides/configuration/
+translation_of: true
 source_rev: sha256:14f634e38ccd
 nav_order: 20
 title: 설정
@@ -15,9 +16,6 @@ sections:
 # 설정
 
 모두 선택 사항입니다. 다른 플러그인과 겹치지 않도록 설정은 `modootoday:` 키 하나에 모입니다.
-
-> [!NOTE]
-> 이 페이지는 [영어 원문](configuration.md)의 번역입니다. 내용이 다르면 영어 문서가 우선합니다.
 
 ## 키
 

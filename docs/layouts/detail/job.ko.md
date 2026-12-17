@@ -1,6 +1,7 @@
 ---
 lang: ko
 permalink: /ko/layouts/detail/job/
+translation_of: true
 source_rev: sha256:2b9380fdd913
 nav_order: 3
 title: 채용 공고 데모
