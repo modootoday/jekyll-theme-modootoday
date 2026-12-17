@@ -50,7 +50,7 @@ feed_title: My project releases
 
 Each entry links to the release's `url`, or else to the version's heading on `home:` (default the `feed_source` page). Entry ids are built from the site host, the release date and the version, so a feed reader never shows a release twice.
 
-`feed_source: data` reads `_data/releases.yml` instead of a page. The theme does not write that file: you write it, by hand or with your own script, and set `home:` to the page that lists the releases. It is a list, newest first, with `version`, `date`, an optional `url`, and either `sections` (each a `name` and its `items`) or the changelog layout's five keys:
+`feed_source: data` reads `_data/releases.yml` instead of a page. The theme does not write that file: you write it, by hand or with your own script, and set `home:` to the page that lists the releases. It is a list, newest first, with `version`, `date`, an optional `url`, and either `sections` (each a `name` and its `items`) or the five keys of the `changelog` layout:
 
 ```yaml
 # _data/releases.yml

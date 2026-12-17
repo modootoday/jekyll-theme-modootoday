@@ -2,7 +2,7 @@
 lang: ko
 permalink: /ko/reference/roadmap/
 translation_of: true
-source_rev: sha256:c5d18ec69d25
+source_rev: sha256:1f7c5003a270
 nav_order: 50
 title: 로드맵
 description: 테마가 지금 지원하는 것, 동작하는 환경과 버전, 다음에 계획한 작업의 주제를 정리합니다. 작업 진행은 저장소의 이슈에서 따라갈 수 있습니다.
@@ -13,7 +13,7 @@ last_modified_at: 2026-12-17T12:23:43+00:00
 ## 지금 지원하는 것
 
 - [컴포넌트](../components/index.ko.md) 페이지의 모든 컴포넌트를 라이트·다크 모드로, 인라인 텍스트부터 페이지 섹션과 사이트 틀까지.
-- [공개 API](api.ko.md) 목록의 모든 레이아웃: 문서 페이지, 페이지 셸, 디렉터리, 상세 페이지, 마케팅 페이지, 블로그와 뉴스, 문서 확장, 문서.
+- [공개 API](api.ko.md) 목록의 모든 레이아웃: `doc`, 페이지 셸, 디렉터리 레이아웃, 상세 페이지, 마케팅 페이지, 블로그와 뉴스, 문서 확장, 문서.
 - GitHub Markdown 그대로인 콘텐츠 규칙(`md-components v1`)과 안정된 [공개 API](api.ko.md).
 - 기본으로 켜지는 canonical, `hreflang`, Open Graph 태그. 사이트맵과 피드는 플러그인을 추가하면 쓸 수 있습니다.
 - 언어 선택기, 언어 목록의 모든 언어로 된 인터페이스 문구, 오른쪽에서 왼쪽으로 쓰는 문자([RTL 키친싱크](../components/kitchen-sink-rtl.md)).

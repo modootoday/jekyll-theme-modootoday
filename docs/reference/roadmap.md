@@ -9,7 +9,7 @@ last_modified_at: 2026-12-17T03:21:18+00:00
 ## Supported now
 
 - Every component on the [Components](../components/index.md) page, in light and dark, from inline text to page sections and site chrome.
-- Every layout in the [Public API](api.md#layouts) list: doc pages, page shells, directories, detail pages, marketing pages, blog and news, docs extras and documents.
+- Every layout in the [Public API](api.md#layouts) list: `doc`, Page shells, Directory layouts, Detail pages, Marketing pages, Blog and news, Docs extras and Documents.
 - Content rules (`md-components v1`) that stay plain GitHub Markdown, and a stable [public API](api.md).
 - Canonical, `hreflang` and Open Graph tags by default; sitemap and feed when you add the plugins.
 - A language switcher, interface labels in every language of the language list, and right-to-left scripts (see the [RTL kitchen sink](../components/kitchen-sink-rtl.md)).

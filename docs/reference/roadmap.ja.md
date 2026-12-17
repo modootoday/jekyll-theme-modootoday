@@ -2,7 +2,7 @@
 lang: ja
 permalink: /ja/reference/roadmap/
 translation_of: true
-source_rev: sha256:c5d18ec69d25
+source_rev: sha256:1f7c5003a270
 nav_order: 50
 title: ロードマップ
 description: テーマがいまサポートしている機能、動作する環境とバージョン、次に計画している作業のテーマをまとめます。進み具合はリポジトリの Issue で追えます。
@@ -13,7 +13,7 @@ last_modified_at: 2026-12-17T12:23:43+00:00
 ## いまサポートしているもの
 
 - [コンポーネント](../components/index.ja.md)ページのすべてのコンポーネントをライト・ダークで。インラインのテキストからページセクション、サイトの枠まで。
-- [公開 API](api.ja.md) の一覧にあるすべてのレイアウト: ドキュメントページ、ページシェル、ディレクトリ、詳細ページ、マーケティングページ、ブログとニュース、ドキュメント拡張、文書。
+- [公開 API](api.ja.md) の一覧にあるすべてのレイアウト: `doc`、ページシェル、ディレクトリレイアウト、詳細ページ、マーケティングページ、ブログとニュース、ドキュメント拡張、文書。
 - GitHub の Markdown のままのコンテンツルール (`md-components v1`) と、安定した[公開 API](api.ja.md)。
 - 既定で有効な canonical、`hreflang`、Open Graph タグ。サイトマップとフィードはプラグインを追加すると使えます。
 - 言語切り替え、言語一覧のすべての言語のインターフェース文言、右から左に書く文字 ([RTL キッチンシンク](../components/kitchen-sink-rtl.md))。
