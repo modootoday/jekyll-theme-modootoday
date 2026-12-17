@@ -9,10 +9,8 @@ module Release
 
   # .changelog-overrides.yml: corrections to the line a pushed commit gives the CHANGELOG, which its message can no
   # longer change (adr:modootoday/20261217151339). Each entry names one commit since the last release by subject: and
-  # date: (its author date), which a rebase merge keeps where it changes the sha, and has a why: and
-  #   line: none          drops the line and the commit's Visual: footers (a fix to a change not yet released), or
-  #   line: <text>        replaces the line (as a Changelog: footer would),
-  # and optionally refs: (a spec id or a list, replacing Refs:) and visual: (<text> or none, replacing Visual:).
+  # date: (its author date), which a rebase merge keeps where it changes the sha, and has why: and line: (none drops the
+  # line and the commit's Visual: footers; text replaces the line), optionally refs: and visual: (text or none).
   # Applied to git-cliff's JSON context, so script/changelog, --check and script/release-prep read the same text.
   class Overrides
     FILE = File.expand_path("../../.changelog-overrides.yml", __dir__)
@@ -20,6 +18,7 @@ module Release
     KEYS = %w[subject date why line refs visual].freeze
     UNLISTED = "<!-- 9 -->Unlisted" # cliff.toml's group whose commits only lend their Visual: footer
     HEADER = /\A(?:#.*\n|\n)*/
+    ZONED = /(?:Z|[+-]\d\d:\d\d)\z/ # %aI; a local time would match differently on each machine
 
     def self.load(file = FILE, root: File.dirname(file))
       list = begin
@@ -79,11 +78,12 @@ module Release
       bad = e.keys - KEYS
       raise Error, "#{NAME}: entry #{i + 1}: unknown key #{bad.join(', ')} (#{KEYS.join(', ')})" unless bad.empty?
       raise Error, "#{NAME}: entry #{i + 1}: subject: is the commit's subject line" unless text?(e["subject"])
+      raise Error, "#{where(e)}: date: is the ISO author date with its offset (%aI)" unless e["date"].to_s.match?(ZONED)
       e["time"] = Time.iso8601(e["date"].to_s).to_i rescue raise(Error, "#{where(e)}: date: is the ISO author date (%aI)")
       raise Error, "#{where(e)}: why: says in a sentence why the generated line is wrong" unless text?(e["why"])
       raise Error, "#{where(e)}: line: is none or the replacement text" unless text?(e["line"])
-      raise Error, "#{where(e)}: refs: is a spec id or a list of them" unless e["refs"].nil? || Array(e["refs"]).all? { |r| text?(r) }
-      raise Error, "#{where(e)}: visual: is none or the replacement text" unless e["visual"].nil? || text?(e["visual"])
+      raise Error, "#{where(e)}: refs: is a spec id or a list of them" unless !e.key?("refs") || refs?(Array(e["refs"]))
+      raise Error, "#{where(e)}: visual: is none or the replacement text" unless !e.key?("visual") || text?(e["visual"])
 
       e
     end
@@ -105,6 +105,7 @@ module Release
     end
 
     def text?(v) = v.is_a?(String) && !v.strip.empty?
+    def refs?(list) = list.any? && list.all? { |r| text?(r) }
 
     # git-cliff parses the footers again from raw_message when it renders a context, so both are rewritten.
     def rewrite(c, e)

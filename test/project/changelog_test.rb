@@ -135,6 +135,8 @@ class ChangelogTest < Minitest::Test
       [entry(subject: "fix(x): twin")] => "2 commits since ffffffff have this subject and author date",
       [entry, entry(date: T.getlocal("+09:00").iso8601)] => "two entries name commit aaaaaaaa",
       [entry(date: "yesterday")] => "date: is the ISO author date",
+      [entry(date: "2026-01-02T03:04:05")] => "with its offset",
+      [entry(refs: nil)] => "refs:", [entry(refs: [])] => "refs:", [entry(visual: nil)] => "visual:",
       [entry.except("why")] => "why:", [entry.except("line")] => "line:",
       [entry(note: "y")] => "unknown key note", [entry.except("subject")] => "subject:",
       { SHA => entry } => "a list of entries" }.each do |list, msg|
