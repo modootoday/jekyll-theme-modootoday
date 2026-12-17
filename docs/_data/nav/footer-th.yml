@@ -1,0 +1,18 @@
+# Site footer for the th home (see footer.yml): labels translated; the linked pages are English.
+columns:
+  - title: เอกสาร
+    items:
+      - {title: การติดตั้ง, url: /guides/install/}
+      - {title: การตั้งค่า, url: /guides/configuration/}
+      - {title: คอมโพเนนต์, url: /components/}
+      - {title: เลย์เอาต์, url: /layouts/}
+  - title: ข้อมูลอ้างอิง
+    items:
+      - {title: API สาธารณะ, url: /reference/api/}
+      - {title: สูตรการใช้งาน, url: /recipes/}
+      - {title: บันทึกการเปลี่ยนแปลง, url: /reference/changelog/}
+  - title: โปรเจกต์
+    items:
+      - {title: GitHub, url: "https://github.com/modootoday/jekyll-theme-modootoday"}
+      - {title: RubyGems, url: "https://rubygems.org/gems/jekyll-theme-modootoday"}
+copyright: ธีม modoo.today · สัญญาอนุญาต MIT

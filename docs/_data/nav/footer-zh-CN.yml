@@ -1,0 +1,18 @@
+# Site footer for the zh-CN home (see footer.yml): labels translated; the linked pages are English.
+columns:
+  - title: 文档
+    items:
+      - {title: 安装, url: /guides/install/}
+      - {title: 配置, url: /guides/configuration/}
+      - {title: 组件, url: /components/}
+      - {title: 布局, url: /layouts/}
+  - title: 参考
+    items:
+      - {title: 公开 API, url: /reference/api/}
+      - {title: 示例, url: /recipes/}
+      - {title: 更新日志, url: /reference/changelog/}
+  - title: 项目
+    items:
+      - {title: GitHub, url: "https://github.com/modootoday/jekyll-theme-modootoday"}
+      - {title: RubyGems, url: "https://rubygems.org/gems/jekyll-theme-modootoday"}
+copyright: modoo.today 主题 · MIT 许可证

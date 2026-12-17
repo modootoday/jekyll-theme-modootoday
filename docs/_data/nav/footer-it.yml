@@ -1,0 +1,18 @@
+# Site footer for the it home (see footer.yml): labels translated; the linked pages are English.
+columns:
+  - title: Documentazione
+    items:
+      - {title: Installazione, url: /guides/install/}
+      - {title: Configurazione, url: /guides/configuration/}
+      - {title: Componenti, url: /components/}
+      - {title: Layout, url: /layouts/}
+  - title: Riferimento
+    items:
+      - {title: API pubblica, url: /reference/api/}
+      - {title: Ricette, url: /recipes/}
+      - {title: Registro delle modifiche, url: /reference/changelog/}
+  - title: Progetto
+    items:
+      - {title: GitHub, url: "https://github.com/modootoday/jekyll-theme-modootoday"}
+      - {title: RubyGems, url: "https://rubygems.org/gems/jekyll-theme-modootoday"}
+copyright: Tema modoo.today · Licenza MIT

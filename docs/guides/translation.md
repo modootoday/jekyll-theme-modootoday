@@ -83,7 +83,7 @@ Style the lint cannot judge (word order, idiom, tone) is checked in review again
 
 The other 20 catalogs follow the same principles. A term joins the glossary for a language once a native reviewer approves it.
 
-The docs site lists all 23 languages in the language menu. For the 20 languages beyond English, Korean and Japanese, only the home page is localized. It links to the English guides and says so in a note at the end, and the sidebar shows the English menu. A page is translated whole or not at all.
+The docs site lists all 23 languages in the language menu. For the 20 languages beyond English, Korean and Japanese, only the home page is localized. It links to the English guides and says so in a note at the end. The header, sidebar and footer show the section names and footer links in that language; the pages under each section keep their English titles. A page is translated whole or not at all.
 
 ## Sources
 

@@ -1,0 +1,18 @@
+# Site footer for the el home (see footer.yml): labels translated; the linked pages are English.
+columns:
+  - title: Τεκμηρίωση
+    items:
+      - {title: Εγκατάσταση, url: /guides/install/}
+      - {title: Ρυθμίσεις, url: /guides/configuration/}
+      - {title: Στοιχεία, url: /components/}
+      - {title: Διατάξεις, url: /layouts/}
+  - title: Αναφορά
+    items:
+      - {title: Δημόσιο API, url: /reference/api/}
+      - {title: Συνταγές, url: /recipes/}
+      - {title: Αρχείο αλλαγών, url: /reference/changelog/}
+  - title: Έργο
+    items:
+      - {title: GitHub, url: "https://github.com/modootoday/jekyll-theme-modootoday"}
+      - {title: RubyGems, url: "https://rubygems.org/gems/jekyll-theme-modootoday"}
+copyright: Θέμα modoo.today · Άδεια MIT

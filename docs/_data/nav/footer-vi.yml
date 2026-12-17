@@ -1,0 +1,18 @@
+# Site footer for the vi home (see footer.yml): labels translated; the linked pages are English.
+columns:
+  - title: Tài liệu
+    items:
+      - {title: Cài đặt, url: /guides/install/}
+      - {title: Cấu hình, url: /guides/configuration/}
+      - {title: Thành phần, url: /components/}
+      - {title: Bố cục, url: /layouts/}
+  - title: Tham khảo
+    items:
+      - {title: API công khai, url: /reference/api/}
+      - {title: Công thức, url: /recipes/}
+      - {title: Nhật ký thay đổi, url: /reference/changelog/}
+  - title: Dự án
+    items:
+      - {title: GitHub, url: "https://github.com/modootoday/jekyll-theme-modootoday"}
+      - {title: RubyGems, url: "https://rubygems.org/gems/jekyll-theme-modootoday"}
+copyright: Giao diện modoo.today · Giấy phép MIT

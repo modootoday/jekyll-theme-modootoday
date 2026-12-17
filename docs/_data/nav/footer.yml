@@ -1,4 +1,4 @@
-# Site footer (modootoday/chrome/footer.html): link columns and the copyright line. footer-ko.yml and footer-ja.yml translate it.
+# Site footer (modootoday/chrome/footer.html): link columns and the copyright line. footer-<lang>.yml translates it for each language.
 columns:
   - title: Docs
     items:
