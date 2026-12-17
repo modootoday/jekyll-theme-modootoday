@@ -3,5 +3,10 @@ layout: default
 mt_bundle: pages
 mt_main: mt-shell-wide
 ---
-{%- comment -%}wide: full chrome, no reading-width cap (dashboards of cards, tables, galleries).{%- endcomment -%}
-{{ content }}
+{%- comment -%}wide: full chrome, no reading-width cap (dashboards of cards, tables, galleries). On a page that uses wide
+itself, a paragraph of links only before the first h2 becomes an action row (p.mt-actions), as in a doc hero, so its
+links read as buttons with a gap instead of words in a sentence.{%- endcomment -%}
+{%- if page.layout == "wide" -%}
+{%- assign _wi = content | split: "<h2" | first -%}{%- assign _wr = content | remove_first: _wi -%}
+{%- include modootoday/actions.html html=_wi -%}{{ _wr }}
+{%- else -%}{{ content }}{%- endif -%}
