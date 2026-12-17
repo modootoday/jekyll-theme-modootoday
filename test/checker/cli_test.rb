@@ -37,6 +37,10 @@ class CheckCliTest < CheckerCase
     o, st = Open3.capture2(CLEAN_ENV, RbConfig.ruby, CHECK, "--help")
     assert st.success?
     assert_match(/usage: modootoday-check/, o)
+    assert_includes o, "Color contrast is not checked beyond modootoday.color"
+    o, st = Open3.capture2(CLEAN_ENV, RbConfig.ruby, CHECK, "--version")
+    assert st.success?
+    assert_match(/\Amodootoday-check \d+\.\d+\.\d+ \(rules md-components v1\)\n\z/, o)
   end
 
   def test_a_source_without_a_site_gets_the_build_step

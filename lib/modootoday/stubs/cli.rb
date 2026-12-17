@@ -18,7 +18,7 @@ module Modootoday
         ["--json", "print the plan as JSON (`mode`, `kinds`, `changes` with `path`, `action`, `reason`)"],
         ["--quiet", "print only drift found by `--check` and errors"],
         ["--help, -h", "print usage and options (`--help=markdown` prints the README table)"],
-        ["--version", "print the version"],
+        ["--version", "print the gem version and the rules version, such as `modootoday-stubs 1.13.0 (rules md-components v1)`"],
       ].freeze
       KINDS = { "--twins" => :twins, "--aliases" => :aliases, "--records" => :records, "--pwa" => :pwa }.freeze
       FLAGS = (KINDS.keys + %w[--write --check --no-prune --prune --json --quiet]).freeze
@@ -27,7 +27,7 @@ module Modootoday
 
       def run(argv)
         return help(argv.find { |a| a == "-h" || a.start_with?("--help") }) if argv.any? { |a| a == "-h" || a.start_with?("--help") }
-        return (puts "modootoday-stubs (md-components v1)"; 0) if argv.include?("--version")
+        return (puts Modootoday.version_line("modootoday-stubs"); 0) if argv.include?("--version")
         opts, pos = argv.partition { |a| a.start_with?("-") }
         sets = opts.find { |a| a.start_with?("--records=") }&.delete_prefix("--records=")&.split(",")
         opts = opts.map { |a| a.start_with?("--records=") ? "--records" : a }

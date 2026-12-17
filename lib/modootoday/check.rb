@@ -5,6 +5,7 @@
 require "yaml"
 require "date"
 require_relative "markdown"
+require_relative "version"
 require_relative "i18n"
 require_relative "check/context"
 require_relative "check/registry/registry"
