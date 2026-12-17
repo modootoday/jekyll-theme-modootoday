@@ -92,6 +92,6 @@ The docs site lists all 23 languages in the language menu. For the 20 languages 
 - [Mozilla Korean style guide](https://mozilla-l10n.github.io/styleguides/ko/)
 - [JTF 日本語標準スタイルガイド](https://www.jtf.jp/tips/styleguide)
 - [Toss technical writing guide](https://technical-writing.dev/)
-- [국립국어원 한국어 어문 규범](https://kornorms.korean.go.kr/)
+- [국립국어원 한국어 어문 규범](https://korean.go.kr/kornorms/main/main.do)
 - [Google developer documentation style guide](https://developers.google.com/style)
 - [W3C Internationalization](https://www.w3.org/International/)
