@@ -48,5 +48,5 @@ $mt-chart-dark: #60a5fa, #fb923c, #34d399, #a78bfa, #facc15, #f472b6, #22d3ee, #
   @media (forced-colors: active) { .mt-chart-canvas { display: none; } }
   .mt-chart-data > details > summary { width: fit-content; min-height: 1.5rem; color: mt(muted-foreground); font-size: mt-size(sm); line-height: 1.5rem; cursor: pointer; }
   .mt-chart-data > details[open] > summary { margin-bottom: .5rem; }
-  .mt-chart > figcaption { margin-top: .5rem; font-size: mt-size(sm); line-height: mt-leading(sm); color: mt(muted-foreground); }
+  .mt-chart > figcaption { margin: 0 0 .75rem; font-size: mt-size(sm); line-height: mt-leading(sm); color: mt(muted-foreground); }
 }

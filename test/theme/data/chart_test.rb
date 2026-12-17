@@ -43,9 +43,9 @@ class ChartTest < Minitest::Test
     f = figures(on["inline"])
     assert_equal 2, f.size, main(on["inline"])
     head = '<figure class="mt-chart" data-type="bar" data-opts="stacked horizontal"><div class="mt-chart-canvas" hidden></div>' \
-           '<div class="mt-chart-data" data-label="Chart data"><div class="mt-table"><table>'
+           '<figcaption>Visits by month</figcaption><div class="mt-chart-data" data-label="Chart data"><div class="mt-table"><table>'
     assert f[0].start_with?(head), f[0]
-    assert f[0].end_with?("</table></div></div><figcaption>Visits by month</figcaption></figure>"), f[0]
+    assert f[0].end_with?("</table></div></div></figure>"), f[0]
     assert_match(%r{\A<figure class="mt-chart" data-type="pie"><div class="mt-chart-canvas" hidden></div>.*</table></div></div></figure>\z}m, f[1])
     refute_includes main(on["inline"]), "<em>Visits by month</em>"
     assert_includes main(on["inline"]), "<p>No caption.</p>"
@@ -67,7 +67,7 @@ class ChartTest < Minitest::Test
 
   def test_table_section_wraps_its_first_table
     sec = main(on["sections"])[/<section[^>]*data-section="t".*?<\/section>/m]
-    assert_match(%r{<p>Lead.</p>\s*<figure class="mt-chart" data-type="bar" data-opts="stacked">.*<figcaption>From the table</figcaption></figure>\s*<p>Tail.</p>}m, sec)
+    assert_match(%r{<p>Lead.</p>\s*<figure class="mt-chart" data-type="bar" data-opts="stacked">.*<figcaption>From the table</figcaption>.*</figure>\s*<p>Tail.</p>}m, sec)
     assert_match(/<section class="mt-section mt-c-chart" data-section="t" data-c="chart">/, sec)
   end
 
