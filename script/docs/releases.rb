@@ -6,12 +6,14 @@ require_relative "../../lib/modootoday/markdown"
 module DocsIndex
   # The docs Changelog page follows CHANGELOG.md: _data/releases.yml holds every released entry (version, date,
   # tag URL, and per section the count and a short lead of each item), and the English reference/changelog page
-  # carries the list made from it between the page-list markers. Translations link that page instead of repeating
-  # English release text (adr:modootoday/20261109204422).
+  # carries the list made from it between the page-list markers, one h2 per minor version. Translations link that page
+  # instead of repeating English release text (adr:modootoday/20261109204422) and show only the latest version.
   class Releases
     DATA = "_data/releases.yml"
     PAGE = "reference/changelog"
     LEAD = 90 # characters of an item kept as its lead
+    LATEST = { "ko" => "최신 릴리스", "ja" => "最新リリース" }.freeze
+    LATEST_MARK = "<!-- docs-index:latest:%s -->"
 
     def initialize(tree, read)
       @t = tree
@@ -20,11 +22,12 @@ module DocsIndex
 
     def files
       h = { "#{@t.root}/#{DATA}" => data }
-      @t.pages.select { |p| p.key == "#{PAGE}.md" && p.lang == @t.default_lang }.each do |p|
+      @t.pages.select { |p| p.key == "#{PAGE}.md" }.each do |p|
+        en = p.lang == @t.default_lang
+        b, e = en ? [Modootoday::Markdown::INDEX_MARK % "begin", Modootoday::Markdown::INDEX_MARK % "end"] : [LATEST_MARK % "begin", LATEST_MARK % "end"]
         src = @read.call(p.path)
-        b, e = Modootoday::Markdown::INDEX_MARK % "begin", Modootoday::Markdown::INDEX_MARK % "end"
         next unless src.include?(b) && src.include?(e)
-        h[p.path] = src.sub(/#{Regexp.escape(b)}.*?#{Regexp.escape(e)}/m, "#{b}\n#{list}\n#{e}")
+        h[p.path] = src.sub(/#{Regexp.escape(b)}.*?#{Regexp.escape(e)}/m, "#{b}\n#{en ? list : latest(p.lang)}\n#{e}")
       end
       h
     end
@@ -54,6 +57,7 @@ module DocsIndex
     # parenthesis, then at a word end within LEAD characters.
     def lead(item)
       t = Modootoday::Markdown.plain_badge_prefixes(item.gsub(/\s+/, " ")).gsub(/\[([^\]]+)\]\([^)]+\)/, '\1').gsub(/\*\*([^*]+)\*\*/, '\1').strip
+      t = unscope(t)
       parts = t.split(/(`[^`]*`)/)
       out = +""
       parts.each_with_index do |s, i|
@@ -62,9 +66,20 @@ module DocsIndex
         break if cut || out.size > LEAD
       end
       out = out.strip.sub(/[.,:]\z/, "")
-      return out if out.size <= LEAD
-      "#{shorten(out).rstrip.sub(/[,;:]\z/, "")} …"
+      out = "#{shorten(out).rstrip.sub(/[,;:]\z/, "")} …" if out.size > LEAD
+      codify(out)
     end
+
+    # "Checker: the --links option ..." keeps what follows its one-word scope ("Docs QA:", "Widgets (adr:...):" too);
+    # a command name stays lowercase.
+    def unscope(text)
+      t = text.sub(/\A[A-Z][\w-]*(?: [A-Z]{2,})?(?: \([^)]*\))?: (?=\S)/, "")
+      t = t.sub(/\A[a-z](?=[a-z]* )/, &:upcase) unless t == text
+      t.sub(/\AModootoday-(check|stubs)\b/, 'modootoday-\1')
+    end
+
+    # A bare flag or custom property (--links, --mt-x) outside code becomes code, or kramdown prints an en dash.
+    def codify(text) = text.split(/(`[^`]*`)/).each_with_index.map { |s, i| i.even? ? s.gsub(/(?<![\w`-])(--[a-z][\w-]*)/, '`\1`') : s }.join
 
     def shorten(text)
       out = +""
@@ -83,11 +98,18 @@ module DocsIndex
     end
 
     def list
-      releases.map do |r|
-        head = "### [#{r["version"]}](#{r["url"]}) – #{r["date"]}"
-        rows = r["sections"].map { |s| "- **#{s["name"]} (#{s["count"]})**\n#{s["items"].map { |i| "  - #{i}" }.join("\n")}" }
-        "#{head}\n\n#{rows.join("\n")}"
+      releases.chunk { |r| r["version"][/\A\d+\.\d+/] }.map do |minor, rs|
+        "## #{minor}\n\n" + rs.map do |r|
+          head = "### [#{r["version"]}](#{r["url"]}) – #{r["date"]}"
+          rows = r["sections"].map { |s| "- **#{s["name"]} (#{s["count"]})**\n#{s["items"].map { |i| "  - #{i}" }.join("\n")}" }
+          "#{head}\n\n#{rows.join("\n")}"
+        end.join("\n\n")
       end.join("\n\n")
+    end
+
+    def latest(lang)
+      r = releases.first
+      "#{LATEST.fetch(lang, "Latest release")}: [#{r["version"]}](#{r["url"]}) – #{r["date"]}"
     end
   end
 end

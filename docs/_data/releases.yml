@@ -26,7 +26,7 @@
     count: 8
     items:
     - A site sets its color with `modootoday.color`
-    - The focus ring reads --mt-focus-color, --mt-focus-width and --mt-focus-offset,
+    - The focus ring reads `--mt-focus-color`, `--mt-focus-width` and `--mt-focus-offset`,
       and widens …
     - Pages crossfade with a cross-document view transition, the header and the doc
       sidebar …
@@ -116,9 +116,9 @@
   - name: Added
     count: 3
     items:
-    - Modootoday-check warns when banner release
+    - modootoday-check warns when banner release
     - Markdown twins and llms-full.txt point links that name a source file
-    - Modootoday-check --links names the jekyll-relative-links plugin for a relative
+    - modootoday-check `--links` names the jekyll-relative-links plugin for a relative
       .md link …
   - name: Changed
     count: 3
@@ -131,14 +131,14 @@
   - name: Fixed
     count: 8
     items:
-    - Modootoday-check --links fails with an error that says to add gem "nokogiri"
+    - modootoday-check `--links` fails with an error that says to add gem "nokogiri"
       when …
-    - Modootoday-check --i18n-pages no longer asks for source_rev on the offline pages
-      that …
-    - Modootoday-check names github
-    - The modootoday-check --links error without nokogiri says gem install nokogiri
+    - modootoday-check `--i18n-pages` no longer asks for source_rev on the offline
+      pages that …
+    - modootoday-check names github
+    - The modootoday-check `--links` error without nokogiri says gem install nokogiri
       only for a …
-    - Modootoday-check no longer reads the SITE folder or other underscore folders
+    - modootoday-check no longer reads the SITE folder or other underscore folders
       such as …
     - The release banner drops a leading v of the tag, so v1.2.0 reads 1.2.0 is out
     - Footnote references carry role="doc-noteref" on their link instead of sup on
@@ -169,7 +169,7 @@
     - Starter sites rebuild when a release is published, so release data from site.github
       is …
     - Heading anchor links
-    - Diagrams
+    - A `diagrams:` entry takes `min_width`
     - "`modootoday-check --links` reports same-site links to missing pages and `#`
       links to …"
     - Blog, author and archive pages link their Atom feed in the head and with a Subscribe
@@ -237,7 +237,7 @@
     - Static math
     - Charts from Markdown tables
     - Charts are drawn by the site's Chart.js
-    - Widgets
+    - 'A `c: widget` section'
     - Starter demo showcase
   - name: Changed
     count: 3
@@ -305,7 +305,8 @@
     - "`modootoday.code_theme: github` colours code blocks with GitHub's light and
       dark palettes"
     - "`modootoday.asset_version`"
-    - Docs QA
+    - A CSP audit opens sample pages, among them a new strict CSP demo page, with
+      a strict …
     - Starter sites
   - name: Changed
     count: 41
@@ -314,7 +315,7 @@
     - Blog in the flat style
     - Heroes and pricing in the flat style
     - Buttons, badges, tabs and cards in the flat style
-    - Docs
+    - The upgrade guide explains how 1.5 pages load the theme
     - The header search loads on first use
     - Theme scripts are ES modules
     - The core sheet is capped at 4,608 bytes gzip
@@ -323,7 +324,8 @@
     - The core sheet sheds the inline content components
     - The optional theme sheets move once to their final context paths …
     - Callouts, quotes and figures in the flat style
-    - Tables
+    - Every table in the page body is wrapped in `div.mt-table` when the page is rendered,
+      and …
     - Opt-in table variants by kramdown attribute list
     - Docs QA budgets are per file
     - Code blocks are 14px on a 24px line with 1rem padding, and their corners follow
@@ -354,10 +356,10 @@
       comes from …'
     - Ruby 3.3 is now the oldest supported Ruby
     - Faster builds on large sites
-    - CI
+    - Pushes to `main` run only the fast jobs
     - The optional stylesheets and theme scripts now come from one table …
     - "`modootoday-check` source is grouped by context under `lib/modootoday/check/`"
-    - Contributors
+    - The system audits moved from `qa/` to `test/system/`
   - name: Deprecated
     count: 1
     items:
@@ -395,7 +397,8 @@
     - A `jekyll new` site switched to the theme lost its page headings
     - Search results
     - The header name no longer hides a dotted brand at 360px
-    - Footer
+    - At desktop widths about 260px of blank space sat between the link columns and
+      the …
     - 'A `c: cta` section was the last tinted surface in the flat docs'
     - "`cols: 3` and `cols: 4` card grids showed two columns in a doc page's 45rem
       text column …"
@@ -406,7 +409,7 @@
       breaks …
     - A table of four or more columns whose later cells hold long code no longer scrolls
       inside …
-    - Starters
+    - The docs starter, which ships English, Korean and Japanese pages, sets …
     - The error layout ran a body paragraph of links
     - '`url: ""`'
     - A long site name no longer ends in a cut letter in the header
@@ -455,7 +458,7 @@
     items:
     - "`reference` layout"
     - Package table
-    - Docs
+    - The package table include is for your own layouts and HTML pages
 - version: 1.3.0
   date: '2026-10-31'
   url: https://github.com/modootoday/jekyll-theme-modootoday/releases/tag/v1.3.0
@@ -487,9 +490,10 @@
   - name: Documentation
     count: 3
     items:
-    - README
+    - The page layout families, section options
     - Migrate and upgrade
-    - Install
+    - Running the checker on a `remote_theme` site, where `bundle exec modootoday-check`
+      is not …
 - version: 1.2.2
   date: '2026-10-31'
   url: https://github.com/modootoday/jekyll-theme-modootoday/releases/tag/v1.2.2
@@ -536,17 +540,17 @@
     - "`modootoday.full_languages` and `modootoday-check --i18n-pages`"
     - "`c: split` section"
     - "`visual:` include"
-    - Docs
+    - Moving from `jekyll-seo-tag` to the kit's SEO tags
   - name: Changed
     count: 2
     items:
-    - Brand
+    - The visible site name is now modoo.today theme
     - Size budgets have a little more headroom
   - name: Fixed
     count: 2
     items:
-    - Checker
-    - Checker
+    - Specfold value markers with arguments after the name
+    - JSON-LD between the `jekyll-seo-tag` comments
 - version: 1.1.0
   date: '2026-10-31'
   url: https://github.com/modootoday/jekyll-theme-modootoday/releases/tag/v1.1.0
@@ -554,20 +558,22 @@
   - name: Added
     count: 7
     items:
-    - Checker
-    - Cards
-    - Diagrams
-    - Math
-    - Checker
-    - Figures
-    - Budgets
+    - one-line specfold value markers `<!-- spec:name -->` and `<!-- /spec:name -->`
+      are …
+    - "`cols: 4` for `c: features` sections"
+    - "`modootoday.mermaid`"
+    - "`modootoday.math`"
+    - Validates `modootoday.mermaid` and `modootoday.math`
+    - An `.svg` figure
+    - Each `assets/js/modootoday-<name>.js` bundle has its own 2 KB budget and does
+      not count …
   - name: Documentation
     count: 4
     items:
     - Math and diagrams
     - Install guide
     - Page shells
-    - Twins
+    - "`twin_of` examples, relative to the stub"
 - version: 1.0.0
   date: '2026-10-30'
   url: https://github.com/modootoday/jekyll-theme-modootoday/releases/tag/v1.0.0
@@ -578,7 +584,7 @@
     - Links that open a new window
     - Blog and news demos
     - Screen readers
-    - Accessibility
+    - Safe areas on notched phones
     - Docs site structure
     - Structured data
     - Per-component stylesheets
@@ -589,7 +595,7 @@
     - Detail layouts
     - Marketing layouts
     - Docs extras
-    - Documents
+    - "`legal`"
     - Recipes by site type
     - Directory layouts
     - Doc sidebar
@@ -601,10 +607,10 @@
     - "`visual: <name>` on a `sections:` item and `hero: {visual: <name>}` render
       a site-provided"
     - "`full_width: true` front matter removes the reading-column width of `main`"
-    - Breadcrumb
+    - The home crumb uses the home page `short_title:` when set
     - "`modootoday-check` accepts tool region markers alone on a line"
     - "`modootoday.hreflang` keeps `hreflang` alternates when `seo: false`"
-    - Icons
+    - "`modootoday/brand/icon.html` renders inline SVG icons"
     - Logo and favicon
     - Built-in translations
     - Language switcher
@@ -613,7 +619,8 @@
     - Tag and category archives
     - Slot contract
     - Slot contract
-    - Right-to-left
+    - '`dir="rtl"` from `lang` for RTL languages, `direction:` front matter override,
+      logical …'
     - Math and diagrams guide
     - Japanese documentation on the docs site
     - Guide pages in Korean and Japanese on the example site, with twins and `llms.txt`
@@ -622,7 +629,7 @@
     count: 5
     items:
     - Pages no longer flash on load
-    - Tabs
+    - The tab list no longer shows a vertical scrollbar
     - Search on a page whose language has no other pages
     - The table of contents sits a fixed gap after the text at wide widths instead
       of being …
@@ -654,41 +661,43 @@
   - name: Pre-release history
     count: 52
     items:
-    - Layout
+    - header, content and footer share one alignment line
     - Brand colour
     - Head metadata on by default
     - "`modootoday.csp: strict` loads the pre-paint script from …"
     - Optional "Last updated"
     - Checker validates `seo`, `feed`, `csp`, `languages` and `edit_url`, and warns
       on `md-*` …
-    - Docs
+    - Public API, migrate/upgrade guide, CSP guide, roadmap with non-goals
     - SECURITY.md
     - CI job for the Jekyll 3.9 floor
     - Front-matter-less twin mode
-    - Checker
+    - "`modootoday.twins` value check"
     - Visual refresh
-    - Tokens
+    - "`line-height`, `container`, `header-height`, `space-section`, `radius-lg`,
+      `shadow-sm` …"
     - An alert
     - Feature cards no longer show a stray "—" before the description
     - Header nav no longer wraps into several lines on narrow screens
     - QA CSS budget raised from 20 KB to 32 KB
     - P2 components
     - Read-only DTCG `tokens.json` generated in CI from the Sass maps
-    - Checker
+    - Kbd value format
     - Example site
     - "`_data/components.yml` slot contract"
     - P1 components
-    - Checker
+    - Tag value format, images without alt text
     - Status/tag badges are also turned off when `badge` is not in `modootoday.components`
     - Three-layer design tokens
     - Sass split into `_sass/modootoday/{_settings,_core}.scss`, `tools/`, `tokens/`
       …
     - "`modootoday:` config"
-    - Components
+    - Navigation
     - "`_includes/footer-custom.html` hook"
-    - Checker
-    - Tests
-    - CI
+    - 'Rejects `@use`/`@forward`/`@supports selector()` in Sass and built CSS, `--x:
+      $var` …'
+    - Theme CSS built with all/minimal/layers configs on both engines
+    - github-pages job on Ruby 3.3.4 with the production gem set
     - "`required_ruby_version` is now `>= 3.2`"
     - "`badges: false` in `modootoday:` is honoured"
     - "`_sass/modootoday/{_tokens,_base,_components}.scss`"
@@ -703,9 +712,9 @@
     - Checker `--twins`
     - "`test/consumer_test.rb`"
     - Sections split only on top-level `<h2>`
-    - Docs
+    - Alerts are a GitHub extension outside the GFM spec
     - Checker messages for `##` and alerts nested in quotes/lists explain why and
       what to use …
     - "`required_ruby_version` raised to 3.0"
-    - Example
+    - "`sass.silence_deprecations: [import]` for Dart Sass"
     - Raw `<name>.md` copies in `_site` on GitHub Pages
