@@ -11,7 +11,7 @@
   // A hero that is only a title (no lede or actions) keeps the page h1: size, gap and the first section's start.
   .mt-hero-plain { padding-block-start: 0; }
   .mt-hero-plain h1 { font-size: mt-size(3xl); font-weight: mt(heading-weight); letter-spacing: map-get($mt-tracking, heading); margin-bottom: .5em; }
-  .mt-hero-plain + .mt-section { padding-block-start: 1.5rem; }
+  .mt-hero-plain + .mt-section, .mt-hero-plain + [data-part="translation"] + .mt-section { padding-block-start: 1.5rem; }
   .mt-section { padding: mt(space-section) 0 0; }
   .mt-section > h2:first-child { margin-top: 0; }
   // decor: an aria-hidden ornament at the end of the heading row (the section's top padding is above the heading); it
