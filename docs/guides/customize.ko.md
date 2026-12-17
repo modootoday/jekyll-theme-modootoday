@@ -1,7 +1,7 @@
 ---
 lang: ko
 permalink: /ko/guides/customize/
-source_rev: sha256:3edfd4e36feb
+source_rev: sha256:7aba80da093a
 nav_order: 50
 title: 커스터마이즈
 description: 프리셋 다섯 가지 중 하나를 고르고, 토큰과 토큰 브리지로 색, 모서리, 글꼴을 바꾸고, 직접 만든 스타일시트를 더하거나 Sass 파셜을 덮어써서 테마를 사이트에 맞추는 방법을 설명합니다.
@@ -37,7 +37,7 @@ modootoday:
 | `product` | 모서리가 더 둥글어지고, 제목이 한 단계 커지면서 굵고 촘촘해지며, 주 버튼이 브랜드 색으로 채워집니다. | [SaaS](https://modootoday.github.io/jekyll-theme-modootoday-saas-starter/brand/), [Landing](https://modootoday.github.io/jekyll-theme-modootoday-landing-starter/privacy/), [Marketplace](https://modootoday.github.io/jekyll-theme-modootoday-marketplace-starter/submit/) |
 | `terminal` | 라틴 문자 제목이 고정폭 글꼴로 바뀌고, 모서리가 작아지며, 본문 폭이 넓어지고, 바탕이 회색 계열이 됩니다. | [Docs](https://modootoday.github.io/jekyll-theme-modootoday-docs-starter/api/), [OSS](https://modootoday.github.io/jekyll-theme-modootoday-oss-starter/sponsors/) |
 | `stage` | `color_scheme`을 정하지 않으면 다크 모드로 시작하고(독자의 전환 버튼은 그대로 동작), 모서리가 둥글며, 제목이 굵은 대문자가 되고, 주 버튼이 브랜드 색으로 채워집니다. | [Conference](https://modootoday.github.io/jekyll-theme-modootoday-conference-starter/schedule/), [Podcast](https://modootoday.github.io/jekyll-theme-modootoday-podcast-starter/episodes/3/) |
-| 없음(기본 모습) | 바뀌는 것이 없습니다. 모든 토큰이 기본값인 중립적인 기본 모습입니다. | [Help center](https://modootoday.github.io/jekyll-theme-modootoday-help-center-starter/), [Course](https://modootoday.github.io/jekyll-theme-modootoday-course-starter/course/) |
+| 없음(기본 모습) | 바뀌는 것이 없습니다. 모든 토큰이 기본값인 중립적인 기본 모습입니다. | [Help center](https://modootoday.github.io/jekyll-theme-modootoday-help-center-starter/), [Course](https://modootoday.github.io/jekyll-theme-modootoday-course-starter/) |
 
 주 동작은 버튼 줄의 첫 링크, 마케팅 페이지의 첫 동작, 상세 페이지의 행동 유도 링크이며, 프리셋은 이 모두를 바꿉니다. 보내기나 검색 같은 양식 버튼은 누를 수 있어 보이도록 프리셋의 모양을 따른 채운 버튼으로 남습니다. studio, editorial, terminal은 알약 모양과 브랜드 마크의 모서리(`radius-pill`, `radius-mark`)도 정합니다.
 

@@ -1,7 +1,7 @@
 ---
 lang: ko
 permalink: /ko/guides/install/
-source_rev: sha256:2490877a474a
+source_rev: sha256:e5d403cda559
 nav_order: 10
 title: 설치
 description: 기본 GitHub Pages 사이트나 Jekyll 4 사이트에 테마를 추가하고, 스타터 템플릿에서 출발하며, 테마의 검사기로 빌드 결과를 확인합니다.
@@ -129,14 +129,14 @@ GitHub Actions에서는 빌드 다음 단계에 같은 두 줄을 넣습니다. 
 | [landing](https://github.com/modootoday/jekyll-theme-modootoday-landing-starter) | 히어로, 요금, 법적 고지 페이지 | `product` | [라이브 데모](https://modootoday.github.io/jekyll-theme-modootoday-landing-starter/ "new-window") |
 | [saas](https://github.com/modootoday/jekyll-theme-modootoday-saas-starter) | 기능, 요금, 고객 사례, 변경 이력, 로드맵 | `product` | [라이브 데모](https://modootoday.github.io/jekyll-theme-modootoday-saas-starter/ "new-window") |
 | [help-center](https://github.com/modootoday/jekyll-theme-modootoday-help-center-starter) | 주제 허브, 글, 자주 묻는 질문, 영어·한국어·일본어 용어집 | 없음(기본 모습) | [라이브 데모](https://modootoday.github.io/jekyll-theme-modootoday-help-center-starter/ "new-window") |
-| [portfolio](https://github.com/modootoday/jekyll-theme-modootoday-portfolio-starter) | 프로젝트 페이지가 있는 작업 목록, 이력서, 링크 페이지, 연락 양식 | `studio` | [라이브 데모](https://modootoday.github.io/jekyll-theme-modootoday-portfolio-starter/work/ "new-window") |
-| [company](https://github.com/modootoday/jekyll-theme-modootoday-company-starter) | 팀 페이지, 채용 공고 | `studio` | [라이브 데모](https://modootoday.github.io/jekyll-theme-modootoday-company-starter/team/ "new-window") |
-| [oss](https://github.com/modootoday/jekyll-theme-modootoday-oss-starter) | 설치 방법, 릴리스, 후원사 | `terminal` | [라이브 데모](https://modootoday.github.io/jekyll-theme-modootoday-oss-starter/sponsors/ "new-window") |
-| [course](https://github.com/modootoday/jekyll-theme-modootoday-course-starter) | 강의 목차, 레슨, 핸드북 | 없음(기본 모습) | [라이브 데모](https://modootoday.github.io/jekyll-theme-modootoday-course-starter/course/ "new-window") |
+| [portfolio](https://github.com/modootoday/jekyll-theme-modootoday-portfolio-starter) | 프로젝트 페이지가 있는 작업 목록, 이력서, 링크 페이지, 연락 양식 | `studio` | [라이브 데모](https://modootoday.github.io/jekyll-theme-modootoday-portfolio-starter/ "new-window") |
+| [company](https://github.com/modootoday/jekyll-theme-modootoday-company-starter) | 팀 페이지, 채용 공고 | `studio` | [라이브 데모](https://modootoday.github.io/jekyll-theme-modootoday-company-starter/ "new-window") |
+| [oss](https://github.com/modootoday/jekyll-theme-modootoday-oss-starter) | 설치 방법, 릴리스, 후원사 | `terminal` | [라이브 데모](https://modootoday.github.io/jekyll-theme-modootoday-oss-starter/ "new-window") |
+| [course](https://github.com/modootoday/jekyll-theme-modootoday-course-starter) | 강의 목차, 레슨, 핸드북 | 없음(기본 모습) | [라이브 데모](https://modootoday.github.io/jekyll-theme-modootoday-course-starter/ "new-window") |
 | [newsroom](https://github.com/modootoday/jekyll-theme-modootoday-newsroom-starter) | 첫 화면, 섹션, 기사 | `editorial` | [라이브 데모](https://modootoday.github.io/jekyll-theme-modootoday-newsroom-starter/ "new-window") |
-| [conference](https://github.com/modootoday/jekyll-theme-modootoday-conference-starter) | 일정, 세션 페이지, 장소 | `stage` | [라이브 데모](https://modootoday.github.io/jekyll-theme-modootoday-conference-starter/schedule/ "new-window") |
-| [podcast](https://github.com/modootoday/jekyll-theme-modootoday-podcast-starter) | 오디오와 방송 노트가 있는 에피소드, 구독 페이지 | `stage` | [라이브 데모](https://modootoday.github.io/jekyll-theme-modootoday-podcast-starter/episodes/3/ "new-window") |
-| [marketplace](https://github.com/modootoday/jekyll-theme-modootoday-marketplace-starter) | 필터가 있는 플러그인과 스킬, 퍼블리셔, 정책 | `product` | [라이브 데모](https://modootoday.github.io/jekyll-theme-modootoday-marketplace-starter/submit/ "new-window") |
+| [conference](https://github.com/modootoday/jekyll-theme-modootoday-conference-starter) | 일정, 세션 페이지, 장소 | `stage` | [라이브 데모](https://modootoday.github.io/jekyll-theme-modootoday-conference-starter/ "new-window") |
+| [podcast](https://github.com/modootoday/jekyll-theme-modootoday-podcast-starter) | 오디오와 방송 노트가 있는 에피소드, 구독 페이지 | `stage` | [라이브 데모](https://modootoday.github.io/jekyll-theme-modootoday-podcast-starter/ "new-window") |
+| [marketplace](https://github.com/modootoday/jekyll-theme-modootoday-marketplace-starter) | 필터가 있는 플러그인과 스킬, 퍼블리셔, 정책 | `product` | [라이브 데모](https://modootoday.github.io/jekyll-theme-modootoday-marketplace-starter/ "new-window") |
 
 하나로 시작하려면 그 저장소에서 **Use this template**을 고르고, GitHub Pages의 소스를 GitHub Actions로 켭니다. 복사본은 `remote_theme`으로 테마를 불러오고, `Gemfile`, `README.md`, 스텁, 그리고 사이트를 빌드하고 `modootoday-check`를 실행한 뒤 배포하는 Pages 워크플로가 들어 있습니다. `_config.demo.yml`도 함께 들어 있는데, 그 스타터 자체 라이브 데모의 설정([쇼케이스](../reference/showcase.ko.md) 바나 필, `noindex`)입니다. 워크플로는 스타터 자신의 저장소에서만 이 설정을 빌드에 합치므로 복사본은 이 설정 없이 빌드되고, 파일을 지워도 됩니다. 테마 gem을 쓰는 Jekyll 4로 시작하려면 테마 저장소를 `--recurse-submodules`로 복제한 곳에서 `bundle exec rake starters:render`를 실행하고 `pkg/starters/jekyll4/<name>/`을 복사합니다.
 

@@ -1,7 +1,7 @@
 ---
 lang: ja
 permalink: /ja/guides/customize/
-source_rev: sha256:3edfd4e36feb
+source_rev: sha256:7aba80da093a
 nav_order: 50
 title: カスタマイズ
 description: 5つのプリセットから1つを選び、トークンとトークンブリッジで色、角丸、フォントを変え、独自のスタイルシートを足したり Sass パーシャルを上書きしたりして、テーマをサイトに合わせる方法を説明します。
@@ -37,7 +37,7 @@ modootoday:
 | `product` | 角がより丸くなり、見出しが一段大きく太く詰まり、主なボタンがブランドの色で塗られます。 | [SaaS](https://modootoday.github.io/jekyll-theme-modootoday-saas-starter/brand/), [Landing](https://modootoday.github.io/jekyll-theme-modootoday-landing-starter/privacy/), [Marketplace](https://modootoday.github.io/jekyll-theme-modootoday-marketplace-starter/submit/) |
 | `terminal` | ラテン文字の見出しが等幅フォントになり、角が小さくなり、本文の幅が広がり、面がグレー系になります。 | [Docs](https://modootoday.github.io/jekyll-theme-modootoday-docs-starter/api/), [OSS](https://modootoday.github.io/jekyll-theme-modootoday-oss-starter/sponsors/) |
 | `stage` | `color_scheme` を設定しなければダークで始まり(読者の切り替えはそのまま使えます)、角が丸く、見出しが太い大文字になり、主なボタンがブランドの色で塗られます。 | [Conference](https://modootoday.github.io/jekyll-theme-modootoday-conference-starter/schedule/), [Podcast](https://modootoday.github.io/jekyll-theme-modootoday-podcast-starter/episodes/3/) |
-| なし（基本の見た目） | 何も変わりません。すべてのトークンが既定値の、ニュートラルな基本の見た目です。 | [Help center](https://modootoday.github.io/jekyll-theme-modootoday-help-center-starter/), [Course](https://modootoday.github.io/jekyll-theme-modootoday-course-starter/course/) |
+| なし（基本の見た目） | 何も変わりません。すべてのトークンが既定値の、ニュートラルな基本の見た目です。 | [Help center](https://modootoday.github.io/jekyll-theme-modootoday-help-center-starter/), [Course](https://modootoday.github.io/jekyll-theme-modootoday-course-starter/) |
 
 主な操作とは、ボタン列の最初のリンク、マーケティングページの最初の操作、詳細ページの行動を促すリンクのことで、プリセットはそのすべてを変えます。送信や検索のようなフォームのボタンは、押せることが分かるように、プリセットの形に合わせた塗りのボタンのままです。studio、editorial、terminal はピル形とブランドマークの角(`radius-pill`、`radius-mark`)も設定します。
 

@@ -37,6 +37,7 @@ module DocsIndex
     end
 
     def starter(name) = @starters.fetch(name)
+    def starters = @starters.starters
     def moved = rows.select { |r| done.include?(r.wave) }
 
     # Every moved row with <key> expanded from the starter's pages ("/plugins/<key>/" reads plugins/*.md).
