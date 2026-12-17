@@ -1,6 +1,6 @@
 // What readers without JavaScript get, and widgets with it: with JavaScript off, every widget shows its fallback, every
-// chart its table and every static diagram its image; with it on (strict CSP), a defined widget hides its fallback and
-// its controls take keyboard focus.
+// chart its table and every static diagram its image, and the header search box stays hidden; with it on (strict CSP),
+// a defined widget hides its fallback and its controls take keyboard focus.
 export const NO_JS_PAGES = ["recipes/figures/widgets/", "components/kitchen-sink/", "recipes/figures/charts/", "recipes/figures/math-diagrams/"];
 export const WIDGET_PAGE = "recipes/figures/widgets/";
 
@@ -8,6 +8,7 @@ const shown = () => ({
   widgets: [...document.querySelectorAll(".mt-widget")].map((w) => w.querySelector(":scope > .mt-widget-fallback")?.checkVisibility() === true),
   charts: [...document.querySelectorAll("figure.mt-chart table")].map((t) => t.checkVisibility()),
   diagrams: [...document.querySelectorAll("figure.mt-diagram img")].filter((i) => i.checkVisibility()).map((i) => i.complete && i.naturalWidth > 0),
+  search: [...document.querySelectorAll("search.mt-search")].map((s) => !s.checkVisibility()),
 });
 
 const defined = () => [...document.querySelectorAll(".mt-widget")].map((w) => ({
@@ -28,6 +29,7 @@ export async function checkNoJs(browser, origin, fails) {
     r.widgets.forEach((ok, i) => ok || fail(`widget ${i + 1} hides its fallback`));
     r.charts.forEach((ok, i) => ok || fail(`chart ${i + 1} hides its table`));
     r.diagrams.forEach((ok, i) => ok || fail(`diagram image ${i + 1} is not shown`));
+    r.search.forEach((ok) => ok || fail("the header search box shows, though it works only with JavaScript"));
   }
   if (!rows[WIDGET_PAGE].widgets.length) fails.push(`no-js /${WIDGET_PAGE}: no widget`);
   await ctx.close();

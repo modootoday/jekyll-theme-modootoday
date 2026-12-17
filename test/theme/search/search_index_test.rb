@@ -46,7 +46,7 @@ class SearchIndexTest < Minitest::Test
 
   def index(extra = "") = JSON.parse(File.read(File.join(self.class.build(extra), "search.json")))
   def entry(extra, title) = index(extra).find { |e| e["title"] == title }
-  def box(extra = "") = File.read(File.join(self.class.build(extra), "index.html"))[/<div class="mt-search"[^>]*>/]
+  def box(extra = "") = File.read(File.join(self.class.build(extra), "index.html"))[/<search class="mt-search"[^>]*>/]
 
   def test_default_truncates_to_300_words_and_skips_collections
     home = entry("", "Home")
@@ -95,8 +95,8 @@ class SearchIndexTest < Minitest::Test
   end
 
   def test_header_box_carries_the_match_options_only_when_set
-    assert_equal '<div class="mt-search" role="search" data-index="/search.json" data-lang="en" hidden>', box
-    assert_equal '<div class="mt-search" role="search" data-index="/search.json" data-lang="en" data-match="terms" data-compact data-results="12" hidden>',
+    assert_equal '<search class="mt-search" data-index="/search.json" data-lang="en" hidden>', box
+    assert_equal '<search class="mt-search" data-index="/search.json" data-lang="en" data-match="terms" data-compact data-results="12" hidden>',
                  box("modootoday: {search: {match: terms, compact: true, results: 12}}\n")
   end
 end

@@ -42,7 +42,7 @@ class PageTitleTest < Minitest::Test
   def test_search_page_has_an_h1_and_a_named_form
     h = html(site("https://example.org"), "t/search")
     assert_equal ["<h1>Search</h1>"], h1s(h)
-    assert_includes h, '<form class="mt-search-form" role="search" aria-labelledby="mt-search-q-label"'
+    assert_includes h, '<search aria-labelledby="mt-search-q-label"><form class="mt-search-form" method="get"'
     assert_includes h, '<label id="mt-search-q-label" for="mt-search-q">'
     assert_includes h, '<input type="hidden" name="sites" value="example.org">'
   end

@@ -8,6 +8,8 @@
     min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column;
   }
   img { max-width: 100%; height: auto; }
+  // Browsers before the element render it inline; :not([hidden]) keeps the UA's [hidden] rule winning (search box without JS).
+  search:not([hidden]) { display: block; }
   ::selection { background: color-mix(in srgb, #{mt(primary)} 22%, transparent); }
   :focus-visible { @include mt-focus-ring; border-radius: 2px; }
   @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; animation: none !important; } }

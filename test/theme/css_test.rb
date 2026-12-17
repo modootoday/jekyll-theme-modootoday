@@ -107,6 +107,14 @@ class CssTest < Minitest::Test
     refute_includes html, "code-copy.js", "code-copy.js loads only on pages with a code block"
   end
 
+  # The UA hides [hidden] with display: none at element specificity; a bare `search { display: block }` would beat it and
+  # show the header search box (hidden until its script runs) to readers without JavaScript.
+  def test_search_element_block_rule_keeps_hidden
+    core, = self.class.build("all")
+    assert_match(/search:not\(\[hidden\]\)\s*\{\s*display:\s*block;?\s*\}/, core)
+    refute_match(/(?:^|[},\s])search\s*\{[^}]*display/, core)
+  end
+
   def test_split_sheets
     core, html, sheets = self.class.build("all")
     refute_includes core, ".mt-c-features"
