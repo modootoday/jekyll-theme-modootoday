@@ -6,7 +6,7 @@
 @include mt-layer(components) {
   :where(:root) { --mt-bleed-bg: #{mt(muted)}; }
   .mt-bleed {
-    --mt-bleed-pad: 3rem;
+    --mt-bleed-pad: 3rem; --mt-scroll-bg: var(--mt-bleed-bg); // the scroll cues' covers (tools/_mixins.scss) take the band
     padding-block: var(--mt-bleed-pad);
     border-image: conic-gradient(var(--mt-bleed-bg) 0 0) fill 0 / / 0 100vw;
   }

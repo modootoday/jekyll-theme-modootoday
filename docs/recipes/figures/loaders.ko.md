@@ -1,7 +1,7 @@
 ---
 lang: ko
 permalink: /ko/recipes/figures/loaders/
-source_rev: sha256:7132920e8f0b
+source_rev: sha256:db85e01fbfa0
 nav_order: 20
 title: 다이어그램과 수식 로더
 description: 내장 로더나 직접 만든 로더로 Mermaid 다이어그램과 KaTeX 수식을 브라우저에서 렌더링하는 방법과 각 방법이 CSP와 개인정보에 요구하는 것을 설명합니다.
@@ -94,7 +94,8 @@ document.querySelectorAll("code.language-mermaid").forEach((code) => {
   box.textContent = code.textContent;
   code.closest("div.highlighter-rouge, pre").replaceWith(box);
 });
-const dark = document.documentElement.dataset.theme === "dark" || (!document.documentElement.dataset.theme && matchMedia("(prefers-color-scheme: dark)").matches);
+const theme = document.documentElement.dataset.theme;
+const dark = theme === "dark" || (!theme && matchMedia("(prefers-color-scheme: dark)").matches);
 mermaid.initialize({ startOnLoad: false, theme: dark ? "dark" : "default", securityLevel: "strict" });
 mermaid.run();
 ```

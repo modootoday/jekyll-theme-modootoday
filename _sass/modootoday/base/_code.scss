@@ -4,8 +4,8 @@
   // a token longer than the line; a span plus its punctuation wider than the whole line may still break before the latter.
   // No box-decoration-break: clone: Chromium then runs each broken line's padding and border out of the column.
   :not(pre) > code { font-size: .875em; background: mt(accent); border: 1px solid mt(border); padding: 0 .25rem; border-radius: var(--mt-p-radius-sm); overflow-wrap: anywhere; }
-  pre { font-size: mt-size(sm); line-height: 1.5rem; background: mt(code-background); color: mt(code-foreground); border: 1px solid mt(border); border-radius: mt-hook(code-radius);
-    padding: 1rem; margin: 0 0 1.25rem; overflow-x: auto; tab-size: 2; }
+  pre { font-size: mt-size(sm); line-height: 1.5rem; color: mt(code-foreground); border: 1px solid mt(border); border-radius: mt-hook(code-radius);
+    padding: 1rem; margin: 0 0 1.25rem; overflow-x: auto; tab-size: 2; @include mt-scroll-shade(mt(code-background)); }
   pre code { font-size: inherit; }
   div.highlighter-rouge, figure.highlight { margin: 0 0 1.25rem; }
   div.highlighter-rouge pre, figure.highlight pre { margin: 0; }

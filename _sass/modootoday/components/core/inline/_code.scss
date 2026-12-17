@@ -6,7 +6,9 @@
     border-radius: mt-hook(code-radius) mt-hook(code-radius) 0 0; background: mt(code-background); color: mt(muted-foreground);
     font: #{mt-size(xs)}/#{mt-leading(xs)} mt(font-mono); }
   .mt-code-title + div.highlighter-rouge pre { border-start-start-radius: 0; border-start-end-radius: 0; }
-  // Rouge keeps each line's newline inside the span, so the lines must be blocks to stack.
+  // Rouge keeps each line's newline inside the span, so the lines must be blocks to stack; a grid's one track takes the
+  // widest line, so a tint reaches the scroll end of a long line instead of the box edge.
+  .language-diff pre code { display: grid; }
   .language-diff .gi, .language-diff .gd { display: block; }
   .language-diff .gi { background: color-mix(in srgb, #{mt(tip)} 16%, transparent); color: mt(foreground); }
   .language-diff .gd { background: color-mix(in srgb, #{mt(caution)} 16%, transparent); color: mt(foreground); }
