@@ -75,6 +75,22 @@ class DocsChecksTest < Minitest::Test
     assert_empty bad
   end
 
+  # The key tables of the configuration page, by their header row in each language; other tables on the page (a list of
+  # crawler policies, say) are not keys even when their first column is code.
+  KEY_HEADERS = ["| Key | Default | What it does |", "| 키 | 기본값 | 하는 일 |", "| キー | 既定値 | 役割 |"].freeze
+
+  def self.config_keys(text)
+    tables = text.lines.map(&:chomp).slice_when { |a, b| a.start_with?("|") != b.start_with?("|") }.select { |t| t[0].start_with?("|") }
+    tables.select { |t| KEY_HEADERS.include?(t[0].strip) }.flatten.filter_map { |l| l[/\A\| `([^`]+)` \|/, 1] }
+  end
+
+  def test_config_keys_come_from_the_key_tables_only
+    text = "#{KEY_HEADERS[0]}\n| --- | --- | --- |\n| `feed` | on | Links the feed. |\n\nText.\n\n" \
+           "| `ai:` policy | Disallows |\n| --- | --- |\n| `block-training` | Training crawlers. |\n"
+    assert_equal ["feed"], self.class.config_keys(text)
+    assert_equal ["zoom"], self.class.config_keys(text.sub(KEY_HEADERS[0], KEY_HEADERS[2]).sub("`feed`", "`zoom`"))
+  end
+
   # A configuration key added since the last release tag starts its description with the next minor in bold, in every
   # language, and the page's intro names it (the convention the configuration page states for readers).
   def test_new_configuration_keys_carry_the_next_release_marker
@@ -84,11 +100,10 @@ class DocsChecksTest < Minitest::Test
     skip "#{tag} has no configuration page" unless st.success?
     major, minor = tag.delete_prefix("v").split(".").map(&:to_i)
     mark = "**#{major}.#{minor + 1}**"
-    keys = ->(text) { text.scan(/^\| `([^`]+)` \|/).flatten }
     %w[md ko.md ja.md].each do |ext|
       text = File.read(File.join(ROOT, "docs/guides/configuration.#{ext}"))
       intro = text[/^.*#{Regexp.escape(mark)}.*$/].to_s
-      (keys.(text) - keys.(old)).each do |k|
+      (self.class.config_keys(text) - self.class.config_keys(old)).each do |k|
         row = /^\| `#{Regexp.escape(k)}` \|[^|]*\| #{Regexp.escape(mark)} /
         assert text.match?(row), "#{ext}: `#{k}` is new since #{tag}; start its description with #{mark}"
         assert_includes intro, "`#{k}`", "#{ext}: the intro lists `#{k}` under #{mark}"
