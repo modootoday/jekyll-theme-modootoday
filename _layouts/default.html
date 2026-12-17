@@ -42,7 +42,7 @@
 {%- comment -%}mt-body-sidebar: a layout with mt_sidebar (doc) on a site with a sidebar widens the shell. It sits on body, before
 the header, so the header has its width in the first frame even when the HTML streams in slowly.{%- endcomment %}
 </head>
-<body class="mt-body{% if layout.mt_sidebar and mt_sidebar %} mt-body-sidebar{% endif %}"{% unless site.modootoday.external_links.icon == false %} data-mt-nw-icon{% endunless %}>
+<body class="mt-body{% if layout.mt_sidebar and mt_sidebar %} mt-body-sidebar{% endif %}{% if mt_reading_progress == "true" and page.reading_progress != false %} mt-reading{% endif %}"{% unless site.modootoday.external_links.icon == false %} data-mt-nw-icon{% endunless %}>
 <a class="mt-skip" href="#{% if content contains 'id="mt-content"' %}mt-content{% else %}mt-main{% endif %}">{{ mt_t_skip }}</a>
 {%- if mt_showcase %}
 {% include modootoday/chrome/showcase.html %}

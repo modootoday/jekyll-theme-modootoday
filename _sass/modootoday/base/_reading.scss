@@ -1,0 +1,14 @@
+// Reading progress (modootoday.reading_progress, adr:modootoday/20261217050041): a bar on the top edge that fills as the
+// page scrolls, from a scroll-driven animation on body::before. No element, so assistive technology has nothing to read;
+// on screens only, and none where scroll timelines are missing or the reader asks for less motion.
+@if $mt-reading-progress {
+  @include mt-layer(base) {
+    @supports (animation-timeline: scroll()) {
+      @media screen and (prefers-reduced-motion: no-preference) {
+        @keyframes mt-reading { from { transform: scaleX(0); } }
+        .mt-reading::before { content: ""; position: fixed; inset-block-start: var(--mt-safe-top, 0); inset-inline: 0; z-index: 25; block-size: 3px; background: mt(primary); transform-origin: 0 50%; pointer-events: none; animation: mt-reading linear both; animation-timeline: scroll(root block); }
+        [dir="rtl"] .mt-reading::before { transform-origin: 100% 50%; }
+      }
+    }
+  }
+}

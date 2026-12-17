@@ -48,6 +48,10 @@ The Install button of a `c: install` section is a plain button that appears only
 - When the reader asks the system for more contrast, every site switches to a more-contrast scheme: stronger borders and secondary text, and a focus ring widened to 3px. `modootoday.color: {contrast: more}` turns it on for everyone (see [Brand tokens](../recipes/brand-tokens.md#three-color-inputs)).
 - Reduced motion also turns off the crossfade between pages of the site (the cross-document view transition); `modootoday.view_transitions: false` turns it off for everyone.
 
+## Reading progress
+
+With `modootoday.reading_progress: true`, a thin bar in the primary color runs along the top edge of the window and fills as the reader scrolls down the page. It is drawn by CSS alone (a scroll-driven animation), so it adds no element: screen readers do not announce it, and it never takes focus. It shows only on screens, in browsers with scroll-driven animations, and not at all when the reader asks for less motion. Front matter `reading_progress: false` turns it off on one page.
+
 ## Settings
 
 ```yaml

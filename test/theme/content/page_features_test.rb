@@ -1,6 +1,6 @@
 # frozen_string_literal: true
-# Page features of 1.13 built with the active bundle's Jekyll: synced tabs (adr:modootoday/20261217045130) and image zoom
-# (adr:modootoday/20261217045530).
+# Page features of 1.13 built with the active bundle's Jekyll: synced tabs (adr:modootoday/20261217045130), image zoom
+# (adr:modootoday/20261217045530) and reading progress (adr:modootoday/20261217050041).
 require "minitest/autorun"
 require "tmpdir"
 require "fileutils"
@@ -13,7 +13,7 @@ class PageFeaturesTest < Minitest::Test
          "## B\n\n### macOS\n\n```sh\nbrew y\n```\n\n### Linux\n\n```sh\napt y\n```\n"
   ZOOM = "# Zoom\n\n![A photo](/a.png)\n\n*The caption*\n\n![Alone](/b.webp)\n\n![A diagram](/c.svg)\n\nText with ![inline](/d.png) in it.\n"
   PAGES = { "tabs.md" => TABS, "zoom.md" => "---\nlayout: doc\ntitle: Zoom\n---\n#{ZOOM}",
-            "zoom-on.md" => "---\nlayout: doc\ntitle: On\nzoom: true\n---\n#{ZOOM}", "zoom-off.md" => "---\nlayout: doc\ntitle: Off\nzoom: false\n---\n#{ZOOM}" }.freeze
+            "zoom-on.md" => "---\nlayout: doc\ntitle: On\nzoom: true\n---\n#{ZOOM}", "zoom-off.md" => "---\nlayout: doc\ntitle: Off\nzoom: false\nreading_progress: false\n---\n#{ZOOM}" }.freeze
 
   # Builds the theme with config (YAML under modootoday:) and returns {"tabs" => html, ..., "css" => core sheet}.
   def self.build(config)
@@ -79,5 +79,23 @@ class PageFeaturesTest < Minitest::Test
     assert_match(/\.mt-zoom:not\(:popover-open\) ?\{ ?cursor: ?zoom-in/, css)
     refute_match(/@supports\s+selector/, css)
     assert_match(/@media \(prefers-reduced-motion: ?no-preference\) ?\{[^@]*transition: ?opacity[^@]*@starting-style/, css)
+  end
+
+  def body(html) = html[/<body [^>]*>/]
+
+  def test_reading_progress_is_off_by_default
+    b = self.class.build("")
+    refute_includes body(b["zoom"]), "mt-reading"
+    refute_includes b["css"], "mt-reading"
+  end
+
+  def test_reading_progress_bar_is_css_only_for_screens_with_motion
+    b = self.class.build("modootoday: {reading_progress: true}\n")
+    assert_includes body(b["zoom"]), " mt-reading\""
+    refute_includes body(b["zoom-off"]), "mt-reading", "front matter reading_progress: false"
+    css = b["css"]
+    assert_match(/@supports \(animation-timeline: ?scroll\(\)\) ?\{ ?@media screen and \(prefers-reduced-motion: ?no-preference\)/, css)
+    assert_match(/\.mt-reading::before ?\{[^}]*content: ?""[^}]*position: ?fixed[^}]*animation-timeline: ?scroll\(root block\)/, css)
+    assert_match(/\[dir="?rtl"?\] \.mt-reading::before ?\{ ?transform-origin: ?100% 50%/, css)
   end
 end
