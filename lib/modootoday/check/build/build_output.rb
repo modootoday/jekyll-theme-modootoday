@@ -8,7 +8,9 @@ module Modootoday
     module BuildOutput
       MARKS = /\[!(NOTE|TIP|IMPORTANT|WARNING|CAUTION)\]/i
       # A row line then a delimiter row inside one paragraph: Markdown met the table without a blank line before it.
-      PIPE_TABLE = /^[ \t]*\|[^\n]*\|[ \t]*\n[ \t]*\|?[ \t]*:?-+:?[ \t]*\|/
+      # kramdown's typographic symbols print --- and -- in the delimiter row as em and en dashes (or their entities).
+      DASH = "(?:-|\u2014|\u2013|&[mn]dash;|&#821[12];)"
+      PIPE_TABLE = /^[ \t]*\|[^\n]*\|[ \t]*\n[ \t]*\|?[ \t]*:?#{DASH}+:?[ \t]*\|/
 
       module_function
 
