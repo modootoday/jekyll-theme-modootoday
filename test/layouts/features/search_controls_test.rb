@@ -1,6 +1,6 @@
 # frozen_string_literal: true
 # Search controls on the docs starter: the robots meta from front matter robots: (snippet controls) and the robots layout
-# (robots.txt with AI crawler presets), and last_modified_at in the page node and the visible date.
+# (robots.txt with AI crawler presets), the IndexNow key file, and last_modified_at in the page node and the visible date.
 require "minitest/autorun"
 require "time"
 require_relative "../../support/layout_site"
@@ -21,6 +21,7 @@ class SearchControlsTest < Minitest::Test
     "robots.txt" => ["layout: robots\nai: block-training\ndisallow: [/drafts/]\nsitemaps: [/sitemap.xml, https://example.org/blog/sitemap.xml]\n", "# Contact: see /about/\n"],
     "t/all.txt" => ["layout: robots\nai: block-all-ai\nsitemaps: false\n", ""],
     "t/open.txt" => ["layout: robots\n", ""],
+    "3f9c2a7e5b1d4c8a.txt" => ["layout: indexnow\n", ""],
   }.freeze
 
   def self.cache = @cache ||= {}
@@ -121,6 +122,35 @@ class SearchControlsTest < Minitest::Test
       ctx = RCtx.new(d, { "plugins" => ["jekyll-sitemap"], "url" => "https://e.org" }, [], [], [])
       Modootoday::Check::RobotsMeta.call(ctx)
       assert_empty ctx.warns
+    end
+  end
+
+  def test_indexnow_key_file_holds_its_name
+    assert_equal "3f9c2a7e5b1d4c8a", txt("3f9c2a7e5b1d4c8a.txt")
+  end
+
+  def test_the_checker_reads_indexnow_key_files
+    Dir.mktmpdir do |d|
+      FileUtils.mkdir_p("#{d}/keys")
+      File.write("#{d}/short.txt", "---\nlayout: indexnow\n---\n")
+      File.write("#{d}/keys/0123456789abcdef.txt", "---\nlayout: indexnow\n---\nkey\n")
+      File.write("#{d}/notes.txt", "plain text\n")
+      File.write("#{d}/list.txt", "---\n- a\n- b\n---\n")
+      File.write("#{d}/scalar.txt", "---\njust text\n---\n")
+      ctx = RCtx.new(d, { "baseurl" => "/repo" }, [], [], [])
+      Modootoday::Check::IndexNow.call(ctx)
+      assert_equal 2, ctx.errs.size, ctx.errs.join("\n")
+      assert_match(/short\.txt: an IndexNow key is 8 to 128 characters/, ctx.errs.join)
+      assert_match(%r{keys/0123456789abcdef\.txt: a key file has no body}, ctx.errs.join)
+      w = ctx.warns.join("\n")
+      assert_match(%r{keys/0123456789abcdef\.txt: engines look for the key file at the root}, w)
+      assert_match(%r{under baseurl /repo, not at the host root}, w)
+      assert_match(/more than one IndexNow key file/, w)
+      File.write("#{d}/abcdef-0123456789.txt", "---\nlayout: indexnow\n---\n")
+      FileUtils.rm_rf(["#{d}/short.txt", "#{d}/keys"])
+      ctx = RCtx.new(d, {}, [], [], [])
+      Modootoday::Check::IndexNow.call(ctx)
+      assert_empty ctx.errs + ctx.warns
     end
   end
 

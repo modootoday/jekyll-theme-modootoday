@@ -11,6 +11,7 @@ require_relative "layouts/blog"
 require_relative "layouts/profile"
 require_relative "layouts/software"
 require_relative "layouts/answer"
+require_relative "layouts/indexnow"
 
 module Modootoday
   module Check

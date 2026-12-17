@@ -62,6 +62,7 @@ Every layout the theme ships, by the page that documents its front matter. The n
 | [Documents](../layouts/documents/index.md) | `legal`, `resume` |
 | [AI agents](../guides/agents.md) | `twin`, `llms`, `llms-full` |
 | [Configuration: robots.txt](../guides/configuration.md#robotstxt-and-ai-crawlers) | `robots` |
+| [Configuration: IndexNow](../guides/configuration.md#indexnow) | `indexnow` |
 | Internal | `detail`, the base the detail pages extend; use one of them instead |
 
 ## Markdown rules
