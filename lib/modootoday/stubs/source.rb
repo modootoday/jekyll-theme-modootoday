@@ -17,7 +17,7 @@ module Modootoday
         @root = root.chomp("/")
         file = "#{@root}/_config.yml"
         raise ConfigError, "#{file}: not found" unless File.file?(file)
-        @config = YAML.safe_load(File.read(file), permitted_classes: [Date, Time]) || {}
+        @config = YAML.safe_load(File.read(file, encoding: "UTF-8"), permitted_classes: [Date, Time]) || {}
         raise ConfigError, "#{file}: not a map" unless @config.is_a?(Hash)
       rescue Psych::Exception => e
         raise ConfigError, "#{file}: #{e.message}"
@@ -30,7 +30,7 @@ module Modootoday
       # A page without front matter gets no stub: Jekyll copies it as is (its own twin in twins: source mode).
       def pages
         @pages ||= files("**/*.md").filter_map do |r|
-          text = File.read(path(r))
+          text = File.read(path(r), encoding: "UTF-8")
           Page.new(r, front_matter(r, text)) if Markdown.front_matter?(text)
         end
       end
@@ -44,7 +44,7 @@ module Modootoday
 
       # The front matter of a file in SRC, or nil when it has none.
       def front_matter_of(rel)
-        text = File.read(path(rel))
+        text = File.read(path(rel), encoding: "UTF-8")
         front_matter(rel, text) if Markdown.front_matter?(text)
       end
 

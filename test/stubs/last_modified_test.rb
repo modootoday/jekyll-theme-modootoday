@@ -162,17 +162,88 @@ class LastModifiedTest < StubsCase
     assert_equal 0, stubs("--last-modified", "--check")[2]
   end
 
-  # The dates come from one log of the source; names git would quote and a sub-folder source read the same way.
+  def stamper(dir = @src) = Modootoday::Stubs::LastModified.new(Modootoday::Stubs::Source.new(dir))
+
+  # The one log reads names git quotes or ends with a tab, and a source below the repository, without the per-file log.
   def test_one_log_reads_unusual_names_and_a_source_below_the_repository
-    file "가이드 a.md", "---\ntitle: G\n---\nG\n"
+    names = ["가이드 a.md", "sp ace.md", "tab\"q.md", "t\tb.md", "back\\slash.md"]
+    names.each { |n| file n, "---\ntitle: G\n---\nG\n" }
     file "site/_config.yml", "title: S\n"
     file "site/p.md", "---\ntitle: P\n---\nP\n"
     commit "2026-02-01T00:00:00+00:00"
+    names.each { |n| assert_equal "2026-02-01T00:00:00+00:00", stamper.send(:dates)[n], n }
+    assert_equal "2026-02-01T00:00:00+00:00", stamper(File.join(@src, "site")).send(:dates)["p.md"]
     stubs("--last-modified", "--write")
-    assert_includes read("가이드 a.md"), "last_modified_at: 2026-02-01T00:00:00+00:00\n"
+    assert_includes read("tab\"q.md"), "last_modified_at: 2026-02-01T00:00:00+00:00\n"
     o, e, st = Open3.capture3(CLEAN_ENV, RbConfig.ruby, STUBS, File.join(@src, "site"), "--last-modified", "--write")
     assert st.success?, o + e
     assert_includes read("site/p.md"), "last_modified_at: 2026-02-01T00:00:00+00:00\n"
+  end
+
+  # Where git log --follow credits history at another path, the one log leaves the file to it, so both agree.
+  def assert_follows(dir, rel, date)
+    lm = stamper(dir)
+    assert_equal :follow, lm.send(:dates)[rel], "#{rel} is left to --follow"
+    assert_equal date, lm.send(:changed, rel), rel
+    assert_equal lm.send(:follow, rel), lm.send(:changed, rel), rel
+  end
+
+  def test_a_move_in_from_outside_the_source_keeps_its_history
+    file "out/m.md", "---\ntitle: M\n---\nM\n"
+    file "site/_config.yml", "title: S\n"
+    commit "2026-02-01T00:00:00+00:00"
+    git("mv", "out/m.md", "site/m.md")
+    commit "2026-03-01T00:00:00+00:00"
+    assert_follows(File.join(@src, "site"), "m.md", "2026-02-01T00:00:00+00:00")
+  end
+
+  def test_a_rename_onto_a_reused_path_does_not_take_that_paths_history
+    file "p.md", "---\ntitle: P\n---\nP one\nP two\n"
+    file "q.md", "---\ntitle: Q\n---\nQ\n"
+    commit "2026-02-01T00:00:00+00:00"
+    file "q.md", "---\ntitle: Q\n---\nQ, edited\n"
+    commit "2026-02-02T00:00:00+00:00"
+    git("rm", "-q", "q.md")
+    commit "2026-02-03T00:00:00+00:00"
+    git("mv", "p.md", "q.md")
+    commit "2026-02-04T00:00:00+00:00"
+    assert_follows(@src, "q.md", "2026-02-01T00:00:00+00:00")
+  end
+
+  def test_a_rename_with_a_copy_takes_the_originals_date
+    file "r.md", "---\ntitle: R\n---\nline one\nline two\nline three\n"
+    commit "2026-02-01T00:00:00+00:00"
+    git("mv", "r.md", "s.md")
+    file "t.md", read("s.md")
+    commit "2026-03-01T00:00:00+00:00"
+    assert_follows(@src, "s.md", "2026-02-01T00:00:00+00:00")
+    assert_equal stamper.send(:follow, "t.md"), stamper.send(:changed, "t.md")
+  end
+
+  # -s ours drops the side branch's edit; --follow still names it, and so does the one log (it has no pathspec to prune it).
+  def test_a_merge_that_drops_a_side_edit_agrees_with_follow
+    git("checkout", "-q", "-b", "side")
+    file "a.md", read("a.md").sub("# A", "# A on the side")
+    commit "2026-02-10T00:00:00+00:00"
+    git("checkout", "-q", "-")
+    file "x.md", "---\n---\nX\n"
+    commit "2026-02-05T00:00:00+00:00"
+    git("merge", "-q", "-s", "ours", "-m", "m", "side", date: "2026-02-11T00:00:00+00:00")
+    lm = stamper
+    assert_equal lm.send(:follow, "a.md"), lm.send(:changed, "a.md")
+    assert_kind_of String, lm.send(:dates)["a.md"], "no per-file log needed"
+  end
+
+  # With LANG=C Ruby reads text as US-ASCII; git output and pages are read as UTF-8 all the same.
+  def test_a_us_ascii_locale_reads_utf8_names_and_pages
+    file "한글.md", "---\ntitle: 한글\n---\n본문\n"
+    commit "2026-02-01T00:00:00+00:00"
+    env = CLEAN_ENV.merge("LANG" => "C", "LC_ALL" => "C")
+    o, e, st = Open3.capture3(env, RbConfig.ruby, "-EUS-ASCII", STUBS, @src, "--last-modified", "--write")
+    assert st.success?, o + e
+    assert_includes read("한글.md"), "last_modified_at: 2026-02-01T00:00:00+00:00\n"
+    o, e, st = Open3.capture3(env, RbConfig.ruby, "-EUS-ASCII", STUBS, @src, "--last-modified", "--check")
+    assert st.success?, o + e
   end
 
   # git 2.4x prints a UTC author date as Z, older git as +00:00; the stamp is the same either way and keeps an offset.

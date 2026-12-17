@@ -25,7 +25,7 @@ module Modootoday
         files.each_with_object({}) do |rel, out|
           next unless File.file?(@s.path(rel)) # a record page planned in this run is not written yet
 
-          raw = File.read(@s.path(rel))
+          raw = File.read(@s.path(rel), encoding: "UTF-8")
           fm = front_matter(rel, raw)
           next if fm.nil? || fm["last_modified_at"] == false || fm.key?("record") || Pwa.ours?(raw)
 
@@ -81,27 +81,52 @@ module Modootoday
         raise ConfigError, "#{@s.root}: a shallow clone has no history; fetch it all (actions/checkout fetch-depth: 0)" if out.strip == "true"
       end
 
-      # The date from one log of the whole source; a file it leaves open (only renamed there, untracked) gets its own
-      # log that follows renames, so the bulk read changes the speed, not the answer.
-      def changed(rel) = dates.fetch(rel) { follow(rel) }
+      # The date from one log of the whole repository, with renames and copies found as --follow finds them. A file
+      # that log cannot settle (the destination of a rename or copy without a content edit, whose older history sits
+      # at another path, or a file it never names) gets its own log that follows renames.
+      def changed(rel)
+        d = dates[rel]
+        d.is_a?(String) ? d : follow(rel)
+      end
 
-      # { path => author date of its newest commit with a content edit other than the stamp }, newest commits first.
+      # { path below SRC => author date of its newest commit with a content edit other than the stamp, or :follow },
+      # newest commits first. No pathspec: one would prune merged side branches, which --follow keeps.
       def dates
         @dates ||= begin
-          out, ok = git("-c", "core.quotePath=false", "log", "--no-color", "--relative", "--format=%x00%aI", "-p", "--unified=0", "-M", "--", ".")
-          ok ? out.split("\x00").drop(1).each_with_object({}) { |chunk, found| scan(chunk, found) } : {}
+          prefix, ok = git("rev-parse", "--show-prefix")
+          out, ok2 = git("-c", "core.quotePath=false", "log", "--no-color", "--format=%x00%aI", "-p", "--unified=0", "-M", "-C") if ok
+          ok && ok2 ? out.split("\x00").drop(1).each_with_object({}) { |chunk, found| scan(chunk, found, prefix.strip) } : {}
         end
       end
 
-      def scan(chunk, found)
+      def scan(chunk, found, prefix)
         date, *lines = chunk.lines
         lines.slice_before { |l| l.start_with?("diff --git ") }.each do |part|
           head = part.take_while { |l| !l.start_with?("@@") }
-          path = head.reverse.find { |l| l.start_with?("+++ b/") }&.chomp&.delete_prefix("+++ b/")
-          next if path.nil? || found.key?(path) || !edit?(part[head.size..])
+          moved = head.find { |l| l.start_with?("rename to ", "copy to ") }
+          path = moved ? self.class.unquote(moved.chomp.sub(/\A(?:rename|copy) to /, "")) : self.class.target(head)
+          next if path.nil? || !path.start_with?(prefix) || found.key?(rel = path.delete_prefix(prefix))
 
-          found[path] = self.class.iso(date.strip)
+          if edit?(part[head.size..]) then found[rel] = self.class.iso(date.strip)
+          elsif moved then found[rel] = :follow
+          end
         end
+      end
+
+      # The new path of a file header "+++ b/<path>": git ends a name with a space by a tab and C-quotes unusual names.
+      def self.target(head)
+        line = head.reverse.find { |l| l.start_with?("+++ ") } or return
+        name = unquote(line.chomp.delete_prefix("+++ ").delete_suffix("\t"))
+        name.start_with?("b/") ? name.delete_prefix("b/") : nil
+      end
+
+      ESCAPES = { "a" => "\a", "b" => "\b", "t" => "\t", "n" => "\n", "v" => "\v", "f" => "\f", "r" => "\r" }.freeze
+
+      # git's C-quoted name ("...", with \", \\, \t and octal bytes) as UTF-8 text; an unquoted name is returned as is.
+      def self.unquote(name)
+        return name unless name.start_with?('"') && name.end_with?('"') && name.size > 1
+
+        name[1...-1].b.gsub(/\\([0-7]{3}|.)/n) { (c = ::Regexp.last_match(1)).size == 3 ? c.to_i(8).chr : ESCAPES.fetch(c, c) }.force_encoding(Encoding::UTF_8)
       end
 
       # Each commit's diff, newest first, following renames; the first one that touches a line other than the stamp
@@ -121,7 +146,7 @@ module Modootoday
 
       def git(*args)
         out, st = Open3.capture2("git", *args, chdir: @s.root, err: File::NULL)
-        [out, st.success?]
+        [out.force_encoding(Encoding::UTF_8), st.success?]
       rescue SystemCallError
         ["", false]
       end
