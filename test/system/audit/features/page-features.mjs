@@ -1,5 +1,6 @@
 // Page features of 1.13 in Chromium, on a build of test/fixtures/sites/page-features: the reading bar (empty on a page
-// that cannot scroll, above the showcase, kept for reduced motion), content-visibility against :target and image zoom (names, decorative images). Prints one line per problem; exit 1 on any, 2 without
+// that cannot scroll, above the showcase, kept for reduced motion), content-visibility against :target, and image zoom
+// (names, decorative images, no dead Tab stop without popovers). Prints one line per problem; exit 1 on any, 2 without
 // a browser. Run: node test/system/audit/features/page-features.mjs SITE
 import { serveSites } from "../../site/server.mjs";
 
@@ -78,6 +79,19 @@ await page.click(".mt-zoom");
 expect(await page.evaluate(() => document.querySelector(".mt-zoom-pop").matches(":popover-open")), "the zoom button does not open its popover");
 await page.keyboard.press("Escape");
 expect(await page.evaluate(() => document.activeElement.className == "mt-zoom"), "Esc does not return focus to the zoom button");
+// A browser without popovers drops every rule that names :popover-open; rename it to see that sheet.
+await page.evaluate(async () => {
+  const link = document.querySelector('link[href*="media/zoom.css"]');
+  const css = (await (await fetch(link.href)).text()).replaceAll(":popover-open", ":xx-popover-open");
+  link.replaceWith(Object.assign(document.createElement("style"), { textContent: css }));
+});
+const old = await page.evaluate(() => {
+  const b = document.querySelector(".mt-zoom");
+  return { button: getComputedStyle(b).visibility, img: getComputedStyle(b.querySelector("img")).visibility };
+});
+expect(old.button == "hidden" && old.img == "visible", `without popovers the button is ${old.button} and its image ${old.img}`);
+expect((await tabTo()) != "mt-zoom", "without popovers the zoom button is still a Tab stop");
+
 await browser.close();
 server.close();
 problems.forEach((p) => console.log(`page-features: ${p}`));
