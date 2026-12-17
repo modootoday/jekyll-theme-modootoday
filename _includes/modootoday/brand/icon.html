@@ -1,9 +1,10 @@
 {%- comment -%}md-components v1 — inline SVG icon (Liquid only, no requests, CSP-safe; github-pages and Jekyll 4).
   {% include modootoday/brand/icon.html name="search" %}            decorative: aria-hidden="true"
   {% include modootoday/brand/icon.html name="rss" label="Feed" %}  labelled: role="img" + aria-label
-  size (default 18) sets width/height; colour is currentColor (stroke icons; "brand" is filled).
+  size (default 18) sets width/height; colour is currentColor (stroke icons; "brand" and "brand-mark" are filled).
+  "brand-mark" is the brand hexagon without the lettering, for sizes where the letters cannot be read.
   Names: globe sun moon search menu copy check external prev next chevron-right chevron-down
-         note tip important warning caution info danger edit link rss tag folder brand
+         note tip important warning caution info danger edit link rss tag folder brand brand-mark
   prev, next, chevron-right and external mirror in right-to-left pages (class mt-icon-flip).
   Shadow this file to change or add icons.
 {%- endcomment -%}
@@ -32,6 +33,7 @@
 {%- when "rss" -%}<path d="M5 11a8 8 0 0 1 8 8M5 5a14 14 0 0 1 14 14"/><circle cx="6" cy="18" r="1"/>
 {%- when "tag" -%}<path d="M3 12V4a1 1 0 0 1 1-1h8l9 9-9 9Z"/><circle cx="7.5" cy="7.5" r="1.5"/>
 {%- when "folder" -%}<path d="M3 6a1 1 0 0 1 1-1h5l2 2h9a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1Z"/>
+{%- when "brand-mark" -%}<path fill-rule="evenodd" d="M256 76 412 166v180l-156 90-156-90V166Zm0 30-130 75v150l130 75 130-75V181Z"/><path d="M256 166 334 211v90l-78 45-78-45v-90Z"/>{%- assign _ivb = "48 48 416 416" -%}{%- assign _ifill = true -%}
 {%- when "brand" -%}<path fill-rule="evenodd" d="M256 76 412 166v180l-156 90-156-90V166Zm0 30-130 75v150l130 75 130-75V181Z"/><path fill-rule="evenodd" d="M142 247v-62h12l10 28 10-28h12v62h-11v-34l-8 24h-6l-8-24v34Zm69-63c-14 0-21 10-21 32s7 32 21 32 21-10 21-32-7-32-21-32Zm0 11c7 0 10 6 10 21s-3 21-10 21-10-6-10-21 3-21 10-21Zm26-10h18c17 0 25 10 25 31s-8 31-25 31h-18Zm11 11v40h7c9 0 14-6 14-20s-5-20-14-20Zm58-12c-14 0-21 10-21 32s7 32 21 32 21-10 21-32-7-32-21-32Zm0 11c7 0 10 6 10 21s-3 21-10 21-10-6-10-21 3-21 10-21Zm47-11c-14 0-21 10-21 32s7 32 21 32 21-10 21-32-7-32-21-32Zm0 11c7 0 10 6 10 21s-3 21-10 21-10-6-10-21 3-21 10-21ZM141 267h43v11h-16v51h-11v-51h-16Zm65-1c-14 0-21 10-21 32s7 32 21 32 21-10 21-32-7-32-21-32Zm0 11c7 0 10 6 10 21s-3 21-10 21-10-6-10-21 3-21 10-21Zm26-10h18c17 0 25 10 25 31s-8 31-25 31h-18Zm11 11v40h7c9 0 14-6 14-20s-5-20-14-20Zm52-11h13l18 62h-12l-4-15h-18l-4 15h-12Zm6 13-7 24h14Zm19-13h13l12 24 12-24h13l-19 37v25h-12v-25Z"/>{%- assign _ivb = "48 48 416 416" -%}{%- assign _ifill = true -%}
 {%- endcase -%}
 {%- endcapture -%}
