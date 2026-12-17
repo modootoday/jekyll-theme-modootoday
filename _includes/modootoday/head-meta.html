@@ -3,7 +3,8 @@ SEO and theme-init head tags (needs modootoday/config.html first). Liquid only, 
   site.modootoday.seo        false drops canonical, hreflang and Open Graph (use jekyll-seo-tag instead)
   site.modootoday.hreflang   true keeps the hreflang alternates when seo is false (default: follows seo)
   site.modootoday.languages  list of language codes for hreflang, e.g. [en, ko]; site.lang is unprefixed, others live under /<lang>/
-                             (a page with front matter ref: links the pages sharing that ref instead, whatever their paths)
+                             (a page with front matter ref: links the pages sharing that ref instead, whatever their paths;
+                             posts pair by ref:, translation_key: or a -<lang> slug suffix: modootoday/seo/hreflang.html)
   site.modootoday.feed       true adds the Atom link to /feed.xml, or /<lang>/feed.xml when that page exists (jekyll-feed or layout: feed);
                              front matter feed: adds the page's own feed (modootoday/meta/feeds.html)
   site.modootoday.csp        strict loads the pre-paint script (theme, showcase dismissal) from a file instead of inline
@@ -37,27 +38,7 @@ SEO and theme-init head tags (needs modootoday/config.html first). Liquid only, 
 {%- endif -%}
 {%- endunless -%}
 {%- assign _mt_hreflang = site.modootoday.hreflang -%}{%- if _mt_hreflang == nil -%}{%- if site.modootoday.seo == false -%}{%- assign _mt_hreflang = false -%}{%- else -%}{%- assign _mt_hreflang = true -%}{%- endif -%}{%- endif -%}{%- if layout.mt_status_page -%}{%- assign _mt_hreflang = false -%}{%- endif -%}
-{%- if _mt_hreflang -%}
-{%- assign _mt_langs = site.modootoday.languages -%}
-{%- if _mt_langs and site.url and site.url != "" -%}
-{%- assign _mt_def = site.lang | default: "en" -%}
-{%- assign _mt_plang = page.lang | default: _mt_def -%}
-{%- assign _mt_base = page.url -%}
-{%- if _mt_plang != _mt_def -%}{%- assign _mt_pre = "/" | append: _mt_plang -%}{%- assign _mt_base = page.url | remove_first: _mt_pre -%}{%- endif -%}
-{%- include modootoday/lookup/urls.html -%}
-{%- for _l in _mt_langs -%}
-{%- if page.ref -%}{%- include modootoday/ref-url.html ref=page.ref lang=_l exact=true -%}{%- assign _mt_alt = mt_ref_url | default: "/-none-/" -%}
-{%- elsif _l == _mt_def -%}{%- assign _mt_alt = _mt_base -%}{%- else -%}{%- assign _mt_alt = "/" | append: _l | append: _mt_base -%}{%- endif -%}
-{%- assign _mt_key = "|" | append: _mt_alt | append: "|" -%}
-{%- if mt_page_urls contains _mt_key %}
-<link rel="alternate" hreflang="{{ _l }}" href="{{ _mt_alt | absolute_url }}">
-{%- if _l == _mt_def %}
-<link rel="alternate" hreflang="x-default" href="{{ _mt_alt | absolute_url }}">
-{%- endif -%}
-{%- endif -%}
-{%- endfor -%}
-{%- endif %}
-{%- endif -%}
+{%- assign mt_hreflangs = "" | split: "" -%}{%- if _mt_hreflang -%}{%- include modootoday/seo/hreflang.html -%}{%- endif %}
 {%- unless site.modootoday.seo == false -%}
 {%- assign _mt_art = false -%}{%- if page.layout == "post" or page.layout == "news-article" -%}{%- assign _mt_art = true -%}{%- endif %}
 <meta property="og:type" content="{% if _mt_art %}article{% else %}website{% endif %}">
@@ -81,7 +62,7 @@ SEO and theme-init head tags (needs modootoday/config.html first). Liquid only, 
 {%- if site.url and site.url != "" %}
 <meta property="og:url" content="{{ _mt_url }}">
 {%- endif -%}
-<meta property="og:locale" content="{{ page.lang | default: site.lang | default: 'en' | replace: '-', '_' }}">
+{%- assign _mt_ogl = page.lang | default: site.lang | default: "en" -%}{%- include modootoday/seo/og-locale.html lang=_mt_ogl -%}
 {%- include modootoday/meta/og-image.html -%}
 {%- if mt_og_img != "" %}
 <meta property="og:image" content="{{ mt_og_img | absolute_url }}">
