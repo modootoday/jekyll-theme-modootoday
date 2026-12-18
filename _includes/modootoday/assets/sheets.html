@@ -1,12 +1,13 @@
 {%- comment -%}Links the rows of kind include.kind of assets/registry.html (needs config.html and mt_page_c): component sheets right after core,
   context sheets after the blog sheet and layout bundles. A row whose trigger is in the rendered body adds its name to mt_page_c; a sheet
-  is linked when mt_page_c or the layout chain's mt_sheets names it. Parts the base layout draws after the head are named here.{%- endcomment -%}
+  is linked when mt_page_c or the layout chain's mt_sheets names it. Parts the base layout draws after the head are named here, and the translation note default.html placed.{%- endcomment -%}
 {%- if include.kind == "component" -%}
 {%- if site.modootoday.loading -%}{%- assign mt_page_c = mt_page_c | append: "loading|" -%}{%- endif -%}
 {%- if page.diagrams -%}{%- assign mt_page_c = mt_page_c | append: "figure|" -%}
 {%- elsif site.modootoday.math.mode == "static" and site.modootoday.math.enabled != false and page.math != false -%}{%- if content contains "language-math" or content contains "\[" -%}{%- assign mt_page_c = mt_page_c | append: "figure|" -%}{%- endif -%}{%- endif -%}
 {%- if mt_components contains "banner" -%}{%- include modootoday/chrome/banner-text.html -%}{%- if mt_bn_on or site.modootoday.back_to_top -%}{%- assign mt_page_c = mt_page_c | append: "banner|" -%}{%- endif -%}{%- endif -%}
 {%- if mt_showcase -%}{%- assign mt_page_c = mt_page_c | append: "showcase|" -%}{%- endif -%}
+{%- if mt_tn_html contains 'data-part="translation"' -%}{%- assign mt_page_c = mt_page_c | append: "inline|" -%}{%- endif -%}
 {%- assign _mta_fk = "footer-" | append: _lang -%}{%- assign _mta_fd = site.data.nav[_mta_fk] | default: site.data.nav.footer -%}
 {%- unless layout.mt_chrome == false or page.chrome == false -%}
 {%- if _mta_fd.columns and mt_components contains "footer" -%}{%- assign mt_page_c = mt_page_c | append: "footer|" -%}{%- endif -%}

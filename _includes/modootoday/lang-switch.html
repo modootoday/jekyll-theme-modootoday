@@ -4,7 +4,7 @@
   Each language links to this page's translation when it exists, else to that language's home page.
   Opt in with modootoday.language_switcher: header | footer, or include it in your own footer-custom.html.
   Label text: language (the language's own name) and languages.label (modootoday/i18n.html: site _data/i18n, theme catalog, English).
-  include.style: "menu" renders a globe button with the current language code (EN) and a <details> dropdown; otherwise a list.
+  include.style: "menu" renders a globe button with the current language code (EN; ZH-CN and ZH-TW when both are listed) and a <details> dropdown; otherwise a list.
   Renders nothing with fewer than two languages. A lang: all page (every language) ignores its ref: and marks no current language.
 {%- endcomment -%}
 {%- if site.modootoday.languages.size > 1 -%}
@@ -27,7 +27,10 @@
 {%- endfor -%}
 {%- endcapture -%}
 {%- if include.style == "menu" -%}
-{%- assign _ls_code = _ls_cur | split: "-" | first | upcase -%}
+{%- comment -%}The base code (EN), or the full tag (ZH-TW) when another configured language shares that base.{%- endcomment -%}
+{%- assign _ls_b = _ls_cur | split: "-" | first | downcase -%}{%- assign _ls_n = 0 -%}
+{%- for _l in site.modootoday.languages -%}{%- assign _ls_lb = _l | split: "-" | first | downcase -%}{%- if _ls_lb == _ls_b -%}{%- assign _ls_n = _ls_n | plus: 1 -%}{%- endif -%}{%- endfor -%}
+{%- if _ls_n > 1 -%}{%- assign _ls_code = _ls_cur | upcase -%}{%- else -%}{%- assign _ls_code = _ls_b | upcase -%}{%- endif -%}
 <details class="mt-lang mt-menu"><summary aria-label="{{ _ls_code }}, {{ _ls_label }}: {{ _ls_curname }}" title="{{ _ls_label }}">{% include modootoday/brand/icon.html name="globe" %}<span class="mt-lang-code" aria-hidden="true">{{ _ls_code }}</span></summary><ul>{{ _ls_items }}</ul></details>
 {%- else -%}
 <nav class="mt-lang" aria-label="{{ _ls_label }}"><ul>{{ _ls_items }}</ul></nav>

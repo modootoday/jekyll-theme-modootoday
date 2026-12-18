@@ -48,6 +48,7 @@ class AccessibilityLayoutTest < Minitest::Test
     assert_includes h, "<p>Response time: 5 business days</p>"
     assert_includes h, '<h2 id="mt-a11y-complaints">Formal complaints</h2>'
     assert_match(/Statement date: <time datetime="2026-12-01">/, h)
+    assert_equal 1, h.scan("Last updated").size, "printed once, in the page meta (NF-11)"
     order = ["mt-a11y-facts", "We test every release.", "mt-a11y-limitations", "mt-a11y-feedback", "mt-a11y-complaints"].map { |s| h.index(s) }
     assert_equal order.sort, order
     assert_includes h, "/assets/css/modootoday-pages.css"

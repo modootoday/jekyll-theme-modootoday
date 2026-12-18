@@ -20,6 +20,9 @@
   [lang|="ko"] { word-break: keep-all; overflow-wrap: break-word; }
   :lang(ja) { line-break: strict; }
   @supports (word-break: auto-phrase) { :lang(ja) { word-break: auto-phrase; } }
+  // auto-phrase keeps a phrase whole, but a katakana compound wider than a phone line still breaks inside; a smaller
+  // Japanese h1 there fits about eleven characters a line. Browsers without auto-phrase only get the smaller size.
+  @media (max-width: 39.99rem) { h1:lang(ja) { font-size: clamp(1.5rem, 7.5vw, #{mt-size(3xl)}); } }
   :is(p, li):lang(zh) { text-wrap: pretty; } // no one- or two-character last line in Chinese
   hr { border: 0; border-top: 1px solid mt(border); margin: 3rem 0; }
   strong { font-weight: 600; }

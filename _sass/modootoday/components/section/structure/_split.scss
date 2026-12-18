@@ -1,4 +1,4 @@
-// Split: c: split; text (.mt-section-body) and the visual: include (.mt-section-visual) side by side once the section is 40rem wide,
+// Split: c: split; text (.mt-section-body) and the visual: include (.mt-section-visual) side by side once the section is 56rem wide,
 // stacked below. hero: {c: split} uses the same wrappers; its lead keeps the core hero lead style. Grid columns follow the writing direction, so start/end flip in RTL. DOM order stays text first.
 // The two-column rules; a split hero's title has half the width, so it scales with the section, up to the
 // hero-title-size hook (its default, or the site's value).
@@ -16,12 +16,12 @@
   .mt-hero .mt-section-body > .mt-hero-lead { font-size: 1.2rem; line-height: 1.6; color: mt(muted-foreground); max-width: 40rem; }
   .mt-section-visual img, .mt-section-visual svg { display: block; max-width: 100%; height: auto; }
   .mt-split-code > * { margin: 0; }
-  // Two columns once the section itself is 40rem wide, not the viewport, so a split beside a sidebar and a TOC stays
-  // stacked; both columns start at the top, so a short visual does not float mid-way down a long text.
+  // Two columns once the section itself is 56rem wide, not the viewport: a 45rem text column (beside a sidebar, or a
+  // TOC) stays stacked, where half of it clipped code and wrapped buttons. Both columns start at the top.
   .mt-c-split { container-type: inline-size; }
   // On the container itself, so outside the query (a container never matches its own @container rule).
   .mt-split-5-7 { --mt-split-body: 5fr; --mt-split-visual: 7fr; }
-  @container (min-width: 40rem) { @include mt-split-columns; }
+  @container (min-width: 56rem) { @include mt-split-columns; }
   // Browsers without size containers split by the viewport, as before 1.13.
   @supports not (container-type: inline-size) { @media (min-width: 48rem) { @include mt-split-columns; } }
 }

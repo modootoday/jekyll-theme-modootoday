@@ -9,14 +9,14 @@ mt_main: mt-legal
   self and/or external, technologies, report (URL), limitations ({content, reason, alternative, plan} or text), contact: {email,
   phone, url, address}, response_time, complaints; organization (default: the site title), limitations' plan, compatible
   and incompatible (environments). The body (commitment, measures) follows the facts; everything is escaped, and report
-  and contact.url link only when links/href.html accepts them.{%- endcomment -%}
+  and contact.url link only when links/href.html accepts them. last_modified_at prints once, in the page meta.{%- endcomment -%}
 {%- assign _df = mt_t_post_date_format | default: "%Y-%m-%d" -%}{%- assign _c = page.conformance -%}
 {%- assign _st = _c.status | default: "not-assessed" -%}
 {%- case _st -%}{%- when "full" -%}{%- assign _stl = mt_t_a11y_full -%}{%- when "partial" -%}{%- assign _stl = mt_t_a11y_partial -%}{%- when "non" -%}{%- assign _stl = mt_t_a11y_non -%}{%- else -%}{%- assign _stl = mt_t_a11y_not_assessed -%}{%- endcase -%}
 <article aria-labelledby="mt-legal-title">
 <header class="mt-legal-head">
 <h1 id="mt-legal-title">{{ page.title | escape }}</h1>
-{%- if page.date %}<p class="mt-legal-meta">{% capture _v %}<time datetime="{{ page.date | date: '%Y-%m-%d' }}">{{ page.date | date: _df }}</time>{% endcapture %}{{ mt_t_a11y_pair | replace: "[label]", mt_t_a11y_date | replace: "[text]", _v }}{% if page.last_modified_at %} · {% capture _v %}<time datetime="{{ page.last_modified_at | date: '%Y-%m-%d' }}">{{ page.last_modified_at | date: _df }}</time>{% endcapture %}{{ mt_t_a11y_pair | replace: "[label]", mt_t_page_updated | replace: "[text]", _v }}{% endif %}</p>{% endif %}
+{%- if page.date %}<p class="mt-legal-meta">{% capture _v %}<time datetime="{{ page.date | date: '%Y-%m-%d' }}">{{ page.date | date: _df }}</time>{% endcapture %}{{ mt_t_a11y_pair | replace: "[label]", mt_t_a11y_date | replace: "[text]", _v }}</p>{% endif %}
 {%- if page.description %}<p class="mt-legal-lead">{{ page.description | escape }}</p>{% endif %}
 </header>
 <div class="mt-legal-body">

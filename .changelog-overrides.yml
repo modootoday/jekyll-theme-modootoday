@@ -54,7 +54,7 @@
 - subject: "fix(split): go to two columns by the section's own width"
   date: "2026-12-17T13:02:07+00:00"
   why: "Folds in 'fix(split): apply the 5:7 ratio, let the title hook win, fall back without containers' and 'fix(split): cap a split hero's title by the hero-title-size hook', which fixed the 5:7 ratio, the title hook and the fallback of this change before release."
-  line: "A `c: split` section and a split hero go side by side once the section itself is 40rem wide (from a 48rem viewport in browsers without container queries), align both columns to the top, and scale a split hero's title with the section, up to the `hero-title-size` hook."
+  line: "A `c: split` section and a split hero go side by side once the section itself is 56rem wide (from a 48rem viewport in browsers without container queries), align both columns to the top, and scale a split hero's title with the section, up to the `hero-title-size` hook."
 
 - subject: "fix(split): apply the 5:7 ratio, let the title hook win, fall back without containers"
   date: "2026-12-17T14:53:06+00:00"

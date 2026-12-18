@@ -88,6 +88,7 @@ class DetailLayoutsTest < Minitest::Test
     "free.md" => "title: Free\nlayout: event\nstarts: 2026-11-20 19:00:00 +0900\nvenue: Hall A\ntickets: {url: /t/, price: 0, currency: KRW}\n",
     "paid.md" => "title: Paid\nlayout: event\nstarts: 2026-11-20 19:00:00 +0900\nvenue: Hall A\ntickets: {url: 'https://example.com/t', price: 12.5, currency: USD}\n",
     "url.md" => "title: Url\nlayout: event\nstarts: 2026-11-20 19:00:00 +0900\nvenue: Hall A\ntickets: 'https://example.com/url'\n",
+    "big.md" => "title: Big\nlayout: event\nstarts: 2026-11-20 19:00:00 +0900\nvenue: Hall A\ntickets: {url: /t/, price: 20000, currency: KRW}\n",
     "own.md" => "title: Own\nlayout: event\nstarts: 2026-11-20 19:00:00 +0900\nvenue: Hall A\ntickets: {url: /t/, price: 5, currency: EUR}\nschema: {offers: {type: Offer, price: 9, priceCurrency: EUR}}\n",
   }.freeze
 
@@ -101,6 +102,7 @@ class DetailLayoutsTest < Minitest::Test
       assert_equal({ "@type" => "Offer", "price" => 9, "priceCurrency" => "EUR" }, main_node(s, "own.md")["offers"])
       assert_includes html(s, "free.md"), "<div><dt>Price</dt><dd>Free</dd></div>"
       assert_includes html(s, "paid.md"), "<div><dt>Price</dt><dd>12.5 USD</dd></div>"
+      assert_includes html(s, "big.md"), "<div><dt>Price</dt><dd>20&#8239;000 KRW</dd></div>", "grouped like a salary"
       assert_includes html(s, "free.md"), '<a class="mt-detail-btn" href="/t/">Get tickets'
       assert_includes html(s, "url.md"), '<a class="mt-detail-btn" href="https://example.com/url">Get tickets'
       refute_includes html(s, "url.md"), "<dt>Price</dt>"
@@ -108,7 +110,7 @@ class DetailLayoutsTest < Minitest::Test
       assert st.success?, out
       assert_includes out, "url.md: layout event: tickets: give {url, price, currency} so the event offer has a price"
       assert_includes out, "url/index.html: JSON-LD Offer (@graph.offers) lacks required price/priceSpecification"
-      refute_match(%r{(free|paid|own)(\.md|/index\.html):}, out)
+      refute_match(%r{(free|paid|big|own)(\.md|/index\.html):}, out)
     end
   end
 

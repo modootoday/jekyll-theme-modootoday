@@ -2,7 +2,8 @@
 @include mt-layer(layout) {
   .mt-page-meta { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem .5rem; margin: mt(space-section) 0 0; padding-top: 1.25rem;
     border-top: 1px solid mt(border); font-size: .875rem; color: mt(muted-foreground); }
-  .mt-page-meta time { font-variant-numeric: tabular-nums; color: mt(foreground); }
+  // An ISO date reads left to right inside RTL text too, instead of its number groups being reordered.
+  .mt-page-meta time { font-variant-numeric: tabular-nums; color: mt(foreground); direction: ltr; unicode-bidi: isolate; }
   .mt-page-meta a { color: mt(muted-foreground); text-decoration: none; display: inline-flex; align-items: center; gap: .35rem; border-radius: mt(radius); }
   .mt-page-meta a:hover { color: mt(primary); text-decoration: underline; text-underline-offset: .2em; }
   // The feedback row may sit between the meta row and the pager; either way the meta row's rule is the only one.
@@ -15,4 +16,9 @@
   // underline off it.
   .mt-page-meta > * + *::before, .mt-page-feedback > * + *::before { content: "\00B7"; display: inline-block; margin-inline-end: .5rem;
     color: mt(muted-foreground); }
+  // On a phone the items stack, one per line, so no line starts with a separator.
+  @media (max-width: 39.99rem) {
+    .mt-page-meta, .mt-page-feedback { flex-direction: column; align-items: flex-start; }
+    .mt-page-meta > * + *::before, .mt-page-feedback > * + *::before { content: none; }
+  }
 }
