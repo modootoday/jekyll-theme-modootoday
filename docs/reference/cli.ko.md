@@ -6,7 +6,7 @@ source_rev: sha256:260de5ad59fa
 nav_order: 20
 title: 명령줄
 description: 검사기 modootoday-check와 스텁 작성기 modootoday-stubs의 모든 옵션, 그리고 각 종료 코드의 뜻을 정리합니다.
-last_modified_at: 2026-12-17T13:25:19+00:00
+last_modified_at: 2026-12-18T21:56:14+00:00
 ---
 # 명령줄
 

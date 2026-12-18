@@ -60,7 +60,7 @@ sections:
   - pagination
   - search
   - theme-toggle
-last_modified_at: 2026-12-17T13:02:07+00:00
+last_modified_at: 2026-12-18T21:56:14+00:00
 ---
 # Components
 

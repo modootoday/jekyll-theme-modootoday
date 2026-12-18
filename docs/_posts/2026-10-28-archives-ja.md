@@ -9,7 +9,7 @@ author: modootoday-ja
 categories: [ガイド]
 tags: [コンポーネント, アーカイブ]
 description: "クラシックな GitHub Pages でも動く分類別アーカイブページ。"
-last_modified_at: 2026-12-17T01:14:00+00:00
+last_modified_at: 2026-12-18T21:56:14+00:00
 ---
 # タグとカテゴリーのアーカイブ
 

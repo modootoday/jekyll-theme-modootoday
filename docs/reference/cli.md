@@ -2,7 +2,7 @@
 nav_order: 20
 title: Command line
 description: Every option of the modootoday-check checker and the modootoday-stubs stub writer, and what each exit code means.
-last_modified_at: 2026-12-17T13:25:19+00:00
+last_modified_at: 2026-12-18T21:56:14+00:00
 ---
 # Command line
 
