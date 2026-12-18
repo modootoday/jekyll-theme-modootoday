@@ -11,7 +11,7 @@ sections:
   - {c: tabs, name: quickstart}
   - journey
   - {c: cta, name: start}
-last_modified_at: 2026-12-18T21:56:14+00:00
+last_modified_at: 2026-12-18T22:53:42+00:00
 ---
 # مستنداتی که Markdown ساده می‌مانند
 
