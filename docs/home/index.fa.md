@@ -50,7 +50,7 @@ permalink: pretty
 
 ## مسیر شما در مستندات
 
-1. پوسته را روی GitHub Pages یا Jekyll 4 [نصب کنید](../guides/install.md)، یا یکی از سیزده [سایت آغازین](../guides/install.md#starter-sites) را همراه نسخهٔ نمایشی زنده‌اش کپی کنید.
+1. پوسته را روی GitHub Pages یا Jekyll 4 [نصب کنید](../guides/install.md)، یا یکی از سیزده [سایت آغازین](../guides/install.md#starter-sites) را همراه نسخهٔ نمایشی زنده‌اش کپی کنید.
 2. [نخستین صفحهٔ خود را](../guides/first-page.md) با Markdown ساده بنویسید.
 3. از میان [مؤلفه‌ها](../components/index.md) و [صفحهٔ همهٔ مؤلفه‌ها](../components/kitchen-sink.md) انتخاب کنید.
 4. در [پیکربندی](../guides/configuration.md) تنظیم کنید، یکی از پنج [پیش‌تنظیم](../guides/customize.md#presets) را برگزینید و ظاهر را با توکن‌ها و `_sass` [سفارشی کنید](../guides/customize.md).

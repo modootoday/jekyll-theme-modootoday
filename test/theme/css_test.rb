@@ -64,7 +64,7 @@ class CssTest < Minitest::Test
   def test_hero_title_hyphenates_and_narrow_actions_stack
     _, _, sheets = self.class.build("all")
     hero = sheets.fetch("marketing/hero.css")
-    assert_match(/\.mt-hero h1\s*\{[^}]*hyphens:\s*auto;[^}]*hyphenate-limit-chars:\s*8 4 3/, hero)
+    assert_match(/\.mt-hero h1\s*\{[^}]*hyphens:\s*auto;[^}]*hyphenate-limit-chars:\s*10 4 4/, hero)
     assert_match(/max-width:\s*29\.99rem\)\s*\{\s*\.mt-hero \.mt-actions\s*\{\s*flex-direction:\s*column;\s*align-items:\s*flex-start/, hero)
     # The home layout centres its hero, so its stacked actions centre too (logical, so RTL needs nothing more).
     narrow = hero[/max-width:\s*29\.99rem\)\s*\{(.*?\})\s*\}/m, 1].to_s

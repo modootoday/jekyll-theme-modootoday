@@ -24,7 +24,7 @@ jekyll-theme-modootoday zamienia standardowy GitHub Flavored Markdown w przejrz
 - **Tylko standardowy Markdown** — Alerty, tabele, listy i bloki kodu. Bez HTML, Liquid i rozszerzeń kramdown na stronach.
 - **Działa w GitHub Pages** — Motyw oparty wyłącznie na Liquid dla klasycznej kompilacji `github-pages`, a w pozostałych przypadkach Jekyll 4.
 - **Czytelna dla agentów** — Każda strona ma identyczną co do bajtu wersję Markdown oraz pliki `llms.txt` i `llms-full.txt`.
-- **Presety i strony startowe** — Pięć [presetów](../guides/customize.md#presets) zmienia wygląd strony jednym kluczem, a trzynaście [stron startowych](../guides/install.md#starter-sites) działa jako repozytoria szablonów z wersjami demo na żywo.
+- **Presety i strony startowe** — Pięć [presetów](../guides/customize.md#presets) zmienia wygląd strony jednym kluczem, a trzynaście [stron startowych](../guides/install.md#starter-sites) działa jako repozytoria szablonów z wersjami demo na żywo.
 
 ## Szybki start
 
@@ -50,10 +50,10 @@ permalink: pretty
 
 ## Jak czytać dokumentację
 
-1. [Zainstaluj](../guides/install.md) motyw w GitHub Pages lub Jekyll 4 albo skopiuj jedną z trzynastu [stron startowych](../guides/install.md#starter-sites) razem z jej wersją demo.
+1. [Zainstaluj](../guides/install.md) motyw w GitHub Pages lub Jekyll 4 albo skopiuj jedną z trzynastu [stron startowych](../guides/install.md#starter-sites) razem z jej wersją demo.
 2. [Napisz pierwszą stronę](../guides/first-page.md) w zwykłym Markdownie.
 3. Wybierz spośród [komponentów](../components/index.md) i na [stronie ze wszystkimi komponentami](../components/kitchen-sink.md).
-4. Dostosuj [konfigurację](../guides/configuration.md), wybierz jeden z pięciu [presetów](../guides/customize.md#presets) i [zmień wygląd](../guides/customize.md) za pomocą tokenów i `_sass`.
+4. Dostosuj [konfigurację](../guides/configuration.md), wybierz jeden z pięciu [presetów](../guides/customize.md#presets) i [zmień wygląd](../guides/customize.md) za pomocą tokenów i `_sass`.
 5. Spraw, by witryna była [czytelna dla agentów](../guides/agents.md) dzięki wersjom Markdown i `llms.txt`.
 
 > [!NOTE]
