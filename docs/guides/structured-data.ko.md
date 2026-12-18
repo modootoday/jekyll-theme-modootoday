@@ -102,7 +102,7 @@ schema: {type: DefinedTerm}
 term_set: /glossary/
 ```
 
-**LearningResource.** 한 페이지는 `schema: {type: LearningResource}`로, 레이아웃 전체는 `schema.layouts: {doc: LearningResource}`로 지정합니다. course 레이아웃과 같은 front matter를 읽습니다. `level`(`educationalLevel`), `minutes`(`timeRequired`), `teaches`, `resource_type`(`learningResourceType`)이고, `provider`는 사이트 발행자입니다.
+**LearningResource.** 한 페이지는 `schema: {type: LearningResource}`로, 레이아웃 전체는 `schema.layouts: {doc: LearningResource}`로 지정합니다. `course` 레이아웃과 같은 front matter를 읽습니다. `level`(`educationalLevel`), `minutes`(`timeRequired`), `teaches`, `resource_type`(`learningResourceType`)이고, `provider`는 사이트 발행자입니다.
 
 ## 검사
 

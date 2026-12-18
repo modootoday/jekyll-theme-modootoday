@@ -7,7 +7,7 @@ hero: {visual: showcase}
 title: خانه
 description: مستنداتی که Markdown ساده می‌مانند و در GitHub، GitHub Pages و برای عامل‌های هوش مصنوعی خوانا هستند.
 sections:
-  - {c: features, name: why, cols: 3}
+  - {c: features, name: why, cols: 2}
   - {c: tabs, name: quickstart}
   - journey
   - {c: cta, name: start}
@@ -24,6 +24,7 @@ last_modified_at: 2026-12-17T12:58:40+00:00
 - **فقط Markdown استاندارد** — هشدارها، جدول‌ها، فهرست‌ها و بلوک‌های کد. در صفحه‌های شما HTML، Liquid یا افزونه‌های kramdown لازم نیست.
 - **روی GitHub Pages کار می‌کند** — پوسته‌ای فقط با Liquid برای ساخت کلاسیک `github-pages`، و Jekyll 4 برای بقیهٔ موارد.
 - **خوانا برای عامل‌ها** — هر صفحه یک نسخهٔ Markdown بایت‌به‌بایت یکسان دارد، به‌علاوهٔ `llms.txt` و `llms-full.txt`.
+- **پیش‌تنظیم‌ها و سایت‌های آغازین** — پنج [پیش‌تنظیم](../guides/customize.md#presets) ظاهر سایت را با یک کلید تغییر می‌دهند، و سیزده [سایت آغازین](../guides/install.md#starter-sites) به‌صورت مخزن قالب با نسخهٔ نمایشی زنده در دسترس‌اند.
 
 ## شروع سریع
 
@@ -49,10 +50,10 @@ permalink: pretty
 
 ## مسیر شما در مستندات
 
-1. پوسته را روی GitHub Pages یا Jekyll 4 [نصب کنید](../guides/install.md).
+1. پوسته را روی GitHub Pages یا Jekyll 4 [نصب کنید](../guides/install.md)، یا یکی از سیزده [سایت آغازین](../guides/install.md#starter-sites) را همراه نسخهٔ نمایشی زنده‌اش کپی کنید.
 2. [نخستین صفحهٔ خود را](../guides/first-page.md) با Markdown ساده بنویسید.
 3. از میان [مؤلفه‌ها](../components/index.md) و [صفحهٔ همهٔ مؤلفه‌ها](../components/kitchen-sink.md) انتخاب کنید.
-4. در [پیکربندی](../guides/configuration.md) تنظیم کنید و ظاهر را با توکن‌ها و `_sass` [سفارشی کنید](../guides/customize.md).
+4. در [پیکربندی](../guides/configuration.md) تنظیم کنید، یکی از پنج [پیش‌تنظیم](../guides/customize.md#presets) را برگزینید و ظاهر را با توکن‌ها و `_sass` [سفارشی کنید](../guides/customize.md).
 5. با نسخه‌های Markdown و `llms.txt` سایت را [برای عامل‌ها خوانا کنید](../guides/agents.md).
 
 > [!NOTE]

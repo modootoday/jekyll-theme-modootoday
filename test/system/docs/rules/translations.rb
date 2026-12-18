@@ -31,7 +31,24 @@ module DocsRules
         end
         out["Translations: the layout prints the note"] << "#{p.rel}: layout #{layout || "(none)"} prints no translation note" unless prints?(root, layout)
       end
+      posts(pages, config, full).each { |m| out["Translations: translation_of on translated pages"] << m }
       out
+    end
+
+    # Posts are no pages of the tree: a post of a full language names its default-language original by a shared ref:
+    # and sets translation_of, so the note links the right post whatever the dates and slugs.
+    def posts(pages, config, full)
+      all = pages.markdown_files.select { |rel| rel.start_with?("_posts/") }.to_h do |rel|
+        fm = Modootoday::Markdown.fm(File.read(File.join(pages.tree.root, rel), encoding: "bom|utf-8")) rescue nil
+        [rel, fm.is_a?(Hash) ? fm : {}]
+      end
+      refs = all.values.select { |fm| fm["lang"].to_s == pages.tree.default_lang }.map { |fm| fm["ref"] }.compact
+      all.filter_map do |rel, fm|
+        next unless full.include?(fm["lang"].to_s)
+
+        on = fm.key?("translation_of") ? fm["translation_of"] : Modootoday::Stubs::Source.default_in(config, rel, "translation_of", root: pages.tree.root)
+        "#{rel}: set ref: to its original post's ref and translation_of: true" unless refs.include?(fm["ref"]) && on && on != "false"
+      end
     end
 
     # Every Markdown file of a full language: pages (archives and samples too) and posts whose front matter names the lang.

@@ -7,7 +7,7 @@ hero: {visual: showcase}
 title: Головна
 description: Документація у звичайному Markdown, яку зручно читати на GitHub, у GitHub Pages та ШІ-агентам.
 sections:
-  - {c: features, name: why, cols: 3}
+  - {c: features, name: why, cols: 2}
   - {c: tabs, name: quickstart}
   - journey
   - {c: cta, name: start}
@@ -24,6 +24,7 @@ jekyll-theme-modootoday перетворює стандартний GitHub Flavo
 - **Лише стандартний Markdown** — Сповіщення, таблиці, списки та блоки коду. Жодного HTML, Liquid чи розширень kramdown на сторінках.
 - **Працює в GitHub Pages** — Тема лише на Liquid для класичного збирання `github-pages`, а для решти — Jekyll 4.
 - **Зрозуміло ШІ-агентам** — Кожна сторінка має побайтово однакову Markdown-версію, а також `llms.txt` і `llms-full.txt`.
+- **Пресети та стартові сайти** — П’ять [пресетів](../guides/customize.md#presets) змінюють оформлення сайту одним ключем, а тринадцять [стартових сайтів](../guides/install.md#starter-sites) працюють як репозиторії-шаблони з живими демо.
 
 ## Швидкий старт
 
@@ -49,10 +50,10 @@ permalink: pretty
 
 ## Як читати документацію
 
-1. [Встановіть](../guides/install.md) тему в GitHub Pages або Jekyll 4.
+1. [Встановіть](../guides/install.md) тему в GitHub Pages або Jekyll 4 чи скопіюйте один із тринадцяти [стартових сайтів](../guides/install.md#starter-sites) разом із його живим демо.
 2. [Напишіть першу сторінку](../guides/first-page.md) звичайним Markdown.
 3. Оберіть потрібне серед [компонентів](../components/index.md) і на [сторінці з усіма компонентами](../components/kitchen-sink.md).
-4. Налаштуйте сайт у [конфігурації](../guides/configuration.md) та [змініть оформлення](../guides/customize.md) за допомогою токенів і `_sass`.
+4. Налаштуйте сайт у [конфігурації](../guides/configuration.md), виберіть один із п’яти [пресетів](../guides/customize.md#presets) і [змініть оформлення](../guides/customize.md) за допомогою токенів і `_sass`.
 5. Зробіть сайт [зрозумілим для ШІ-агентів](../guides/agents.md) з Markdown-версіями та `llms.txt`.
 
 > [!NOTE]

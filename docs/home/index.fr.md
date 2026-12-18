@@ -7,7 +7,7 @@ hero: {visual: showcase}
 title: Accueil
 description: Une documentation en Markdown simple, lisible sur GitHub, sur GitHub Pages et par les agents d’IA.
 sections:
-  - {c: features, name: why, cols: 3}
+  - {c: features, name: why, cols: 2}
   - {c: tabs, name: quickstart}
   - journey
   - {c: cta, name: start}
@@ -24,6 +24,7 @@ jekyll-theme-modootoday transforme du GitHub Flavored Markdown standard en un si
 - **Uniquement du Markdown standard** — Alertes, tableaux, listes et blocs de code. Pas de HTML, pas de Liquid, pas d’extensions kramdown dans vos pages.
 - **Compatible GitHub Pages** — Un thème uniquement en Liquid pour la compilation classique `github-pages`, et Jekyll 4 pour tout le reste.
 - **Lisible par les agents** — Chaque page dispose d’une version Markdown identique octet par octet, ainsi que de `llms.txt` et `llms-full.txt`.
+- **Préréglages et sites de départ** — Cinq [préréglages](../guides/customize.md#presets) changent le style d’un site avec une seule clé, et treize [sites de départ](../guides/install.md#starter-sites) sont des dépôts modèles avec une démo en ligne.
 
 ## Démarrage rapide
 
@@ -49,10 +50,10 @@ permalink: pretty
 
 ## Votre parcours dans la documentation
 
-1. [Installez](../guides/install.md) le thème sur GitHub Pages ou Jekyll 4.
+1. [Installez](../guides/install.md) le thème sur GitHub Pages ou Jekyll 4, ou copiez l’un des treize [sites de départ](../guides/install.md#starter-sites) et sa démo en ligne.
 2. [Rédigez votre première page](../guides/first-page.md) en Markdown simple.
 3. Choisissez parmi les [composants](../components/index.md) et la [page de tous les composants](../components/kitchen-sink.md).
-4. Réglez la [configuration](../guides/configuration.md) et [personnalisez](../guides/customize.md) l’apparence avec les tokens et `_sass`.
+4. Réglez la [configuration](../guides/configuration.md), choisissez l’un des cinq [préréglages](../guides/customize.md#presets) et [personnalisez](../guides/customize.md) l’apparence avec les tokens et `_sass`.
 5. Rendez le site [lisible par les agents](../guides/agents.md) grâce aux versions Markdown et à `llms.txt`.
 
 > [!NOTE]
