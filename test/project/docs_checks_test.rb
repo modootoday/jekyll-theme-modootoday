@@ -121,9 +121,12 @@ class DocsChecksTest < Minitest::Test
       FileUtils.mkdir_p(["#{d}/docs/components", "#{d}/site/components"])
       File.write("#{d}/docs/components/index.md", STAMPED)
       File.write("#{d}/site/components/index.html", "<main></main>\n")
-      o, st = Open3.capture2e(RbConfig.ruby, File.join(ROOT, "test/system/docs/examples.rb"), "#{d}/site", "#{d}/docs")
-      assert st.success?, o
-      assert_includes o, "component examples: 0 failures"
+      # examples.rb needs nokogiri, which only the docs bundle carries; the gem matrix runs the other parsers.
+      if Gem::Specification.find_all_by_name("nokogiri").any?
+        o, st = Open3.capture2e(RbConfig.ruby, File.join(ROOT, "test/system/docs/examples.rb"), "#{d}/site", "#{d}/docs")
+        assert st.success?, o
+        assert_includes o, "component examples: 0 failures"
+      end
       js = "import(process.argv[1]).then((m) => console.log(JSON.stringify(m.declaredSections(process.argv[2], 'components/index', ''))))"
       o, st = Open3.capture2e("node", "-e", js, File.join(ROOT, "test/system/audit/features/components.mjs"), "#{d}/docs")
       assert st.success?, o
