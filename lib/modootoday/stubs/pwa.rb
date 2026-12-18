@@ -19,7 +19,9 @@ module Modootoday
         "---\nlayout: pages/offline\n#{"lang: #{lang}\n" if lang}permalink: /#{"#{lang}/" if lang}offline/\nsitemap: false\nsearch: false\ntwin: false\n---\n"
       end
 
-      def self.ours?(text) = text.include?("modootoday/pwa/") || text.match?(%r{^layout: pages/offline$})
+      # The stub shapes themselves (an include line of their own, or the offline layout), so a page that only names
+      # them in its text, such as the reference docs, is not taken for one.
+      def self.ours?(text) = text.match?(%r{^\{% include modootoday/pwa/[\w.-]+ %\}$}) || text.match?(%r{^layout: pages/offline$})
 
       FILES = { MANIFEST => root(MANIFEST, "manifest.json"), WORKER => root(WORKER, "sw.js"), OFFLINE => offline }.freeze
 
