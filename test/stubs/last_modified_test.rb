@@ -57,6 +57,17 @@ class LastModifiedTest < StubsCase
     assert_equal 0, stubs("--last-modified", "--check")[2], "an untracked file is left alone"
   end
 
+  # A PWA stub has nothing of its own to date; a page that only names the stub includes in its text is a page (NF-3).
+  def test_pwa_stubs_are_skipped_by_shape_not_by_a_mention
+    file "sw.js", Modootoday::Stubs::Pwa::FILES["sw.js"]
+    file "offline.md", Modootoday::Stubs::Pwa.offline
+    file "api.md", "---\ntitle: API\n---\nThe stub includes `modootoday/pwa/manifest.json` and has `layout: pages/offline`.\n"
+    commit "2026-02-01T00:00:00+00:00"
+    stubs("--last-modified", "--write")
+    assert_includes read("api.md"), "last_modified_at: 2026-02-01T00:00:00+00:00\n"
+    refute_includes read("sw.js") + read("offline.md"), "last_modified_at"
+  end
+
   def test_needs_git_history
     FileUtils.rm_rf(File.join(@src, ".git"))
     _, e, code = stubs("--last-modified")

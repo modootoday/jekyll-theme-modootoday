@@ -106,7 +106,7 @@ class SearchControlsTest < Minitest::Test
     assert_equal "# AI crawler policy: allow-all\n\nUser-agent: *\nAllow: /\n\nSitemap: https://example.org/sitemap.xml\n", txt("t/open.txt")
   end
 
-  RCtx = Struct.new(:src, :site_cfg, :errs, :warns, :mds) { def mtc = site_cfg["modootoday"] || {} }
+  RCtx = Struct.new(:src, :site_cfg, :errs, :warns, :mds, :site) { def mtc = site_cfg["modootoday"] || {} }
 
   def test_the_checker_reads_the_robots_stub
     Dir.mktmpdir do |d|

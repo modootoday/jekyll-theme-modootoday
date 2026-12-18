@@ -5,7 +5,7 @@ module Modootoday
     # Front matter robots: (the snippet controls meta/robots.html prints). Only directives search engines document;
     # the include ignores anything else, so a typo would silently print nothing (adr:modootoday/20261217004808).
     # A robots.txt stub (layout: robots): its preset and lists, and a baseurl crawlers never look under (adr:modootoday/20261217005009).
-    # A site with url: and no sitemap gets a warning.
+    # A site with url: and no sitemap gets a warning, and so does a built page with a robots noindex that its sitemap.xml lists.
     module RobotsMeta
       FLAGS = %w[noindex nofollow noimageindex notranslate indexifembedded none all nosnippet noarchive].freeze
       NUMBERS = %w[max_snippet max_video_preview].freeze
@@ -19,6 +19,7 @@ module Modootoday
       def call(ctx)
         txt(ctx)
         no_sitemap(ctx)
+        noindex_listed(ctx)
         ctx.mds.each do |f|
           fm = (Markdown.fm(File.read(f)) rescue nil)
           page(ctx, ctx.rel(f), fm["robots"]) if fm.is_a?(Hash) && fm.key?("robots")
@@ -47,6 +48,23 @@ module Modootoday
         return if Dir.glob("#{ctx.src}/sitemap*.xml").any? || (ctx.site && Dir.glob(File.join(ctx.site, "sitemap*.xml")).any?)
 
         ctx.warns << "_config.yml: the site has no sitemap: add jekyll-sitemap to plugins: (GitHub Pages runs it), or a sitemap.xml page, so search engines find every page"
+      end
+
+      # A page that asks search engines not to index it, listed in the built sitemap.xml: the two signals contradict
+      # each other (jekyll-sitemap leaves out only the root 404). Its file is under the site URL and baseurl.
+      def noindex_listed(ctx)
+        map = ctx.site && File.join(ctx.site, "sitemap.xml")
+        return unless map && File.file?(map)
+
+        root = "#{ctx.site_cfg['url']}#{ctx.site_cfg['baseurl']}".chomp("/")
+        File.read(map).scan(%r{<loc>\s*([^<\s]+)\s*</loc>}).flatten.each do |loc|
+          path = loc.gsub("&amp;", "&").delete_prefix(root).split(/[?#]/).first.to_s
+          f = File.join(ctx.site, path.end_with?("/") || path.empty? ? "#{path}/index.html" : path)
+          next unless f.end_with?(".html") && File.file?(f)
+          next unless File.read(f)[%r{<head.*?</head>}m].to_s.match?(/<meta name="robots" content="[^"]*\b(noindex|none)\b/)
+
+          ctx.warns << "#{path.empty? ? '/' : path}: a noindex page listed in sitemap.xml; set sitemap: false in its front matter"
+        end
       end
 
       # A defaults entry for every path (no type) that sets noindex: true, robots: {noindex: true} or robots: {index: false}.

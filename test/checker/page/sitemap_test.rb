@@ -1,5 +1,6 @@
 # frozen_string_literal: true
-# A public site (url: set) with no sitemap gets a warning (lib/modootoday/check/page/robots_meta.rb, audit E1).
+# A public site (url: set) with no sitemap gets a warning (lib/modootoday/check/page/robots_meta.rb, audit E1), and so does a
+# noindex page its built sitemap.xml lists (re-audit NF-12).
 require_relative "../checker_case"
 
 class SitemapCheckTest < CheckerCase
@@ -38,5 +39,21 @@ class SitemapCheckTest < CheckerCase
   def test_built_sitemap_is_enough
     out("sitemap.xml", "<urlset/>\n")
     refute_includes site("url: https://example.org\n"), MSG
+  end
+
+  NOINDEX = "a noindex page listed in sitemap.xml"
+
+  def test_noindex_page_in_the_sitemap_warns
+    head = ->(robots) { "<!doctype html><html><head>#{robots}<title>x</title></head><body></body></html>\n" }
+    out("ko/404.html", head.('<meta name="robots" content="noindex">'))
+    out("ko/gone/index.html", head.('<meta name="robots" content="none">'))
+    out("ok/index.html", head.(""))
+    out("sitemap.xml", "<urlset><url><loc>https://example.org/repo/ko/404.html</loc></url><url><loc>https://example.org/repo/ko/gone/</loc></url>" \
+                       "<url><loc>https://example.org/repo/ok/</loc></url><url><loc>https://example.org/repo/missing/</loc></url></urlset>\n")
+    warns = site("url: https://example.org\nbaseurl: /repo\nplugins: [jekyll-sitemap]\n")
+    assert_includes warns, "/ko/404.html: #{NOINDEX}"
+    assert_includes warns, "/ko/gone/: #{NOINDEX}"
+    refute_includes warns, "/ok/: #{NOINDEX}"
+    assert_equal 2, warns.scan(NOINDEX).size
   end
 end
