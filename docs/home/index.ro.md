@@ -7,7 +7,7 @@ hero: {visual: showcase}
 title: Acasă
 description: Documentație în Markdown simplu, ușor de citit pe GitHub, pe GitHub Pages și de agenții AI.
 sections:
-  - {c: features, name: why, cols: 3}
+  - {c: features, name: why, cols: 2}
   - {c: tabs, name: quickstart}
   - journey
   - {c: cta, name: start}
@@ -24,6 +24,7 @@ jekyll-theme-modootoday transformă GitHub Flavored Markdown standard într-un s
 - **Doar Markdown standard** — Alerte, tabele, liste și blocuri de cod. Fără HTML, Liquid sau extensii kramdown în paginile tale.
 - **Funcționează pe GitHub Pages** — O temă doar cu Liquid pentru build-ul clasic `github-pages`, iar pentru restul, Jekyll 4.
 - **Ușor de citit de agenți** — Fiecare pagină are o versiune Markdown identică byte cu byte, plus `llms.txt` și `llms-full.txt`.
+- **Preseturi și site-uri de pornire** — Cinci [preseturi](../guides/customize.md#presets) schimbă aspectul unui site cu o singură cheie, iar treisprezece [site-uri de pornire](../guides/install.md#starter-sites) sunt depozite șablon cu demonstrații live.
 
 ## Pornire rapidă
 
@@ -49,10 +50,10 @@ permalink: pretty
 
 ## Drumul tău prin documentație
 
-1. [Instalează](../guides/install.md) tema pe GitHub Pages sau Jekyll 4.
+1. [Instalează](../guides/install.md) tema pe GitHub Pages sau Jekyll 4, ori copiază unul dintre cele treisprezece [site-uri de pornire](../guides/install.md#starter-sites) împreună cu demonstrația sa live.
 2. [Scrie prima pagină](../guides/first-page.md) în Markdown simplu.
 3. Alege dintre [componente](../components/index.md) și din [pagina cu toate componentele](../components/kitchen-sink.md).
-4. Ajustează [configurația](../guides/configuration.md) și [personalizează](../guides/customize.md) aspectul cu tokenuri și `_sass`.
+4. Ajustează [configurația](../guides/configuration.md), alege unul dintre cele cinci [preseturi](../guides/customize.md#presets) și [personalizează](../guides/customize.md) aspectul cu tokenuri și `_sass`.
 5. Fă site-ul [ușor de citit de agenți](../guides/agents.md) cu versiuni Markdown și `llms.txt`.
 
 > [!NOTE]

@@ -7,7 +7,7 @@ hero: {visual: showcase}
 title: Home
 description: Documentazione in Markdown semplice, leggibile su GitHub, su GitHub Pages e dagli agenti IA.
 sections:
-  - {c: features, name: why, cols: 3}
+  - {c: features, name: why, cols: 2}
   - {c: tabs, name: quickstart}
   - journey
   - {c: cta, name: start}
@@ -24,6 +24,7 @@ jekyll-theme-modootoday trasforma il GitHub Flavored Markdown standard in un sit
 - **Solo Markdown standard** — Avvisi, tabelle, elenchi e blocchi di codice. Niente HTML, Liquid o estensioni kramdown nelle tue pagine.
 - **Funziona su GitHub Pages** — Un tema solo Liquid per la build classica `github-pages`, e Jekyll 4 per tutto il resto.
 - **Leggibile dagli agenti** — Ogni pagina ha una versione Markdown identica byte per byte, oltre a `llms.txt` e `llms-full.txt`.
+- **Preset e siti di partenza** — Cinque [preset](../guides/customize.md#presets) cambiano lo stile di un sito con una sola chiave, e tredici [siti di partenza](../guides/install.md#starter-sites) sono repository modello con demo dal vivo.
 
 ## Avvio rapido
 
@@ -49,10 +50,10 @@ permalink: pretty
 
 ## Il tuo percorso nella documentazione
 
-1. [Installa](../guides/install.md) il tema su GitHub Pages o Jekyll 4.
+1. [Installa](../guides/install.md) il tema su GitHub Pages o Jekyll 4, oppure copia uno dei tredici [siti di partenza](../guides/install.md#starter-sites) con la sua demo dal vivo.
 2. [Scrivi la tua prima pagina](../guides/first-page.md) in Markdown semplice.
 3. Scegli tra i [componenti](../components/index.md) e la [pagina con tutti i componenti](../components/kitchen-sink.md).
-4. Regola la [configurazione](../guides/configuration.md) e [personalizza](../guides/customize.md) l’aspetto con i token e `_sass`.
+4. Regola la [configurazione](../guides/configuration.md), scegli uno dei cinque [preset](../guides/customize.md#presets) e [personalizza](../guides/customize.md) l’aspetto con i token e `_sass`.
 5. Rendi il sito [leggibile dagli agenti](../guides/agents.md) con le versioni Markdown e `llms.txt`.
 
 > [!NOTE]

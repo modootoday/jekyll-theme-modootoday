@@ -3,6 +3,8 @@ title: タグとカテゴリーのアーカイブ
 image: {path: /assets/images/blog/archive.webp, alt: "タイムラインに沿って積まれた保管箱と浮かぶカード", width: 1024, height: 576}
 lang: ja
 permalink: /ja/guides/2026/10/28/archives/
+ref: archives
+translation_of: true
 author: modootoday-ja
 categories: [ガイド]
 tags: [コンポーネント, アーカイブ]

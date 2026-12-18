@@ -102,7 +102,7 @@ schema: {type: DefinedTerm}
 term_set: /glossary/
 ```
 
-**LearningResource。** 1 ページなら `schema: {type: LearningResource}`、レイアウト全体なら `schema.layouts: {doc: LearningResource}` で指定します。course レイアウトと同じ front matter を読みます。`level`(`educationalLevel`)、`minutes`(`timeRequired`)、`teaches`、`resource_type`(`learningResourceType`)で、`provider` はサイトの発行者です。
+**LearningResource。** 1 ページなら `schema: {type: LearningResource}`、レイアウト全体なら `schema.layouts: {doc: LearningResource}` で指定します。`course` レイアウトと同じ front matter を読みます。`level`(`educationalLevel`)、`minutes`(`timeRequired`)、`teaches`、`resource_type`(`learningResourceType`)で、`provider` はサイトの発行者です。
 
 ## 検査
 

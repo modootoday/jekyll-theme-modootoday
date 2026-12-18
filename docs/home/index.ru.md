@@ -7,7 +7,7 @@ hero: {visual: showcase}
 title: Главная
 description: Документация в обычном Markdown, которая хорошо читается на GitHub, в GitHub Pages и ИИ-агентами.
 sections:
-  - {c: features, name: why, cols: 3}
+  - {c: features, name: why, cols: 2}
   - {c: tabs, name: quickstart}
   - journey
   - {c: cta, name: start}
@@ -24,6 +24,7 @@ jekyll-theme-modootoday превращает стандартный GitHub Flavo
 - **Только стандартный Markdown** — Уведомления, таблицы, списки и блоки кода. Никакого HTML, Liquid или расширений kramdown на страницах.
 - **Работает в GitHub Pages** — Тема только на Liquid для классической сборки `github-pages`, а для остального — Jekyll 4.
 - **Понятно ИИ-агентам** — У каждой страницы есть побайтно совпадающая Markdown-версия, а также `llms.txt` и `llms-full.txt`.
+- **Пресеты и стартовые сайты** — Пять [пресетов](../guides/customize.md#presets) меняют оформление сайта одним ключом, а тринадцать [стартовых сайтов](../guides/install.md#starter-sites) работают как репозитории-шаблоны с живыми демо.
 
 ## Быстрый старт
 
@@ -49,10 +50,10 @@ permalink: pretty
 
 ## Как читать документацию
 
-1. [Установите](../guides/install.md) тему в GitHub Pages или Jekyll 4.
+1. [Установите](../guides/install.md) тему в GitHub Pages или Jekyll 4 либо скопируйте один из тринадцати [стартовых сайтов](../guides/install.md#starter-sites) вместе с его живым демо.
 2. [Напишите первую страницу](../guides/first-page.md) на обычном Markdown.
 3. Выберите нужное среди [компонентов](../components/index.md) и на [странице со всеми компонентами](../components/kitchen-sink.md).
-4. Настройте сайт в [конфигурации](../guides/configuration.md) и [измените оформление](../guides/customize.md) с помощью токенов и `_sass`.
+4. Настройте сайт в [конфигурации](../guides/configuration.md), выберите один из пяти [пресетов](../guides/customize.md#presets) и [измените оформление](../guides/customize.md) с помощью токенов и `_sass`.
 5. Сделайте сайт [понятным ИИ-агентам](../guides/agents.md) с Markdown-версиями и `llms.txt`.
 
 > [!NOTE]

@@ -123,19 +123,19 @@ GitHub Actions では、ビルドの次のステップに同じ 2行を入れま
 
 | スターター | 内容 | プリセット | ライブデモ |
 | --- | --- | --- | --- |
-| [docs](https://github.com/modootoday/jekyll-theme-modootoday-docs-starter) | ガイド、データから作るページ、`ko/` と `ja/` の韓国語と日本語 | `terminal` | [ライブデモ](https://modootoday.github.io/jekyll-theme-modootoday-docs-starter/ "new-window") |
-| [blog](https://github.com/modootoday/jekyll-theme-modootoday-blog-starter) | 投稿、著者ページ、アーカイブ、フィード | `editorial` | [ライブデモ](https://modootoday.github.io/jekyll-theme-modootoday-blog-starter/ "new-window") |
-| [landing](https://github.com/modootoday/jekyll-theme-modootoday-landing-starter) | ヒーロー、料金、法的ページ | `product` | [ライブデモ](https://modootoday.github.io/jekyll-theme-modootoday-landing-starter/ "new-window") |
-| [saas](https://github.com/modootoday/jekyll-theme-modootoday-saas-starter) | 機能、料金、顧客事例、変更履歴、ロードマップ | `product` | [ライブデモ](https://modootoday.github.io/jekyll-theme-modootoday-saas-starter/ "new-window") |
-| [help-center](https://github.com/modootoday/jekyll-theme-modootoday-help-center-starter) | トピックのハブ、記事、よくある質問、英語・韓国語・日本語の用語集 | なし（基本の見た目） | [ライブデモ](https://modootoday.github.io/jekyll-theme-modootoday-help-center-starter/ "new-window") |
-| [portfolio](https://github.com/modootoday/jekyll-theme-modootoday-portfolio-starter) | プロジェクトページのある作品一覧、履歴書、リンクページ、問い合わせフォーム | `studio` | [ライブデモ](https://modootoday.github.io/jekyll-theme-modootoday-portfolio-starter/ "new-window") |
-| [company](https://github.com/modootoday/jekyll-theme-modootoday-company-starter) | チームページ、求人 | `studio` | [ライブデモ](https://modootoday.github.io/jekyll-theme-modootoday-company-starter/ "new-window") |
-| [oss](https://github.com/modootoday/jekyll-theme-modootoday-oss-starter) | インストール手順、リリース、スポンサー | `terminal` | [ライブデモ](https://modootoday.github.io/jekyll-theme-modootoday-oss-starter/ "new-window") |
-| [course](https://github.com/modootoday/jekyll-theme-modootoday-course-starter) | シラバス、レッスン、ハンドブック | なし（基本の見た目） | [ライブデモ](https://modootoday.github.io/jekyll-theme-modootoday-course-starter/ "new-window") |
-| [newsroom](https://github.com/modootoday/jekyll-theme-modootoday-newsroom-starter) | トップページ、セクション、記事 | `editorial` | [ライブデモ](https://modootoday.github.io/jekyll-theme-modootoday-newsroom-starter/ "new-window") |
-| [conference](https://github.com/modootoday/jekyll-theme-modootoday-conference-starter) | スケジュール、セッションページ、会場 | `stage` | [ライブデモ](https://modootoday.github.io/jekyll-theme-modootoday-conference-starter/ "new-window") |
-| [podcast](https://github.com/modootoday/jekyll-theme-modootoday-podcast-starter) | 音声と番組ノートのあるエピソード、購読ページ | `stage` | [ライブデモ](https://modootoday.github.io/jekyll-theme-modootoday-podcast-starter/ "new-window") |
-| [marketplace](https://github.com/modootoday/jekyll-theme-modootoday-marketplace-starter) | 絞り込みのあるプラグインとスキル、公開者、ポリシー | `product` | [ライブデモ](https://modootoday.github.io/jekyll-theme-modootoday-marketplace-starter/ "new-window") |
+| [docs](https://github.com/modootoday/jekyll-theme-modootoday-docs-starter) | ガイド、データから作るページ、`ko/` と `ja/` の韓国語と日本語 | `terminal` | [デモ](https://modootoday.github.io/jekyll-theme-modootoday-docs-starter/ "new-window") |
+| [blog](https://github.com/modootoday/jekyll-theme-modootoday-blog-starter) | 投稿、著者ページ、アーカイブ、フィード | `editorial` | [デモ](https://modootoday.github.io/jekyll-theme-modootoday-blog-starter/ "new-window") |
+| [landing](https://github.com/modootoday/jekyll-theme-modootoday-landing-starter) | ヒーロー、料金、法的ページ | `product` | [デモ](https://modootoday.github.io/jekyll-theme-modootoday-landing-starter/ "new-window") |
+| [saas](https://github.com/modootoday/jekyll-theme-modootoday-saas-starter) | 機能、料金、顧客事例、変更履歴、ロードマップ | `product` | [デモ](https://modootoday.github.io/jekyll-theme-modootoday-saas-starter/ "new-window") |
+| [help-center](https://github.com/modootoday/jekyll-theme-modootoday-help-center-starter) | トピックのハブ、記事、よくある質問、英語・韓国語・日本語の用語集 | なし（基本の見た目） | [デモ](https://modootoday.github.io/jekyll-theme-modootoday-help-center-starter/ "new-window") |
+| [portfolio](https://github.com/modootoday/jekyll-theme-modootoday-portfolio-starter) | プロジェクトページのある作品一覧、履歴書、リンクページ、問い合わせフォーム | `studio` | [デモ](https://modootoday.github.io/jekyll-theme-modootoday-portfolio-starter/ "new-window") |
+| [company](https://github.com/modootoday/jekyll-theme-modootoday-company-starter) | チームページ、求人 | `studio` | [デモ](https://modootoday.github.io/jekyll-theme-modootoday-company-starter/ "new-window") |
+| [oss](https://github.com/modootoday/jekyll-theme-modootoday-oss-starter) | インストール手順、リリース、スポンサー | `terminal` | [デモ](https://modootoday.github.io/jekyll-theme-modootoday-oss-starter/ "new-window") |
+| [course](https://github.com/modootoday/jekyll-theme-modootoday-course-starter) | シラバス、レッスン、ハンドブック | なし（基本の見た目） | [デモ](https://modootoday.github.io/jekyll-theme-modootoday-course-starter/ "new-window") |
+| [newsroom](https://github.com/modootoday/jekyll-theme-modootoday-newsroom-starter) | トップページ、セクション、記事 | `editorial` | [デモ](https://modootoday.github.io/jekyll-theme-modootoday-newsroom-starter/ "new-window") |
+| [conference](https://github.com/modootoday/jekyll-theme-modootoday-conference-starter) | スケジュール、セッションページ、会場 | `stage` | [デモ](https://modootoday.github.io/jekyll-theme-modootoday-conference-starter/ "new-window") |
+| [podcast](https://github.com/modootoday/jekyll-theme-modootoday-podcast-starter) | 音声と番組ノートのあるエピソード、購読ページ | `stage` | [デモ](https://modootoday.github.io/jekyll-theme-modootoday-podcast-starter/ "new-window") |
+| [marketplace](https://github.com/modootoday/jekyll-theme-modootoday-marketplace-starter) | 絞り込みのあるプラグインとスキル、公開者、ポリシー | `product` | [デモ](https://modootoday.github.io/jekyll-theme-modootoday-marketplace-starter/ "new-window") |
 
 どれかから始めるには、そのリポジトリで **Use this template** を選び、GitHub Pages のソースを GitHub Actions にします。コピーは `remote_theme` でテーマを読み込み、`Gemfile`、`README.md`、スタブ、そしてサイトをビルドし `modootoday-check` を実行してからデプロイする Pages ワークフローが入っています。`_config.demo.yml` も入っていますが、これはそのスターター自身のライブデモの設定（[ショーケース](../reference/showcase.ja.md)のバーまたはピルと `noindex`）です。ワークフローはスターター自身のリポジトリでだけこの設定をビルドに重ねるので、コピーはこの設定なしでビルドされます。ファイルは削除してもかまいません。テーマの gem を使う Jekyll 4 で始めるには、テーマのリポジトリを `--recurse-submodules` 付きでクローンした場所で `bundle exec rake starters:render` を実行し、`pkg/starters/jekyll4/<name>/` をコピーします。
 

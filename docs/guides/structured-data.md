@@ -98,7 +98,7 @@ schema: {type: DefinedTerm}
 term_set: /glossary/
 ```
 
-**LearningResource.** Set it for one page with `schema: {type: LearningResource}`, or for a layout with `schema.layouts: {doc: LearningResource}`. It reads the same front matter as the course layout: `level` (`educationalLevel`), `minutes` (`timeRequired`), `teaches` and `resource_type` (`learningResourceType`), with the site publisher as `provider`.
+**LearningResource.** Set it for one page with `schema: {type: LearningResource}`, or for a layout with `schema.layouts: {doc: LearningResource}`. It reads the same front matter as the `course` layout: `level` (`educationalLevel`), `minutes` (`timeRequired`), `teaches` and `resource_type` (`learningResourceType`), with the site publisher as `provider`.
 
 ## Checking
 

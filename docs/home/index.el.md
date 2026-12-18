@@ -7,7 +7,7 @@ hero: {visual: showcase}
 title: Αρχική
 description: Τεκμηρίωση σε απλό Markdown, ευανάγνωστη στο GitHub, στο GitHub Pages και για πράκτορες τεχνητής νοημοσύνης.
 sections:
-  - {c: features, name: why, cols: 3}
+  - {c: features, name: why, cols: 2}
   - {c: tabs, name: quickstart}
   - journey
   - {c: cta, name: start}
@@ -24,6 +24,7 @@ last_modified_at: 2026-12-16T23:11:39+00:00
 - **Μόνο τυπικό Markdown** — Ειδοποιήσεις, πίνακες, λίστες και μπλοκ κώδικα. Χωρίς HTML, Liquid ή επεκτάσεις kramdown στις σελίδες σας.
 - **Λειτουργεί στο GitHub Pages** — Θέμα μόνο με Liquid για την κλασική δόμηση `github-pages`, και Jekyll 4 για όλα τα υπόλοιπα.
 - **Αναγνώσιμο από πράκτορες** — Κάθε σελίδα έχει μια πανομοιότυπη, byte προς byte, έκδοση Markdown, καθώς και `llms.txt` και `llms-full.txt`.
+- **Προρρυθμίσεις και αρχικοί ιστότοποι** — Πέντε [προρρυθμίσεις](../guides/customize.md#presets) αλλάζουν την εμφάνιση ενός ιστότοπου με ένα κλειδί, και δεκατρείς [αρχικοί ιστότοποι](../guides/install.md#starter-sites) λειτουργούν ως αποθετήρια προτύπων με ζωντανές επιδείξεις.
 
 ## Γρήγορη έναρξη
 
@@ -49,10 +50,10 @@ permalink: pretty
 
 ## Η διαδρομή σας στην τεκμηρίωση
 
-1. [Εγκαταστήστε](../guides/install.md) το θέμα στο GitHub Pages ή στο Jekyll 4.
+1. [Εγκαταστήστε](../guides/install.md) το θέμα στο GitHub Pages ή στο Jekyll 4, ή αντιγράψτε έναν από τους δεκατρείς [αρχικούς ιστότοπους](../guides/install.md#starter-sites) με τη ζωντανή επίδειξή του.
 2. [Γράψτε την πρώτη σας σελίδα](../guides/first-page.md) σε απλό Markdown.
 3. Επιλέξτε από τα [στοιχεία](../components/index.md) και τη [σελίδα με όλα τα στοιχεία](../components/kitchen-sink.md).
-4. Ρυθμίστε τη [διαμόρφωση](../guides/configuration.md) και [προσαρμόστε την εμφάνιση](../guides/customize.md) με tokens και `_sass`.
+4. Ρυθμίστε τη [διαμόρφωση](../guides/configuration.md), διαλέξτε μία από τις πέντε [προρρυθμίσεις](../guides/customize.md#presets) και [προσαρμόστε την εμφάνιση](../guides/customize.md) με tokens και `_sass`.
 5. Κάντε τον ιστότοπο [αναγνώσιμο από πράκτορες](../guides/agents.md) με εκδόσεις Markdown και `llms.txt`.
 
 > [!NOTE]

@@ -7,7 +7,7 @@ hero: {visual: showcase}
 title: Início
 description: Documentação em Markdown simples que fica bem no GitHub, no GitHub Pages e para agentes de IA.
 sections:
-  - {c: features, name: why, cols: 3}
+  - {c: features, name: why, cols: 2}
   - {c: tabs, name: quickstart}
   - journey
   - {c: cta, name: start}
@@ -24,6 +24,7 @@ O jekyll-theme-modootoday transforma GitHub Flavored Markdown padrão em um site
 - **Só Markdown padrão** — Alertas, tabelas, listas e blocos de código. Nada de HTML, Liquid ou extensões do kramdown nas suas páginas.
 - **Funciona no GitHub Pages** — Um tema só com Liquid para o build clássico `github-pages`, e Jekyll 4 para todo o resto.
 - **Legível para agentes** — Toda página tem uma versão Markdown idêntica byte a byte, além de `llms.txt` e `llms-full.txt`.
+- **Presets e sites iniciais** — Cinco [presets](../guides/customize.md#presets) mudam o visual do site com uma só chave, e treze [sites iniciais](../guides/install.md#starter-sites) funcionam como repositórios modelo com demos ao vivo.
 
 ## Início rápido
 
@@ -49,10 +50,10 @@ permalink: pretty
 
 ## Seu caminho pela documentação
 
-1. [Instale](../guides/install.md) o tema no GitHub Pages ou no Jekyll 4.
+1. [Instale](../guides/install.md) o tema no GitHub Pages ou no Jekyll 4, ou copie um dos treze [sites iniciais](../guides/install.md#starter-sites) com sua demo ao vivo.
 2. [Escreva sua primeira página](../guides/first-page.md) em Markdown simples.
 3. Escolha entre os [componentes](../components/index.md) e a [página com todos os componentes](../components/kitchen-sink.md).
-4. Ajuste na [configuração](../guides/configuration.md) e [personalize](../guides/customize.md) o visual com tokens e `_sass`.
+4. Ajuste na [configuração](../guides/configuration.md), escolha um dos cinco [presets](../guides/customize.md#presets) e [personalize](../guides/customize.md) o visual com tokens e `_sass`.
 5. Deixe o site [legível para agentes](../guides/agents.md) com versões Markdown e `llms.txt`.
 
 > [!NOTE]

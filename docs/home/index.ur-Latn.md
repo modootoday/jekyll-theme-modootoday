@@ -7,7 +7,7 @@ hero: {visual: showcase}
 title: Home
 description: Docs jo saada Markdown hi rehti hain, aur GitHub, GitHub Pages aur AI agents ke liye aasaani se parhi jati hain.
 sections:
-  - {c: features, name: why, cols: 3}
+  - {c: features, name: why, cols: 2}
   - {c: tabs, name: quickstart}
   - journey
   - {c: cta, name: start}
@@ -24,6 +24,7 @@ jekyll-theme-modootoday standard GitHub Flavored Markdown ko ek saaf suthri docu
 - **Sirf standard Markdown** — Alerts, tables, lists aur code blocks. Aap ke pages mein HTML, Liquid ya kramdown extras ki zaroorat nahin.
 - **GitHub Pages par chalta hai** — Classic `github-pages` build ke liye sirf Liquid wala theme, aur baaqi sab ke liye Jekyll 4.
 - **Agents ke liye readable** — Har page ka byte-for-byte same Markdown version hai, saath mein `llms.txt` aur `llms-full.txt` bhi.
+- **Presets aur starter sites** — Paanch [presets](../guides/customize.md#presets) ek hi key se site ka look badal dete hain, aur terah [starter sites](../guides/install.md#starter-sites) live demos ke saath template repositories ke taur par chalti hain.
 
 ## Fori aaghaz
 
@@ -49,10 +50,10 @@ permalink: pretty
 
 ## Docs mein aap ka raasta
 
-1. Theme ko GitHub Pages ya Jekyll 4 par [install karein](../guides/install.md).
+1. Theme ko GitHub Pages ya Jekyll 4 par [install karein](../guides/install.md), ya terah [starter sites](../guides/install.md#starter-sites) mein se koi ek us ke live demo ke saath copy karein.
 2. Saada Markdown mein [apna pehla page likhein](../guides/first-page.md).
 3. [Components](../components/index.md) aur [tamam components wale page](../components/kitchen-sink.md) se chunein.
-4. [Configuration](../guides/configuration.md) mein settings badlein aur tokens aur `_sass` se look [customize karein](../guides/customize.md).
+4. [Configuration](../guides/configuration.md) mein settings badlein, paanch [presets](../guides/customize.md#presets) mein se koi ek chunein, aur tokens aur `_sass` se look [customize karein](../guides/customize.md).
 5. Markdown versions aur `llms.txt` se site ko [agents ke liye readable](../guides/agents.md) banayein.
 
 > [!NOTE]
