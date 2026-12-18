@@ -9,7 +9,7 @@ author: modootoday-ko
 categories: [가이드]
 tags: [컴포넌트, 아카이브]
 description: "클래식 GitHub Pages에서도 동작하는 분류별 아카이브 페이지."
-last_modified_at: 2026-12-17T01:14:00+00:00
+last_modified_at: 2026-12-18T21:56:14+00:00
 ---
 # 태그·카테고리 아카이브
 

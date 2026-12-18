@@ -64,7 +64,7 @@ sections:
   - pagination
   - search
   - theme-toggle
-last_modified_at: 2026-12-17T12:23:43+00:00
+last_modified_at: 2026-12-18T21:56:14+00:00
 ---
 # 컴포넌트
 
