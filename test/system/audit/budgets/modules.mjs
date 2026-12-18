@@ -31,7 +31,7 @@ export function checkModules(site, rows, fails, warns) {
       fails.push(`${r.file}: ${gzip} B gzip > cap ${r.cap} B (raise the cap to ${capFor(gzip)} in the same change, with the reason)`);
     } else if (gzip > NEAR * r.cap) {
       warns.push(`${r.file}: ${gzip} B gzip is within ${Math.round((1 - NEAR) * 100)}% of cap ${r.cap} B; the cap to use when it grows is ${capFor(gzip)}`);
-    } else if (r.cap > 2 * gzip) {
+    } else if (r.cap > 2 * gzip && capFor(gzip) < r.cap) {
       warns.push(`${r.file}: cap ${r.cap} B is over twice the measured ${gzip} B gzip; lower it to ${capFor(gzip)}`);
     }
   }

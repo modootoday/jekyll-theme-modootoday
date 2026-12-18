@@ -64,6 +64,21 @@ test("over the cap fails that file only; a loose cap warns; a theme file without
   assert.match(warns[0], /^css\/modootoday\/small\.css: cap 1024 B is over twice/);
 });
 
+test("a small file already at its lowest valid cap does not warn even when cap > 2x size", async () => {
+  const { parseRegistry } = await load("registry.mjs");
+  const { checkModules, capFor } = await load("modules.mjs");
+  const css = text(6);
+  const size = gz(css);
+  const cap = capFor(size);
+  assert.ok(cap > 2 * size, `expected ${cap} > ${2 * size}`);
+  const dir = site({ "css/modootoday/tiny.css": css });
+  const fails = [];
+  const warns = [];
+  checkModules(dir, parseRegistry(registry(`tiny|css|/assets/css/modootoday/tiny.css|||${cap}`)), fails, warns);
+  assert.deepStrictEqual(fails, []);
+  assert.deepStrictEqual(warns, []);
+});
+
 test("a file near its cap warns with the cap to use; one well under it does not", async () => {
   const { parseRegistry } = await load("registry.mjs");
   const { checkModules, capFor } = await load("modules.mjs");
