@@ -48,3 +48,17 @@ test("stays hidden with nothing kept or without the manifest link", async () => 
   assert.strictEqual((await page({ "mt:/docs/:pages:1": {} })).hidden, true);
   assert.strictEqual((await page({ "mt:/docs/:pages:1": { "https://x.test/docs/a/": "<title>A</title>" } }, "")).hidden, true);
 });
+
+// Every kept page is on this site, so its " · <site name>" title suffix is dropped; a title that is only the site name stays.
+test("drops the site name the kept titles end with", async () => {
+  const og = (name) => `<meta property="og:site_name" content="${name}">`;
+  const box = await page({
+    "mt:/docs/:pages:1": {
+      "https://x.test/docs/a/": `<title>Guide · Docs</title>${og("Docs")}`,
+      "https://x.test/docs/": `<title>Docs</title>${og("Docs")}`,
+      "https://x.test/docs/ko/a/": `<title>안내 · 문서</title>${og("문서")}`,
+      "https://x.test/docs/b/": "<title>Mid · Docs · Other</title>",
+    },
+  });
+  assert.deepStrictEqual([...box.querySelectorAll("li a")].map((a) => a.textContent), ["Guide", "Docs", "안내", "Mid · Docs · Other"]);
+});

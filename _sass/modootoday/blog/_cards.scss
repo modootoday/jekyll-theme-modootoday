@@ -65,7 +65,8 @@
         padding-block-start: 0; margin-block-start: 0; }
     }
   }
-  .mt-badge[data-variant="featured"] { background: mt(primary); color: mt(primary-foreground); }
+  // One badge style for the lead card on blog and news lists (L38): a filled, uppercase pill.
+  .mt-badge[data-variant="featured"] { background: mt(primary); color: mt(primary-foreground); font-weight: 700; text-transform: uppercase; }
   .mt-pager { justify-content: space-between; align-items: center; }
   .mt-pager-count { color: mt(muted-foreground); font-size: .875rem; }
   .mt-avatar { border-radius: 50%; vertical-align: middle; object-fit: cover; }

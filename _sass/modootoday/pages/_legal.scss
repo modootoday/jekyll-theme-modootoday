@@ -10,7 +10,9 @@
   // Accessibility statement facts (layout: accessibility): label and value side by side, the label column at most 40%.
   .mt-a11y-facts { display: grid; grid-template-columns: fit-content(40%) 1fr; gap: .375rem 1rem; margin: 0 0 2rem; }
   .mt-a11y-facts dt { font-weight: 600; }
-  .mt-a11y-facts dd { margin: 0; }
+  .mt-a11y-facts dd { margin: 0; min-width: 0; }
+  // A URL printed as link text breaks anywhere rather than widen a phone page (WCAG 1.4.10).
+  .mt-legal-body :is(dd, li) > a { overflow-wrap: anywhere; }
   // One narrow column at the container's start edge, under the logo: title, dates, contents and body.
   .mt-main.mt-legal > article { max-inline-size: mt(narrow); }
   @media print {

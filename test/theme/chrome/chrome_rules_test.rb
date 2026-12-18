@@ -76,7 +76,7 @@ class ChromeRulesTest < Minitest::Test
   end
 
   def test_split_spacing_sidebar_and_news_rules
-    assert_match(/@container\(min-width:40rem\)\{\.mt-c-split>\.mt-section-in\{[^}]*align-items:start/, css("modootoday/structure/split.css"))
+    assert_match(/@container\(min-width:56rem\)\{\.mt-c-split>\.mt-section-in\{[^}]*align-items:start/, css("modootoday/structure/split.css"))
     core = css("modootoday.css")
     assert_includes core, ".mt-doc.mt-section-body>h2:first-child"
     assert_includes css("modootoday/chrome/doc-nav.css"), ":is(.mt-page-meta,.mt-page-feedback)+.mt-pagination"
@@ -85,6 +85,6 @@ class ChromeRulesTest < Minitest::Test
     blog = css("modootoday-blog.css")
     assert_includes blog, ".mt-news-secondary.mt-post-list>:last-child:nth-child(odd){grid-column:1/-1}"
     assert_includes blog, "repeat(auto-fit,minmax(min(100%,18rem),1fr))"
-    assert_match(/\.mt-badge-breaking,\.mt-news\.mt-badge\[data-variant="?featured"?\]\{font-weight:700;text-transform:uppercase\}/, blog)
+    assert_includes blog, ".mt-badge-breaking{font-weight:700;text-transform:uppercase}"
   end
 end

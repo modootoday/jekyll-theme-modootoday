@@ -135,6 +135,14 @@ class TranslationNoteTest < Minitest::Test
     assert_match %r{<div class="mt-prose">\s*<blockquote class="mt-callout mt-callout-note"[^>]*data-part="translation"}, h
   end
 
+  # The note is a callout, so its sheet loads on every page that prints it, though the body itself has no callout (NF-2).
+  def test_a_page_with_the_note_links_the_callout_sheet
+    sheet = "/assets/css/modootoday/content/inline.css"
+    %w[ko/guide ko/hero ko/home 2026/10/02/annyeong].each { |pg| assert_includes read(pg), sheet, pg }
+    LAYOUTS.each { |l| assert_includes read("ko/l-#{l}"), sheet, "layout #{l}" }
+    refute_includes read("ko/plain"), sheet, "no note, no callout: no sheet"
+  end
+
   def test_no_note_without_the_key_an_original_or_a_translation
     assert_nil note(read("ko/plain"))
     assert_nil note(read("guide")), "a default-language page is no translation"

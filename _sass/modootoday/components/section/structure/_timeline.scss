@@ -4,6 +4,8 @@
   .mt-c-timeline > h3, .mt-c-timeline > h3 ~ * { position: relative; margin-inline-start: .5rem; padding-inline-start: 1.5rem; border-inline-start: 2px solid var(--mt-timeline-line);
     margin-top: 0; margin-bottom: 0; }
   .mt-c-timeline > h3 { padding-top: 1.25rem; font-size: .8125rem; font-weight: 600; letter-spacing: .02em; color: mt(muted-foreground); font-family: mt(font-mono); }
+  // Arabic-script labels join their letters: spacing and a monospace face would break the joins.
+  .mt-c-timeline > h3:is(:lang(ar), :lang(fa), :lang(ur), :lang(ps), :lang(ckb), :lang(sd), :lang(ug)) { letter-spacing: normal; font-family: mt(font-sans); }
   .mt-c-timeline > h2 + h3 { margin-top: 1rem; }
   .mt-c-timeline > h3 ~ * { padding-bottom: .5rem; }
   .mt-c-timeline > h3::before, .mt-c-timeline > ol > li::before { content: ""; position: absolute; inset-inline-start: -.45rem; top: 1.55rem;

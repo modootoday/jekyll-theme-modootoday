@@ -16,6 +16,8 @@
     background: mt(brand); }
   details.mt-lang { position: relative; flex: none; }
   @media (min-width: 64rem) and (max-width: 79.99rem) { .mt-header-inner { column-gap: .75rem; } }
+  // From 64rem a name up to 20rem keeps one line (search shrinks first); a longer one still takes the second line.
+  @media (min-width: 64rem) { .mt-site-title { flex-shrink: 0; max-inline-size: 20rem; } }
   // Below 64rem the nav is a menu button at the end of the row; the title takes the free space.
   @media (max-width: 63.99rem) { .mt-header-inner { column-gap: .5rem; } .mt-site-title { margin-inline-end: auto; font-size: .9375rem; } }
   // Below 40rem a second line crowds the row: one line ending in an ellipsis (the full name stays the link's name).
