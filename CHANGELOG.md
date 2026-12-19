@@ -6,7 +6,11 @@ The content rules have their own version header (`md-components v1`) in [RULES.m
 
 ## [Unreleased]
 
+## [1.13.0] - 2026-12-19
+
 Visual: studio, editorial and terminal starters: filter chips, tags, badges and the brand mark take the preset's corners. studio and editorial marketing and detail pages: the primary action is a text link; product and stage: those actions and form submits are brand-filled; editorial h1 and h2 slightly larger. marketing layouts: the page title is smaller (h1 size) and takes the preset's weight and tracking. wide pages (company home and similar): intro paragraphs wrap at the measure. pricing pages and sections: only the recommended plan's button is filled, and that plan is ringed. the docs blog demo and the blog starter's index show a Subscribe (Atom) link under the list. the conference schedule's cards read "10:00–10:40 · Hall A, Seoul"; the help-center ar footer copyright keeps its order. the components page's Figure section gains a photo that opens larger when selected. at 360 the docs' three-column tables (accessibility keyboard table, blog-news demos, shells) stack into label and value blocks in every language instead of wrapping words mid-word. the company and saas starters' job pages show "Full-time" instead of "full-time". ar and fa pages show `_sass` and the `_config.yml` tab with the underscore first, and the package name in the home lead as code. code blocks, the kitchen-sink tab strip and the components TOC show an edge shade where they scroll; the kitchen-sink figure scales at 360; diff tints run to the scroll end. the components page's Split section and the kitchen-sink split hero start the visual at the top; the kitchen-sink hero title is smaller and stays on one line. every docs header shows "EN" (or the page language) beside the globe and a "/" key in the search box at 1024 and 1440; ar and fa headers at 360 show the search icon button instead of an empty field. docs categories/ loses the sidebar; authors/modootoday/ gains a breadcrumb; nested groups in the Layouts sidebar show chevrons; on posts at 360 the sidebar disclosure reads the section name. one rule above the pager on every docs page with the feedback row; the kitchen-sink Split section has one rule and its dots beside the heading. docs news/ at 1440: the third secondary story spans the column with a wide cover, category sections fill the row, and FEATURED is bold uppercase. every docs header logo is a hexagon without lettering. dark code blocks, titles and copy buttons are #262626; skeleton placeholders are visible on white; hero titles below about 530px are 4px smaller. short docs pages with the sidebar (recipes/figures/ at 1440) lose the blank band above the edit row; long pages are unchanged. ko pages with an embed: the notice reads "선택할 때만 불러와요. 출처:". translation notes load callout styles; split sections stay stacked beside a sidebar or TOC (56rem); Japanese h1 scales down on phones; mobile post sidebars show category or sidebar label; RTL search hint, meta dates, and timeline labels stay ordered; Chinese language codes keep their region; site title keeps one line from 64rem; featured badges match breaking style; offline list aligns start without site-name suffix; accessibility links wrap and print Last updated once; posts print Updated once; ticket prices group digits; phone page-meta stacks without leading dots; home meta rows match section width; stacked table cells align start; hero hyphenation tightens.
+
+1.13.0 closes the post-1.12 design, surface, and search audit. Presets now reach every primary action, `radius-pill` and `radius-mark` tokens, marketing page titles, wide-page reading measure, and pricing plans. New opt-in capabilities cover search and crawler controls (`robots:` directives, the `robots` layout, `modootoday-stubs --last-modified`, `modootoday-check --rich-results`, `indexnow`, and answer-first `summary:` / `sources:`), podcast RSS feeds (`layout: podcast-feed`), an `accessibility` statement layout, synced tab groups (`tabs_sync`), image zoom, a reading progress bar, and `content_visibility`. Responsive tables stack consistently across languages, right-to-left ordering and scroll cues are tightened, header chrome adds language codes and a `/` search hint, and translation notes load callout styles everywhere.
 
 ### Added
 
@@ -43,7 +47,7 @@ Visual: studio, editorial and terminal starters: filter chips, tags, badges and 
 - The gem description names the five presets and the thirteen starter sites with live demos.
 - Opt-in content_visibility lets browsers skip drawing off-screen sections of long doc pages, archives and changelogs until the reader scrolls near them. (adr:modootoday/20261217050330)
 - The install guide's minimal configuration now sets `sass: {style: compressed}`, which the theme's size caps assume. (adr:modootoday/20261217090140)
-- Sync localized homes, post translation notes, and re-audit copy
+- Localized docs home pages, post translation notes, and re-audit documentation copy are brought into sync.
 
 ### Fixed
 
@@ -94,7 +98,7 @@ Visual: studio, editorial and terminal starters: filter chips, tags, badges and 
 - The Korean notice on a click-to-load embed uses the polite 해요체 of the rest of the interface.
 - `modootoday-stubs --check` no longer reports a stub or stamped page with non-ASCII text as out of date right after `--write`. (adr:modootoday/20261217005305)
 - Resolve re-audit layout, RTL, badge, and translation-note defects across sheets, templates, and offline titles. (adr:modootoday/20261217123956)
-- Warn on noindex sitemap entries and match PWA stubs by shape
+- `modootoday-check` warns on `noindex` pages listed in `sitemap.xml`, and `modootoday-stubs` matches PWA stubs by shape so reference pages receive `last_modified_at` stamps.
 
 ## [1.12.0] - 2026-12-16
 
@@ -759,7 +763,8 @@ Internal development milestones, never released. They are all part of 1.0.0.
 - Example: `sass.silence_deprecations: [import]` for Dart Sass; `llms.txt` per language generated instead of hand-written.
 - Raw `<name>.md` copies in `_site` on GitHub Pages: caused by content files without front matter (rendered by `jekyll-optional-front-matter` and also copied). Front matter is now required and checked.
 
-[Unreleased]: https://github.com/modootoday/jekyll-theme-modootoday/compare/v1.12.0...HEAD
+[Unreleased]: https://github.com/modootoday/jekyll-theme-modootoday/compare/v1.13.0...HEAD
+[1.13.0]: https://github.com/modootoday/jekyll-theme-modootoday/releases/tag/v1.13.0
 [1.12.0]: https://github.com/modootoday/jekyll-theme-modootoday/releases/tag/v1.12.0
 [1.11.0]: https://github.com/modootoday/jekyll-theme-modootoday/releases/tag/v1.11.0
 [1.10.0]: https://github.com/modootoday/jekyll-theme-modootoday/releases/tag/v1.10.0

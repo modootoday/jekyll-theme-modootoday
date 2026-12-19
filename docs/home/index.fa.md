@@ -11,7 +11,7 @@ sections:
   - {c: tabs, name: quickstart}
   - journey
   - {c: cta, name: start}
-last_modified_at: 2026-12-18T22:53:42+00:00
+last_modified_at: 2026-12-19T01:50:06+00:00
 ---
 # مستنداتی که Markdown ساده می‌مانند
 
@@ -31,14 +31,14 @@ last_modified_at: 2026-12-18T22:53:42+00:00
 ### remote_theme
 
 ```yaml
-remote_theme: modootoday/jekyll-theme-modootoday@v1.12.0
+remote_theme: modootoday/jekyll-theme-modootoday@v1.13.0
 plugins: [jekyll-remote-theme]
 ```
 
 ### Gemfile
 
 ```ruby
-gem "jekyll-theme-modootoday", "~> 1.12"
+gem "jekyll-theme-modootoday", "~> 1.13"
 ```
 
 ### _config.yml
