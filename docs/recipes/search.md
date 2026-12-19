@@ -2,7 +2,7 @@
 nav_order: 25
 title: Search
 description: Turn on the header search, choose what the index holds and how queries match, and let readers filter a long list or table.
-last_modified_at: 2026-12-17T13:02:15+00:00
+last_modified_at: 2026-12-19T16:20:40+00:00
 ---
 # Search
 
@@ -14,6 +14,10 @@ Add a `search.json` file at the site root, with `layout: null` in its front matt
 
 The search box appears in the header of every page. Pages with `search: false` in their front matter, and pages without a title, are left out.
 
+On multilingual sites, add per-language shards such as `en/search.json`, `ko/search.json` and `ja/search.json` with `lang: <lang>` in their front matter and the same include; each page loads only its own language shard and falls back to `/search.json` when no shard exists.
+
+By default, Liquid also indexes `h2` and `h3` headings (`url#id`, heading text, parent page title and a 25-word excerpt) so results link directly to matching sections. Set `headings: false` under `modootoday.search` to emit page-level entries only.
+
 ## Choose what is indexed
 
 ```yaml
@@ -23,6 +27,7 @@ modootoday:
     collections: [skills]       # collections with output: true, indexed after the posts
     fields: [description, tags] # front matter searched together with the text
     exclude: [/v1/]             # URL prefixes left out, such as an old version of the docs
+    headings: false             # optional: disable h2/h3 heading anchor entries (default true)
 ```
 
 A longer text finds more, but every reader downloads the whole index on the first search. `modootoday-check` warns when the built `search.json` is over 1.5 MB.

@@ -1,0 +1,8 @@
+---
+layout: null
+lang: ja
+permalink: /ja/search.json
+source_rev: sha256:54b8fb6f0201
+search: false
+---
+{% include modootoday/search.json %}

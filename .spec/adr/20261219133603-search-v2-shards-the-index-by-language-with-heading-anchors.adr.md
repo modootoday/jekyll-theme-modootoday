@@ -1,9 +1,9 @@
 ---
 id: adr:modootoday/20261219133603
 title: Search v2 shards the index by language with heading anchors
-status: draft
+status: active
 created: 2026-12-19T13:36:03Z
-updated: 2026-12-19T14:45:00Z
+updated: 2026-12-19T16:18:00Z
 rel:
   governs: [_layouts/search.html, _includes/modootoday, assets/js/modootoday/chrome, lib/modootoday/check/config/keys/pages/search.rb]
   evidence: [research:modootoday/20261216220134, research:modootoday/20261219144500]

@@ -6,7 +6,7 @@ module Modootoday
       # modootoday.search: what the search.json include indexes (words, collections, fields, exclude) and how chrome/search.js
       # matches (match, compact, results). fallback belongs to the search layout (layouts/shells.rb).
       module Search
-        KEYS = %w[words collections fields exclude match compact results fallback].freeze
+        KEYS = %w[words collections fields exclude match compact results headings fallback].freeze
         MATCH = %w[substring terms].freeze
         FIELD = /\A[A-Za-z_][\w-]*\z/
 
@@ -18,6 +18,7 @@ module Modootoday
           errs << ".results must be a whole number from 1 (got #{map['results'].inspect})" if map.key?("results") && !count?(map["results"], 1)
           errs << ".match must be substring or terms (got #{map['match'].inspect})" if map.key?("match") && !MATCH.include?(map["match"])
           errs << ".compact must be true or false" if map.key?("compact") && ![true, false].include?(map["compact"])
+          errs << ".headings must be true or false" if map.key?("headings") && ![true, false].include?(map["headings"])
           errs << ".fields must be a list of front matter keys such as [description, tags]" if map.key?("fields") && !list?(map["fields"], FIELD)
           errs << ".exclude must be a list of URL prefixes that start with / (such as /v1/)" if map.key?("exclude") && !list?(map["exclude"], %r{\A/})
           errs.concat(collections(map["collections"], site_cfg)) if map.key?("collections")
@@ -42,6 +43,7 @@ module Modootoday
 
       Schema.register(Key.new(name: "search", type: :map, message: "must be a map such as {match: terms, compact: true}",
                               check: ->(ctx, path, v) { Search.errors(v, ctx.site_cfg).each { |e| ctx.errs << "_config.yml: #{path}#{e}" } }))
+      Schema.register(Key.new(name: "webmcp", type: :bool, message: "must be true or false"))
     end
   end
 end

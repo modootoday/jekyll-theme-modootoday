@@ -1,0 +1,7 @@
+---
+layout: null
+lang: en
+permalink: /en/search.json
+search: false
+---
+{% include modootoday/search.json %}

@@ -10,4 +10,5 @@
 {%- assign _mst = _msf | append: _mst -%}
 {%- unless _first %},{% endunless -%}{%- assign _first = false -%}
 {"title":{{ include.p.title | jsonify }},"url":{{ include.p.url | relative_url | jsonify }},"lang":{{ include.p.lang | default: site.lang | default: "en" | jsonify }},"text":{{ _mst | jsonify }}}
+{%- if include.html and _ms_headings != false -%}{%- include modootoday/search/headings.html p=include.p html=include.html -%}{%- endif -%}
 {%- endunless -%}

@@ -19,9 +19,20 @@ export function init(root) {
   if (form) {
     form.addEventListener("focusin", start, { once: true });
     form.addEventListener("submit", (e) => {
+      if (e.agentInvoked && typeof e.respondWith === "function") {
+        if (!doc.mtWebmcpRegistered) {
+          e.preventDefault();
+          const q = form.querySelector('input[type="search"]')?.value || "";
+          e.respondWith(start().then(() => (box.mtSearchAgent ? box.mtSearchAgent(q) : { content: [{ type: "text", text: "[]" }] })));
+        }
+        return;
+      }
       e.preventDefault();
       start();
     });
+  }
+  if (box.hasAttribute("data-webmcp") && doc.modelContext?.registerTool) {
+    start();
   }
   if (win?.location?.search && new URLSearchParams(win.location.search).get("q")?.trim()) {
     start();
