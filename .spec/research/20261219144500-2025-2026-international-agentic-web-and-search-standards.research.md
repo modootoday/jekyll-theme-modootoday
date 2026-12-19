@@ -3,7 +3,7 @@ id: research:modootoday/20261219144500
 title: 2025-2026 international agentic web, AI preference, and search standards
 status: active
 created: 2026-12-19T14:45:00Z
-updated: 2026-12-19T14:45:00Z
+updated: 2026-12-19T14:52:00Z
 rel:
   governs: [_includes/modootoday, _layouts, assets/js/modootoday, lib/modootoday, docs]
 ---
@@ -92,7 +92,15 @@ Keeping distribution specs separate from general web-publishing features prevent
 - **Dynamic NLWeb (`/ask`, `/mcp`)**: requires vector DB, LLM backend, auth, and rate limiting.
 - **W3C AI Agent Protocol CG (`did:wba` / ANP)**: low value for read-only static documentation and blogs.
 
-## 6. Verification gaps to re-check before freezing future normative specs
+## 6. Latest-standard-only scoping policy
+
+To keep maintenance focused and avoid broad legacy compatibility matrices, 1.14 targets only the latest canonical revision of each adopted standard:
+
+- WebMCP: `document.modelContext` only (no legacy `navigator.modelContext` fallback or deprecated `provideContext`).
+- AI usage preferences: Bing `ai-grounding`/`ai-training` meta tags, shared `robots.txt` `__usage_ai-training`, and IETF `aipref` `Content-Usage` only (no Cloudflare `Content-Signal`, W3C TDMRep, or RSL 1.0 duplicate layers in theme core; sites needing them may add raw lines or static files).
+- Agent discovery: no legacy `/.well-known/skills/`, A2A v0.3 `/.well-known/agent.json`, or superseded MCP `SEP-1649` `/.well-known/mcp*`. Upstream SAM `0.2.0-draft` proposals favor clean replacement to ARD (`/.well-known/ard.json`) over indefinite dual-mirroring.
+
+## 7. Verification gaps to re-check before freezing future normative specs
 
 - Primary-doc check of exact `draft-ietf-aipref-vocab-09` optional tokens beyond `train-ai`, `ai-use`, and `search`.
 - Raw GitHub Pages `Content-Type` header behavior for `.jsonl` feeds (testing live after deploy).

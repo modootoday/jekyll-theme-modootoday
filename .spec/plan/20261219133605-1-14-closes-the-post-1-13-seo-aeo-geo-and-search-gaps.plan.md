@@ -3,7 +3,7 @@ id: plan:modootoday/20261219133605
 title: 1.14 closes the post-1.13 SEO, AEO, GEO, search, and SAM gaps
 status: draft
 created: 2026-12-19T13:36:05Z
-updated: 2026-12-19T14:45:00Z
+updated: 2026-12-19T14:52:00Z
 rel:
   depends_on: [adr:modootoday/20261219133600, adr:modootoday/20261219133601, adr:modootoday/20261219133602, adr:modootoday/20261219133603, adr:modootoday/20261219133604, adr:modootoday/20261219135600, adr:modootoday/20261219144501, adr:modootoday/20261219144502, adr:modootoday/20261219144503]
   evidence: [audit:modootoday/20261216215241, research:modootoday/20261216220134, research:modootoday/20261217114126, research:modootoday/20261219144500]
@@ -35,7 +35,7 @@ Execute the post-1.13.0 improvements under Spec-First governance (`adr:modootoda
 ### WP2: Search v2 and opt-in WebMCP (`adr:modootoday/20261219133603`, `adr:modootoday/20261219144501`)
 
 - Implement per-language search shards and Liquid-extracted `h2`/`h3` heading anchors.
-- Implement opt-in `modootoday.webmcp` declarative HTML search form attributes (`toolname`, `tooldescription`, `toolautosubmit`, `toolparamdescription`) and read-only `document.modelContext` tool registration (with legacy `navigator.modelContext` fallback) plus `SubmitEvent.agentInvoked` / `e.respondWith()`.
+- Implement opt-in `modootoday.webmcp` declarative HTML search form attributes (`toolname`, `tooldescription`, `toolautosubmit`, `toolparamdescription`) and read-only `document.modelContext` tool registration (latest spec only, no `navigator.modelContext` fallback) plus `SubmitEvent.agentInvoked` / `e.respondWith()`.
 - Update client search JS, enforce gzip byte caps in `_includes/modootoday/assets/registry.html`, and add checker validation.
 - Benchmark docs build time and shard sizes on both `github-pages` and `jekyll4`; verify strict CSP and axe zero violations.
 - Promote `adr:modootoday/20261219133603` and `adr:modootoday/20261219144501` to `active`.
@@ -55,7 +55,7 @@ Execute the post-1.13.0 improvements under Spec-First governance (`adr:modootoda
 ### WP5: AI usage preferences, NLWeb Schema Feeds, and Schema.org v30 alignment (`adr:modootoday/20261219144502`, `adr:modootoday/20261219144503`)
 
 - Add opt-in Bing `ai-grounding` / `ai-training` meta tags (`modootoday.robots` + front matter override) ahead of the Feb/Mar 2027 `NOARCHIVE` sunset.
-- Add `usage_ai_training:` (`User-agent: __usage_ai-training`), opt-in `content_usage:` (IETF `aipref`), opt-in `content_signal:` (Cloudflare `Content-Signal`), W3C TDMRep (`modootoday.tdm` + `layout: tdmrep`), and RSL 1.0 (`license:` + `modootoday.license_url` + `layout: rsl`), with conflict validation in `modootoday-check`.
+- Add `usage_ai_training:` (`User-agent: __usage_ai-training`) and opt-in `content_usage:` (IETF `aipref`) to `layout: robots`, with validation in `modootoday-check`.
 - Implement opt-in Liquid-only `layout: schemamap`, `layout: schema-feed` (`.jsonl`), and `schemamap:` in `layout: robots`, with JSON-lines validation in `modootoday-check`.
 - Align JSON-LD and `structured-data` docs (`en`, `ko`, `ja`) with Schema.org v30.0/v30.1 (`Quantity` DataType) and Google's 2026 `FAQPage` rich-result retirement.
 - Promote `adr:modootoday/20261219144502` and `adr:modootoday/20261219144503` to `active`.
@@ -80,3 +80,4 @@ Execute the post-1.13.0 improvements under Spec-First governance (`adr:modootoda
 - Code line marks and script-free `<details>` tabs (held for 2.0 per `adr:modootoday/20261216141824`).
 - Versioned docs, analytics, comments, and OpenAPI generators.
 - Edge-only features outside raw GitHub Pages: RFC 9727 `api-catalog` custom MIME, IETF Web Bot Auth (RFC 9421) verifier, Cloudflare `Accept: text/markdown` negotiation, dynamic NLWeb `/ask`/`/mcp`, and W3C AI Agent Protocol CG (`did:wba`).
+- Legacy or overlapping drafts omitted in favor of latest canonical standards: `navigator.modelContext`, Cloudflare `Content-Signal`, W3C TDMRep, RSL 1.0, `/.well-known/skills/`, `/.well-known/agent.json`, and `/.well-known/mcp*`.

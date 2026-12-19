@@ -3,7 +3,7 @@ id: adr:modootoday/20261219144501
 title: Opt-in WebMCP declarative search and document.modelContext tool registration
 status: draft
 created: 2026-12-19T14:45:00Z
-updated: 2026-12-19T14:45:00Z
+updated: 2026-12-19T14:52:00Z
 rel:
   governs: [_includes/modootoday, assets/js/modootoday/chrome, lib/modootoday/check/config/keys/pages]
   depends_on: [adr:modootoday/20261219133600, adr:modootoday/20261219133603]
@@ -26,7 +26,7 @@ Unlike dynamic server protocols, read-only site search fits plugin-free static J
   - `toolparamdescription` on the query `<input>` element.
   - Zero inline JavaScript and zero inline event handlers; non-supporting browsers ignore unknown attributes cleanly.
 - In the external Search v2 module, when `modootoday.webmcp` is enabled:
-  - Feature-detect `document.modelContext` (falling back to legacy `navigator.modelContext` if present) and register a read-only `search_site` tool (`annotations: { readOnlyHint: true }`) backed by the active language Search v2 shard (`adr:modootoday/20261219133603`).
+  - Feature-detect `document.modelContext` only (no legacy `navigator.modelContext` fallback or deprecated `provideContext` batch API) and register a read-only `search_site` tool (`annotations: { readOnlyHint: true }`) backed by the active language Search v2 shard (`adr:modootoday/20261219133603`).
   - Handle `SubmitEvent.agentInvoked` with `e.respondWith(...)` to return structured JSON hits without forced navigation.
   - Keep strict CSP compatibility (`script-src 'self'; connect-src 'self'`; no `eval`, no inline script/style) and update gzip byte caps in `_includes/modootoday/assets/registry.html` in the same diff.
 - Document Chrome Origin Trial / Community Group draft status clearly and note that `Permissions-Policy: tools=()` requires HTTP response headers via an edge proxy outside raw GitHub Pages.
