@@ -123,7 +123,7 @@ class AnchorsTest < Minitest::Test
 
   def test_toc_text_and_the_sheet
     toc = on[%r{<aside class="mt-doc-aside".*?</aside>}m]
-    assert_includes toc, %(<a href="#sub-code-here">Sub code here</a>)
+    assert_includes toc, %(<a href="#sub-code-here"><span data-nosnippet>Sub code here</span></a>)
     refute_includes toc, "mt-anchor"
     assert_includes on, "/assets/css/modootoday/content/anchor.css"
     refute_includes on("core"), ".mt-anchor"

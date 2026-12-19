@@ -96,7 +96,7 @@ class DetailJsonldTest < Minitest::Test
     assert_equal({ "@type" => "PodcastSeries", "name" => "Example Radio", "url" => "https://example.org/episodes/", "webFeed" => "https://example.org/feed.xml" }, ep["partOfSeries"])
     assert_equal "audio/mpeg", ep["associatedMedia"]["encodingFormat"]
     au = graph(s, "2026/10/01/by-ana")[3]["author"].first
-    assert_equal({ "@type" => "Person", "name" => "Ana", "url" => "https://example.org/about/", "sameAs" => ["https://ana.example/"] }, au)
+    assert_equal({ "@type" => "Person", "@id" => "https://example.org/about/#main", "name" => "Ana", "url" => "https://example.org/about/", "sameAs" => ["https://ana.example/"] }, au)
   end
 
   def test_directory_event_times_and_the_checker

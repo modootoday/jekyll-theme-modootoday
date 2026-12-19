@@ -63,7 +63,7 @@ class ComponentsTest < Minitest::Test
   end
 
   def test_toc
-    assert_match(%r{<nav class="mt-toc".*<a href="#faq">FAQ</a>.*mt-toc-h3"><a href="#question-one">Question one\?</a>.*<a href="#steps">Steps</a>}m, h)
+    assert_match(%r{<nav class="mt-toc".*<a href="#faq"><span data-nosnippet>FAQ</span></a>.*mt-toc-h3"><a href="#question-one"><span data-nosnippet>Question one\?</span></a>.*<a href="#steps"><span data-nosnippet>Steps</span></a>}m, h)
     assert_includes h, "/assets/js/modootoday/structure/toc-spy.js"
     assert_includes h, 'id="kept-out"'
     refute_includes h, 'href="#kept-out"'
