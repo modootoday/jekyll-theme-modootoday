@@ -6,6 +6,9 @@ source_rev: sha256:5a5764a7b0da
 nav_order: 50
 title: 커스터마이즈
 description: 프리셋 다섯 가지 중 하나를 고르고, 토큰과 토큰 브리지로 색, 모서리, 글꼴을 바꾸고, 직접 만든 스타일시트를 더하거나 Sass 파셜을 덮어써서 테마를 사이트에 맞추는 방법을 설명합니다.
+summary: "modootoday.preset으로 다섯 가지 프리셋 중 하나를 고르고 --mt-* 토큰으로 색과 글꼴을 덮어쓰며, 토큰만으로 부족할 때만 Sass를 수정합니다."
+sources:
+  - {title: "MDN: Using CSS custom properties", url: "https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Cascading_variables/Using_custom_properties"}
 sections:
   - presets
   - tokens
@@ -14,7 +17,7 @@ sections:
   - visuals
   - sass
   - shadow
-last_modified_at: 2026-12-17T12:23:43+00:00
+last_modified_at: 2026-12-19T14:46:42+00:00
 ---
 # 커스터마이즈
 

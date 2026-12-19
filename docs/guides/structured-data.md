@@ -6,7 +6,7 @@ summary: "With url: set in _config.yml, every page gets one schema.org JSON-LD g
 sources:
   - {title: "schema.org vocabulary", url: "https://schema.org/docs/full.html"}
   - {title: "Google Search Central: General structured data guidelines", url: "https://developers.google.com/search/docs/appearance/structured-data/sd-policies"}
-last_modified_at: 2026-12-18T21:56:14+00:00
+last_modified_at: 2026-12-19T14:46:42+00:00
 ---
 # Structured data
 
@@ -40,7 +40,7 @@ Dates are ISO 8601 with the site time zone; text is escaped so the block is safe
 | `course` | `Course`; `LearningResource` through `schema.type` or `schema.layouts` |
 | others | `WebPage` |
 
-Authors come from `author`/`authors` in front matter (ids looked up in `_data/authors.yml`, names, or a `{name, url}` map), else from `modootoday.schema.author`, else from the site's `author:`; the byline and the Atom feed show the same people. A Person's `url` is the on-site author page (`page:` in `_data/authors.yml`) when there is one; an external `url:` and the `same_as:` entries become `sameAs`.
+Authors come from `author`/`authors` in front matter (ids looked up in `_data/authors.yml`, names, or a `{name, url}` map), else from `modootoday.schema.author`, else from the site's `author:`; the byline and the Atom feed show the same people. A Person's `url` is the on-site author page (`page:` in `_data/authors.yml`) when there is one, and its `@id` links to `<page>#main`; an external `url:` and the `same_as:` entries become `sameAs`. `author` and `profile` pages emit the same `Person` as their `ProfilePage` `mainEntity` (`adr:modootoday/20261219133601`). Non-body chrome (translation notes, showcase banners, sidebars, TOCs, page actions, and feedback rows) carries `data-nosnippet` so snippets come from page content (`adr:modootoday/20261219133602`).
 
 ## Configuration
 

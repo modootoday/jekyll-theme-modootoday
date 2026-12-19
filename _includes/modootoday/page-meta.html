@@ -28,8 +28,8 @@ Optional page footer line (needs modootoday/config.html first).
 {%- capture _pf_body -%}Page: {{ _pf_url }}{%- endcapture -%}
 {%- capture _pf_q -%}&amp;body={{ _pf_body | url_encode }}{%- if mt_fb_labels != "" -%}&amp;labels={{ mt_fb_labels | url_encode }}{%- endif -%}{%- endcapture %}
 <p class="mt-page-feedback">
-{%- if mt_fb_issues != "" -%}<a href="{{ mt_fb_issues }}/new?title={{ _pf_title | url_encode }}{{ _pf_q }}" rel="nofollow">{{ mt_t_page_issue }}</a>{%- endif -%}
-{%- if mt_fb_helpful -%}<span>{{ mt_t_page_helpful }} <a href="{{ mt_fb_issues }}/new?title={{ "Helpful: " | append: _pf_title | url_encode }}{{ _pf_q }}" rel="nofollow">{{ mt_t_page_helpful_yes }}</a> <a href="{{ mt_fb_issues }}/new?title={{ "Not helpful: " | append: _pf_title | url_encode }}{{ _pf_q }}" rel="nofollow">{{ mt_t_page_helpful_no }}</a></span>{%- endif -%}
-{%- if mt_fb_discuss != "" -%}<a href="{{ mt_fb_discuss }}" rel="nofollow">{{ mt_t_page_discuss }}</a>{%- endif -%}
+{%- if mt_fb_issues != "" -%}<span data-nosnippet><a href="{{ mt_fb_issues }}/new?title={{ _pf_title | url_encode }}{{ _pf_q }}" rel="nofollow">{{ mt_t_page_issue }}</a></span>{%- endif -%}
+{%- if mt_fb_helpful -%}<span data-nosnippet>{{ mt_t_page_helpful }} <a href="{{ mt_fb_issues }}/new?title={{ "Helpful: " | append: _pf_title | url_encode }}{{ _pf_q }}" rel="nofollow">{{ mt_t_page_helpful_yes }}</a> <a href="{{ mt_fb_issues }}/new?title={{ "Not helpful: " | append: _pf_title | url_encode }}{{ _pf_q }}" rel="nofollow">{{ mt_t_page_helpful_no }}</a></span>{%- endif -%}
+{%- if mt_fb_discuss != "" -%}<span data-nosnippet><a href="{{ mt_fb_discuss }}" rel="nofollow">{{ mt_t_page_discuss }}</a></span>{%- endif -%}
 </p>
 {%- endif -%}

@@ -38,6 +38,13 @@ module Modootoday
         ctx.errs << "_config.yml: #{path}.faq must be auto or false (got #{v['faq'].inspect})"
       end
       Schema.register(Key.new(name: "schema", type: :off_or_map, check: faq))
+
+      robots_img = lambda do |ctx, path, map|
+        next unless map.key?("image_preview") && !%w[none standard large].include?(map["image_preview"])
+        ctx.errs << "_config.yml: #{path}.image_preview must be none, standard or large (got #{map['image_preview'].inspect})"
+      end
+      Schema.register(Key.new(name: "robots", type: :map, keys: %w[image_preview],
+                              message: "must be a map with image_preview: none, standard or large", check: robots_img))
     end
   end
 end

@@ -40,10 +40,10 @@ class PageFeedbackTest < Minitest::Test
     s = build({ "issues" => ISSUES, "helpful" => true, "discuss" => "https://github.com/o/r/discussions", "labels" => %w[docs-feedback] })
     h = row(s, "guide/index.html")
     q = "&amp;body=#{enc("Page: https://example.org/guide/")}&amp;labels=docs-feedback"
-    assert_includes h, %(<a href="#{ISSUES}/new?title=Guide#{q}" rel="nofollow">Report an issue</a>)
-    assert_includes h, %(<span>Was this page helpful? <a href="#{ISSUES}/new?title=#{enc("Helpful: Guide")}#{q}" rel="nofollow">Yes</a> )
+    assert_includes h, %(<span data-nosnippet><a href="#{ISSUES}/new?title=Guide#{q}" rel="nofollow">Report an issue</a></span>)
+    assert_includes h, %(<span data-nosnippet>Was this page helpful? <a href="#{ISSUES}/new?title=#{enc("Helpful: Guide")}#{q}" rel="nofollow">Yes</a> )
     assert_includes h, %(<a href="#{ISSUES}/new?title=#{enc("Not helpful: Guide")}#{q}" rel="nofollow">No</a></span>)
-    assert_includes h, %(<a href="https://github.com/o/r/discussions" rel="nofollow">Discuss</a>)
+    assert_includes h, %(<span data-nosnippet><a href="https://github.com/o/r/discussions" rel="nofollow">Discuss</a></span>)
     k = row(s, "ko/guide/index.html")
     assert_includes k, "title=#{enc("설정 안내")}&amp;", "a Korean title is percent-encoded"
     assert_includes k, ">문제 신고</a>"

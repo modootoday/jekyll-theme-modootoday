@@ -2,11 +2,11 @@
 lang: ko
 permalink: /ko/reference/api/
 translation_of: true
-source_rev: sha256:f835b1e483ae
+source_rev: sha256:920b552efdcf
 nav_order: 10
 title: 공개 API
 description: 이 테마가 사이트용으로 문서화한 이름, 클래스, include, 파일을 정리합니다. 이들은 메이저 버전 안에서 그대로 유지되며, 바뀌는 방식도 설명합니다.
-last_modified_at: 2026-12-17T12:23:43+00:00
+last_modified_at: 2026-12-19T14:46:42+00:00
 ---
 # 공개 API
 
@@ -85,7 +85,7 @@ last_modified_at: 2026-12-17T12:23:43+00:00
 | 문서 사이드바 | `aside.mt-doc-nav` > `nav.mt-sidebar`, `details.mt-sidebar-mobile` | `.mt-sidebar-group`, `.mt-sidebar-title`, 링크 `ul` | `.mt-doc-layout.mt-has-sidebar`, 모바일 메뉴의 `[open]` |
 | 페이지 도구 | `details.mt-menu.mt-page-actions` | `summary`, `button[data-mt-act=copy\|ai]`, `a[type="text/markdown"]` | `[open]` |
 | 히어로 | `section.mt-hero` | `h1`, `p.mt-hero-lead`, 링크만 있는 `p`(버튼) | `.mt-hero-checks`, `.mt-hero-plain`(리드·버튼·`hero:`가 없을 때: 페이지 `h1` 크기) |
-| 섹션 | `section.mt-section` | `h2`와 그 내용 | `[data-section]`, `[data-c]`, `.mt-c-<c>`, `.mt-cols-<n>`, `.mt-cta` |
+| 섹션 | `section.mt-section` | `h2`와 그 내용 | `[data-section]`, `[data-c]`, `.mt-c-<c>`, `.mt-cols-<n>`, `.mt-cta`, `[data-nosnippet]` |
 | 섹션 장식 | `section.mt-hero` 또는 `section.mt-section`의 `.mt-has-decor` | `.mt-section-decor[aria-hidden=true]` | — |
 | 스크롤 등장 | `section.mt-hero` 또는 `section.mt-section`의 `.mt-reveal` | — | 스크롤하면 서서히 나타남 |
 | 전체 폭 띠 | `section.mt-hero` 또는 `section.mt-section`의 `.mt-bleed`, `.mt-bleed-wide` | — | `--mt-bleed-bg`로 띠 색 지정 |
@@ -134,7 +134,7 @@ last_modified_at: 2026-12-17T12:23:43+00:00
 - 문서 목차: `nav.mt-toc`는 페이지의 `h2`와 `h3`를 나열하고(64rem 이상의 옆 열에는 `h2`만 보입니다), `details.mt-toc-mobile`은 64rem보다 좁을 때 같은 목록을 보여 줍니다. 페이지를 읽는 동안 `structure/toc-spy.js`가 읽고 있는 섹션의 링크에 `aria-current=location`을 붙이며, 목록마다 링크 하나만 표시합니다. 옆 열에서는 `h3` 섹션이 그 `h2`를 표시합니다. JavaScript가 없으면 두 목록 모두 표시가 없습니다.
 - 페이지 도구: 버튼은 `ul` 안에 있고 JS가 돌기 전에는 숨겨집니다. `a[type="text/markdown"]`는 Markdown 보기 링크입니다.
 - 히어로: 리드는 `h1` 바로 다음의 첫 `p`입니다. 링크만 있는 `p`에서는 첫 링크가 주 버튼입니다. `.mt-hero-checks`는 front matter `hero: {checks: true}`로 켜며, 첫 `ul`이 `--mt-ok` 색 ✓ 표시 줄이 됩니다.
-- 섹션: `[data-section]`은 이름, `[data-c]`와 `.mt-c-<c>`는 컴포넌트입니다. `.mt-cta`는 섹션에 붙고, 섹션 안에 `[data-mt-result]` 요소가 있으면 그 요소에 붙습니다. 이때 `c: widget` 요소는 그 요소의 내용만 감쌉니다.
+- 섹션: `[data-section]`은 이름, `[data-c]`와 `.mt-c-<c>`는 컴포넌트입니다. `.mt-cta`는 섹션에 붙고, 섹션 안에 `[data-mt-result]` 요소가 있으면 그 요소에 붙습니다. 이때 `c: widget` 요소는 그 요소의 내용만 감쌉니다. `sections:` 항목의 `nosnippet: true`는 `<section>`에 `data-nosnippet`을 붙입니다.
 - 섹션 장식: front matter `decor: <include>`로 켭니다. 장식은 마지막 자식이며 `_includes/sections/<include>.html`을 담고, 위쪽 끝 모서리에 놓이며 포인터 이벤트를 받지 않습니다.
 - 스크롤 등장: front matter `reveal: true`로 켭니다. CSS만 쓰며, `@supports (animation-timeline: view())`와 `prefers-reduced-motion: no-preference`일 때만 서서히 나타나고 그 밖에서는 그대로 보입니다.
 - 전체 폭 띠: front matter `bleed: true` 또는 `bleed: wide`로 켭니다. 사이드바나 목차가 있는 레이아웃에서는 띠가 본문 열 안에 머뭅니다. `bleed` 시트를 씁니다.

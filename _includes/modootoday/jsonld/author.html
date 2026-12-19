@@ -7,6 +7,6 @@ when there is one, else url:; an external url: beside a page: and same_as: entri
 {%- assign _ld_au = _ld_a.page | default: _ld_a.url -%}{%- assign _ld_as = "" | split: "" -%}
 {%- if _ld_a.same_as.first -%}{%- assign _ld_as = _ld_a.same_as -%}{%- elsif _ld_a.same_as -%}{%- assign _ld_as = _ld_as | push: _ld_a.same_as -%}{%- endif -%}
 {%- if _ld_a.page and _ld_a.url and _ld_a.url != _ld_a.page -%}{%- assign _ld_as = _ld_as | unshift: _ld_a.url -%}{%- endif -%}
-{"@type":"Person","name":{{ _ld_a.name | default: _ld_a | jsonify }}{% if _ld_au %},"url":{{ _ld_au | absolute_url | jsonify }}{% endif %}
+{"@type":"Person"{% if _ld_a.page %},"@id":{{ _ld_a.page | absolute_url | append: "#main" | jsonify }}{% endif %},"name":{{ _ld_a.name | default: _ld_a | jsonify }}{% if _ld_au %},"url":{{ _ld_au | absolute_url | jsonify }}{% endif %}
 {%- if _ld_as.size > 0 %},"sameAs":[{% for _ld_s in _ld_as %}{% unless forloop.first %},{% endunless %}{{ _ld_s | absolute_url | jsonify }}{% endfor %}]{% endif %}}{% unless forloop.last %},{% endunless %}
 {%- endfor -%}]{%- endif -%}

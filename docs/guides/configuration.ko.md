@@ -2,7 +2,7 @@
 lang: ko
 permalink: /ko/guides/configuration/
 translation_of: true
-source_rev: sha256:3d3daef33077
+source_rev: sha256:6e43e17aab59
 nav_order: 20
 title: 설정
 description: _config.yml의 modootoday 키 아래에 두는 사이트 전체 설정을 모두 정리하고, 각 설정의 기본값, 바뀌는 점, 자세히 설명하는 페이지를 알려 줍니다.
@@ -12,7 +12,7 @@ sections:
   - head
   - i18n
   - registry
-last_modified_at: 2026-12-18T21:56:14+00:00
+last_modified_at: 2026-12-19T14:46:42+00:00
 ---
 # 설정
 
@@ -28,7 +28,7 @@ modootoday:
   nav: main
 ```
 
-설명이 굵은 릴리스 번호로 시작하는 행은 그 번호의 릴리스가 추가한 키, 또는 기존 키의 새 형식(`edit_url: auto` 등)입니다. 더 오래된 gem에 고정한 사이트에는 아직 없습니다. **1.8** 표시가 있는 키는 `llms`, **1.7** 표시가 있는 키는 `heading_anchors`, `og_image`, `pwa`, `edit_url`, `feedback`, `build_link`, `banner`, `print`이고, **1.11** 표시가 있는 키는 `color`, `view_transitions`, `embed_consent`, `preset`이고, **1.13** 표시가 있는 키는 `feed`, `tabs_sync`, `zoom`, `reading_progress`, `content_visibility`입니다. 릴리스마다 추가된 내용은 [마이그레이션과 업그레이드](upgrade.ko.md#업그레이드)에 있습니다.
+설명이 굵은 릴리스 번호로 시작하는 행은 그 번호의 릴리스가 추가한 키, 또는 기존 키의 새 형식(`edit_url: auto` 등)입니다. 더 오래된 gem에 고정한 사이트에는 아직 없습니다. **1.8** 표시가 있는 키는 `llms`, **1.7** 표시가 있는 키는 `heading_anchors`, `og_image`, `pwa`, `edit_url`, `feedback`, `build_link`, `banner`, `print`이고, **1.11** 표시가 있는 키는 `color`, `view_transitions`, `embed_consent`, `preset`이고, **1.13** 표시가 있는 키는 `feed`, `tabs_sync`, `zoom`, `reading_progress`, `content_visibility`이고, **1.14** 표시가 있는 키는 `robots`입니다. 릴리스마다 추가된 내용은 [마이그레이션과 업그레이드](upgrade.ko.md#업그레이드)에 있습니다.
 
 | 키 | 기본값 | 하는 일 |
 |---|---|---|
@@ -56,6 +56,7 @@ modootoday:
 | `aliases` | 없음 | 에이전트용 추가 URL입니다. `md: true`는 `/<page>.md`를 더하고, `html: true`는 `/<page>.html`을 리다이렉트합니다. [URL 별칭](agents.ko.md#url-별칭) 참고. |
 | `records` | 없음 | `_data` 파일의 항목마다 페이지를 하나씩 만듭니다. [생성 페이지](../recipes/generated-pages.ko.md) 참고. |
 | `seo` | `true` | `false`면 내장 canonical, `hreflang`, Open Graph 태그를 뺍니다. |
+| `robots` | 없음 | **1.14** `{image_preview: large}` 같은 사이트 전체 스니펫 기본값입니다. 페이지의 front matter `robots:`가 우선합니다. [스니펫 제어](#스니펫-제어) 참고. |
 | `hreflang` | `seo`를 따름 | `true`면 `seo: false`여도 `hreflang` 링크를 남깁니다. `jekyll-seo-tag`를 쓰는 사이트용입니다. |
 | `schema` | `url`이 있으면 켜짐 | schema.org 구조화 데이터를 넣습니다. `false`면 끕니다. [구조화 데이터](structured-data.ko.md) 참고. |
 | `languages` | 없음 | `[en, ko]` 같은 사이트 언어 코드입니다. `hreflang`과 언어 메뉴에 쓰입니다. `hreflang` 링크에는 `url:`도 필요합니다. |
@@ -201,7 +202,7 @@ robots: {max_snippet: 160, max_image_preview: large, unavailable_after: 2027-06-
 ---
 ```
 
-폴더의 모든 페이지에 적용하려면 이 맵을 `defaults:`에 넣으세요. 페이지 일부만 스니펫에서 빼려면 레이아웃이나 include가 그 부분을 `data-nosnippet` 속성이 있는 요소로 감싸야 합니다. 페이지 본문은 순수 Markdown이므로 페이지 안에는 이 속성을 쓸 수 없습니다.
+폴더의 모든 페이지에 적용하려면 이 맵을 `defaults:`에 넣으세요. 사이트 전체에는 `modootoday.robots.image_preview`(`none`, `standard`, `large`, 기본값은 미설정)를 두면 페이지가 `robots.max_image_preview`로 덮어쓰거나 `false`로 끄지 않는 한 `max-image-preview:<값>`을 출력합니다. 페이지 일부만 스니펫에서 빼려면 `sections:` 항목에 `nosnippet: true`를 적으세요. 그러면 해당 `<section>`에 `data-nosnippet`이 붙습니다. 본문 밖의 테마 UI(번역 안내, 쇼케이스 배너, 페이지 도구와 피드백, 사이드바, 목차)도 `<span>`, `<div>`, `<section>` 요소에 `data-nosnippet`을 붙입니다. 페이지 본문은 순수 Markdown이므로 이 속성을 직접 쓸 수 없습니다.
 
 ### 요약과 출처
 

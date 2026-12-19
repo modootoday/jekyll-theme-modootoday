@@ -31,8 +31,8 @@
 {% elsif _tn and _tn != "" -%}
 {%- capture _tn_a %}<a href="{{ _tn | relative_url }}" hreflang="{{ _tn_def }}">{{ mt_t_translation_original }}</a>{% endcapture -%}
 <blockquote class="mt-callout mt-callout-note" data-variant="note" data-part="translation" role="note">
-  <p class="mt-callout-title">{% include modootoday/brand/icon.html name="note" size=16 %}{{ mt_t_callout_note }}</p>
-<p>{{ mt_t_translation_note | replace: "[original]", _tn_a }}</p>
+  <p class="mt-callout-title">{% include modootoday/brand/icon.html name="note" size=16 %}<span data-nosnippet>{{ mt_t_callout_note }}</span></p>
+<p><span data-nosnippet>{{ mt_t_translation_note | replace: "[original]", _tn_a }}</span></p>
 </blockquote>
 {%- endif -%}
 {%- endif -%}

@@ -42,7 +42,7 @@ class NavigationTest < Minitest::Test
     assert_includes h, "mt-has-sidebar"
     assert_includes h, '<aside class="mt-doc-nav" role="none"><nav class="mt-sidebar"'
     assert_match(%r{<details open><summary class="mt-sidebar-title">Guides</summary><ul><li><a href="/one/">One</a></li><li><a href="/two/" aria-current="page">Two</a>}, h)
-    assert_match(%r{<details class="mt-sidebar-mobile"><summary>Guides</summary>}, h)
+    assert_match(%r{<details class="mt-sidebar-mobile"><summary><span data-nosnippet>Guides</span></summary>}, h)
   end
 
   def test_first_frame_waits_for_main_and_has_the_sidebar_width
@@ -109,8 +109,8 @@ class NavigationTest < Minitest::Test
 
   def test_labels_come_from_the_theme_catalog
     ko = self.class.site("lang: ko\n").call("one")
-    assert_includes ko, "<summary>페이지 도구</summary>"
-    assert_includes ko, 'data-mt-act="ai">AI용으로 복사</button>'
+    assert_includes ko, "<summary><span data-nosnippet>페이지 도구</span></summary>"
+    assert_includes ko, 'data-mt-act="ai"><span data-nosnippet>AI용으로 복사</span></button>'
     assert_includes ko, '<nav class="mt-sidebar" aria-label="문서">'
     refute_match(/Page actions|Copy for AI|View as Markdown/, ko)
   end

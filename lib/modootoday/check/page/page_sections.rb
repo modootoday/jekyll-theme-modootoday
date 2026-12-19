@@ -47,6 +47,7 @@ module Modootoday
         items.each do |s, where, md|
           next unless s.is_a?(Hash)
           ctx.errs << "#{r}: #{where}.reveal must be true or false" if s.key?("reveal") && ![true, false].include?(s["reveal"])
+          ctx.errs << "#{r}: #{where}.nosnippet must be true or false" if s.key?("nosnippet") && ![true, false].include?(s["nosnippet"])
           ctx.errs << "#{r}: #{where}.bleed must be true, false or wide" if s.key?("bleed") && ![true, false, "wide"].include?(s["bleed"])
           ctx.errs << "#{r}: #{where}.chrome=#{s['chrome'].inspect} not in [\"terminal\"] (chrome: needs c: split with visual: code)" if s.key?("chrome") && !(s["chrome"] == "terminal" && s["visual"] == "code" && s["c"] == "split")
           %w[visual decor].each do |key|
@@ -82,7 +83,7 @@ module Modootoday
           params = spec["params"] || {}
           Slots.check_section(errs, r, i, s["c"], spec["slots"], sec_md[i])
           (ctx.part_uses[s["c"]] ||= []) << r if spec.is_a?(Hash) && spec["parts"].is_a?(Array)
-          (s.keys - %w[c name visual decor reveal bleed script poster filter]).each do |k|
+          (s.keys - %w[c name visual decor reveal bleed script poster filter nosnippet]).each do |k|
             # with visual:, other keys are the visual include's own params (include.section.<key>)
             next if !params.key?(k) && s.key?("visual")
             next errs << "#{r}: sections[#{i}] #{s['c']}: unknown param '#{k}'" unless params.key?(k)

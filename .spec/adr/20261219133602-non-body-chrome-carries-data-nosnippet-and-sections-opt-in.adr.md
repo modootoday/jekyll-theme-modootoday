@@ -1,9 +1,9 @@
 ---
 id: adr:modootoday/20261219133602
 title: Non-body chrome carries data-nosnippet and sections opt in
-status: draft
+status: active
 created: 2026-12-19T13:36:02Z
-updated: 2026-12-19T14:45:00Z
+updated: 2026-12-19T14:55:00Z
 rel:
   governs: [_includes/modootoday, _layouts, lib/modootoday/check/page, docs/guides]
   depends_on: [adr:modootoday/20261217004808, adr:modootoday/20261217053059]

@@ -2,7 +2,7 @@
 lang: ja
 permalink: /ja/guides/configuration/
 translation_of: true
-source_rev: sha256:3d3daef33077
+source_rev: sha256:6e43e17aab59
 nav_order: 20
 title: 設定
 description: _config.yml の modootoday キーに書くサイト全体の設定をすべてまとめ、それぞれの既定値、変わる点、詳しく説明しているページを示します。
@@ -12,7 +12,7 @@ sections:
   - head
   - i18n
   - registry
-last_modified_at: 2026-12-18T21:56:14+00:00
+last_modified_at: 2026-12-19T14:46:42+00:00
 ---
 # 設定
 
@@ -28,7 +28,7 @@ modootoday:
   nav: main
 ```
 
-説明が太字のリリース番号で始まる行は、その番号のリリースで追加されたキー、または既存のキーの新しい形(`edit_url: auto` など)です。古い gem に固定したサイトにはまだありません。**1.8** の印が付いたキーは `llms`、**1.7** の印が付いたキーは `heading_anchors`、`og_image`、`pwa`、`edit_url`、`feedback`、`build_link`、`banner`、`print`、**1.11** の印が付いたキーは `color`、`view_transitions`、`embed_consent`、`preset`、**1.13** の印が付いたキーは `feed`、`tabs_sync`、`zoom`、`reading_progress`、`content_visibility` です。リリースごとの追加内容は[移行とアップグレード](upgrade.ja.md#アップグレード)にあります。
+説明が太字のリリース番号で始まる行は、その番号のリリースで追加されたキー、または既存のキーの新しい形(`edit_url: auto` など)です。古い gem に固定したサイトにはまだありません。**1.8** の印が付いたキーは `llms`、**1.7** の印が付いたキーは `heading_anchors`、`og_image`、`pwa`、`edit_url`、`feedback`、`build_link`、`banner`、`print`、**1.11** の印が付いたキーは `color`、`view_transitions`、`embed_consent`、`preset`、**1.13** の印が付いたキーは `feed`、`tabs_sync`、`zoom`、`reading_progress`、`content_visibility`、**1.14** の印が付いたキーは `robots` です。リリースごとの追加内容は[移行とアップグレード](upgrade.ja.md#アップグレード)にあります。
 
 | キー | 既定値 | 役割 |
 |---|---|---|
@@ -56,6 +56,7 @@ modootoday:
 | `aliases` | なし | エージェント向けの追加 URL。`md: true` は `/<page>.md` を加え、`html: true` は `/<page>.html` をリダイレクトする。[URL エイリアス](agents.ja.md#url-エイリアス)を参照。 |
 | `records` | なし | `_data` ファイルの項目ごとにページを 1 つ作る。[生成ページ](../recipes/generated-pages.ja.md)を参照。 |
 | `seo` | `true` | `false` で組み込みの canonical、`hreflang`、Open Graph タグを出さない。 |
+| `robots` | なし | **1.14** `{image_preview: large}` のようなサイト全体のスニペットの既定値。ページの front matter の `robots:` が優先する。[スニペットの制御](#スニペットの制御)を参照。 |
 | `hreflang` | `seo` に従う | `true` なら `seo: false` でも `hreflang` リンクを残す。`jekyll-seo-tag` を使うサイト向け。 |
 | `schema` | `url` があれば有効 | schema.org の構造化データを出す。`false` で無効。[構造化データ](structured-data.ja.md)を参照。 |
 | `languages` | なし | `[en, ko]` のようなサイトの言語コード。`hreflang` と言語メニューに使う。`hreflang` リンクには `url:` も必要。 |
@@ -201,7 +202,7 @@ robots: {max_snippet: 160, max_image_preview: large, unavailable_after: 2027-06-
 ---
 ```
 
-フォルダー内のすべてのページに使うなら、このマップを `defaults:` に書きます。ページの一部だけをスニペットから外すには、レイアウトか include がその部分を `data-nosnippet` 属性のある要素で囲みます。ページ本文は素の Markdown なので、ページの中にはこの属性を書けません。
+フォルダー内のすべてのページに使うなら、このマップを `defaults:` に書きます。サイト全体には `modootoday.robots.image_preview`(`none`、`standard`、`large`。既定値は未設定)を指定でき、ページが `robots.max_image_preview` で上書きするか `false` で消さない限り `max-image-preview:<値>` を出力します。ページの一部だけをスニペットから外すには、`sections:` の項目に `nosnippet: true` を書くと、その `<section>` に `data-nosnippet` が付きます。本文の外にあるテーマの UI(翻訳の案内、ショーケースのバナー、ページ操作とフィードバック、サイドバー、目次)も `<span>`、`<div>`、`<section>` 要素に `data-nosnippet` を付けます。ページ本文は素の Markdown なので、この属性を直接書くことはできません。
 
 ### 要約と出典
 
