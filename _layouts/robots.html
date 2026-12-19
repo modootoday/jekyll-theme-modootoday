@@ -8,7 +8,9 @@ with jekyll-sitemap), or false; the body is appended. Crawlers read it only at t
 {%- if _ai == "block-training" or _ai == "block-all-ai" -%}{%- assign _block = _train -%}{%- endif -%}
 {%- if _ai == "block-all-ai" -%}{%- assign _block = _block | concat: _answer -%}{%- endif -%}
 {%- assign _maps = page.sitemaps -%}
-{%- if _maps == nil -%}{%- assign _maps = "" | split: "" -%}{%- if site.plugins contains "jekyll-sitemap" or site.gems contains "jekyll-sitemap" -%}{%- assign _maps = "/sitemap.xml" | split: "," -%}{%- endif -%}
+{%- if _maps == nil -%}{%- assign _maps = "" | split: "" -%}
+  {%- if site.plugins contains "jekyll-sitemap" or site.gems contains "jekyll-sitemap" -%}{%- assign _maps = "/sitemap.xml" | split: "," -%}
+  {%- else -%}{%- assign _sm_pg = site.pages | where: "layout", "sitemap" | first -%}{%- if _sm_pg -%}{%- assign _maps = _sm_pg.url | split: "," -%}{%- endif -%}{%- endif -%}
 {%- elsif _maps == false -%}{%- assign _maps = "" | split: "" -%}
 {%- elsif _maps.first == nil -%}{%- assign _maps = _maps | split: "," -%}{%- endif -%}
 # AI crawler policy: {{ _ai }}

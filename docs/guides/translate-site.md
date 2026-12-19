@@ -2,7 +2,7 @@
 nav_order: 85
 title: Translate your site
 description: The steps to publish your own site in more than one language, from the language list to the check that finds missing and outdated translations.
-last_modified_at: 2026-12-17T16:01:13+00:00
+last_modified_at: 2026-12-19T19:07:06+00:00
 ---
 # Translate your site
 
@@ -30,3 +30,5 @@ bundle exec modootoday-check . _site --i18n-pages
 ```
 
 The findings are warnings; add `--strict` to make them fail, for example in CI. Add `--links` to find a language menu link to a missing home page.
+
+To warn readers when a translation trails its default-language source, run `modootoday-stubs . --source-revs --write` to generate `_data/source_revs.yml` and set `modootoday.translation_lag: true` in `_config.yml` (you can also set `translation_outdated: true` on a single page). The notice uses `data-nosnippet` on `<span>` elements and zero client JavaScript.

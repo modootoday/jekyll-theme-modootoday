@@ -1,5 +1,7 @@
 # frozen_string_literal: true
 
+require "rexml/document"
+
 module Modootoday
   module Check
     # Front matter robots: (the snippet controls meta/robots.html prints). Only directives search engines document;
@@ -56,8 +58,14 @@ module Modootoday
         map = ctx.site && File.join(ctx.site, "sitemap.xml")
         return unless map && File.file?(map)
 
+        xml = File.read(map)
+        begin
+          REXML::Document.new(xml)
+        rescue REXML::ParseException => e
+          return ctx.errs << "sitemap.xml: malformed XML (#{e.message.lines.first&.strip})"
+        end
         root = "#{ctx.site_cfg['url']}#{ctx.site_cfg['baseurl']}".chomp("/")
-        File.read(map).scan(%r{<loc>\s*([^<\s]+)\s*</loc>}).flatten.each do |loc|
+        xml.scan(%r{<loc>\s*([^<\s]+)\s*</loc>}).flatten.each do |loc|
           path = loc.gsub("&amp;", "&").delete_prefix(root).split(/[?#]/).first.to_s
           f = File.join(ctx.site, path.end_with?("/") || path.empty? ? "#{path}/index.html" : path)
           next unless f.end_with?(".html") && File.file?(f)
@@ -79,11 +87,16 @@ module Modootoday
 
       # The layout writes a path as an absolute URL, so without url: it drops the line.
       def sitemap(ctx, fm)
-        maps = fm["sitemaps"].nil? && (Array(ctx.site_cfg["plugins"]) + Array(ctx.site_cfg["gems"])).include?("jekyll-sitemap") ? ["/sitemap.xml"] : fm["sitemaps"]
+        auto = (Array(ctx.site_cfg["plugins"]) + Array(ctx.site_cfg["gems"])).include?("jekyll-sitemap") || layout_sitemap?(ctx)
+        maps = fm["sitemaps"].nil? && auto ? ["/sitemap.xml"] : fm["sitemaps"]
         paths = maps == false ? [] : Array(maps).grep(String).reject { |m| m.include?("://") }
         return if paths.empty? || !ctx.site_cfg["url"].to_s.empty?
 
         ctx.warns << "robots.txt: no Sitemap: line: url: is empty, so #{paths.join(', ')} cannot be written as a full URL; set url: in _config.yml"
+      end
+
+      def layout_sitemap?(ctx)
+        Dir.glob("#{ctx.src}/sitemap*.xml").any? { |f| (Markdown.fm(File.read(f)) rescue nil)&.[]("layout") == "sitemap" }
       end
 
       def page(ctx, r, v)

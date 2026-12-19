@@ -2,7 +2,7 @@
 lang: ja
 permalink: /ja/guides/configuration/
 translation_of: true
-source_rev: sha256:39762b8c1f8a
+source_rev: sha256:7b6322cac13b
 nav_order: 20
 title: 設定
 description: _config.yml の modootoday キーに書くサイト全体の設定をすべてまとめ、それぞれの既定値、変わる点、詳しく説明しているページを示します。
@@ -12,7 +12,7 @@ sections:
   - head
   - i18n
   - registry
-last_modified_at: 2026-12-19T18:29:17+00:00
+last_modified_at: 2026-12-19T19:07:06+00:00
 ---
 # 設定
 
@@ -66,6 +66,7 @@ modootoday:
 | `heading_anchors` | `false` | **1.7** `true` で、ドキュメントと投稿の `##`・`###` 見出しの末尾に、その見出し自身へのリンクを付ける。ポインターを重ねるかフォーカスすると表示され、タッチ画面では常に表示される。 |
 | `zoom` | `false` | **1.13** `true` にすると、段落や図に単独で置いた写真やスクリーンショットを読者がポップオーバーで大きく開けます。スクリプトは使いません。front matterの `zoom:` でページごとに決められます。[図](../components/index.ja.md#図)を参照。 |
 | `language_switcher` | なし | 言語メニューを `header`(地球儀ボタン)か `footer`(言語名の一覧)に表示する。 |
+| `translation_lag` | `false` | **1.14** `source_rev` が `_data/source_revs.yml`（`modootoday-stubs --source-revs` が生成）より古い翻訳ページに警告注記（`data-nosnippet`）を表示する。[サイトを翻訳する](translate-site.ja.md)を参照。 |
 | `og_image` | なし | **1.7** (マップの形) リンクプレビューの既定の画像。パス、または画像の代替テキスト(`og:image:alt`)とサイズを加える `{path, alt, width, height}`。ページの `image:` が優先し、次に hero の画像かポスター。ページの `image.alt` か `image_alt` がその画像の代替テキスト。 |
 | `feed` | `/feed.xml` があればオン | **1.13** すべてのページの head にサイトのフィード(`/feed.xml`、またはフィードがある言語のページでは `/<lang>/feed.xml`)を Atom として、`layout: podcast-feed` のページなら RSS としてリンクし、`category` も `tag` もないブログ一覧に購読リンクを加える。フィードのファイルは書かない。フィードは `layout: feed` の `feed.xml` ページがプラグインなしで書く([著者とフィード](../layouts/blog-news/index.ja.md#著者とフィード)を参照)。そのページと `jekyll-feed` はどちらも `/feed.xml` を書くので、一方だけを使う。未設定ならそのページがビルドにあるときにリンクし、`true` なら常に、`false` ならリンクしない。 |
 | `logo` | なし | `brand` でサイト名の前にテーマのマークを、パスを指定するとその画像を表示する。 |
@@ -151,7 +152,7 @@ modootoday:
 
 ## head と SEO
 
-`url:` を設定すると、すべてのページに canonical リンクと Open Graph タグが付きます。プラグインは要りません。ホームページと、タイトルがサイトタイトルと同じページは、`<title>`、`og:title`、JSON-LD のページ名にサイトタイトルを 1 回だけ書きます。ほかのページは「ページ · サイト」です。`languages:` と `url:` を設定すると、複数の言語にあるページが `hreflang` で互いにリンクします。`hreflang` リンクには完全なアドレスが必要なので、`url:` がなければ作られません。投稿(post)は共通の `ref:` か `translation_key:` で組になり、なければファイル名で組になります。サイトの言語の `2026-10-01-release.md` と `lang: ja` の `2026-10-02-release-ja.md` が 1 組です。`og:locale` は地域まで書きます(`en_US`、`ja_JP`。`pt-BR` のように地域のあるコードはそのまま)。`og:locale:alternate` はページのほかの言語を並べます。`_config.yml` に `url` がなければ GitHub Pages が補います。それ以外のビルドでは設定してください。サイトマップは GitHub Pages が許可するプラグインを使う任意機能で、Atom フィードにはプラグインが要りません(上の `feed` キー)。
+`url:` を設定すると、すべてのページに canonical リンクと Open Graph タグが付きます。プラグインは要りません。ホームページと、タイトルがサイトタイトルと同じページは、`<title>`、`og:title`、JSON-LD のページ名にサイトタイトルを 1 回だけ書きます。ほかのページは「ページ · サイト」です。`languages:` と `url:` を設定すると、複数の言語にあるページが `hreflang` で互いにリンクします。`hreflang` リンクには完全なアドレスが必要なので、`url:` がなければ作られません。投稿(post)は共通の `ref:` か `translation_key:` で組になり、なければファイル名で組になります。サイトの言語の `2026-10-01-release.md` と `lang: ja` の `2026-10-02-release-ja.md` が 1 組です。`og:locale` は地域まで書きます(`en_US`、`ja_JP`。`pt-BR` のように地域のあるコードはそのまま)。`og:locale:alternate` はページのほかの言語を並べます。`_config.yml` に `url` がなければ GitHub Pages が補います。それ以外のビルドでは設定してください。サイトマップは GitHub Pages が許可するプラグイン（`jekyll-sitemap`、1.x では既定）を使う任意機能です。プラグインなしで相互 `xhtml:link` hreflang、`<image:image>`、`noindex`・多言語エラーページの自動除外を使いたい場合は `layout: sitemap` のスタブ（`sitemap.xml`）を置いてください。Atom フィードにはプラグインが要りません(上の `feed` キー)。
 
 ```yaml
 url: https://example.github.io

@@ -2,7 +2,7 @@
 lang: ko
 permalink: /ko/guides/configuration/
 translation_of: true
-source_rev: sha256:39762b8c1f8a
+source_rev: sha256:7b6322cac13b
 nav_order: 20
 title: 설정
 description: _config.yml의 modootoday 키 아래에 두는 사이트 전체 설정을 모두 정리하고, 각 설정의 기본값, 바뀌는 점, 자세히 설명하는 페이지를 알려 줍니다.
@@ -12,7 +12,7 @@ sections:
   - head
   - i18n
   - registry
-last_modified_at: 2026-12-19T18:29:17+00:00
+last_modified_at: 2026-12-19T19:07:06+00:00
 ---
 # 설정
 
@@ -66,6 +66,7 @@ modootoday:
 | `heading_anchors` | `false` | **1.7** `true`면 문서와 글의 `##`, `###` 제목 끝에 그 제목 자신을 가리키는 링크가 붙습니다. 마우스를 올리거나 포커스하면 보이고, 터치 화면에서는 늘 보입니다. |
 | `zoom` | `false` | **1.13** `true`면 문단이나 그림에 홀로 있는 사진과 스크린숏을 독자가 팝오버로 크게 열어 볼 수 있습니다. 스크립트는 쓰지 않습니다. front matter `zoom:`으로 페이지마다 정합니다. [그림](../components/index.ko.md#그림)을 보세요. |
 | `language_switcher` | 없음 | 언어 메뉴를 `header`(지구본 버튼)나 `footer`(언어 이름 목록)에 표시합니다. |
+| `translation_lag` | `false` | **1.14** `source_rev`가 `_data/source_revs.yml`(`modootoday-stubs --source-revs`가 생성)보다 뒤처진 번역 페이지에 경고 안내(`data-nosnippet`)를 표시합니다. [사이트 번역하기](translate-site.ko.md) 참고. |
 | `og_image` | 없음 | **1.7** (맵 형식) 링크 미리보기의 기본 이미지입니다. 경로, 또는 이미지의 대체 텍스트(`og:image:alt`)와 크기를 더하는 `{path, alt, width, height}`입니다. 페이지의 `image:`가 우선하고, 그다음은 hero 이미지나 포스터입니다. 페이지의 `image.alt`나 `image_alt`는 그 이미지의 대체 텍스트입니다. |
 | `feed` | `/feed.xml`이 있으면 켜짐 | **1.13** 모든 페이지의 head에 사이트 피드(`/feed.xml`, 또는 피드가 있는 언어의 페이지에서는 `/<lang>/feed.xml`)를 Atom으로, `layout: podcast-feed` 페이지면 RSS로 연결하고, `category`나 `tag`가 없는 블로그 목록에 구독 링크를 더합니다. 피드 파일을 쓰지는 않습니다. 피드는 `layout: feed`를 쓴 `feed.xml` 페이지가 플러그인 없이 씁니다([작성자와 피드](../layouts/blog-news/index.ko.md#작성자와-피드) 참고). 그 페이지와 `jekyll-feed`는 둘 다 `/feed.xml`을 쓰므로 하나만 쓰세요. 설정하지 않으면 그 페이지가 빌드에 있을 때 연결하고, `true`면 항상, `false`면 연결하지 않습니다. |
 | `logo` | 없음 | `brand`면 사이트 제목 앞에 테마 마크를, 경로를 주면 그 이미지를 보여 줍니다. |
@@ -151,7 +152,7 @@ modootoday:
 
 ## 헤드와 SEO
 
-`url:`을 설정하면 모든 페이지에 canonical 링크와 Open Graph 태그가 들어가며 플러그인이 필요 없습니다. 홈 페이지와 제목이 사이트 제목과 같은 페이지는 `<title>`, `og:title`, JSON-LD 페이지 이름에 사이트 제목을 한 번만 씁니다. 다른 페이지는 "페이지 · 사이트"입니다. `languages:`와 `url:`을 설정하면 여러 언어로 있는 페이지끼리 `hreflang`으로 연결됩니다. `hreflang` 링크는 전체 주소가 필요하므로 `url:`이 없으면 만들어지지 않습니다. 글(post)은 같은 `ref:`나 `translation_key:`로 짝을 짓고, 없으면 파일 이름으로 짓습니다. 사이트 언어의 `2026-10-01-release.md`와 `lang: ko`인 `2026-10-02-release-ko.md`가 한 쌍입니다. `og:locale`은 지역까지 씁니다(`en_US`, `ko_KR`, `pt-BR`처럼 지역이 있는 코드는 그대로). `og:locale:alternate`는 페이지의 다른 언어를 나열합니다. `_config.yml`에 `url`이 없으면 GitHub Pages가 채워 주고, 다른 빌드에서는 직접 설정합니다. 사이트맵은 GitHub Pages가 허용하는 플러그인으로 직접 켜고, Atom 피드는 플러그인이 필요 없습니다(위의 `feed` 키).
+`url:`을 설정하면 모든 페이지에 canonical 링크와 Open Graph 태그가 들어가며 플러그인이 필요 없습니다. 홈 페이지와 제목이 사이트 제목과 같은 페이지는 `<title>`, `og:title`, JSON-LD 페이지 이름에 사이트 제목을 한 번만 씁니다. 다른 페이지는 "페이지 · 사이트"입니다. `languages:`와 `url:`을 설정하면 여러 언어로 있는 페이지끼리 `hreflang`으로 연결됩니다. `hreflang` 링크는 전체 주소가 필요하므로 `url:`이 없으면 만들어지지 않습니다. 글(post)은 같은 `ref:`나 `translation_key:`로 짝을 짓고, 없으면 파일 이름으로 짓습니다. 사이트 언어의 `2026-10-01-release.md`와 `lang: ko`인 `2026-10-02-release-ko.md`가 한 쌍입니다. `og:locale`은 지역까지 씁니다(`en_US`, `ko_KR`, `pt-BR`처럼 지역이 있는 코드는 그대로). `og:locale:alternate`는 페이지의 다른 언어를 나열합니다. `_config.yml`에 `url`이 없으면 GitHub Pages가 채워 주고, 다른 빌드에서는 직접 설정합니다. 사이트맵은 GitHub Pages가 허용하는 플러그인(`jekyll-sitemap`, 1.x 기본 유지)으로 직접 켭니다. 플러그인 없이 상호 `xhtml:link` hreflang, `<image:image>`, `noindex`·다국어 오류 페이지 자동 제외가 필요하면 `layout: sitemap` 스텁(`sitemap.xml`)을 쓰세요. Atom 피드는 플러그인이 필요 없습니다(위의 `feed` 키).
 
 ```yaml
 url: https://example.github.io

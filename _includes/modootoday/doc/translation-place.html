@@ -2,7 +2,8 @@
   default (adr:modootoday/20261217133252): after the hero (section or header .mt-hero) when the first h1 sits in one,
   else under the first h1, else first in the first .mt-prose, else first. Sets mt_tn_html.{%- endcomment -%}
 {%- assign mt_tn_html = include.html -%}
-{%- if page.translation_of -%}{%- capture _tn %}{% include modootoday/doc/translation-note.html %}{% endcapture -%}{%- assign _tn = _tn | strip -%}
+{%- assign _tn_on = false -%}{%- if page.translation_of or page.translation_outdated == true -%}{%- assign _tn_on = true -%}{%- elsif site.modootoday.translation_lag == true and page.source_rev -%}{%- assign _tn_on = true -%}{%- endif -%}
+{%- if _tn_on -%}{%- capture _tn %}{% include modootoday/doc/translation-note.html %}{% endcapture -%}{%- assign _tn = _tn | strip -%}
 {%- if _tn != "" -%}
 {%- if mt_tn_html contains "</h1>" -%}
 {%- assign _tnx = mt_tn_html | replace_first: "</h1>", "</h1><!--mt-tn-->" | split: "<!--mt-tn-->" -%}
