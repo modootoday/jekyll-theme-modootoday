@@ -60,7 +60,7 @@ Read `CHANGELOG.md` for every version you skip. The [Public API](../reference/ap
 | 1.9 | 1.10 | Pin `~> 1.10` (with `remote_theme`, `@v1.10.0`). |
 | 1.10 | 1.11 | Pin `~> 1.11` (with `remote_theme`, `@v1.11.0`). |
 | 1.11 | 1.12 | Pin `~> 1.12` (with `remote_theme`, `@v1.12.0`). |
-| 1.12 | 1.13 | Pin `~> 1.13` (with `remote_theme`, `@v1.13.0`) once it is released. A site that set `--mt-hero-title-size` to size marketing page titles sets `.mt-mk-head h1` in its own stylesheet instead. |
+| 1.12 | 1.13 | Pin `~> 1.13` (with `remote_theme`, `@v1.13.0`). A site that set `--mt-hero-title-size` to size marketing page titles sets `.mt-mk-head h1` in its own stylesheet instead. |
 
 None of these upgrades needs page edits. What each one adds:
 
@@ -77,7 +77,7 @@ None of these upgrades needs page edits. What each one adds:
 - 1.11: opt-in `modootoday.color` (three color inputs, see [Brand tokens](../recipes/brand-tokens.md#three-color-inputs)), `modootoday.preset` (five looks, see [Presets](customize.md#presets)), `modootoday.embed_consent` and `exclusive: true` on `c: details` and `c: faq`. The focus ring is one outline set by `--mt-focus-color`, `--mt-focus-width` and `--mt-focus-offset`.
   - These change the output of an existing site with no new setting. Pages crossfade with a cross-document view transition in browsers that support it (none for readers who ask for less motion; `modootoday.view_transitions: false` turns it off). Every site follows the reader's more-contrast setting with a stronger color scheme, and the focus ring widens to 3px there. Details and FAQ panels ease open where the browser can animate to an automatic height.
 - 1.12: with `modootoday.color.accent` set, charts take their series colors from it, and `modootoday-check` warns when `accent_foreground` leaves series 1 below 3:1. With a preset, studio, editorial, product and stage also style the first action on home pages and minimal shells.
-- 1.13 (next release; on the main branch now): the tokens `radius-pill` and `radius-mark` shape pills, chips, tags, badges and the brand mark; `layout: podcast-feed` writes a podcast RSS feed (see [Podcast feed](../layouts/detail/index.md#podcast-feed)); JSON-LD states more of what pages say (see [Structured data](structured-data.md)).
+- 1.13: the tokens `radius-pill` and `radius-mark` shape pills, chips, tags, badges and the brand mark; `layout: podcast-feed` writes a podcast RSS feed (see [Podcast feed](../layouts/detail/index.md#podcast-feed)); JSON-LD states more of what pages say (see [Structured data](structured-data.md)).
   - These change the output of an existing site with no new setting. With a preset, every primary action follows it, not only the first link of a button row. Marketing page titles use the h1 size and the preset's weight. On `layout: wide` pages running text stops at the reading measure. A pricing grid fills only the recommended plan's button and rings that plan. Every layout starts its column at the header logo, and chrome-less pages drop the footer. The head links `/feed.xml` whenever that page exists unless `modootoday.feed` is `false`. `og:locale` uses the territory form (`ko_KR`) with `og:locale:alternate` for the page's other languages, translated posts link each other with `hreflang`, and `layout: error` pages are `noindex`.
 
 If your pages come from a pre-1.0 draft that allowed fewer `sections:` items than `##` headings, add a plain name (such as `notes`) for each remaining heading: the count must now match, and `modootoday-check` reports the page and both numbers.

@@ -2,7 +2,7 @@
 lang: ja
 permalink: /ja/guides/upgrade/
 translation_of: true
-source_rev: sha256:b372099c971e
+source_rev: sha256:d0eb9d8ac5bb
 nav_order: 30
 title: 移行とアップグレード
 description: 別の Jekyll テーマからサイトを移す方法、既存のプロジェクトにテーマを導入する方法、バージョン間でアップグレードするときに変える点を順に説明します。
@@ -64,7 +64,7 @@ Markdown 版はスタブファイル、プラグイン、ソースモードの�
 | 1.9 | 1.10 | `~> 1.10` に固定する（`remote_theme` では `@v1.10.0`）。 |
 | 1.10 | 1.11 | `~> 1.11` に固定する（`remote_theme` では `@v1.11.0`）。 |
 | 1.11 | 1.12 | `~> 1.12` に固定する（`remote_theme` では `@v1.12.0`）。 |
-| 1.12 | 1.13 | リリース後に `~> 1.13` に固定する（`remote_theme` では `@v1.13.0`）。`--mt-hero-title-size` でマーケティングページのタイトルの大きさを決めていたサイトは、代わりに自分のスタイルシートで `.mt-mk-head h1` を指定する。 |
+| 1.12 | 1.13 | `~> 1.13` に固定する（`remote_theme` では `@v1.13.0`）。`--mt-hero-title-size` でマーケティングページのタイトルの大きさを決めていたサイトは、代わりに自分のスタイルシートで `.mt-mk-head h1` を指定する。 |
 
 どのアップグレードでもページの修正は不要です。各バージョンで加わったもの:
 
@@ -81,7 +81,7 @@ Markdown 版はスタブファイル、プラグイン、ソースモードの�
 - 1.11: 任意の `modootoday.color`（3つの色の入力、[ブランドトークン](../recipes/brand-tokens.ja.md#三つの色の入力)を参照）、`modootoday.preset`（5つの見た目、[プリセット](customize.ja.md#プリセット)を参照）、`modootoday.embed_consent`、`c: details` と `c: faq` の `exclusive: true`。フォーカスリングは `--mt-focus-color`、`--mt-focus-width`、`--mt-focus-offset` で決まる1本の輪郭線です。
   - 次の変更は、新しい設定なしで既存のサイトの出力を変えます。対応するブラウザーでは、ページがドキュメント間のビュー遷移でクロスフェードします（動きを減らす設定の読者には行わず、`modootoday.view_transitions: false` で止めます）。すべてのサイトが読者のコントラストを上げる設定に従ってより強い配色になり、そのときフォーカスリングは 3px に広がります。ブラウザーが自動の高さへアニメーションできる場合、詳細と FAQ のパネルがなめらかに開きます。
 - 1.12: `modootoday.color.accent` を設定すると、チャートの系列の色がその色に従い、`accent_foreground` のせいで系列 1 のコントラストが 3:1 を下回ると `modootoday-check` が警告します。プリセットを使うと、studio、editorial、product、stage がホームページと最小のシェルの最初の操作にも効きます。
-- 1.13（次のリリース。いまは main ブランチ）: トークン `radius-pill` と `radius-mark` が、ピル、チップ、タグ、バッジ、ブランドマークの角を決めます。`layout: podcast-feed` がポッドキャストの RSS フィードを書きます（[ポッドキャストフィード](../layouts/detail/index.ja.md#ポッドキャストフィード)を参照）。JSON-LD がページの内容をより多く伝えます（[構造化データ](structured-data.ja.md)を参照）。
+- 1.13: トークン `radius-pill` と `radius-mark` が、ピル、チップ、タグ、バッジ、ブランドマークの角を決めます。`layout: podcast-feed` がポッドキャストの RSS フィードを書きます（[ポッドキャストフィード](../layouts/detail/index.ja.md#ポッドキャストフィード)を参照）。JSON-LD がページの内容をより多く伝えます（[構造化データ](structured-data.ja.md)を参照）。
   - 次の変更は、新しい設定なしで既存のサイトの出力を変えます。プリセットを使うと、ボタン列の最初のリンクだけでなく、すべての主な操作がプリセットに従います。マーケティングページのタイトルは h1 の大きさとプリセットの太さになります。`layout: wide` のページの本文は読みやすい幅で折り返します。料金のグリッドはおすすめプランのボタンだけを塗り、そのプランを枠で囲みます。すべてのレイアウトの列がヘッダーのロゴの位置から始まり、クロームのないページはフッターを出しません。`modootoday.feed` が `false` でなければ、`/feed.xml` のページがあるかぎり head がそのフィードにリンクします。`og:locale` は地域の形（`ko_KR`）になってページのほかの言語を `og:locale:alternate` で示し、翻訳した投稿は `hreflang` で互いにリンクし、`layout: error` のページは `noindex` になります。
 
 `##` 見出しより少ない `sections:` 項目を許していた 1.0 以前の草案を使っていたなら、残りの見出しごとに `notes` のような名前だけを足してください。今は数が一致する必要があり、`modootoday-check` がページと両方の数を報告します。

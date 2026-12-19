@@ -22,6 +22,8 @@ last_modified_at: 2026-12-17T15:55:23+00:00
 - Thirteen starter sites, each a template repository with a live demo ([Starter sites](../guides/install.md#starter-sites)).
 - An installable site that can be read offline ([Installable site](../recipes/pwa.md)), feeds for blogs and releases, release pages and download tables.
 - Heading anchor links, page footer links (edit this page, report an issue, a feedback question), a print stylesheet and crossfading page transitions.
+- Search controls: per-page `robots:` directives, a `robots` layout with AI crawler policies, `modootoday-stubs --last-modified` stamps from git, `modootoday-check --rich-results`, an `indexnow` layout and answer-first `summary:` / `sources:` blocks.
+- A podcast RSS feed (`layout: podcast-feed`), an accessibility statement layout (`layout: accessibility`), opt-in image zoom, an opt-in reading progress bar, `content_visibility` and synced tab groups (`tabs_sync`).
 
 ## Compatibility
 
@@ -32,11 +34,9 @@ last_modified_at: 2026-12-17T15:55:23+00:00
 
 The work planned next, in no promised order. New components and options are added without breaking existing sites.
 
-- Search controls: per-page snippet controls, a `robots.txt` with a choice of AI crawler policies, a last-updated date stamped from git, and checker warnings where structured data misses what Google Search asks for a rich result.
-- A podcast RSS feed written from episode pages, in the next release.
 - A notice on a translated page that lags its source.
 - Search results that open at the matching heading.
-- Image zoom and a reading progress bar without script, and "make available offline" in the page actions menu.
+- "Make available offline" in the page actions menu.
 - A contributors section and repository figures built at build time; comments only behind a click-to-load facade, after a decision on its CSP and privacy.
 
 Later, each with its own design decision first: versioned docs, a command palette and web push.
