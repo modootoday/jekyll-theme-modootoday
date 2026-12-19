@@ -58,7 +58,7 @@ class CheckFilterTest < CheckerCase
   end
 
   def test_large_search_index_warns
-    out "search.json", "[" + ("x" * 1_600_000) + "]"
+    out "search.json", %([{"url":"/","text":"#{"x" * 1_600_000}"}])
     o, code = check
     assert_equal 0, code, o
     assert_match %r{warning: .*search\.json: 1\.6 MB is over 1\.5 MB}, o
