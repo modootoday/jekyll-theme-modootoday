@@ -2,7 +2,7 @@
 lang: ja
 permalink: /ja/guides/configuration/
 translation_of: true
-source_rev: sha256:7b6322cac13b
+source_rev: sha256:bfc7d6fba6cb
 nav_order: 20
 title: 設定
 description: _config.yml の modootoday キーに書くサイト全体の設定をすべてまとめ、それぞれの既定値、変わる点、詳しく説明しているページを示します。
@@ -12,7 +12,7 @@ sections:
   - head
   - i18n
   - registry
-last_modified_at: 2026-12-19T19:07:06+00:00
+last_modified_at: 2026-12-19T23:09:35+00:00
 ---
 # 設定
 
@@ -28,7 +28,7 @@ modootoday:
   nav: main
 ```
 
-説明が太字のリリース番号で始まる行は、その番号のリリースで追加されたキー、または既存のキーの新しい形(`edit_url: auto` など)です。古い gem に固定したサイトにはまだありません。**1.8** の印が付いたキーは `llms`、**1.7** の印が付いたキーは `heading_anchors`、`og_image`、`pwa`、`edit_url`、`feedback`、`build_link`、`banner`、`print`、**1.11** の印が付いたキーは `color`、`view_transitions`、`embed_consent`、`preset`、**1.13** の印が付いたキーは `feed`、`tabs_sync`、`zoom`、`reading_progress`、`content_visibility`、**1.14** の印が付いたキーは `robots`、`webmcp` です。リリースごとの追加内容は[移行とアップグレード](upgrade.ja.md#アップグレード)にあります。
+説明が太字のリリース番号で始まる行は、その番号のリリースで追加されたキー、または既存のキーの新しい形(`edit_url: auto` など)です。古い gem に固定したサイトにはまだありません。**1.8** の印が付いたキーは `llms`、**1.7** の印が付いたキーは `heading_anchors`、`og_image`、`pwa`、`edit_url`、`feedback`、`build_link`、`banner`、`print`、**1.11** の印が付いたキーは `color`、`view_transitions`、`embed_consent`、`preset`、**1.13** の印が付いたキーは `feed`、`tabs_sync`、`zoom`、`reading_progress`、`content_visibility`、**1.14** の印が付いたキーは `robots`、`translation_lag`、`webmcp` です。リリースごとの追加内容は[移行とアップグレード](upgrade.ja.md#アップグレード)にあります。
 
 | キー | 既定値 | 役割 |
 |---|---|---|

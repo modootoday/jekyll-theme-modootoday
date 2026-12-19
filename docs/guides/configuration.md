@@ -8,7 +8,7 @@ sections:
   - head
   - i18n
   - registry
-last_modified_at: 2026-12-19T19:07:06+00:00
+last_modified_at: 2026-12-19T23:09:35+00:00
 ---
 # Configuration
 
@@ -24,7 +24,7 @@ modootoday:
   nav: main
 ```
 
-A description that starts with a release number in bold marks a key, or the newest form of an older one (such as `edit_url: auto`), that is new in the release that added it; a site pinned to an older gem does not have it yet. The key marked **1.8** is `llms`. The keys marked **1.7** are `heading_anchors`, `og_image`, `pwa`, `edit_url`, `feedback`, `build_link`, `banner` and `print`; the keys marked **1.11** are `color`, `view_transitions`, `embed_consent` and `preset`; the keys marked **1.13** are `feed`, `tabs_sync`, `zoom`, `reading_progress` and `content_visibility`; the keys marked **1.14** are `robots` and `webmcp`. [Migrate and upgrade](upgrade.md#upgrading) lists what each release added.
+A description that starts with a release number in bold marks a key, or the newest form of an older one (such as `edit_url: auto`), that is new in the release that added it; a site pinned to an older gem does not have it yet. The key marked **1.8** is `llms`. The keys marked **1.7** are `heading_anchors`, `og_image`, `pwa`, `edit_url`, `feedback`, `build_link`, `banner` and `print`; the keys marked **1.11** are `color`, `view_transitions`, `embed_consent` and `preset`; the keys marked **1.13** are `feed`, `tabs_sync`, `zoom`, `reading_progress` and `content_visibility`; the keys marked **1.14** are `robots`, `translation_lag` and `webmcp`. [Migrate and upgrade](upgrade.md#upgrading) lists what each release added.
 
 | Key | Default | What it does |
 |---|---|---|
