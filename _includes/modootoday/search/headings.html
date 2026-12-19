@@ -1,0 +1,23 @@
+{%- comment -%}One search.json entry per <h2 id="..."> and <h3 id="..."> heading in include.html for include.p, after the page record
+  (adr:modootoday/20261219133603). Mirrors toc.html's kramdown first-attribute id check so headings inside examples stay out.{%- endcomment -%}
+{%- assign _sh_parts = include.html | split: '<h' -%}
+{%- assign _sh_url = include.p.url | relative_url -%}
+{%- assign _sh_lang = include.p.lang | default: site.lang | default: "en" -%}
+{%- assign _sh_parent = include.p.title | strip_html | normalize_whitespace -%}
+{%- for _sh_p in _sh_parts offset: 1 -%}
+{%- assign _sh_lv = _sh_p | slice: 0, 1 -%}
+{%- assign _sh_hd = _sh_p | slice: 1, 5 -%}
+{%- if _sh_hd == ' id="' -%}{%- if _sh_lv == "2" or _sh_lv == "3" -%}
+{%- assign _sh_id = _sh_p | slice: 6, 10000 | split: '"' | first | strip -%}
+{%- assign _sh_close = "</h" | append: _sh_lv | append: ">" -%}
+{%- assign _sh_head = _sh_p | split: _sh_close | first -%}
+{%- assign _sh_gt = _sh_head | split: '>' | first | append: '>' -%}
+{%- assign _sh_title = _sh_head | remove_first: _sh_gt | strip_html | normalize_whitespace -%}
+{%- if _sh_id != "" and _sh_title != "" -%}
+{%- assign _sh_body = _sh_p | remove_first: _sh_head | remove_first: _sh_close | strip_html | normalize_whitespace | truncatewords: 25, "" -%}
+{%- assign _sh_full_url = _sh_url | append: "#" | append: _sh_id -%}
+{%- unless _first %},{% endunless -%}{%- assign _first = false -%}
+{"title":{{ _sh_title | jsonify }},"parent":{{ _sh_parent | jsonify }},"url":{{ _sh_full_url | jsonify }},"lang":{{ _sh_lang | jsonify }},"text":{{ _sh_body | jsonify }}}
+{%- endif -%}
+{%- endif -%}{%- endif -%}
+{%- endfor -%}

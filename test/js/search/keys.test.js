@@ -97,3 +97,31 @@ test("/ is left alone when another handler took it, an IME composes, or it is ty
   p.dispatchEvent(new w.KeyboardEvent("keydown", { key: "/", bubbles: true }));
   assert.strictEqual(w.document.activeElement, input);
 });
+
+test("webmcp registers search_site on document.modelContext only and handles agentInvoked", async () => {
+  const html = '<!doctype html><html lang="en"><body><search class="mt-search" data-index="/search.json" data-webmcp hidden>' +
+    '<input type="search"><ul class="mt-search-results"></ul></search>' +
+    '<form class="mt-search-form" action="https://duckduckgo.com/"><input id="mt-search-q" type="search" name="q" value="install"></form></body></html>';
+  const w = new JSDOM(html, { url: "https://x.test/search/" }).window;
+  let tool;
+  w.document.modelContext = { registerTool: (t) => { tool = t; } };
+  let legacyCalled = false;
+  Object.defineProperty(w.navigator, "modelContext", { value: { registerTool: () => { legacyCalled = true; } }, configurable: true });
+  w.fetch = async () => ({ json: async () => JSON.parse(JSON.stringify(INDEX)) });
+  await run("chrome/search-keys.js", w);
+  await new Promise((r) => setTimeout(r, 40));
+  assert.strictEqual(legacyCalled, false);
+  assert.strictEqual(tool.name, "search_site");
+  assert.strictEqual(tool.annotations.readOnlyHint, true);
+  const res = await tool.execute({ query: "install" });
+  const hits = JSON.parse(res.content[0].text);
+  assert.strictEqual(hits[0].url, "/install/");
+  let promised;
+  const ev = new w.Event("submit", { bubbles: true, cancelable: true });
+  ev.agentInvoked = true;
+  ev.respondWith = (p) => { promised = p; };
+  w.document.querySelector(".mt-search-form").dispatchEvent(ev);
+  assert.strictEqual(ev.defaultPrevented, true);
+  const formHits = JSON.parse((await promised).content[0].text);
+  assert.strictEqual(formHits[0].title, "Install");
+});

@@ -12,7 +12,12 @@ Both modes: preload hints first (assets/preload.html), the site's own sheets (as
 {%- for _s in page.sections -%}{%- if _s.c -%}{%- assign mt_page_c = mt_page_c | append: _s.c | append: "|" -%}{%- endif -%}{%- if _s.bleed -%}{%- assign mt_page_c = mt_page_c | append: "bleed|" -%}{%- endif -%}{%- if _s.chrome == "terminal" -%}{%- assign mt_page_c = mt_page_c | append: "terminal|" -%}{%- endif -%}{%- endfor -%}
 {%- if page.hero.c == "split" -%}{%- assign mt_page_c = mt_page_c | append: "split|" -%}{%- endif -%}
 {%- if page.hero.bleed -%}{%- assign mt_page_c = mt_page_c | append: "bleed|" -%}{%- endif -%}{%- if page.hero.chrome == "terminal" -%}{%- assign mt_page_c = mt_page_c | append: "terminal|" -%}{%- endif -%}
-{%- include modootoday/lookup/urls.html -%}{%- assign mt_search_index = nil -%}{%- if mt_page_urls contains "|/search.json|" -%}{%- assign mt_search_index = "/search.json" -%}{%- endif -%}
+{%- include modootoday/lookup/urls.html -%}{%- assign mt_search_index = nil -%}
+{%- assign _ms_pl = page.lang | default: site.lang | default: "en" -%}{%- assign _ms_pl_lo = _ms_pl | downcase -%}
+{%- assign _ms_k1 = "|/" | append: _ms_pl | append: "/search.json|" -%}{%- assign _ms_k2 = "|/" | append: _ms_pl_lo | append: "/search.json|" -%}
+{%- if mt_page_urls contains _ms_k1 -%}{%- assign mt_search_index = "/" | append: _ms_pl | append: "/search.json" -%}
+{%- elsif mt_page_urls contains _ms_k2 -%}{%- assign mt_search_index = "/" | append: _ms_pl_lo | append: "/search.json" -%}
+{%- elsif mt_page_urls contains "|/search.json|" -%}{%- assign mt_search_index = "/search.json" -%}{%- endif -%}
 {%- if mt_components contains "search" and mt_search_index -%}{%- assign mt_page_c = mt_page_c | append: "search|" -%}{%- endif -%}
 {%- for _x in layout.mt_css -%}{%- assign mt_page_c = mt_page_c | append: _x | append: "|" -%}{%- endfor -%}
 {%- for _x in page.css -%}{%- assign mt_page_c = mt_page_c | append: _x | append: "|" -%}{%- endfor %}

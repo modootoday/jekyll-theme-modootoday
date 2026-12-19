@@ -5,6 +5,7 @@ require "minitest/autorun"
 require "tmpdir"
 require "fileutils"
 require "json"
+require "open3"
 require "jekyll"
 
 class SearchIndexTest < Minitest::Test
@@ -98,5 +99,62 @@ class SearchIndexTest < Minitest::Test
     assert_equal '<search class="mt-search" data-index="/search.json" data-lang="en" hidden>', box
     assert_equal '<search class="mt-search" data-index="/search.json" data-lang="en" data-match="terms" data-compact data-results="12" hidden>',
                  box("modootoday: {search: {match: terms, compact: true, results: 12}}\n")
+  end
+
+  def test_heading_anchors_and_headings_false
+    Dir.mktmpdir do |d|
+      src = File.join(d, "src")
+      FileUtils.mkdir_p(src)
+      FileUtils.cp_r(%w[_layouts _includes _sass assets].map { |x| File.join(ROOT, x) }, src)
+      File.write(File.join(src, "_config.yml"), "title: Site\nurl: https://example.org\nmarkdown: kramdown\nkramdown: {input: GFM}\npermalink: pretty\n" \
+                                                "sass: {silence_deprecations: [import, global-builtin]}\n" \
+                                                "defaults: [{scope: {path: ''}, values: {layout: doc}}]\n" \
+                                                "modootoday: {languages: [en, ko], webmcp: true}\n")
+      self.class.write(src, "guide.md", "---\ntitle: Guide\nlang: en\n---\n# Guide\n\nIntro words.\n\n## Setup\n\nInstall the gem quickly.\n\n### Tokens\n\nConfigure site tokens.\n")
+      self.class.write(src, "guide.ko.md", "---\ntitle: 안내\nlang: ko\npermalink: /ko/guide/\n---\n# 안내\n\n## 설치\n\n젬을 설치합니다.\n")
+      self.class.write(src, "search.json", "---\nlayout: null\n---\n{% include modootoday/search.json %}\n")
+      self.class.write(src, "en/search.json", "---\nlayout: null\nlang: en\n---\n{% include modootoday/search.json %}\n")
+      self.class.write(src, "ko/search.json", "---\nlayout: null\nlang: ko\n---\n{% include modootoday/search.json %}\n")
+      self.class.write(src, "find.md", "---\ntitle: Find\nlayout: search\n---\n")
+      cfg = Jekyll.configuration("source" => src, "destination" => File.join(d, "_site"), "quiet" => true)
+      Jekyll.logger.log_level = :error
+      Dir.chdir(src) { Jekyll::Site.new(cfg).process }
+      site = File.join(d, "_site")
+      en = JSON.parse(File.read(File.join(site, "en/search.json")))
+      ko = JSON.parse(File.read(File.join(site, "ko/search.json")))
+      assert(en.all? { |e| e["lang"] == "en" })
+      assert(ko.all? { |e| e["lang"] == "ko" })
+      h2 = en.find { |e| e["url"] == "/guide/#setup" }
+      h3 = en.find { |e| e["url"] == "/guide/#tokens" }
+      assert_equal ["Setup", "Guide", "Install the gem quickly."], h2.values_at("title", "parent", "text")
+      assert_equal ["Tokens", "Guide", "Configure site tokens."], h3.values_at("title", "parent", "text")
+      assert_includes File.read(File.join(site, "guide/index.html")), 'data-index="/en/search.json"'
+      assert_includes File.read(File.join(site, "ko/guide/index.html")), 'data-index="/ko/search.json"'
+      assert_includes File.read(File.join(site, "guide/index.html")), "data-webmcp"
+      find_html = File.read(File.join(site, "find/index.html"))
+      assert_includes find_html, 'toolname="site_search"'
+      assert_includes find_html, "toolautosubmit"
+      assert_includes find_html, 'toolparamdescription="'
+      require_relative "../../../lib/modootoday/check"
+      out, st = Open3.capture2e(RbConfig.ruby, "#{ROOT}/exe/modootoday-check", src, site, chdir: ROOT)
+      assert st.success?, out
+    end
+  end
+
+  def test_headings_false_and_checker_validation
+    idx = index("modootoday: {search: {headings: false}}\n")
+    refute(idx.any? { |e| e.key?("parent") || e["url"].include?("#") })
+    Dir.mktmpdir do |d|
+      src = File.join(d, "src")
+      site = File.join(d, "_site")
+      FileUtils.mkdir_p([src, site])
+      File.write(File.join(src, "_config.yml"), "title: Site\nmodootoday: {search: {headings: 'no'}, webmcp: 'yes'}\n")
+      File.write(File.join(site, "search.json"), "{bad")
+      out, st = Open3.capture2e(RbConfig.ruby, "#{ROOT}/exe/modootoday-check", src, site, chdir: ROOT)
+      refute st.success?
+      assert_includes out, "search.headings must be true or false"
+      assert_includes out, "modootoday.webmcp must be true or false"
+      assert_includes out, "invalid JSON"
+    end
   end
 end

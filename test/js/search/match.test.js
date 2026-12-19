@@ -100,3 +100,12 @@ test("one Han, kana or Hangul character searches; one Latin letter does not", as
   assert.deepStrictEqual(await (await page("", one, "ko")).search("표"), ["표 쓰기"]);
   assert.deepStrictEqual(await (await page("", one)).search("t"), []);
 });
+
+test("heading anchor records link to url#id and display parent context", async () => {
+  const idx = [
+    { title: "Setup", parent: "Install", url: "/install/#setup", lang: "en", text: "Add the theme gem." },
+  ];
+  const { box, search } = await page("", idx);
+  assert.deepStrictEqual(await search("setup"), ["Install · Setup"]);
+  assert.strictEqual(box.querySelector("a").getAttribute("href"), "/install/#setup");
+});

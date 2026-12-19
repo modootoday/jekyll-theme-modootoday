@@ -2,11 +2,11 @@
 lang: ko
 permalink: /ko/recipes/search/
 translation_of: true
-source_rev: sha256:f08c5226b2f6
+source_rev: sha256:0c0f3aa706b1
 nav_order: 25
 title: 검색
 description: 헤더 검색을 켜고, 색인에 담을 내용과 검색어를 맞추는 방식을 정하며, 독자가 긴 목록이나 표를 입력해서 거를 수 있게 하는 방법을 설명합니다.
-last_modified_at: 2026-12-17T12:23:43+00:00
+last_modified_at: 2026-12-19T16:20:40+00:00
 ---
 # 검색
 
@@ -18,6 +18,10 @@ last_modified_at: 2026-12-17T12:23:43+00:00
 
 모든 페이지의 헤더에 검색창이 나타납니다. front matter에 `search: false`를 쓴 페이지와 제목이 없는 페이지는 빠집니다.
 
+다국어 사이트에서는 front matter에 `lang: <lang>`을 넣은 `en/search.json`, `ko/search.json`, `ja/search.json` 같은 언어별 샤드를 추가할 수 있습니다. 각 페이지는 자기 언어의 샤드만 받고, 없으면 `/search.json`으로 돌아갑니다.
+
+기본값으로 Liquid가 `h2`·`h3` 제목(`url#id`, 제목, 상위 페이지 제목, 25단어 발췌문)도 함께 색인하므로 결과가 해당 섹션으로 바로 연결됩니다. 페이지 단위 항목만 만들려면 `modootoday.search` 아래에 `headings: false`를 지정하세요.
+
 ## 색인할 내용 정하기
 
 ```yaml
@@ -27,6 +31,7 @@ modootoday:
     collections: [skills]       # output: true인 컬렉션. 글 다음에 색인합니다
     fields: [description, tags] # 본문과 함께 검색할 front matter
     exclude: [/v1/]             # 뺄 URL 접두사. 예: 예전 버전 문서
+    headings: false             # 선택: h2/h3 제목 앵커 색인 끄기(기본 true)
 ```
 
 본문을 길게 담을수록 더 많이 찾지만, 독자는 처음 검색할 때 색인 전체를 내려받습니다. 빌드된 `search.json`이 1.5 MB를 넘으면 `modootoday-check`가 경고합니다.
