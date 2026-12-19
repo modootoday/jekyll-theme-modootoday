@@ -27,7 +27,7 @@ class ReauditRulesTest < Minitest::Test
 
   def css(path) = File.read("#{site}/assets/css/#{path}").gsub(/\s+/, "").gsub(";}", "}")
   def code(path) = File.read("#{site}/#{path}/index.html")[%r{<span class="mt-lang-code" aria-hidden="true">([^<]*)</span>}, 1]
-  def mobile(path) = File.read("#{site}/#{path}/index.html")[%r{<details class="mt-sidebar-mobile"><summary>([^<]*)</summary>}, 1]
+  def mobile(path) = File.read("#{site}/#{path}/index.html")[%r{<details class="mt-sidebar-mobile"><summary>(?:<span data-nosnippet>)?([^<]*)(?:</span>)?</summary>}, 1]
 
   def test_mobile_sidebar_of_a_post_names_its_category_never_its_title
     assert_equal "Releases", mobile("releases/2026/10/01/launch")

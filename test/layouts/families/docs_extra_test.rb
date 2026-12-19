@@ -31,7 +31,7 @@ class DocsExtraLayoutsTest < Minitest::Test
       src, s = build_site(d, PAGES)
       %w[r c m g h co b].each { |n| assert_includes html(s, "#{n}.md"), "modootoday-docs-extra.css", n }
       assert_includes html(s, "l.md"), "modootoday-pages.css"
-      assert_includes html(s, "l.md"), '<a href="#ending">Ending</a>'
+      assert_includes html(s, "l.md"), '<a href="#ending"><span data-nosnippet>Ending</span></a>'
       assert_includes html(s, "cv.md"), "modootoday-resume.css"
       assert_includes html(s, "r.md"), 'href="#serve"'
       assert_match(%r{<h3 class="mt-dx-cat mt-dx-cat-added">Added</h3>\s*<ul><li>A <code[^>]*>x</code></li>}, html(s, "c.md"))

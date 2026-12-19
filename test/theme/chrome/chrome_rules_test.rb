@@ -52,8 +52,8 @@ class ChromeRulesTest < Minitest::Test
   end
 
   def test_mobile_sidebar_outside_the_groups_is_named_by_its_section
-    assert_equal "Extras", html(site, "extra/deep.md")[%r{<details class="mt-sidebar-mobile"><summary>([^<]*)</summary>}, 1]
-    assert_equal "Q&amp;A &lt;b&gt;", html(site, "odd/x.md")[%r{<details class="mt-sidebar-mobile"><summary>([^<]*)</summary>}, 1]
+    assert_equal "Extras", html(site, "extra/deep.md")[%r{<details class="mt-sidebar-mobile"><summary>(?:<span data-nosnippet>)?([^<]*)(?:</span>)?</summary>}, 1]
+    assert_equal "Q&amp;A &lt;b&gt;", html(site, "odd/x.md")[%r{<details class="mt-sidebar-mobile"><summary>(?:<span data-nosnippet>)?([^<]*)(?:</span>)?</summary>}, 1]
   end
 
   # A short page beside a tall sidebar: the meta row and pager end the text column instead of the doc grid's row.
