@@ -3,7 +3,7 @@ id: audit:modootoday/20261216215241
 title: Design, surface and search audit after 1.12.0
 status: active
 created: 2026-12-16T21:52:41Z
-updated: 2026-12-16T22:45:00Z
+updated: 2026-12-19T01:15:00Z
 rel:
   governs: [docs, example/starters.yml, _sass/modootoday/presets]
 ---
@@ -372,3 +372,40 @@ Site: `https://modootoday.github.io/jekyll-theme-modootoday/` at v1.12.0.
 - Visual review: findings are rows L19-L41, D18-D39 and M8 above, plus new evidence in L2, L4, L6, L10, L13, A4, D1,
   D2, D4, D6, D11, D12 and M1. The ar and fa homes are the only RTL pages besides `components/kitchen-sink-rtl`
   (`ur-Latn` is Latin-script LTR).
+
+## Resolution (1.13.0)
+
+All actionable findings were addressed across theme PRs #58–#76 and matching PRs in the thirteen starter repositories before tagging `1.13.0`. Items requiring starter-repository data updates after `1.13.0` ships remain tracked as deferred follow-ups.
+
+### WP0 rechecks ("Needs recheck" verdicts)
+
+| Item | Verdict | Evidence / outcome |
+|---|---|---|
+| `saas` features pager at 360 | closed (not a defect) | Flaky capture: 4 loads (3 light, 1 dark) rendered `.mt-pagination` as a two-column grid (`148px 148px`) with `doc-nav.css` loaded every time |
+| Code-block copy button | closed (not a defect) | Button measures `32x32` at 360 and 1440 (`44x44` on coarse pointers); `16x16` is the icon inside it |
+| A1 studio/editorial primary link | fixed | `portfolio` "See the work" measured `91.9x48` via flex-row stretch; `#60` added `min-block-size: 1.5rem` on primary links |
+| A2 target sizes at 360 (WCAG 2.5.8) | closed (not a defect) | 0 real failures across 67 starter QA pages and 5 docs pages after excluding hidden radios and closed drawer summary boxes; glossary index is `32x36`, chips `24px`, sidebar links `32px` |
+| A3 focus ring contrast | closed (not a defect) | Solid 2px focus ring measured `5.50:1` light and `5.98:1` dark (meets WCAG 2.4.7 and 2.4.13) |
+| A4 CJK heading weight | fixed | Computed weight was 600; Linux host fallback omitted `Noto Sans CJK` family names (`#60` added them to `_sass/modootoday/tokens/_fonts.scss`) |
+| L10 related posts double rule | fixed | Confirmed (`section.mt-related` + `h2.mt-related-title` borders); reset in `#60` and `#73` |
+| L32 double rules on docs | fixed | Confirmed after Pricing and before the footer; fixed in `#73` (`.mt-section-body > h2:first-child` and `:is(.mt-page-meta, .mt-page-feedback) + .mt-pagination`) |
+| L33 Subscribe input, split art, YAML fence | fixed / closed | Subscribe input border raised to `mt(border-input)` (WCAG 1.4.11); dark code background stepped lighter in `#73`; YAML `---` fence measured `5.99:1` (not a defect) |
+| L38 news lead line height, badges, grids | fixed | Proportional line-height, odd secondary item span, `auto-fit` section grids (`#73`), and unified bold uppercase `Featured` badge (`#76`) |
+| L40 Malayalam UI and Thai underline | closed (not a defect) | Thai underline uses `text-decoration-skip-ink: auto` and clears descenders; Malayalam appearance reflects host FreeSans fallback |
+| L41 chrome per page type | fixed | Breadcrumb added to `author.html`, doc sidebar removed from archives, and category labels localized (`#73`) |
+| S10 `ko`/`ja` callout-to-h2 gap | fixed | Confirmed `104px` gap; `.mt-hero > :last-child { margin-bottom: 0 }` (`#64`) |
+| S15 duplicate "Email" on contact pages | fixed | Confirmed in starter `contacts:` data; updated in starter PRs |
+| S17 `help-center` `ar` footer | fixed | Confirmed missing `footer-ar.yml` and missing `<bdi>` around site title; fixed in `#61` and starter PR |
+| RTL sidebar chevron | closed (not a defect) | Closed rotates `135deg` (inline-end / left), open rotates `45deg` (down) |
+| Text surface L9 (`kornorms.korean.go.kr`) | fixed | Confirmed NXDOMAIN dead host; link replaced in the translation guides |
+
+### Final 1.13.0 ledger summary
+
+- **Original 134 findings + 12 fix-round findings (`N1`–`N12`):** 132 fixed (including `L25`, `L31`, `L35` in `#76`, and `N3` dark-mode chips visually verified across all presets), 3 closed as not a defect (`A2`, `A3`, `L40`), 7 deferred to starter repositories after `1.13.0` ships (`S8`, `S12`, `S13`, `E2`, `E3`, `E9`, `E12`), 1 closed with reason (`D35`), and `D2` updated in the roadmap (`NF-6`).
+- **`D35` (release posts in `docs/_posts/`):** closed with reason. `docs/_posts/` contains demonstration posts for the blog and news layouts; release history is generated on `/reference/changelog/` from `CHANGELOG.md` and `docs/_data/releases.yml` alongside `/releases.atom`, so separate per-release posts are not maintained.
+- **Re-audit findings (`NF-1`–`NF-28`):** `NF-1` fixed in `#75`; `NF-2`–`NF-5`, `NF-7`, `NF-8`, `NF-10`–`NF-24`, `NF-26`, and `NF-27` fixed in `#76`; `NF-6` (roadmap update) and `NF-9` (layout preview refresh) completed in the pre-release PR; starter-repo follow-ups (`NF-12` `sitemap: false` on localized 404 pages, `NF-25` conference schedule description) remain tracked for starter updates after `1.13.0`.
+
+### Final re-audit sweep
+
+- **Docs site:** 281 pages, 780 screenshots (360 and 1440 px, light and dark; `ko`/`ja` light only), `axe-core` 0 violations, `modootoday-check --twins` clean, and search checks clean.
+- **Starter demos (13/13):** every page of all 13 starter demos captured at 360 and 1440 px in light and dark with 0 real layout, overflow, broken-image, or console errors (excluding expected screen-reader-only helpers, compact title ellipsis, and closed header menus); `node test/system/starters.mjs` passed with 0 failures. Dark-mode chip corners (`N3`), pricing actions and rings (`P5`), and the `newsroom` front page (`S16`) were visually verified clean.
