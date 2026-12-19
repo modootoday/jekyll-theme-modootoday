@@ -72,6 +72,40 @@
 
 {{ _docs | rstrip }}{%- endif -%}
 {%- endif -%}
+{%- assign _sh_seen = "|" -%}
+{%- capture _sh_out -%}
+  {%- assign _sh_pages = site.pages | where: "layout", "llms-full" | sort: "url" -%}
+  {%- for _sp in _sh_pages -%}
+    {%- assign _spl = _sp.lang | default: _llms_def -%}
+    {%- if _sp.section and _spl == _llms_lang -%}
+      {%- assign _sh_k = "|" | append: _sp.url | append: "|" -%}
+      {%- unless _sh_seen contains _sh_k -%}
+        {%- assign _sh_seen = _sh_seen | append: _sp.url | append: "|" -%}
+        {%- if site.url and site.url != "" -%}{%- assign _shref = _sp.url | absolute_url -%}{%- else -%}{%- assign _shref = _sp.url | relative_url -%}{%- endif -%}
+- [{{ _sp.title | default: _sp.url }}]({{ _shref }}){% if _sp.description %}: {{ _sp.description | strip_newlines }}{% endif %}
+{% endunless -%}
+    {%- endif -%}
+  {%- endfor -%}
+  {%- if _llms_cfg.shards -%}
+    {%- for _sh in _llms_cfg.shards -%}
+      {%- if _sh.lang == _llms_lang or _sh.lang == nil and _llms_dir == "" and _llms_lang == _llms_def -%}
+        {%- assign _sh_k = "|" | append: _sh.url | append: "|" -%}
+        {%- unless _sh_seen contains _sh_k -%}
+          {%- assign _sh_seen = _sh_seen | append: _sh.url | append: "|" -%}
+          {%- if _sh.url contains "://" -%}{%- assign _shref = _sh.url -%}
+          {%- elsif site.url and site.url != "" -%}{%- assign _shref = _sh.url | absolute_url -%}
+          {%- else -%}{%- assign _shref = _sh.url | relative_url -%}{%- endif -%}
+- [{{ _sh.title }}]({{ _shref }}){% if _sh.description %}: {{ _sh.description | strip_newlines }}{% endif %}
+{% endunless -%}
+      {%- endif -%}
+    {%- endfor -%}
+  {%- endif -%}
+{%- endcapture -%}
+{%- if _sh_out != "" %}
+
+## Sections
+
+{{ _sh_out | rstrip }}{%- endif -%}
 {%- if _llms_cfg.optional -%}
   {%- capture _opt_out -%}{%- for _opt in _llms_cfg.optional -%}
     {%- if _opt.lang == _llms_lang or _opt.lang == nil and _llms_dir == "" and _llms_lang == _llms_def -%}

@@ -10,6 +10,7 @@ The content rules have their own version header (`md-components v1`) in [RULES.m
 
 - Emit author ProfilePage mainEntity, data-nosnippet, and site robots image_preview (adr:modootoday/20261219133601, adr:modootoday/20261219133602)
 - Add Search v2 language shards, heading anchors, and opt-in WebMCP (adr:modootoday/20261219133603, adr:modootoday/20261219144501)
+- Add opt-in section shards and llms.txt v2 section links (adr:modootoday/20261219133604)
 
 ## [1.13.0] - 2026-12-19
 

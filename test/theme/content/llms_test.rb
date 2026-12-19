@@ -91,4 +91,51 @@ class LlmsAndChartTwinsTest < Minitest::Test
     o, st = Open3.capture2e(RbConfig.ruby, "#{ROOT}/exe/modootoday-check", src, site, "--twins", chdir: ROOT)
     assert st.success?, o
   end
+
+  def test_section_shards_filter_pages_and_link_from_llms_txt
+    dir = Dir.mktmpdir
+    src = File.join(dir, "src")
+    FileUtils.mkdir_p(src)
+    FileUtils.cp_r(%w[_layouts _includes].map { |d| File.join(ROOT, d) }, src)
+    files = {
+      "_config.yml" => "title: Shards\ndescription: Section test.\nurl: https://example.org\npermalink: pretty\n",
+      "guides/start.md" => "---\ntitle: Start\ndescription: Guide one\nlayout: doc\n---\n# Start\n\nGuide body only.\n",
+      "guides/start.md.txt" => "---\nlayout: twin\ntwin_of: start.md\npermalink: /guides/start/index.md\n---\n",
+      "recipes/tip.md" => "---\ntitle: Tip\ndescription: Recipe one\n---\n# Tip\n\nRecipe body only.\n",
+      "llms.txt" => "---\nlayout: llms\npermalink: /llms.txt\n---\n",
+      "llms-full.txt" => "---\nlayout: llms-full\npermalink: /llms-full.txt\n---\n",
+      "llms/guides.txt" => "---\nlayout: llms-full\ntitle: Guides (Markdown)\ndescription: Guide shard.\nsection: /guides/\npath: llms-guides.txt\npermalink: /llms-guides.txt\n---\n",
+    }
+    files.each do |rel, text|
+      FileUtils.mkdir_p(File.dirname(File.join(src, rel)))
+      File.write(File.join(src, rel), text)
+    end
+    cfg = Jekyll.configuration("source" => src, "destination" => File.join(dir, "_site"), "quiet" => true)
+    Jekyll.logger.log_level = :error
+    Dir.chdir(src) { Jekyll::Site.new(cfg).process }
+    site = File.join(dir, "_site")
+    llms = File.read(File.join(site, "llms.txt"))
+    assert_includes llms, "## Sections\n\n- [Guides (Markdown)](https://example.org/llms-guides.txt): Guide shard."
+    shard = File.read(File.join(site, "llms-guides.txt"))
+    assert_includes shard, "Guide body only."
+    refute_includes shard, "Recipe body only."
+    html = File.read(File.join(site, "guides/start/index.html"))
+    assert_includes html, '<link rel="describedby" type="text/plain" href="/llms.txt">'
+    assert_includes html, '<link rel="alternate" type="text/markdown" href="/guides/start/index.md">'
+    refute File.exist?(File.join(site, ".well-known/llms.txt"))
+    FileUtils.rm_rf(dir)
+  end
+
+  def test_llms_shards_config_validation
+    Dir.mktmpdir do |d|
+      src = File.join(d, "src")
+      site = File.join(d, "_site")
+      FileUtils.mkdir_p([src, site])
+      File.write(File.join(src, "_config.yml"), "title: Bad\nmodootoday: {llms: {shards: [{title: '', url: 'bad'}]}}\n")
+      out, st = Open3.capture2e(RbConfig.ruby, "#{ROOT}/exe/modootoday-check", src, site, chdir: ROOT)
+      refute st.success?
+      assert_includes out, ".shards[0].title must be a non-empty string"
+      assert_includes out, ".shards[0].url must be a site path"
+    end
+  end
 end

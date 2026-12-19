@@ -7,7 +7,26 @@
 
 > {{ _desc }}
 {%- endif -%}
+{%- assign _llms_def = site.lang | default: "en" -%}
+{%- assign _sec_list = nil -%}
+{%- if page.section -%}
+  {%- if page.section.first -%}{%- assign _sec_list = page.section -%}{%- else -%}{%- assign _sec_list = "" | split: "" | push: page.section -%}{%- endif -%}
+{%- endif -%}
 {%- for _p in _llms_pages -%}
+{%- if _sec_list -%}
+  {%- assign _sec_ok = false -%}
+  {%- for _sec in _sec_list -%}
+    {%- assign _sp = _sec | slice: 0, _sec.size -%}
+    {%- assign _pu = _p.url | slice: 0, _sp.size -%}
+    {%- if _pu == _sp -%}{%- assign _sec_ok = true -%}{%- break -%}{%- endif -%}
+    {%- if _llms_lang != _llms_def -%}
+      {%- assign _lsp = "/" | append: _llms_lang | append: _sp -%}
+      {%- assign _lpu = _p.url | slice: 0, _lsp.size -%}
+      {%- if _lpu == _lsp -%}{%- assign _sec_ok = true -%}{%- break -%}{%- endif -%}
+    {%- endif -%}
+  {%- endfor -%}
+  {%- unless _sec_ok -%}{%- continue -%}{%- endunless -%}
+{%- endif -%}
 {%- include modootoday/markdown/llms/path.html page=_p -%}{%- assign _lstart = _llms_src | slice: 0, _llms_dir.size -%}
 {%- if _lstart != _llms_dir -%}{%- continue -%}{%- endif -%}
 {%- assign _rel = _llms_src | remove_first: _llms_dir -%}

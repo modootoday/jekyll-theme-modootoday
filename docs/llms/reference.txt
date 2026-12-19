@@ -1,0 +1,9 @@
+---
+layout: llms-full
+title: Reference (Markdown)
+description: Public API, CLI, Markdown rules, showcase, and changelog reference.
+section: /reference/
+permalink: /llms-reference.txt
+path: llms-reference.txt
+search: false
+---

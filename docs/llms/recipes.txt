@@ -1,0 +1,9 @@
+---
+layout: llms-full
+title: Recipes (Markdown)
+description: Search, brand tokens, strict CSP, PWA, figures, and generated pages.
+section: /recipes/
+permalink: /llms-recipes.txt
+path: llms-recipes.txt
+search: false
+---

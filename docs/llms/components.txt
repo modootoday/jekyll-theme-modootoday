@@ -1,0 +1,9 @@
+---
+layout: llms-full
+title: Components (Markdown)
+description: Markdown component syntax, examples, and options.
+section: /components/
+permalink: /llms-components.txt
+path: llms-components.txt
+search: false
+---

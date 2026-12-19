@@ -2,6 +2,7 @@
 {%- assign _llms_lang = page.lang | default: site.lang | default: "en" -%}
 {%- assign _llms_dir = page.path | split: "/" | pop | join: "/" -%}
 {%- if _llms_dir != "" -%}{%- assign _llms_dir = _llms_dir | append: "/" -%}{%- endif -%}
+{%- if page.section -%}{%- assign _llms_dir = "" -%}{%- endif -%}
 {%- assign _llms_pages = "" | split: "" -%}
 {%- assign _llms_sorted = site.pages | sort: "url" -%}
 {%- for _p in _llms_sorted -%}

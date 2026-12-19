@@ -1,0 +1,9 @@
+---
+layout: llms-full
+title: Layouts (Markdown)
+description: Page shells, directory, detail, marketing, blog, news, and docs layouts.
+section: /layouts/
+permalink: /llms-layouts.txt
+path: llms-layouts.txt
+search: false
+---
