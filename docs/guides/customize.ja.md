@@ -6,6 +6,9 @@ source_rev: sha256:5a5764a7b0da
 nav_order: 50
 title: カスタマイズ
 description: 5つのプリセットから1つを選び、トークンとトークンブリッジで色、角丸、フォントを変え、独自のスタイルシートを足したり Sass パーシャルを上書きしたりして、テーマをサイトに合わせる方法を説明します。
+summary: "modootoday.preset で 5 つのプリセットから 1 つを選び、--mt-* トークンで色や書体を上書きし、足りない場合だけ Sass を変更します。"
+sources:
+  - {title: "MDN: Using CSS custom properties", url: "https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Cascading_variables/Using_custom_properties"}
 sections:
   - presets
   - tokens
@@ -14,7 +17,7 @@ sections:
   - visuals
   - sass
   - shadow
-last_modified_at: 2026-12-17T12:23:43+00:00
+last_modified_at: 2026-12-19T14:46:42+00:00
 ---
 # カスタマイズ
 

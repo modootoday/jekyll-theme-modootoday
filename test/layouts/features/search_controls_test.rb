@@ -44,7 +44,7 @@ class SearchControlsTest < Minitest::Test
   def test_the_checker_reports_keys_and_values_that_are_not_directives
     src, site = built
     o, = check(src, site)
-    assert_match(%r{t/both\.md: robots\.max_image_preview must be none, standard or large \(got "huge"\)}, o)
+    assert_match(%r{t/both\.md: robots\.max_image_preview must be none, standard, large or false \(got "huge"\)}, o)
     assert_match(%r{t/both\.md: robots\.noai is not a robots directive search engines document}, o)
     refute_match(%r{t/snip\.md: robots}, o)
     refute_match(%r{t/flags\.md: robots}, o)
@@ -161,5 +161,47 @@ class SearchControlsTest < Minitest::Test
     assert_equal Time.parse("2026-12-01T10:00:00+09:00"), Time.parse(page["dateModified"])
     assert_match(/<time datetime="[^"]+">2026-12-01<\/time>/, html(s, "t/stamped"))
     refute graph(s, "t/plain").find { |n| n["@id"].to_s.end_with?("#webpage") }.key?("dateModified")
+  end
+
+  def test_site_robots_image_preview_and_section_nosnippet
+    pages = {
+      "plain.md" => ["title: Plain\n", "Body\n"],
+      "over.md" => ["title: Over\nrobots: {max_image_preview: standard}\n", "Body\n"],
+      "off.md" => ["title: Off\nrobots: {max_image_preview: false}\n", "Body\n"],
+      "sec.md" => ["title: Sec\nsections: [{name: note, nosnippet: true}]\n", "# Sec\n\n## Note\n\nHidden from snippet.\n"],
+    }
+    Dir.mktmpdir do |d|
+      src, s = build_site(d, pages, config: "modootoday:\n  robots:\n    image_preview: large\n")
+      assert_equal ["max-image-preview:large"], html(s, "plain.md").scan(/<meta name="robots" content="([^"]*)"[^>]*>/).flatten
+      assert_equal ["max-image-preview:standard"], html(s, "over.md").scan(/<meta name="robots" content="([^"]*)"[^>]*>/).flatten
+      assert_empty html(s, "off.md").scan(/<meta name="robots" content="([^"]*)"[^>]*>/).flatten
+      assert_match(/<section[^>]*data-section="note"[^>]*data-nosnippet/, html(s, "sec.md"))
+      out, st = check(src, s)
+      assert st.success?, out
+    end
+    Dir.mktmpdir do |d|
+      src, s = build_site(d, { "bad.md" => ["title: Bad\nsections: [{name: s, nosnippet: \"yes\"}]\n", "# Bad\n\n## S\n\nText\n"] },
+                          config: "modootoday:\n  robots:\n    image_preview: huge\n")
+      out, st = check(src, s)
+      refute st.success?
+      assert_includes out, "modootoday.robots.image_preview must be none, standard or large"
+      assert_includes out, "nosnippet must be true or false"
+    end
+  end
+
+  def test_chrome_data_nosnippet_uses_valid_elements_only
+    pages = {
+      "en/guide.md" => ["title: Guide\npermalink: /guide/\n", "# Guide\n\n## One\n\nAlpha\n\n## Two\n\nBeta\n"],
+      "ko/guide.md" => ["title: 안내\nlang: ko\npermalink: /ko/guide/\ntranslation_of: true\n", "# 안내\n\n## 하나\n\n가\n\n## 둘\n\n나\n"],
+    }
+    Dir.mktmpdir do |d|
+      _, s = build_site(d, pages, config: "modootoday:\n  languages: [en, ko]\n  twins: stubs\n  feedback:\n    issues: https://github.com/o/r/issues\n    helpful: true\n    discuss: https://github.com/o/r/discussions\n  showcase:\n    enabled: true\n    style: bar\n    starter: docs\n    docs_url: https://example.org/\n")
+      doc = File.read(Dir["#{s}/ko/guide{.html,/index.html}"].fetch(0))
+      tags = doc.scan(/<([a-z0-9]+)\b[^>]*\bdata-nosnippet\b/i).flatten.uniq.sort
+      refute_empty tags
+      assert_empty(tags - %w[div section span], "data-nosnippet must only appear on div, section, or span (got #{tags})")
+      assert_includes doc, 'class="mt-toc-mobile"'
+      assert_includes doc, '<div class="mt-showcase-region mt-showcase-bar"'
+    end
   end
 end

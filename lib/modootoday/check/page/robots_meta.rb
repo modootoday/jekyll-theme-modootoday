@@ -100,7 +100,7 @@ module Modootoday
       def value_error(k, x)
         return "must be true or false" if (FLAGS + ["index"]).include?(k) && ![true, false].include?(x)
         return "must be a whole number, -1 for no limit" if NUMBERS.include?(k) && !(x.is_a?(Integer) && x >= -1)
-        return "must be #{PREVIEW[0..-2].join(', ')} or #{PREVIEW.last}" if k == "max_image_preview" && !PREVIEW.include?(x)
+        return "must be #{PREVIEW[0..-2].join(', ')}, #{PREVIEW.last} or false" if k == "max_image_preview" && x != false && !PREVIEW.include?(x)
 
         "must be a date such as 2027-01-31" if k == "unavailable_after" && !date?(x)
       end

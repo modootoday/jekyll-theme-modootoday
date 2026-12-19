@@ -1,9 +1,9 @@
 ---
 id: adr:modootoday/20261219133601
 title: Author profile pages emit Person mainEntity and link articles
-status: draft
+status: active
 created: 2026-12-19T13:36:01Z
-updated: 2026-12-19T13:36:01Z
+updated: 2026-12-19T14:32:00Z
 rel:
   governs: [_includes/modootoday/jsonld, lib/modootoday/check/build/structured_data, docs/_config.yml]
   evidence: [audit:modootoday/20261216215241, research:modootoday/20261216220134]

@@ -53,4 +53,46 @@ class ProfileNameTest < Minitest::Test
       assert_includes out, "x.md: layout resume: set display_name: (or a title)"
     end
   end
+
+  def test_author_profile_links_articles_and_publisher_same_as
+    Dir.mktmpdir do |d|
+      authors = {
+        "ada" => {
+          "name" => "Ada Lovelace",
+          "page" => "/authors/ada/",
+          "url" => "https://ada.example/",
+          "bio" => "Pioneer of computing.",
+          "avatar" => "/assets/ada.png",
+          "role" => "Lead Author",
+          "email" => "ada@example.org",
+          "same_as" => ["https://github.com/ada"],
+        },
+      }
+      pages = {
+        "authors/ada.md" => "title: Ada\nlayout: author\nauthor: ada\n",
+        "_posts/2026-12-01-note.md" => "title: Note\nlayout: post\nauthor: ada\n",
+      }
+      pub = "modootoday:\n  schema:\n    publisher:\n      name: Example Press\n      same_as: [https://github.com/example]\n"
+      src, s = build_site(d, pages, config: pub, files: { "_data/authors.yml" => authors.to_yaml })
+      me = person(s, "authors/ada.md")
+      assert_equal "Person", me["@type"]
+      assert_equal "https://example.org/authors/ada/#main", me["@id"]
+      assert_equal "Ada Lovelace", me["name"]
+      assert_equal "https://example.org/authors/ada/", me["url"]
+      assert_equal "Pioneer of computing.", me["description"]
+      assert_equal "https://example.org/assets/ada.png", me["image"]
+      assert_equal "Lead Author", me["jobTitle"]
+      assert_equal "mailto:ada@example.org", me["email"]
+      assert_equal ["https://ada.example/", "https://github.com/ada"], me["sameAs"]
+
+      post_html = File.read(Dir["#{s}/2026/12/01/note{.html,/index.html}"].fetch(0))
+      post_graph = JSON.parse(post_html[%r{<script type="application/ld\+json">(.*?)</script>}m, 1])["@graph"]
+      art = post_graph.find { |n| n["@type"] == "BlogPosting" }
+      assert_equal me["@id"], art["author"].first["@id"]
+      org = post_graph.find { |n| n["@type"] == "Organization" }
+      assert_equal ["https://github.com/example"], org["sameAs"]
+      out, st = check(src, s)
+      assert st.success?, out
+    end
+  end
 end

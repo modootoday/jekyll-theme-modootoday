@@ -2,10 +2,14 @@
 lang: ko
 permalink: /ko/guides/install/
 translation_of: true
-source_rev: sha256:2c83e1e89a5d
+source_rev: sha256:53ac6e5f5c97
 nav_order: 10
 title: 설치
 description: 기본 GitHub Pages 사이트나 Jekyll 4 사이트에 테마를 추가하고, 스타터 템플릿에서 출발하며, 테마의 검사기로 빌드 결과를 확인합니다.
+summary: "기본 GitHub Pages에서는 remote_theme을, Jekyll 4에서는 gem을 설정한 뒤 modootoday-check로 빌드 결과를 확인합니다."
+sources:
+  - {title: "GitHub Pages dependency versions", url: "https://pages.github.com/versions/"}
+  - {title: "Jekyll installation docs", url: "https://jekyllrb.com/docs/installation/"}
 sections:
   - requirements
   - {c: tabs, name: methods}
@@ -13,7 +17,7 @@ sections:
   - check
   - starters
   - next
-last_modified_at: 2026-12-19T01:50:06+00:00
+last_modified_at: 2026-12-19T14:46:42+00:00
 ---
 # 설치
 

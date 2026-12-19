@@ -2,6 +2,9 @@
 nav_order: 50
 title: Customize
 description: Pick one of five presets, change colors, radius and fonts with tokens and the token bridge, add your own stylesheets, or override Sass partials.
+summary: "Pick one of five presets with modootoday.preset, override --mt-* tokens for colors and type, and fall back to custom Sass only when tokens are not enough."
+sources:
+  - {title: "MDN: Using CSS custom properties", url: "https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Cascading_variables/Using_custom_properties"}
 sections:
   - presets
   - tokens
@@ -10,7 +13,7 @@ sections:
   - visuals
   - sass
   - shadow
-last_modified_at: 2026-12-17T13:02:43+00:00
+last_modified_at: 2026-12-19T14:46:42+00:00
 ---
 # Customize
 

@@ -22,10 +22,10 @@ whose summary is the current group, else the page's breadcrumb section (its firs
 {%- endfor -%}
 </ul>{%- endcapture -%}
 {%- if include.part == "aside" %}
-<aside class="mt-doc-nav" role="none"><nav class="mt-sidebar" aria-label="{{ _sb_label }}">{{ _sb_list }}</nav></aside>
+<aside class="mt-doc-nav" role="none"><nav class="mt-sidebar" aria-label="{{ _sb_label }}"><div data-nosnippet>{{ _sb_list }}</div></nav></aside>
 {%- else %}
 {%- unless _sb_cur -%}{%- include modootoday/lookup/crumbs.html lang=_lang -%}{%- assign _sb_sec = mt_crumb_pages | where_exp: "p", "p.url != mt_crumb_home" | first -%}{%- assign _sb_cur = _sb_sec.title -%}
 {%- if _sb_cur == nil and page.categories.first -%}{%- include modootoday/blog/category.html name=page.categories.first lang=_lang -%}{%- assign _sb_cur = mt_category_label -%}{%- endif -%}{%- assign _sb_cur = _sb_cur | escape -%}{%- endunless %}
-<details class="mt-sidebar-mobile"><summary>{{ _sb_cur | default: _sb_label }}</summary><nav class="mt-sidebar" aria-label="{{ _sb_label }}">{{ _sb_list }}</nav></details>
+<details class="mt-sidebar-mobile"><summary><span data-nosnippet>{{ _sb_cur | default: _sb_label }}</span></summary><nav class="mt-sidebar" aria-label="{{ _sb_label }}"><div data-nosnippet>{{ _sb_list }}</div></nav></details>
 {%- endif -%}
 {%- endif -%}

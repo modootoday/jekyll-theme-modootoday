@@ -1,21 +1,31 @@
-{%- comment -%}mainEntity of a links or resume ProfilePage (inside jsonld/webpage.html), unless schema: sets mainEntity:
-a Person (or profile: organization) named by profile/name.html, with image, jobTitle (page.headline), email and sameAs from
-page.links / page.profiles urls that are absolute.{%- endcomment -%}
+{%- comment -%}mainEntity of a links, resume, author or profile ProfilePage (inside jsonld/webpage.html), unless schema: sets mainEntity:
+a Person (or profile: organization) named from _data/authors.yml (for layout: author) or profile/name.html, with url, image,
+description, jobTitle, email and sameAs from absolute URLs in links/profiles, author.url and author.same_as (adr:modootoday/20261219133601).{%- endcomment -%}
 {%- unless page.schema.mainEntity -%}
+{%- assign _au = nil -%}{%- if page.layout == "author" and page.author -%}{%- assign _au = site.data.authors[page.author] -%}{%- endif -%}
 {%- assign _pf = page.links | default: page.profiles -%}
 {%- include modootoday/profile/name.html -%}
-{%- assign _pn = mt_profile_name | default: _ld_title -%}
-,"mainEntity":{"@type":{% if page.profile == "organization" %}"Organization"{% else %}"Person"{% endif %},"@id":{{ _ld_url | append: "#main" | jsonify }},"name":{{ _pn | jsonify }}
-{%- if page.image %},"image":{{ page.image | absolute_url | jsonify }}{% endif -%}
-{%- if page.headline %},"jobTitle":{{ page.headline | jsonify }}{% endif -%}
-{%- if page.email %},"email":{{ page.email | prepend: "mailto:" | replace: "mailto:mailto:", "mailto:" | jsonify }}{% endif -%}
+{%- assign _pn = _au.name | default: mt_profile_name -%}{%- if _pn == nil or _pn == "" -%}{%- assign _pn = page.author | default: _ld_title -%}{%- endif -%}
+{%- assign _pimg = _au.avatar | default: _au.picture | default: page.image -%}
+{%- assign _pdesc = _au.bio | default: page.bio | append: "" | strip_html | normalize_whitespace | strip -%}
+{%- assign _pjob = _au.role | default: _au.title | default: page.headline -%}
+{%- assign _pemail = _au.email | default: page.email -%}
+,"mainEntity":{"@type":{% if page.profile == "organization" %}"Organization"{% else %}"Person"{% endif %},"@id":{{ _ld_url | append: "#main" | jsonify }},"name":{{ _pn | jsonify }},"url":{{ _ld_url | jsonify }}
+{%- if _pdesc != "" %},"description":{{ _pdesc | jsonify }}{% endif -%}
+{%- if _pimg %},"image":{{ _pimg | absolute_url | jsonify }}{% endif -%}
+{%- if _pjob %},"jobTitle":{{ _pjob | jsonify }}{% endif -%}
+{%- if _pemail %},"email":{{ _pemail | prepend: "mailto:" | replace: "mailto:mailto:", "mailto:" | jsonify }}{% endif -%}
 {%- if page.phone %},"telephone":{{ page.phone | jsonify }}{% endif -%}
 {%- if page.location %},"address":{"@type":"PostalAddress","addressLocality":{{ page.location | jsonify }}}{% endif -%}
 {%- assign _now = page.experience | where_exp: "e", "e.end == nil" | first -%}
 {%- if _now.org %},"worksFor":{"@type":"Organization","name":{{ _now.org | jsonify }}}{% endif -%}
 {%- if page.education %},"alumniOf":[{% for e in page.education %}{% unless forloop.first %},{% endunless %}{"@type":"EducationalOrganization","name":{{ e.school | jsonify }}}{% endfor %}]{% endif -%}
 {%- if page.skills %}{% assign _ka = "" %}{% for s in page.skills %}{% for i in s.items %}{% assign _ka = _ka | append: "|" | append: i %}{% endfor %}{% endfor %},"knowsAbout":{{ _ka | remove_first: "|" | split: "|" | jsonify }}{% endif -%}
-{%- assign _sa = "" -%}{%- for l in _pf -%}{%- if l.url contains "://" -%}{%- assign _sa = _sa | append: "|" | append: l.url -%}{%- endif -%}{%- endfor -%}
-{%- if _sa != "" %},"sameAs":{{ _sa | remove_first: "|" | split: "|" | jsonify }}{% endif -%}
+{%- assign _sa = "" -%}
+{%- for l in _pf -%}{%- if l.url contains "://" -%}{%- assign _sa = _sa | append: "|" | append: l.url -%}{%- endif -%}{%- endfor -%}
+{%- if _au.url contains "://" -%}{%- assign _sa = _sa | append: "|" | append: _au.url -%}{%- endif -%}
+{%- if _au.same_as.first -%}{%- for _s in _au.same_as -%}{%- if _s contains "://" -%}{%- assign _sa = _sa | append: "|" | append: _s -%}{%- endif -%}{%- endfor -%}
+{%- elsif _au.same_as contains "://" -%}{%- assign _sa = _sa | append: "|" | append: _au.same_as -%}{%- endif -%}
+{%- if _sa != "" %},"sameAs":{{ _sa | remove_first: "|" | split: "|" | uniq | jsonify }}{% endif -%}
 }
 {%- endunless -%}

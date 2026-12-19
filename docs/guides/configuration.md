@@ -8,7 +8,7 @@ sections:
   - head
   - i18n
   - registry
-last_modified_at: 2026-12-18T21:56:14+00:00
+last_modified_at: 2026-12-19T14:46:42+00:00
 ---
 # Configuration
 
@@ -24,7 +24,7 @@ modootoday:
   nav: main
 ```
 
-A description that starts with a release number in bold marks a key, or the newest form of an older one (such as `edit_url: auto`), that is new in the release that added it; a site pinned to an older gem does not have it yet. The key marked **1.8** is `llms`. The keys marked **1.7** are `heading_anchors`, `og_image`, `pwa`, `edit_url`, `feedback`, `build_link`, `banner` and `print`; the keys marked **1.11** are `color`, `view_transitions`, `embed_consent` and `preset`; the keys marked **1.13** are `feed`, `tabs_sync`, `zoom`, `reading_progress` and `content_visibility`. [Migrate and upgrade](upgrade.md#upgrading) lists what each release added.
+A description that starts with a release number in bold marks a key, or the newest form of an older one (such as `edit_url: auto`), that is new in the release that added it; a site pinned to an older gem does not have it yet. The key marked **1.8** is `llms`. The keys marked **1.7** are `heading_anchors`, `og_image`, `pwa`, `edit_url`, `feedback`, `build_link`, `banner` and `print`; the keys marked **1.11** are `color`, `view_transitions`, `embed_consent` and `preset`; the keys marked **1.13** are `feed`, `tabs_sync`, `zoom`, `reading_progress` and `content_visibility`; the key marked **1.14** is `robots`. [Migrate and upgrade](upgrade.md#upgrading) lists what each release added.
 
 | Key | Default | What it does |
 |---|---|---|
@@ -52,6 +52,7 @@ A description that starts with a release number in bold marks a key, or the newe
 | `aliases` | none | Extra URLs for agents: `md: true` adds `/<page>.md`, `html: true` redirects `/<page>.html`. See [URL aliases](agents.md#url-aliases). |
 | `records` | none | One page for each entry of a `_data` file. See [Generated pages](../recipes/generated-pages.md). |
 | `seo` | `true` | `false` removes the built-in canonical, `hreflang` and Open Graph tags. |
+| `robots` | none | **1.14** Site-wide snippet defaults, such as `{image_preview: large}`. Front matter `robots:` overrides it per page. See [Snippet controls](#snippet-controls). |
 | `hreflang` | follows `seo` | `true` keeps the `hreflang` links when `seo: false`, for sites that use `jekyll-seo-tag`. |
 | `schema` | on when `url` is set | Adds schema.org structured data. `false` turns it off. See [Structured data](structured-data.md). |
 | `languages` | none | The site's language codes, such as `[en, ko]`, used for `hreflang` and the language menu. The `hreflang` links also need `url:`. |
@@ -197,7 +198,7 @@ robots: {max_snippet: 160, max_image_preview: large, unavailable_after: 2027-06-
 ---
 ```
 
-For every page of a folder, put the map in `defaults:`. To keep only part of a page out of snippets, a layout or include wraps it in an element with `data-nosnippet`; page bodies stay plain Markdown, so that attribute cannot be written in a page.
+For every page of a folder, put the map in `defaults:`. Site-wide, `modootoday.robots.image_preview` (`none`, `standard` or `large`, unset by default) prints `max-image-preview:<value>` unless a page sets `robots.max_image_preview` (or `false` to leave it out). To keep only part of a page out of snippets, add `nosnippet: true` to a `sections:` entry, which adds `data-nosnippet` to that `<section>`; theme chrome outside the article body (translation notes, showcase banners, page actions and feedback, sidebars and tables of contents) also marks its text with `data-nosnippet` on `<span>`, `<div>` or `<section>` elements. Page bodies stay plain Markdown, so that attribute cannot be written directly in Markdown.
 
 ### Summary and sources
 

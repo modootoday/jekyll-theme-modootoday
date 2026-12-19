@@ -2,7 +2,7 @@
 lang: ko
 permalink: /ko/guides/structured-data/
 translation_of: true
-source_rev: sha256:27b9c1d5a68f
+source_rev: sha256:b09f513ea17d
 nav_order: 80
 title: 구조화 데이터
 description: 테마가 모든 페이지에 넣는 schema.org JSON-LD 그래프가 무엇을 담는지, 그리고 발행자, 작성자, 페이지 종류 같은 값을 설정하는 방법을 설명합니다.
@@ -10,7 +10,7 @@ summary: "_config.yml에 url:을 설정하면 모든 페이지가 레이아웃�
 sources:
   - {title: "schema.org vocabulary", url: "https://schema.org/docs/full.html"}
   - {title: "Google Search Central: General structured data guidelines", url: "https://developers.google.com/search/docs/appearance/structured-data/sd-policies"}
-last_modified_at: 2026-12-18T21:56:14+00:00
+last_modified_at: 2026-12-19T14:46:42+00:00
 ---
 # 구조화 데이터
 
@@ -44,7 +44,7 @@ last_modified_at: 2026-12-18T21:56:14+00:00
 | `course` | `Course`. `schema.type`이나 `schema.layouts`로 `LearningResource` |
 | 그 밖 | `WebPage` |
 
-저자는 front matter의 `author`/`authors`(`_data/authors.yml`에서 찾는 id, 이름, `{name, url}` 맵)에서 오고, 없으면 `modootoday.schema.author`, 그다음 사이트의 `author:`에서 옵니다. 작성자 줄과 Atom 피드도 같은 사람을 보여 줍니다. Person의 `url`은 사이트 안의 저자 페이지(`_data/authors.yml`의 `page:`)가 있으면 그 주소이고, 외부 `url:`과 `same_as:` 항목은 `sameAs`가 됩니다.
+저자는 front matter의 `author`/`authors`(`_data/authors.yml`에서 찾는 id, 이름, `{name, url}` 맵)에서 오고, 없으면 `modootoday.schema.author`, 그다음 사이트의 `author:`에서 옵니다. 작성자 줄과 Atom 피드도 같은 사람을 보여 줍니다. Person의 `url`은 사이트 안의 저자 페이지(`_data/authors.yml`의 `page:`)가 있으면 그 주소이고 `@id`는 `<페이지>#main`을 가리키며, 외부 `url:`과 `same_as:` 항목은 `sameAs`가 됩니다. `author`와 `profile` 페이지는 같은 `Person`을 `ProfilePage`의 `mainEntity`로 출력합니다(adr:modootoday/20261219133601). 본문 밖 UI(번역 안내, 쇼케이스 배너, 사이드바, 목차, 페이지 도구, 피드백 줄)에는 `data-nosnippet`이 붙어 스니펫이 본문에서 추출됩니다(adr:modootoday/20261219133602).
 
 ## 설정
 

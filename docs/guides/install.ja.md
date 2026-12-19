@@ -2,10 +2,14 @@
 lang: ja
 permalink: /ja/guides/install/
 translation_of: true
-source_rev: sha256:2c83e1e89a5d
+source_rev: sha256:53ac6e5f5c97
 nav_order: 10
 title: インストール
 description: 従来の GitHub Pages のサイトや Jekyll 4 のサイトにテーマを追加し、スターターのテンプレートから始め、テーマのチェッカーでビルドを確認します。
+summary: "従来の GitHub Pages では remote_theme、Jekyll 4 では gem を設定し、modootoday-check でビルド結果を確認します。"
+sources:
+  - {title: "GitHub Pages dependency versions", url: "https://pages.github.com/versions/"}
+  - {title: "Jekyll installation docs", url: "https://jekyllrb.com/docs/installation/"}
 sections:
   - requirements
   - {c: tabs, name: methods}
@@ -13,7 +17,7 @@ sections:
   - check
   - starters
   - next
-last_modified_at: 2026-12-19T01:50:06+00:00
+last_modified_at: 2026-12-19T14:46:42+00:00
 ---
 # インストール
 

@@ -2,6 +2,10 @@
 nav_order: 10
 title: Install
 description: Add the theme to a classic GitHub Pages site or a Jekyll 4 site, start from a starter template, and check the build with the theme's checker.
+summary: "Set remote_theme on classic GitHub Pages or add the gem for Jekyll 4, then verify the built site with modootoday-check."
+sources:
+  - {title: "GitHub Pages dependency versions", url: "https://pages.github.com/versions/"}
+  - {title: "Jekyll installation docs", url: "https://jekyllrb.com/docs/installation/"}
 sections:
   - requirements
   - {c: tabs, name: methods}
@@ -9,7 +13,7 @@ sections:
   - check
   - starters
   - next
-last_modified_at: 2026-12-19T01:50:06+00:00
+last_modified_at: 2026-12-19T14:46:42+00:00
 ---
 # Install
 

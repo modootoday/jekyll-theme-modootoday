@@ -7,10 +7,10 @@ page_actions: false. Labels: i18n keys page_actions.*.{%- endcomment -%}
 {%- if mt_twin -%}
 {%- assign _lang = page.lang | default: site.lang | default: "en" -%}{%- if _lang == "all" -%}{%- assign _lang = site.lang | default: "en" -%}{%- endif -%}
 {%- include modootoday/i18n.html lang=_lang -%}
-<details class="mt-menu mt-page-actions" data-mt-twin="{{ mt_twin | relative_url }}" data-mt-source="{{ mt_t_page_actions_source }}" data-mt-url="{{ page.url | absolute_url }}"><summary>{{ mt_t_page_actions_label }}</summary><ul>
-<li hidden><button type="button" data-mt-act="copy">{{ mt_t_page_actions_copy }}</button></li>
-<li hidden><button type="button" data-mt-act="ai">{{ mt_t_page_actions_copy_ai }}</button></li>
-<li><a href="{{ mt_twin | relative_url }}" type="text/markdown">{{ mt_t_page_actions_view }}</a></li>
+<details class="mt-menu mt-page-actions" data-mt-twin="{{ mt_twin | relative_url }}" data-mt-source="{{ mt_t_page_actions_source }}" data-mt-url="{{ page.url | absolute_url }}"><summary><span data-nosnippet>{{ mt_t_page_actions_label }}</span></summary><ul>
+<li hidden><button type="button" data-mt-act="copy"><span data-nosnippet>{{ mt_t_page_actions_copy }}</span></button></li>
+<li hidden><button type="button" data-mt-act="ai"><span data-nosnippet>{{ mt_t_page_actions_copy_ai }}</span></button></li>
+<li><a href="{{ mt_twin | relative_url }}" type="text/markdown"><span data-nosnippet>{{ mt_t_page_actions_view }}</span></a></li>
 </ul></details>
 {%- endif -%}
 {%- endif -%}

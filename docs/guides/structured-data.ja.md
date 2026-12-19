@@ -2,7 +2,7 @@
 lang: ja
 permalink: /ja/guides/structured-data/
 translation_of: true
-source_rev: sha256:27b9c1d5a68f
+source_rev: sha256:b09f513ea17d
 nav_order: 80
 title: 構造化データ
 description: テーマが全ページに出力する schema.org JSON-LD グラフに何が入るかと、発行者、著者、ページの種類などの値を設定する方法を説明します。
@@ -10,7 +10,7 @@ summary: "_config.yml に url: を設定すると、すべてのページにレ�
 sources:
   - {title: "schema.org vocabulary", url: "https://schema.org/docs/full.html"}
   - {title: "Google Search Central: General structured data guidelines", url: "https://developers.google.com/search/docs/appearance/structured-data/sd-policies"}
-last_modified_at: 2026-12-18T21:56:14+00:00
+last_modified_at: 2026-12-19T14:46:42+00:00
 ---
 # 構造化データ
 
@@ -44,7 +44,7 @@ last_modified_at: 2026-12-18T21:56:14+00:00
 | `course` | `Course`。`schema.type` か `schema.layouts` で `LearningResource` |
 | その他 | `WebPage` |
 
-著者は front matter の `author`/`authors`(`_data/authors.yml` から引く id、名前、`{name, url}` のマップ)から取り、なければ `modootoday.schema.author`、次にサイトの `author:` から取ります。署名と Atom フィードも同じ人を表示します。Person の `url` は、サイト内の著者ページ(`_data/authors.yml` の `page:`)があればそのアドレスで、外部の `url:` と `same_as:` の項目は `sameAs` になります。
+著者は front matter の `author`/`authors`(`_data/authors.yml` から引く id、名前、`{name, url}` のマップ)から取り、なければ `modootoday.schema.author`、次にサイトの `author:` から取ります。署名と Atom フィードも同じ人を表示します。Person の `url` は、サイト内の著者ページ(`_data/authors.yml` の `page:`)があればそのアドレスで、`@id` は `<ページ>#main` を指し、外部の `url:` と `same_as:` の項目は `sameAs` になります。`author` と `profile` ページも同じ `Person` を `ProfilePage` の `mainEntity` として出力します(adr:modootoday/20261219133601)。本文外の UI(翻訳の注記、ショーケースバナー、サイドバー、目次、ページ操作、フィードバック行)には `data-nosnippet` が付くため、スニペットは本文から作られます(adr:modootoday/20261219133602)。
 
 ## 設定
 
