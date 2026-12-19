@@ -18,7 +18,7 @@ jobs:
       id-token: write   # OIDC token for RubyGems trusted publishing
       actions: read     # the release check runs on the tagged commit
     env:
-      BUNDLE_GEMFILE: ${{ github.workspace }}/Gemfile
+      BUNDLE_GEMFILE: ${{ github.workspace }}/gemfiles/jekyll4.gemfile
     steps:
       - uses: actions/checkout@v7
         with:
