@@ -2,7 +2,7 @@
 lang: ko
 permalink: /ko/guides/agents/
 translation_of: true
-source_rev: sha256:8fc7af65c7b8
+source_rev: sha256:e9948df0523e
 nav_order: 60
 title: AI 에이전트
 description: 페이지마다 Markdown 버전, URL 별칭, llms.txt, llms-full.txt를 게시해 AI 에이전트가 사이트를 쓴 그대로 읽게 합니다.
@@ -10,7 +10,7 @@ sections:
   - twins
   - aliases
   - llms
-last_modified_at: 2026-12-17T20:06:46+00:00
+last_modified_at: 2026-12-19T18:29:17+00:00
 ---
 # AI 에이전트
 
@@ -96,10 +96,16 @@ layout: llms
 modootoday:
   llms:
     group_by: nav
+    shards:
+      - title: Guides (Markdown)
+        url: /llms-guides.txt
+        description: Setup, configuration, and agent guides.
     optional:
       - title: Full site Markdown
         url: /llms-full.txt
         description: Every page in one file.
 ```
+
+코딩 에이전트의 단일 fetch 한도 안에 맞추려면 `section: /guides/`(또는 URL 접두사 목록)와 `permalink: /llms-guides.txt`(하위 폴더에 둘 경우 `path: llms-guides.txt` 포함)를 둔 `layout: llms-full` 스텁을 추가하세요. `/llms.txt`가 이를 `## Sections` 아래에 자동으로 나열합니다(`modootoday.llms.shards` 항목도 함께 표시됩니다). HTML 페이지는 `llms.txt` v2에 맞춰 `/llms.txt`를 `rel="describedby"`로, Markdown 버전을 `rel="alternate" type="text/markdown"`으로 연결합니다. `llms.txt`는 검색 랭킹 신호가 아니라 개발자 문서와 코딩 에이전트를 위한 규약이며, RFC 8615와 SAM 5.1절에 따라 `/.well-known/llms.txt`는 만들지 않습니다.
 
 이 사이트에서 확인해 보세요: [llms.txt](../generated/ko/llms.txt), [llms-full.txt](../generated/ko/llms-full.txt). 내 사이트에서 검사하는 법은 [설치 > 빌드 확인](install.ko.md)에 있습니다.

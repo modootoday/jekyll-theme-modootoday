@@ -6,7 +6,7 @@ sections:
   - twins
   - aliases
   - llms
-last_modified_at: 2026-12-17T20:06:46+00:00
+last_modified_at: 2026-12-19T18:29:17+00:00
 ---
 # AI agents
 
@@ -92,10 +92,16 @@ To group `llms.txt` by your navigation file, order `llms-full.txt` to match, and
 modootoday:
   llms:
     group_by: nav
+    shards:
+      - title: Guides (Markdown)
+        url: /llms-guides.txt
+        description: Setup, configuration, and agent guides.
     optional:
       - title: Full site Markdown
         url: /llms-full.txt
         description: Every page in one file.
 ```
+
+To keep each fetch well within typical coding-agent limits, add section-scoped `layout: llms-full` stubs with `section: /guides/` (or a list of URL prefixes) and `permalink: /llms-guides.txt` (plus `path: llms-guides.txt` if stored in a subfolder). `/llms.txt` lists them automatically under `## Sections` (alongside any explicit `modootoday.llms.shards` entries). Pages link `/llms.txt` with `rel="describedby"` and their Markdown twins with `rel="alternate" type="text/markdown"` per `llms.txt` v2. `llms.txt` is a developer-documentation and coding-agent convention, not a search engine ranking factor; the theme intentionally does not create `/.well-known/llms.txt` (RFC 8615 / SAM section 5.1).
 
 Try them on this site: [llms.txt](../generated/llms.txt) and [llms-full.txt](../generated/llms-full.txt). [Install > Verify the build](install.md#verify-the-build) runs the checks on your own site.

@@ -2,7 +2,7 @@
 lang: ja
 permalink: /ja/guides/agents/
 translation_of: true
-source_rev: sha256:8fc7af65c7b8
+source_rev: sha256:e9948df0523e
 nav_order: 60
 title: AI エージェント
 description: ページごとの Markdown 版、URL エイリアス、llms.txt、llms-full.txt を公開し、AI エージェントがサイトを書いたとおりに読めるようにします。
@@ -10,7 +10,7 @@ sections:
   - twins
   - aliases
   - llms
-last_modified_at: 2026-12-17T20:06:46+00:00
+last_modified_at: 2026-12-19T18:29:17+00:00
 ---
 # AI エージェント
 
@@ -96,10 +96,16 @@ layout: llms
 modootoday:
   llms:
     group_by: nav
+    shards:
+      - title: Guides (Markdown)
+        url: /llms-guides.txt
+        description: Setup, configuration, and agent guides.
     optional:
       - title: Full site Markdown
         url: /llms-full.txt
         description: Every page in one file.
 ```
+
+コーディングエージェントの単一 fetch 制限内に収めるには、`section: /guides/`（または URL 接頭辞のリスト）と `permalink: /llms-guides.txt`（サブフォルダーに置く場合は `path: llms-guides.txt` も）を持った `layout: llms-full` のスタブを追加します。`/llms.txt` がこれを `## Sections` の下に自動で並べます（`modootoday.llms.shards` の項目も併せて表示されます）。HTML ページは `llms.txt` v2 に合わせて `/llms.txt` を `rel="describedby"` で、Markdown 版を `rel="alternate" type="text/markdown"` でリンクします。`llms.txt` は検索ランキング要因ではなく開発者ドキュメントとコーディングエージェント向けの規約であり、RFC 8615 と SAM 5.1 節に従って `/.well-known/llms.txt` は作成しません。
 
 このサイトで試せます: [llms.txt](../generated/ja/llms.txt) と [llms-full.txt](../generated/ja/llms-full.txt)。自分のサイトでの確かめ方は[インストール > ビルドを確認する](install.ja.md)にあります。

@@ -2,7 +2,7 @@
 lang: ja
 permalink: /ja/guides/configuration/
 translation_of: true
-source_rev: sha256:2f328862d3a8
+source_rev: sha256:39762b8c1f8a
 nav_order: 20
 title: 設定
 description: _config.yml の modootoday キーに書くサイト全体の設定をすべてまとめ、それぞれの既定値、変わる点、詳しく説明しているページを示します。
@@ -12,7 +12,7 @@ sections:
   - head
   - i18n
   - registry
-last_modified_at: 2026-12-19T16:20:40+00:00
+last_modified_at: 2026-12-19T18:29:17+00:00
 ---
 # 設定
 
@@ -53,7 +53,7 @@ modootoday:
 | `search` | なし | ヘッダー検索の設定。索引する本文の量、`headings` アンカー、言語別シャード、検索語の照合方法を決める。[検索](../recipes/search.ja.md)を参照。 |
 | `webmcp` | `false` | **1.14** 実験的なオプトイン WebMCP（W3C WebML CG ドラフト、Chrome Origin Trial）。`.mt-search-form` に宣言型属性を付け、`document.modelContext` のみに読み取り専用の `search_site` ツールを登録する。`Permissions-Policy: tools=()` には素の GitHub Pages 外のエッジヘッダーが必要。 |
 | `twins` | スタブ | 各ページの Markdown 版の出し方。`source` は front matter のないページを使う。[AI エージェント](agents.ja.md)を参照。 |
-| `llms` | 既定 | **1.8** `llms.txt` と `llms-full.txt` の設定。`group_by: nav` はメニューファイルに沿ってグループ化と並べ替えを行い、`optional:` は `## Optional` 節を加える。`false` でプラグイン生成を止める。[llms.txt](agents.ja.md#llmstxt)を参照。 |
+| `llms` | 既定 | **1.8** `llms.txt`、`llms-full.txt` と (**1.14**) セクションシャードの設定。`group_by: nav` はメニューファイルに沿ってグループ化と並べ替えを行い、`shards:` は `## Sections` の下にシャードを並べ、`optional:` は `## Optional` 節を加える。`false` でプラグイン生成を止める。[llms.txt](agents.ja.md#llmstxt)を参照。 |
 | `aliases` | なし | エージェント向けの追加 URL。`md: true` は `/<page>.md` を加え、`html: true` は `/<page>.html` をリダイレクトする。[URL エイリアス](agents.ja.md#url-エイリアス)を参照。 |
 | `records` | なし | `_data` ファイルの項目ごとにページを 1 つ作る。[生成ページ](../recipes/generated-pages.ja.md)を参照。 |
 | `seo` | `true` | `false` で組み込みの canonical、`hreflang`、Open Graph タグを出さない。 |

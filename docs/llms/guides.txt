@@ -1,0 +1,9 @@
+---
+layout: llms-full
+title: Guides (Markdown)
+description: Installation, configuration, customization, structured data, and AI agent guides.
+section: /guides/
+permalink: /llms-guides.txt
+path: llms-guides.txt
+search: false
+---

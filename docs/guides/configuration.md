@@ -8,7 +8,7 @@ sections:
   - head
   - i18n
   - registry
-last_modified_at: 2026-12-19T16:20:40+00:00
+last_modified_at: 2026-12-19T18:29:17+00:00
 ---
 # Configuration
 
@@ -49,7 +49,7 @@ A description that starts with a release number in bold marks a key, or the newe
 | `search` | none | Header search settings: how much text is indexed, `headings` anchors, per-language shards and how queries match. See [Search](../recipes/search.md). |
 | `webmcp` | `false` | **1.14** Experimental opt-in WebMCP (W3C WebML CG draft, Chrome Origin Trial): adds declarative attributes on `.mt-search-form` and registers a read-only `search_site` tool on `document.modelContext` only. `Permissions-Policy: tools=()` requires edge headers outside raw GitHub Pages. |
 | `twins` | stubs | How each page's Markdown copy is published; `source` uses pages without front matter. See [AI agents](agents.md). |
-| `llms` | default | **1.8** `llms.txt` and `llms-full.txt` settings: `group_by: nav` groups and orders pages by the nav file, `optional:` adds an `## Optional` section, and `false` turns plugin generation off. See [llms.txt](agents.md#llmstxt). |
+| `llms` | default | **1.8** `llms.txt`, `llms-full.txt` and (**1.14**) section shard settings: `group_by: nav` groups and orders pages by the nav file, `shards:` lists section shards under `## Sections`, `optional:` adds an `## Optional` section, and `false` turns plugin generation off. See [llms.txt](agents.md#llmstxt). |
 | `aliases` | none | Extra URLs for agents: `md: true` adds `/<page>.md`, `html: true` redirects `/<page>.html`. See [URL aliases](agents.md#url-aliases). |
 | `records` | none | One page for each entry of a `_data` file. See [Generated pages](../recipes/generated-pages.md). |
 | `seo` | `true` | `false` removes the built-in canonical, `hreflang` and Open Graph tags. |
