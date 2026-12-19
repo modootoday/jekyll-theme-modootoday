@@ -4,7 +4,7 @@ title: Changelog
 description: Every release of the theme, newest first, with a one-line lead for each change and a link to its full notes.
 feed: /changelog.xml
 releases_feed: https://github.com/modootoday/jekyll-theme-modootoday/releases.atom
-last_modified_at: 2026-12-19T01:50:06+00:00
+last_modified_at: 2026-12-19T03:10:14+00:00
 ---
 # Changelog
 
@@ -34,7 +34,7 @@ Every release, newest first, with the opening words of each change. The full ent
   - Tab groups with the same group
   - Opt-in image zoom opens a photo alone in its paragraph or figure larger in a popover …
   - Opt-in reading progress bar
-  - The search box and the search page form use the <search> element
+  - The search box and the search page form use the `<search>` element
   - Front matter `summary:` prints an answer-first summary under the title of docs and posts …
   - An `indexnow` layout writes the IndexNow key file from an empty `<key>.txt` stub …
   - An `accessibility` layout prints an accessibility statement

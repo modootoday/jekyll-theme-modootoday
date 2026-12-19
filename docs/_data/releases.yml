@@ -32,7 +32,7 @@
     - Opt-in image zoom opens a photo alone in its paragraph or figure larger in a
       popover …
     - Opt-in reading progress bar
-    - The search box and the search page form use the <search> element
+    - The search box and the search page form use the `<search>` element
     - Front matter `summary:` prints an answer-first summary under the title of docs
       and posts …
     - An `indexnow` layout writes the IndexNow key file from an empty `<key>.txt`
