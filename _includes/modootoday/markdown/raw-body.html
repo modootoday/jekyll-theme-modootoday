@@ -24,6 +24,6 @@ and summary: and sources: frame the whole (markdown/llms/answer.html), with a tr
 {%- endif -%}{%- endcapture -%}
 {%- if include.page -%}{%- capture _ahd %}{% include modootoday/markdown/llms/answer.html page=include.page part="head" %}{% endcapture -%}
 {%- capture _atl %}{% include modootoday/markdown/llms/answer.html page=include.page part="tail" %}{% endcapture -%}
-{%- capture _atn %}{% if include.page.translation_of %}{% include modootoday/i18n.html lang=include.page.lang %}{% include modootoday/doc/translation-note.html page=include.page format="md" %}{% endif %}{% endcapture -%}
+{%- capture _atn %}{% if include.page.translation_of or include.page.translation_outdated == true or site.modootoday.translation_lag == true and include.page.source_rev %}{% include modootoday/i18n.html lang=include.page.lang %}{% include modootoday/doc/translation-note.html page=include.page format="md" %}{% endif %}{% endcapture -%}
 {{- _ahd }}{{ _atn }}{{ _out }}{{ _atl -}}
 {%- else -%}{{- _out -}}{%- endif -%}

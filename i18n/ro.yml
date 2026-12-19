@@ -201,3 +201,4 @@ pwa:
 translation:
   note: "Această pagină este o traducere a [original]; în caz de diferențe, prevalează originalul."
   original: "originalului"
+  outdated: "Această traducere poate fi depășită; consultați ultima versiune a [original]."

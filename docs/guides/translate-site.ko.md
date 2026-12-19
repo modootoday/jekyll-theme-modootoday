@@ -2,11 +2,11 @@
 lang: ko
 permalink: /ko/guides/translate-site/
 translation_of: true
-source_rev: sha256:a3521b343baf
+source_rev: sha256:44b297db3891
 nav_order: 85
 title: 사이트 번역하기
 description: 내 사이트를 여러 언어로 게시하는 순서를 언어 목록, 페이지 번역, 언어별 홈 페이지와 메뉴부터 빠지거나 오래된 번역을 찾는 검사까지 단계별로 정리합니다.
-last_modified_at: 2026-12-17T12:23:43+00:00
+last_modified_at: 2026-12-19T19:07:06+00:00
 ---
 # 사이트 번역하기
 
@@ -34,3 +34,5 @@ bundle exec modootoday-check . _site --i18n-pages
 ```
 
 결과는 경고입니다. CI처럼 실패로 다루려면 `--strict`를 더합니다. 없는 홈 페이지로 가는 언어 메뉴 링크를 찾으려면 `--links`를 더합니다.
+
+번역이 기본 언어 원문보다 뒤처졌을 때 독자에게 알리려면 `modootoday-stubs . --source-revs --write`로 `_data/source_revs.yml`을 만들고 `_config.yml`에 `modootoday.translation_lag: true`를 설정하세요(한 페이지에만 표시하려면 `translation_outdated: true`). 이 안내는 `<span>` 요소에 `data-nosnippet`을 쓰고 클라이언트 JavaScript를 사용하지 않습니다.

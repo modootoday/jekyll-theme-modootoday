@@ -201,3 +201,4 @@ pwa:
 translation:
   note: "이 페이지는 [original]의 번역이에요. 내용이 다르면 원문이 우선해요."
   original: "원문"
+  outdated: "이 번역은 오래됐을 수 있어요. 최신 내용은 [original]에서 확인해 주세요."

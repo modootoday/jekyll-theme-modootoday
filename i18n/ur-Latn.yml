@@ -201,3 +201,4 @@ pwa:
 translation:
   note: "Yeh page [original] ka tarjuma hai; farq ho to original maana jaye ga."
   original: "original page"
+  outdated: "Yeh tarjuma purana ho sakta hai; naye version ke liye [original] dekhein."

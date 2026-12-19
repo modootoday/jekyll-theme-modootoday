@@ -1,10 +1,15 @@
-{%- comment -%}The note that a page is a translation, printed under its h1 when front matter sets translation_of (adr:modootoday/20261217024902).
+{%- comment -%}The note that a page is a translation, printed under its h1 when front matter sets translation_of (adr:modootoday/20261217024902),
+  or a warning when translation_outdated: true or modootoday.translation_lag: true detects a stale source_rev against
+  site.data.source_revs (adr:modootoday/20261219133604).
   true (or "true"; "false" is false): the original is the default-language page, post or document sharing page.ref, else this URL without
-  its leading /<lang>/; a site path names the original. Text: translation.note with [original] as a link labelled translation.original.
-  Nothing prints on a default-language page, when the original is not found or is this page. Needs modootoday/i18n.html first.
-  include.page (default: page) is the translated page; format="md" writes a GFM note alert for Markdown twins and llms-full.{%- endcomment -%}
+  its leading /<lang>/; a site path names the original. Text: translation.note (or translation.outdated) with [original] as a link labelled
+  translation.original. Nothing prints on a default-language page, when the original is not found or is this page. Needs modootoday/i18n.html first.
+  include.page (default: page) is the translated page; format="md" writes a GFM note/warning alert for Markdown twins and llms-full.{%- endcomment -%}
 {%- assign _tp = include.page | default: page -%}{%- assign _tn = _tp.translation_of -%}{%- assign _tn_def = site.lang | default: "en" -%}{%- assign _tn_u = nil -%}
-{%- assign _tn_l = _tp.lang | default: _tn_def -%}{%- if _tn_l == "all" -%}{%- assign _tn_l = site.lang | default: "en" -%}{%- endif -%}{%- if _tn == "true" -%}{%- assign _tn = true -%}{%- elsif _tn == "false" -%}{%- assign _tn = false -%}{%- endif -%}
+{%- assign _tn_l = _tp.lang | default: _tn_def -%}{%- if _tn_l == "all" -%}{%- assign _tn_l = site.lang | default: "en" -%}{%- endif -%}
+{%- if _tn == "true" -%}{%- assign _tn = true -%}{%- elsif _tn == "false" -%}{%- assign _tn = false -%}{%- endif -%}
+{%- assign _tn_want = _tn -%}{%- assign _tn_lag = false -%}{%- if site.modootoday.translation_lag == true and _tp.source_rev -%}{%- assign _tn_lag = true -%}{%- endif -%}
+{%- if _tp.translation_outdated == true or _tn_lag -%}{%- unless _tn_want -%}{%- assign _tn = true -%}{%- endunless -%}{%- endif -%}
 {%- if _tn and _tn_l != _tn_def -%}
 {%- if _tn == true -%}
 {%- if _tp.ref -%}{%- include modootoday/ref-url.html ref=_tp.ref lang=_tn_def exact=true -%}{%- assign _tn_u = mt_ref_url -%}
@@ -22,17 +27,36 @@
 {%- assign _tn = _tn_u -%}
 {%- endif -%}
 {%- if _tn == _tp.url -%}{%- assign _tn = nil -%}{%- endif -%}
-{%- if _tn and _tn != "" and include.format == "md" -%}
+{%- assign _tn_stale = false -%}
+{%- if _tp.translation_outdated == true -%}{%- assign _tn_stale = true -%}
+{%- elsif _tn_lag and _tn and site.data.source_revs -%}
+{%- assign _tn_cur = site.data.source_revs[_tn] -%}
+{%- if _tn_cur and _tn_cur != _tp.source_rev -%}{%- assign _tn_stale = true -%}{%- endif -%}
+{%- endif -%}
+{%- assign _tn_show = false -%}{%- if _tn_stale or _tn_want -%}{%- assign _tn_show = true -%}{%- endif -%}
+{%- if _tn and _tn != "" and _tn_show and include.format == "md" -%}
 {%- if site.url and site.url != "" -%}{%- assign _tn_m = _tn | absolute_url -%}{%- else -%}{%- assign _tn_m = _tn | relative_url -%}{%- endif -%}
 {%- capture _tn_a %}[{{ mt_t_translation_original | replace: "\", "\\\\" | replace: "[", "\[" | replace: "]", "\]" }}](<{{ _tn_m }}>){% endcapture -%}
+{%- if _tn_stale %}
+> [!WARNING]
+> {{ mt_t_translation_outdated | replace: "[original]", _tn_a }}
+{%- else %}
 > [!NOTE]
 > {{ mt_t_translation_note | replace: "[original]", _tn_a }}
+{%- endif %}
 
-{% elsif _tn and _tn != "" -%}
+{% elsif _tn and _tn != "" and _tn_show -%}
 {%- capture _tn_a %}<a href="{{ _tn | relative_url }}" hreflang="{{ _tn_def }}">{{ mt_t_translation_original }}</a>{% endcapture -%}
+{%- if _tn_stale -%}
+<blockquote class="mt-callout mt-callout-warning" data-variant="warning" data-part="translation" data-stale="true" role="note">
+  <p class="mt-callout-title">{% include modootoday/brand/icon.html name="warning" size=16 %}<span data-nosnippet>{{ mt_t_callout_warning }}</span></p>
+<p><span data-nosnippet>{{ mt_t_translation_outdated | replace: "[original]", _tn_a }}</span></p>
+</blockquote>
+{%- else -%}
 <blockquote class="mt-callout mt-callout-note" data-variant="note" data-part="translation" role="note">
   <p class="mt-callout-title">{% include modootoday/brand/icon.html name="note" size=16 %}<span data-nosnippet>{{ mt_t_callout_note }}</span></p>
 <p><span data-nosnippet>{{ mt_t_translation_note | replace: "[original]", _tn_a }}</span></p>
 </blockquote>
+{%- endif -%}
 {%- endif -%}
 {%- endif -%}

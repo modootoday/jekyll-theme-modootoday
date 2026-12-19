@@ -15,6 +15,7 @@ require_relative "stubs/aliases"
 require_relative "stubs/records"
 require_relative "stubs/pwa"
 require_relative "stubs/last_modified"
+require_relative "i18n/source_revs"
 require_relative "stubs/plan"
 require_relative "stubs/writer"
 require_relative "stubs/report"
@@ -22,6 +23,6 @@ require_relative "stubs/cli"
 
 module Modootoday
   module Stubs
-    GENERATORS = { twins: Twins, aliases: Aliases, records: Records, pwa: Pwa, last_modified: LastModified }.freeze
+    GENERATORS = { twins: Twins, aliases: Aliases, records: Records, pwa: Pwa, last_modified: LastModified, source_revs: SourceRevs }.freeze
   end
 end

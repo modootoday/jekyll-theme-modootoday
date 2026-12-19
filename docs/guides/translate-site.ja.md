@@ -2,11 +2,11 @@
 lang: ja
 permalink: /ja/guides/translate-site/
 translation_of: true
-source_rev: sha256:a3521b343baf
+source_rev: sha256:44b297db3891
 nav_order: 85
 title: サイトを翻訳する
 description: 自分のサイトを複数の言語で公開する手順を、言語の一覧、ページの翻訳、言語ごとのホームページとメニューから、欠けた翻訳や古い翻訳を見つける検査まで順にまとめます。
-last_modified_at: 2026-12-17T12:23:43+00:00
+last_modified_at: 2026-12-19T19:07:06+00:00
 ---
 # サイトを翻訳する
 
@@ -34,3 +34,5 @@ bundle exec modootoday-check . _site --i18n-pages
 ```
 
 結果は警告です。CI などで失敗として扱うには `--strict` を加えます。存在しないホームページへの言語メニューのリンクを見つけるには `--links` を加えます。
+
+翻訳が既定言語の原文より古いことを読者に知らせるには、`modootoday-stubs . --source-revs --write` で `_data/source_revs.yml` を生成し、`_config.yml` に `modootoday.translation_lag: true` を設定します（特定のページだけなら `translation_outdated: true`）。この注記は `<span>` 要素に `data-nosnippet` を付け、クライアント JavaScript を使いません。

@@ -201,3 +201,4 @@ pwa:
 translation:
   note: "Questa pagina è una traduzione dell’[original]; in caso di differenze vale l’originale."
   original: "originale"
+  outdated: "Questa traduzione potrebbe non essere aggiornata; consulta l’[original] per la versione più recente."

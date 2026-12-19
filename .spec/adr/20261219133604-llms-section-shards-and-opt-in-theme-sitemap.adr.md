@@ -1,9 +1,9 @@
 ---
 id: adr:modootoday/20261219133604
 title: llms section shards, opt-in theme sitemap, and translation-lag notice
-status: draft
+status: active
 created: 2026-12-19T13:36:04Z
-updated: 2026-12-19T14:45:00Z
+updated: 2026-12-19T19:00:00Z
 rel:
   governs: [_layouts/llms.html, _layouts/llms-full.html, _includes/modootoday/markdown, lib/modootoday/stubs, lib/modootoday/check/config/keys/pages/llms.rb]
   depends_on: [adr:modootoday/20261217005550, adr:modootoday/20261219135600]

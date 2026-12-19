@@ -14,6 +14,7 @@ module Modootoday
       Schema.register(Key.new(name: "full_languages", type: :list, message: "must be a list of codes from modootoday.languages", check: in_languages))
       Schema.register(Key.new(name: "language_switcher", type: :enum, enum: ["header", "footer", false],
                               message: "must be header, footer or false (got %{got})"))
+      Schema.register(Key.new(name: "translation_lag", type: :bool))
     end
   end
 end

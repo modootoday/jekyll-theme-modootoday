@@ -8,7 +8,7 @@ sections:
   - head
   - i18n
   - registry
-last_modified_at: 2026-12-19T18:29:17+00:00
+last_modified_at: 2026-12-19T19:07:06+00:00
 ---
 # Configuration
 
@@ -62,6 +62,7 @@ A description that starts with a release number in bold marks a key, or the newe
 | `heading_anchors` | `false` | **1.7** `true` ends each `##` and `###` heading of a doc or post with a link to itself, shown on hover and focus and always on touch screens. |
 | `zoom` | `false` | **1.13** `true` lets a reader open each photo or screenshot that stands alone in its paragraph or figure larger, in a popover, with no script. Front matter `zoom:` sets it for one page. See [Figure](../components/index.md#figure). |
 | `language_switcher` | none | A language menu in the `header` (globe button) or the `footer` (list of names). |
+| `translation_lag` | `false` | **1.14** Show a warning notice (`data-nosnippet`) on translated pages whose `source_rev` trails `_data/source_revs.yml` (written by `modootoday-stubs --source-revs`). See [Translate your site](translate-site.md). |
 | `og_image` | none | **1.7** (the map form) Default image for link previews: a path, or `{path, alt, width, height}`, which adds the image's text alternative (`og:image:alt`) and size. A page's `image:` wins, then its hero image or poster; a page's `image.alt` or `image_alt` names its own. |
 | `feed` | on when `/feed.xml` exists | **1.13** Links the site's feed in the head of every page (`/feed.xml`, or `/<lang>/feed.xml` on pages of a language that has one), as Atom, or as RSS for a `layout: podcast-feed` page, and adds a Subscribe link to blog indexes without `category` or `tag`. It does not write the feed: a `feed.xml` page with `layout: feed` writes it, with no plugin (see [Authors and feeds](../layouts/blog-news/index.md#authors-and-feeds)). Use that page or `jekyll-feed`, not both, since both write `/feed.xml`. Unset, the link appears once that page is in the build; `true` links it always, `false` never. |
 | `logo` | none | `brand` shows the theme's mark before the site title; a path shows your own image. |
@@ -147,7 +148,7 @@ Each such link gets `target="_blank"`, `rel="noopener noreferrer"`, a small arro
 
 ## Head and SEO
 
-With `url:` set, every page gets a canonical link and Open Graph tags; no plugin is needed. The home page, and a page whose title is the site title, print the site title once in `<title>`, `og:title` and the JSON-LD page name; other pages read "Page · Site". With `languages:` and `url:` set, pages that exist in several languages link each other with `hreflang`; without `url:` there are no `hreflang` links, because they need full addresses. Posts pair by a shared `ref:` or `translation_key:`, else by file name: `2026-10-01-release.md` in the site language and `2026-10-02-release-ko.md` with `lang: ko`. `og:locale` names the territory (`en_US`, `ko_KR`; a code with a region such as `pt-BR` keeps it), and `og:locale:alternate` lists the page's other languages. GitHub Pages fills in `url` when `_config.yml` leaves it out; set it for any other build. A sitemap is an opt-in plugin that GitHub Pages allows; the Atom feed needs no plugin (the `feed` key above):
+With `url:` set, every page gets a canonical link and Open Graph tags; no plugin is needed. The home page, and a page whose title is the site title, print the site title once in `<title>`, `og:title` and the JSON-LD page name; other pages read "Page · Site". With `languages:` and `url:` set, pages that exist in several languages link each other with `hreflang`; without `url:` there are no `hreflang` links, because they need full addresses. Posts pair by a shared `ref:` or `translation_key:`, else by file name: `2026-10-01-release.md` in the site language and `2026-10-02-release-ko.md` with `lang: ko`. `og:locale` names the territory (`en_US`, `ko_KR`; a code with a region such as `pt-BR` keeps it), and `og:locale:alternate` lists the page's other languages. GitHub Pages fills in `url` when `_config.yml` leaves it out; set it for any other build. A sitemap is an opt-in plugin that GitHub Pages allows (`jekyll-sitemap`, kept default in 1.x); for reciprocal `xhtml:link` hreflang alternates, `<image:image>`, and automatic exclusion of `noindex` and localized error pages without leaving GitHub Pages, use a `sitemap.xml` stub with `layout: sitemap` instead. The Atom feed needs no plugin (the `feed` key above):
 
 ```yaml
 url: https://example.github.io
