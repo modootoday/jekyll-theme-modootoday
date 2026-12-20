@@ -2,7 +2,7 @@
 nav_order: 50
 title: Roadmap
 description: What the theme supports today, which stacks it runs on, and the themes of the work planned next.
-last_modified_at: 2026-12-20T18:17:44+00:00
+last_modified_at: 2026-12-20T20:07:53+00:00
 ---
 # Roadmap
 

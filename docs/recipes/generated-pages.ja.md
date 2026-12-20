@@ -6,7 +6,7 @@ source_rev: sha256:75ca7d809709
 nav_order: 27
 title: 生成ページ
 description: JSON や YAML のデータファイルにあるレコードごとに、クラシックな GitHub Pages でページを 1 つずつ作り、全体を絞り込めるリストにまとめ、ファイルをバイト単位でそのまま公開します。
-last_modified_at: 2026-12-17T12:23:43+00:00
+last_modified_at: 2026-12-20T20:07:53+00:00
 ---
 # 生成ページ
 
