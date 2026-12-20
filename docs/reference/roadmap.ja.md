@@ -2,7 +2,7 @@
 lang: ja
 permalink: /ja/reference/roadmap/
 translation_of: true
-source_rev: sha256:d333354f9583
+source_rev: sha256:ce5a0a44a4b8
 nav_order: 50
 title: ロードマップ
 description: テーマがいまサポートしている機能、動作する環境とバージョン、次に計画している作業のテーマをまとめます。進み具合はリポジトリの Issue で追えます。
@@ -31,6 +31,7 @@ last_modified_at: 2026-12-20T18:17:44+00:00
 - 言語別の検索シャードと見出しアンカー（`h2`/`h3`）、任意の WebMCP（`document.modelContext`）による宣言的・読み取り専用のツール登録。
 - 任意の `llms-<section>.txt` シャード、相互 `hreflang` リンク付きの Liquid 専用 `sitemap` レイアウト、`source_rev` に基づく翻訳の遅れの案内、Bing `ai-grounding`/`ai-training` メタ制御、IETF `aipref` の `content_usage`、NLWeb の `schemamap` / `schema-feed`（`.jsonl`）レイアウト。
 - 正規化されたカタログ、決定論的なアーカイブ、チェックサム、順序付きのディスカバリーリンクを公開する Static Agent Marketplace（`modootoday-marketplace`）。
+- `_data/agent_marketplace.json` を単一の元データとしたレコード生成と、マーケットプレイスサイト向けの CI ドリフト検証。
 
 ## 互換性
 
@@ -43,7 +44,6 @@ last_modified_at: 2026-12-20T18:17:44+00:00
 
 - ページ操作メニューの「オフラインで読めるようにする」。
 - ビルド時に作るコントリビューターのセクションとリポジトリの数値。コメントは、CSP とプライバシーについて決めたあと、クリックして読み込む形でだけ提供します。
-- `_data/agent_marketplace.json` を単一の元データとしたレコード生成と、マーケットプレイスサイト向けの CI ドリフト検証。
 - 任意の入れ子の構造化データ厳格チェック、古い Sass パーシャルパス向けの移行診断、`md-components v1` の本文ルールを保ったままの非破壊な開閉・コード表現の強化。
 
 その後は、それぞれ設計の決定を先に行ってから、バージョンごとのドキュメント、コマンドパレット、Web プッシュを扱います。

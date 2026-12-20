@@ -62,6 +62,7 @@ Read `CHANGELOG.md` for every version you skip. The [Public API](../reference/ap
 | 1.11 | 1.12 | Pin `~> 1.12` (with `remote_theme`, `@v1.12.0`). |
 | 1.12 | 1.13 | Pin `~> 1.13` (with `remote_theme`, `@v1.13.0`). A site that set `--mt-hero-title-size` to size marketing page titles sets `.mt-mk-head h1` in its own stylesheet instead. |
 | 1.13 | 1.14 | Pin `~> 1.14` (with `remote_theme`, `@v1.14.0`). |
+| 1.14 | 1.15 | Pin `~> 1.15` (with `remote_theme`, `@v1.15.0`). |
 
 None of these upgrades needs page edits. What each one adds:
 
@@ -82,6 +83,7 @@ None of these upgrades needs page edits. What each one adds:
   - These change the output of an existing site with no new setting. With a preset, every primary action follows it, not only the first link of a button row. Marketing page titles use the h1 size and the preset's weight. On `layout: wide` pages running text stops at the reading measure. A pricing grid fills only the recommended plan's button and rings that plan. Every layout starts its column at the header logo, and chrome-less pages drop the footer. The head links `/feed.xml` whenever that page exists unless `modootoday.feed` is `false`. `og:locale` uses the territory form (`ko_KR`) with `og:locale:alternate` for the page's other languages, translated posts link each other with `hreflang`, and `layout: error` pages are `noindex`.
 - 1.14: opt-in Search v2 per-language shards and heading anchors, `modootoday.webmcp` (`document.modelContext` only), `modootoday.robots` (`image_preview`, `bing_grounding`, `bing_training`), `nosnippet: true` on `sections:`, `llms-<section>.txt` shards, Liquid-only `layout: sitemap`, `modootoday.translation_lag` with `modootoday-stubs --source-revs`, `layout: robots` `usage_ai_training:` / `content_usage:` / `schemamap:`, `layout: schemamap` and `layout: schema-feed` (`.jsonl`), and `modootoday-marketplace` for Static Agent Marketplace `0.1.0-draft` (see [AI agents](agents.md#static-agent-marketplace)).
   - These change the output of an existing site with no new setting: `layout: author` and `layout: profile` emit `ProfilePage` with `Person` `mainEntity` and articles link author `@id` nodes; non-body chrome carries `data-nosnippet` on valid elements; pages link `/llms.txt` with `rel="describedby"` when `/llms.txt` exists; `modootoday-check` enforces Schema.org v30 `Quantity` subclass rules.
+- 1.15: `modootoday.records.<set>` adds `list:` for map-wrapped data files and defaults `key:`/`title:` to `name` for `data: agent_marketplace`, automatically emitting `marketplace_plugin:` and `marketplace_skill:` front matter so marketplace sites keep one source of truth (see [Generated pages](../recipes/generated-pages.md)). Record facts render `{name, url}` maps with safe URL validation. Starter workflows with `modootoday.marketplace` run `modootoday-marketplace . --check` in CI.
 
 If your pages come from a pre-1.0 draft that allowed fewer `sections:` items than `##` headings, add a plain name (such as `notes`) for each remaining heading: the count must now match, and `modootoday-check` reports the page and both numbers.
 

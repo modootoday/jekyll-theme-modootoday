@@ -27,6 +27,7 @@ last_modified_at: 2026-12-20T18:17:44+00:00
 - Language-sharded search with heading anchors (`h2`/`h3`), plus opt-in WebMCP (`document.modelContext`) declarative and read-only tool registration.
 - Opt-in `llms-<section>.txt` shards, a Liquid-only `sitemap` layout with reciprocal `hreflang` links, translation-lag notices from `source_rev`, Bing `ai-grounding` and `ai-training` meta controls, IETF `aipref` `content_usage`, and NLWeb `schemamap` / `schema-feed` (`.jsonl`) layouts.
 - Static Agent Marketplace (`modootoday-marketplace`) publishing canonical catalogs, deterministic archives, checksums, and ordered discovery links.
+- Single-source record generation from `_data/agent_marketplace.json` and CI drift checks for marketplace sites.
 
 ## Compatibility
 
@@ -39,7 +40,6 @@ The work planned next, in no promised order. New components and options are adde
 
 - "Make available offline" in the page actions menu.
 - A contributors section and repository figures built at build time; comments only behind a click-to-load facade, after a decision on its CSP and privacy.
-- Single-source record generation from `_data/agent_marketplace.json` and CI drift checks for marketplace sites.
 - Opt-in strict nested structured-data checks, migration diagnostics for older Sass partial paths, and non-breaking disclosure and code enhancements that keep `md-components v1` body rules intact.
 
 Later, each with its own design decision first: versioned docs, a command palette and web push.

@@ -31,18 +31,30 @@ modootoday:
 | Setting | Default | Meaning |
 |---|---|---|
 | `data` | the set name | the file in `_data` without its extension |
-| `key` | `slug` | the field that names each record; it becomes the file name and the URL |
+| `list` | `items`, or the set name | the list field when the data file is a map (such as `plugins` or `skills` in `_data/agent_marketplace.json`) |
+| `key` | `slug` (`name` for `agent_marketplace`) | the field that names each record; it becomes the file name and the URL |
 | `dir` | the set name | the folder the pages go in |
 | `permalink` | `/<dir>/:key/` | the page URL; `:key` is replaced by the record key |
 | `layout` | `detail` | `detail`, `reference`, or a detail layout such as `project` or `job` |
-| `title` | `title` | the field copied into the page title |
+| `title` | `title` (`name` for `agent_marketplace`) | the field copied into the page title |
 | `description` | `description` | the field copied into the page description |
 | `facts` | none | fields shown as a list of facts under the title; a list value shows as tags |
 | `labels` | the field name | labels for the facts, such as `{version: Version}` |
 | `body` | none | a Markdown field converted into the page body |
 | `lang` | none | the page language, when the folder does not set it already |
 
-A record can carry its own links. A fact becomes a link when the record has a field of the same name ending in `_url`, such as `publisher_url` next to `publisher`. The call to action after the body is the record's `cta: {label, url}`, or else its `source:` URL, labelled Source; a page's own `cta:` comes first. These URLs must be a site path (starting with one `/`) or start with `http://` or `https://`, with no spaces, quotes or angle brackets; any other value is left out, because data can come from anywhere.
+A record can carry its own links. A fact becomes a link when the record has a field of the same name ending in `_url`, such as `publisher_url` next to `publisher`; a map fact with `name` (such as `author: {name, url}`) renders its `name` and links to `url` when safe. The call to action after the body is the record's `cta: {label, url}`, or else its `source:` URL, labelled Source; a page's own `cta:` comes first. These URLs must be a site path (starting with one `/`) or start with `http://` or `https://`, with no spaces, quotes or angle brackets; any other value is left out, because data can come from anywhere.
+
+For a Static Agent Marketplace site, point `records:` directly at the generated `_data/agent_marketplace.json` catalog so you do not maintain duplicate `_data/plugins.json` or `_data/skills.json` files:
+
+```yaml
+modootoday:
+  records:
+    plugins: {data: agent_marketplace, facts: [category, author, version, license, tags]}
+    skills: {data: agent_marketplace, facts: [plugin, version, license]}
+```
+
+Each generated stub automatically receives `marketplace_plugin: <name>` or `marketplace_skill: <name>` so ordered discovery `<link>` tags and `SoftwareApplication` JSON-LD stay aligned with the catalog.
 
 ## Write the pages
 

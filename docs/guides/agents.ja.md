@@ -2,7 +2,7 @@
 lang: ja
 permalink: /ja/guides/agents/
 translation_of: true
-source_rev: sha256:46c2b12e2180
+source_rev: sha256:41e6bc34afcc
 nav_order: 60
 title: AI エージェント
 description: ページごとの Markdown 版、URL エイリアス、llms.txt、llms-full.txt を公開し、AI エージェントがサイトを書いたとおりに読めるようにします。
@@ -137,4 +137,4 @@ bundle exec jekyll build
 bundle exec modootoday-check . _site --byte-exact=.well-known,.claude-plugin,.agent-marketplace
 ```
 
-生成されたファイルと `agent-marketplace.lock.json`（不変なバージョン付きパスのダイジェスト変更を防ぐ）を一緒にコミットします。ジェネレーターは `_data/agent_marketplace.json` も書き出すため、`_layouts/default.html` が順序固定の `<link rel="alternate">` 発見リンクを出し、`_layouts/llms.html` が `## Agent marketplace` を追加し、`SoftwareApplication` JSON-LD が一致する `softwareVersion` と `downloadUrl` を含みます。レガシーなフォールバック（`/.well-known/skills/`、`/.well-known/agent.json`、`/.well-known/mcp*`、`/.well-known/llms.txt`）は出しません。
+生成されたファイルと `agent-marketplace.lock.json`（不変なバージョン付きパスのダイジェスト変更を防ぐ）を一緒にコミットします。ジェネレーターは `_data/agent_marketplace.json` も書き出すため、`_layouts/default.html` が順序固定の `<link rel="alternate">` 発見リンクを出し、`_layouts/llms.html` が `## Agent marketplace` を追加し、`SoftwareApplication` JSON-LD が一致する `softwareVersion` と `downloadUrl` を含みます。`modootoday.records` で `data: agent_marketplace` を指定すると `marketplace_plugin:`・`marketplace_skill:` の front matter が自動で入り（[生成ページ](../recipes/generated-pages.ja.md)を参照）、CI では `modootoday-marketplace . --check` で差分を検出できます。スターターのワークフローは `modootoday.marketplace` が設定されている場合にこの検査を自動で含めます。レガシーなフォールバック（`/.well-known/skills/`、`/.well-known/agent.json`、`/.well-known/mcp*`、`/.well-known/llms.txt`）は出しません。

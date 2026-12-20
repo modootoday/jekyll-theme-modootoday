@@ -2,6 +2,7 @@
 require "minitest/autorun"
 require "yaml"
 require "tmpdir"
+require "fileutils"
 require_relative "../../script/starters/render"
 
 # The starters' workflows use the same action versions as the theme's own CI wherever both use an action; the
@@ -96,5 +97,28 @@ class StarterWorkflowTest < Minitest::Test
     assert_includes shared, "actions/checkout"
     assert_includes shared, "actions/jekyll-build-pages"
     shared.each { |a| assert_equal theme[a], starter[a], a }
+  end
+
+  def test_marketplace_drift_check_gated_to_1_15_and_above
+    Dir.mktmpdir do |d|
+      src = File.join(d, "mkt")
+      FileUtils.cp_r(File.join(ROOT, "test/fixtures/starters/tiny"), src)
+      cfg = File.join(src, "_config.yml")
+      File.write(cfg, "#{File.read(cfg)}modootoday:\n  marketplace:\n    source: marketplace\n")
+      starter = TINY.fetch("tiny").dup.tap { |s| s.dir = src }
+      %w[github-pages jekyll4].each do |stack|
+        wf_115 = Starters::Render.new(TINY, THEME.at("1.15.0")).one(starter, stack, File.join(d, "out115_#{stack}"))
+        text_115 = File.read(File.join(wf_115, ".github/workflows/pages.yml"))
+        want = stack == "github-pages" ? "run: modootoday-marketplace . --check" : "run: bundle exec modootoday-marketplace . --check"
+        assert_includes text_115, "Check marketplace artifacts"
+        assert_includes text_115, want
+        assert_includes text_115, "include-hidden-files: true"
+        refute_includes text_115, "1.15.0"
+
+        wf_114 = Starters::Render.new(TINY, THEME.at("1.14.0")).one(starter, stack, File.join(d, "out114_#{stack}"))
+        text_114 = File.read(File.join(wf_114, ".github/workflows/pages.yml"))
+        refute_includes text_114, "Check marketplace artifacts"
+      end
+    end
   end
 end

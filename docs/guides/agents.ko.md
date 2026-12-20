@@ -2,7 +2,7 @@
 lang: ko
 permalink: /ko/guides/agents/
 translation_of: true
-source_rev: sha256:46c2b12e2180
+source_rev: sha256:41e6bc34afcc
 nav_order: 60
 title: AI 에이전트
 description: 페이지마다 Markdown 버전, URL 별칭, llms.txt, llms-full.txt를 게시해 AI 에이전트가 사이트를 쓴 그대로 읽게 합니다.
@@ -137,4 +137,4 @@ bundle exec jekyll build
 bundle exec modootoday-check . _site --byte-exact=.well-known,.claude-plugin,.agent-marketplace
 ```
 
-생성된 산출물과 `agent-marketplace.lock.json`(불변 버전 경로의 해시 변경 방지)을 함께 커밋하세요. 생성기가 `_data/agent_marketplace.json`도 함께 쓰므로 `_layouts/default.html`은 순서가 고정된 `<link rel="alternate">` 검색 링크를 출력하고, `_layouts/llms.html`은 `## Agent marketplace` 절을 추가하며, `SoftwareApplication` JSON-LD는 같은 `softwareVersion`과 `downloadUrl`을 담습니다. 레거시 폴백(`/.well-known/skills/`, `/.well-known/agent.json`, `/.well-known/mcp*`, `/.well-known/llms.txt`)은 만들지 않습니다.
+생성된 산출물과 `agent-marketplace.lock.json`(불변 버전 경로의 해시 변경 방지)을 함께 커밋하세요. 생성기가 `_data/agent_marketplace.json`도 함께 쓰므로 `_layouts/default.html`은 순서가 고정된 `<link rel="alternate">` 검색 링크를 출력하고, `_layouts/llms.html`은 `## Agent marketplace` 절을 추가하며, `SoftwareApplication` JSON-LD는 같은 `softwareVersion`과 `downloadUrl`을 담습니다. `modootoday.records`에서 `data: agent_marketplace`를 지정하면 `marketplace_plugin:`·`marketplace_skill:` front matter가 자동 생성되며([생성 페이지](../recipes/generated-pages.ko.md) 참고), CI에서 `modootoday-marketplace . --check`로 산출물 드리프트를 검사할 수 있습니다. 스타터 워크플로는 `modootoday.marketplace`가 설정된 경우 이 검사를 자동으로 포함합니다. 레거시 폴백(`/.well-known/skills/`, `/.well-known/agent.json`, `/.well-known/mcp*`, `/.well-known/llms.txt`)은 만들지 않습니다.

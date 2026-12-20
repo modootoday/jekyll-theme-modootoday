@@ -9,6 +9,7 @@ The content rules have their own version header (`md-components v1`) in [RULES.m
 ### Added
 
 - Support agent_marketplace SSOT and list key
+- Check marketplace artifacts in CI and update 1.15 docs
 
 ## [1.14.0] - 2026-12-20
 
