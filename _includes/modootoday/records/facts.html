@@ -6,7 +6,12 @@ Data can come from anywhere, so values are escaped.{%- endcomment -%}
 {%- if _v != nil and _v != "" -%}
 {%- assign _lb = _f | replace: "_", " " | capitalize -%}{%- if mt_rec_set.labels[_f] -%}{%- assign _lb = mt_rec_set.labels[_f] -%}{%- endif -%}
 {%- assign _fu = _f | append: "_url" -%}{%- assign _fu = mt_rec[_fu] -%}{%- include modootoday/records/url.html url=_fu -%}
+{%- if _v.name -%}
+{%- if _v.url and mt_rec_url == nil -%}{%- include modootoday/records/url.html url=_v.url -%}{%- endif -%}
+<div><dt>{{ _lb | escape }}</dt><dd>{% if mt_rec_url %}<a href="{{ mt_rec_url | escape }}">{{ _v.name | escape }}</a>{% else %}{{ _v.name | escape }}{% endif %}</dd></div>
+{%- else -%}
 <div><dt>{{ _lb | escape }}</dt><dd>{% if _v.first %}<ul class="mt-detail-tags">{% for _s in _v %}<li>{{ _s | escape }}</li>{% endfor %}</ul>{% elsif mt_rec_url %}<a href="{{ mt_rec_url | escape }}">{{ _v | escape }}</a>{% else %}{{ _v | escape }}{% endif %}</dd></div>
+{%- endif -%}
 {%- endif -%}
 {%- endfor -%}
 {%- endcapture -%}

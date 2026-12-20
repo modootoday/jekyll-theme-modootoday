@@ -3,7 +3,7 @@ id: adr:modootoday/20261220181501
 title: Single-source marketplace record generation and CI drift guard
 status: draft
 created: 2026-12-20T18:15:01Z
-updated: 2026-12-20T18:15:01Z
+updated: 2026-12-20T19:45:00Z
 rel:
   depends_on: [adr:modootoday/20261219133600, adr:modootoday/20261219135600]
   governs: [lib/modootoday/stubs, script/starters/templates, docs, example/starters.yml]
@@ -17,8 +17,8 @@ After adopting Static Agent Marketplace `0.1.0-draft` in the `marketplace` start
 
 ## Decision
 
-1. **Direct `_data/agent_marketplace.json` record source**: Extend `modootoday-stubs --records` to read `plugins` and `skills` arrays from `_data/agent_marketplace.json` (while keeping existing `_data/*.json` / `.yml` record lists working unchanged). When a record originates from `_data/agent_marketplace.json`, emit `marketplace_plugin: <name>` or `marketplace_skill: <name>` directly in the generated stub front matter, eliminating duplicate `_data` lists and manual `defaults:` blocks.
-2. **Marketplace CI drift guard**: In `script/starters/templates/pages.yml.erb`, emit a `modootoday-marketplace . --check` step when `mt["marketplace"]` is configured so pull requests fail fast when `_marketplace/` changes without regenerating canonical artifacts. Keep classic GitHub Pages compatibility (no `.nojekyll`, `include-hidden-files: true` preserved).
+1. **Direct `_data/agent_marketplace.json` record source**: Add an optional `list:` key on `modootoday.records.<set>` (resolving `data[list]`, else `data["items"]`, else `data[<set>]` on map files) and default `key:` and `title:` to `name` when `data: agent_marketplace` (keeping existing `_data/*.json` / `.yml` record lists working unchanged). When a record originates from `_data/agent_marketplace.json`, emit `marketplace_plugin: <name>` (for `plugins`) or `marketplace_skill: <name>` (for `skills`) directly in the generated stub front matter, eliminating duplicate `_data` lists and manual `defaults:` blocks. In `_includes/modootoday/records/facts.html`, render map values exposing `.name` (such as SAM `author: {name, url}`) with safe URL validation via `records/url.html`.
+2. **Marketplace CI drift guard**: In `script/starters/templates/pages.yml.erb`, emit a `modootoday-marketplace . --check` step when `mt["marketplace"]` is configured and `theme.version >= 1.15.0` (so `v1.14.0`-pinned starters stay drift-free until updated), failing pull requests fast when `_marketplace/` changes without regenerating canonical artifacts. Keep classic GitHub Pages compatibility (no `.nojekyll`, `include-hidden-files: true` preserved).
 3. **Reference adoption across starters**: Opt into `modootoday.webmcp`, `layout: sitemap`, `layout: schemamap`, and `layout: schema-feed` in reference starter configurations where helpful, and wire `modootoday-stubs --source-revs` verification into the docs site workflow.
 
 ## Consequences

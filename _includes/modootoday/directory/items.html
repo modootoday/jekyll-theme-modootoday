@@ -3,7 +3,12 @@ else the data of the modootoday.records set records: names; then mt_dir_rset is 
 {%- assign mt_items = include.page.items -%}{%- assign mt_dir_rset = nil -%}
 {%- if mt_items == nil and include.page.data -%}{%- assign _d = site.data[include.page.data] -%}{%- assign mt_items = _d.items | default: _d -%}{%- endif -%}
 {%- if mt_items == nil and include.page.records -%}{%- assign mt_dir_rset = site.modootoday.records[include.page.records] -%}
-{%- assign _dn = mt_dir_rset.data | default: include.page.records -%}{%- assign _d = site.data[_dn] -%}{%- assign mt_items = _d.items | default: _d -%}
-{%- assign mt_dir_rkey = mt_dir_rset.key | default: "slug" -%}{%- assign mt_dir_rurl = mt_dir_rset.dir | default: include.page.records | prepend: "/" | append: "/:key/" -%}
+{%- assign _dn = mt_dir_rset.data | default: include.page.records -%}{%- assign _d = site.data[_dn] -%}
+{%- if mt_dir_rset.list -%}{%- assign mt_items = _d[mt_dir_rset.list] -%}
+{%- elsif _d.items != nil -%}{%- assign mt_items = _d.items -%}
+{%- elsif _d[include.page.records] != nil -%}{%- assign mt_items = _d[include.page.records] -%}
+{%- else -%}{%- assign mt_items = _d -%}{%- endif -%}
+{%- assign _drk = "slug" -%}{%- if _dn == "agent_marketplace" -%}{%- assign _drk = "name" -%}{%- endif -%}
+{%- assign mt_dir_rkey = mt_dir_rset.key | default: _drk -%}{%- assign mt_dir_rurl = mt_dir_rset.dir | default: include.page.records | prepend: "/" | append: "/:key/" -%}
 {%- if mt_dir_rset.permalink -%}{%- assign mt_dir_rurl = mt_dir_rset.permalink -%}{%- endif -%}{%- endif -%}
 {%- assign mt_items = mt_items | default: "" -%}

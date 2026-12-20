@@ -7,7 +7,7 @@ module Modootoday
     class Records
       KEY = /\A[a-z0-9][a-z0-9._-]*\z/
       NAME = /\A[A-Za-z0-9_-]+\z/
-      FIELDS = %w[data key dir layout permalink title description facts labels body lang].freeze
+      FIELDS = %w[data list key dir layout permalink title description facts labels body lang].freeze
 
       def initialize(source, only: nil)
         @s = source
@@ -42,9 +42,12 @@ module Modootoday
 
       def settings(name, set)
         raise ConfigError, "modootoday.records.#{name}: must be a map of #{FIELDS.join(", ")}" unless name.match?(NAME) && set.is_a?(Hash) && (set.keys - FIELDS).empty?
-        s = { "data" => name, "key" => "slug", "dir" => name, "layout" => "detail", "title" => "title", "description" => "description" }.merge(set)
+        data_name = set["data"] || name
+        dkey, dtitle = data_name == "agent_marketplace" ? %w[name name] : %w[slug title]
+        s = { "data" => name, "key" => dkey, "dir" => name, "layout" => "detail", "title" => dtitle, "description" => "description" }.merge(set)
         s["permalink"] ||= "/#{s["dir"]}/:key/"
         raise ConfigError, "modootoday.records.#{name}.data: a file name in _data (letters, digits, - and _)" unless s["data"].to_s.match?(NAME)
+        raise ConfigError, "modootoday.records.#{name}.list: a field name (letters, digits, - and _)" unless s["list"].nil? || s["list"].to_s.match?(NAME)
         raise ConfigError, "modootoday.records.#{name}.dir: a folder in SRC, not under _ or ." unless s["dir"].to_s.split("/").all? { |d| d.match?(NAME) && !d.start_with?("_") }
         raise ConfigError, "modootoday.records.#{name}.permalink: a site path with :key, like /#{name}/:key/" unless s["permalink"].to_s.include?(":key")
         %w[layout lang].each { |k| raise ConfigError, "modootoday.records.#{name}.#{k}: letters, digits, - and _ only" unless s[k].nil? || s[k].to_s.match?(NAME) }
@@ -55,7 +58,12 @@ module Modootoday
         file = %w[json yml yaml].map { |ext| "_data/#{set["data"]}.#{ext}" }.find { |f| File.file?(@s.path(f)) }
         raise DataError, "modootoday.records.#{name}: _data/#{set["data"]}.json not found" unless file
         data = load(file)
-        data = data["items"] if data.is_a?(Hash) && data["items"].is_a?(Array)
+        if data.is_a?(Hash)
+          if set["list"] then data = data[set["list"]]
+          elsif data["items"].is_a?(Array) then data = data["items"]
+          elsif data[name].is_a?(Array) then data = data[name]
+          end
+        end
         raise DataError, "#{file}: must be a list of records (or a map with an items list)" unless data.is_a?(Array) && data.all?(Hash)
         data
       end
@@ -93,7 +101,13 @@ module Modootoday
         desc = rec[set["description"]]
         fm << "description: #{JSON.generate(desc.to_s)}" unless desc.nil? || desc.to_s.empty?
         fm << "lang: #{set["lang"]}" if set["lang"]
-        fm += ["permalink: #{url}", "record: #{name}/#{key}", "record_index: #{index}", "twin: false"]
+        fm += ["permalink: #{url}", "record: #{name}/#{key}", "record_index: #{index}"]
+        if set["data"] == "agent_marketplace"
+          lk = set["list"] || name
+          fm << "marketplace_plugin: #{key}" if lk == "plugins"
+          fm << "marketplace_skill: #{key}" if lk == "skills"
+        end
+        fm << "twin: false"
         "---\n#{fm.join("\n")}\n---\n"
       end
     end
