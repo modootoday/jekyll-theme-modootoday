@@ -11,7 +11,7 @@ toc: {label: Σε αυτή τη σελίδα}
 anchor: {label: "Σύνδεσμος στην ενότητα: [name]"}
 theme: {toggle: Σκούρο θέμα}
 sidebar: {label: "Τεκμηρίωση"}
-page_actions: {label: "Ενέργειες σελίδας", copy: "Αντιγραφή σελίδας", copy_ai: "Αντιγραφή για ΤΝ", view: "Προβολή ως Markdown", source: "Πηγή"}
+page_actions: {label: "Ενέργειες σελίδας", copy: "Αντιγραφή σελίδας", copy_ai: "Αντιγραφή για ΤΝ", view: "Προβολή ως Markdown", source: "Πηγή", offline_save: "Διαθεσιμότητα εκτός σύνδεσης", offline_saved: "Αποθηκεύτηκε εκτός σύνδεσης", offline_remove: "Αφαίρεση αντιγράφου", offline_removed: "Το αντίγραφο αφαιρέθηκε"}
 breadcrumb: {label: Διαδρομή πλοήγησης}
 nav: {label: Κύριο μενού, back_to_top: Επιστροφή στην κορυφή, menu: Μενού}
 pagination: {label: Σελίδες, prev: Προηγούμενη, next: Επόμενη}

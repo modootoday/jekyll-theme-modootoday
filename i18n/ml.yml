@@ -11,7 +11,7 @@ toc: {label: ഈ പേജിൽ}
 anchor: {label: "വിഭാഗത്തിലേക്കുള്ള ലിങ്ക്: [name]"}
 theme: {toggle: ഡാർക്ക് മോഡ്}
 sidebar: {label: "ഡോക്യുമെന്റേഷൻ"}
-page_actions: {label: "പേജ് പ്രവർത്തനങ്ങൾ", copy: "പേജ് പകർത്തുക", copy_ai: "AI-ക്കായി പകർത്തുക", view: "Markdown ആയി കാണുക", source: "ഉറവിടം"}
+page_actions: {label: "പേജ് പ്രവർത്തനങ്ങൾ", copy: "പേജ് പകർത്തുക", copy_ai: "AI-ക്കായി പകർത്തുക", view: "Markdown ആയി കാണുക", source: "ഉറവിടം", offline_save: "ഓഫ്‌ലൈനായി ലഭ്യമാക്കുക", offline_saved: "ഓഫ്‌ലൈൻ വായനയ്ക്കായി സംരക്ഷിച്ചു", offline_remove: "ഓഫ്‌ലൈൻ പകർപ്പ് നീക്കുക", offline_removed: "ഓഫ്‌ലൈൻ പകർപ്പ് നീക്കി"}
 breadcrumb: {label: നാവിഗേഷൻ പാത}
 nav: {label: പ്രധാന മെനു, back_to_top: മുകളിലേക്ക്, menu: മെനു}
 pagination: {label: പേജുകൾ, prev: മുമ്പത്തേത്, next: അടുത്തത്}

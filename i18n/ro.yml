@@ -11,7 +11,7 @@ toc: {label: Pe această pagină}
 anchor: {label: "Link către secțiune: [name]"}
 theme: {toggle: Mod întunecat}
 sidebar: {label: "Documentație"}
-page_actions: {label: "Acțiuni pentru pagină", copy: "Copiază pagina", copy_ai: "Copiază pentru AI", view: "Vezi ca Markdown", source: "Sursă"}
+page_actions: {label: "Acțiuni pentru pagină", copy: "Copiază pagina", copy_ai: "Copiază pentru AI", view: "Vezi ca Markdown", source: "Sursă", offline_save: "Disponibil offline", offline_saved: "Salvată pentru citire offline", offline_remove: "Elimină copia offline", offline_removed: "Copia offline a fost eliminată"}
 breadcrumb: {label: Traseu de navigare}
 nav: {label: Meniu principal, back_to_top: Înapoi sus, menu: Meniu}
 pagination: {label: Pagini, prev: Anterioara, next: Următoarea}

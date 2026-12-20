@@ -11,7 +11,7 @@ toc: {label: Is safhe par}
 anchor: {label: "Hisse ka link: [name]"}
 theme: {toggle: Dark mode}
 sidebar: {label: "Dastavezat"}
-page_actions: {label: "Safhe ke iqdamat", copy: "Safha copy karein", copy_ai: "AI ke liye copy karein", view: "Markdown mein dekhein", source: "Maakhaz"}
+page_actions: {label: "Safhe ke iqdamat", copy: "Safha copy karein", copy_ai: "AI ke liye copy karein", view: "Markdown mein dekhein", source: "Maakhaz", offline_save: "Offline dastiyab karein", offline_saved: "Offline parhne ke liye mehfooz ho gaya", offline_remove: "Offline copy hatayein", offline_removed: "Offline copy hata di gayi"}
 breadcrumb: {label: Raasta}
 nav: {label: Main menu, back_to_top: Upar jaayein, menu: Menu}
 pagination: {label: Safhaat, prev: Pichla, next: Agla}

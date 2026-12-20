@@ -12,7 +12,7 @@ toc: {label: On this page}
 anchor: {label: "Link to section: [name]"}
 theme: {toggle: Dark mode}
 sidebar: {label: "Docs"}
-page_actions: {label: "Page actions", copy: "Copy page", copy_ai: "Copy for AI", view: "View as Markdown", source: "Source"}
+page_actions: {label: "Page actions", copy: "Copy page", copy_ai: "Copy for AI", view: "View as Markdown", source: "Source", offline_save: "Make available offline", offline_saved: "Saved for offline reading", offline_remove: "Remove offline copy", offline_removed: "Removed offline copy"}
 breadcrumb: {label: Breadcrumb}
 nav: {label: Main, back_to_top: Back to top, menu: Menu}
 pagination: {label: Pages, prev: Previous, next: Next}

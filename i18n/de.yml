@@ -11,7 +11,7 @@ toc: {label: Auf dieser Seite}
 anchor: {label: "Link zum Abschnitt: [name]"}
 theme: {toggle: Dunkelmodus}
 sidebar: {label: "Dokumentation"}
-page_actions: {label: "Seitenaktionen", copy: "Seite kopieren", copy_ai: "Für KI kopieren", view: "Als Markdown anzeigen", source: "Quelle"}
+page_actions: {label: "Seitenaktionen", copy: "Seite kopieren", copy_ai: "Für KI kopieren", view: "Als Markdown anzeigen", source: "Quelle", offline_save: "Offline verfügbar machen", offline_saved: "Für offline gespeichert", offline_remove: "Offline-Kopie entfernen", offline_removed: "Offline-Kopie entfernt"}
 breadcrumb: {label: Brotkrümelnavigation}
 nav: {label: Hauptmenü, back_to_top: Nach oben, menu: Menü}
 pagination: {label: Seiten, prev: Zurück, next: Weiter}

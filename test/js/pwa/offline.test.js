@@ -1,5 +1,5 @@
-// jsdom tests for assets/js/modootoday/pwa/offline.js: the offline page lists the pages this scope's worker keeps, with
-// titles inserted as text. Run: npm test
+// jsdom tests for assets/js/modootoday/pwa/offline.js: the offline page lists kept pages with titles as text,
+// and the page-actions button (data-mt-offline-act) toggles saving/removing the current page. Run: npm test
 const test = require("node:test");
 const assert = require("node:assert");
 const { JSDOM } = require("jsdom");
@@ -7,13 +7,27 @@ const { load } = require("../support/module.js");
 
 const BODY = '<section data-mt-offline hidden><h2>Pages</h2><ul></ul></section>';
 const LINK = '<link rel="manifest" href="/docs/manifest.webmanifest" data-mt-sw="/docs/sw.js" data-mt-scope="/docs/">';
+const ACT = '<details class="mt-menu mt-page-actions" hidden data-mt-offline-menu><summary>Page actions</summary><ul>' +
+  '<li hidden><button type="button" data-mt-offline-act aria-pressed="false" data-mt-offline-save="Make available offline" ' +
+  'data-mt-offline-saved="Saved for offline reading" data-mt-offline-remove="Remove offline copy" ' +
+  'data-mt-offline-removed="Removed offline copy"><span>Make available offline</span></button></li></ul></details>';
 
 // caches: cache name => {url: html}.
 function fakeCaches(caches) {
-  const open = async (name) => ({
-    keys: async () => Object.keys(caches[name]).map((url) => ({ url })),
-    match: async (req) => new Response(caches[name][req.url]),
-  });
+  const open = async (name) => {
+    caches[name] ||= {};
+    return {
+      keys: async () => Object.keys(caches[name]).map((url) => ({ url })),
+      match: async (req) => {
+        const k = typeof req === "string" ? req : req.url;
+        return k in caches[name] ? new Response(caches[name][k]) : undefined;
+      },
+      put: async (req, res) => {
+        caches[name][typeof req === "string" ? req : req.url] = await res.text();
+      },
+      delete: async (req) => delete caches[name][typeof req === "string" ? req : req.url],
+    };
+  };
   return { keys: async () => Object.keys(caches), open };
 }
 
@@ -61,4 +75,56 @@ test("drops the site name the kept titles end with", async () => {
     },
   });
   assert.deepStrictEqual([...box.querySelectorAll("li a")].map((a) => a.textContent), ["Guide", "Docs", "안내", "Mid · Docs · Other"]);
+});
+
+test("offline save button stays hidden without service worker or caches", async () => {
+  const w = new JSDOM(`<!doctype html><html><head>${LINK}</head><body>${ACT}</body></html>`, { url: "https://x.test/docs/guide/" }).window;
+  w.caches = fakeCaches({ "mt:/docs/:pages:1": {} });
+  await (await load("pwa/offline.js")).init(w.document);
+  assert.strictEqual(w.document.querySelector("details").hidden, true);
+  assert.strictEqual(w.document.querySelector("li").hidden, true);
+});
+
+test("offline save button saves page + same-origin subresources and removes on second click", async () => {
+  const store = { "mt:/docs/:pages:1": {}, "mt:/docs/:assets:1": {}, "mt:/docs/:media": {} };
+  const w = new JSDOM(`<!doctype html><html><head>${LINK}</head><body>${ACT}</body></html>`, { url: "https://x.test/docs/guide/#sec" }).window;
+  w.caches = fakeCaches(store);
+  Object.defineProperty(w.navigator, "serviceWorker", { value: { ready: Promise.resolve({}) }, configurable: true });
+  Object.defineProperty(w, "performance", {
+    value: {
+      getEntriesByType: () => [
+        { name: "https://x.test/docs/assets/css/modootoday.css" },
+        { name: "https://x.test/docs/assets/logo.png" },
+        { name: "https://x.test/docs/guide/index.md" },
+        { name: "https://cdn.example/other.js" },
+      ],
+    },
+    configurable: true,
+  });
+  w.fetch = async (url) => new Response(`body:${url}`, { status: 200 });
+  await (await load("pwa/offline.js")).init(w.document);
+  const menu = w.document.querySelector("details");
+  const btn = w.document.querySelector("[data-mt-offline-act]");
+  const live = w.document.querySelector('[role="status"]');
+  assert.strictEqual(menu.hidden, false);
+  assert.strictEqual(btn.parentElement.hidden, false);
+  assert.strictEqual(btn.getAttribute("aria-pressed"), "false");
+
+  btn.click();
+  await new Promise((r) => setTimeout(r, 20));
+  assert.strictEqual(btn.getAttribute("aria-pressed"), "true");
+  assert.strictEqual(btn.textContent, "Remove offline copy");
+  assert.strictEqual(live.textContent, "Saved for offline reading");
+  assert.ok("https://x.test/docs/guide/" in store["mt:/docs/:pages:1"]);
+  assert.ok("https://x.test/docs/assets/css/modootoday.css" in store["mt:/docs/:assets:1"]);
+  assert.ok("https://x.test/docs/assets/logo.png" in store["mt:/docs/:media"]);
+  assert.ok(!("https://x.test/docs/guide/index.md" in store["mt:/docs/:pages:1"]));
+  assert.ok(!("https://cdn.example/other.js" in store["mt:/docs/:pages:1"]));
+
+  btn.click();
+  await new Promise((r) => setTimeout(r, 20));
+  assert.strictEqual(btn.getAttribute("aria-pressed"), "false");
+  assert.strictEqual(btn.textContent, "Make available offline");
+  assert.strictEqual(live.textContent, "Removed offline copy");
+  assert.ok(!("https://x.test/docs/guide/" in store["mt:/docs/:pages:1"]));
 });
