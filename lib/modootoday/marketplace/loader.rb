@@ -63,12 +63,13 @@ module Modootoday
       end
 
       def load_marketplace(input_dir, _params, errs)
-        mpath = File.join(input_dir, ".claude-plugin", "marketplace.json")
-        return (errs.add("frontmatter", "missing .claude-plugin/marketplace.json"); nil) unless File.file?(mpath)
-
-        m = parse_json_hash(File.read(mpath, encoding: "UTF-8"), ".claude-plugin/marketplace.json", errs)
+        mstate = SafePaths.check_file_no_symlink(input_dir, [".claude-plugin", "marketplace.json"], ".claude-plugin/marketplace.json", errs)
+        return nil if mstate == :symlink
+        return (errs.add("frontmatter", "missing .claude-plugin/marketplace.json"); nil) unless mstate == :ok
+        m = parse_json_hash(File.binread(File.join(input_dir, ".claude-plugin", "marketplace.json")), ".claude-plugin/marketplace.json", errs)
         return nil unless m
         Validator.check_marketplace_name(m["name"], errs)
+        errs.add("frontmatter", ".claude-plugin/marketplace.json: owner.name is required") unless m["owner"].is_a?(Hash) && m["owner"]["name"].is_a?(String) && !m["owner"]["name"].strip.empty?
         mp = { "name" => m["name"], "owner" => m["owner"] }
         mp["description"] = m.dig("metadata", "description") if m.dig("metadata", "description")
         plugins, external = [], []
@@ -98,8 +99,7 @@ module Modootoday
         Validator.check_entry_paths(entry, label, errs)
         rel_src = src.delete_prefix("./")
         if PathChecks.escape?(rel_src)
-          errs.add("path-escape", "#{label}: source #{src} escapes input root")
-          return nil
+          errs.add("path-escape", "#{label}: source #{src} escapes input root"); return nil
         end
         state = PathChecks.check_dir_no_symlink(input_dir, rel_src.split("/"), label, errs)
         return nil if state == :symlink
@@ -136,10 +136,12 @@ module Modootoday
       end
 
       def parse_json_hash(raw, label, errs)
-        data = JSON.parse(raw)
+        text = raw.dup.force_encoding("UTF-8")
+        return (errs.add("encoding", "#{label}: invalid UTF-8"); nil) unless text.valid_encoding?
+        data = JSON.parse(text)
         return data if data.is_a?(Hash)
         errs.add("frontmatter", "#{label}: expected a JSON object"); nil
-      rescue JSON::ParserError => e
+      rescue JSON::ParserError, Encoding::CompatibilityError, Encoding::InvalidByteSequenceError => e
         errs.add("frontmatter", "#{label}: invalid JSON (#{e.message.lines.first&.strip})"); nil
       end
     end

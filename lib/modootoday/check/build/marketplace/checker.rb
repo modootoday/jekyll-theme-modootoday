@@ -83,6 +83,8 @@ module Modootoday
 
         raw = File.read(file, encoding: "UTF-8")
         obj = JSON.parse(raw)
+        return (ctx.errs << "#{rel}: expected a JSON object"; nil) unless obj.is_a?(Hash)
+
         ctx.errs << "#{rel}: JSON is not in SAM canonical form (§7.1)" unless raw == Marketplace::Canonical.json(obj)
         obj
       rescue JSON::ParserError => e

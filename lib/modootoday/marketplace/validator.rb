@@ -43,7 +43,7 @@ module Modootoday
 
       def check_params(params, errs)
         base = params["base"].to_s
-        if base.empty? || !base.start_with?("/") || !base.end_with?("/") || base.include?("..") || base.include?("//") || base.include?("\\")
+        if base.empty? || base == "/" || !base.start_with?("/") || !base.end_with?("/") || base.include?("..") || base.include?("//") || base.include?("\\")
           errs.add("base-invalid", "base must start and end with / (#{base.inspect})")
         elsif base == "/.well-known/" || base.start_with?("/.well-known/") ||
               base == "/.claude-plugin/" || base.start_with?("/.claude-plugin/")

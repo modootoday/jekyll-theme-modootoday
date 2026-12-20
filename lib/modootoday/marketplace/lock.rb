@@ -13,17 +13,28 @@ module Modootoday
       attr_reader :releases
 
       def initialize(data = nil)
-        @releases = data ? Array(data["releases"]).map(&:dup) : []
+        if data
+          raise ArgumentError, "lock releases must be an array" if data.key?("releases") && !data["releases"].is_a?(Array)
+          rels = data["releases"] || []
+          raise ArgumentError, "lock release entries must be objects" unless rels.all? { |r| r.is_a?(Hash) }
+
+          @releases = rels.map(&:dup)
+        else
+          @releases = []
+        end
       end
 
       def self.load(path)
         return new unless path && File.file?(path)
 
-        data = JSON.parse(File.read(path, encoding: "UTF-8"))
+        raw = File.binread(path).force_encoding("UTF-8")
+        raise ArgumentError, "lock file is not valid UTF-8" unless raw.valid_encoding?
+
+        data = JSON.parse(raw)
         raise ArgumentError, "lock file must be a JSON object" unless data.is_a?(Hash)
 
         new(data)
-      rescue JSON::ParserError => e
+      rescue JSON::ParserError, Encoding::CompatibilityError, Encoding::InvalidByteSequenceError => e
         raise ArgumentError, "invalid lock JSON (#{e.message.lines.first&.strip})"
       end
 

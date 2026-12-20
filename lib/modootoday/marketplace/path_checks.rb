@@ -117,9 +117,10 @@ module Modootoday
               fence_char = nil
               fence_len = 0
             end
-          elsif (m = line.match(/\A[ ]{0,3}(`{3,}|~{3,})/))
-            fence_char = m[1][0]
-            fence_len = m[1].length
+          elsif (m = line.match(/\A[ ]{0,3}(?:(`{3,})[^`\n]*|(~{3,})[^\n]*)\r?\n?\z/))
+            tok = m[1] || m[2]
+            fence_char = tok[0]
+            fence_len = tok.length
           else
             out << line.gsub(/`[^`\n]*`/, "")
           end

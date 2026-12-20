@@ -41,6 +41,20 @@ module Modootoday
 
       # Walks each segment from root using lstat so intermediate or top-level symlinks never escape input_dir.
       def check_dir_no_symlink(root, rel_segments, label, errs)
+        cur = walk_no_symlink(root, rel_segments, label, errs)
+        return cur unless cur.is_a?(String)
+
+        File.directory?(cur) ? :ok : :not_dir
+      end
+
+      def check_file_no_symlink(root, rel_segments, label, errs)
+        cur = walk_no_symlink(root, rel_segments, label, errs)
+        return cur unless cur.is_a?(String)
+
+        File.file?(cur) ? :ok : :not_file
+      end
+
+      def walk_no_symlink(root, rel_segments, label, errs)
         cur = root
         rel_segments.each do |seg|
           next if seg.empty? || seg == "."
@@ -53,7 +67,7 @@ module Modootoday
             return :symlink
           end
         end
-        File.directory?(cur) ? :ok : :not_dir
+        cur
       end
     end
   end

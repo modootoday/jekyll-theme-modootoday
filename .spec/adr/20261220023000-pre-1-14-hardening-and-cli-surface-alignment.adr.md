@@ -3,7 +3,7 @@ id: adr:modootoday/20261220023000
 title: Pre-1.14.0 hardening, security bounds, and CLI/upgrade surface alignment
 status: active
 created: 2026-12-20T02:30:00Z
-updated: 2026-12-20T02:30:00Z
+updated: 2026-12-20T06:20:00Z
 rel:
   governs: [lib/modootoday/marketplace, lib/modootoday/check, assets/js/modootoday/chrome, _layouts, _includes/modootoday, docs]
   depends_on: [adr:modootoday/20261219133600, adr:modootoday/20261219135600, adr:modootoday/20261219144501, adr:modootoday/20261219144503]
@@ -46,3 +46,15 @@ The pre-release audit of `v1.13.0..HEAD` (`0992c2f0`) found release blockers, se
 ## Consequences
 
 All P0, P1, and P2 pre-release findings are resolved with deterministic regression tests while preserving byte-for-byte conformance with all 8 official Static Agent Marketplace `0.1.0-draft` cases, strict CSP, and classic GitHub Pages compatibility.
+
+## Second-pass hardening addendum
+
+The second-pass independent audit of `0fe4ead4` identified ten remaining edge cases (3 P1, 7 P2), resolved under this same ADR before tagging `v1.14.0`:
+
+- Verify `.claude-plugin` and `.claude-plugin/marketplace.json` with `lstat` (`SafePaths.check_file_no_symlink`) before parsing.
+- Enforce CommonMark backtick info-string rules in `PathChecks.strip_code` so inline triple-backtick spans cannot open an unclosed fence and mask trailing links.
+- Guard `search-keys.js` `agentInvoked` interception with `data-webmcp` and skip it when `search.js` or `webmcp.js` already owns the submit handler (preventing duplicate `respondWith` calls and unintended interception).
+- Validate UTF-8 encoding and JSON object/array shapes across `Lock`, `Loader`, `Emitter`, and `MarketplaceBuild#check_canonical` (requiring `owner.name` in `marketplace.json` and array-of-hash `releases` in `lock.json`).
+- Verify `cd_offset + cd_size <= eocd_at`, local compression method `0`, and local-vs-central uncompressed size equality in `Canonical.read_zip`.
+- Reject `base: "/"` in `Validator.check_params` and `MarketplaceKey.errors`, treat empty base segments as unsafe in `CLI.lock_in_published?`, restrict `--help` matching strictly (`-h`, `--help`, `--help=markdown`), and reject escaping `params["lock"]` in `CLI.run_case`.
+- Strip trailing `/` from `site.url` in `_includes/modootoday/seo/marketplace.html` and move the 1.13 default-output sub-bullet back under `- 1.13:` in `docs/guides/upgrade.md`.
