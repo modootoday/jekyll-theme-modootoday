@@ -6,6 +6,12 @@ The content rules have their own version header (`md-components v1`) in [RULES.m
 
 ## [Unreleased]
 
+## [1.15.0] - 2026-12-20
+
+Visual: docs `generated-pages`, `agents`, `upgrade`, `roadmap`, and `api` pages grow with 1.15 documentation; no visual changes to layouts or starter demos.
+
+1.15.0 connects Static Agent Marketplace authoring directly to `modootoday-stubs --records` and guards generated marketplace artifacts in starter CI. Record sets now accept `list:` to read arrays nested inside `_data/<file>` mappings, default `key:` and `title:` to `name` for `data: agent_marketplace`, emit `marketplace_plugin:` or `marketplace_skill:` front matter automatically, and render `{name, url}` fact maps safely while respecting sibling `*_url` overrides. Generated starter `pages.yml` workflows run `modootoday-marketplace . --check` when `modootoday.marketplace` is configured as a mapping on theme `1.15.0` and later, and the docs site now ships `_data/source_revs.yml` checked in CI and `pre-push`.
+
 ### Added
 
 - Support agent_marketplace SSOT and list key
@@ -787,7 +793,8 @@ Internal development milestones, never released. They are all part of 1.0.0.
 - Example: `sass.silence_deprecations: [import]` for Dart Sass; `llms.txt` per language generated instead of hand-written.
 - Raw `<name>.md` copies in `_site` on GitHub Pages: caused by content files without front matter (rendered by `jekyll-optional-front-matter` and also copied). Front matter is now required and checked.
 
-[Unreleased]: https://github.com/modootoday/jekyll-theme-modootoday/compare/v1.14.0...HEAD
+[Unreleased]: https://github.com/modootoday/jekyll-theme-modootoday/compare/v1.15.0...HEAD
+[1.15.0]: https://github.com/modootoday/jekyll-theme-modootoday/releases/tag/v1.15.0
 [1.14.0]: https://github.com/modootoday/jekyll-theme-modootoday/releases/tag/v1.14.0
 [1.13.0]: https://github.com/modootoday/jekyll-theme-modootoday/releases/tag/v1.13.0
 [1.12.0]: https://github.com/modootoday/jekyll-theme-modootoday/releases/tag/v1.12.0
