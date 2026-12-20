@@ -6,6 +6,12 @@ The content rules have their own version header (`md-components v1`) in [RULES.m
 
 ## [Unreleased]
 
+## [1.14.0] - 2026-12-20
+
+Visual: docs configuration page height increases from new 1.14 keys (`robots`, `translation_lag`, `webmcp`, `marketplace`) and `llms` shard notes; docs `upgrade`, `cli`, and `api` pages grow with 1.14 sections. No unintended layout changes.
+
+1.14.0 delivers the latest-standard SEO, AEO, GEO, search, and agent-discovery upgrades. Author and profile pages emit `ProfilePage` with `Person` `mainEntity` linked by article author `@id` nodes, non-body chrome carries `data-nosnippet` on valid elements, and opt-in `modootoday.robots` adds `image_preview` plus Bing `ai-grounding` and `ai-training` controls. Search v2 introduces per-language shards, Liquid-extracted `h2`/`h3` heading anchors, and opt-in WebMCP (`document.modelContext` only). Sites can now split `llms-full.txt` into `llms-<section>.txt` shards, link `/llms.txt` via `rel="describedby"`, emit Liquid-only `sitemap`, `schemamap`, and NLWeb `schema-feed` (`.jsonl`) outputs, declare `usage_ai_training:` and IETF `aipref` `content_usage:` policies in `layout: robots`, validate Schema.org v30 `Quantity` subclasses, and surface localized `source_rev` translation-lag notices (`modootoday-stubs --source-revs`). For plugin and skill publishing, `modootoday-marketplace` provides the Static Agent Marketplace `0.1.0-draft` reference generator, validator, lock checks, and `modootoday-check` conformance rules, hardened for symlink containment, path safety, ZIP integrity, and strict CSP compatibility.
+
 ### Added
 
 - Emit author ProfilePage mainEntity, data-nosnippet, and site robots image_preview (adr:modootoday/20261219133601, adr:modootoday/20261219133602)
@@ -776,7 +782,8 @@ Internal development milestones, never released. They are all part of 1.0.0.
 - Example: `sass.silence_deprecations: [import]` for Dart Sass; `llms.txt` per language generated instead of hand-written.
 - Raw `<name>.md` copies in `_site` on GitHub Pages: caused by content files without front matter (rendered by `jekyll-optional-front-matter` and also copied). Front matter is now required and checked.
 
-[Unreleased]: https://github.com/modootoday/jekyll-theme-modootoday/compare/v1.13.0...HEAD
+[Unreleased]: https://github.com/modootoday/jekyll-theme-modootoday/compare/v1.14.0...HEAD
+[1.14.0]: https://github.com/modootoday/jekyll-theme-modootoday/releases/tag/v1.14.0
 [1.13.0]: https://github.com/modootoday/jekyll-theme-modootoday/releases/tag/v1.13.0
 [1.12.0]: https://github.com/modootoday/jekyll-theme-modootoday/releases/tag/v1.12.0
 [1.11.0]: https://github.com/modootoday/jekyll-theme-modootoday/releases/tag/v1.11.0
