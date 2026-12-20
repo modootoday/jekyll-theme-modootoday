@@ -50,7 +50,10 @@ class ConsumerTest < Minitest::Test
         src = "#{d}/src"
         FileUtils.cp_r(ref_src, src)
         FileUtils.rm_rf(["#{src}/_site", "#{src}/.jekyll-cache"])
-        Dir.glob("#{src}/**/*.txt").each { |f| File.delete(f) }
+        Dir.glob("#{src}/**/*.txt").each do |f|
+          base = File.basename(f)
+          File.delete(f) if base.end_with?(".md.txt") || base == "llms.txt" || base == "llms-full.txt"
+        end
         # Added to the starter's own plugins: a second plugins: key would replace them (jekyll-sitemap writes sitemap.xml
         # and robots.txt), so the two builds would differ by those files rather than by the twins.
         cfg = File.read("#{src}/_config.yml")
