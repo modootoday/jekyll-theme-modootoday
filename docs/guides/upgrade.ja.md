@@ -2,7 +2,7 @@
 lang: ja
 permalink: /ja/guides/upgrade/
 translation_of: true
-source_rev: sha256:ab0626e68dda
+source_rev: sha256:2c8e72798cf8
 nav_order: 30
 title: 移行とアップグレード
 description: 別の Jekyll テーマからサイトを移す方法、既存のプロジェクトにテーマを導入する方法、バージョン間でアップグレードするときに変える点を順に説明します。
@@ -66,6 +66,7 @@ Markdown 版はスタブファイル、プラグイン、ソースモードの�
 | 1.11 | 1.12 | `~> 1.12` に固定する（`remote_theme` では `@v1.12.0`）。 |
 | 1.12 | 1.13 | `~> 1.13` に固定する（`remote_theme` では `@v1.13.0`）。`--mt-hero-title-size` でマーケティングページのタイトルの大きさを決めていたサイトは、代わりに自分のスタイルシートで `.mt-mk-head h1` を指定する。 |
 | 1.13 | 1.14 | `~> 1.14` に固定する（`remote_theme` では `@v1.14.0`）。 |
+| 1.14 | 1.15 | `~> 1.15` に固定する（`remote_theme` では `@v1.15.0`）。 |
 
 どのアップグレードでもページの修正は不要です。各バージョンで加わったもの:
 
@@ -86,6 +87,7 @@ Markdown 版はスタブファイル、プラグイン、ソースモードの�
   - 次の変更は、新しい設定なしで既存のサイトの出力を変えます。プリセットを使うと、ボタン列の最初のリンクだけでなく、すべての主な操作がプリセットに従います。マーケティングページのタイトルは h1 の大きさとプリセットの太さになります。`layout: wide` のページの本文は読みやすい幅で折り返します。料金のグリッドはおすすめプランのボタンだけを塗り、そのプランを枠で囲みます。すべてのレイアウトの列がヘッダーのロゴの位置から始まり、クロームのないページはフッターを出しません。`modootoday.feed` が `false` でなければ、`/feed.xml` のページがあるかぎり head がそのフィードにリンクします。`og:locale` は地域の形（`ko_KR`）になってページのほかの言語を `og:locale:alternate` で示し、翻訳した投稿は `hreflang` で互いにリンクし、`layout: error` のページは `noindex` になります。
 - 1.14: 任意の Search v2 言語別シャードと見出しアンカー、`modootoday.webmcp`（`document.modelContext` のみ）、`modootoday.robots`（`image_preview`、`bing_grounding`、`bing_training`）、`sections:` の `nosnippet: true`、`llms-<section>.txt` シャード、Liquid のみの `layout: sitemap`、`modootoday.translation_lag` と `modootoday-stubs --source-revs`、`layout: robots` の `usage_ai_training:`・`content_usage:`・`schemamap:`、`layout: schemamap` と `layout: schema-feed`（`.jsonl`）、Static Agent Marketplace `0.1.0-draft` 用の `modootoday-marketplace`（[AI エージェント](agents.ja.md#static-agent-marketplace)を参照）。
   - 次の変更は、新しい設定なしで既存のサイトの出力を変えます。`layout: author` と `layout: profile` が `Person` の `mainEntity` がある `ProfilePage` を出し、記事は著者の `@id` ノードを参照します。本文以外のクロームの許可タグに `data-nosnippet` が付き、`/llms.txt` が存在するときページが `rel="describedby"` でリンクします。`modootoday-check` は Schema.org v30 の `Quantity` サブクラスの規則を検査します。
+- 1.15: `modootoday.records.<set>` にマップ形式のデータファイル用の `list:` が加わり、`data: agent_marketplace` では `key:` と `title:` の既定値が `name` になって `marketplace_plugin:` と `marketplace_skill:` の front matter が自動で出力されます（[生成ページ](../recipes/generated-pages.ja.md)を参照）。レコードの情報一覧は `{name, url}` マップを安全な URL 検証付きで表示します。`modootoday.marketplace` を設定したスターターのワークフローは CI で `modootoday-marketplace . --check` を実行します。
 
 `##` 見出しより少ない `sections:` 項目を許していた 1.0 以前の草案を使っていたなら、残りの見出しごとに `notes` のような名前だけを足してください。今は数が一致する必要があり、`modootoday-check` がページと両方の数を報告します。
 

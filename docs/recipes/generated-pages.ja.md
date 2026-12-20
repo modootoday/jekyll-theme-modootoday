@@ -2,7 +2,7 @@
 lang: ja
 permalink: /ja/recipes/generated-pages/
 translation_of: true
-source_rev: sha256:cc06e5baa749
+source_rev: sha256:75ca7d809709
 nav_order: 27
 title: 生成ページ
 description: JSON や YAML のデータファイルにあるレコードごとに、クラシックな GitHub Pages でページを 1 つずつ作り、全体を絞り込めるリストにまとめ、ファイルをバイト単位でそのまま公開します。
@@ -35,18 +35,30 @@ modootoday:
 | 設定 | 既定値 | 意味 |
 |---|---|---|
 | `data` | セット名 | 拡張子を除いた `_data` 内のファイル名 |
-| `key` | `slug` | レコードを指すフィールド。ファイル名と URL になる |
+| `list` | `items` またはセット名 | データファイルがマップのときに読む配列フィールド（例: `_data/agent_marketplace.json` の `plugins`、`skills`） |
+| `key` | `slug`（`agent_marketplace` は `name`） | レコードを指すフィールド。ファイル名と URL になる |
 | `dir` | セット名 | ページを置くフォルダー |
 | `permalink` | `/<dir>/:key/` | ページの URL。`:key` はレコードのキーに置き換わる |
 | `layout` | `detail` | `detail`、`reference`、または `project` や `job` などの詳細レイアウト |
-| `title` | `title` | ページのタイトルにコピーするフィールド |
+| `title` | `title`（`agent_marketplace` は `name`） | ページのタイトルにコピーするフィールド |
 | `description` | `description` | ページの説明にコピーするフィールド |
 | `facts` | なし | タイトルの下に情報の一覧として表示するフィールド。リストの値はタグとして表示 |
 | `labels` | フィールド名 | 情報のラベル。例: `{version: バージョン}` |
 | `body` | なし | ページ本文に変換する Markdown フィールド |
 | `lang` | なし | フォルダーで言語が決まらないときのページの言語 |
 
-レコードは自分のリンクを持てます。同じ名前に `_url` を付けたフィールドがレコードにあると（`publisher` の隣の `publisher_url` など）、その情報はリンクになります。本文のあとの行動喚起はレコードの `cta: {label, url}` で、なければ `source:` の URL を「Source」というラベルで使います。ページ自身の `cta:` があればそちらが優先です。これらの URL はサイト内のパス（`/` 1つで始まる）か、`http://` または `https://` で始まり、空白、引用符、山括弧を含まない必要があります。データはどこからでも来るので、それ以外の値は使いません。
+レコードには独自のリンクを設定できます。同じ名前に `_url` を付けたフィールドがレコードにあると（`publisher` の隣の `publisher_url` など）、その情報はリンクになります。`name` を含むマップ値（例: `author: {name, url}`）は `name` を表示し、安全な `url` であればリンクにします。本文のあとの行動喚起はレコードの `cta: {label, url}` で、なければ `source:` の URL を「Source」というラベルで使います。ページ自身の `cta:` があればそちらが優先です。これらの URL はサイト内のパス（`/` 1つで始まる）か、`http://` または `https://` で始まり、空白、引用符、山括弧を含まない必要があります。データはどこからでも来るので、それ以外の値は使いません。
+
+Static Agent Marketplace のサイトでは、`_data/plugins.json` や `_data/skills.json` を重複管理せず、生成された `_data/agent_marketplace.json` をそのまま `records:` に指定できます。
+
+```yaml
+modootoday:
+  records:
+    plugins: {data: agent_marketplace, facts: [category, author, version, license, tags]}
+    skills: {data: agent_marketplace, facts: [plugin, version, license]}
+```
+
+生成されたスタブには `marketplace_plugin: <name>` または `marketplace_skill: <name>` が自動で入り、順序付きの `<link>` タグと `SoftwareApplication` JSON-LD がカタログと一致します。
 
 ## ページを書く
 

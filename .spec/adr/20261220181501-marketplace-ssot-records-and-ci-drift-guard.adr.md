@@ -1,9 +1,9 @@
 ---
 id: adr:modootoday/20261220181501
 title: Single-source marketplace record generation and CI drift guard
-status: draft
+status: active
 created: 2026-12-20T18:15:01Z
-updated: 2026-12-20T19:45:00Z
+updated: 2026-12-20T20:05:00Z
 rel:
   depends_on: [adr:modootoday/20261219133600, adr:modootoday/20261219135600]
   governs: [lib/modootoday/stubs, script/starters/templates, docs, example/starters.yml]

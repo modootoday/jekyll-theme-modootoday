@@ -2,7 +2,7 @@
 lang: ko
 permalink: /ko/recipes/generated-pages/
 translation_of: true
-source_rev: sha256:cc06e5baa749
+source_rev: sha256:75ca7d809709
 nav_order: 27
 title: 생성 페이지
 description: JSON이나 YAML 데이터 파일의 레코드마다 클래식 GitHub Pages에서 페이지를 하나씩 주고, 전체를 거를 수 있는 목록을 만들고, 파일을 바이트 그대로 게시합니다.
@@ -35,18 +35,30 @@ modootoday:
 | 설정 | 기본값 | 의미 |
 |---|---|---|
 | `data` | 세트 이름 | 확장자를 뺀 `_data` 안의 파일 이름 |
-| `key` | `slug` | 레코드를 가리키는 필드. 파일 이름과 URL이 됨 |
+| `list` | `items` 또는 세트 이름 | 데이터 파일이 맵일 때 읽을 목록 필드(예: `_data/agent_marketplace.json`의 `plugins`, `skills`) |
+| `key` | `slug`(`agent_marketplace`는 `name`) | 레코드를 가리키는 필드. 파일 이름과 URL이 됨 |
 | `dir` | 세트 이름 | 페이지를 둘 폴더 |
 | `permalink` | `/<dir>/:key/` | 페이지 URL. `:key`는 레코드 키로 바뀜 |
 | `layout` | `detail` | `detail`, `reference`, 또는 `project`, `job` 같은 상세 레이아웃 |
-| `title` | `title` | 페이지 제목으로 복사할 필드 |
+| `title` | `title`(`agent_marketplace`는 `name`) | 페이지 제목으로 복사할 필드 |
 | `description` | `description` | 페이지 설명으로 복사할 필드 |
 | `facts` | 없음 | 제목 아래 정보 목록으로 보여 줄 필드. 목록 값은 태그로 보임 |
 | `labels` | 필드 이름 | 정보 항목의 이름표. 예: `{version: 버전}` |
 | `body` | 없음 | 페이지 본문으로 변환할 Markdown 필드 |
 | `lang` | 없음 | 폴더가 언어를 정하지 않을 때 쓸 페이지 언어 |
 
-레코드는 자기 링크를 가질 수 있습니다. 레코드에 같은 이름에 `_url`을 붙인 필드가 있으면(예: `publisher` 옆의 `publisher_url`) 그 정보 항목은 링크가 됩니다. 본문 뒤의 행동 유도는 레코드의 `cta: {label, url}`이고, 없으면 `source:` URL을 "Source"라는 이름으로 씁니다. 페이지에 `cta:`가 있으면 그것이 먼저입니다. 이 URL은 사이트 경로(`/` 하나로 시작)이거나 `http://`, `https://`로 시작해야 하고 공백, 따옴표, 꺾쇠괄호가 없어야 하며, 데이터는 어디서든 올 수 있으므로 다른 값은 쓰지 않습니다.
+레코드는 자기 링크를 가질 수 있습니다. 레코드에 같은 이름에 `_url`을 붙인 필드가 있으면(예: `publisher` 옆의 `publisher_url`) 그 정보 항목은 링크가 됩니다. `name`이 있는 맵 항목(예: `author: {name, url}`)은 `name`을 보여 주고 안전한 `url`이면 링크를 겁니다. 본문 뒤의 행동 유도는 레코드의 `cta: {label, url}`이고, 없으면 `source:` URL을 "Source"라는 이름으로 씁니다. 페이지에 `cta:`가 있으면 그것이 먼저입니다. 이 URL은 사이트 경로(`/` 하나로 시작)이거나 `http://`, `https://`로 시작해야 하고 공백, 따옴표, 꺾쇠괄호가 없어야 하며, 데이터는 어디서든 올 수 있으므로 다른 값은 쓰지 않습니다.
+
+Static Agent Marketplace 사이트는 `_data/plugins.json`·`_data/skills.json`을 따로 두지 않고 생성된 `_data/agent_marketplace.json`을 `records:`에 바로 연결할 수 있습니다.
+
+```yaml
+modootoday:
+  records:
+    plugins: {data: agent_marketplace, facts: [category, author, version, license, tags]}
+    skills: {data: agent_marketplace, facts: [plugin, version, license]}
+```
+
+생성된 스텁에는 `marketplace_plugin: <name>`이나 `marketplace_skill: <name>`이 자동으로 들어가 순서가 고정된 `<link>` 태그와 `SoftwareApplication` JSON-LD가 카탈로그와 일치합니다.
 
 ## 페이지 쓰기
 
