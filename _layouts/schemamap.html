@@ -1,0 +1,35 @@
+{%- comment -%}Opt-in Liquid-only NLWeb schemamap.xml (SCHEMA_SPEC.md v0.1, adr:modootoday/20261219144503).
+  Use from a stub schemamap.xml with front matter `layout: schemamap`. Lists `page.feeds` (paths or {url, lastmod} maps)
+  or auto-discovers every page with `layout: schema-feed`. Emits <sf:contentType>structuredData/schema.org</sf:contentType>
+  and <lastmod> only from substantive dates (never site.time).{%- endcomment -%}
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:sf="http://schema.org/schemas/schemafeed/">
+{%- if site.url and site.url != "" -%}
+  {%- if page.feeds -%}
+    {%- for _fd in page.feeds -%}
+      {%- assign _fu = _fd.url | default: _fd -%}
+      {%- assign _fm = _fd.lastmod -%}
+      {%- if _fu contains "://" -%}{%- assign _floc = _fu -%}{%- else -%}{%- assign _floc = _fu | absolute_url -%}{%- endif %}
+  <url>
+    <loc>{{ _floc | xml_escape }}</loc>
+    {%- if _fm %}
+    <lastmod>{{ _fm | date_to_xmlschema }}</lastmod>
+    {%- endif %}
+    <sf:contentType>structuredData/schema.org</sf:contentType>
+  </url>
+    {%- endfor -%}
+  {%- else -%}
+    {%- assign _fpages = site.pages | where: "layout", "schema-feed" | sort: "url" -%}
+    {%- for _fp in _fpages -%}
+      {%- assign _fm = _fp.last_modified_at | default: _fp.updated | default: _fp.date %}
+  <url>
+    <loc>{{ _fp.url | absolute_url | xml_escape }}</loc>
+    {%- if _fm %}
+    <lastmod>{{ _fm | date_to_xmlschema }}</lastmod>
+    {%- endif %}
+    <sf:contentType>structuredData/schema.org</sf:contentType>
+  </url>
+    {%- endfor -%}
+  {%- endif -%}
+{%- endif %}
+</urlset>

@@ -6,7 +6,7 @@ summary: "With url: set in _config.yml, every page gets one schema.org JSON-LD g
 sources:
   - {title: "schema.org vocabulary", url: "https://schema.org/docs/full.html"}
   - {title: "Google Search Central: General structured data guidelines", url: "https://developers.google.com/search/docs/appearance/structured-data/sd-policies"}
-last_modified_at: 2026-12-19T14:46:42+00:00
+last_modified_at: 2026-12-20T00:07:27+00:00
 ---
 # Structured data
 
@@ -107,3 +107,9 @@ term_set: /glossary/
 A single object under a property, such as `offers`, `organizer` or `acceptedAnswer`, is checked with the rules of its `@type` like a top-level node. What it breaks (a missing required property, an unknown type or property, a relative URL, a date that is not ISO 8601) is reported as a warning ending in "(a warning in a nested object, an error in the next major version)"; the next major version makes it an error. A nested object without `@type` is not asked for one, and a question with an empty answer stays an error. For example, an event's `offers` with a `url` but no `price` and `priceCurrency` is a warning. On the `event` layout, `tickets: {url, price, currency}` writes both and shows the price on the page (see the [event example](../layouts/detail/index.md#event)); elsewhere give the offer in front matter, `schema: {offers: {type: Offer, price: 0, priceCurrency: KRW, url: ...}}`, and show the price on the page too, so the markup states nothing the reader cannot see.
 
 Add `--rich-results` to also hear what Google Search asks before it shows a rich result, as warnings: a job posting's `jobLocation` with `addressCountry` (or remote work with `applicantLocationRequirements`), an event's location as a postal address or an online URL, a name, position and link on every breadcrumb item, a software application's price and rating or review, a product's review, rating or offer, and a profile page's named main entity. It also notes markup for rich results Google has retired: FAQ (limited to government and health sites since 2023, gone in 2026), HowTo, the sitelinks search box, and the June 2025 phase-outs (Course info, ClaimReview, estimated salary, learning video, special announcement, Book Actions; not the vehicle listing, whose Car with offers still makes a product snippet). That markup is still valid and stays as semantics; only the rich result is gone. Article, Organization, Person and podcast episode nodes have no extra Google requirements (adr:modootoday/20261217004557).
+
+## Schema.org v30 and NLWeb Schema Feeds
+
+Schema.org v30.0/v30.1 moved `Quantity` from `Intangible` to `DataType`, dropping inherited `Thing` properties on `Distance`, `Duration`, `Energy` and `Mass`. `modootoday-check` flags `name`, `description`, `url` or `identifier` on those types (`adr:modootoday/20261219144503`).
+
+For static NLWeb bulk discovery (no server required), add a `schemamap.xml` stub (`layout: schemamap`), one or more `.jsonl` stubs (`layout: schema-feed`, optional `collection:`, `section:`, `feed_lang:`), and `schemamap: /schemamap.xml` in `robots.txt`. `modootoday-check` validates `schemamap*.xml` namespaces, `sf:contentType`, and every JSON-LD line (`@context`, `@type`, `@id`, `url`, absolute `https://` URLs). Dynamic NLWeb query endpoints (`/ask`, `/mcp`) require an external Worker or server sidecar outside GitHub Pages.

@@ -1,0 +1,49 @@
+{%- comment -%}Opt-in Liquid-only NLWeb Schema Feed JSONL (SCHEMA_SPEC.md v0.1, adr:modootoday/20261219144503).
+  Use from a stub such as feeds/pages.jsonl with front matter `layout: schema-feed` and optional `collection:`, `section:`,
+  `feed_lang:`. Emits one compact single-line Schema.org JSON-LD object per line; skips noindex, robots noindex/none,
+  status/error, utility, and non-HTML pages. Needs site.url for absolute https URLs.{%- endcomment -%}
+{%- if site.url and site.url != "" -%}
+{%- assign _sf_skip = "|error|redirect|twin|llms|llms-full|feed|podcast-feed|robots|indexnow|sitemap|schemamap|schema-feed|pwa-manifest|pwa-sw|pages/offline|" -%}
+{%- assign _sf_def = site.lang | default: "en" -%}
+{%- assign _sf_all = site.pages -%}
+{%- for _c in site.collections -%}{%- if _c.output -%}{%- assign _sf_all = _sf_all | concat: _c.docs -%}{%- endif -%}{%- endfor -%}
+{%- assign _sf_sec = nil -%}
+{%- if page.section -%}
+  {%- if page.section.first -%}{%- assign _sf_sec = page.section -%}{%- else -%}{%- assign _sf_sec = "" | split: "" | push: page.section -%}{%- endif -%}
+{%- endif -%}
+{%- for _p in _sf_all -%}
+  {%- assign _u = _p.url | append: "" -%}
+  {%- if _u == "" -%}{%- continue -%}{%- endif -%}
+  {%- assign _u_last = _u | slice: -1, 1 -%}{%- assign _u_ext = _u | slice: -5, 5 -%}
+  {%- unless _u_last == "/" or _u_ext == ".html" -%}{%- continue -%}{%- endunless -%}
+  {%- if _p.noindex == true or _p.mt_status_page == true or _p.mt_noindex == true or _p.schema == false or _p.jsonld == false -%}{%- continue -%}{%- endif -%}
+  {%- if _p.robots -%}{%- if _p.robots.noindex == true or _p.robots.index == false or _p.robots.none == true -%}{%- continue -%}{%- endif -%}{%- endif -%}
+  {%- assign _lk = "|" | append: _p.layout | append: "|" -%}
+  {%- if _p.layout and _sf_skip contains _lk -%}{%- continue -%}{%- endif -%}
+  {%- if page.collection -%}{%- if _p.collection != page.collection -%}{%- continue -%}{%- endif -%}{%- endif -%}
+  {%- assign _pl = _p.lang | default: _sf_def -%}{%- if _pl == "all" -%}{%- assign _pl = _sf_def -%}{%- endif -%}
+  {%- if page.feed_lang -%}{%- if _pl != page.feed_lang -%}{%- continue -%}{%- endif -%}{%- endif -%}
+  {%- if _sf_sec -%}
+    {%- assign _sok = false -%}
+    {%- for _sp in _sf_sec -%}
+      {%- assign _pu = _u | slice: 0, _sp.size -%}
+      {%- if _pu == _sp -%}{%- assign _sok = true -%}{%- break -%}{%- endif -%}
+    {%- endfor -%}
+    {%- unless _sok -%}{%- continue -%}{%- endunless -%}
+  {%- endif -%}
+  {%- assign _abs = _u | absolute_url -%}
+  {%- assign _st = _p.schema.type -%}
+  {%- assign _is_art = false -%}
+  {%- unless _st -%}
+    {%- if _p.layout == "news-article" or _p.kind == "news" -%}{%- assign _st = "NewsArticle" -%}{%- assign _is_art = true -%}
+    {%- elsif _p.layout == "post" -%}{%- assign _st = "BlogPosting" -%}{%- assign _is_art = true -%}
+    {%- elsif _p.layout == "doc" -%}{%- assign _st = "TechArticle" -%}{%- assign _is_art = true -%}
+    {%- else -%}{%- assign _st = "WebPage" -%}{%- endif -%}
+  {%- endunless -%}
+  {%- assign _name = _p.title | default: site.title | strip_html | normalize_whitespace -%}
+  {%- assign _desc = _p.description | default: _p.summary | strip_html | normalize_whitespace | truncate: 300 -%}
+  {%- assign _pub = _p.date -%}{%- assign _mod = _p.last_modified_at | default: _p.updated | default: _p.date -%}
+  {%- assign _id = _abs | append: "#webpage" -%}{%- if _is_art or _p.schema.type -%}{%- assign _id = _abs | append: "#main" -%}{%- endif -%}
+{"@context":"https://schema.org","@type":{{ _st | jsonify }},"@id":{{ _id | jsonify }},"url":{{ _abs | jsonify }},"name":{{ _name | jsonify }}{% if _is_art %},"headline":{{ _name | jsonify }}{% endif %}{% if _desc and _desc != "" %},"description":{{ _desc | jsonify }}{% endif %},"inLanguage":{{ _pl | jsonify }}{% if _pub %},"datePublished":{{ _pub | date_to_xmlschema | jsonify }}{% endif %}{% if _mod %},"dateModified":{{ _mod | date_to_xmlschema | jsonify }}{% endif %}}
+{% endfor -%}
+{%- endif -%}

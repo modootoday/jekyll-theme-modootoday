@@ -131,6 +131,7 @@ Starters per layout. "+" lists further starters that also show it.
 | redirect | docs |
 | robots | docs (its `robots.txt` stub lands with the WP6 starter update) |
 | sitemap | docs (opt-in Liquid-only `sitemap.xml` alternative to `jekyll-sitemap`; documented in the Configuration guide) |
+| schemamap, schema-feed | docs (opt-in Liquid-only NLWeb Schema Feeds; documented in the Structured data guide) |
 | indexnow | docs (a key file works only at a host root, so no starter under a `baseurl` ships one; the Configuration guide shows the stub) |
 | blog, post | blog + saas, company |
 | archive | blog + conference, newsroom |

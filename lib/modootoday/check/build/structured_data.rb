@@ -4,6 +4,7 @@ require "json"
 require_relative "../../schema/rules"
 require_relative "structured_data/nested"
 require_relative "structured_data/google"
+require_relative "structured_data/schema_feeds"
 
 module Modootoday
   module Check
@@ -23,6 +24,7 @@ module Modootoday
 
       def call(ctx)
         Dir.glob("#{ctx.site}/**/*.html").sort.each { |f| page(ctx, f, File.read(f)) }
+        SchemaFeeds.call(ctx)
       end
 
       def page(ctx, f, html)
@@ -65,6 +67,7 @@ module Modootoday
         end
         types.each { |t| ctx.errs << "#{f}: JSON-LD @type #{t} is not in the schema.org vocabulary" unless Schema.type?(t) }
         types.each { |t| required(ctx, f, n, t, path) }
+        SchemaFeeds.check_quantity(ctx, f, n, n, types, path)
         answer(ctx, f, n, path) if types.include?("Question")
         n.each do |k, v|
           next if %w[@context @type @graph].include?(k)

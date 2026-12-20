@@ -1,9 +1,9 @@
 ---
 id: adr:modootoday/20261219144503
 title: Opt-in NLWeb Schema Feeds and Schema.org v30 alignment
-status: draft
+status: active
 created: 2026-12-19T14:45:00Z
-updated: 2026-12-19T14:45:00Z
+updated: 2026-12-20T00:05:00Z
 rel:
   governs: [_layouts, _includes/modootoday/jsonld, lib/modootoday/check, docs/guides]
   depends_on: [adr:modootoday/20261217005009, adr:modootoday/20261219133600, adr:modootoday/20261219133601]
