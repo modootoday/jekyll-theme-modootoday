@@ -65,7 +65,9 @@ class StubsRecordsTest < StubsCase
     { "" => /declare the record sets/, "modootoday: {records: {t: {data: ../x}}}\n" => /\.data: a file name/,
       "modootoday: {records: {t: {dir: _x}}}\n" => /\.dir: a folder/, "modootoday: {records: {t: {permalink: /t/}}}\n" => /:key/,
       "modootoday: {records: {t: {colour: red}}}\n" => /must be a map of data, list, key/,
-      "modootoday: {records: {t: {list: ../x}}}\n" => /\.list: a field name/ }.each do |yaml, msg|
+      "modootoday: {records: {t: {list: ../x}}}\n" => /\.list: a field name/,
+      "modootoday: {records: {t: {list: 123}}}\n" => /\.list: a field name/,
+      "modootoday: {records: {t: {list: true}}}\n" => /\.list: a field name/ }.each do |yaml, msg|
       config yaml
       _, e, code = stubs("--records")
       assert_equal 2, code, yaml
@@ -87,6 +89,10 @@ class StubsRecordsTest < StubsCase
     file "_data/catalog.json", %({"entries": [{"slug": "saw", "name": "Saw"}]}\n)
     stubs("--records", "--write")
     assert_equal "---\nlayout: detail\ntitle: \"Saw\"\npermalink: /tools/saw/\nrecord: tools/saw\nrecord_index: 0\ntwin: false\n---\n", read("tools/saw.md")
+    file "_data/catalog.json", %([{"slug": "saw", "name": "Saw"}]\n)
+    _, e, code = stubs("--records")
+    assert_equal 3, code
+    assert_match(/requires a map data file/, e)
   end
 
   def test_agent_marketplace_ssot_defaults_and_discovery_front_matter
@@ -95,15 +101,17 @@ class StubsRecordsTest < StubsCase
         records:
           plugins: {data: agent_marketplace, facts: [category, author, version]}
           skills: {data: agent_marketplace, facts: [plugin, version]}
+          custom: {data: agent_marketplace, list: plugins, key: slug, title: name}
     YAML
     file "_data/agent_marketplace.json", <<~JSON
       {
-        "plugins": [{"name": "lantern", "description": "Highlights results.", "version": "2.1.0", "category": "reading", "author": {"name": "Example Works"}}],
+        "plugins": [{"name": "lantern", "slug": "l1", "description": "Highlights results.", "version": "2.1.0", "category": "reading", "author": {"name": "Example Works"}}],
         "skills": [{"name": "tidy-links", "description": "Finds broken links.", "version": "1.2.0", "plugin": "relay"}]
       }
     JSON
     stubs("--records", "--write")
     assert_equal "---\nlayout: detail\ntitle: \"lantern\"\ndescription: \"Highlights results.\"\npermalink: /plugins/lantern/\nrecord: plugins/lantern\nrecord_index: 0\nmarketplace_plugin: lantern\ntwin: false\n---\n", read("plugins/lantern.md")
     assert_equal "---\nlayout: detail\ntitle: \"tidy-links\"\ndescription: \"Finds broken links.\"\npermalink: /skills/tidy-links/\nrecord: skills/tidy-links\nrecord_index: 0\nmarketplace_skill: tidy-links\ntwin: false\n---\n", read("skills/tidy-links.md")
+    assert_includes read("custom/l1.md"), "marketplace_plugin: lantern\n"
   end
 end
