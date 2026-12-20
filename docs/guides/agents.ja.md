@@ -11,7 +11,7 @@ sections:
   - aliases
   - llms
   - marketplace
-last_modified_at: 2026-12-20T01:50:45+00:00
+last_modified_at: 2026-12-20T20:07:53+00:00
 ---
 # AI エージェント
 

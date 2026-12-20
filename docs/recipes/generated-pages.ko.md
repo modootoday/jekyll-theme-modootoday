@@ -6,7 +6,7 @@ source_rev: sha256:75ca7d809709
 nav_order: 27
 title: 생성 페이지
 description: JSON이나 YAML 데이터 파일의 레코드마다 클래식 GitHub Pages에서 페이지를 하나씩 주고, 전체를 거를 수 있는 목록을 만들고, 파일을 바이트 그대로 게시합니다.
-last_modified_at: 2026-12-17T12:23:43+00:00
+last_modified_at: 2026-12-20T20:07:53+00:00
 ---
 # 생성 페이지
 

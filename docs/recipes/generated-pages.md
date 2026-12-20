@@ -2,7 +2,7 @@
 nav_order: 27
 title: Generated pages
 description: Give every record of a JSON or YAML data file its own page on classic GitHub Pages, with a filterable list of them all, and publish files byte for byte.
-last_modified_at: 2026-12-17T02:02:58+00:00
+last_modified_at: 2026-12-20T20:07:53+00:00
 ---
 # Generated pages
 
