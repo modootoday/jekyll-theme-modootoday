@@ -107,8 +107,8 @@ module Modootoday
         eocd_at = bin.rindex("PK\x05\x06".b)
         raise ArgumentError, "no end of central directory record" unless eocd_at && eocd_at + 22 <= bin.bytesize
 
-        _, _, _, _, count, _, cd_offset, = bin.byteslice(eocd_at, 22).unpack("VvvvvVVv")
-        raise ArgumentError, "invalid central directory offset" unless cd_offset <= eocd_at
+        _, _, _, _, count, cd_size, cd_offset, = bin.byteslice(eocd_at, 22).unpack("VvvvvVVv")
+        raise ArgumentError, "invalid central directory bounds" unless cd_offset <= eocd_at && cd_offset + cd_size <= eocd_at
 
         pos = cd_offset
         Array.new(count) do
@@ -117,7 +117,7 @@ module Modootoday
           fields = bin.byteslice(pos, 46).unpack("VvvvvvvVVVvvvvvVV")
           raise ArgumentError, "bad central directory signature" unless fields[0] == 0x02014B50
 
-          method, nlen, elen, clen = fields[4], fields[10], fields[11], fields[12]
+          method, usize, nlen, elen, clen = fields[4], fields[9], fields[10], fields[11], fields[12]
           ext, loff = fields[15], fields[16]
           raise ArgumentError, "truncated central directory entry" unless pos + 46 + nlen + elen + clen <= bin.bytesize
 
@@ -127,6 +127,8 @@ module Modootoday
 
           local = bin.byteslice(loff, 30).unpack("VvvvvvVVVvv")
           raise ArgumentError, "#{name}: bad local header signature" unless local[0] == 0x04034B50
+          raise ArgumentError, "#{name}: local compression method #{local[3]}, expected 0 (stored)" unless local[3] == 0
+          raise ArgumentError, "#{name}: local/CD size mismatch" unless local[8] == usize
 
           start = loff + 30 + local[9] + local[10]
           raise ArgumentError, "#{name}: truncated file payload" unless start + local[8] <= bin.bytesize

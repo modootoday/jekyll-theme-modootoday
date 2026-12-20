@@ -58,3 +58,29 @@ test("search.js falls back from failing language shard to root search.json and h
   const blank = await w.document.querySelector(".mt-search").mtSearchAgent("   ");
   assert.strictEqual(blank.content[0].text, "[]");
 });
+
+test("search-keys + search.js fire respondWith exactly once for declarative-only webmcp and ignore agentInvoked when disabled", async () => {
+  const mk = async (attrs) => {
+    const html = `<!doctype html><html lang="en"><body><search class="mt-search" data-index="/search.json"${attrs} hidden>` +
+      `<input type="search"><ul class="mt-search-results"></ul></search>` +
+      `<form class="mt-search-form"><input type="search" value="guide"></form></body></html>`;
+    const w = new JSDOM(html, { url: "https://x.test/" }).window;
+    w.fetch = async () => ({ ok: true, status: 200, json: async () => DOCS });
+    await run("chrome/search-keys.js", w);
+    const form = w.document.querySelector(".mt-search-form");
+    form.dispatchEvent(new w.FocusEvent("focusin", { bubbles: true }));
+    await new Promise((r) => setTimeout(r, 30));
+    let calls = 0;
+    const ev = new w.Event("submit", { cancelable: true });
+    ev.agentInvoked = true;
+    ev.respondWith = () => { calls++; };
+    form.dispatchEvent(ev);
+    return { calls, prevented: ev.defaultPrevented };
+  };
+  const on = await mk(" data-webmcp");
+  assert.strictEqual(on.prevented, true);
+  assert.strictEqual(on.calls, 1);
+  const off = await mk("");
+  assert.strictEqual(off.prevented, false);
+  assert.strictEqual(off.calls, 0);
+});

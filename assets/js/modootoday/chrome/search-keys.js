@@ -19,14 +19,15 @@ export function init(root) {
   if (form) {
     form.addEventListener("focusin", start, { once: true });
     form.addEventListener("submit", (e) => {
-      if (e.agentInvoked && typeof e.respondWith === "function") {
-        if (!doc.mtWebmcpRegistered) {
+      if (e.agentInvoked && box.hasAttribute("data-webmcp") && typeof e.respondWith === "function") {
+        if (!box.mtSearchAgent && !doc.mtWebmcpRegistered) {
           e.preventDefault();
           const q = form.querySelector('input[type="search"]')?.value || "";
           e.respondWith(start().then(() => (box.mtSearchAgent ? box.mtSearchAgent(q) : { content: [{ type: "text", text: "[]" }] })));
         }
         return;
       }
+      if (e.agentInvoked) { return; }
       e.preventDefault();
       start();
     });

@@ -21,7 +21,7 @@ module Modootoday
           errs << ".source must be skills or marketplace (got #{map['source'].inspect})" unless SOURCES.include?(map["source"])
           if map.key?("base")
             b = map["base"].to_s
-            if !b.start_with?("/") || !b.end_with?("/") || b.include?("..") || b.include?("//") || b.include?("\\")
+            if b == "/" || !b.start_with?("/") || !b.end_with?("/") || b.include?("..") || b.include?("//") || b.include?("\\")
               errs << ".base must start and end with / (got #{map['base'].inspect})"
             elsif b == "/.well-known/" || b.start_with?("/.well-known/") ||
                   b == "/.claude-plugin/" || b.start_with?("/.claude-plugin/")

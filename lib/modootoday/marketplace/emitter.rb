@@ -67,7 +67,7 @@ module Modootoday
           }
         end
         entries.sort_by! { |e| [e["identifier"], e["version"].to_s] }
-        { "entries" => entries, "host" => { "displayName" => mp["owner"]["name"] }, "specVersion" => "1.0" }
+        { "entries" => entries, "host" => { "displayName" => mp.dig("owner", "name").to_s }, "specVersion" => "1.0" }
       end
 
       def agent_skills_index(cat)

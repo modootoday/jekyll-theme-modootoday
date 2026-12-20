@@ -182,5 +182,73 @@ class SamHardeningTest < Minitest::Test
       assert_equal 2, st.exitstatus
       assert_includes out, "missing"
     end
+    _, st = Open3.capture2e(RbConfig.ruby, "#{ROOT}/exe/modootoday-marketplace", "--help-bogus")
+    assert_equal 2, st.exitstatus
+    Dir.mktmpdir do |dir|
+      FileUtils.mkdir_p(File.join(dir, "input"))
+      File.write(File.join(dir, "case.json"), JSON.generate({ "parameters" => { "source" => "skills", "siteUrl" => "https://e.com", "base" => "/.agent-marketplace/", "lock" => "../../outside.lock" } }))
+      out, st = Open3.capture2e(RbConfig.ruby, "#{ROOT}/exe/modootoday-marketplace", "--case=#{dir}", "--out=#{dir}/out")
+      assert_equal 2, st.exitstatus
+      assert_includes out, "unsafe lock path"
+    end
+  end
+
+  def test_second_pass_symlinks_fences_utf8_types_zip_and_base_root
+    # Symlinked marketplace.json rejected.
+    Dir.mktmpdir do |dir|
+      outside = File.join(dir, "outside.json")
+      File.write(outside, JSON.generate({ "name" => "ok-mp", "owner" => { "name" => "Ex" }, "plugins" => [] }))
+      input = File.join(dir, "input")
+      FileUtils.mkdir_p(File.join(input, ".claude-plugin"))
+      File.symlink(outside, File.join(input, ".claude-plugin/marketplace.json"))
+      res = Modootoday::Marketplace.generate(input, base_params("source" => "marketplace"))
+      refute res[:ok]
+      assert_includes res[:findings].rules, "symlink"
+    end
+    # Inline triple-backtick span must not mask following links.
+    bad_md = "```inline```\n[evil](../../secret.md)\n"
+    assert_includes Modootoday::Marketplace::PathChecks.extract_links(Modootoday::Marketplace::PathChecks.strip_code(bad_md)), "../../secret.md"
+    # Invalid UTF-8 in lock and marketplace.json, missing owner, and non-array releases.
+    Dir.mktmpdir do |dir|
+      make_skill(dir, "ok")
+      lp = File.join(dir, "bad.lock.json")
+      File.binwrite(lp, "\xFF\xFE".b)
+      res = Modootoday::Marketplace.generate(dir, base_params, lock_path: lp)
+      refute res[:ok]
+      assert_includes res[:findings].rules, "lock-invalid"
+      assert_raises(ArgumentError) { Modootoday::Marketplace::Lock.new({ "releases" => 123 }) }
+    end
+    Dir.mktmpdir do |dir|
+      FileUtils.mkdir_p(File.join(dir, ".claude-plugin"))
+      File.binwrite(File.join(dir, ".claude-plugin/marketplace.json"), "\xFF\xFE".b)
+      res = Modootoday::Marketplace.generate(dir, base_params("source" => "marketplace"))
+      refute res[:ok]
+      assert_includes res[:findings].rules, "encoding"
+      File.write(File.join(dir, ".claude-plugin/marketplace.json"), JSON.generate({ "name" => "ok-mp", "plugins" => [] }))
+      res2 = Modootoday::Marketplace.generate(dir, base_params("source" => "marketplace"))
+      refute res2[:ok]
+      assert_includes res2[:findings].rules, "frontmatter"
+    end
+    # Array JSON in built catalog.json reported cleanly (no TypeError).
+    Dir.mktmpdir do |dir|
+      src = File.join(dir, "src")
+      site = File.join(dir, "site")
+      FileUtils.mkdir_p([src, File.join(site, ".agent-marketplace"), File.join(site, ".well-known"), File.join(site, ".claude-plugin")])
+      File.write(File.join(site, ".agent-marketplace/catalog.json"), "[]\n")
+      File.write(File.join(site, ".well-known/ai-catalog.json"), "[]\n")
+      File.write(File.join(site, ".claude-plugin/marketplace.json"), "[]\n")
+      File.write(File.join(site, ".agent-marketplace/SHA256SUMS"), "")
+      ctx = Struct.new(:src, :site, :mtc, :site_cfg, :errs, :warns).new(src, site, { "marketplace" => { "source" => "skills" } }, { "include" => %w[.well-known .claude-plugin .agent-marketplace] }, [], [])
+      Modootoday::Check::MarketplaceBuild.call(ctx)
+      assert ctx.errs.any? { |e| e.include?("expected a JSON object") }, ctx.errs.inspect
+    end
+    # Tampered local compression method (deflate=8 while CD stays 0) rejected.
+    z = Modootoday::Marketplace::Canonical.zip([["a.txt", "hi", 0o644]]).b
+    z.setbyte(8, 8)
+    assert_raises(ArgumentError) { Modootoday::Marketplace::Canonical.read_zip(z) }
+    # base: "/" rejected everywhere.
+    refute Modootoday::Marketplace.generate(Dir.tmpdir, base_params("base" => "/"))[:ok]
+    refute_empty Modootoday::Check::Config::MarketplaceKey.errors({ "source" => "skills", "base" => "/" })
+    assert Modootoday::Marketplace::CLI.lock_in_published?(File.join(Dir.tmpdir, "site/agent-marketplace.lock.json"), File.join(Dir.tmpdir, "site"), "/")
   end
 end

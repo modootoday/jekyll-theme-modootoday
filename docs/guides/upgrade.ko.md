@@ -2,11 +2,11 @@
 lang: ko
 permalink: /ko/guides/upgrade/
 translation_of: true
-source_rev: sha256:a970c78e1650
+source_rev: sha256:ab0626e68dda
 nav_order: 30
 title: 마이그레이션과 업그레이드
 description: 다른 Jekyll 테마에서 사이트를 옮기는 방법, 기존 프로젝트에 테마를 도입하는 방법, 버전 사이에서 업그레이드할 때 바꿀 점을 단계별로 설명합니다.
-last_modified_at: 2026-12-20T02:40:28+00:00
+last_modified_at: 2026-12-20T06:23:00+00:00
 ---
 # 마이그레이션과 업그레이드
 

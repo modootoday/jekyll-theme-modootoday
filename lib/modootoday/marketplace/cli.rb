@@ -30,7 +30,7 @@ module Modootoday
       module_function
 
       def run(argv)
-        help_arg = argv.find { |a| a == "-h" || a.start_with?("--help") }
+        help_arg = argv.find { |a| %w[-h --help --help=markdown].include?(a) }
         return help(help_arg) if help_arg
         return (puts Modootoday.version_line("modootoday-marketplace"); 0) if argv.include?("--version")
 
@@ -80,10 +80,12 @@ module Modootoday
 
         params = JSON.parse(File.read(cpath, encoding: "UTF-8"))["parameters"]
         input_dir = File.join(case_dir, "input")
-        lock_path = params["lock"] ? File.join(input_dir, params["lock"]) : nil
+        if params["lock"]
+          return abort_usage("unsafe lock path #{params['lock']}") if SafePaths.escape?(params["lock"])
+          lock_path = File.join(input_dir, params["lock"])
+        end
         res = Marketplace.generate(input_dir, params, lock_path: lock_path, include_generator: false, write_fragments: fragments)
         return (Emitter.write_tree(out_dir, res[:files]); 0) if res[:ok]
-
         res[:findings].errors.each { |e| warn "#{e['rule']}: #{e['message']}" }
         puts JSON.generate({ "result" => "reject", "rules" => res[:findings].rules })
         1
@@ -94,22 +96,16 @@ module Modootoday
         src = File.expand_path(pos.first)
         cfg_path = File.join(src, "_config.yml")
         return abort_usage("missing #{cfg_path}") unless File.file?(cfg_path)
-
         cfg = YAML.safe_load(File.read(cfg_path, encoding: "UTF-8"), permitted_classes: [Date, Time], aliases: true) || {}
         mp = cfg.is_a?(Hash) && cfg["modootoday"].is_a?(Hash) ? cfg["modootoday"]["marketplace"] : nil
         return abort_usage("set modootoday.marketplace in _config.yml") unless mp.is_a?(Hash)
-
         warn "warning: non-empty baseurl #{cfg['baseurl']} does not conform to host-root SAM entry points" unless cfg["baseurl"].to_s.chomp("/").empty?
         out_dir = File.expand_path(opts["--out"] || src)
         lock_path = File.expand_path(opts["--lock"] || mp["lock"] || "agent-marketplace.lock.json", src)
         params = build_params(cfg, mp)
         return abort_usage("--lock must stay outside published SAM directories") if lock_in_published?(lock_path, out_dir, params["base"])
-
         res = Marketplace.generate(File.expand_path(opts["--input"] || mp["input"] || ".", src), params, lock_path: lock_path, include_generator: true)
-        unless res[:ok]
-          res[:findings].errors.each { |e| warn "#{e['rule']}: #{e['message']}" }
-          return 1
-        end
+        return (res[:findings].errors.each { |e| warn "#{e['rule']}: #{e['message']}" }; 1) unless res[:ok]
         res[:findings].warnings.each { |w| warn "warning: #{w}" }
         report_or_write(res, out_dir, lock_path, opts)
       rescue Psych::Exception => e
@@ -117,8 +113,9 @@ module Modootoday
       end
 
       def lock_in_published?(lock_path, out_dir, base)
-        pub = [".well-known", ".claude-plugin", base.to_s.delete_prefix("/").split("/").first].compact.uniq
-        pub.any? { |dir| root = File.expand_path(dir, out_dir); lock_path == root || lock_path.start_with?("#{root}/") }
+        seg = base.to_s.delete_prefix("/").split("/").first
+        return true if seg.nil? || seg.empty?
+        [".well-known", ".claude-plugin", seg].uniq.any? { |dir| root = File.expand_path(dir, out_dir); lock_path == root || lock_path.start_with?("#{root}/") }
       end
 
       def build_params(cfg, mp)
