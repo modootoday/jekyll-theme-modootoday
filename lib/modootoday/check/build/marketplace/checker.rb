@@ -14,7 +14,7 @@ module Modootoday
       module_function
 
       def call(ctx)
-        mp = ctx.mtc["marketplace"]
+        mp = ctx.mtc.is_a?(Hash) ? ctx.mtc["marketplace"] : nil
         wk_cat = ctx.site && File.join(ctx.site, ".well-known/ai-catalog.json")
         src_cat = File.join(ctx.src, ".well-known/ai-catalog.json")
         return unless mp.is_a?(Hash) || (wk_cat && File.file?(wk_cat)) || File.file?(src_cat)

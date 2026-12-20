@@ -10,7 +10,6 @@ module Modootoday
       WIN_DEVICES = /\A(?:CON|PRN|AUX|NUL|COM[1-9]|LPT[1-9])(?:\..*)?\z/i
       MAX_FILE_BYTES = 25 * 1024 * 1024
       MAX_ARCHIVE_BYTES = 100 * 1024 * 1024
-      LINK_RE = /\]\(\s*(?:<([^>\n]+)>|([^)\s]+))/
 
       module_function
 
@@ -76,8 +75,7 @@ module Modootoday
           text = strip_code(bytes.dup.force_encoding("UTF-8"))
           base_dir = rel.include?("/") ? File.dirname(rel) : "."
           scope = rel.match?(%r{\Askills/[^/]+/}) ? rel.split("/", 3)[0, 2].join("/") : nil
-          text.scan(LINK_RE).each do |angle, plain|
-            target = (angle || plain).to_s.strip
+          extract_links(text).each do |target|
             next if skip_target?(target)
 
             clean = target.split(/[?#]/, 2).first.to_s
@@ -91,6 +89,25 @@ module Modootoday
             end
           end
         end
+      end
+
+      def extract_links(text)
+        links = []
+        pos = 0
+        while (idx = text.index("](", pos))
+          i = idx + 2
+          i += 1 while i < text.length && " \t\r\n".include?(text[i])
+          if text[i] == "<"
+            close = text.index(/[>\n]/, i + 1)
+            links << text[(i + 1)...close].strip if close && text[close] == ">"
+            pos = close ? close + 1 : text.length
+          else
+            stop = text.index(/[)\s]/, i) || text.length
+            links << text[i...stop].strip if stop > i
+            pos = stop
+          end
+        end
+        links
       end
 
       def strip_code(text)

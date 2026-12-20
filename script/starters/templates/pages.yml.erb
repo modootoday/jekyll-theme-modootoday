@@ -101,8 +101,10 @@ jobs:
 <% end -%>
       - uses: actions/upload-pages-artifact@v5
         if: github.event_name != 'pull_request'
+<% if mt["marketplace"] -%>
         with:
           include-hidden-files: true
+<% end -%>
 
   deploy:
     if: github.event_name != 'pull_request'
