@@ -11,7 +11,7 @@ export function init(root) {
   const form = root.querySelector(".mt-search-form");
   let search;
   const start = () => {
-    search ||= import("./search.js").then((m) => m.init(root));
+    search ||= import("./search.js").then((m) => m.init(root)).catch(() => { search = null; });
     return search;
   };
   box.hidden = false;

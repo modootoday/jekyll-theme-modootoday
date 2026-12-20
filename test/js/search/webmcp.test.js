@@ -1,0 +1,60 @@
+// jsdom tests for WebMCP error handling, blank queries, declarative-only agentInvoked, and shard fallback. Run: npm test
+const test = require("node:test");
+const assert = require("node:assert");
+const { JSDOM } = require("jsdom");
+const { run } = require("../support/module.js");
+
+const DOCS = [{ title: "Guide", url: "/guide/", lang: "en", text: "Static search guide." }];
+
+test("webmcp registerTool failure resets state and execute handles null/blank queries", async () => {
+  let calls = 0;
+  let captured;
+  const w = new JSDOM("<!doctype html><html><body></body></html>", { url: "https://x.test/" }).window;
+  const mc = {
+    registerTool(tool) {
+      calls++;
+      if (calls === 1) throw new Error("denied");
+      captured = tool;
+    },
+  };
+  const { register } = await import("../../../assets/js/modootoday/chrome/webmcp.js");
+  const runQ = async (q) => ({ content: [{ type: "text", text: q }] });
+  assert.strictEqual(register({ doc: { modelContext: mc }, runQ }), false);
+  const doc = { modelContext: mc };
+  assert.strictEqual(register({ doc, runQ }), true);
+  assert.strictEqual(doc.mtWebmcpRegistered, true);
+  assert.deepStrictEqual(await captured.execute(null), { content: [{ type: "text", text: "[]" }] });
+  assert.deepStrictEqual(await captured.execute({ query: "   " }), { content: [{ type: "text", text: "[]" }] });
+  assert.deepStrictEqual(await captured.execute({ query: "guide" }), { content: [{ type: "text", text: "guide" }] });
+});
+
+test("search.js falls back from failing language shard to root search.json and handles declarative-only agentInvoked", async () => {
+  const html = '<!doctype html><html lang="ko"><body><search class="mt-search" data-index="/ko/search.json" data-webmcp hidden>' +
+    '<input type="search"><ul class="mt-search-results"></ul></search>' +
+    '<form class="mt-search-form"><input id="q" type="search" value="guide"></form></body></html>';
+  const w = new JSDOM(html, { url: "https://x.test/ko/" }).window;
+  const seen = [];
+  w.fetch = async (url) => {
+    seen.push(url);
+    if (url === "/ko/search.json") return { ok: false, status: 404, json: async () => [] };
+    return { ok: true, status: 200, json: async () => DOCS };
+  };
+  await run("chrome/search.js", w);
+  await new Promise((r) => setTimeout(r, 20));
+  assert.deepStrictEqual(seen, ["/ko/search.json", "/search.json"]);
+
+  // Declarative-only agentInvoked without doc.modelContext.registerTool.
+  const form = w.document.querySelector(".mt-search-form");
+  const ev = new w.Event("submit", { cancelable: true });
+  let promised;
+  ev.agentInvoked = true;
+  ev.respondWith = (p) => { promised = p; };
+  form.dispatchEvent(ev);
+  const res = await promised;
+  assert.strictEqual(ev.defaultPrevented, true);
+  assert.strictEqual(JSON.parse(res.content[0].text)[0].title, "Guide");
+
+  // Blank agent query returns [].
+  const blank = await w.document.querySelector(".mt-search").mtSearchAgent("   ");
+  assert.strictEqual(blank.content[0].text, "[]");
+});

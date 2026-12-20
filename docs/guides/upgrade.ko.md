@@ -2,11 +2,11 @@
 lang: ko
 permalink: /ko/guides/upgrade/
 translation_of: true
-source_rev: sha256:d0eb9d8ac5bb
+source_rev: sha256:a970c78e1650
 nav_order: 30
 title: 마이그레이션과 업그레이드
 description: 다른 Jekyll 테마에서 사이트를 옮기는 방법, 기존 프로젝트에 테마를 도입하는 방법, 버전 사이에서 업그레이드할 때 바꿀 점을 단계별로 설명합니다.
-last_modified_at: 2026-12-19T01:18:21+00:00
+last_modified_at: 2026-12-20T02:40:28+00:00
 ---
 # 마이그레이션과 업그레이드
 
@@ -65,6 +65,7 @@ Markdown 버전은 스텁 파일, 플러그인, 소스 모드 중 하나로 만�
 | 1.10 | 1.11 | `~> 1.11`로 고정합니다(`remote_theme`은 `@v1.11.0`). |
 | 1.11 | 1.12 | `~> 1.12`로 고정합니다(`remote_theme`은 `@v1.12.0`). |
 | 1.12 | 1.13 | `~> 1.13`으로 고정합니다(`remote_theme`은 `@v1.13.0`). `--mt-hero-title-size`로 마케팅 페이지 제목 크기를 정하던 사이트는 대신 자체 스타일시트에서 `.mt-mk-head h1`을 지정합니다. |
+| 1.13 | 1.14 | `~> 1.14`로 고정합니다(`remote_theme`은 `@v1.14.0`). |
 
 어느 업그레이드도 페이지를 고칠 필요가 없습니다. 버전마다 더해진 것:
 
@@ -83,6 +84,8 @@ Markdown 버전은 스텁 파일, 플러그인, 소스 모드 중 하나로 만�
 - 1.12: `modootoday.color.accent`를 설정하면 차트 계열 색이 그 색을 따르고, `accent_foreground` 때문에 계열 1의 대비가 3:1보다 낮으면 `modootoday-check`가 경고합니다. 프리셋을 쓰면 studio, editorial, product, stage가 홈 페이지와 최소 셸의 첫 동작도 꾸밉니다.
 - 1.13: `radius-pill`과 `radius-mark` 토큰이 알약 모양 요소, 칩, 태그, 배지, 브랜드 마크의 모서리를 정합니다. `layout: podcast-feed`가 팟캐스트 RSS 피드를 씁니다([팟캐스트 피드](../layouts/detail/index.ko.md#팟캐스트-피드) 참고). JSON-LD가 페이지 내용을 더 많이 담습니다([구조화 데이터](structured-data.ko.md) 참고).
   - 다음은 새 설정 없이도 기존 사이트의 출력을 바꿉니다. 프리셋을 쓰면 버튼 줄의 첫 링크만이 아니라 모든 주요 동작이 프리셋을 따릅니다. 마케팅 페이지 제목은 h1 크기와 프리셋의 굵기를 씁니다. `layout: wide` 페이지의 본문은 읽기 폭에서 줄바꿈됩니다. 가격 그리드는 추천 요금제의 버튼만 채우고 그 요금제에 테두리를 두릅니다. 모든 레이아웃의 열이 헤더 로고에서 시작하고, 크롬이 없는 페이지는 푸터를 뺍니다. `modootoday.feed`가 `false`가 아니면 `/feed.xml` 페이지가 있을 때마다 head가 그 피드를 링크합니다. `og:locale`은 지역 형식(`ko_KR`)을 쓰고 페이지의 다른 언어를 `og:locale:alternate`로 적으며, 번역한 글은 `hreflang`으로 서로 링크하고, `layout: error` 페이지는 `noindex`입니다.
+- 1.14: 선택 사항인 Search v2 언어별 샤드와 제목 앵커, `modootoday.webmcp`(`document.modelContext` 전용), `modootoday.robots`(`image_preview`, `bing_grounding`, `bing_training`), `sections:`의 `nosnippet: true`, `llms-<section>.txt` 샤드, Liquid 전용 `layout: sitemap`, `modootoday.translation_lag`와 `modootoday-stubs --source-revs`, `layout: robots`의 `usage_ai_training:`·`content_usage:`·`schemamap:`, `layout: schemamap`과 `layout: schema-feed`(`.jsonl`), Static Agent Marketplace `0.1.0-draft`용 `modootoday-marketplace`([AI 에이전트](agents.ko.md#static-agent-marketplace) 참고).
+  - 다음은 새 설정 없이도 기존 사이트의 출력을 바꿉니다. `layout: author`와 `layout: profile`이 `Person` `mainEntity`가 포함된 `ProfilePage`를 내보내고 기사는 저자 `@id` 노드를 연결합니다. 비본문 크롬의 허용 태그에 `data-nosnippet`이 붙고, `/llms.txt`가 있을 때 페이지가 `rel="describedby"`로 연결합니다. `modootoday-check`는 Schema.org v30 `Quantity` 하위 타입 규칙을 검사합니다.
 
 `sections:` 항목이 `##` 제목보다 적어도 되던 1.0 이전 초안을 쓰고 있었다면, 남은 제목마다 `notes` 같은 이름만 추가하세요. 이제 개수가 같아야 하고, `modootoday-check`가 페이지와 두 개수를 알려 줍니다.
 

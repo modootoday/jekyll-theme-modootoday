@@ -135,7 +135,7 @@
 - [Catalog]({{ _sam_ep.catalog }}): versions, files, digests and install prompts
 - [Checksums]({{ _sam_ep.sha256sums }}): SHA-256 of every archive
 {%- for _samp in _sam.plugins %}
-- [{{ _samp.name }} {{ _samp.version }}]({{ _samp.entryUrl }}): {{ _samp.description }}
+- [{{ _samp.name }} {{ _samp.version }}]({{ _samp.entryUrl }}): {{ _samp.description | strip_newlines | normalize_whitespace }}
 {%- endfor -%}
 {%- endif %}
 {%- if _llms_dir == "" and _llms_lang == _llms_def -%}

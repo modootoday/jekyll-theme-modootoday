@@ -13,6 +13,8 @@ module Modootoday
 
       def parse_skill_md(bytes, label, errs)
         text = bytes.dup.force_encoding("UTF-8")
+        return (errs.add("encoding", "#{label}: SKILL.md is not valid UTF-8"); nil) unless text.valid_encoding?
+
         Validator.check_skill_lines(text, label, errs)
         m = text.match(/\A---\r?\n(.*?)\r?\n---(?:\r?\n|\z)/m)
         return (errs.add("frontmatter", "#{label}: SKILL.md missing YAML front matter"); nil) unless m
@@ -50,9 +52,15 @@ module Modootoday
         return [] unless raw
 
         data = JSON.parse(raw[1].dup.force_encoding("UTF-8"))
-        (data["hooks"] || {}).keys.sort.flat_map do |event|
+        return [] unless data.is_a?(Hash) && data["hooks"].is_a?(Hash)
+
+        data["hooks"].keys.sort.flat_map do |event|
           Array(data["hooks"][event]).flat_map do |group|
-            Array(group["hooks"]).map do |h|
+            next [] unless group.is_a?(Hash)
+
+            Array(group["hooks"]).filter_map do |h|
+              next unless h.is_a?(Hash)
+
               item = { "event" => event, "type" => h["type"] }
               item["matcher"] = group["matcher"] if group["matcher"]
               %w[command url timeout].each { |k| item[k] = h[k] unless h[k].nil? }
@@ -60,19 +68,24 @@ module Modootoday
             end
           end
         end
+      rescue JSON::ParserError, Encoding::UndefinedConversionError
+        []
       end
 
       def extract_mcp(files)
         raw = files.find { |p, _, _| p == ".mcp.json" }
         return [] unless raw
 
-        servers = JSON.parse(raw[1].dup.force_encoding("UTF-8"))["mcpServers"] || {}
+        data = JSON.parse(raw[1].dup.force_encoding("UTF-8"))
+        servers = data.is_a?(Hash) && data["mcpServers"].is_a?(Hash) ? data["mcpServers"] : {}
         servers.keys.sort.map do |name|
-          srv = servers[name] || {}
-          item = { "name" => name, "env" => (srv["env"] || {}).keys.sort }
+          srv = servers[name].is_a?(Hash) ? servers[name] : {}
+          item = { "name" => name, "env" => (srv["env"].is_a?(Hash) ? srv["env"].keys.sort : []) }
           %w[command url].each { |k| item[k] = srv[k] if srv[k] }
           item
         end
+      rescue JSON::ParserError, Encoding::UndefinedConversionError
+        []
       end
 
       def extract_lifecycle(pj)

@@ -118,7 +118,7 @@ class SamSiteIntegrationTest < Minitest::Test
       bad_out, bad_st = Open3.capture2e(RbConfig.ruby, "#{ROOT}/exe/modootoday-check", src, out, chdir: ROOT)
       refute bad_st.success?
       assert_includes bad_out, ".nojekyll:"
-      assert_includes bad_out, ".well-known/skills: unregistered file"
+      assert_includes bad_out, ".well-known/skills: disallowed path"
       assert_includes bad_out, "sha256"
     end
   end

@@ -47,13 +47,16 @@ module Modootoday
 
       # Every visitor downloads the whole index on the first search, so a large one slows the first result.
       def search_index(ctx)
+        return unless ctx.site && Dir.exist?(ctx.site)
+
         require "json"
-        Dir.glob("#{ctx.site}/**/search.json").sort.each do |f|
+        Dir.glob("**/search.json", base: ctx.site).sort.each do |rel|
+          f = File.join(ctx.site, rel)
           next unless File.file?(f)
           if File.size(f) > SEARCH_WARN
             ctx.warns << "#{f}: #{(File.size(f) / 1e6).round(1)} MB is over 1.5 MB; lower modootoday.search.words, shard by language, or exclude old pages"
           end
-          data = JSON.parse(File.read(f))
+          data = JSON.parse(File.read(f, encoding: "UTF-8"))
           unless data.is_a?(Array) && data.all? { |e| e.is_a?(Hash) && e["url"].is_a?(String) && !e["url"].empty? }
             ctx.errs << "#{f}: search index must be a JSON array of entries with non-empty url strings"
           end

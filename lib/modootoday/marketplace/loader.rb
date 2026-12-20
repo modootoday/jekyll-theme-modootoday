@@ -31,11 +31,14 @@ module Modootoday
         ver = params["version"]
         Validator.check_version(ver, "version", errs)
         sdir = File.join(input_dir, "skills")
-        return { marketplace: mp, plugins: [], external: [] } unless File.directory?(sdir)
+        s_state = PathChecks.check_dir_no_symlink(input_dir, ["skills"], "skills", errs)
+        return { marketplace: mp, plugins: [], external: [] } unless s_state == :ok
 
         plugins = Dir.children(sdir).sort.filter_map do |sname|
           full = File.join(sdir, sname)
-          next unless File.directory?(full) || File.symlink?(full)
+          stat = File.lstat(full)
+          next (errs.add("symlink", "skills/#{sname}: symbolic link"); nil) if stat.symlink?
+          next unless stat.directory?
 
           files = PathChecks.scan_tree(full, "skills/#{sname}", errs)
           sm = files.find { |p, _, _| p == "SKILL.md" }
@@ -63,7 +66,8 @@ module Modootoday
         mpath = File.join(input_dir, ".claude-plugin", "marketplace.json")
         return (errs.add("frontmatter", "missing .claude-plugin/marketplace.json"); nil) unless File.file?(mpath)
 
-        m = JSON.parse(File.read(mpath, encoding: "UTF-8"))
+        m = parse_json_hash(File.read(mpath, encoding: "UTF-8"), ".claude-plugin/marketplace.json", errs)
+        return nil unless m
         Validator.check_marketplace_name(m["name"], errs)
         mp = { "name" => m["name"], "owner" => m["owner"] }
         mp["description"] = m.dig("metadata", "description") if m.dig("metadata", "description")
@@ -92,15 +96,19 @@ module Modootoday
         errs.add("name-duplicate", "#{label}: duplicate plugin name") if seen_names[name]
         seen_names[name] = true
         Validator.check_entry_paths(entry, label, errs)
-        if PathChecks.escape?(src.delete_prefix("./"))
+        rel_src = src.delete_prefix("./")
+        if PathChecks.escape?(rel_src)
           errs.add("path-escape", "#{label}: source #{src} escapes input root")
           return nil
         end
+        state = PathChecks.check_dir_no_symlink(input_dir, rel_src.split("/"), label, errs)
+        return nil if state == :symlink
+        return (errs.add("source-missing", "#{label}: local plugin directory #{src} does not exist"); nil) unless state == :ok
 
-        pdir = File.join(input_dir, src.delete_prefix("./"))
-        files = File.directory?(pdir) ? PathChecks.scan_tree(pdir, label, errs) : []
+        pdir = File.join(input_dir, rel_src)
+        files = PathChecks.scan_tree(pdir, label, errs)
         pj_raw = files.find { |p, _, _| p == ".claude-plugin/plugin.json" }
-        pj = pj_raw ? JSON.parse(pj_raw[1].dup.force_encoding("UTF-8")) : {}
+        pj = pj_raw ? (parse_json_hash(pj_raw[1].dup.force_encoding("UTF-8"), "#{label}/.claude-plugin/plugin.json", errs) || {}) : {}
         errs.add("name-directory", "#{label}: entry name #{name} != plugin.json name #{pj['name']}") if pj["name"] && pj["name"] != name
         ver = resolve_version(entry, pj, label, errs)
         desc = entry["description"] || pj["description"]
@@ -125,6 +133,14 @@ module Modootoday
         ver = pv || ev
         Validator.check_version(ver, label, errs)
         ver
+      end
+
+      def parse_json_hash(raw, label, errs)
+        data = JSON.parse(raw)
+        return data if data.is_a?(Hash)
+        errs.add("frontmatter", "#{label}: expected a JSON object"); nil
+      rescue JSON::ParserError => e
+        errs.add("frontmatter", "#{label}: invalid JSON (#{e.message.lines.first&.strip})"); nil
       end
     end
   end

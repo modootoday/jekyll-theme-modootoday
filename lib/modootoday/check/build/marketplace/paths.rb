@@ -1,0 +1,39 @@
+# frozen_string_literal: true
+
+module Modootoday
+  module Check
+    module MarketplaceBuild
+      # Safe site-root containment helper preventing path traversal and symlink escapes in SAM checks.
+      module Paths
+        module_function
+
+        def safe_site_file(site_root, rel, baseurl: "")
+          return nil if rel.nil? || rel.empty? || rel.include?("\0") || rel.include?("\\") || rel.start_with?("/")
+
+          clean = strip_baseurl(rel, baseurl)
+          segs = clean.split("/", -1)
+          return nil if segs.empty? || segs.any? { |s| s.empty? || s == "." || s == ".." }
+
+          root = File.expand_path(site_root)
+          cur = root
+          segs.each do |seg|
+            cur = File.join(cur, seg)
+            return nil unless File.exist?(cur) || File.symlink?(cur)
+            return nil if File.lstat(cur).symlink?
+          end
+          expanded = File.expand_path(cur)
+          return nil unless expanded.start_with?("#{root}/") && File.file?(expanded)
+
+          expanded
+        end
+
+        def strip_baseurl(rel, baseurl)
+          b = baseurl.to_s.delete_prefix("/").chomp("/")
+          return rel if b.empty?
+
+          rel.start_with?("#{b}/") ? rel.delete_prefix("#{b}/") : rel
+        end
+      end
+    end
+  end
+end

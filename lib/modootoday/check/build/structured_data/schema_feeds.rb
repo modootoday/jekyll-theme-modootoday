@@ -20,12 +20,12 @@ module Modootoday
       def call(ctx)
         return unless ctx.site && Dir.exist?(ctx.site)
 
-        Dir.glob("#{ctx.site}/**/schemamap*.xml").sort.each { |f| check_schemamap(ctx, f) }
+        Dir.glob("**/schemamap*.xml", base: ctx.site).sort.each { |rel| check_schemamap(ctx, File.join(ctx.site, rel)) }
         schema_feed_outputs(ctx).each { |f| check_jsonl(ctx, f) }
       end
 
       def check_schemamap(ctx, file)
-        doc = REXML::Document.new(File.read(file))
+        doc = REXML::Document.new(File.read(file, encoding: "UTF-8"))
         unless doc.root&.namespaces&.any? { |_, ns| ns == SF_NS }
           ctx.errs << "#{file}: schemamap must declare xmlns:sf=\"#{SF_NS}\""
         end
@@ -40,13 +40,16 @@ module Modootoday
       end
 
       def schema_feed_outputs(ctx)
-        Dir.glob("#{ctx.src}/**/*.jsonl").filter_map do |src_file|
-          next if src_file.include?("/_")
+        return [] unless ctx.src && Dir.exist?(ctx.src)
 
-          fm = (Markdown.fm(File.read(src_file)) rescue nil)
+        Dir.glob("**/*.jsonl", base: ctx.src).filter_map do |rel_src|
+          next if rel_src.split("/").any? { |seg| seg.start_with?("_") }
+
+          src_file = File.join(ctx.src, rel_src)
+          fm = (Markdown.fm(File.read(src_file, encoding: "UTF-8")) rescue nil)
           next unless fm.is_a?(Hash) && fm["layout"] == "schema-feed"
 
-          rel = fm["permalink"].to_s.empty? ? src_file.delete_prefix("#{ctx.src}/") : fm["permalink"].delete_prefix("/")
+          rel = fm["permalink"].to_s.empty? ? rel_src : fm["permalink"].delete_prefix("/")
           out = File.join(ctx.site, rel)
           out if File.file?(out)
         end.uniq.sort
@@ -81,7 +84,17 @@ module Modootoday
 
           ctx.errs << "#{file}:#{ln}: schema feed #{k} must be an absolute https URL (got #{v[0, 60].inspect})"
         end
-        check_quantity(ctx, file, ln, obj, Array(obj["@type"]), "line #{ln}")
+        check_quantity_deep(ctx, file, ln, obj, "line #{ln}")
+      end
+
+      def check_quantity_deep(ctx, file, ln, value, path)
+        case value
+        when Hash
+          check_quantity(ctx, file, ln, value, Array(value["@type"]), path)
+          value.each { |k, v| check_quantity_deep(ctx, file, ln, v, "#{path}.#{k}") }
+        when Array
+          value.each_with_index { |v, i| check_quantity_deep(ctx, file, ln, v, "#{path}[#{i}]") }
+        end
       end
 
       # Schema.org v30.0/v30.1 reclassified Quantity as DataType, removing Thing properties from its subclasses.

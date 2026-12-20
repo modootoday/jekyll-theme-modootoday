@@ -6,28 +6,33 @@ export function register({ doc, form, formInput, runQ }) {
   if (!mc || typeof mc.registerTool !== "function" || doc.mtWebmcpRegistered) {
     return false;
   }
-  doc.mtWebmcpRegistered = true;
-  mc.registerTool({
-    name: "search_site",
-    description: "Search pages and section headings on this static site.",
-    inputSchema: {
-      type: "object",
-      properties: { query: { type: "string", description: "Search keywords." } },
-      required: ["query"],
-    },
-    annotations: { readOnlyHint: true },
-    async execute({ query: q }) {
-      const text = typeof q === "string" ? q : "";
-      return text.trim() ? runQ(text) : empty;
-    },
-  });
+  try {
+    mc.registerTool({
+      name: "search_site",
+      description: "Search pages and section headings on this static site.",
+      inputSchema: {
+        type: "object",
+        properties: { query: { type: "string", description: "Search keywords." } },
+        required: ["query"],
+      },
+      annotations: { readOnlyHint: true },
+      async execute(args) {
+        const text = typeof args?.query === "string" ? args.query : "";
+        return text.trim() ? runQ(text) : empty;
+      },
+    });
+    doc.mtWebmcpRegistered = true;
+  } catch {
+    return false;
+  }
   if (form && formInput) {
     form.addEventListener("submit", (e) => {
       if (!e.agentInvoked || typeof e.respondWith !== "function") {
         return;
       }
       e.preventDefault();
-      e.respondWith(runQ(formInput.value || ""));
+      const q = formInput.value || "";
+      e.respondWith(q.trim() ? runQ(q) : Promise.resolve(empty));
     });
   }
   return true;

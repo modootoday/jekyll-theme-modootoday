@@ -4,51 +4,36 @@ import { normalize, squash, includesAll } from "../text/normalize.js";
 const lang = (l) => l.toLowerCase().split("-")[0];
 
 export function init(root) {
-  const doc = root.ownerDocument || root;
-  const win = doc.defaultView;
+  const doc = root.ownerDocument || root, win = doc.defaultView;
   const box = root.querySelector(".mt-search");
-  if (!box || box.mtRender) {
-    return;
-  }
-  const input = box.querySelector("input");
-  const out = box.querySelector("ul");
-  const cfg = box.dataset;
-  const byTerms = cfg.match == "terms";
-  const compact = cfg.compact != null;
-  const max = +cfg.results || 8;
+  if (!box || box.mtRender) { return; }
+  const input = box.querySelector("input"), out = box.querySelector("ul"), cfg = box.dataset;
+  const byTerms = cfg.match == "terms", compact = cfg.compact != null, max = +cfg.results || 8;
   const el = (t, c) => Object.assign(doc.createElement(t), { className: c || "" });
   const prep = (d) => {
-    d.forEach((p) => {
-      p.k = normalize((p.parent ? p.parent + " " : "") + p.title + " " + p.text);
-      p.f = compact && squash(p.k);
-    });
+    d.forEach((p) => { p.k = normalize((p.parent ? p.parent + " " : "") + p.title + " " + p.text); p.f = compact && squash(p.k); });
     return d;
   };
   let data;
-  const load = () => data || (data = win.fetch(cfg.index).then((r) => r.json()).then(prep).catch(() => []));
-  // textarea decodes entities.
-  const ta = el("textarea");
-  const plain = (t) => {
-    ta.innerHTML = t;
-    return ta.value;
-  };
+  const fetchJson = (u) => win.fetch(u).then((r) => (r.ok === false ? Promise.reject(r.status) : r.json()));
+  const rootIdx = cfg.index.replace(/\/[^/]+\/search\.json$/, "/search.json");
+  const load = () => data || (data = fetchJson(cfg.index)
+    .catch(() => (rootIdx !== cfg.index ? fetchJson(rootIdx) : Promise.reject()))
+    .then(prep)
+    .catch(() => { data = null; return []; }));
+  const ta = el("textarea"); // textarea decodes entities.
+  const plain = (t) => { ta.innerHTML = t; return ta.value; };
   // Fills span with text, each query word wrapped in <mark>: text nodes only, never markup.
   const marked = (span, text, words) => {
     const low = text.toLowerCase();
     let at = 0;
     for (;;) {
-      let next = -1;
-      let len = 0;
+      let next = -1, len = 0;
       for (const w of words) {
         const i = w ? low.indexOf(w, at) : -1;
-        if (i > -1 && (next < 0 || i < next)) {
-          next = i;
-          len = w.length;
-        }
+        if (i > -1 && (next < 0 || i < next)) { next = i; len = w.length; }
       }
-      if (next < 0) {
-        break;
-      }
+      if (next < 0) { break; }
       span.append(text.slice(at, next), Object.assign(el("mark"), { textContent: text.slice(next, next + len) }));
       at = next + len;
     }
@@ -56,45 +41,31 @@ export function init(root) {
     return span;
   };
   const query = (d, q) => {
-    const words = byTerms ? q.split(/\s+/) : [q];
-    const fw = words.map(squash);
+    const words = byTerms ? q.split(/\s+/) : [q], fw = words.map(squash);
     const match = (k, f) => includesAll(k, words) || (compact && includesAll(f, fw));
     let hits = d.filter((p) => match(p.k, p.f));
     for (const l of [doc.documentElement.lang, cfg.lang]) {
       const same = hits.filter((p) => !l || !p.lang || lang(p.lang) == lang(l));
-      if (same.length) {
-        hits = same;
-        break;
-      }
+      if (same.length) { hits = same; break; }
     }
-    hits.forEach((p) => {
-      const t = normalize(p.title);
-      p.t = match(t, squash(t));
-    });
+    hits.forEach((p) => { const t = normalize(p.title); p.t = match(t, squash(t)); });
     return {
       words,
       hits: hits.sort((a, b) => b.t - a.t).slice(0, max).map((p) => {
-        const txt = plain(p.text).normalize("NFC");
-        const i = txt.toLowerCase().indexOf(words[0]);
+        const txt = plain(p.text).normalize("NFC"), i = txt.toLowerCase().indexOf(words[0]);
         const snippet = i > -1 ? (i > 30 ? "…" : "") + txt.slice(Math.max(0, i - 30), i + 70).trim() + "…" : "";
         return { title: p.title, parent: p.parent || "", url: p.url, lang: p.lang, snippet };
       }),
     };
   };
   const show = (d, q, field, list) => {
-    if (normalize(field.value.trim()) != q) {
-      return;
-    }
+    if (normalize(field.value.trim()) != q) { return; }
     const { words, hits } = query(d, q);
     hits.forEach((p) => {
-      const li = el("li");
-      const a = el("a");
+      const li = el("li"), a = el("a");
       a.href = p.url;
-      const label = p.parent ? p.parent + " · " + p.title : p.title;
-      a.append(marked(el("span", "mt-search-title"), label, words));
-      if (p.snippet) {
-        a.append(marked(el("span", "mt-search-snippet"), p.snippet, words));
-      }
+      a.append(marked(el("span", "mt-search-title"), p.parent ? p.parent + " · " + p.title : p.title, words));
+      if (p.snippet) { a.append(marked(el("span", "mt-search-snippet"), p.snippet, words)); }
       li.append(a);
       list.append(li);
     });
@@ -105,9 +76,7 @@ export function init(root) {
     const render = (q) => {
       q = normalize(q.trim());
       list.textContent = "";
-      if (q.length > 1 || cjk.test(q)) {
-        load().then((d) => show(d, q, field, list));
-      }
+      if (q.length > 1 || cjk.test(q)) { load().then((d) => show(d, q, field, list)); }
     };
     field.addEventListener("input", () => render(field.value));
     return render;
@@ -116,8 +85,14 @@ export function init(root) {
   const render = bind(input, out);
   box.mtRender = render;
   load();
-  const form = root.querySelector(".mt-search-form");
-  const formInput = form && form.querySelector('input[type="search"]');
+  const form = root.querySelector(".mt-search-form"), formInput = form && form.querySelector('input[type="search"]');
+  const emptyAgent = { content: [{ type: "text", text: "[]" }] };
+  const runQ = (q) => {
+    const nq = normalize((q || "").trim());
+    return nq ? load().then((d) => ({ content: [{ type: "text", text: JSON.stringify(query(d, nq).hits) }] })) : Promise.resolve(emptyAgent);
+  };
+  const hasWebmcp = box.hasAttribute("data-webmcp");
+  if (hasWebmcp) { box.mtSearchAgent = runQ; }
   let pageRender;
   if (form && formInput) {
     const pageList = el("ul", "mt-search-page-results");
@@ -125,16 +100,18 @@ export function init(root) {
     pageRender = bind(formInput, pageList);
     form.addEventListener("submit", (e) => {
       if (e.agentInvoked) {
+        if (hasWebmcp && !doc.mtWebmcpRegistered && typeof e.respondWith === "function") {
+          e.preventDefault();
+          e.respondWith(runQ(formInput.value || ""));
+        }
         return;
       }
       e.preventDefault();
       pageRender(formInput.value);
     });
   }
-  if (box.hasAttribute("data-webmcp") && doc.modelContext?.registerTool) {
-    const runQ = (q) => load().then((d) => ({ content: [{ type: "text", text: JSON.stringify(query(d, normalize((q || "").trim())).hits) }] }));
-    box.mtSearchAgent = runQ;
-    import("./webmcp.js").then((m) => m.register({ doc, form, formInput, runQ }));
+  if (hasWebmcp && doc.modelContext?.registerTool) {
+    import("./webmcp.js").then((m) => m.register({ doc, form, formInput, runQ })).catch(() => {});
   }
   const qParam = win?.location?.search ? new URLSearchParams(win.location.search).get("q") || "" : "";
   if (qParam.trim()) {

@@ -8,7 +8,7 @@ sections:
   - head
   - i18n
   - registry
-last_modified_at: 2026-12-20T01:16:18+00:00
+last_modified_at: 2026-12-20T02:40:28+00:00
 ---
 # Configuration
 
@@ -51,7 +51,7 @@ A description that starts with a release number in bold marks a key, or the newe
 | `twins` | stubs | How each page's Markdown copy is published; `source` uses pages without front matter. See [AI agents](agents.md). |
 | `llms` | default | **1.8** `llms.txt`, `llms-full.txt` and (**1.14**) section shard settings: `group_by: nav` groups and orders pages by the nav file, `shards:` lists section shards under `## Sections`, `optional:` adds an `## Optional` section, and `false` turns plugin generation off. See [llms.txt](agents.md#llmstxt). |
 | `aliases` | none | Extra URLs for agents: `md: true` adds `/<page>.md`, `html: true` redirects `/<page>.html`. See [URL aliases](agents.md#url-aliases). |
-| `marketplace` | none | **1.14** Static Agent Marketplace `0.1.0-draft` generator settings: `source` (`skills` or `marketplace`), `input` (for example `_marketplace`), `base` (default `/.agent-marketplace/`, never under `/.well-known/` or `/.claude-plugin/`), `pages`, `site_url`, `marketplace`, `version`, `license`, `lock` and `host_packages`. Run `modootoday-marketplace SRC --write` before Jekyll. See [Static Agent Marketplace](agents.md#static-agent-marketplace). |
+| `marketplace` | none | **1.14** Static Agent Marketplace `0.1.0-draft` generator settings: `source` (`skills` or `marketplace`), `input` (for example `_marketplace`), `base` (default `/.agent-marketplace/`, never under `/.well-known/` or `/.claude-plugin/`), `pages`, `site_url`, `marketplace`, `version`, `license` and `lock`. Run `modootoday-marketplace SRC --write` before Jekyll. See [Static Agent Marketplace](agents.md#static-agent-marketplace). |
 | `records` | none | One page for each entry of a `_data` file. See [Generated pages](../recipes/generated-pages.md). |
 | `seo` | `true` | `false` removes the built-in canonical, `hreflang` and Open Graph tags. |
 | `robots` | none | **1.14** Site-wide snippet defaults, such as `{image_preview: large}`. Front matter `robots:` overrides it per page. See [Snippet controls](#snippet-controls). |

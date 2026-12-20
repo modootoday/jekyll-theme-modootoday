@@ -15,6 +15,7 @@
   {%- assign _u_ext = _u | slice: -5, 5 -%}
   {%- unless _u_last == "/" or _u_ext == ".html" -%}{%- continue -%}{%- endunless -%}
   {%- if _p.sitemap == false or _p.noindex == true or _p.mt_status_page == true or _p.mt_noindex == true -%}{%- continue -%}{%- endif -%}
+  {%- if _p.robots == "noindex" or _p.robots == "none" -%}{%- continue -%}{%- endif -%}
   {%- if _p.robots -%}{%- if _p.robots.noindex == true or _p.robots.index == false or _p.robots.none == true -%}{%- continue -%}{%- endif -%}{%- endif -%}
   {%- assign _lk = "|" | append: _p.layout | append: "|" -%}
   {%- if _p.layout and _sm_skip contains _lk -%}{%- continue -%}{%- endif -%}
@@ -26,6 +27,7 @@
 {%- endfor -%}
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+{%- if site.url and site.url != "" -%}
 {%- for _sp in _sm_items %}
   <url>
     <loc>{{ _sp.url | absolute_url | xml_escape }}</loc>
@@ -40,4 +42,5 @@
     {%- endif %}
   </url>
 {%- endfor %}
+{%- endif %}
 </urlset>

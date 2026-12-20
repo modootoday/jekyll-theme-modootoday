@@ -14,8 +14,8 @@ module Modootoday
           "2. Run: /plugin install #{p[:name]}@#{mp_url_name}"
         ]
         if approval
-          ev = p[:hooks].map { |h| h["event"] }.uniq.sort
-          sv = p[:mcp_servers].map { |s| s["name"] }.sort
+          ev = p[:hooks].map { |h| clean_label(h["event"]) }.uniq.sort
+          sv = p[:mcp_servers].map { |s| clean_label(s["name"]) }.sort
           lines << "3. Before enabling it, show me its hooks (#{ev.empty? ? 'none' : ev.join(', ')}) and MCP servers (#{sv.empty? ? 'none' : sv.join(', ')}) and wait for my approval."
         end
         lines << "The plugin archive sha256 is #{sha}. Stop if Claude Code reports a different digest."
@@ -36,6 +36,10 @@ module Modootoday
         lines << "Do not run any other download or shell command."
         { "commands" => ["npx skills add #{site_url}"],
           "host" => "agent-skills", "requiresApproval" => approval, "sha256" => sha, "text" => lines.join("\n") }
+      end
+
+      def clean_label(val)
+        val.to_s.gsub(/[\x00-\x1F\x7F]+/, " ").strip
       end
     end
   end

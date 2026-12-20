@@ -19,7 +19,12 @@ module Modootoday
       def self.load(path)
         return new unless path && File.file?(path)
 
-        new(JSON.parse(File.read(path, encoding: "UTF-8")))
+        data = JSON.parse(File.read(path, encoding: "UTF-8"))
+        raise ArgumentError, "lock file must be a JSON object" unless data.is_a?(Hash)
+
+        new(data)
+      rescue JSON::ParserError => e
+        raise ArgumentError, "invalid lock JSON (#{e.message.lines.first&.strip})"
       end
 
       def yanked?(kind, name, version)
@@ -27,7 +32,8 @@ module Modootoday
       end
 
       def yanked_reason(kind, name, version)
-        @releases.find { |r| r["kind"] == kind && r["name"] == name && r["version"] == version && r["yanked"] }&.dig("yanked", "reason")
+        rec = @releases.find { |r| r["kind"] == kind && r["name"] == name && r["version"] == version && r["yanked"] }
+        rec && rec["yanked"].is_a?(Hash) ? rec["yanked"]["reason"] : nil
       end
 
       # Checks every candidate archive { "rel/path.zip" => "sha256" } against all lock releases.
@@ -57,7 +63,7 @@ module Modootoday
           end
         end
         merged.each do |r|
-          r["removed"] = true unless active_keys[[r["kind"], r["name"]]]
+          r["removed"] = true unless active_keys[[r["kind"], r["name"]]] || r["yanked"]
         end
         sorted = merged.sort_by { |r| [r["kind"].to_s, r["name"].to_s, r["version"].to_s] }
         Canonical.json({ "$schema" => SCHEMA, "specVersion" => SPEC_VERSION, "releases" => sorted })

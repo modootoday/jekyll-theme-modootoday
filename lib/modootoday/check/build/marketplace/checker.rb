@@ -2,13 +2,13 @@
 
 require "json"
 require_relative "../../../marketplace/canonical"
+require_relative "paths"
 
 module Modootoday
   module Check
     # Validates Static Agent Marketplace 0.1.0-draft delivery and conformance in built sites
     # (adr:modootoday/20261219135600). Lives in a subdir to keep lib/modootoday/check/build/ within cap.
     module MarketplaceBuild
-      ALLOWED_WK = %w[ai-catalog.json agent-skills].freeze
       FORBIDDEN_WK = %w[skills agent.json llms.txt].freeze
 
       module_function
@@ -25,9 +25,9 @@ module Modootoday
 
         check_well_known(ctx)
         check_checksums(ctx, base)
-        check_catalog(ctx, base)
+        cat = check_catalog(ctx, base)
         check_ai_catalog(ctx)
-        check_skills_index(ctx)
+        check_skills_index(ctx, cat)
         check_claude_marketplace(ctx)
       end
 
@@ -47,8 +47,8 @@ module Modootoday
         return unless File.directory?(wk)
 
         Dir.children(wk).sort.each do |entry|
-          if FORBIDDEN_WK.include?(entry) || entry.start_with?("mcp") || !ALLOWED_WK.include?(entry)
-            ctx.errs << ".well-known/#{entry}: unregistered file under /.well-known/ (forbidden by RFC 8615 / SAM 5.1)"
+          if FORBIDDEN_WK.include?(entry) || entry.start_with?("mcp")
+            ctx.errs << ".well-known/#{entry}: disallowed path under /.well-known/ (forbidden by RFC 8615 / SAM 5.1)"
           end
         end
       end
@@ -63,8 +63,8 @@ module Modootoday
           next ctx.errs << "#{sums_rel}:#{i + 1}: invalid SHA256SUMS line" unless m
 
           sha, rel = m.captures
-          file = File.join(ctx.site, rel)
-          next ctx.errs << "#{sums_rel}:#{i + 1}: archive #{rel} missing from built site" unless File.file?(file)
+          file = Paths.safe_site_file(ctx.site, rel)
+          next ctx.errs << "#{sums_rel}:#{i + 1}: archive #{rel} missing or escapes site root" unless file
 
           data = File.binread(file)
           actual = Marketplace::Canonical.sha256(data)
@@ -101,6 +101,7 @@ module Modootoday
           verify_pkg(ctx, s.dig("packages", "skillArchive"), "#{rel}:skill:#{s['name']}")
           verify_pkg(ctx, s.dig("packages", "claudeAiUpload"), "#{rel}:skill-upload:#{s['name']}")
         end
+        cat
       end
 
       def check_ai_catalog(ctx)
@@ -110,8 +111,11 @@ module Modootoday
         ctx.errs << ".well-known/ai-catalog.json: specVersion must be 1.0" unless obj["specVersion"] == "1.0"
       end
 
-      def check_skills_index(ctx)
-        return unless File.file?(File.join(ctx.site, ".well-known/agent-skills/index.json"))
+      def check_skills_index(ctx, cat = nil)
+        has_skills = cat.is_a?(Hash) && Array(cat["skills"]).any?
+        exists = File.file?(File.join(ctx.site, ".well-known/agent-skills/index.json"))
+        return ctx.errs << ".well-known/agent-skills/index.json: missing from built site while catalog lists skills" if has_skills && !exists
+        return unless exists
 
         obj = check_canonical(ctx, ".well-known/agent-skills/index.json")
         ctx.errs << ".well-known/agent-skills/index.json: missing skills array" unless obj.is_a?(Hash) && obj["skills"].is_a?(Array)
@@ -128,8 +132,8 @@ module Modootoday
         return unless pkg.is_a?(Hash) && pkg["url"]
 
         path = pkg["url"].sub(%r{\Ahttps?://[^/]+/}, "")
-        file = File.join(ctx.site, path)
-        return ctx.errs << "#{label}: missing archive #{path}" unless File.file?(file)
+        file = Paths.safe_site_file(ctx.site, path, baseurl: ctx.site_cfg["baseurl"])
+        return ctx.errs << "#{label}: missing or unsafe archive #{path}" unless file
 
         data = File.binread(file)
         ctx.errs << "#{label}: #{path} size #{data.bytesize} != #{pkg['bytes']}" unless data.bytesize == pkg["bytes"]

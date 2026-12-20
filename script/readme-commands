@@ -6,8 +6,8 @@
 require "open3"
 require_relative "../lib/modootoday/markdown"
 root = File.expand_path("..", __dir__)
-TABLES = { "commands" => "exe/modootoday-check", "stubs" => "exe/modootoday-stubs" }.freeze
-USAGE = { "commands" => "modootoday-check SRC SITE [options]", "stubs" => "modootoday-stubs SRC [options]" }.freeze
+TABLES = { "commands" => "exe/modootoday-check", "stubs" => "exe/modootoday-stubs", "marketplace" => "exe/modootoday-marketplace" }.freeze
+USAGE = { "commands" => "modootoday-check SRC SITE [options]", "stubs" => "modootoday-stubs SRC [options]", "marketplace" => "modootoday-marketplace SRC [options]" }.freeze
 tables = TABLES.to_h do |mark, exe|
   table, st = Open3.capture2(RbConfig.ruby, File.join(root, exe), "--help=markdown")
   abort "#{exe} --help=markdown failed" unless st.success?
@@ -28,7 +28,7 @@ write = lambda do |name, src, out|
 end
 %w[README.md README.ko.md README.ja.md].each do |name|
   src = File.read(File.join(root, name))
-  out = blocks.reduce(src) do |s, (mark, (re, block))|
+  out = blocks.slice("commands", "stubs").reduce(src) do |s, (mark, (re, block))|
     abort "#{name}: #{mark} markers missing" unless s.match?(re)
     s.sub(re) { block }
   end
