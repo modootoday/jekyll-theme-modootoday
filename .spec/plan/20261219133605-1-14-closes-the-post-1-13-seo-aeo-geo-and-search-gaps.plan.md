@@ -1,9 +1,9 @@
 ---
 id: plan:modootoday/20261219133605
 title: 1.14 closes the post-1.13 SEO, AEO, GEO, search, and SAM gaps
-status: draft
+status: archived
 created: 2026-12-19T13:36:05Z
-updated: 2026-12-19T14:52:00Z
+updated: 2026-12-20T18:15:00Z
 rel:
   depends_on: [adr:modootoday/20261219133600, adr:modootoday/20261219133601, adr:modootoday/20261219133602, adr:modootoday/20261219133603, adr:modootoday/20261219133604, adr:modootoday/20261219135600, adr:modootoday/20261219144501, adr:modootoday/20261219144502, adr:modootoday/20261219144503]
   evidence: [audit:modootoday/20261216215241, research:modootoday/20261216220134, research:modootoday/20261217114126, research:modootoday/20261219144500]

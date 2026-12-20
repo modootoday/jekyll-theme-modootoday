@@ -1,9 +1,9 @@
 ---
 id: plan:modootoday/20261116084808
 title: 1.8 publishes the starter waves 2 to 6 of the docs demo map
-status: draft
+status: archived
 created: 2026-11-16T08:48:08Z
-updated: 2026-11-16T08:48:08Z
+updated: 2026-12-20T18:15:00Z
 rel:
   governs: [example/starters.yml]
   implements: [sot:modootoday/docs-demo-to-starter-map]

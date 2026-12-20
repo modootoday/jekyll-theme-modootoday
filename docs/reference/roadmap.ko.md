@@ -2,11 +2,11 @@
 lang: ko
 permalink: /ko/reference/roadmap/
 translation_of: true
-source_rev: sha256:41ca078c47cb
+source_rev: sha256:d333354f9583
 nav_order: 50
 title: 로드맵
 description: 테마가 지금 지원하는 것, 동작하는 환경과 버전, 다음에 계획한 작업의 주제를 정리합니다. 작업 진행은 저장소의 이슈에서 따라갈 수 있습니다.
-last_modified_at: 2026-12-19T01:18:21+00:00
+last_modified_at: 2026-12-20T18:15:00+00:00
 ---
 # 로드맵
 
@@ -28,6 +28,9 @@ last_modified_at: 2026-12-19T01:18:21+00:00
 - 제목 앵커 링크, 페이지 아래 링크(이 페이지 편집, 문제 신고, 피드백 질문), 인쇄용 스타일시트, 페이지 사이의 크로스페이드 전환.
 - 검색 제어: 페이지별 `robots:` 지시문, AI 크롤러 정책을 고를 수 있는 `robots` 레이아웃, git 기록에서 찍는 `modootoday-stubs --last-modified`, `modootoday-check --rich-results`, `indexnow` 레이아웃, 핵심 먼저 보여 주는 `summary:` / `sources:`.
 - 팟캐스트 RSS 피드(`layout: podcast-feed`), 접근성 선언문 레이아웃(`layout: accessibility`), 선택형 이미지 확대, 선택형 읽기 진행 막대, `content_visibility`, 동기화 탭 그룹(`tabs_sync`).
+- 언어별 검색 샤드와 제목 앵커(`h2`/`h3`), 선택형 WebMCP(`document.modelContext`) 선언적·읽기 전용 도구 등록.
+- 선택형 `llms-<section>.txt` 샤드, 상호 `hreflang` 링크를 포함한 Liquid 전용 `sitemap` 레이아웃, `source_rev` 기반 번역 지연 알림, Bing `ai-grounding`/`ai-training` 메타 제어, IETF `aipref` `content_usage`, NLWeb `schemamap` / `schema-feed`(`.jsonl`) 레이아웃.
+- 정적 카탈로그, 결정론적 아카이브, 체크섬, 순서가 고정된 검색 링크를 발행하는 Static Agent Marketplace(`modootoday-marketplace`).
 
 ## 호환성
 
@@ -38,10 +41,10 @@ last_modified_at: 2026-12-19T01:18:21+00:00
 
 다음에 계획한 작업이며 순서는 약속하지 않습니다. 새 컴포넌트와 옵션은 기존 사이트를 깨뜨리지 않고 추가됩니다.
 
-- 원문보다 뒤처진 번역 페이지에 보이는 알림.
-- 일치하는 제목 위치에서 열리는 검색 결과.
 - 페이지 동작 메뉴의 "오프라인에서 보기".
 - 빌드할 때 만드는 기여자 섹션과 저장소 수치. 댓글은 CSP와 개인정보에 관한 결정을 내린 뒤, 눌러야 불러오는 방식으로만 제공합니다.
+- `_data/agent_marketplace.json` 단일 원본 기반 레코드 생성과 마켓플레이스 사이트의 CI 드리프트 검사.
+- 선택형 중첩 구조화 데이터 엄격 검사, 구 Sass 파셜 경로 전환 진단, `md-components v1` 본문 규칙을 그대로 유지하는 비파괴 펼침·코드 개선.
 
 그 뒤에는 각각 설계 결정을 먼저 내린 다음 버전별 문서, 명령 팔레트, 웹 푸시를 다룹니다.
 

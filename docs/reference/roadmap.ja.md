@@ -2,11 +2,11 @@
 lang: ja
 permalink: /ja/reference/roadmap/
 translation_of: true
-source_rev: sha256:41ca078c47cb
+source_rev: sha256:d333354f9583
 nav_order: 50
 title: ロードマップ
 description: テーマがいまサポートしている機能、動作する環境とバージョン、次に計画している作業のテーマをまとめます。進み具合はリポジトリの Issue で追えます。
-last_modified_at: 2026-12-19T01:18:21+00:00
+last_modified_at: 2026-12-20T18:15:00+00:00
 ---
 # ロードマップ
 
@@ -28,6 +28,9 @@ last_modified_at: 2026-12-19T01:18:21+00:00
 - 見出しのアンカーリンク、ページ下のリンク（このページを編集、問題を報告、フィードバックの質問）、印刷用スタイルシート、ページ間のクロスフェード遷移。
 - 検索の制御: ページごとの `robots:` ディレクティブ、AI クローラーの方針を選べる `robots` レイアウト、git 履歴から取る `modootoday-stubs --last-modified`、`modootoday-check --rich-results`、`indexnow` レイアウト、要点から始める `summary:` / `sources:`。
 - ポッドキャストの RSS フィード（`layout: podcast-feed`）、アクセシビリティ宣言のレイアウト（`layout: accessibility`）、任意の画像拡大と読書の進み具合のバー、`content_visibility`、同期タブグループ（`tabs_sync`）。
+- 言語別の検索シャードと見出しアンカー（`h2`/`h3`）、任意の WebMCP（`document.modelContext`）による宣言的・読み取り専用のツール登録。
+- 任意の `llms-<section>.txt` シャード、相互 `hreflang` リンク付きの Liquid 専用 `sitemap` レイアウト、`source_rev` に基づく翻訳の遅れの案内、Bing `ai-grounding`/`ai-training` メタ制御、IETF `aipref` の `content_usage`、NLWeb の `schemamap` / `schema-feed`（`.jsonl`）レイアウト。
+- 正規化されたカタログ、決定論的なアーカイブ、チェックサム、順序付きのディスカバリーリンクを公開する Static Agent Marketplace（`modootoday-marketplace`）。
 
 ## 互換性
 
@@ -38,10 +41,10 @@ last_modified_at: 2026-12-19T01:18:21+00:00
 
 次に予定している作業で、順序は約束しません。新しいコンポーネントとオプションは、既存のサイトを壊さずに追加します。
 
-- 原文より古くなった翻訳ページに出すお知らせ。
-- 一致した見出しの位置で開く検索結果。
 - ページ操作メニューの「オフラインで読めるようにする」。
 - ビルド時に作るコントリビューターのセクションとリポジトリの数値。コメントは、CSP とプライバシーについて決めたあと、クリックして読み込む形でだけ提供します。
+- `_data/agent_marketplace.json` を単一の元データとしたレコード生成と、マーケットプレイスサイト向けの CI ドリフト検証。
+- 任意の入れ子の構造化データ厳格チェック、古い Sass パーシャルパス向けの移行診断、`md-components v1` の本文ルールを保ったままの非破壊な開閉・コード表現の強化。
 
 その後は、それぞれ設計の決定を先に行ってから、バージョンごとのドキュメント、コマンドパレット、Web プッシュを扱います。
 

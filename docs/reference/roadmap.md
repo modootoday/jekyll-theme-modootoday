@@ -2,7 +2,7 @@
 nav_order: 50
 title: Roadmap
 description: What the theme supports today, which stacks it runs on, and the themes of the work planned next.
-last_modified_at: 2026-12-19T01:18:21+00:00
+last_modified_at: 2026-12-20T18:15:00+00:00
 ---
 # Roadmap
 
@@ -24,6 +24,9 @@ last_modified_at: 2026-12-19T01:18:21+00:00
 - Heading anchor links, page footer links (edit this page, report an issue, a feedback question), a print stylesheet and crossfading page transitions.
 - Search controls: per-page `robots:` directives, a `robots` layout with AI crawler policies, `modootoday-stubs --last-modified` stamps from git, `modootoday-check --rich-results`, an `indexnow` layout and answer-first `summary:` / `sources:` blocks.
 - A podcast RSS feed (`layout: podcast-feed`), an accessibility statement layout (`layout: accessibility`), opt-in image zoom, an opt-in reading progress bar, `content_visibility` and synced tab groups (`tabs_sync`).
+- Language-sharded search with heading anchors (`h2`/`h3`), plus opt-in WebMCP (`document.modelContext`) declarative and read-only tool registration.
+- Opt-in `llms-<section>.txt` shards, a Liquid-only `sitemap` layout with reciprocal `hreflang` links, translation-lag notices from `source_rev`, Bing `ai-grounding` and `ai-training` meta controls, IETF `aipref` `content_usage`, and NLWeb `schemamap` / `schema-feed` (`.jsonl`) layouts.
+- Static Agent Marketplace (`modootoday-marketplace`) publishing canonical catalogs, deterministic archives, checksums, and ordered discovery links.
 
 ## Compatibility
 
@@ -34,10 +37,10 @@ last_modified_at: 2026-12-19T01:18:21+00:00
 
 The work planned next, in no promised order. New components and options are added without breaking existing sites.
 
-- A notice on a translated page that lags its source.
-- Search results that open at the matching heading.
 - "Make available offline" in the page actions menu.
 - A contributors section and repository figures built at build time; comments only behind a click-to-load facade, after a decision on its CSP and privacy.
+- Single-source record generation from `_data/agent_marketplace.json` and CI drift checks for marketplace sites.
+- Opt-in strict nested structured-data checks, migration diagnostics for older Sass partial paths, and non-breaking disclosure and code enhancements that keep `md-components v1` body rules intact.
 
 Later, each with its own design decision first: versioned docs, a command palette and web push.
 
