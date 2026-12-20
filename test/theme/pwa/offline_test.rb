@@ -11,7 +11,11 @@ class PwaOfflineTest < Minitest::Test
   NOTICE = %r{/chrome/toast\.css|/pwa/update-toast\.js}
 
   def self.site(key, config, files = {}) = ((@sites ||= {})[key] ||= PwaSite.build(config, languages: ["ko"], files: files))
-  NAMES = { "api.md" => "---\ntitle: API\n---\n# API\n\nThe list is `section[data-mt-offline]`, or `<section data-mt-offline>`.\n" }.freeze
+  NAMES = {
+    "api.md" => "---\ntitle: API\npage_actions: false\n---\n# API\n\nThe list is `section[data-mt-offline]`, or `<section data-mt-offline>`.\n",
+    "save.md" => "---\ntitle: Save\ntwin: false\n---\n# Save\n\nA page without a twin.\n",
+    "ko/save.md" => "---\ntitle: 저장\nlang: ko\ntwin: false\n---\n# 저장\n\n트윈 없는 페이지.\n",
+  }.freeze
 
   def on = self.class.site(:on, "baseurl: /docs\nmodootoday:\n  languages: [en, ko]\n  full_languages: [ko]\n  pwa: {enabled: true}\n", NAMES)
   def page(site, rel) = File.read(File.join(site, rel, "index.html"))
@@ -55,5 +59,16 @@ class PwaOfflineTest < Minitest::Test
     assert_equal "---\nlayout: pages/offline\npermalink: /offline/\nsitemap: false\nsearch: false\ntwin: false\n---\n", stub
     assert_equal "---\nlayout: pages/offline\nlang: ko\npermalink: /ko/offline/\nsitemap: false\nsearch: false\ntwin: false\n---\n", Modootoday::Stubs::Pwa.offline("ko")
     refute_includes page(on, "offline"), "<title>You are offline", "no title: the page stays out of title-based lists"
+  end
+
+  def test_page_actions_offline_save_is_hidden_localized_and_strict_csp
+    en = page(on, "save")
+    ko = page(on, "ko/save")
+    assert_match(%r{<details class="mt-menu mt-page-actions" hidden data-mt-offline-menu>.*<li hidden><button type="button" data-mt-offline-act aria-pressed="false"[^>]*>.*Make available offline}m, en)
+    assert_includes ko, "오프라인에서 보기"
+    assert_includes en, "pwa/offline.js?v="
+    refute_includes en, "data-mt-act="
+    refute_includes page(on, "offline"), "data-mt-offline-act"
+    refute_includes page(on, "api"), "data-mt-offline-act"
   end
 end

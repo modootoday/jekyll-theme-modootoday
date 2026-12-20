@@ -11,7 +11,7 @@ toc: {label: Trên trang này}
 anchor: {label: "Liên kết đến mục: [name]"}
 theme: {toggle: Chế độ tối}
 sidebar: {label: "Tài liệu"}
-page_actions: {label: "Thao tác trang", copy: "Sao chép trang", copy_ai: "Sao chép cho AI", view: "Xem dạng Markdown", source: "Nguồn"}
+page_actions: {label: "Thao tác trang", copy: "Sao chép trang", copy_ai: "Sao chép cho AI", view: "Xem dạng Markdown", source: "Nguồn", offline_save: "Lưu để đọc ngoại tuyến", offline_saved: "Đã lưu để đọc ngoại tuyến", offline_remove: "Xóa bản ngoại tuyến", offline_removed: "Đã xóa bản ngoại tuyến"}
 breadcrumb: {label: Đường dẫn}
 nav: {label: Menu chính, back_to_top: Lên đầu trang, menu: Menu}
 pagination: {label: Trang, prev: Trước, next: Tiếp}

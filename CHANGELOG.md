@@ -6,6 +6,10 @@ The content rules have their own version header (`md-components v1`) in [RULES.m
 
 ## [Unreleased]
 
+### Added
+
+- Add Make available offline page action
+
 ## [1.15.0] - 2026-12-20
 
 Visual: docs `generated-pages`, `agents`, `upgrade`, `roadmap`, and `api` pages grow with 1.15 documentation; no visual changes to layouts or starter demos.

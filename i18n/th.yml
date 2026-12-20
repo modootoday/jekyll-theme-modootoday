@@ -11,7 +11,7 @@ toc: {label: ในหน้านี้}
 anchor: {label: "ลิงก์ไปยังหัวข้อ: [name]"}
 theme: {toggle: โหมดมืด}
 sidebar: {label: "เอกสาร"}
-page_actions: {label: "การทำงานกับหน้า", copy: "คัดลอกหน้า", copy_ai: "คัดลอกสำหรับ AI", view: "ดูเป็น Markdown", source: "ที่มา"}
+page_actions: {label: "การทำงานกับหน้า", copy: "คัดลอกหน้า", copy_ai: "คัดลอกสำหรับ AI", view: "ดูเป็น Markdown", source: "ที่มา", offline_save: "ทำให้ใช้งานแบบออฟไลน์ได้", offline_saved: "บันทึกไว้อ่านแบบออฟไลน์แล้ว", offline_remove: "ลบสำเนาออฟไลน์", offline_removed: "ลบสำเนาออฟไลน์แล้ว"}
 breadcrumb: {label: เส้นทางนำทาง}
 nav: {label: เมนูหลัก, back_to_top: กลับขึ้นด้านบน, menu: เมนู}
 pagination: {label: หน้า, prev: ก่อนหน้า, next: ถัดไป}

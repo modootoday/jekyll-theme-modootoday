@@ -11,7 +11,7 @@ toc: {label: Nesta página}
 anchor: {label: "Link para a seção: [name]"}
 theme: {toggle: Modo escuro}
 sidebar: {label: "Documentação"}
-page_actions: {label: "Ações da página", copy: "Copiar página", copy_ai: "Copiar para IA", view: "Ver como Markdown", source: "Fonte"}
+page_actions: {label: "Ações da página", copy: "Copiar página", copy_ai: "Copiar para IA", view: "Ver como Markdown", source: "Fonte", offline_save: "Disponibilizar offline", offline_saved: "Salvo para leitura offline", offline_remove: "Remover cópia offline", offline_removed: "Cópia offline removida"}
 breadcrumb: {label: Trilha de navegação}
 nav: {label: Menu principal, back_to_top: Voltar ao topo, menu: Menu}
 pagination: {label: Páginas, prev: Anterior, next: Próxima}

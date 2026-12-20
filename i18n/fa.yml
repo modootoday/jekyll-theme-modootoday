@@ -11,7 +11,7 @@ toc: {label: در این صفحه}
 anchor: {label: "پیوند به بخش: [name]"}
 theme: {toggle: حالت تاریک}
 sidebar: {label: "مستندات"}
-page_actions: {label: "کارهای صفحه", copy: "کپی صفحه", copy_ai: "کپی برای هوش مصنوعی", view: "نمایش به‌صورت Markdown", source: "منبع"}
+page_actions: {label: "کارهای صفحه", copy: "کپی صفحه", copy_ai: "کپی برای هوش مصنوعی", view: "نمایش به‌صورت Markdown", source: "منبع", offline_save: "در دسترس بدون اینترنت", offline_saved: "برای خواندن آفلاین ذخیره شد", offline_remove: "حذف نسخه آفلاین", offline_removed: "نسخه آفلاین حذف شد"}
 breadcrumb: {label: مسیر راهنما}
 nav: {label: منوی اصلی, back_to_top: بازگشت به بالا, menu: منو}
 pagination: {label: صفحه‌ها, prev: قبلی, next: بعدی}
