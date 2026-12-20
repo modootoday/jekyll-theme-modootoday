@@ -11,6 +11,14 @@ last_modified_at: 2026-12-20T07:20:49+00:00
 Every release, newest first, with the opening words of each change. The full entries, with the reasons and the decisions they cite, are in [CHANGELOG.md](https://github.com/modootoday/jekyll-theme-modootoday/blob/main/CHANGELOG.md); each version links its release on GitHub. To move a site to a newer release, read [Migrate and upgrade](../guides/upgrade.md). Feed readers can follow [this list as Atom](../changelog.xml), one entry per release, or [GitHub's releases feed](https://github.com/modootoday/jekyll-theme-modootoday/releases.atom).
 
 <!-- spec:docs-index:begin -->
+## 1.15
+
+### [1.15.0](https://github.com/modootoday/jekyll-theme-modootoday/releases/tag/v1.15.0) – 2026-12-20
+
+- **Added (2)**
+  - Support agent_marketplace SSOT and list key
+  - Check marketplace artifacts in CI and update 1.15 docs
+
 ## 1.14
 
 ### [1.14.0](https://github.com/modootoday/jekyll-theme-modootoday/releases/tag/v1.14.0) – 2026-12-20
