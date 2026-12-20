@@ -1,6 +1,7 @@
 # frozen_string_literal: true
 
 require "rexml/document"
+require_relative "robots/policies"
 
 module Modootoday
   module Check
@@ -12,7 +13,7 @@ module Modootoday
       FLAGS = %w[noindex nofollow noimageindex notranslate indexifembedded none all nosnippet noarchive].freeze
       NUMBERS = %w[max_snippet max_video_preview].freeze
       PREVIEW = %w[none standard large].freeze
-      KEYS = (FLAGS + NUMBERS + %w[index max_image_preview unavailable_after]).freeze
+      KEYS = (FLAGS + NUMBERS + %w[index max_image_preview unavailable_after bing_grounding bing_training]).freeze
       AI = %w[allow-all block-training block-all-ai].freeze
       DATE = /\A(\d{4})-(\d{2})-(\d{2})([T ]\d{2}:\d{2}(:\d{2})?(Z|[+-]\d{2}:?\d{2})?)?\z/
 
@@ -36,6 +37,7 @@ module Modootoday
         ctx.errs << "robots.txt: ai must be #{AI.join(', ')} (got #{fm['ai'].inspect})" unless fm["ai"].nil? || AI.include?(fm["ai"])
         ctx.errs << "robots.txt: disallow must be a list of site paths such as /drafts/" unless fm["disallow"].nil? || (fm["disallow"].is_a?(Array) && fm["disallow"].all? { |d| d.to_s.start_with?("/") })
         ctx.errs << "robots.txt: sitemaps must be a path, a URL, a list of them or false" unless [nil, false].include?(fm["sitemaps"]) || Array(fm["sitemaps"]).all?(String)
+        RobotsPolicies.robots_txt(ctx, fm)
         sitemap(ctx, fm)
         base = ctx.site_cfg["baseurl"].to_s.chomp("/")
         ctx.warns << "robots.txt: crawlers read robots.txt only at the host root, so under baseurl #{base} it is ignored; serve it from a custom domain or the <owner>.github.io site, and submit the sitemap in Search Console and Bing Webmaster Tools" unless base.empty?
@@ -114,6 +116,7 @@ module Modootoday
         return "must be true or false" if (FLAGS + ["index"]).include?(k) && ![true, false].include?(x)
         return "must be a whole number, -1 for no limit" if NUMBERS.include?(k) && !(x.is_a?(Integer) && x >= -1)
         return "must be #{PREVIEW[0..-2].join(', ')}, #{PREVIEW.last} or false" if k == "max_image_preview" && x != false && !PREVIEW.include?(x)
+        return RobotsPolicies.page_error(k, x) if %w[bing_grounding bing_training].include?(k)
 
         "must be a date such as 2027-01-31" if k == "unavailable_after" && !date?(x)
       end

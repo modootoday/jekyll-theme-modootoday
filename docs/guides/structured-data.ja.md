@@ -2,7 +2,7 @@
 lang: ja
 permalink: /ja/guides/structured-data/
 translation_of: true
-source_rev: sha256:b09f513ea17d
+source_rev: sha256:491e0c93eb7e
 nav_order: 80
 title: 構造化データ
 description: テーマが全ページに出力する schema.org JSON-LD グラフに何が入るかと、発行者、著者、ページの種類などの値を設定する方法を説明します。
@@ -10,7 +10,7 @@ summary: "_config.yml に url: を設定すると、すべてのページにレ�
 sources:
   - {title: "schema.org vocabulary", url: "https://schema.org/docs/full.html"}
   - {title: "Google Search Central: General structured data guidelines", url: "https://developers.google.com/search/docs/appearance/structured-data/sd-policies"}
-last_modified_at: 2026-12-19T14:46:42+00:00
+last_modified_at: 2026-12-20T00:07:27+00:00
 ---
 # 構造化データ
 
@@ -111,3 +111,9 @@ term_set: /glossary/
 `offers`、`organizer`、`acceptedAnswer` のようにプロパティの下に 1 つだけあるオブジェクトも、最上位のノードと同じくその `@type` の規則で検査します。ここでの問題(必須プロパティの欠落、存在しない型やプロパティ、相対 URL、ISO 8601 ではない日付)を "(a warning in a nested object, an error in the next major version)" で終わる警告として報告し、次のメジャーバージョンからはエラーになります。`@type` のない入れ子のオブジェクトには `@type` を求めず、回答が空の質問は引き続きエラーです。たとえばイベントの `offers` に `url` だけがあり `price` と `priceCurrency` がなければ警告になります。`event` レイアウトでは `tickets: {url, price, currency}` が両方を書き、価格をページにも表示します([イベントの例](../layouts/detail/index.ja.md#イベント)を参照)。ほかでは front matter に `schema: {offers: {type: Offer, price: 0, priceCurrency: KRW, url: ...}}` で販売情報を書き、価格はページにも表示して、読者に見えない内容をマークアップに書かないようにします。
 
 `--rich-results` を付けると、Google 検索がリッチリザルトを表示する前に求める項目も警告として示します。求人の `jobLocation` と `addressCountry`(リモート勤務なら `applicantLocationRequirements`)、イベント会場の郵便住所またはオンラインの URL、すべてのパンくず項目の名前・位置・リンク、ソフトウェアの価格と評価またはレビュー、商品のレビュー・評価・販売情報のいずれか、プロフィールページの名前のある主エンティティです。Google が終了したリッチリザルト(2023 年から政府と保健のサイトに限られ 2026 年に終了した FAQ、HowTo、サイトリンク検索ボックス、2025 年 6 月に整理されたコース情報、ClaimReview、推定給与、学習動画、特別なお知らせ、Book Actions。車両リストは除きます。その Car と offers は今も商品スニペットになるためです)のマークアップも示します。このマークアップは今も正しく、意味情報として残ります。なくなったのはリッチリザルトだけです。記事、組織、人物、ポッドキャストのエピソードには Google の追加の要件はありません(adr:modootoday/20261217004557)。
+
+## Schema.org v30 と NLWeb スキーマフィード
+
+Schema.org v30.0/v30.1 では `Quantity` が `Intangible` から `DataType` に移り、`Distance`、`Duration`、`Energy`、`Mass` から `Thing` のプロパティが外れました。`modootoday-check` はこれらの型に `name`、`description`、`url`、`identifier` があると報告します（`adr:modootoday/20261219144503`）。
+
+静的な NLWeb 一括発見（サーバー不要）を使うには、`schemamap.xml` スタブ（`layout: schemamap`）、`.jsonl` スタブ（`layout: schema-feed`、任意で `collection:`、`section:`、`feed_lang:`）、`robots.txt` の `schemamap: /schemamap.xml` を追加します。`modootoday-check` は `schemamap*.xml` の名前空間、`sf:contentType`、各 JSON-LD 行（`@context`、`@type`、`@id`、`url`、絶対 `https://` URL）を検査します。動的な NLWeb クエリエンドポイント（`/ask`、`/mcp`）には GitHub Pages 外の外部 Worker かサーバーサイドカーが必要です。

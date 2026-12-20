@@ -2,11 +2,11 @@
 lang: ko
 permalink: /ko/reference/api/
 translation_of: true
-source_rev: sha256:bad300a006f4
+source_rev: sha256:0a59eee97fc6
 nav_order: 10
 title: 공개 API
 description: 이 테마가 사이트용으로 문서화한 이름, 클래스, include, 파일을 정리합니다. 이들은 메이저 버전 안에서 그대로 유지되며, 바뀌는 방식도 설명합니다.
-last_modified_at: 2026-12-19T19:07:06+00:00
+last_modified_at: 2026-12-20T00:07:27+00:00
 ---
 # 공개 API
 
@@ -66,7 +66,7 @@ last_modified_at: 2026-12-19T19:07:06+00:00
 | [문서 확장](../layouts/docs-extra/index.ko.md) | `reference`, `changelog`, `roadmap`, `glossary`, `hub`, `course`, `book` |
 | [문서](../layouts/documents/index.ko.md) | `legal`, `accessibility`, `resume` |
 | [AI 에이전트](../guides/agents.ko.md) | `twin`, `llms`, `llms-full` |
-| [설정: robots.txt](../guides/configuration.ko.md#robotstxt와-ai-크롤러) | `robots`, `sitemap` |
+| [설정: robots.txt](../guides/configuration.ko.md#robotstxt와-ai-크롤러) | `robots`, `sitemap`, `schemamap`, `schema-feed` |
 | [설정: IndexNow](../guides/configuration.ko.md#indexnow) | `indexnow` |
 | 내부용 | `detail`. 상세 페이지 레이아웃들의 바탕이니 그중 하나를 쓰세요 |
 

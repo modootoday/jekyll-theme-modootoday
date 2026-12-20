@@ -39,12 +39,19 @@ module Modootoday
       end
       Schema.register(Key.new(name: "schema", type: :off_or_map, check: faq))
 
-      robots_img = lambda do |ctx, path, map|
-        next unless map.key?("image_preview") && !%w[none standard large].include?(map["image_preview"])
-        ctx.errs << "_config.yml: #{path}.image_preview must be none, standard or large (got #{map['image_preview'].inspect})"
+      robots_opts = lambda do |ctx, path, map|
+        if map.key?("image_preview") && !%w[none standard large].include?(map["image_preview"])
+          ctx.errs << "_config.yml: #{path}.image_preview must be none, standard or large (got #{map['image_preview'].inspect})"
+        end
+        if map.key?("bing_grounding") && !%w[allow disallow disallowextended].include?(map["bing_grounding"])
+          ctx.errs << "_config.yml: #{path}.bing_grounding must be allow, disallow or disallowextended (got #{map['bing_grounding'].inspect})"
+        end
+        if map.key?("bing_training") && map["bing_training"] != "disallow"
+          ctx.errs << "_config.yml: #{path}.bing_training must be disallow (got #{map['bing_training'].inspect})"
+        end
       end
-      Schema.register(Key.new(name: "robots", type: :map, keys: %w[image_preview],
-                              message: "must be a map with image_preview: none, standard or large", check: robots_img))
+      Schema.register(Key.new(name: "robots", type: :map, keys: %w[image_preview bing_grounding bing_training],
+                              message: "must be a map with image_preview, bing_grounding or bing_training", check: robots_opts))
     end
   end
 end

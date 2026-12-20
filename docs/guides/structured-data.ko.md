@@ -2,7 +2,7 @@
 lang: ko
 permalink: /ko/guides/structured-data/
 translation_of: true
-source_rev: sha256:b09f513ea17d
+source_rev: sha256:491e0c93eb7e
 nav_order: 80
 title: 구조화 데이터
 description: 테마가 모든 페이지에 넣는 schema.org JSON-LD 그래프가 무엇을 담는지, 그리고 발행자, 작성자, 페이지 종류 같은 값을 설정하는 방법을 설명합니다.
@@ -10,7 +10,7 @@ summary: "_config.yml에 url:을 설정하면 모든 페이지가 레이아웃�
 sources:
   - {title: "schema.org vocabulary", url: "https://schema.org/docs/full.html"}
   - {title: "Google Search Central: General structured data guidelines", url: "https://developers.google.com/search/docs/appearance/structured-data/sd-policies"}
-last_modified_at: 2026-12-19T14:46:42+00:00
+last_modified_at: 2026-12-20T00:07:27+00:00
 ---
 # 구조화 데이터
 
@@ -111,3 +111,9 @@ term_set: /glossary/
 `offers`, `organizer`, `acceptedAnswer`처럼 속성 아래에 하나만 있는 객체도 최상위 노드처럼 그 `@type`의 규칙으로 검사합니다. 여기서 어긋난 점(필수 속성 누락, 없는 유형이나 속성, 상대 URL, ISO 8601이 아닌 날짜)은 "(a warning in a nested object, an error in the next major version)"로 끝나는 경고로 알려 주고, 다음 메이저 버전부터는 오류가 됩니다. `@type`이 없는 중첩 객체에는 `@type`을 요구하지 않고, 답이 빈 질문은 계속 오류입니다. 예를 들어 행사의 `offers`에 `url`만 있고 `price`와 `priceCurrency`가 없으면 경고가 나옵니다. `event` 레이아웃에서는 `tickets: {url, price, currency}`가 둘 다 넣고 가격을 페이지에도 보여 줍니다([행사 예](../layouts/detail/index.ko.md#행사) 참고). 다른 곳에서는 front matter에 `schema: {offers: {type: Offer, price: 0, priceCurrency: KRW, url: ...}}`로 판매 정보를 쓰고, 가격을 페이지에도 보여 주어 독자가 볼 수 없는 내용을 마크업에 쓰지 않도록 하세요.
 
 `--rich-results`를 더하면 Google 검색이 리치 결과를 보여 주기 전에 요구하는 항목도 경고로 알려 줍니다. 채용 공고의 `jobLocation`과 `addressCountry`(원격 근무라면 `applicantLocationRequirements`), 행사 장소의 우편 주소나 온라인 URL, 모든 이동 경로 항목의 이름과 위치와 링크, 소프트웨어의 가격과 평점 또는 리뷰, 상품의 리뷰나 평점이나 판매 정보, 프로필 페이지의 이름 있는 주 엔터티입니다. Google이 종료한 리치 결과(2023년부터 정부와 보건 사이트로 한정되었다가 2026년에 사라진 FAQ, HowTo, 사이트링크 검색창, 2025년 6월에 정리된 강좌 정보, ClaimReview, 예상 연봉, 학습 동영상, 특별 공지, Book Actions. 차량 목록은 제외하는데, 그 Car와 offers는 여전히 제품 스니펫이 되기 때문입니다)의 마크업도 알려 줍니다. 이 마크업은 여전히 올바르고 의미 정보로 남으며, 사라진 것은 리치 결과뿐입니다. 글, 조직, 사람, 팟캐스트 에피소드 노드에는 Google의 추가 요구 사항이 없습니다(adr:modootoday/20261217004557).
+
+## Schema.org v30과 NLWeb 스키마 피드
+
+Schema.org v30.0/v30.1에서 `Quantity`가 `Intangible`에서 `DataType`으로 바뀌며 `Distance`, `Duration`, `Energy`, `Mass`의 `Thing` 속성이 제거되었습니다. `modootoday-check`는 이 유형에 `name`, `description`, `url`, `identifier`가 있으면 오류로 알립니다(`adr:modootoday/20261219144503`).
+
+정적 NLWeb 대량 탐색(서버 불필요)을 켜려면 `schemamap.xml` 스텁(`layout: schemamap`), `.jsonl` 스텁(`layout: schema-feed`, 선택 키 `collection:`, `section:`, `feed_lang:`), `robots.txt`의 `schemamap: /schemamap.xml`을 추가하세요. `modootoday-check`는 `schemamap*.xml` 네임스페이스, `sf:contentType`, 각 JSON-LD 줄(`@context`, `@type`, `@id`, `url`, 절대 `https://` URL)을 검사합니다. 동적 NLWeb 질의 엔드포인트(`/ask`, `/mcp`)는 GitHub Pages 밖의 외부 Worker나 서버 사이드카가 필요합니다.

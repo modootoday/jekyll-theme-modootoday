@@ -1,12 +1,29 @@
 {%- comment -%}md-components v1 robots.txt, from a stub robots.txt at the site root with front matter layout: robots. ai: allow-all
-(default), block-training or block-all-ai; disallow: paths no crawler may fetch; sitemaps: paths or URLs (default /sitemap.xml
-with jekyll-sitemap), or false; the body is appended. Crawlers read it only at the host root (adr:modootoday/20261217005009).{%- endcomment -%}
+(default), block-training or block-all-ai; usage_ai_training: true/false (default true in block-training and block-all-ai,
+emits User-agent: __usage_ai-training); content_usage: {train_ai, ai_use, search} with "y"/"n" (IETF aipref Content-Usage);
+disallow: paths no crawler may fetch; sitemaps: paths or URLs (default /sitemap.xml with jekyll-sitemap or layout: sitemap),
+or false; schemamap: path or URL (or false) for NLWeb Schema Feeds; the body is appended.
+Crawlers read it only at the host root (adr:modootoday/20261217005009, adr:modootoday/20261219144502, adr:modootoday/20261219144503).{%- endcomment -%}
 {%- assign _ai = page.ai | default: "allow-all" -%}
 {%- assign _train = "GPTBot ClaudeBot Google-Extended Applebot-Extended CCBot meta-externalagent Amazonbot Bytespider AI2Bot Webzio-Extended" | split: " " -%}
 {%- assign _answer = "OAI-SearchBot ChatGPT-User Claude-SearchBot Claude-User PerplexityBot Perplexity-User meta-externalfetcher Amzn-SearchBot Amzn-User" | split: " " -%}
 {%- assign _block = "" | split: "" -%}
 {%- if _ai == "block-training" or _ai == "block-all-ai" -%}{%- assign _block = _train -%}{%- endif -%}
 {%- if _ai == "block-all-ai" -%}{%- assign _block = _block | concat: _answer -%}{%- endif -%}
+{%- assign _uat = false -%}
+{%- if page.usage_ai_training == true -%}{%- assign _uat = true -%}
+{%- elsif page.usage_ai_training == nil -%}{%- if _ai == "block-training" or _ai == "block-all-ai" -%}{%- assign _uat = true -%}{%- endif -%}{%- endif -%}
+{%- assign _cu = "" -%}
+{%- if page.content_usage -%}
+  {%- assign _cu_keys = "train_ai ai_use search" | split: " " -%}
+  {%- for _ck in _cu_keys -%}
+    {%- assign _cv = page.content_usage[_ck] -%}
+    {%- if _cv == "y" or _cv == "n" -%}
+      {%- assign _cn = _ck | replace: "_", "-" -%}
+      {%- assign _cu = _cu | append: ", " | append: _cn | append: "=" | append: _cv -%}
+    {%- endif -%}
+  {%- endfor -%}
+{%- endif -%}
 {%- assign _maps = page.sitemaps -%}
 {%- if _maps == nil -%}{%- assign _maps = "" | split: "" -%}
   {%- if site.plugins contains "jekyll-sitemap" or site.gems contains "jekyll-sitemap" -%}{%- assign _maps = "/sitemap.xml" | split: "," -%}
@@ -19,6 +36,11 @@ with jekyll-sitemap), or false; the body is appended. Crawlers read it only at t
 User-agent: {{ _ua }}
 Disallow: /
 {%- endfor %}
+{%- if _uat %}
+
+User-agent: __usage_ai-training
+Disallow: /
+{%- endif %}
 
 User-agent: *
 {%- if page.disallow -%}{%- for _d in page.disallow %}
@@ -26,10 +48,18 @@ Disallow: {{ _d | relative_url }}
 {%- endfor -%}{%- else %}
 Allow: /
 {%- endif -%}
+{%- if _cu != "" %}
+Content-Usage: {{ _cu | remove_first: ", " }}
+{%- endif -%}
 {%- assign _sm = "" -%}
 {%- for _m in _maps -%}{%- if _m contains "://" -%}{%- assign _sm = _sm | append: "
 Sitemap: " | append: _m -%}{%- elsif site.url and site.url != "" -%}{%- assign _mu = _m | absolute_url -%}{%- assign _sm = _sm | append: "
 Sitemap: " | append: _mu -%}{%- endif -%}{%- endfor -%}
+{%- if page.schemamap and page.schemamap != false -%}
+  {%- if page.schemamap contains "://" -%}{%- assign _sm = _sm | append: "
+Schemamap: " | append: page.schemamap -%}{%- elsif site.url and site.url != "" -%}{%- assign _scu = page.schemamap | absolute_url -%}{%- assign _sm = _sm | append: "
+Schemamap: " | append: _scu -%}{%- endif -%}
+{%- endif -%}
 {%- if _sm != "" %}
 {{ _sm }}
 {%- endif -%}

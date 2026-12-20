@@ -2,11 +2,11 @@
 lang: ja
 permalink: /ja/reference/api/
 translation_of: true
-source_rev: sha256:bad300a006f4
+source_rev: sha256:0a59eee97fc6
 nav_order: 10
 title: 公開 API
 description: このテーマがサイト向けに文書化している名前、クラス、include、ファイルをまとめます。メジャーバージョンの中では変わらず、変わるときの決まりも説明します。
-last_modified_at: 2026-12-19T19:07:06+00:00
+last_modified_at: 2026-12-20T00:07:27+00:00
 ---
 # 公開 API
 
@@ -66,7 +66,7 @@ last_modified_at: 2026-12-19T19:07:06+00:00
 | [ドキュメント拡張](../layouts/docs-extra/index.ja.md) | `reference`, `changelog`, `roadmap`, `glossary`, `hub`, `course`, `book` |
 | [文書](../layouts/documents/index.ja.md) | `legal`, `accessibility`, `resume` |
 | [AI エージェント](../guides/agents.ja.md) | `twin`, `llms`, `llms-full` |
-| [設定: robots.txt](../guides/configuration.ja.md#robotstxt-と-ai-クローラー) | `robots`, `sitemap` |
+| [設定: robots.txt](../guides/configuration.ja.md#robotstxt-と-ai-クローラー) | `robots`, `sitemap`, `schemamap`, `schema-feed` |
 | [設定: IndexNow](../guides/configuration.ja.md#indexnow) | `indexnow` |
 | 内部用 | `detail`。詳細ページのレイアウトの土台なので、そのどれかを使ってください |
 

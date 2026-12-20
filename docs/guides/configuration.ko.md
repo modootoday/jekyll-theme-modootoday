@@ -2,7 +2,7 @@
 lang: ko
 permalink: /ko/guides/configuration/
 translation_of: true
-source_rev: sha256:bfc7d6fba6cb
+source_rev: sha256:8cbc0a9c8c51
 nav_order: 20
 title: 설정
 description: _config.yml의 modootoday 키 아래에 두는 사이트 전체 설정을 모두 정리하고, 각 설정의 기본값, 바뀌는 점, 자세히 설명하는 페이지를 알려 줍니다.
@@ -12,7 +12,7 @@ sections:
   - head
   - i18n
   - registry
-last_modified_at: 2026-12-19T23:09:35+00:00
+last_modified_at: 2026-12-20T00:07:27+00:00
 ---
 # 설정
 
@@ -239,9 +239,14 @@ sources:
 ---
 layout: robots
 ai: block-training
+usage_ai_training: true
+content_usage: {train_ai: "n", search: "y"}
+schemamap: /schemamap.xml
 disallow: [/drafts/]
 ---
 ```
+
+**1.14 AI 사용 선호 설정(`adr:modootoday/20261219144502`):** `modootoday.robots`는 Bing의 2027년 2~3월 `NOARCHIVE` 전환에 대비해 `bing_grounding`(`allow`, `disallow`, `disallowextended`)과 `bing_training`(`disallow`)도 지원합니다(페이지별 front matter `robots:`로 덮어쓰거나 `false`로 끌 수 있음). `layout: robots`는 `block-training`과 `block-all-ai`에서 기본적으로 `User-agent: __usage_ai-training`을 출력하며(`usage_ai_training: true|false`로 제어), 선택적으로 IETF `aipref` `content_usage:`(`train_ai`, `ai_use`, `search`에 `"y"`/`"n"`)와 NLWeb 스키마 피드용 `schemamap:`을 지원합니다. HTTP `Content-Usage` 응답 헤더는 순수 GitHub Pages 밖의 엣지 프록시가 필요합니다.
 
 크롤러는 `https://example.com/robots.txt`처럼 호스트 루트에 있는 robots.txt만 읽습니다. `https://OWNER.github.io/REPO/`의 프로젝트 사이트에는 자기 호스트 루트가 없어서 robots.txt가 무시되며, `baseurl`이 있으면 `modootoday-check`가 경고합니다. 이런 사이트에서 정책을 정하려면 프로젝트에 사용자 지정 도메인을 쓰거나, `OWNER.github.io` 사용자 또는 조직 사이트에 robots.txt를 두고 `sitemaps:`에 각 프로젝트의 사이트맵을 적으세요. 어느 쪽이든 사이트맵을 Google Search Console과 Bing 웹마스터 도구에도 제출하세요.
 

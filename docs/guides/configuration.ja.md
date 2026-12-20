@@ -2,7 +2,7 @@
 lang: ja
 permalink: /ja/guides/configuration/
 translation_of: true
-source_rev: sha256:bfc7d6fba6cb
+source_rev: sha256:8cbc0a9c8c51
 nav_order: 20
 title: 設定
 description: _config.yml の modootoday キーに書くサイト全体の設定をすべてまとめ、それぞれの既定値、変わる点、詳しく説明しているページを示します。
@@ -12,7 +12,7 @@ sections:
   - head
   - i18n
   - registry
-last_modified_at: 2026-12-19T23:09:35+00:00
+last_modified_at: 2026-12-20T00:07:27+00:00
 ---
 # 設定
 
@@ -239,9 +239,14 @@ sources:
 ---
 layout: robots
 ai: block-training
+usage_ai_training: true
+content_usage: {train_ai: "n", search: "y"}
+schemamap: /schemamap.xml
 disallow: [/drafts/]
 ---
 ```
+
+**1.14 AI 利用ポリシー設定（`adr:modootoday/20261219144502`）:** `modootoday.robots` は Bing の 2027 年 2〜3 月 `NOARCHIVE` 移行に向けて `bing_grounding`（`allow`、`disallow`、`disallowextended`）と `bing_training`（`disallow`）も受け付けます（ページの front matter `robots:` で上書き、`false` で抑制可能）。`layout: robots` は `block-training` と `block-all-ai` で既定で `User-agent: __usage_ai-training` を出力し（`usage_ai_training: true|false` で制御）、任意の IETF `aipref` `content_usage:`（`train_ai`、`ai_use`、`search` に `"y"`/`"n"`）と NLWeb スキーマフィード用の `schemamap:` に対応します。HTTP `Content-Usage` レスポンスヘッダーには素の GitHub Pages 外のエッジプロキシが必要です。
 
 クローラーが読むのは `https://example.com/robots.txt` のようにホストのルートにある robots.txt だけです。`https://OWNER.github.io/REPO/` のプロジェクトサイトには自分のホストのルートがないので robots.txt は無視され、`baseurl` があると `modootoday-check` が警告します。こうしたサイトで方針を決めるには、プロジェクトにカスタムドメインを使うか、`OWNER.github.io` のユーザーまたは組織サイトに robots.txt を置いて `sitemaps:` に各プロジェクトのサイトマップを書きます。どちらの場合も、サイトマップを Google Search Console と Bing Web マスターツールにも送信します。
 

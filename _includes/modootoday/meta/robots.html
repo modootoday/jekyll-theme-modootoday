@@ -1,7 +1,8 @@
 {%- comment -%}The robots meta: noindex (page.noindex, a layout with mt_noindex, a showcase build) and the snippet controls of
 front matter robots: {noindex, nofollow, noimageindex, notranslate, indexifembedded, none, all, nosnippet, max_snippet,
-max_image_preview, max_video_preview, noarchive, unavailable_after}. Only documented directives are printed; modootoday-check
-reports other keys (adr:modootoday/20261217004808). data-mt-sample marks noindex: true, the sample-page flag the checker reads.{%- endcomment -%}
+max_image_preview, max_video_preview, noarchive, unavailable_after, bing_grounding, bing_training}. Only documented
+directives are printed; modootoday-check reports other keys (adr:modootoday/20261217004808, adr:modootoday/20261219144502).
+data-mt-sample marks noindex: true, the sample-page flag the checker reads.{%- endcomment -%}
 {%- assign _rb = page.robots -%}{%- assign _rd = "" -%}
 {%- if page.noindex or layout.mt_noindex or mt_showcase or _rb.noindex == true or _rb.index == false -%}{%- assign _rd = _rd | append: ", noindex" -%}{%- endif -%}
 {%- assign _rf = "nofollow noimageindex notranslate indexifembedded none all" | split: " " -%}
@@ -15,4 +16,12 @@ reports other keys (adr:modootoday/20261217004808). data-mt-sample marks noindex
 {%- if _rb.unavailable_after -%}{%- assign _ru = _rb.unavailable_after | date: "%Y-%m-%dT%H:%M:%S%:z" -%}{%- assign _rd = _rd | append: ", unavailable_after: " | append: _ru -%}{%- endif -%}
 {%- if _rd != "" %}
 <meta name="robots" content="{{ _rd | remove_first: ", " | escape }}"{% if page.noindex %} data-mt-sample{% endif %}>
+{%- endif -%}
+{%- assign _bg = site.modootoday.robots.bing_grounding -%}{%- if _rb and _rb.bing_grounding != nil -%}{%- assign _bg = _rb.bing_grounding -%}{%- endif -%}
+{%- assign _bt = site.modootoday.robots.bing_training -%}{%- if _rb and _rb.bing_training != nil -%}{%- assign _bt = _rb.bing_training -%}{%- endif -%}
+{%- assign _bd = "" -%}
+{%- if _bg == "allow" or _bg == "disallow" or _bg == "disallowextended" -%}{%- assign _bd = _bd | append: ", ai-grounding:" | append: _bg -%}{%- endif -%}
+{%- if _bt == "disallow" -%}{%- assign _bd = _bd | append: ", ai-training:disallow" -%}{%- endif -%}
+{%- if _bd != "" %}
+<meta name="Bingbot" content="{{ _bd | remove_first: ", " | escape }}">
 {%- endif -%}

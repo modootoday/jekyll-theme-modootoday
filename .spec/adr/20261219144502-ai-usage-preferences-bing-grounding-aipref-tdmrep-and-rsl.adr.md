@@ -1,9 +1,9 @@
 ---
 id: adr:modootoday/20261219144502
 title: AI usage preferences for Bing grounding, __usage_ai-training, and IETF aipref
-status: draft
+status: active
 created: 2026-12-19T14:45:00Z
-updated: 2026-12-19T14:52:00Z
+updated: 2026-12-20T00:05:00Z
 rel:
   governs: [_includes/modootoday/meta, _layouts, lib/modootoday/check]
   depends_on: [adr:modootoday/20261217004808, adr:modootoday/20261217005009, adr:modootoday/20261219133600, adr:modootoday/20261219133602]

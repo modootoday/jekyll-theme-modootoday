@@ -88,6 +88,9 @@ class SearchControlsTest < Minitest::Test
       User-agent: Webzio-Extended
       Disallow: /
 
+      User-agent: __usage_ai-training
+      Disallow: /
+
       User-agent: *
       Disallow: /drafts/
 
@@ -98,7 +101,7 @@ class SearchControlsTest < Minitest::Test
     TXT
     all = txt("t/all.txt")
     %w[GPTBot OAI-SearchBot ChatGPT-User ClaudeBot Claude-SearchBot Claude-User PerplexityBot Perplexity-User Google-Extended Applebot-Extended CCBot
-       meta-externalagent meta-externalfetcher Amazonbot Amzn-SearchBot Amzn-User Bytespider AI2Bot Webzio-Extended].each do |ua|
+       meta-externalagent meta-externalfetcher Amazonbot Amzn-SearchBot Amzn-User Bytespider AI2Bot Webzio-Extended __usage_ai-training].each do |ua|
       assert_includes all, "User-agent: #{ua}\nDisallow: /\n"
     end
     refute_match(/Sitemap|Googlebot|User-agent: Applebot\n/, all)

@@ -8,7 +8,7 @@ sections:
   - head
   - i18n
   - registry
-last_modified_at: 2026-12-19T23:09:35+00:00
+last_modified_at: 2026-12-20T00:07:27+00:00
 ---
 # Configuration
 
@@ -235,9 +235,14 @@ Fetchers a user starts, such as `ChatGPT-User`, `Perplexity-User`, `meta-externa
 ---
 layout: robots
 ai: block-training
+usage_ai_training: true
+content_usage: {train_ai: "n", search: "y"}
+schemamap: /schemamap.xml
 disallow: [/drafts/]
 ---
 ```
+
+**1.14 AI usage preferences (`adr:modootoday/20261219144502`):** `modootoday.robots` also accepts `bing_grounding` (`allow`, `disallow`, `disallowextended`) and `bing_training` (`disallow`) ahead of Bing's February–March 2027 `NOARCHIVE` transition (overridable or suppressible with `false` per page via front matter `robots:`). `layout: robots` emits `User-agent: __usage_ai-training` by default in `block-training` and `block-all-ai` (override with `usage_ai_training: true|false`), optional IETF `aipref` `content_usage:` (`train_ai`, `ai_use`, `search` with `"y"`/`"n"`), and optional `schemamap:` for NLWeb Schema Feeds. HTTP `Content-Usage` response headers require an edge proxy outside raw GitHub Pages.
 
 Crawlers read robots.txt only at the root of a host, such as `https://example.com/robots.txt`. A project site at `https://OWNER.github.io/REPO/` has no host root of its own, so its robots.txt is ignored and `modootoday-check` warns when `baseurl` is set. To set a policy there, use a custom domain for the project, or put the robots.txt in the `OWNER.github.io` user or organization site and list each project's sitemap in its `sitemaps:`. Either way, submit the sitemap in Google Search Console and Bing Webmaster Tools too.
 
