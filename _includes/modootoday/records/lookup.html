@@ -2,7 +2,12 @@
 record_index points into the data list, so no pass over the records is needed; where runs only when that index is stale.{%- endcomment -%}
 {%- assign mt_rec = nil -%}{%- assign _rp = page.record | split: "/" -%}{%- assign _rsn = _rp | first -%}{%- assign _rkv = _rp | last -%}
 {%- assign mt_rec_set = site.modootoday.records[_rsn] -%}
-{%- assign _rk = mt_rec_set.key | default: "slug" -%}{%- assign _rn = mt_rec_set.data | default: _rsn -%}
-{%- assign _rd = site.data[_rn] -%}{%- assign _rl = _rd.items | default: _rd -%}
+{%- assign _rn = mt_rec_set.data | default: _rsn -%}{%- assign _drk = "slug" -%}{%- if _rn == "agent_marketplace" -%}{%- assign _drk = "name" -%}{%- endif -%}
+{%- assign _rk = mt_rec_set.key | default: _drk -%}
+{%- assign _rd = site.data[_rn] -%}
+{%- if mt_rec_set.list -%}{%- assign _rl = _rd[mt_rec_set.list] -%}
+{%- elsif _rd.items != nil -%}{%- assign _rl = _rd.items -%}
+{%- elsif _rd[_rsn] != nil -%}{%- assign _rl = _rd[_rsn] -%}
+{%- else -%}{%- assign _rl = _rd -%}{%- endif -%}
 {%- if page.record_index != nil -%}{%- assign mt_rec = _rl[page.record_index] -%}{%- endif -%}
 {%- if mt_rec[_rk] != _rkv -%}{%- assign mt_rec = _rl | where: _rk, _rkv | first -%}{%- endif -%}

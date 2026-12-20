@@ -6,6 +6,10 @@ The content rules have their own version header (`md-components v1`) in [RULES.m
 
 ## [Unreleased]
 
+### Added
+
+- Support agent_marketplace SSOT and list key
+
 ## [1.14.0] - 2026-12-20
 
 Visual: docs configuration page height increases from new 1.14 keys (`robots`, `translation_lag`, `webmcp`, `marketplace`) and `llms` shard notes; docs `upgrade`, `cli`, and `api` pages grow with 1.14 sections. No unintended layout changes.

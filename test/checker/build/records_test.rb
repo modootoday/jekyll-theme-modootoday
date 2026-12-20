@@ -40,7 +40,7 @@ class CheckRecordsTest < CheckerCase
   def test_set_shapes
     write File.join(@src, "_config.yml"), "modootoday:\n  records:\n    a: {facts: kind, labels: [x], permalink: /a/, layout: doc, colour: red}\n    b: {facts: [kind], labels: {kind: Kind}, permalink: /b/:key/, layout: post}\n"
     o = check[0]
-    assert_match(/modootoday\.records\.a must be a map of data, key, dir/, o)
+    assert_match(/modootoday\.records\.a must be a map of data, list, key, dir/, o)
     assert_match(/modootoday\.records\.b\.layout must be detail, reference or a detail layout/, o)
     refute_match(/records\.b\.(facts|labels|permalink)/, o)
     write File.join(@src, "_config.yml"), "modootoday: {records: [a]}\n"

@@ -64,7 +64,8 @@ class StubsRecordsTest < StubsCase
   def test_config_errors_exit_2
     { "" => /declare the record sets/, "modootoday: {records: {t: {data: ../x}}}\n" => /\.data: a file name/,
       "modootoday: {records: {t: {dir: _x}}}\n" => /\.dir: a folder/, "modootoday: {records: {t: {permalink: /t/}}}\n" => /:key/,
-      "modootoday: {records: {t: {colour: red}}}\n" => /must be a map of data, key/ }.each do |yaml, msg|
+      "modootoday: {records: {t: {colour: red}}}\n" => /must be a map of data, list, key/,
+      "modootoday: {records: {t: {list: ../x}}}\n" => /\.list: a field name/ }.each do |yaml, msg|
       config yaml
       _, e, code = stubs("--records")
       assert_equal 2, code, yaml
@@ -79,5 +80,30 @@ class StubsRecordsTest < StubsCase
     assert_equal [0, "modootoday-stubs: up to date\n"], stubs("--records", "--aliases", "--write").values_at(2, 0)
     file "_data/tools.json", %([{"slug": "saw", "name": "Saw \\"S\\"", "summary": "Cuts: wood"}]\n)
     assert_equal({ "tools/awl.html.md.txt" => "delete", "tools/awl.md" => "delete" }, plan("--records", "--aliases"))
+  end
+
+  def test_list_key_on_map_file
+    config "modootoday:\n  records:\n    tools: {data: catalog, list: entries, title: name}\n"
+    file "_data/catalog.json", %({"entries": [{"slug": "saw", "name": "Saw"}]}\n)
+    stubs("--records", "--write")
+    assert_equal "---\nlayout: detail\ntitle: \"Saw\"\npermalink: /tools/saw/\nrecord: tools/saw\nrecord_index: 0\ntwin: false\n---\n", read("tools/saw.md")
+  end
+
+  def test_agent_marketplace_ssot_defaults_and_discovery_front_matter
+    config <<~YAML
+      modootoday:
+        records:
+          plugins: {data: agent_marketplace, facts: [category, author, version]}
+          skills: {data: agent_marketplace, facts: [plugin, version]}
+    YAML
+    file "_data/agent_marketplace.json", <<~JSON
+      {
+        "plugins": [{"name": "lantern", "description": "Highlights results.", "version": "2.1.0", "category": "reading", "author": {"name": "Example Works"}}],
+        "skills": [{"name": "tidy-links", "description": "Finds broken links.", "version": "1.2.0", "plugin": "relay"}]
+      }
+    JSON
+    stubs("--records", "--write")
+    assert_equal "---\nlayout: detail\ntitle: \"lantern\"\ndescription: \"Highlights results.\"\npermalink: /plugins/lantern/\nrecord: plugins/lantern\nrecord_index: 0\nmarketplace_plugin: lantern\ntwin: false\n---\n", read("plugins/lantern.md")
+    assert_equal "---\nlayout: detail\ntitle: \"tidy-links\"\ndescription: \"Finds broken links.\"\npermalink: /skills/tidy-links/\nrecord: skills/tidy-links\nrecord_index: 0\nmarketplace_skill: tidy-links\ntwin: false\n---\n", read("skills/tidy-links.md")
   end
 end
