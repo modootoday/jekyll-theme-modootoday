@@ -12,7 +12,7 @@ const measure = () => {
   const r = document.querySelector(".mt-showcase-region");
   const box = (e) => (e ? e.getBoundingClientRect() : null);
   return {
-    style: document.documentElement.dataset.mtShowcase || null, robots: !!document.querySelector('meta[name="robots"][content~="noindex"]'),
+    style: document.documentElement.dataset.mtShowcase || null, robots: [...document.querySelectorAll('meta[name="robots"]')].some((m) => m.content.split(/[\s,]+/).some((t) => t.toLowerCase() === "noindex")),
     shown: !!r && r.checkVisibility(), region: box(r) && { top: box(r).top, bottom: box(r).bottom, height: box(r).height },
     header: box(document.querySelector(".mt-header")), position: r ? getComputedStyle(r).position : null,
     links: r ? [...r.querySelectorAll("a")].filter((a) => a.checkVisibility()).map((a) => a.textContent) : [], cls: window.mtShift,
