@@ -26,7 +26,7 @@ module Modootoday
 
       def check_schemamap(ctx, file)
         doc = REXML::Document.new(File.read(file))
-        unless doc.root&.namespaces&.values&.include?(SF_NS)
+        unless doc.root&.namespaces&.any? { |_, ns| ns == SF_NS }
           ctx.errs << "#{file}: schemamap must declare xmlns:sf=\"#{SF_NS}\""
         end
         doc.get_elements("//url").each_with_index do |u, i|
