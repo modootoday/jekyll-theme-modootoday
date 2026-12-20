@@ -5,9 +5,10 @@ record_index points into the data list, so no pass over the records is needed; w
 {%- assign _rn = mt_rec_set.data | default: _rsn -%}{%- assign _drk = "slug" -%}{%- if _rn == "agent_marketplace" -%}{%- assign _drk = "name" -%}{%- endif -%}
 {%- assign _rk = mt_rec_set.key | default: _drk -%}
 {%- assign _rd = site.data[_rn] -%}
+{%- assign _ri = _rd.items -%}{%- assign _rsk = _rd[_rsn] -%}
 {%- if mt_rec_set.list -%}{%- assign _rl = _rd[mt_rec_set.list] -%}
-{%- elsif _rd.items != nil -%}{%- assign _rl = _rd.items -%}
-{%- elsif _rd[_rsn] != nil -%}{%- assign _rl = _rd[_rsn] -%}
+{%- elsif _ri != nil and _ri != false and _ri != true and _ri.first or _ri.size == 0 and _ri != "" -%}{%- assign _rl = _ri -%}
+{%- elsif _rsk != nil and _rsk != false and _rsk != true and _rsk.first or _rsk.size == 0 and _rsk != "" -%}{%- assign _rl = _rsk -%}
 {%- else -%}{%- assign _rl = _rd -%}{%- endif -%}
 {%- if page.record_index != nil -%}{%- assign mt_rec = _rl[page.record_index] -%}{%- endif -%}
 {%- if mt_rec[_rk] != _rkv -%}{%- assign mt_rec = _rl | where: _rk, _rkv | first -%}{%- endif -%}

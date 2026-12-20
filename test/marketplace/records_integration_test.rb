@@ -74,8 +74,17 @@ class MarketplaceRecordsIntegrationTest < Minitest::Test
             "author" => { "name" => "Bad Actor", "url" => "javascript:alert(1)" },
             "entryUrl" => "https://example.com/.agent-marketplace/entries/evil-link.json",
             "packages" => { "claudeArchive" => { "bytes" => zip_bytes.bytesize, "sha256" => zip_sha, "url" => "https://example.com/#{zip_rel}" } }
+          },
+          {
+            "name" => "edge-author", "version" => "1.0.0", "description" => "Empty and bool author map test.",
+            "category" => "reading", "license" => "MIT", "tags" => [],
+            "author" => { "name" => false, "url" => "https://example.com/no/" },
+            "author_url" => "javascript:alert(2)",
+            "entryUrl" => "https://example.com/.agent-marketplace/entries/edge-author.json",
+            "packages" => { "claudeArchive" => { "bytes" => zip_bytes.bytesize, "sha256" => zip_sha, "url" => "https://example.com/#{zip_rel}" } }
           }
         ],
+        "items" => "non-array-meta",
         "skills" => [
           {
             "name" => "tidy-links", "version" => "1.2.0", "description" => "Finds broken links.",
@@ -90,6 +99,7 @@ class MarketplaceRecordsIntegrationTest < Minitest::Test
       File.write(File.join(src, ".agent-marketplace/catalog.json"), canon)
       File.write(File.join(src, ".agent-marketplace/entries/lantern.json"), Modootoday::Marketplace::Canonical.json({ "name" => "lantern" }))
       File.write(File.join(src, ".agent-marketplace/entries/evil-link.json"), Modootoday::Marketplace::Canonical.json({ "name" => "evil-link" }))
+      File.write(File.join(src, ".agent-marketplace/entries/edge-author.json"), Modootoday::Marketplace::Canonical.json({ "name" => "edge-author" }))
       File.write(File.join(src, ".agent-marketplace/entries/skills/tidy-links.json"), Modootoday::Marketplace::Canonical.json({ "name" => "tidy-links" }))
       File.write(File.join(src, ".agent-marketplace/SHA256SUMS"), "#{zip_sha}  #{zip_rel}\n")
       File.write(File.join(src, ".well-known/ai-catalog.json"), Modootoday::Marketplace::Canonical.json({ "entries" => [], "specVersion" => "1.0" }))
@@ -111,6 +121,11 @@ class MarketplaceRecordsIntegrationTest < Minitest::Test
       evil = File.read(File.join(out, "plugins/evil-link/index.html"))
       assert_includes evil, "<dd>Bad Actor</dd>"
       refute_includes evil, "javascript:alert"
+
+      edge = File.read(File.join(out, "plugins/edge-author/index.html"))
+      refute_includes edge, "<dt>Author</dt>"
+      refute_includes edge, "https://example.com/no/"
+      refute_includes edge, "javascript:alert"
 
       skill = File.read(File.join(out, "skills/tidy-links/index.html"))
       assert_includes skill, 'title="tidy-links skill entry"'

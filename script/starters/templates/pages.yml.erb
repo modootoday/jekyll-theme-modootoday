@@ -99,7 +99,7 @@ jobs:
       - name: Check the built site
         run: bundle exec modootoday-check . _site <%= starter.check.join(" ") %>
 <% end -%>
-<% if mt["marketplace"] && Gem::Version.new(theme.version) >= Gem::Version.new("1.15.0") -%>
+<% if mt["marketplace"].is_a?(Hash) && Gem::Version.new(theme.version) >= Gem::Version.new("1.15.0") -%>
       - name: Check marketplace artifacts
         run: <%= remote? ? "" : "bundle exec " %>modootoday-marketplace . --check
 <% end -%>

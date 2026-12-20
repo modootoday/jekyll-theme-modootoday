@@ -47,7 +47,7 @@ module Modootoday
         s = { "data" => name, "key" => dkey, "dir" => name, "layout" => "detail", "title" => dtitle, "description" => "description" }.merge(set)
         s["permalink"] ||= "/#{s["dir"]}/:key/"
         raise ConfigError, "modootoday.records.#{name}.data: a file name in _data (letters, digits, - and _)" unless s["data"].to_s.match?(NAME)
-        raise ConfigError, "modootoday.records.#{name}.list: a field name (letters, digits, - and _)" unless s["list"].nil? || s["list"].to_s.match?(NAME)
+        raise ConfigError, "modootoday.records.#{name}.list: a field name (letters, digits, - and _)" unless s["list"].nil? || (s["list"].is_a?(String) && s["list"].match?(NAME))
         raise ConfigError, "modootoday.records.#{name}.dir: a folder in SRC, not under _ or ." unless s["dir"].to_s.split("/").all? { |d| d.match?(NAME) && !d.start_with?("_") }
         raise ConfigError, "modootoday.records.#{name}.permalink: a site path with :key, like /#{name}/:key/" unless s["permalink"].to_s.include?(":key")
         %w[layout lang].each { |k| raise ConfigError, "modootoday.records.#{name}.#{k}: letters, digits, - and _ only" unless s[k].nil? || s[k].to_s.match?(NAME) }
@@ -58,9 +58,12 @@ module Modootoday
         file = %w[json yml yaml].map { |ext| "_data/#{set["data"]}.#{ext}" }.find { |f| File.file?(@s.path(f)) }
         raise DataError, "modootoday.records.#{name}: _data/#{set["data"]}.json not found" unless file
         data = load(file)
-        if data.is_a?(Hash)
-          if set["list"] then data = data[set["list"]]
-          elsif data["items"].is_a?(Array) then data = data["items"]
+        if set["list"]
+          raise DataError, "#{file}: list: #{set['list']} requires a map data file" unless data.is_a?(Hash)
+
+          data = data[set["list"]]
+        elsif data.is_a?(Hash)
+          if data["items"].is_a?(Array) then data = data["items"]
           elsif data[name].is_a?(Array) then data = data[name]
           end
         end
@@ -104,8 +107,9 @@ module Modootoday
         fm += ["permalink: #{url}", "record: #{name}/#{key}", "record_index: #{index}"]
         if set["data"] == "agent_marketplace"
           lk = set["list"] || name
-          fm << "marketplace_plugin: #{key}" if lk == "plugins"
-          fm << "marketplace_skill: #{key}" if lk == "skills"
+          mkey = rec["name"].is_a?(String) && rec["name"].match?(KEY) ? rec["name"] : key
+          fm << "marketplace_plugin: #{mkey}" if lk == "plugins"
+          fm << "marketplace_skill: #{mkey}" if lk == "skills"
         end
         fm << "twin: false"
         "---\n#{fm.join("\n")}\n---\n"
