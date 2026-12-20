@@ -8,7 +8,7 @@ sections:
   - head
   - i18n
   - registry
-last_modified_at: 2026-12-20T00:07:27+00:00
+last_modified_at: 2026-12-20T01:16:18+00:00
 ---
 # Configuration
 
@@ -24,7 +24,7 @@ modootoday:
   nav: main
 ```
 
-A description that starts with a release number in bold marks a key, or the newest form of an older one (such as `edit_url: auto`), that is new in the release that added it; a site pinned to an older gem does not have it yet. The key marked **1.8** is `llms`. The keys marked **1.7** are `heading_anchors`, `og_image`, `pwa`, `edit_url`, `feedback`, `build_link`, `banner` and `print`; the keys marked **1.11** are `color`, `view_transitions`, `embed_consent` and `preset`; the keys marked **1.13** are `feed`, `tabs_sync`, `zoom`, `reading_progress` and `content_visibility`; the keys marked **1.14** are `robots`, `translation_lag` and `webmcp`. [Migrate and upgrade](upgrade.md#upgrading) lists what each release added.
+A description that starts with a release number in bold marks a key, or the newest form of an older one (such as `edit_url: auto`), that is new in the release that added it; a site pinned to an older gem does not have it yet. The key marked **1.8** is `llms`. The keys marked **1.7** are `heading_anchors`, `og_image`, `pwa`, `edit_url`, `feedback`, `build_link`, `banner` and `print`; the keys marked **1.11** are `color`, `view_transitions`, `embed_consent` and `preset`; the keys marked **1.13** are `feed`, `tabs_sync`, `zoom`, `reading_progress` and `content_visibility`; the keys marked **1.14** are `robots`, `translation_lag`, `webmcp` and `marketplace`. [Migrate and upgrade](upgrade.md#upgrading) lists what each release added.
 
 | Key | Default | What it does |
 |---|---|---|
@@ -51,6 +51,7 @@ A description that starts with a release number in bold marks a key, or the newe
 | `twins` | stubs | How each page's Markdown copy is published; `source` uses pages without front matter. See [AI agents](agents.md). |
 | `llms` | default | **1.8** `llms.txt`, `llms-full.txt` and (**1.14**) section shard settings: `group_by: nav` groups and orders pages by the nav file, `shards:` lists section shards under `## Sections`, `optional:` adds an `## Optional` section, and `false` turns plugin generation off. See [llms.txt](agents.md#llmstxt). |
 | `aliases` | none | Extra URLs for agents: `md: true` adds `/<page>.md`, `html: true` redirects `/<page>.html`. See [URL aliases](agents.md#url-aliases). |
+| `marketplace` | none | **1.14** Static Agent Marketplace `0.1.0-draft` generator settings: `source` (`skills` or `marketplace`), `input` (for example `_marketplace`), `base` (default `/.agent-marketplace/`, never under `/.well-known/` or `/.claude-plugin/`), `pages`, `site_url`, `marketplace`, `version`, `license`, `lock` and `host_packages`. Run `modootoday-marketplace SRC --write` before Jekyll. See [Static Agent Marketplace](agents.md#static-agent-marketplace). |
 | `records` | none | One page for each entry of a `_data` file. See [Generated pages](../recipes/generated-pages.md). |
 | `seo` | `true` | `false` removes the built-in canonical, `hreflang` and Open Graph tags. |
 | `robots` | none | **1.14** Site-wide snippet defaults, such as `{image_preview: large}`. Front matter `robots:` overrides it per page. See [Snippet controls](#snippet-controls). |

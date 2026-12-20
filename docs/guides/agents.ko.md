@@ -2,7 +2,7 @@
 lang: ko
 permalink: /ko/guides/agents/
 translation_of: true
-source_rev: sha256:e9948df0523e
+source_rev: sha256:46c2b12e2180
 nav_order: 60
 title: AI 에이전트
 description: 페이지마다 Markdown 버전, URL 별칭, llms.txt, llms-full.txt를 게시해 AI 에이전트가 사이트를 쓴 그대로 읽게 합니다.
@@ -10,7 +10,7 @@ sections:
   - twins
   - aliases
   - llms
-last_modified_at: 2026-12-19T18:29:17+00:00
+last_modified_at: 2026-12-20T01:16:18+00:00
 ---
 # AI 에이전트
 
@@ -109,3 +109,31 @@ modootoday:
 코딩 에이전트의 단일 fetch 한도 안에 맞추려면 `section: /guides/`(또는 URL 접두사 목록)와 `permalink: /llms-guides.txt`(하위 폴더에 둘 경우 `path: llms-guides.txt` 포함)를 둔 `layout: llms-full` 스텁을 추가하세요. `/llms.txt`가 이를 `## Sections` 아래에 자동으로 나열합니다(`modootoday.llms.shards` 항목도 함께 표시됩니다). HTML 페이지는 `llms.txt` v2에 맞춰 `/llms.txt`를 `rel="describedby"`로, Markdown 버전을 `rel="alternate" type="text/markdown"`으로 연결합니다. `llms.txt`는 검색 랭킹 신호가 아니라 개발자 문서와 코딩 에이전트를 위한 규약이며, RFC 8615와 SAM 5.1절에 따라 `/.well-known/llms.txt`는 만들지 않습니다.
 
 이 사이트에서 확인해 보세요: [llms.txt](../generated/ko/llms.txt), [llms-full.txt](../generated/ko/llms-full.txt). 내 사이트에서 검사하는 법은 [설치 > 빌드 확인](install.ko.md)에 있습니다.
+
+## Static Agent Marketplace
+
+`modootoday-marketplace`는 정적 Jekyll 사이트에서 [static-agent-marketplace.org](https://static-agent-marketplace.org/spec/draft/) `0.1.0-draft` 규격에 맞는 AI 에이전트 플러그인과 스킬을 배포합니다. Jekyll 빌드 전에 실행하므로 기본 GitHub Pages와 GitHub Actions가 바이트 단위로 같은 결과를 만듭니다.
+
+```yaml
+# _config.yml
+include: [.well-known, .claude-plugin, .agent-marketplace]
+modootoday:
+  marketplace:
+    source: skills           # 또는 marketplace
+    input: _marketplace      # SKILL.md가 Jekyll 처리되지 않도록 분리
+    version: "1.0.0"
+    license: MIT
+    marketplace:
+      name: example-skills
+      owner: {name: Example Publisher}
+```
+
+Jekyll이 `SKILL.md`의 front matter를 변환하지 않도록 원본 `skills/`나 플러그인 디렉터리를 `_marketplace` 아래에 두거나 `exclude:`에 적고, `.nojekyll`은 두지 마세요. GitHub Actions에서는 `actions/upload-pages-artifact`에 `include-hidden-files: true`를 설정합니다. 고정 진입점(`/.well-known/ai-catalog.json`, 스킬이 있을 때의 `/.well-known/agent-skills/index.json`, `/.claude-plugin/marketplace.json`)은 오리진 루트 사용자 정의 도메인(`baseurl: ""`)이 필요하며, `base` 기본값은 `/.agent-marketplace/`이고 `/.well-known/`이나 `/.claude-plugin/` 아래에 둘 수 없습니다.
+
+```sh
+bundle exec modootoday-marketplace . --write
+bundle exec jekyll build
+bundle exec modootoday-check . _site --byte-exact=.well-known,.claude-plugin,.agent-marketplace
+```
+
+생성된 산출물과 `agent-marketplace.lock.json`(불변 버전 경로의 해시 변경 방지)을 함께 커밋하세요. 생성기가 `_data/agent_marketplace.json`도 함께 쓰므로 `_layouts/default.html`은 순서가 고정된 `<link rel="alternate">` 검색 링크를 출력하고, `_layouts/llms.html`은 `## Agent marketplace` 절을 추가하며, `SoftwareApplication` JSON-LD는 같은 `softwareVersion`과 `downloadUrl`을 담습니다. 레거시 폴백(`/.well-known/skills/`, `/.well-known/agent.json`, `/.well-known/mcp*`, `/.well-known/llms.txt`)은 만들지 않습니다.

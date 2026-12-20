@@ -1,9 +1,9 @@
 ---
 id: adr:modootoday/20261219135600
 title: Static Agent Marketplace 0.1.0-draft reference implementation
-status: draft
+status: active
 created: 2026-12-19T13:56:00Z
-updated: 2026-12-19T14:52:00Z
+updated: 2026-12-20T01:15:00Z
 rel:
   governs: [_includes/modootoday, _layouts/llms.html, lib/modootoday/stubs, lib/modootoday/check, example/starters.yml]
   depends_on: [adr:modootoday/20261215002214, adr:modootoday/20261219133600]

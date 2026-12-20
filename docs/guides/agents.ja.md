@@ -2,7 +2,7 @@
 lang: ja
 permalink: /ja/guides/agents/
 translation_of: true
-source_rev: sha256:e9948df0523e
+source_rev: sha256:46c2b12e2180
 nav_order: 60
 title: AI エージェント
 description: ページごとの Markdown 版、URL エイリアス、llms.txt、llms-full.txt を公開し、AI エージェントがサイトを書いたとおりに読めるようにします。
@@ -10,7 +10,7 @@ sections:
   - twins
   - aliases
   - llms
-last_modified_at: 2026-12-19T18:29:17+00:00
+last_modified_at: 2026-12-20T01:16:18+00:00
 ---
 # AI エージェント
 
@@ -109,3 +109,31 @@ modootoday:
 コーディングエージェントの単一 fetch 制限内に収めるには、`section: /guides/`（または URL 接頭辞のリスト）と `permalink: /llms-guides.txt`（サブフォルダーに置く場合は `path: llms-guides.txt` も）を持った `layout: llms-full` のスタブを追加します。`/llms.txt` がこれを `## Sections` の下に自動で並べます（`modootoday.llms.shards` の項目も併せて表示されます）。HTML ページは `llms.txt` v2 に合わせて `/llms.txt` を `rel="describedby"` で、Markdown 版を `rel="alternate" type="text/markdown"` でリンクします。`llms.txt` は検索ランキング要因ではなく開発者ドキュメントとコーディングエージェント向けの規約であり、RFC 8615 と SAM 5.1 節に従って `/.well-known/llms.txt` は作成しません。
 
 このサイトで試せます: [llms.txt](../generated/ja/llms.txt) と [llms-full.txt](../generated/ja/llms-full.txt)。自分のサイトでの確かめ方は[インストール > ビルドを確認する](install.ja.md)にあります。
+
+## Static Agent Marketplace
+
+`modootoday-marketplace` は、静的な Jekyll サイトから [static-agent-marketplace.org](https://static-agent-marketplace.org/spec/draft/) `0.1.0-draft` 準拠の AI エージェント用プラグインとスキルを配信します。Jekyll の前に実行するため、従来の GitHub Pages と GitHub Actions でバイト単位で同じ出力になります。
+
+```yaml
+# _config.yml
+include: [.well-known, .claude-plugin, .agent-marketplace]
+modootoday:
+  marketplace:
+    source: skills           # または marketplace
+    input: _marketplace      # SKILL.md を Jekyll の処理から外す
+    version: "1.0.0"
+    license: MIT
+    marketplace:
+      name: example-skills
+      owner: {name: Example Publisher}
+```
+
+Jekyll が `SKILL.md` の front matter を処理しないよう、元の `skills/` やプラグインのフォルダーは `_marketplace` の下に置くか `exclude:` に追加し、`.nojekyll` は置かないでください。GitHub Actions では `actions/upload-pages-artifact` に `include-hidden-files: true` を設定します。固定のエントリーポイント（`/.well-known/ai-catalog.json`、スキルがあるときの `/.well-known/agent-skills/index.json`、`/.claude-plugin/marketplace.json`）にはオリジンルートのカスタムドメイン（`baseurl: ""`）が必要で、`base` の既定値は `/.agent-marketplace/` であり `/.well-known/` や `/.claude-plugin/` の下には置けません。
+
+```sh
+bundle exec modootoday-marketplace . --write
+bundle exec jekyll build
+bundle exec modootoday-check . _site --byte-exact=.well-known,.claude-plugin,.agent-marketplace
+```
+
+生成されたファイルと `agent-marketplace.lock.json`（不変なバージョン付きパスのダイジェスト変更を防ぐ）を一緒にコミットします。ジェネレーターは `_data/agent_marketplace.json` も書き出すため、`_layouts/default.html` が順序固定の `<link rel="alternate">` 発見リンクを出し、`_layouts/llms.html` が `## Agent marketplace` を追加し、`SoftwareApplication` JSON-LD が一致する `softwareVersion` と `downloadUrl` を含みます。レガシーなフォールバック（`/.well-known/skills/`、`/.well-known/agent.json`、`/.well-known/mcp*`、`/.well-known/llms.txt`）は出しません。

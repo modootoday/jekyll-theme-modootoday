@@ -1,0 +1,19 @@
+{
+  "name": "example-skills-pages",
+  "owner": {
+    "name": "Example Publisher"
+  },
+  "plugins": [
+    {
+      "description": "Greets the user and lists what this example marketplace offers. Use when the user asks what the marketplace contains.",
+      "license": "Apache-2.0",
+      "name": "hello-world",
+      "source": {
+        "sha256": "7abbe6900320b468b523db99e56e1703c352a16ac598949364d894a5f5239014",
+        "source": "archive",
+        "url": "https://plugins.example.com/.agent-marketplace/dist/plugins/hello-world/1.0.0/hello-world.zip"
+      },
+      "version": "1.0.0"
+    }
+  ]
+}

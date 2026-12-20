@@ -13,6 +13,7 @@ The content rules have their own version header (`md-components v1`) in [RULES.m
 - Add opt-in section shards and llms.txt v2 section links (adr:modootoday/20261219133604)
 - Add opt-in layout: sitemap and translation-lag notice (adr:modootoday/20261219133604)
 - Add AI usage preferences, NLWeb Schema Feeds, and Schema.org v30 checks (adr:modootoday/20261219144502, adr:modootoday/20261219144503)
+- Implement Static Agent Marketplace 0.1.0-draft reference (adr:modootoday/20261219135600)
 
 ### Fixed
 

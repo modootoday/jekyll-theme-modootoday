@@ -1,0 +1,21 @@
+{
+  "$schema": "https://static-agent-marketplace.org/schemas/draft/case.schema.json",
+  "id": "reject/version-mismatch",
+  "description": "The marketplace entry says version 1.1.0 and plugin.json says 1.0.0. The generator must stop without publishing anything.",
+  "spec": [
+    "4.2",
+    "4.4"
+  ],
+  "level": "required",
+  "expect": "reject",
+  "rules": [
+    "version-mismatch"
+  ],
+  "parameters": {
+    "base": "/.agent-marketplace/",
+    "hostPackages": [],
+    "pages": "/plugins/",
+    "siteUrl": "https://plugins.example.com",
+    "source": "marketplace"
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "$schema": "https://static-agent-marketplace.org/schemas/draft/case.schema.json",
+  "id": "reject/lock-violation",
+  "description": "Version 1.0.0 was published before with another plugin.json description, and the lock holds that archive digest. Republishing 1.0.0 with new bytes must stop without publishing anything.",
+  "spec": [
+    "4.3",
+    "4.4",
+    "11.1",
+    "11.2",
+    "16.2"
+  ],
+  "level": "required",
+  "expect": "reject",
+  "rules": [
+    "lock-violation"
+  ],
+  "parameters": {
+    "base": "/.agent-marketplace/",
+    "hostPackages": [],
+    "lock": "agent-marketplace.lock.json",
+    "pages": "/plugins/",
+    "siteUrl": "https://plugins.example.com",
+    "source": "marketplace"
+  }
+}

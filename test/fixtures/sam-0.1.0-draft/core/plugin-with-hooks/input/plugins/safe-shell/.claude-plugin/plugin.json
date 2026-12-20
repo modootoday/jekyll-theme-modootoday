@@ -1,0 +1,9 @@
+{
+  "name": "safe-shell",
+  "version": "0.3.0",
+  "description": "Reviews shell commands before they run.",
+  "license": "MIT",
+  "author": {
+    "name": "Example Publisher"
+  }
+}

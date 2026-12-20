@@ -6,7 +6,7 @@ sections:
   - twins
   - aliases
   - llms
-last_modified_at: 2026-12-19T18:29:17+00:00
+last_modified_at: 2026-12-20T01:16:18+00:00
 ---
 # AI agents
 
@@ -105,3 +105,31 @@ modootoday:
 To keep each fetch well within typical coding-agent limits, add section-scoped `layout: llms-full` stubs with `section: /guides/` (or a list of URL prefixes) and `permalink: /llms-guides.txt` (plus `path: llms-guides.txt` if stored in a subfolder). `/llms.txt` lists them automatically under `## Sections` (alongside any explicit `modootoday.llms.shards` entries). Pages link `/llms.txt` with `rel="describedby"` and their Markdown twins with `rel="alternate" type="text/markdown"` per `llms.txt` v2. `llms.txt` is a developer-documentation and coding-agent convention, not a search engine ranking factor; the theme intentionally does not create `/.well-known/llms.txt` (RFC 8615 / SAM section 5.1).
 
 Try them on this site: [llms.txt](../generated/llms.txt) and [llms-full.txt](../generated/llms-full.txt). [Install > Verify the build](install.md#verify-the-build) runs the checks on your own site.
+
+## Static Agent Marketplace
+
+`modootoday-marketplace` publishes AI agent plugins and skills conforming to [static-agent-marketplace.org](https://static-agent-marketplace.org/spec/draft/) `0.1.0-draft` from a static Jekyll site. It runs before Jekyll so classic GitHub Pages and GitHub Actions produce byte-identical output:
+
+```yaml
+# _config.yml
+include: [.well-known, .claude-plugin, .agent-marketplace]
+modootoday:
+  marketplace:
+    source: skills           # or marketplace
+    input: _marketplace      # keeps SKILL.md out of Jekyll processing
+    version: "1.0.0"
+    license: MIT
+    marketplace:
+      name: example-skills
+      owner: {name: Example Publisher}
+```
+
+Keep source `skills/` or plugin directories under `_marketplace` (or list them in `exclude:`) so Jekyll never parses YAML front matter inside `SKILL.md`, and do not add `.nojekyll`. On GitHub Actions, set `include-hidden-files: true` on `actions/upload-pages-artifact`. The fixed entry points (`/.well-known/ai-catalog.json`, `/.well-known/agent-skills/index.json` when skills exist, and `/.claude-plugin/marketplace.json`) require an origin-root custom domain (`baseurl: ""`); `base` defaults to `/.agent-marketplace/` and cannot sit inside `/.well-known/` or `/.claude-plugin/`.
+
+```sh
+bundle exec modootoday-marketplace . --write
+bundle exec jekyll build
+bundle exec modootoday-check . _site --byte-exact=.well-known,.claude-plugin,.agent-marketplace
+```
+
+Commit the generated artifacts together with `agent-marketplace.lock.json` (which prevents digest changes on immutable versioned paths). The generator also writes `_data/agent_marketplace.json` so `_layouts/default.html` emits ordered `<link rel="alternate">` discovery tags, `_layouts/llms.html` adds `## Agent marketplace`, and `SoftwareApplication` JSON-LD includes matching `softwareVersion` and `downloadUrl`. No legacy fallbacks (`/.well-known/skills/`, `/.well-known/agent.json`, `/.well-known/mcp*`, `/.well-known/llms.txt`) are emitted.

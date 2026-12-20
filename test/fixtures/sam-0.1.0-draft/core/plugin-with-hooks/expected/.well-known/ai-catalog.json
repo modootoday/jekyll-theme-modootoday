@@ -1,0 +1,52 @@
+{
+  "entries": [
+    {
+      "description": "Static Agent Marketplace catalog with versions, files and digests.",
+      "extensions": {
+        "https://static-agent-marketplace.org/extensions/profile": {
+          "role": "catalog",
+          "specVersion": "0.1.0-draft"
+        }
+      },
+      "identifier": "urn:air:plugins.example.com:catalog:example-market",
+      "type": "application/json",
+      "url": "https://plugins.example.com/.agent-marketplace/catalog.json"
+    },
+    {
+      "description": "Claude Code plugin marketplace with archive sources.",
+      "extensions": {
+        "https://static-agent-marketplace.org/extensions/profile": {
+          "role": "claude-marketplace"
+        }
+      },
+      "identifier": "urn:air:plugins.example.com:claude-marketplace:example-market-pages",
+      "type": "application/json",
+      "url": "https://plugins.example.com/.claude-plugin/marketplace.json"
+    },
+    {
+      "description": "Reviews shell commands before they run.",
+      "digest": "sha256:930e06e69c39ed13288e04d8e251adaa2c02d9e3453ace44221c0f5d0796c702",
+      "extensions": {
+        "https://static-agent-marketplace.org/extensions/profile": {
+          "role": "claude-plugin-archive"
+        }
+      },
+      "identifier": "urn:air:plugins.example.com:plugin:safe-shell",
+      "type": "application/zip",
+      "url": "https://plugins.example.com/.agent-marketplace/dist/plugins/safe-shell/0.3.0/safe-shell.zip",
+      "version": "0.3.0"
+    },
+    {
+      "description": "Reviews a shell command for destructive or irreversible effects before it runs. Use when the user asks whether a command is safe.",
+      "digest": "sha256:dfb8b04747cb863e2f398d781c4eb9475e21ce71aff400239d352641ac343223",
+      "identifier": "urn:air:plugins.example.com:skill:shell-review",
+      "type": "application/agent-skills+zip",
+      "url": "https://plugins.example.com/.well-known/agent-skills/shell-review/0.3.0/shell-review.zip",
+      "version": "0.3.0"
+    }
+  ],
+  "host": {
+    "displayName": "Example Publisher"
+  },
+  "specVersion": "1.0"
+}

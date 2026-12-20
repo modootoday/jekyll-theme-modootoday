@@ -1,0 +1,20 @@
+{
+  "name": "example-market",
+  "owner": {
+    "name": "Example Publisher",
+    "url": "https://example.com"
+  },
+  "metadata": {
+    "description": "Example plugins for the Static Agent Marketplace conformance suite."
+  },
+  "plugins": [
+    {
+      "name": "safe-shell",
+      "source": "./plugins/safe-shell",
+      "description": "Reviews shell commands before they run.",
+      "version": "0.3.0",
+      "category": "security",
+      "tags": ["review", "shell"]
+    }
+  ]
+}

@@ -2,7 +2,7 @@
 lang: ja
 permalink: /ja/guides/configuration/
 translation_of: true
-source_rev: sha256:8cbc0a9c8c51
+source_rev: sha256:619e6f15094a
 nav_order: 20
 title: 設定
 description: _config.yml の modootoday キーに書くサイト全体の設定をすべてまとめ、それぞれの既定値、変わる点、詳しく説明しているページを示します。
@@ -12,7 +12,7 @@ sections:
   - head
   - i18n
   - registry
-last_modified_at: 2026-12-20T00:07:27+00:00
+last_modified_at: 2026-12-20T01:16:18+00:00
 ---
 # 設定
 
@@ -28,7 +28,7 @@ modootoday:
   nav: main
 ```
 
-説明が太字のリリース番号で始まる行は、その番号のリリースで追加されたキー、または既存のキーの新しい形(`edit_url: auto` など)です。古い gem に固定したサイトにはまだありません。**1.8** の印が付いたキーは `llms`、**1.7** の印が付いたキーは `heading_anchors`、`og_image`、`pwa`、`edit_url`、`feedback`、`build_link`、`banner`、`print`、**1.11** の印が付いたキーは `color`、`view_transitions`、`embed_consent`、`preset`、**1.13** の印が付いたキーは `feed`、`tabs_sync`、`zoom`、`reading_progress`、`content_visibility`、**1.14** の印が付いたキーは `robots`、`translation_lag`、`webmcp` です。リリースごとの追加内容は[移行とアップグレード](upgrade.ja.md#アップグレード)にあります。
+説明が太字のリリース番号で始まる行は、その番号のリリースで追加されたキー、または既存のキーの新しい形(`edit_url: auto` など)です。古い gem に固定したサイトにはまだありません。**1.8** の印が付いたキーは `llms`、**1.7** の印が付いたキーは `heading_anchors`、`og_image`、`pwa`、`edit_url`、`feedback`、`build_link`、`banner`、`print`、**1.11** の印が付いたキーは `color`、`view_transitions`、`embed_consent`、`preset`、**1.13** の印が付いたキーは `feed`、`tabs_sync`、`zoom`、`reading_progress`、`content_visibility`、**1.14** の印が付いたキーは `robots`、`translation_lag`、`webmcp`、`marketplace` です。リリースごとの追加内容は[移行とアップグレード](upgrade.ja.md#アップグレード)にあります。
 
 | キー | 既定値 | 役割 |
 |---|---|---|
@@ -55,6 +55,7 @@ modootoday:
 | `twins` | スタブ | 各ページの Markdown 版の出し方。`source` は front matter のないページを使う。[AI エージェント](agents.ja.md)を参照。 |
 | `llms` | 既定 | **1.8** `llms.txt`、`llms-full.txt` と (**1.14**) セクションシャードの設定。`group_by: nav` はメニューファイルに沿ってグループ化と並べ替えを行い、`shards:` は `## Sections` の下にシャードを並べ、`optional:` は `## Optional` 節を加える。`false` でプラグイン生成を止める。[llms.txt](agents.ja.md#llmstxt)を参照。 |
 | `aliases` | なし | エージェント向けの追加 URL。`md: true` は `/<page>.md` を加え、`html: true` は `/<page>.html` をリダイレクトする。[URL エイリアス](agents.ja.md#url-エイリアス)を参照。 |
+| `marketplace` | なし | **1.14** Static Agent Marketplace `0.1.0-draft` ジェネレーターの設定。`source`（`skills` または `marketplace`）、`input`（例: `_marketplace`）、`base`（既定 `/.agent-marketplace/`、`/.well-known/` や `/.claude-plugin/` 配下は不可）、`pages`、`site_url`、`marketplace`、`version`、`license`、`lock`、`host_packages` を受け取る。Jekyll の前に `modootoday-marketplace SRC --write` を実行する。[Static Agent Marketplace](agents.ja.md#static-agent-marketplace)を参照。 |
 | `records` | なし | `_data` ファイルの項目ごとにページを 1 つ作る。[生成ページ](../recipes/generated-pages.ja.md)を参照。 |
 | `seo` | `true` | `false` で組み込みの canonical、`hreflang`、Open Graph タグを出さない。 |
 | `robots` | なし | **1.14** `{image_preview: large}` のようなサイト全体のスニペットの既定値。ページの front matter の `robots:` が優先する。[スニペットの制御](#スニペットの制御)を参照。 |

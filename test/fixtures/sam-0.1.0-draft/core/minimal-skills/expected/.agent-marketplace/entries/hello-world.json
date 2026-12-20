@@ -1,0 +1,68 @@
+{
+  "$schema": "https://static-agent-marketplace.org/schemas/draft/entry.schema.json",
+  "components": {
+    "agents": [],
+    "commands": [],
+    "hooks": [],
+    "mcpServers": [],
+    "skills": [
+      "hello-world"
+    ]
+  },
+  "description": "Greets the user and lists what this example marketplace offers. Use when the user asks what the marketplace contains.",
+  "entryUrl": "https://plugins.example.com/.agent-marketplace/entries/hello-world.json",
+  "files": [
+    {
+      "bytes": 215,
+      "mode": "0644",
+      "path": ".claude-plugin/plugin.json",
+      "sha256": "5cc25c4a340b84e7e3c42c080ef498f40c5579f98799f8c4d5149f11bdd5f521"
+    },
+    {
+      "bytes": 331,
+      "mode": "0644",
+      "path": "skills/hello-world/SKILL.md",
+      "sha256": "d91b78d5d6b921d3f6f9d735d1c11bf71ce01e94e5ab42a05a2c1d8d46108b90"
+    },
+    {
+      "bytes": 108,
+      "mode": "0644",
+      "path": "skills/hello-world/references/usage.md",
+      "sha256": "bea0728d6638f031ed4a0d8952abb781a6fb515d8158a1ac7e087550e2337595"
+    }
+  ],
+  "hosts": {
+    "antigravity": "native",
+    "claude": "native",
+    "codex": "native",
+    "gemini": "native",
+    "grok": "native"
+  },
+  "install": {
+    "prompts": {
+      "claude": {
+        "commands": [
+          "/plugin marketplace add https://plugins.example.com/.claude-plugin/marketplace.json",
+          "/plugin install hello-world@example-skills-pages"
+        ],
+        "host": "claude",
+        "requiresApproval": false,
+        "sha256": "7abbe6900320b468b523db99e56e1703c352a16ac598949364d894a5f5239014",
+        "text": "Install the \"hello-world\" plugin, version 1.0.0, for Claude Code.\n1. Run: /plugin marketplace add https://plugins.example.com/.claude-plugin/marketplace.json\n2. Run: /plugin install hello-world@example-skills-pages\nThe plugin archive sha256 is 7abbe6900320b468b523db99e56e1703c352a16ac598949364d894a5f5239014. Stop if Claude Code reports a different digest.\nDo not run any other download or shell command."
+      }
+    }
+  },
+  "kind": "plugin",
+  "license": "Apache-2.0",
+  "name": "hello-world",
+  "packages": {
+    "claudeArchive": {
+      "bytes": 1086,
+      "sha256": "7abbe6900320b468b523db99e56e1703c352a16ac598949364d894a5f5239014",
+      "url": "https://plugins.example.com/.agent-marketplace/dist/plugins/hello-world/1.0.0/hello-world.zip"
+    }
+  },
+  "pageUrl": "https://plugins.example.com/plugins/hello-world/",
+  "specVersion": "0.1.0-draft",
+  "version": "1.0.0"
+}

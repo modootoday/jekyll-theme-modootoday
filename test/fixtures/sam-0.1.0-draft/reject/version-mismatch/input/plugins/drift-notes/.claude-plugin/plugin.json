@@ -1,0 +1,6 @@
+{
+  "name": "drift-notes",
+  "version": "1.0.0",
+  "description": "Declares a different version in its entry and in plugin.json.",
+  "license": "Apache-2.0"
+}

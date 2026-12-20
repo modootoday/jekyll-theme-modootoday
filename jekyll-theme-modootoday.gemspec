@@ -27,7 +27,7 @@ Gem::Specification.new do |spec|
   tracked = Dir.glob("**/*", File::FNM_DOTMATCH, base: __dir__) if tracked.empty?
   spec.files = tracked.grep(runtime).select { |f| File.file?(File.join(__dir__, f)) }.sort
   spec.bindir        = "exe"
-  spec.executables   = ["modootoday-check", "modootoday-stubs"]
+  spec.executables   = ["modootoday-check", "modootoday-stubs", "modootoday-marketplace"]
 
   spec.add_runtime_dependency "jekyll", ">= 3.9", "< 5.0"
 end

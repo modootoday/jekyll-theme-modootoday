@@ -1,0 +1,23 @@
+{
+  "$schema": "https://static-agent-marketplace.org/schemas/draft/lock.schema.json",
+  "releases": [
+    {
+      "archives": {
+        ".agent-marketplace/dist/plugins/steady-notes/1.0.0/steady-notes.zip": "1b79b1612947eaaff7d04b84d140d6a441665fb0f19b6f0a2984a77d387a1897"
+      },
+      "kind": "plugin",
+      "name": "steady-notes",
+      "version": "1.0.0"
+    },
+    {
+      "archives": {
+        ".agent-marketplace/dist/skills/steady-notes/1.0.0/steady-notes.claude-ai.zip": "4646d71d8c16ec1ef537a1e2373be4f7a6c83a90779e19f066a732327c08922e",
+        ".well-known/agent-skills/steady-notes/1.0.0/steady-notes.zip": "53fedf1cbc468e81cb472d1fff144df1f27064feea34d078599361589070b47f"
+      },
+      "kind": "skill",
+      "name": "steady-notes",
+      "version": "1.0.0"
+    }
+  ],
+  "specVersion": "0.1.0-draft"
+}

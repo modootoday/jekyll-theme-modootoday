@@ -1,0 +1,15 @@
+{
+  "name": "example-market",
+  "owner": {
+    "name": "Example Publisher"
+  },
+  "plugins": [
+    {
+      "name": "linked-notes",
+      "source": "./plugins/linked-notes",
+      "description": "Holds a skill with a symbolic link inside it.",
+      "version": "1.0.0",
+      "license": "Apache-2.0"
+    }
+  ]
+}

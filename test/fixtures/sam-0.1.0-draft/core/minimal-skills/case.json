@@ -1,0 +1,22 @@
+{
+  "$schema": "https://static-agent-marketplace.org/schemas/draft/case.schema.json",
+  "id": "core/minimal-skills",
+  "description": "Input A with one skill and a reference file. Every core output is produced; no host packages.",
+  "spec": ["4.1", "4.3", "5.1", "5.2", "6.1", "7.1", "7.2", "7.3", "7.4", "8.1", "8.2", "8.3", "9", "10.1", "10.2", "10.4", "12.2", "12.3"],
+  "level": "required",
+  "expect": "accept",
+  "parameters": {
+    "source": "skills",
+    "siteUrl": "https://plugins.example.com",
+    "base": "/.agent-marketplace/",
+    "pages": "/plugins/",
+    "marketplace": {
+      "name": "example-skills",
+      "owner": {
+        "name": "Example Publisher"
+      }
+    },
+    "version": "1.0.0",
+    "hostPackages": []
+  }
+}

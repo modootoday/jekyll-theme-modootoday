@@ -1,0 +1,15 @@
+{
+  "name": "example-market",
+  "owner": {
+    "name": "Example Publisher"
+  },
+  "plugins": [
+    {
+      "name": "leaky-notes",
+      "source": "./plugins/leaky-notes",
+      "description": "Links to a file outside its own directory.",
+      "version": "1.0.0",
+      "license": "MIT"
+    }
+  ]
+}

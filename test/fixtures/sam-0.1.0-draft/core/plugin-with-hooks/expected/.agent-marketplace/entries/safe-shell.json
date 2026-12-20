@@ -1,0 +1,98 @@
+{
+  "$schema": "https://static-agent-marketplace.org/schemas/draft/entry.schema.json",
+  "author": {
+    "name": "Example Publisher"
+  },
+  "category": "security",
+  "components": {
+    "agents": [
+      "agents/reviewer.md"
+    ],
+    "commands": [],
+    "hooks": [
+      {
+        "command": "${CLAUDE_PLUGIN_ROOT}/hooks/check-command.sh",
+        "event": "PreToolUse",
+        "matcher": "Bash",
+        "timeout": 10,
+        "type": "command"
+      }
+    ],
+    "mcpServers": [],
+    "skills": [
+      "shell-review"
+    ]
+  },
+  "description": "Reviews shell commands before they run.",
+  "entryUrl": "https://plugins.example.com/.agent-marketplace/entries/safe-shell.json",
+  "files": [
+    {
+      "bytes": 180,
+      "mode": "0644",
+      "path": ".claude-plugin/plugin.json",
+      "sha256": "5408edb252287d56a4f611206d44c8bf9eb5da55267ffbcc8e16e0c2c0456c82"
+    },
+    {
+      "bytes": 235,
+      "mode": "0644",
+      "path": "agents/reviewer.md",
+      "sha256": "08458dc3789450de9a6c570526aac5de98b2500e936f004e2e11cb3715ce4f1f"
+    },
+    {
+      "bytes": 101,
+      "mode": "0755",
+      "path": "hooks/check-command.sh",
+      "sha256": "70ab3b36fe9ed2442376948b1169e22f66afa9e721e2acbaa8475fd87d802a63"
+    },
+    {
+      "bytes": 271,
+      "mode": "0644",
+      "path": "hooks/hooks.json",
+      "sha256": "f12174ac379f3db0737198fcce3d9235275ba5eece423485a67cd3884418c87a"
+    },
+    {
+      "bytes": 357,
+      "mode": "0644",
+      "path": "skills/shell-review/SKILL.md",
+      "sha256": "f3c24b0b1c8c0c466daf20ecb0b31388de1d98d4f8237921301907ff71928d2a"
+    }
+  ],
+  "hosts": {
+    "antigravity": "partial",
+    "claude": "native",
+    "codex": "partial",
+    "gemini": "partial",
+    "grok": "native"
+  },
+  "install": {
+    "prompts": {
+      "claude": {
+        "commands": [
+          "/plugin marketplace add https://plugins.example.com/.claude-plugin/marketplace.json",
+          "/plugin install safe-shell@example-market-pages"
+        ],
+        "host": "claude",
+        "requiresApproval": true,
+        "sha256": "930e06e69c39ed13288e04d8e251adaa2c02d9e3453ace44221c0f5d0796c702",
+        "text": "Install the \"safe-shell\" plugin, version 0.3.0, for Claude Code.\n1. Run: /plugin marketplace add https://plugins.example.com/.claude-plugin/marketplace.json\n2. Run: /plugin install safe-shell@example-market-pages\n3. Before enabling it, show me its hooks (PreToolUse) and MCP servers (none) and wait for my approval.\nThe plugin archive sha256 is 930e06e69c39ed13288e04d8e251adaa2c02d9e3453ace44221c0f5d0796c702. Stop if Claude Code reports a different digest.\nDo not run any other download or shell command."
+      }
+    }
+  },
+  "kind": "plugin",
+  "license": "MIT",
+  "name": "safe-shell",
+  "packages": {
+    "claudeArchive": {
+      "bytes": 1766,
+      "sha256": "930e06e69c39ed13288e04d8e251adaa2c02d9e3453ace44221c0f5d0796c702",
+      "url": "https://plugins.example.com/.agent-marketplace/dist/plugins/safe-shell/0.3.0/safe-shell.zip"
+    }
+  },
+  "pageUrl": "https://plugins.example.com/plugins/safe-shell/",
+  "specVersion": "0.1.0-draft",
+  "tags": [
+    "review",
+    "shell"
+  ],
+  "version": "0.3.0"
+}

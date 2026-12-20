@@ -1,0 +1,15 @@
+{
+  "$schema": "https://static-agent-marketplace.org/schemas/draft/case.schema.json",
+  "id": "core/plugin-with-hooks",
+  "description": "Input B with one plugin that has a skill, an agent and a blocking PreToolUse hook backed by an executable script.",
+  "spec": ["4.2", "4.3", "7.3", "7.5", "8.3", "10.3", "12.1", "12.2", "13.3"],
+  "level": "required",
+  "expect": "accept",
+  "parameters": {
+    "source": "marketplace",
+    "siteUrl": "https://plugins.example.com",
+    "base": "/.agent-marketplace/",
+    "pages": "/plugins/",
+    "hostPackages": []
+  }
+}
