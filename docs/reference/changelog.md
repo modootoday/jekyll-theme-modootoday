@@ -4,13 +4,27 @@ title: Changelog
 description: Every release of the theme, newest first, with a one-line lead for each change and a link to its full notes.
 feed: /changelog.xml
 releases_feed: https://github.com/modootoday/jekyll-theme-modootoday/releases.atom
-last_modified_at: 2026-12-19T03:10:14+00:00
+last_modified_at: 2026-12-20T07:20:49+00:00
 ---
 # Changelog
 
 Every release, newest first, with the opening words of each change. The full entries, with the reasons and the decisions they cite, are in [CHANGELOG.md](https://github.com/modootoday/jekyll-theme-modootoday/blob/main/CHANGELOG.md); each version links its release on GitHub. To move a site to a newer release, read [Migrate and upgrade](../guides/upgrade.md). Feed readers can follow [this list as Atom](../changelog.xml), one entry per release, or [GitHub's releases feed](https://github.com/modootoday/jekyll-theme-modootoday/releases.atom).
 
 <!-- spec:docs-index:begin -->
+## 1.14
+
+### [1.14.0](https://github.com/modootoday/jekyll-theme-modootoday/releases/tag/v1.14.0) – 2026-12-20
+
+- **Added (6)**
+  - Emit author ProfilePage mainEntity, data-nosnippet, and site robots image_preview
+  - Add Search v2 language shards, heading anchors, and opt-in WebMCP
+  - Add opt-in section shards and llms.txt v2 section links
+  - Add opt-in layout: sitemap and translation-lag notice
+  - Add AI usage preferences, NLWeb Schema Feeds, and Schema.org v30 checks
+  - Implement Static Agent Marketplace 0.1.0-draft reference
+- **Fixed (1)**
+  - Resolve pre-1.14.0 security, WebMCP, checker, and CLI findings
+
 ## 1.13
 
 ### [1.13.0](https://github.com/modootoday/jekyll-theme-modootoday/releases/tag/v1.13.0) – 2026-12-19
