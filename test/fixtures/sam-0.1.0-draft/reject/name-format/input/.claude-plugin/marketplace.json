@@ -1,0 +1,15 @@
+{
+  "name": "example-market",
+  "owner": {
+    "name": "Example Publisher"
+  },
+  "plugins": [
+    {
+      "name": "Notes_Tool",
+      "source": "./plugins/Notes_Tool",
+      "description": "Has a name that is not lowercase kebab case.",
+      "version": "1.0.0",
+      "license": "Apache-2.0"
+    }
+  ]
+}

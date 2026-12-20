@@ -1,0 +1,20 @@
+{
+  "$schema": "https://static-agent-marketplace.org/schemas/draft/case.schema.json",
+  "id": "reject/name-format",
+  "description": "A plugin name has capital letters and an underscore. The generator must stop without publishing anything.",
+  "spec": [
+    "4.4"
+  ],
+  "level": "required",
+  "expect": "reject",
+  "rules": [
+    "name-format"
+  ],
+  "parameters": {
+    "base": "/.agent-marketplace/",
+    "hostPackages": [],
+    "pages": "/plugins/",
+    "siteUrl": "https://plugins.example.com",
+    "source": "marketplace"
+  }
+}

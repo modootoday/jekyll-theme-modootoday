@@ -1,0 +1,51 @@
+{
+  "$schema": "https://static-agent-marketplace.org/schemas/draft/entry.schema.json",
+  "description": "Greets the user and lists what this example marketplace offers. Use when the user asks what the marketplace contains.",
+  "entryUrl": "https://plugins.example.com/.agent-marketplace/entries/skills/hello-world.json",
+  "files": [
+    {
+      "bytes": 331,
+      "mode": "0644",
+      "path": "SKILL.md",
+      "sha256": "d91b78d5d6b921d3f6f9d735d1c11bf71ce01e94e5ab42a05a2c1d8d46108b90"
+    },
+    {
+      "bytes": 108,
+      "mode": "0644",
+      "path": "references/usage.md",
+      "sha256": "bea0728d6638f031ed4a0d8952abb781a6fb515d8158a1ac7e087550e2337595"
+    }
+  ],
+  "install": {
+    "prompts": {
+      "agent-skills": {
+        "commands": [
+          "npx skills add https://plugins.example.com"
+        ],
+        "host": "agent-skills",
+        "requiresApproval": false,
+        "sha256": "32386935b8b95dbe11f82548216b34f88b48cbe7740d0aabb6a4cd6057afb490",
+        "text": "Install the \"hello-world\" skill, version 1.0.0, with the skills CLI.\n1. Run: npx skills add https://plugins.example.com\n2. When it lists the skills on that site, select only \"hello-world\".\nThe skill archive sha256 is 32386935b8b95dbe11f82548216b34f88b48cbe7740d0aabb6a4cd6057afb490. Stop if the CLI reports a digest mismatch.\nDo not run any other download or shell command."
+      }
+    }
+  },
+  "kind": "skill",
+  "license": "Apache-2.0",
+  "name": "hello-world",
+  "packages": {
+    "claudeAiUpload": {
+      "bytes": 715,
+      "sha256": "89abaf0bd90df537c857beafde5ede03fb3c49b16addfa9fd1a11301ecb5b9d9",
+      "url": "https://plugins.example.com/.agent-marketplace/dist/skills/hello-world/1.0.0/hello-world.claude-ai.zip"
+    },
+    "skillArchive": {
+      "bytes": 667,
+      "sha256": "32386935b8b95dbe11f82548216b34f88b48cbe7740d0aabb6a4cd6057afb490",
+      "url": "https://plugins.example.com/.well-known/agent-skills/hello-world/1.0.0/hello-world.zip"
+    }
+  },
+  "pageUrl": "https://plugins.example.com/plugins/hello-world/skills/hello-world/",
+  "plugin": "hello-world",
+  "specVersion": "0.1.0-draft",
+  "version": "1.0.0"
+}

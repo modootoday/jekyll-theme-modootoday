@@ -1,0 +1,12 @@
+{
+  "$schema": "https://schemas.agentskills.io/discovery/0.2.0/schema.json",
+  "skills": [
+    {
+      "description": "Greets the user and lists what this example marketplace offers. Use when the user asks what the marketplace contains.",
+      "digest": "sha256:32386935b8b95dbe11f82548216b34f88b48cbe7740d0aabb6a4cd6057afb490",
+      "name": "hello-world",
+      "type": "archive",
+      "url": "https://plugins.example.com/.well-known/agent-skills/hello-world/1.0.0/hello-world.zip"
+    }
+  ]
+}

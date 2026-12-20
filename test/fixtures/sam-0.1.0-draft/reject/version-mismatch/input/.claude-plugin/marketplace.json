@@ -1,0 +1,15 @@
+{
+  "name": "example-market",
+  "owner": {
+    "name": "Example Publisher"
+  },
+  "plugins": [
+    {
+      "name": "drift-notes",
+      "source": "./plugins/drift-notes",
+      "description": "Declares a different version in its entry and in plugin.json.",
+      "version": "1.1.0",
+      "license": "Apache-2.0"
+    }
+  ]
+}

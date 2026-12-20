@@ -53,9 +53,11 @@ applicationCategory, operatingSystem, softwareVersion, offers. CreativeWork (pro
 {%- if page.date and _sc.datePublished == nil %},"datePublished":{{ page.date | date_to_xmlschema | jsonify }}{% endif -%}
 {%- if page.audio and _sc.associatedMedia == nil %},"associatedMedia":{"@type":"AudioObject","contentUrl":{{ page.audio | absolute_url | jsonify }}{% if page.duration %},"duration":"PT{{ page.duration }}M"{% endif %}{% if page.audio_type %},"encodingFormat":{{ page.audio_type | jsonify }}{% endif %}}{% endif -%}
 {%- when "SoftwareApplication" -%}
+{%- assign _sam_p = nil -%}{%- if page.marketplace_plugin and site.data.agent_marketplace -%}{%- assign _sam_p = site.data.agent_marketplace.plugins | where: "name", page.marketplace_plugin | first -%}{%- endif -%}
 {%- if page.app_category and _sc.applicationCategory == nil %},"applicationCategory":{{ page.app_category | jsonify }}{% endif -%}
 {%- if page.os and _sc.operatingSystem == nil %},"operatingSystem":{{ page.os | jsonify }}{% endif -%}
-{%- if page.version and _sc.softwareVersion == nil %},"softwareVersion":{{ page.version | append: "" | jsonify }}{% endif -%}
+{%- assign _sw_v = page.version | default: _sam_p.version -%}{%- if _sw_v and _sc.softwareVersion == nil %},"softwareVersion":{{ _sw_v | append: "" | jsonify }}{% endif -%}
+{%- assign _sw_dl = page.download_url | default: _sam_p.packages.claudeArchive.url -%}{%- if _sw_dl and _sc.downloadUrl == nil %},"downloadUrl":{{ _sw_dl | absolute_url | jsonify }}{% endif -%}
 {%- if page.price != nil and page.currency and _sc.offers == nil -%}{%- include modootoday/detail/number.html value=page.price free=true -%}
 {%- if mt_number != nil %},"offers":{"@type":"Offer","price":{{ mt_number | jsonify }},"priceCurrency":{{ page.currency | jsonify }}}{% endif -%}
 {%- endif -%}

@@ -1,0 +1,21 @@
+{
+  "$schema": "https://static-agent-marketplace.org/schemas/draft/case.schema.json",
+  "id": "reject/path-escape",
+  "description": "A marketplace entry names an agent file outside its plugin directory. The generator must stop without publishing anything.",
+  "spec": [
+    "4.2",
+    "4.4"
+  ],
+  "level": "required",
+  "expect": "reject",
+  "rules": [
+    "path-escape"
+  ],
+  "parameters": {
+    "base": "/.agent-marketplace/",
+    "hostPackages": [],
+    "pages": "/plugins/",
+    "siteUrl": "https://plugins.example.com",
+    "source": "marketplace"
+  }
+}

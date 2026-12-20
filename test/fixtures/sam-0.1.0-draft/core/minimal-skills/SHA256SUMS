@@ -1,0 +1,14 @@
+6050c2e12a03c215383ef1da4e6134bdad5b9f26c1b50c35b0d151fbb633993f  .agent-marketplace/SHA256SUMS
+26f1e4d82b78039710d37cdac4651c1723001ec33aa4714a3dd3244b48b14687  .agent-marketplace/catalog.json
+7abbe6900320b468b523db99e56e1703c352a16ac598949364d894a5f5239014  .agent-marketplace/dist/plugins/hello-world/1.0.0/hello-world.zip
+89abaf0bd90df537c857beafde5ede03fb3c49b16addfa9fd1a11301ecb5b9d9  .agent-marketplace/dist/skills/hello-world/1.0.0/hello-world.claude-ai.zip
+9e308893466eed2ffbac65c2d47e3db1ab58518984f0468057ac0ca475aebca2  .agent-marketplace/entries/hello-world.json
+cc249351e5de4711c0148cbb46ab61d6ad20b14dc5d8f9b889270bafcdcda250  .agent-marketplace/entries/skills/hello-world.json
+de544899d452b0c8df4b394de988b337393b603aa2900454b7834b7ff8e7f301  .claude-plugin/marketplace.json
+32386935b8b95dbe11f82548216b34f88b48cbe7740d0aabb6a4cd6057afb490  .well-known/agent-skills/hello-world/1.0.0/hello-world.zip
+a03abb089c49045a7ae46763919239d7993deaf40909e5cdb1f92b5c6e42374b  .well-known/agent-skills/index.json
+80527d632e5c19932596a2aebd26af58b9b30ffdfb1188f1ab303ded85829a64  .well-known/ai-catalog.json
+4566a0403bc1aa3571c17d69d149d59bae8862371807cad02dc6217eebcdfa4c  _fragments/head-plugin-hello-world.html
+102f259d4ca5efde33f25a249a58c815878239890554b6a0acbe088c5a4b66a8  _fragments/head-site.html
+abc95424e49ada8b5441a02972fbacd2fbb29d3875870bfcdd9bfd177828282a  _fragments/head-skill-hello-world.html
+5698e059c1ec2eb59b7bf6d9e12b12e2f53f8f0d59f9cea4191e502e03ae8c9f  _fragments/llms-section.md

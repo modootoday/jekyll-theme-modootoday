@@ -1,0 +1,12 @@
+{
+  "name": "example-market",
+  "owner": {
+    "name": "Example Publisher"
+  },
+  "plugins": [
+    {
+      "name": "steady-notes",
+      "source": "./plugins/steady-notes"
+    }
+  ]
+}

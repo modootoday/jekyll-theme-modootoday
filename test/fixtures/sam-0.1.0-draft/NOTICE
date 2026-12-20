@@ -1,0 +1,6 @@
+Static Agent Marketplace 0.1.0-draft conformance suite fixtures (core/ and reject/).
+Source: https://github.com/static-agent-marketplace/static-agent-marketplace-spec (conformance/draft/)
+License: Apache License 2.0 (Copyright 2026 Static Agent Marketplace contributors).
+
+Note: reject/symlink/input/plugins/linked-notes/skills/linked-notes/notes.md (a symlink
+to SKILL.md) is omitted from git and created dynamically by test/marketplace/conformance_test.rb.

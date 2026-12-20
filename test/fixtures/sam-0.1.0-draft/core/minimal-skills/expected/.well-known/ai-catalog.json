@@ -1,0 +1,52 @@
+{
+  "entries": [
+    {
+      "description": "Static Agent Marketplace catalog with versions, files and digests.",
+      "extensions": {
+        "https://static-agent-marketplace.org/extensions/profile": {
+          "role": "catalog",
+          "specVersion": "0.1.0-draft"
+        }
+      },
+      "identifier": "urn:air:plugins.example.com:catalog:example-skills",
+      "type": "application/json",
+      "url": "https://plugins.example.com/.agent-marketplace/catalog.json"
+    },
+    {
+      "description": "Claude Code plugin marketplace with archive sources.",
+      "extensions": {
+        "https://static-agent-marketplace.org/extensions/profile": {
+          "role": "claude-marketplace"
+        }
+      },
+      "identifier": "urn:air:plugins.example.com:claude-marketplace:example-skills-pages",
+      "type": "application/json",
+      "url": "https://plugins.example.com/.claude-plugin/marketplace.json"
+    },
+    {
+      "description": "Greets the user and lists what this example marketplace offers. Use when the user asks what the marketplace contains.",
+      "digest": "sha256:7abbe6900320b468b523db99e56e1703c352a16ac598949364d894a5f5239014",
+      "extensions": {
+        "https://static-agent-marketplace.org/extensions/profile": {
+          "role": "claude-plugin-archive"
+        }
+      },
+      "identifier": "urn:air:plugins.example.com:plugin:hello-world",
+      "type": "application/zip",
+      "url": "https://plugins.example.com/.agent-marketplace/dist/plugins/hello-world/1.0.0/hello-world.zip",
+      "version": "1.0.0"
+    },
+    {
+      "description": "Greets the user and lists what this example marketplace offers. Use when the user asks what the marketplace contains.",
+      "digest": "sha256:32386935b8b95dbe11f82548216b34f88b48cbe7740d0aabb6a4cd6057afb490",
+      "identifier": "urn:air:plugins.example.com:skill:hello-world",
+      "type": "application/agent-skills+zip",
+      "url": "https://plugins.example.com/.well-known/agent-skills/hello-world/1.0.0/hello-world.zip",
+      "version": "1.0.0"
+    }
+  ],
+  "host": {
+    "displayName": "Example Publisher"
+  },
+  "specVersion": "1.0"
+}

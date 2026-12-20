@@ -1,0 +1,12 @@
+{
+  "$schema": "https://schemas.agentskills.io/discovery/0.2.0/schema.json",
+  "skills": [
+    {
+      "description": "Reviews a shell command for destructive or irreversible effects before it runs. Use when the user asks whether a command is safe.",
+      "digest": "sha256:dfb8b04747cb863e2f398d781c4eb9475e21ce71aff400239d352641ac343223",
+      "name": "shell-review",
+      "type": "archive",
+      "url": "https://plugins.example.com/.well-known/agent-skills/shell-review/0.3.0/shell-review.zip"
+    }
+  ]
+}

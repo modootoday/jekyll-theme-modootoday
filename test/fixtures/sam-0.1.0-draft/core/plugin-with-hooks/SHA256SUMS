@@ -1,0 +1,14 @@
+5e856f7658e6b33e31592ceadcf2fc9ff59252da03d8a9df75bfc42b2ddd387d  .agent-marketplace/SHA256SUMS
+f4bb87738a95bdf5473f0c639253a90115537a41591b3c0e8730bb3cedf7219f  .agent-marketplace/catalog.json
+930e06e69c39ed13288e04d8e251adaa2c02d9e3453ace44221c0f5d0796c702  .agent-marketplace/dist/plugins/safe-shell/0.3.0/safe-shell.zip
+8278db678be5186b2cdffbee2fadc2cc6de0582a28189c835d2c00d82584bcc8  .agent-marketplace/dist/skills/shell-review/0.3.0/shell-review.claude-ai.zip
+901afe37a6c3e7f6256e3352d274a73f7a8564c171cb11547c2e2308875ab63c  .agent-marketplace/entries/safe-shell.json
+66e8387624008f709acec3e38e1a3ebd7f75f027133ff66e6dd3f64c80c1d344  .agent-marketplace/entries/skills/shell-review.json
+afffe4674b9cb1564ef96d17a81ac1068507b160d061bec13d66d8ea9ccc96b3  .claude-plugin/marketplace.json
+aceaca49fc574b13dd0f690a50f14594855468c6165bda8204590d3805be0035  .well-known/agent-skills/index.json
+dfb8b04747cb863e2f398d781c4eb9475e21ce71aff400239d352641ac343223  .well-known/agent-skills/shell-review/0.3.0/shell-review.zip
+e05db98ac11e827a7010e39a775b16d67c77f1982f36a1db0a43a91d66665f2f  .well-known/ai-catalog.json
+d3d95711b6fdf8851e9729389891ec2da6f0f0206df2f9d3396fe6e2152036cc  _fragments/head-plugin-safe-shell.html
+102f259d4ca5efde33f25a249a58c815878239890554b6a0acbe088c5a4b66a8  _fragments/head-site.html
+4a99e3fadf8f34b7db690e7e2961e729858e1319ac4a560f323bdad4766b2e80  _fragments/head-skill-shell-review.html
+30b71ba78f7c9ed1b4b3599ff4f844d22bc5c1f511e14a879ae4cb9fe076aadf  _fragments/llms-section.md

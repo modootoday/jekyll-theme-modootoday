@@ -1,0 +1,31 @@
+{
+  "metadata": {
+    "description": "Example plugins for the Static Agent Marketplace conformance suite."
+  },
+  "name": "example-market-pages",
+  "owner": {
+    "name": "Example Publisher",
+    "url": "https://example.com"
+  },
+  "plugins": [
+    {
+      "author": {
+        "name": "Example Publisher"
+      },
+      "category": "security",
+      "description": "Reviews shell commands before they run.",
+      "license": "MIT",
+      "name": "safe-shell",
+      "source": {
+        "sha256": "930e06e69c39ed13288e04d8e251adaa2c02d9e3453ace44221c0f5d0796c702",
+        "source": "archive",
+        "url": "https://plugins.example.com/.agent-marketplace/dist/plugins/safe-shell/0.3.0/safe-shell.zip"
+      },
+      "tags": [
+        "review",
+        "shell"
+      ],
+      "version": "0.3.0"
+    }
+  ]
+}

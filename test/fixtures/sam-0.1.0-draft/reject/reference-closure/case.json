@@ -1,0 +1,16 @@
+{
+  "$schema": "https://static-agent-marketplace.org/schemas/draft/case.schema.json",
+  "id": "reject/reference-closure",
+  "description": "A skill links to a file outside its own directory. The generator must stop without publishing anything.",
+  "spec": ["4.4", "13.2"],
+  "level": "required",
+  "expect": "reject",
+  "rules": ["reference-closure"],
+  "parameters": {
+    "source": "marketplace",
+    "siteUrl": "https://plugins.example.com",
+    "base": "/.agent-marketplace/",
+    "pages": "/plugins/",
+    "hostPackages": []
+  }
+}

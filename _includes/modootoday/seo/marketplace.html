@@ -1,0 +1,39 @@
+{%- comment -%}Ordered Static Agent Marketplace 0.1.0-draft <head> discovery links (SAM §9, adr:modootoday/20261219135600).
+  Emits nothing unless site.url is set and at least one SAM entry point exists in the build.{%- endcomment -%}
+{%- if site.url and site.url != "" -%}
+{%- unless mt_static_paths -%}{%- assign mt_static_paths = site.static_files | map: "path" | join: "|" | prepend: "|" | append: "|" -%}{%- endunless -%}
+{%- include modootoday/lookup/urls.html -%}
+{%- assign _mp_ai = false -%}{%- if mt_static_paths contains "|/.well-known/ai-catalog.json|" or mt_page_urls contains "|/.well-known/ai-catalog.json|" -%}{%- assign _mp_ai = true -%}{%- endif -%}
+{%- assign _mp_sk = false -%}{%- if mt_static_paths contains "|/.well-known/agent-skills/index.json|" or mt_page_urls contains "|/.well-known/agent-skills/index.json|" -%}{%- assign _mp_sk = true -%}{%- endif -%}
+{%- assign _mp_cl = false -%}{%- if mt_static_paths contains "|/.claude-plugin/marketplace.json|" or mt_page_urls contains "|/.claude-plugin/marketplace.json|" -%}{%- assign _mp_cl = true -%}{%- endif -%}
+{%- assign _mp_llms = false -%}{%- if mt_page_urls contains "|/llms.txt|" or mt_static_paths contains "|/llms.txt|" -%}{%- assign _mp_llms = true -%}{%- endif -%}
+{%- assign _mp_base = site.modootoday.marketplace.base | default: "/.agent-marketplace/" -%}
+{%- if _mp_ai or _mp_sk or _mp_cl -%}
+{%- if _mp_llms %}
+<link rel="alternate" type="text/plain" title="llms.txt" href="{{ '/llms.txt' | absolute_url | escape }}">
+{%- endif -%}
+{%- if _mp_ai %}
+<link rel="alternate" type="application/ai-catalog+json" title="AI catalog" href="{{ '/.well-known/ai-catalog.json' | absolute_url | escape }}">
+{%- endif -%}
+{%- if _mp_sk %}
+<link rel="alternate" type="application/json" title="Agent skills" href="{{ '/.well-known/agent-skills/index.json' | absolute_url | escape }}">
+{%- endif -%}
+{%- if _mp_cl %}
+<link rel="alternate" type="application/json" title="Claude plugin marketplace" href="{{ '/.claude-plugin/marketplace.json' | absolute_url | escape }}">
+{%- endif -%}
+{%- if page.marketplace_plugin -%}
+  {%- assign _mp_ep = _mp_base | append: "entries/" | append: page.marketplace_plugin | append: ".json" -%}
+  {%- assign _mp_ek = "|" | append: _mp_ep | append: "|" -%}
+  {%- if mt_static_paths contains _mp_ek or mt_page_urls contains _mp_ek %}
+<link rel="alternate" type="application/json" title="{{ page.marketplace_plugin | escape }} entry" href="{{ _mp_ep | absolute_url | escape }}">
+  {%- endif -%}
+{%- endif -%}
+{%- if page.marketplace_skill -%}
+  {%- assign _mp_sp = _mp_base | append: "entries/skills/" | append: page.marketplace_skill | append: ".json" -%}
+  {%- assign _mp_skk = "|" | append: _mp_sp | append: "|" -%}
+  {%- if mt_static_paths contains _mp_skk or mt_page_urls contains _mp_skk %}
+<link rel="alternate" type="application/json" title="{{ page.marketplace_skill | escape }} skill entry" href="{{ _mp_sp | absolute_url | escape }}">
+  {%- endif -%}
+{%- endif -%}
+{%- endif -%}
+{%- endif -%}

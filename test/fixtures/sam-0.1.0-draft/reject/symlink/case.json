@@ -1,0 +1,21 @@
+{
+  "$schema": "https://static-agent-marketplace.org/schemas/draft/case.schema.json",
+  "id": "reject/symlink",
+  "description": "A skill directory holds a symbolic link to another file of the same skill. The generator must stop without publishing anything.",
+  "spec": [
+    "4.4",
+    "10.3"
+  ],
+  "level": "required",
+  "expect": "reject",
+  "rules": [
+    "symlink"
+  ],
+  "parameters": {
+    "base": "/.agent-marketplace/",
+    "hostPackages": [],
+    "pages": "/plugins/",
+    "siteUrl": "https://plugins.example.com",
+    "source": "marketplace"
+  }
+}
