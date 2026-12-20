@@ -1,9 +1,9 @@
 ---
 id: plan:modootoday/20261216223000
 title: 1.13 fixes every finding of the post-1.12 audit and ships one release
-status: draft
+status: archived
 created: 2026-12-16T22:30:00Z
-updated: 2026-12-16T22:30:00Z
+updated: 2026-12-20T18:15:00Z
 rel:
   evidence: [audit:modootoday/20261216215241, research:modootoday/20261216220134]
   governs: [_sass/modootoday, _layouts, _includes/modootoday, lib/modootoday, script/release, docs, example/starters.yml]
