@@ -18,12 +18,17 @@ module Modootoday
 
     def generate(input_dir, params, lock_path: nil, include_generator: false, write_fragments: false)
       errs = Findings.new
-      norm = { "base" => "/.agent-marketplace/", "pages" => "/plugins/", "hostPackages" => [] }.merge(params)
+      norm = { "base" => "/.agent-marketplace/", "pages" => "/plugins/" }.merge(params)
       Validator.check_params(norm, errs)
       loaded = Loader.load(input_dir, norm, errs) if errs.empty?
       return { ok: false, findings: errs, files: {}, lock: nil, catalog: nil } unless loaded && errs.empty?
 
-      lock = Lock.load(lock_path)
+      lock = begin
+        Lock.load(lock_path)
+      rescue ArgumentError => e
+        errs.add("lock-invalid", e.message)
+        return { ok: false, findings: errs, files: {}, lock: nil, catalog: nil }
+      end
       gen = include_generator ? { "name" => "jekyll-theme-modootoday", "version" => Modootoday.version } : nil
       built = Catalog.build(loaded, norm, lock, errs, include_generator: include_generator, generator: gen)
       digests = built[:archives].transform_values { |b| Canonical.sha256(b) }

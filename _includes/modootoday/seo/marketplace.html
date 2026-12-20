@@ -13,13 +13,13 @@
 <link rel="alternate" type="text/plain" title="llms.txt" href="{{ '/llms.txt' | absolute_url | escape }}">
 {%- endif -%}
 {%- if _mp_ai %}
-<link rel="alternate" type="application/ai-catalog+json" title="AI catalog" href="{{ '/.well-known/ai-catalog.json' | absolute_url | escape }}">
+<link rel="alternate" type="application/ai-catalog+json" title="AI catalog" href="{{ site.url | append: '/.well-known/ai-catalog.json' | escape }}">
 {%- endif -%}
 {%- if _mp_sk %}
-<link rel="alternate" type="application/json" title="Agent skills" href="{{ '/.well-known/agent-skills/index.json' | absolute_url | escape }}">
+<link rel="alternate" type="application/json" title="Agent skills" href="{{ site.url | append: '/.well-known/agent-skills/index.json' | escape }}">
 {%- endif -%}
 {%- if _mp_cl %}
-<link rel="alternate" type="application/json" title="Claude plugin marketplace" href="{{ '/.claude-plugin/marketplace.json' | absolute_url | escape }}">
+<link rel="alternate" type="application/json" title="Claude plugin marketplace" href="{{ site.url | append: '/.claude-plugin/marketplace.json' | escape }}">
 {%- endif -%}
 {%- if page.marketplace_plugin -%}
   {%- assign _mp_ep = _mp_base | append: "entries/" | append: page.marketplace_plugin | append: ".json" -%}

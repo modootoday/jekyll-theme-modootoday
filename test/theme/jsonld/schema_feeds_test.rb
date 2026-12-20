@@ -86,7 +86,7 @@ class SchemaFeedsTest < Minitest::Test
 
   def test_checker_rejects_bad_schemamap_jsonl_and_v30_quantity_thing_props
     Dir.mktmpdir do |d|
-      src = File.join(d, "src")
+      src = File.join(d, "_work", "src")
       out = File.join(d, "_site")
       FileUtils.mkdir_p([src, File.join(out, "feeds")])
       File.write(File.join(src, "_config.yml"), "title: Bad\nurl: https://example.org\n")
@@ -94,7 +94,7 @@ class SchemaFeedsTest < Minitest::Test
       File.write(File.join(out, "schemamap.xml"), '<?xml version="1.0"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:sf="http://wrong.example/"><url><loc>http://insecure.example/a.jsonl</loc><sf:contentType>wrong</sf:contentType></url></urlset>')
       File.write(File.join(out, "feeds/bad.jsonl"), <<~JSONL)
         not-json
-        {"@context":"https://schema.org","@type":"Distance","@id":"https://example.org/#d","url":"https://example.org/","name":"5 km"}
+        {"@context":"https://schema.org","@type":"Distance","@id":"https://example.org/#d","url":"https://example.org/","name":"5 km","nested":{"@type":"Energy","description":"bad"}}
       JSONL
       File.write(File.join(out, "index.html"), <<~HTML)
         <!doctype html><html lang="en"><head>
@@ -108,6 +108,7 @@ class SchemaFeedsTest < Minitest::Test
       assert_includes o, "sf:contentType must be structuredData/schema.org"
       assert_includes o, "invalid JSON in schema feed"
       assert_includes o, "JSON-LD Distance (line 2) carries deprecated Thing properties under Schema.org v30"
+      assert_includes o, "JSON-LD Energy (line 2.nested) carries deprecated Thing properties under Schema.org v30"
       assert_includes o, "JSON-LD Duration (@graph) carries deprecated Thing properties under Schema.org v30"
     end
   end

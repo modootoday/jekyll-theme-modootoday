@@ -17,7 +17,7 @@ The content rules have their own version header (`md-components v1`) in [RULES.m
 
 ### Fixed
 
-- Restore exact twin newline and list translation_lag in config intro (adr:modootoday/20261219133604)
+- Resolve pre-1.14.0 security, WebMCP, checker, and CLI findings (adr:modootoday/20261220023000)
 
 ## [1.13.0] - 2026-12-19
 

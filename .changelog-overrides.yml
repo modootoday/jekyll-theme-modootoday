@@ -4,4 +4,7 @@
 # A fix to a change made since the last release is none, and the final behaviour goes into the original change's line.
 # script/release-prep empties the list in the release commit.
 
-[]
+- subject: "fix(i18n): restore exact twin newline and list translation_lag in config intro"
+  date: "2026-12-19T23:09:35+00:00"
+  why: "Internal fix to an unreleased 1.14 translation_lag commit; behaviour stays in the original WP4 entry."
+  line: none

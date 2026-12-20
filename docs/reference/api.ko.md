@@ -2,11 +2,11 @@
 lang: ko
 permalink: /ko/reference/api/
 translation_of: true
-source_rev: sha256:0a59eee97fc6
+source_rev: sha256:f7ee0f02d68a
 nav_order: 10
 title: 공개 API
 description: 이 테마가 사이트용으로 문서화한 이름, 클래스, include, 파일을 정리합니다. 이들은 메이저 버전 안에서 그대로 유지되며, 바뀌는 방식도 설명합니다.
-last_modified_at: 2026-12-20T00:07:27+00:00
+last_modified_at: 2026-12-20T02:40:28+00:00
 ---
 # 공개 API
 
@@ -26,12 +26,13 @@ last_modified_at: 2026-12-20T00:07:27+00:00
 | 모듈 도우미와 이벤트 | 사이트 `scripts`용 ES 모듈 두 개, `mt:themechange` 이벤트, `script:` 비주얼 계약. |
 | 호출해도 되는 include | `modootoday/archive.html`, `modootoday/brand/icon.html`, 푸터용 include 두 개. |
 | include | `modootoday/t.html`은 페이지 언어로 테마 문구를 출력합니다. |
-| 데이터 파일 | `_data/i18n/<lang>.yml`, `_data/nav/<name>.yml`, `_data/navigation.yml`, `_data/authors.yml`, `_data/components.yml` |
+| 데이터 파일 | `_data/i18n/<lang>.yml`, `_data/nav/<name>.yml`, `_data/navigation.yml`, `_data/authors.yml`, `_data/components.yml`, `_data/source_revs.yml`, `_data/agent_marketplace.json` |
 | 검사기 | `modootoday-check` 옵션과 종료 코드. [명령줄](cli.ko.md)에 정리되어 있습니다. |
 | 정적 그림 | front matter `diagrams:`, `data-mt-src` 다이제스트 규칙, `diagram.source` 레이블. `modootoday.math.mode: static`, `_data/math/<key>.yml`, front matter `math_key:`, `math.label` 레이블. |
 | 레코드 페이지 | `modootoday.records`, 레코드 front matter, 정보 목록. |
 | 쇼케이스 | `modootoday.showcase`, 세션 저장소 키 `mt-showcase`, `showcase.*` 레이블. |
 | 스텁 작성기 | `modootoday-stubs` 옵션([명령줄](cli.ko.md)), 스텁 파일 이름과 front matter, 종료 코드. |
+| 마켓플레이스 생성기 | `modootoday-marketplace` 옵션([명령줄](cli.ko.md)), `agent-marketplace.lock.json`, Static Agent Marketplace `0.1.0-draft` 산출물. |
 
 위 행의 자세한 내용:
 

@@ -73,7 +73,7 @@ module Modootoday
       end
 
       def page_url(rel, fm)
-        return fm["permalink"] if fm["permalink"].to_s.end_with?("/")
+        return fm["permalink"].to_s unless fm["permalink"].to_s.empty?
         if (m = rel.match(%r{(?:\A|/)_posts/(\d{4})-(\d{2})-(\d{2})-(.+)\.md\z}))
           return "/#{m[1]}/#{m[2]}/#{m[3]}/#{m[4]}/"
         end

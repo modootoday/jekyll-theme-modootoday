@@ -2,18 +2,18 @@
 lang: ja
 permalink: /ja/reference/cli/
 translation_of: true
-source_rev: sha256:260de5ad59fa
+source_rev: sha256:d0b5b61e5436
 nav_order: 20
 title: コマンドライン
-description: チェッカー modootoday-check とスタブ作成の modootoday-stubs のすべてのオプションと、各終了コードの意味をまとめます。
-last_modified_at: 2026-12-19T19:07:06+00:00
+description: modootoday-check、modootoday-stubs、modootoday-marketplace のすべてのオプションと各終了コードの意味をまとめます。
+last_modified_at: 2026-12-20T02:40:28+00:00
 ---
 # コマンドライン
 
 > [!NOTE]
 > オプションの表はコマンドのヘルプから作られるため、英語のまま表示します。
 
-テーマの gem には 2 つのコマンドが入っています。`modootoday-check` はソースとビルドしたサイトを読み、github.com で同じように表示されないものやルール違反を報告します。`jekyll build` の後に実行します。読むページは Jekyll が読むページと同じです。SITE のフォルダーと、`_site_ko` の別のビルドのように名前が `_` で始まるフォルダーは読みません。ただし `_posts`、`_drafts`、コレクション、`include:` に書いたフォルダーは読みます。`modootoday-stubs` は、従来の GitHub Pages が Markdown 版、URL エイリアス、レコードのページに必要とするスタブページを書きます。ビルドの前に実行します。gem がある場合とない場合の実行方法は[インストール > ビルドを確認する](../guides/install.ja.md)にあります。
+テーマの gem には 3 つのコマンドが入っています。`modootoday-check` はソースとビルドしたサイトを読み、github.com で同じように表示されないものやルール違反を報告します。`jekyll build` の後に実行します。読むページは Jekyll が読むページと同じです。SITE のフォルダーと、`_site_ko` の別のビルドのように名前が `_` で始まるフォルダーは読みません。ただし `_posts`、`_drafts`、コレクション、`include:` に書いたフォルダーは読みます。`modootoday-stubs` は、従来の GitHub Pages が Markdown 版、URL エイリアス、レコードのページに必要とするスタブページを書きます。ビルドの前に実行します。`modootoday-marketplace` は Jekyll の前に Static Agent Marketplace `0.1.0-draft` のカタログ、アーカイブ、発見文書を生成します。gem がある場合とない場合の実行方法は[インストール > ビルドを確認する](../guides/install.ja.md)にあります。
 
 ## オプション
 
@@ -26,7 +26,7 @@ last_modified_at: 2026-12-19T19:07:06+00:00
 
 | Option | Checks |
 |---|---|
-| `SRC SITE` | always: front matter, forbidden syntax, alerts, fence info strings, status/tag/kbd values (since is rejected), `sections:` count, `feed:` (false, or a site path to an Atom feed page in the build), `_data/i18n/<lang>.yml` keys against the default language and translated pages against default-language pages, `_data/components.yml` (keys, slot contract counts per section, `parts` against `api.md` and the built HTML), Sass/CSS rules, the token hook `_sass/modootoday/_site.scss` (only the three override maps, known token names), `site_css`, `preload` and `scripts` files present in the build, `script:` and `poster:` on hero and section items (a registered script, a sized poster that exists), `filter:` on section items and pages (a list or table to filter, a `facet` column the table has), `chart:` lines and `c: chart` sections (a type and options, a table or a `_data/charts` file, number cells), `widget:` lines, `widget_props` and `c: widget` sections (an element a `modootoday.scripts` entry defines, plain prop values, a lead paragraph), `diagrams:` (an entry per Mermaid fence, `alt`, the SVG files, an SVG drawn from another fence), static math (an entry per math block in `_data/math`, entries rendered from other TeX, no inline math),`modootoday.search` keys and collections, `modootoday.color` (hex values; text on the primary color below 4.5:1 in light or dark mode fails; with `accent_foreground`, chart series 1 below 3:1 on the page is a warning), `modootoday.preset` (editorial, product, stage, studio or terminal), `modootoday.showcase` (also in `_config.demo.yml`) and, while it is enabled, the robots `noindex` on every built page (warning), `search.json` over 1.5 MB (warning), unconverted markers in the build (alerts, status badges, a table left as a paragraph of pipes because no blank line came before it), schema.org JSON-LD in the build (valid JSON, vocabulary, required properties per type, absolute URLs, ISO 8601 dates, one graph per page, agreement with Open Graph, a `DefinedTerm` page's `term_set` glossary), `modootoday.schema.faq`, front matter `summary:` (text; a warning past 300 characters) and `sources:` (strings or `{title, url}` maps with an http(s) URL or a site path), a `robots.txt` stub with `layout: robots` (its `ai:` preset, `disallow:` and `sitemaps:`, and a warning under a `baseurl`, where crawlers never read it), a site with `url:` and no sitemap (warning), a page with a robots `noindex` that the built `sitemap.xml` lists (warning), a body that opens with the `# ` title a layout already prints as the h1 (warning), an IndexNow key file (`layout: indexnow`: its file name, the key, is 8 to 128 letters, digits or `-`; a warning in a folder, under a `baseurl` or for a second file), front matter `robots:` (only `noindex`, `index`, `nofollow`, `noimageindex`, `notranslate`, `indexifembedded`, `none`, `all`, `nosnippet`, `max_snippet`, `max_image_preview`, `max_video_preview`, `noarchive`, `unavailable_after`, with valid values), `modootoday.records` (a page per record and a record per page, as `modootoday-stubs --records --check` judges), `modootoday.pwa` (its keys and icons, the stub `modootoday-stubs --pwa` writes, the built manifest's fields, icon files and their PNG sizes, the manifest link on every page), `modootoday.banner.release: latest` with no release banner on the built home page (warning). Color contrast is not checked beyond `modootoday.color`: token overrides, site CSS, images and text over pictures need a browser audit (axe, Lighthouse) |
+| `SRC SITE` | always: front matter, forbidden syntax, alerts, fence info strings, status/tag/kbd values (since is rejected), `sections:` count, `feed:` (false, or a site path to an Atom feed page in the build), `_data/i18n/<lang>.yml` keys against the default language and translated pages against default-language pages, `_data/components.yml` (keys, slot contract counts per section, `parts` against `api.md` and the built HTML), Sass/CSS rules, the token hook `_sass/modootoday/_site.scss` (only the three override maps, known token names), `site_css`, `preload` and `scripts` files present in the build, `script:` and `poster:` on hero and section items (a registered script, a sized poster that exists), `filter:` on section items and pages (a list or table to filter, a `facet` column the table has), `chart:` lines and `c: chart` sections (a type and options, a table or a `_data/charts` file, number cells), `widget:` lines, `widget_props` and `c: widget` sections (an element a `modootoday.scripts` entry defines, plain prop values, a lead paragraph), `diagrams:` (an entry per Mermaid fence, `alt`, the SVG files, an SVG drawn from another fence), static math (an entry per math block in `_data/math`, entries rendered from other TeX, no inline math),`modootoday.search` keys and collections, `modootoday.webmcp`, `modootoday.translation_lag`, `modootoday.color` (hex values; text on the primary color below 4.5:1 in light or dark mode fails; with `accent_foreground`, chart series 1 below 3:1 on the page is a warning), `modootoday.preset` (editorial, product, stage, studio or terminal), `modootoday.showcase` (also in `_config.demo.yml`) and, while it is enabled, the robots `noindex` on every built page (warning), `search.json` over 1.5 MB (warning), unconverted markers in the build (alerts, status badges, a table left as a paragraph of pipes because no blank line came before it), schema.org JSON-LD in the build (valid JSON, vocabulary, required properties per type, absolute URLs, ISO 8601 dates, one graph per page, agreement with Open Graph, a `DefinedTerm` page's `term_set` glossary, Schema.org v30 `Quantity` subclasses), `modootoday.schema.faq`, front matter `summary:` (text; a warning past 300 characters) and `sources:` (strings or `{title, url}` maps with an http(s) URL or a site path), a `robots.txt` stub with `layout: robots` (its `ai:` preset, `usage_ai_training:`, `content_usage:`, `disallow:`, `sitemaps:` and `schemamap:`, and a warning under a `baseurl`, where crawlers never read it), `layout: sitemap`, `layout: schemamap` and `layout: schema-feed` (`.jsonl`), `modootoday.marketplace` and Static Agent Marketplace `0.1.0-draft` outputs (`SHA256SUMS`, canonical JSON/ZIP, disallowed `.well-known/` entries, site-root containment), a site with `url:` and no sitemap (warning), a page with a robots `noindex` that the built `sitemap.xml` lists (warning), a body that opens with the `# ` title a layout already prints as the h1 (warning), an IndexNow key file (`layout: indexnow`: its file name, the key, is 8 to 128 letters, digits or `-`; a warning in a folder, under a `baseurl` or for a second file), `modootoday.robots` and front matter `robots:` (only `noindex`, `index`, `nofollow`, `noimageindex`, `notranslate`, `indexifembedded`, `none`, `all`, `nosnippet`, `max_snippet`, `max_image_preview`, `max_video_preview`, `noarchive`, `unavailable_after`, `bing_grounding`, `bing_training`, with valid values), `modootoday.records` (a page per record and a record per page, as `modootoday-stubs --records --check` judges), `modootoday.pwa` (its keys and icons, the stub `modootoday-stubs --pwa` writes, the built manifest's fields, icon files and their PNG sizes, the manifest link on every page), `modootoday.banner.release: latest` with no release banner on the built home page (warning). Color contrast is not checked beyond `modootoday.color`: token overrides, site CSS, images and text over pictures need a browser audit (axe, Lighthouse) |
 | `--twins` | every page has a Markdown twin of its source text (links aimed at the site), per-language `llms.txt` and `llms-full.txt` |
 | `--links` | same-site links in the built HTML (`a`, `link`, `img`, `script`, `source srcset`) point at files that exist and `#` fragments match an `id` or `a[name]` on the target page; external URLs are not fetched; a relative link to a `.md` file that is not in the build names the jekyll-relative-links plugin. Warnings, failures with `--strict`; needs the nokogiri gem, and fails the run without it |
 | `--aliases` | the URL aliases `modootoday.aliases` declares: `/<page>.md` byte-identical to the twin (`md`), `/<page>.html` redirecting to the page with the page URL as canonical (`html`); two pages with one alias, or an alias over another source file, fail |
@@ -66,13 +66,31 @@ last_modified_at: 2026-12-19T19:07:06+00:00
 | `--help, -h` | print usage and options (`--help=markdown` prints the README table) |
 | `--version` | print the gem version and the rules version, such as `modootoday-stubs 1.13.0 (rules md-components v1)` |
 
+### modootoday-marketplace
+
+`modootoday-marketplace SRC [options]`
+
+| Option | Does |
+|---|---|
+| `SRC` | site source directory containing `_config.yml` with `modootoday.marketplace` |
+| `--input=DIR` | input directory holding `skills/` or `.claude-plugin/marketplace.json` (default: `modootoday.marketplace.input` or `SRC`) |
+| `--out=DIR` | output directory for generated SAM artifacts (default: `SRC`) |
+| `--lock=PATH` | path to `agent-marketplace.lock.json` (must stay outside `base`, `.well-known`, and `.claude-plugin`) |
+| `--write` | write generated files, `_data/agent_marketplace.json`, and updated lock file |
+| `--check` | write nothing; exit 1 if generated files drift |
+| `--json` | print machine-readable result JSON |
+| `--case=DIR` | run a single conformance fixture directory (requires `--out=DIR`) |
+| `--fragments` | with `--case=DIR`, also emit `_fragments/` discovery snippets |
+| `--help, -h` | print usage and options (`--help=markdown` prints the README table) |
+| `--version` | print the gem version and the rules version |
+
 <!-- spec:docs-index:end -->
 
 ## 終了コード
 
-| コード | `modootoday-check` | `modootoday-stubs` |
-|---|---|---|
-| 0 | 問題なし | 何もすることがない、プレビューした、または書き込んだ |
-| 1 | 問題あり(stderr に出力)、または使い方の誤り | `--check` が差分を見つけた |
-| 2 | — | 使い方の誤り、または `_config.yml` のエラー |
-| 3 | — | データのエラー: front matter、安全でない permalink、エイリアスの衝突、キーがないか重複するレコード |
+| コード | `modootoday-check` | `modootoday-stubs` | `modootoday-marketplace` |
+|---|---|---|---|
+| 0 | 問題なし | 何もすることがない、プレビューした、または書き込んだ | 正常 |
+| 1 | 問題あり(stderr に出力)、または使い方の誤り | `--check` が差分を見つけた | 検証エラーまたは `--check` の差分 |
+| 2 | — | 使い方の誤り、または `_config.yml` のエラー | 使い方の誤り、または `_config.yml` のエラー |
+| 3 | — | データのエラー: front matter、安全でない permalink、エイリアスの衝突、キーがないか重複するレコード | — |

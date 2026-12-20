@@ -2,7 +2,7 @@
 
 The short form for coding agents (and people). [CONTRIBUTING.md](CONTRIBUTING.md) is the long form and wins where they differ.
 
-`jekyll-theme-modootoday` is a Jekyll theme gem: plain GitHub Flavored Markdown bodies, design from layouts, includes, Sass and small scripts. It builds unchanged on GitHub Pages (`github-pages` 232, `remote_theme`, no custom plugins) and on Jekyll 4. It also holds the executables `modootoday-check` and `modootoday-stubs`, the docs site in `docs/` and the starter sites in `example/` (git submodules).
+`jekyll-theme-modootoday` is a Jekyll theme gem: plain GitHub Flavored Markdown bodies, design from layouts, includes, Sass and small scripts. It builds unchanged on GitHub Pages (`github-pages` 232, `remote_theme`, no custom plugins) and on Jekyll 4. It also holds the executables `modootoday-check`, `modootoday-stubs`, and `modootoday-marketplace`, the docs site in `docs/` and the starter sites in `example/` (git submodules).
 
 ## Commands
 

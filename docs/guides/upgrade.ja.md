@@ -2,11 +2,11 @@
 lang: ja
 permalink: /ja/guides/upgrade/
 translation_of: true
-source_rev: sha256:d0eb9d8ac5bb
+source_rev: sha256:a970c78e1650
 nav_order: 30
 title: 移行とアップグレード
 description: 別の Jekyll テーマからサイトを移す方法、既存のプロジェクトにテーマを導入する方法、バージョン間でアップグレードするときに変える点を順に説明します。
-last_modified_at: 2026-12-19T01:18:21+00:00
+last_modified_at: 2026-12-20T02:40:28+00:00
 ---
 # 移行とアップグレード
 
@@ -65,6 +65,7 @@ Markdown 版はスタブファイル、プラグイン、ソースモードの�
 | 1.10 | 1.11 | `~> 1.11` に固定する（`remote_theme` では `@v1.11.0`）。 |
 | 1.11 | 1.12 | `~> 1.12` に固定する（`remote_theme` では `@v1.12.0`）。 |
 | 1.12 | 1.13 | `~> 1.13` に固定する（`remote_theme` では `@v1.13.0`）。`--mt-hero-title-size` でマーケティングページのタイトルの大きさを決めていたサイトは、代わりに自分のスタイルシートで `.mt-mk-head h1` を指定する。 |
+| 1.13 | 1.14 | `~> 1.14` に固定する（`remote_theme` では `@v1.14.0`）。 |
 
 どのアップグレードでもページの修正は不要です。各バージョンで加わったもの:
 
@@ -83,6 +84,8 @@ Markdown 版はスタブファイル、プラグイン、ソースモードの�
 - 1.12: `modootoday.color.accent` を設定すると、チャートの系列の色がその色に従い、`accent_foreground` のせいで系列 1 のコントラストが 3:1 を下回ると `modootoday-check` が警告します。プリセットを使うと、studio、editorial、product、stage がホームページと最小のシェルの最初の操作にも効きます。
 - 1.13: トークン `radius-pill` と `radius-mark` が、ピル、チップ、タグ、バッジ、ブランドマークの角を決めます。`layout: podcast-feed` がポッドキャストの RSS フィードを書きます（[ポッドキャストフィード](../layouts/detail/index.ja.md#ポッドキャストフィード)を参照）。JSON-LD がページの内容をより多く伝えます（[構造化データ](structured-data.ja.md)を参照）。
   - 次の変更は、新しい設定なしで既存のサイトの出力を変えます。プリセットを使うと、ボタン列の最初のリンクだけでなく、すべての主な操作がプリセットに従います。マーケティングページのタイトルは h1 の大きさとプリセットの太さになります。`layout: wide` のページの本文は読みやすい幅で折り返します。料金のグリッドはおすすめプランのボタンだけを塗り、そのプランを枠で囲みます。すべてのレイアウトの列がヘッダーのロゴの位置から始まり、クロームのないページはフッターを出しません。`modootoday.feed` が `false` でなければ、`/feed.xml` のページがあるかぎり head がそのフィードにリンクします。`og:locale` は地域の形（`ko_KR`）になってページのほかの言語を `og:locale:alternate` で示し、翻訳した投稿は `hreflang` で互いにリンクし、`layout: error` のページは `noindex` になります。
+- 1.14: 任意の Search v2 言語別シャードと見出しアンカー、`modootoday.webmcp`（`document.modelContext` のみ）、`modootoday.robots`（`image_preview`、`bing_grounding`、`bing_training`）、`sections:` の `nosnippet: true`、`llms-<section>.txt` シャード、Liquid のみの `layout: sitemap`、`modootoday.translation_lag` と `modootoday-stubs --source-revs`、`layout: robots` の `usage_ai_training:`・`content_usage:`・`schemamap:`、`layout: schemamap` と `layout: schema-feed`（`.jsonl`）、Static Agent Marketplace `0.1.0-draft` 用の `modootoday-marketplace`（[AI エージェント](agents.ja.md#static-agent-marketplace)を参照）。
+  - 次の変更は、新しい設定なしで既存のサイトの出力を変えます。`layout: author` と `layout: profile` が `Person` の `mainEntity` がある `ProfilePage` を出し、記事は著者の `@id` ノードを参照します。本文以外のクロームの許可タグに `data-nosnippet` が付き、`/llms.txt` が存在するときページが `rel="describedby"` でリンクします。`modootoday-check` は Schema.org v30 の `Quantity` サブクラスの規則を検査します。
 
 `##` 見出しより少ない `sections:` 項目を許していた 1.0 以前の草案を使っていたなら、残りの見出しごとに `notes` のような名前だけを足してください。今は数が一致する必要があり、`modootoday-check` がページと両方の数を報告します。
 

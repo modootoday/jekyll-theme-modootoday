@@ -98,7 +98,9 @@ module Modootoday
       end
 
       def layout_sitemap?(ctx)
-        Dir.glob("#{ctx.src}/sitemap*.xml").any? { |f| (Markdown.fm(File.read(f)) rescue nil)&.[]("layout") == "sitemap" }
+        return false unless ctx.src && Dir.exist?(ctx.src)
+
+        Dir.glob("sitemap*.xml", base: ctx.src).any? { |rel| (Markdown.fm(File.read(File.join(ctx.src, rel), encoding: "UTF-8")) rescue nil)&.[]("layout") == "sitemap" }
       end
 
       def page(ctx, r, v)

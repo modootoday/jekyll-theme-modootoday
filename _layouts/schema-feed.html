@@ -17,6 +17,7 @@
   {%- assign _u_last = _u | slice: -1, 1 -%}{%- assign _u_ext = _u | slice: -5, 5 -%}
   {%- unless _u_last == "/" or _u_ext == ".html" -%}{%- continue -%}{%- endunless -%}
   {%- if _p.noindex == true or _p.mt_status_page == true or _p.mt_noindex == true or _p.schema == false or _p.jsonld == false -%}{%- continue -%}{%- endif -%}
+  {%- if _p.robots == "noindex" or _p.robots == "none" -%}{%- continue -%}{%- endif -%}
   {%- if _p.robots -%}{%- if _p.robots.noindex == true or _p.robots.index == false or _p.robots.none == true -%}{%- continue -%}{%- endif -%}{%- endif -%}
   {%- assign _lk = "|" | append: _p.layout | append: "|" -%}
   {%- if _p.layout and _sf_skip contains _lk -%}{%- continue -%}{%- endif -%}

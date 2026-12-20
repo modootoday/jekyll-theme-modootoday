@@ -2,7 +2,7 @@
 nav_order: 10
 title: Public API
 description: The names, classes, includes and files this theme documents for your site, which stay stable within a major version, and how they may change.
-last_modified_at: 2026-12-20T00:07:27+00:00
+last_modified_at: 2026-12-20T02:40:28+00:00
 ---
 # Public API
 
@@ -22,12 +22,13 @@ The public API is documented here; changes are listed in `CHANGELOG.md`. Anythin
 | Module helpers and events | Two ES modules for your `scripts`, the `mt:themechange` event and the `script:` visual contract. |
 | Includes you may call | `modootoday/archive.html`, `modootoday/brand/icon.html` and the two footer includes. |
 | Includes | `modootoday/t.html` prints a theme label in the page language. |
-| Data files | `_data/i18n/<lang>.yml`, `_data/nav/<name>.yml`, `_data/navigation.yml`, `_data/authors.yml`, `_data/components.yml` |
+| Data files | `_data/i18n/<lang>.yml`, `_data/nav/<name>.yml`, `_data/navigation.yml`, `_data/authors.yml`, `_data/components.yml`, `_data/source_revs.yml`, `_data/agent_marketplace.json` |
 | Checker | `modootoday-check` options and exit codes, listed on [Command line](cli.md). |
 | Static figures | Front matter `diagrams:`, the `data-mt-src` digest rule and the `diagram.source` label; `modootoday.math.mode: static`, `_data/math/<key>.yml`, front matter `math_key:` and the `math.label` label. |
 | Record pages | `modootoday.records`, the record front matter and the facts list. |
 | Showcase | `modootoday.showcase`, the session storage key `mt-showcase` and the `showcase.*` labels. |
 | Stub writer | `modootoday-stubs` options (on [Command line](cli.md)), stub file names and front matter, and exit codes. |
+| Marketplace generator | `modootoday-marketplace` options (on [Command line](cli.md)), `agent-marketplace.lock.json`, and Static Agent Marketplace `0.1.0-draft` outputs. |
 
 Details for the rows above:
 

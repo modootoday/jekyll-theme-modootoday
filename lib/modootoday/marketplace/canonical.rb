@@ -31,6 +31,10 @@ module Modootoday
         when FalseClass then "false"
         when NilClass then "null"
         when Integer then value.to_s
+        when Float
+          raise ArgumentError, "non-finite JSON float: #{value}" unless value.finite?
+
+          value.to_s
         else raise ArgumentError, "unsupported JSON value: #{value.class}"
         end
       end
@@ -97,24 +101,36 @@ module Modootoday
         body << central << eocd
       end
 
-      # Returns Array of [path, binary_bytes, mode] or raises ArgumentError on non-canonical/stored archive.
+      # Returns Array of [path, binary_bytes, mode] or raises ArgumentError on non-canonical/stored/truncated archive.
       def read_zip(data)
         bin = data.b
         eocd_at = bin.rindex("PK\x05\x06".b)
-        raise ArgumentError, "no end of central directory record" unless eocd_at
+        raise ArgumentError, "no end of central directory record" unless eocd_at && eocd_at + 22 <= bin.bytesize
 
         _, _, _, _, count, _, cd_offset, = bin.byteslice(eocd_at, 22).unpack("VvvvvVVv")
+        raise ArgumentError, "invalid central directory offset" unless cd_offset <= eocd_at
+
         pos = cd_offset
         Array.new(count) do
+          raise ArgumentError, "truncated central directory header" unless pos + 46 <= bin.bytesize
+
           fields = bin.byteslice(pos, 46).unpack("VvvvvvvVVVvvvvvVV")
-          method = fields[4]
-          nlen, elen, clen = fields[10], fields[11], fields[12]
+          raise ArgumentError, "bad central directory signature" unless fields[0] == 0x02014B50
+
+          method, nlen, elen, clen = fields[4], fields[10], fields[11], fields[12]
           ext, loff = fields[15], fields[16]
+          raise ArgumentError, "truncated central directory entry" unless pos + 46 + nlen + elen + clen <= bin.bytesize
+
           name = bin.byteslice(pos + 46, nlen).force_encoding("ASCII")
           raise ArgumentError, "#{name}: compression method #{method}, expected 0 (stored)" unless method == 0
+          raise ArgumentError, "#{name}: truncated local header" unless loff + 30 <= bin.bytesize
 
           local = bin.byteslice(loff, 30).unpack("VvvvvvVVVvv")
+          raise ArgumentError, "#{name}: bad local header signature" unless local[0] == 0x04034B50
+
           start = loff + 30 + local[9] + local[10]
+          raise ArgumentError, "#{name}: truncated file payload" unless start + local[8] <= bin.bytesize
+
           pos += 46 + nlen + elen + clen
           [name, bin.byteslice(start, local[8]), (ext >> 16) & 0o7777]
         end

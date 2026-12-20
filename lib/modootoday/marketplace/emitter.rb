@@ -106,7 +106,7 @@ module Modootoday
         llms << "- [Claude Code marketplace](#{ep['claudeMarketplace']}): add with /plugin marketplace add"
         llms << "- [Catalog](#{ep['catalog']}): versions, files, digests and install prompts"
         llms << "- [Checksums](#{ep['sha256sums']}): SHA-256 of every archive"
-        cat["plugins"].each { |p| llms << "- [#{p['name']} #{p['version']}](#{p['entryUrl']}): #{p['description']}" }
+        cat["plugins"].each { |p| llms << "- [#{p['name']} #{p['version']}](#{p['entryUrl']}): #{p['description'].to_s.gsub(/[\r\n\t]+/, ' ').strip}" }
         head = [
           %(<link rel="alternate" type="text/plain" title="llms.txt" href="#{esc(ep['llmsTxt'])}">),
           %(<link rel="alternate" type="application/ai-catalog+json" title="AI catalog" href="#{esc(ep['aiCatalog'])}">)
