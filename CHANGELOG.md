@@ -6,6 +6,12 @@ The content rules have their own version header (`md-components v1`) in [RULES.m
 
 ## [Unreleased]
 
+## [1.17.0] - 2026-12-21
+
+Visual: docs `guides/configuration` adds `schema.strict` and `llms` rows; `guides/customize`, `guides/upgrade`, `reference/api`, `reference/cli`, `reference/roadmap`, and `reference/changelog` grow with 1.17 notes; diff code blocks gain start-side accent bars and hunk headers; no unintended layout changes to starter demos.
+
+1.17.0 completes the non-breaking `1.x` preparation bridge alongside broad standards, security, performance, and documentation improvements. New opt-in options add `--strict-schema` (`modootoday.schema.strict: true`), migration warnings and a mapping table for older Sass partial paths, diff readability styling, and exclusive `name:` grouping on disclosure sections (`c: details`, `c: faq`, `c: accordion`). Hardened checks cover SRI, HTML5 custom elements, PWA routing and MIME types, WCAG 2.2 AA contrast, DTCG `2025.10`, Atom/RSS feeds, Schema.org v30 and ISO 8601 bounds, same-origin WebMCP forms, and RFC 8615 `.well-known/` rules, while byte-identical Liquid/Sass wiring and parallel YJIT CI cut build and test times substantially.
+
 ### Added
 
 - Add --strict-schema and modootoday.schema.strict
@@ -826,7 +832,8 @@ Internal development milestones, never released. They are all part of 1.0.0.
 - Example: `sass.silence_deprecations: [import]` for Dart Sass; `llms.txt` per language generated instead of hand-written.
 - Raw `<name>.md` copies in `_site` on GitHub Pages: caused by content files without front matter (rendered by `jekyll-optional-front-matter` and also copied). Front matter is now required and checked.
 
-[Unreleased]: https://github.com/modootoday/jekyll-theme-modootoday/compare/v1.16.0...HEAD
+[Unreleased]: https://github.com/modootoday/jekyll-theme-modootoday/compare/v1.17.0...HEAD
+[1.17.0]: https://github.com/modootoday/jekyll-theme-modootoday/releases/tag/v1.17.0
 [1.16.0]: https://github.com/modootoday/jekyll-theme-modootoday/releases/tag/v1.16.0
 [1.15.0]: https://github.com/modootoday/jekyll-theme-modootoday/releases/tag/v1.15.0
 [1.14.0]: https://github.com/modootoday/jekyll-theme-modootoday/releases/tag/v1.14.0

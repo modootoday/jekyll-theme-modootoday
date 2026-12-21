@@ -11,6 +11,26 @@ last_modified_at: 2026-12-21T17:28:15+00:00
 Every release, newest first, with the opening words of each change. The full entries, with the reasons and the decisions they cite, are in [CHANGELOG.md](https://github.com/modootoday/jekyll-theme-modootoday/blob/main/CHANGELOG.md); each version links its release on GitHub. To move a site to a newer release, read [Migrate and upgrade](../guides/upgrade.md). Feed readers can follow [this list as Atom](../changelog.xml), one entry per release, or [GitHub's releases feed](https://github.com/modootoday/jekyll-theme-modootoday/releases.atom).
 
 <!-- spec:docs-index:begin -->
+## 1.17
+
+### [1.17.0](https://github.com/modootoday/jekyll-theme-modootoday/releases/tag/v1.17.0) – 2026-12-21
+
+1.17.0 completes the non-breaking `1.x` preparation bridge alongside broad standards, security, performance, and documentation improvements.
+
+- **Added (4)**
+  - Add `--strict-schema` and modootoday.schema.strict
+  - Warn on legacy Sass partial shadows and document migration map
+  - Add diff styling, J4 line-mark docs, and exclusive disclosure groups
+  - Add standards.yml SSOT, spec checks, and commit-check coverage
+- **Changed (2)**
+  - Optimize Liquid/Sass wiring, checker caching, and parallel CI
+  - Improve human/agent readability, group llms.txt, and close out v1.17 docs
+- **Fixed (2)**
+  - Harden SRI, custom elements, PWA routing, WCAG contrast, and DTCG
+  - Harden Atom/RSS feeds, Schema.org v30, WebMCP, and RFC 8615
+- **Security (1)**
+  - Resolve verifier findings across SRI, WebMCP, feeds, Schema, and SAM
+
 ## 1.16
 
 ### [1.16.0](https://github.com/modootoday/jekyll-theme-modootoday/releases/tag/v1.16.0) – 2026-12-21
