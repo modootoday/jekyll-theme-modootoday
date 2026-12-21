@@ -29,6 +29,7 @@ Canonical summary of repository governance and authoring conventions (details in
 6. **Documentation and localization**: English (`README.md`, `RULES.md`, `docs/`) is canonical; Korean and Japanese translations update together, stamped via `ruby script/docs-index --stamp`, then `modootoday-stubs docs --last-modified --write` and `--source-revs --write`. Relative links name the Markdown file (`adr:modootoday/20261114115001`). Interface strings live in `i18n/<lang>.yml` (23 locale catalogs + `languages.yml` + `glossary.yml`).
 7. **Public-surface hygiene**: zero local paths, box names, private emails, tokens, internal draft paths, or unapproved emojis in committed files, commits, PRs, or releases (`specfold guard public-surface`, `test/project/governance_test.rb`).
 8. **Release gates**: SemVer 2.0 tag releases only through protected RubyGems environment (`RELEASING.md`, `adr:modootoday/20261029201115`) with manual `ci.yml`, `lighthouse.yml`, and `visual.yml` verification and starter synchronization.
+9. **Dual-audience documentation** (`adr:modootoday/20261221171129`): separate human-facing docs (`README*.md`, `CHANGELOG.md`, `CONTRIBUTING.md`, `docs/guides/*`, `docs/recipes/*`, `docs/reference/changelog.md`: short paragraphs, user-impact leads, compact tables, grouped links; immutable tagged changelog entries) from agent-facing surfaces (`AGENTS.md`, `CLAUDE.md`, `.spec/`, `lib/modootoday/schema/standards.yml`, `llms*.txt`, twins, `tokens.json`, SAM catalogs: explicit read order, deterministic structure, strict caps).
 
 ## Why
 

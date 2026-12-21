@@ -1,9 +1,9 @@
 ---
 id: adr:modootoday/20261220181503
 title: Non-breaking major-readiness bridges inside 1.x
-status: draft
+status: active
 created: 2026-12-20T18:15:03Z
-updated: 2026-12-21T15:50:00Z
+updated: 2026-12-21T17:27:26Z
 rel:
   depends_on: [adr:modootoday/20261219133600, adr:modootoday/20261105075436, adr:modootoday/20261105122027, adr:modootoday/20261216141824]
   governs: [_sass/modootoday, _includes/modootoday, lib/modootoday/check, docs]

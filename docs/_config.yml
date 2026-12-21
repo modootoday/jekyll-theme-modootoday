@@ -11,7 +11,7 @@ plugins: [jekyll-remote-theme, jekyll-optional-front-matter, jekyll-titles-from-
 relative_links: {collections: true}
 markdown: kramdown
 kramdown: {input: GFM, syntax_highlighter: rouge}
-sass: {style: compressed, silence_deprecations: [import]}
+sass: {style: compressed, silence_deprecations: [import, global-builtin]}
 permalink: pretty
 exclude: [Gemfile, Gemfile.lock, README.md, vendor]
 modootoday:
@@ -23,6 +23,15 @@ modootoday:
   nav: main
   # Front-matter-less pages are their own twins; other pages keep stubs.
   twins: source
+  llms:
+    group_by: nav
+    optional:
+      - title: Full Markdown (all pages)
+        url: /llms-full.txt
+        description: Single-file Markdown export of the default-language docs.
+      - title: Source repository
+        url: https://github.com/modootoday/jekyll-theme-modootoday
+        description: Theme gem, checker, tools, and starter submodules.
   # Order and names: docs/_data/languages.yml. A language is listed once its home page is localized
   # (index.<code>.md, or home/index.<code>.md for a language that translates only the home page).
   languages: [en, zh-CN, zh-TW, ja, ko, tr, ru, vi, th, de, es, fr, uk, pl, pt-BR, ar, fa, id, it, el, ml, ur-Latn, ro]

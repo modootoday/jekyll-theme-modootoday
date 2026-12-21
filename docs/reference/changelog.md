@@ -15,6 +15,8 @@ Every release, newest first, with the opening words of each change. The full ent
 
 ### [1.16.0](https://github.com/modootoday/jekyll-theme-modootoday/releases/tag/v1.16.0) – 2026-12-21
 
+1.16.0 ships the three remaining non-breaking `1.x` roadmap features.
+
 - **Added (3)**
   - Add Make available offline page action
   - Add build-time c: contributors section and repo figures
@@ -24,6 +26,8 @@ Every release, newest first, with the opening words of each change. The full ent
 
 ### [1.15.0](https://github.com/modootoday/jekyll-theme-modootoday/releases/tag/v1.15.0) – 2026-12-20
 
+1.15.0 connects Static Agent Marketplace authoring directly to `modootoday-stubs --records` and guards generated marketplace artifacts in starter CI.
+
 - **Added (2)**
   - Support agent_marketplace SSOT and list key
   - Check marketplace artifacts in CI and update 1.15 docs
@@ -31,6 +35,8 @@ Every release, newest first, with the opening words of each change. The full ent
 ## 1.14
 
 ### [1.14.0](https://github.com/modootoday/jekyll-theme-modootoday/releases/tag/v1.14.0) – 2026-12-20
+
+1.14.0 delivers the latest-standard SEO, AEO, GEO, search, and agent-discovery upgrades.
 
 - **Added (6)**
   - Emit author ProfilePage mainEntity, data-nosnippet, and site robots image_preview
@@ -45,6 +51,8 @@ Every release, newest first, with the opening words of each change. The full ent
 ## 1.13
 
 ### [1.13.0](https://github.com/modootoday/jekyll-theme-modootoday/releases/tag/v1.13.0) – 2026-12-19
+
+1.13.0 closes the post-1.12 design, surface, and search audit.
 
 - **Added (25)**
   - New tokens `radius-pill` and `radius-mark`
@@ -133,6 +141,8 @@ Every release, newest first, with the opening words of each change. The full ent
 
 ### [1.12.0](https://github.com/modootoday/jekyll-theme-modootoday/releases/tag/v1.12.0) – 2026-12-16
 
+1.12.0 puts the five presets to work: eleven of the thirteen starters now set one, and the Customize guide opens with a Presets section that compares them and links the demos that use each.
+
 - **Added (1)**
   - With modootoday.color.accent set, charts draw series 1 in the primary color and series 8 …
 - **Changed (2)**
@@ -144,6 +154,8 @@ Every release, newest first, with the opening words of each change. The full ent
 ## 1.11
 
 ### [1.11.0](https://github.com/modootoday/jekyll-theme-modootoday/releases/tag/v1.11.0) – 2026-12-16
+
+1.11.0 adds five presets, studio, editorial, product, terminal and stage, each one extra stylesheet a site picks with `modootoday.preset`.
 
 - **Added (8)**
   - A site sets its color with `modootoday.color`
@@ -158,6 +170,8 @@ Every release, newest first, with the opening words of each change. The full ent
 ## 1.10
 
 ### [1.10.0](https://github.com/modootoday/jekyll-theme-modootoday/releases/tag/v1.10.0) – 2026-12-15
+
+1.10.0 publishes the last eight starters, portfolio, company, oss, course, newsroom, conference, podcast and marketplace, so all thirteen planned starters now run as their own template repositories with a live demo.
 
 - **Added (4)**
   - Four more demos move into the new portfolio starter
@@ -174,6 +188,8 @@ Every release, newest first, with the opening words of each change. The full ent
 
 ### [1.9.0](https://github.com/modootoday/jekyll-theme-modootoday/releases/tag/v1.9.0) – 2026-12-11
 
+1.9.0 publishes two more starters, saas and help-center, and moves 21 more demos from the docs site into the starter demos, where each one runs on a real site; their docs pages become reference pages that link the…
+
 - **Added (1)**
   - Ten more demos move into the new saas and help-center starters
 - **Changed (1)**
@@ -188,6 +204,8 @@ Every release, newest first, with the opening words of each change. The full ent
 
 ### [1.8.2](https://github.com/modootoday/jekyll-theme-modootoday/releases/tag/v1.8.2) – 2026-12-10
 
+1.8.2 repairs the published starters and their tooling; the theme's own output is unchanged.
+
 - **Fixed (3)**
   - The Jekyll 4 Gemfile names bigdecimal, so sites on Ruby 3.4 load Liquid
   - The Theme update workflow starts again
@@ -195,10 +213,14 @@ Every release, newest first, with the opening words of each change. The full ent
 
 ### [1.8.1](https://github.com/modootoday/jekyll-theme-modootoday/releases/tag/v1.8.1) – 2026-11-30
 
+1.8.1 fixes four UX defects discovered in production site audits: horizontal Chart.js figures with many rows now expand via CSP-strict `data-mt-size` classes (`24rem`/`34rem`/`44rem`) and disable Y-axis label…
+
 - **Fixed (1)**
   - Scale dense horizontal charts, hydrate ?q= search, polish mobile
 
 ### [1.8.0](https://github.com/modootoday/jekyll-theme-modootoday/releases/tag/v1.8.0) – 2026-11-30
+
+1.8.0 hardens machine-readable agent outputs and adds three backward-compatible Liquid-only capabilities: `llms.txt` checks for an existing Markdown twin before linking (falling back to the canonical HTML URL) and…
 
 - **Added (1)**
   - Guard llms.txt twin URLs against 404s
@@ -208,6 +230,8 @@ Every release, newest first, with the opening words of each change. The full ent
 ## 1.7
 
 ### [1.7.1](https://github.com/modootoday/jekyll-theme-modootoday/releases/tag/v1.7.1) – 2026-11-16
+
+1.7.1 makes the documentation read on GitHub as well as on the site: relative links name the Markdown file, Jekyll 4 sites turn them into page URLs with jekyll-relative-links, and the Markdown twins and llms-full.txt…
 
 - **Added (3)**
   - modootoday-check warns when banner release
@@ -228,6 +252,8 @@ Every release, newest first, with the opening words of each change. The full ent
   - The Korean release banner no longer shows the 이(가) particle placeholder
 
 ### [1.7.0](https://github.com/modootoday/jekyll-theme-modootoday/releases/tag/v1.7.0) – 2026-11-13
+
+1.7.0 makes a site installable and readable offline (`modootoday.pwa`), with an update notice, an offline notice and an Install section, and adds the ways readers follow a site: Atom feeds for blogs, authors,…
 
 - **Added (23)**
   - Publish docs, blog and landing as gitlinks and move wave 1
@@ -536,6 +562,8 @@ Every release, newest first, with the opening words of each change. The full ent
 ## 1.0
 
 ### [1.0.0](https://github.com/modootoday/jekyll-theme-modootoday/releases/tag/v1.0.0) – 2026-10-30
+
+First public release, published on RubyGems on 2026-10-30.
 
 - **Added (40)**
   - Links that open a new window

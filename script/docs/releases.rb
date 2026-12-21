@@ -39,7 +39,11 @@ module DocsIndex
           items = items(body)
           { "name" => name.strip, "count" => items.size, "items" => items }
         end
-        { "version" => version, "date" => text[/\A## \[[^\]]+\] - (\S+)/, 1], "url" => links[version], "sections" => sections }
+        sum = summary(text)
+        row = { "version" => version, "date" => text[/\A## \[[^\]]+\] - (\S+)/, 1], "url" => links[version] }
+        row["summary"] = sum unless sum.empty?
+        row["sections"] = sections
+        row
       end
     end
 
@@ -47,6 +51,17 @@ module DocsIndex
 
     def changelog = @changelog ||= File.read(File.expand_path("../../CHANGELOG.md", __dir__))
     def links = @links ||= changelog.scan(/^\[([^\]]+)\]: (\S+)$/).to_h
+
+    # First sentence of a release's summary paragraph, stripping internal spec IDs for readable docs output.
+    def summary(text)
+      body = text.sub(/\A## [^\n]+\n+/, "").sub(/\AVisual:[^\n]*\n+/, "")
+      para = body.split("\n\n").first.to_s.strip
+      return "" if para.empty? || para.start_with?("#", "<!--")
+
+      clean = para.gsub(/\s+/, " ").gsub(/\s*\((?:adr|audit|research|plan|sot):[^)]*\)/, "").gsub(/\s+under\s+`(?:adr|audit|research|plan|sot):[^`]+`/, "").strip
+      first = clean[/\A(.*?[.!?])(?:\s|\z)/, 1] || clean
+      first.size > 220 ? "#{first[0, 217].sub(/\s+\S*\z/, "")}…" : first
+    end
 
     def entries
       body = changelog[/\A.*?(?=^\[[^\]]+\]: https?:)/m] || changelog
@@ -81,8 +96,9 @@ module DocsIndex
       releases.chunk { |r| r["version"][/\A\d+\.\d+/] }.map do |minor, rs|
         "## #{minor}\n\n" + rs.map do |r|
           head = "### [#{r["version"]}](#{r["url"]}) – #{r["date"]}"
+          lead_line = r["summary"] ? "\n\n#{r["summary"]}" : ""
           rows = r["sections"].map { |s| "- **#{s["name"]} (#{s["count"]})**\n#{s["items"].map { |i| "  - #{i}" }.join("\n")}" }
-          "#{head}\n\n#{rows.join("\n")}"
+          "#{head}#{lead_line}\n\n#{rows.join("\n")}"
         end.join("\n\n")
       end.join("\n\n")
     end

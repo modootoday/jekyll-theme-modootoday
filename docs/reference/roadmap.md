@@ -30,6 +30,7 @@ last_modified_at: 2026-12-21T04:05:14+00:00
 - Single-source record generation from `_data/agent_marketplace.json` and CI drift checks for marketplace sites.
 - "Make available offline" in the page actions menu when `modootoday.pwa` is enabled.
 - A build-time `c: contributors` section and repository figures (zero JS, zero runtime network calls), plus opt-in click-to-load `modootoday.comments` (`provider: giscus`) with checker blocking for auto-loading embeds.
+- Opt-in strict nested structured-data checks (`--strict-schema` / `modootoday.schema.strict`), migration diagnostics for older Sass partial paths, diff styling with Jekyll 4 line-mark hook docs, and optional `exclusive:` grouping on `c: details`, `c: faq`, and `c: accordion`.
 
 ## Compatibility
 
@@ -39,8 +40,6 @@ last_modified_at: 2026-12-21T04:05:14+00:00
 ## Next
 
 The work planned next, in no promised order. New components and options are added without breaking existing sites.
-
-- Opt-in strict nested structured-data checks, migration diagnostics for older Sass partial paths, and non-breaking disclosure and code enhancements that keep `md-components v1` body rules intact.
 
 Later, each with its own design decision first: versioned docs, a command palette and web push.
 
