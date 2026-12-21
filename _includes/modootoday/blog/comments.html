@@ -1,0 +1,39 @@
+{%- comment -%}Click-to-load comment facade (giscus): static HTML only with zero third-party script or iframe requests on initial load.
+  Renders on post/news-article pages unless page.comments is false, or on any doc page with page.comments: true.{%- endcomment -%}
+{%- assign _cm = site.modootoday.comments -%}
+{%- assign _cm_on = false -%}
+{%- if _cm.provider == "giscus" and _cm.repo and _cm.repo != "" -%}
+  {%- if page.comments == true -%}{%- assign _cm_on = true -%}
+  {%- elsif page.layout == "post" or page.layout == "news-article" -%}{%- if page.comments != false -%}{%- assign _cm_on = true -%}{%- endif -%}{%- endif -%}
+{%- endif -%}
+{%- if _cm_on -%}
+{%- assign _lang = page.lang | default: site.lang | default: "en" -%}{%- if _lang == "all" -%}{%- assign _lang = site.lang | default: "en" -%}{%- endif -%}
+{%- include modootoday/i18n.html lang=_lang -%}
+{%- assign _cm_strict = "0" -%}{%- if _cm.strict == true or _cm.strict == "1" or _cm.strict == 1 -%}{%- assign _cm_strict = "1" -%}{%- endif -%}
+{%- assign _cm_react = "1" -%}{%- if _cm.reactions_enabled == false or _cm.reactions_enabled == "0" or _cm.reactions_enabled == 0 -%}{%- assign _cm_react = "0" -%}{%- endif -%}
+{%- assign _cm_meta = "0" -%}{%- if _cm.emit_metadata == true or _cm.emit_metadata == "1" or _cm.emit_metadata == 1 -%}{%- assign _cm_meta = "1" -%}{%- endif -%}
+{%- assign _cm_du = _cm.discussion_url | append: "" | strip -%}
+{%- assign _cm_du_ok = false -%}
+{%- if _cm_du != "" -%}
+  {%- assign _d8 = _cm_du | slice: 0, 8 -%}{%- assign _d7 = _cm_du | slice: 0, 7 -%}
+  {%- if _d8 == "https://" or _d7 == "http://" -%}{%- assign _cm_du_ok = true -%}{%- endif -%}
+{%- endif %}
+<section class="mt-comments" data-nosnippet aria-labelledby="mt-comments-title">
+<h2 id="mt-comments-title">{{ mt_t_comments_label }}</h2>
+<p class="mt-comments-notice">{{ mt_t_comments_notice }}{% if _cm_du_ok %} <a href="{{ _cm_du | escape }}">GitHub Discussions</a>{% endif %}</p>
+<div class="mt-comments-mount">
+<button type="button" class="mt-comments-load" data-mt-comments-load
+  data-repo="{{ _cm.repo | escape }}"
+  data-repo-id="{{ _cm.repo_id | escape }}"
+  data-category="{{ _cm.category | escape }}"
+  data-category-id="{{ _cm.category_id | escape }}"
+  data-mapping="{{ _cm.mapping | default: 'pathname' | escape }}"
+  data-strict="{{ _cm_strict }}"
+  data-reactions-enabled="{{ _cm_react }}"
+  data-emit-metadata="{{ _cm_meta }}"
+  data-input-position="{{ _cm.input_position | default: 'bottom' | escape }}"
+  data-lang="{{ _cm.lang | default: _lang | escape }}"
+  data-theme="{{ _cm.theme | default: 'preferred_color_scheme' | escape }}">{{ mt_t_comments_load }}</button>
+</div>
+</section>
+{%- endif -%}

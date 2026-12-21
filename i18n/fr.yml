@@ -203,3 +203,4 @@ translation:
   original: "original"
   outdated: "Cette traduction peut ne pas être à jour ; consultez l’[original] pour la dernière version."
 repo: {stars: "Étoiles", forks: "Forks", license: "Licence", release: "Version", contributors: "Contributeurs"}
+comments: {label: "Commentaires", load: "Charger les commentaires", notice: "Les commentaires sont chargés depuis giscus.app. Aucune requête externe n’est envoyée avant le clic."}

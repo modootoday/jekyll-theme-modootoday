@@ -203,3 +203,4 @@ translation:
   original: "ต้นฉบับ"
   outdated: "คำแปลนี้อาจไม่เป็นปัจจุบัน โปรดดูเวอร์ชันล่าสุดจาก[original]"
 repo: {stars: "ดาว", forks: "ฟอร์ก", license: "ใบอนุญาต", release: "รุ่น", contributors: "ผู้ร่วมพัฒนา"}
+comments: {label: "ความคิดเห็น", load: "โหลดความคิดเห็น", notice: "ความคิดเห็นจะโหลดจาก giscus.app และไม่มีการส่งคำขอภายนอกจนกว่าคุณจะคลิก"}

@@ -10,6 +10,7 @@ The content rules have their own version header (`md-components v1`) in [RULES.m
 
 - Add Make available offline page action
 - Add build-time c: contributors section and repo figures
+- Add opt-in click-to-load giscus comment facade
 
 ## [1.15.0] - 2026-12-20
 

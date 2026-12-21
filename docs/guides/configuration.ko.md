@@ -28,7 +28,7 @@ modootoday:
   nav: main
 ```
 
-설명이 굵은 릴리스 번호로 시작하는 행은 그 번호의 릴리스가 추가한 키, 또는 기존 키의 새 형식(`edit_url: auto` 등)입니다. 더 오래된 gem에 고정한 사이트에는 아직 없습니다. **1.8** 표시가 있는 키는 `llms`, **1.7** 표시가 있는 키는 `heading_anchors`, `og_image`, `pwa`, `edit_url`, `feedback`, `build_link`, `banner`, `print`이고, **1.11** 표시가 있는 키는 `color`, `view_transitions`, `embed_consent`, `preset`이고, **1.13** 표시가 있는 키는 `feed`, `tabs_sync`, `zoom`, `reading_progress`, `content_visibility`이고, **1.14** 표시가 있는 키는 `robots`, `translation_lag`, `webmcp`, `marketplace`입니다. 릴리스마다 추가된 내용은 [마이그레이션과 업그레이드](upgrade.ko.md#업그레이드)에 있습니다.
+설명이 굵은 릴리스 번호로 시작하는 행은 그 번호의 릴리스가 추가한 키, 또는 기존 키의 새 형식(`edit_url: auto` 등)입니다. 더 오래된 gem에 고정한 사이트에는 아직 없습니다. **1.8** 표시가 있는 키는 `llms`, **1.7** 표시가 있는 키는 `heading_anchors`, `og_image`, `pwa`, `edit_url`, `feedback`, `build_link`, `banner`, `print`이고, **1.11** 표시가 있는 키는 `color`, `view_transitions`, `embed_consent`, `preset`이고, **1.13** 표시가 있는 키는 `feed`, `tabs_sync`, `zoom`, `reading_progress`, `content_visibility`이고, **1.14** 표시가 있는 키는 `robots`, `translation_lag`, `webmcp`, `marketplace`이고, **1.16** 표시가 있는 키는 `comments`입니다. 릴리스마다 추가된 내용은 [마이그레이션과 업그레이드](upgrade.ko.md#업그레이드)에 있습니다.
 
 | 키 | 기본값 | 하는 일 |
 |---|---|---|
@@ -80,6 +80,7 @@ modootoday:
 | `theme_color` | 페이지 배경 | 브라우저 막대 색입니다. `"#hex"` 하나, `{light: "#hex", dark: "#hex"}`, 또는 없애려면 `false`. |
 | `edit_url` | 없음 | **1.7** "이 페이지 편집" 링크 URL의 앞부분입니다. `/`로 끝납니다. `auto`이면 GitHub Pages가 빌드하는 저장소, 브랜치, 폴더로 만듭니다(아래 참고). |
 | `feedback` | 꺼짐 | **1.7** 페이지 아래 한 줄을 만드는 맵입니다(예시는 헤드와 SEO에 있습니다). `issues`는 `auto`, `https://github.com/OWNER/REPO/issues` 같은 저장소의 이슈 URL, 또는 `false`이고 문제를 신고하는 링크를 더합니다. `helpful`은 `true`나 `false`이고, `true`면 페이지가 도움이 되었는지 묻는 답 두 개짜리 질문을 더하며 `issues`가 필요합니다. `discuss`는 저장소의 Discussions 페이지 같은 http(s) URL이고 그곳으로 가는 링크를 더합니다. `labels`는 미리 채운 이슈에 붙일 레이블 이름의 목록입니다. front matter `feedback: false`면 그 페이지에서 숨깁니다. |
+| `comments` | 꺼짐 | **1.16** 선택형 클릭-투-로드 댓글 파사드입니다(`provider: giscus`, `repo: OWNER/REPO`, `repo_id`, `category`, `category_id`, 선택 `mapping`, `strict`, `reactions_enabled`, `emit_metadata`, `input_position`, `lang`, `theme`, `discussion_url`). 버튼을 누르기 전에는 서드파티 요청을 보내지 않습니다. `post`와 `news-article`에서는 `comments: false`가 아니면 표시되고, 일반 `doc`에서는 `comments: true`일 때만 표시됩니다. 엄격한 CSP에서는 `script-src https://giscus.app`, `frame-src https://giscus.app` 예외가 필요하며 [CSP](../recipes/csp.ko.md#댓글)를 참고하세요. |
 | `build_link` | `false` | **1.7** `true`이면 사이트를 빌드한 커밋을 "[commit]에서 빌드"로 보여 주고 GitHub의 그 커밋으로 연결합니다. |
 | `archive` | 없음 | `{tags: /tags/, categories: /categories/}`처럼 태그·카테고리 페이지 URL입니다. 글 하단 링크가 여기로 갑니다. [글과 아카이브](../reference/api.ko.md#글과-아카이브) 참고. |
 | `mermaid` | 꺼짐 | ```` ```mermaid ```` 블록을 다이어그램으로 그립니다. [다이어그램과 수식 로더](../recipes/figures/loaders.ko.md#내장-로더) 참고. |

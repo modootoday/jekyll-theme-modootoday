@@ -3,9 +3,13 @@
 module Modootoday
   module Check
     module Renderers
+      COMMENT_SCRIPT = %r{\Ahttps?://(?:www\.)?(?:giscus\.app/client\.js|utteranc\.es/client\.js|(?:[^/]+\.)?disqus\.com/embed\.js)(?:[?#]|\z)}i
+      COMMENT_IFRAME = %r{\Ahttps?://(?:www\.)?(?:giscus\.app|utteranc\.es|(?:[^/]+\.)?disqus\.com)(?:/|[?#]|\z)}i
+
       module_function
 
-      # Every third-party script or stylesheet in the build must be a declared renderer URL with its SRI hash.
+      # Every third-party script or stylesheet in the build must be a declared renderer URL with its SRI hash;
+      # auto-loading comment scripts and iframes are rejected in favor of the click-to-load facade.
       def built(ctx)
         return unless ctx.site && File.directory?(ctx.site)
         allowed = allowed(ctx.mtc)
@@ -14,12 +18,20 @@ module Modootoday
 
       def allowed(mtc) = assets(mtc).values.flatten(1).to_h { |_, src, sri| [src.to_s.strip, sri.to_s.strip] }
 
-      # Each third-party script or stylesheet on one built page.
+      # Each third-party script, stylesheet or comment iframe on one built page.
       def page(ctx, name, html, allowed)
-        html.scan(%r{<script\b[^>]*>|<link\b[^>]*>}i) do |tag|
+        html.scan(%r{<script\b[^>]*>|<link\b[^>]*>|<iframe\b[^>]*>}i) do |tag|
+          if tag.downcase.start_with?("<iframe")
+            u = tag[/\bsrc=["']([^"']*)["']/i, 1]
+            ctx.errs << "#{name}: auto-loading comment iframe #{u} sends reader requests on load; use modootoday.comments (click-to-load facade)" if u && u.match?(COMMENT_IFRAME)
+            next
+          end
           next if tag.start_with?("<link") && tag !~ /\brel="?stylesheet/i
-          u = tag[/\b(?:src|href)="([^"]*)"/i, 1]
+          u = tag[/\b(?:src|href)=["']([^"']*)["']/i, 1]
           next unless u && u =~ EXTERNAL
+          if tag.downcase.start_with?("<script") && u.match?(COMMENT_SCRIPT)
+            next ctx.errs << "#{name}: auto-loading comment script #{u} sends reader requests on load; use modootoday.comments (click-to-load facade)"
+          end
           kind = tag.start_with?("<link") ? "stylesheet" : "script"
           next ctx.errs << "#{name}: external #{kind} #{u} is not a declared renderer URL (modootoday.mermaid, modootoday.math, modootoday.chart); self-host it or declare it" unless allowed.key?(u)
           sri = tag[/\bintegrity="([^"]*)"/i, 1]

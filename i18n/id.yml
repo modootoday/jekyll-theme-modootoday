@@ -203,3 +203,4 @@ translation:
   original: "naskah asli"
   outdated: "Terjemahan ini mungkin sudah kedaluwarsa; lihat [original] untuk versi terbaru."
 repo: {stars: "Bintang", forks: "Fork", license: "Lisensi", release: "Rilis", contributors: "Kontributor"}
+comments: {label: "Komentar", load: "Muat komentar", notice: "Komentar dimuat dari giscus.app. Tidak ada permintaan eksternal yang dikirim sebelum Anda mengklik."}

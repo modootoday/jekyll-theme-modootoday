@@ -203,3 +203,4 @@ translation:
   original: "original page"
   outdated: "Yeh tarjuma purana ho sakta hai; naye version ke liye [original] dekhein."
 repo: {stars: "Stars", forks: "Forks", license: "License", release: "Release", contributors: "Contributors"}
+comments: {label: "Tabsare", load: "Tabsare load karein", notice: "Tabsare giscus.app se load hote hain. Click karne se pehle koi bahri request nahi bheji jati."}

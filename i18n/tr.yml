@@ -203,3 +203,4 @@ translation:
   original: "asıl sayfadan"
   outdated: "Bu çeviri güncel olmayabilir; en son sürümü [original] kontrol edin."
 repo: {stars: "Yıldız", forks: "Çatal", license: "Lisans", release: "Sürüm", contributors: "Katkıda bulunanlar"}
+comments: {label: "Yorumlar", load: "Yorumları yükle", notice: "Yorumlar giscus.app adresinden yüklenir. Tıklayana kadar harici istek gönderilmez."}
