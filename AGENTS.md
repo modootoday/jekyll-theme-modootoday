@@ -26,7 +26,7 @@ script/hooks/pre-push
 
 ## Rules
 
-- Page bodies use only the Markdown in `RULES.md`; Liquid works on Jekyll 3.10 and 4.
+- Page bodies use only the Markdown in `RULES.md`; Liquid works on Jekyll 3.9+ and 4.
 - Strict CSP: no inline scripts, styles or handlers. A feature demo page joins `CSP_PAGES` in `test/system/audit/config.mjs`.
 - Every theme CSS and JS file has a gzip cap in `_includes/modootoday/assets/registry.html`, changed in the same diff.
 - Component CSS goes in its own module sheet, grouped by context (no `utils` or `helpers`).

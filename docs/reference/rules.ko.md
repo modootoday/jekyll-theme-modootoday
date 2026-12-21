@@ -16,7 +16,7 @@ last_modified_at: 2026-12-21T16:06:32+00:00
 `modootoday-check`가 지키게 하는 Markdown 표준 `md-components v1`의 규칙입니다. 아래 본문은 저장소의 [RULES.md](https://github.com/modootoday/jekyll-theme-modootoday/blob/main/RULES.md)에서 만들어지며, 그 파일이 유일한 원본입니다. 이 페이지도 Jekyll로 빌드하므로 Liquid 여는 기호는 중괄호 뒤에 공백을 넣어 보여 줍니다. 짧게 보려면 [첫 페이지 쓰기](../guides/first-page.ko.md)를 읽으세요.
 
 <!-- spec:docs-index:begin -->
-Goal: page bodies (`*.md`, and translations such as `*.ko.md` or `<lang>/*.md`) use only standard GitHub Flavored Markdown (plus GitHub's alert extension) that renders unchanged on github.com. Design comes from layouts, includes, CSS and optional JS. Targets: the GitHub Pages build (`github-pages` gem 232, Jekyll 3.10, kramdown GFM, allowed plugins only, no build scripts) and Jekyll 4.
+Goal: page bodies (`*.md`, and translations such as `*.ko.md` or `<lang>/*.md`) use only standard GitHub Flavored Markdown (plus GitHub's alert extension) that renders unchanged on github.com. Design comes from layouts, includes, CSS and optional JS. Targets: the GitHub Pages build (`github-pages` gem 232, Jekyll 3.10, kramdown GFM, allowed plugins only, no build scripts), Jekyll 3.9+, and Jekyll 4.
 
 Status: **final** (v1, approved 2026-10-30). `md-components v1` is the name of this Markdown rules standard; changes are listed in `CHANGELOG.md`.
 
