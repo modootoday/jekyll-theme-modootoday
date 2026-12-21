@@ -96,15 +96,47 @@ class ContributorsTest < Minitest::Test
       assert_includes gh, "<dt>Stars</dt><dd>100</dd>"
       assert_includes gh, "<dt>License</dt><dd>Apache-2.0</dd>"
       assert_includes gh, '<a href="https://github.com/octo">octo</a>'
-      assert_includes gh, ">9</span>"
+      assert_includes gh, ">9<span class=\"mt-sr-only\"> Contributors</span></span>"
+    end
+  end
+
+  def test_backslash_url_empty_figures_and_release_only_figures
+    pages = {
+      "bs.md" => ["layout: doc\ntitle: BS\nsections:\n  - {c: contributors, name: bs, data: bs}\n", "# BS\n\n## BS\n\nX.\n"],
+      "empty.md" => ["layout: doc\ntitle: Empty\nsections:\n  - {c: contributors, name: empty, data: empty}\n", "# Empty\n\n## Empty\n\nX.\n"],
+      "rel.md" => ["layout: doc\ntitle: Rel\nsections:\n  - {c: contributors, name: rel, data: rel}\n", "# Rel\n\n## Rel\n\nX.\n"],
+    }
+    files = {
+      "_data/bs.yml" => "contributors:\n  - name: Slash\n    url: /\\evil.example\n    avatar: /\\evil.example/a.png\n",
+      "_data/empty.yml" => "figures:\n  license: \"\"\n  release: \"\"\ncontributors: []\n",
+      "_data/rel.yml" => "figures:\n  release: v1.0.0\n",
+    }
+    with_site(pages, files: files) do |dest|
+      bs = File.read(File.join(dest, "bs/index.html"))
+      assert_includes bs, '<span class="mt-contributor-name">Slash</span>'
+      refute_includes bs, "evil.example"
+
+      empty = File.read(File.join(dest, "empty/index.html"))
+      refute_includes empty, "mt-repo-figures"
+
+      rel = File.read(File.join(dest, "rel/index.html"))
+      assert_includes rel, '<dl class="mt-repo-figures">'
+      assert_includes rel, "<dt>Release</dt><dd>v1.0.0</dd>"
     end
   end
 
   def test_checker_validates_contributors_fields_and_urls
     Dir.mktmpdir do |src|
       FileUtils.mkdir_p(File.join(src, "_data"))
-      File.write(File.join(src, "index.md"), "---\nsections:\n  - {c: contributors, name: c, data: '../bad', figures: 'yes', limit: 0}\n---\n## C\n")
-      File.write(File.join(src, "_data/contributors.yml"), "- role: MissingName\n  url: javascript:alert(1)\n- name: Ok\n  avatar: //bad.example/a.png\n")
+      File.write(File.join(src, "unused.md"), "---\n---\n# Plain\n")
+      File.write(File.join(src, "_data/contributors.yml"), "- role: MissingName\n  url: /\\evil.example\n- name: Ok\n  avatar: //bad.example/a.png\n")
+      ctx_unused = Struct.new(:src, :mds, :errs) do
+        def rel(p) = p.delete_prefix("#{src}/")
+      end.new(src, [File.join(src, "unused.md")], [])
+      Modootoday::Check::Contributors.call(ctx_unused)
+      assert_empty ctx_unused.errs, "unused _data/contributors.yml must not be validated when no c: contributors section exists"
+
+      File.write(File.join(src, "index.md"), "---\nsections:\n  - {c: contributors, name: c, data: '../bad', figures: 'yes', limit: 0}\n  - {c: contributors, name: d}\n---\n## C\n\n## D\n")
       ctx = Struct.new(:src, :mds, :errs) do
         def rel(p) = p.delete_prefix("#{src}/")
       end.new(src, [File.join(src, "index.md")], [])

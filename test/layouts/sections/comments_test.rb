@@ -38,7 +38,7 @@ class CommentsTest < Minitest::Test
     with_site(pages) do |dest|
       post = File.read(File.join(dest, "posts/hello/index.html"))
       assert_includes post, 'class="mt-comments" data-nosnippet'
-      assert_includes post, "data-mt-comments-load"
+      assert_match(/data-mt-comments-load\b[^>]*\bhidden\b/, post)
       assert_includes post, 'data-repo="octo/site"'
       assert_includes post, 'href="https://github.com/octo/site/discussions"'
       assert_includes post, "giscus.app"
@@ -82,8 +82,9 @@ class CommentsTest < Minitest::Test
     Modootoday::Check::Config::Validate.value(ctx, "modootoday.comments", key, good)
     assert_empty ctx.errs
 
-    bad = { "provider" => "disqus", "repo" => "invalid", "repo_id" => "", "category" => " ", "mapping" => "bad",
-            "strict" => "yes", "input_position" => "side", "discussion_url" => "javascript:alert(1)" }
+    bad = { "provider" => "disqus", "repo" => "a/b..c", "repo_id" => "", "category" => " ", "mapping" => "bad",
+            "strict" => "yes", "input_position" => "side", "theme" => "http://evil.example/t.css",
+            "discussion_url" => "javascript:alert(1)" }
     ctx2 = Struct.new(:errs, :warns).new([], [])
     Modootoday::Check::Config::Validate.value(ctx2, "modootoday.comments", key, bad)
     assert_includes ctx2.errs.join("\n"), "comments.provider"
@@ -94,22 +95,26 @@ class CommentsTest < Minitest::Test
     assert_includes ctx2.errs.join("\n"), "comments.mapping"
     assert_includes ctx2.errs.join("\n"), "comments.strict"
     assert_includes ctx2.errs.join("\n"), "comments.input_position"
+    assert_includes ctx2.errs.join("\n"), "comments.theme"
     assert_includes ctx2.errs.join("\n"), "comments.discussion_url"
   end
 
   def test_checker_rejects_auto_loading_comment_scripts_and_iframes
     html = <<~HTML
       <script src="https://giscus.app/client.js" async></script>
+      <script src="//giscus.app/client.js" async></script>
       <script src="https://utteranc.es/client.js"></script>
       <script src="https://demo.disqus.com/embed.js"></script>
+      <script src="https://evil.com?x=.disqus.com/embed.js"></script>
       <iframe src="https://giscus.app/en/widget"></iframe>
+      <iframe src="//giscus.app/en/widget"></iframe>
       <iframe src="https://utteranc.es/iframe"></iframe>
-      <iframe src="https://disqus.com/embed/comments/"></iframe>
+      <iframe src="//demo.disqus.com/embed/comments/"></iframe>
     HTML
     ctx = Struct.new(:errs).new([])
     Modootoday::Check::Renderers.page(ctx, "post.html", html, {})
-    assert_equal 6, ctx.errs.size, ctx.errs.inspect
-    ctx.errs.each { |e| assert_includes e, "auto-loading comment" }
-    refute ctx.errs.any? { |e| e.include?("declared renderer URL") }
+    comment_errs = ctx.errs.select { |e| e.include?("auto-loading comment") }
+    assert_equal 8, comment_errs.size, ctx.errs.inspect
+    assert_equal 1, ctx.errs.count { |e| e.include?("evil.com?x=.disqus.com") && e.include?("declared renderer URL") }, ctx.errs.inspect
   end
 end

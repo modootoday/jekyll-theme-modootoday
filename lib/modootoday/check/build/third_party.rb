@@ -3,8 +3,8 @@
 module Modootoday
   module Check
     module Renderers
-      COMMENT_SCRIPT = %r{\Ahttps?://(?:www\.)?(?:giscus\.app/client\.js|utteranc\.es/client\.js|(?:[^/]+\.)?disqus\.com/embed\.js)(?:[?#]|\z)}i
-      COMMENT_IFRAME = %r{\Ahttps?://(?:www\.)?(?:giscus\.app|utteranc\.es|(?:[^/]+\.)?disqus\.com)(?:/|[?#]|\z)}i
+      COMMENT_SCRIPT = %r{\A(?:https?:)?//(?:www\.)?(?:giscus\.app/client\.js|utteranc\.es/client\.js|(?:[^/?#@]+\.)?disqus\.com/embed\.js)(?:[?#]|\z)}i
+      COMMENT_IFRAME = %r{\A(?:https?:)?//(?:www\.)?(?:giscus\.app|utteranc\.es|(?:[^/?#@]+\.)?disqus\.com)(?:/|[?#]|\z)}i
 
       module_function
 

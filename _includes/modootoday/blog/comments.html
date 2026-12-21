@@ -22,7 +22,7 @@
 <h2 id="mt-comments-title">{{ mt_t_comments_label }}</h2>
 <p class="mt-comments-notice">{{ mt_t_comments_notice }}{% if _cm_du_ok %} <a href="{{ _cm_du | escape }}">GitHub Discussions</a>{% endif %}</p>
 <div class="mt-comments-mount">
-<button type="button" class="mt-comments-load" data-mt-comments-load
+<button type="button" class="mt-comments-load" data-mt-comments-load hidden
   data-repo="{{ _cm.repo | escape }}"
   data-repo-id="{{ _cm.repo_id | escape }}"
   data-category="{{ _cm.category | escape }}"
