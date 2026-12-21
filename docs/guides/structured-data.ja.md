@@ -2,7 +2,7 @@
 lang: ja
 permalink: /ja/guides/structured-data/
 translation_of: true
-source_rev: sha256:491e0c93eb7e
+source_rev: sha256:ca8d0eee40d8
 nav_order: 80
 title: 構造化データ
 description: テーマが全ページに出力する schema.org JSON-LD グラフに何が入るかと、発行者、著者、ページの種類などの値を設定する方法を説明します。
@@ -10,7 +10,7 @@ summary: "_config.yml に url: を設定すると、すべてのページにレ�
 sources:
   - {title: "schema.org vocabulary", url: "https://schema.org/docs/full.html"}
   - {title: "Google Search Central: General structured data guidelines", url: "https://developers.google.com/search/docs/appearance/structured-data/sd-policies"}
-last_modified_at: 2026-12-20T00:07:27+00:00
+last_modified_at: 2026-12-21T09:16:35+00:00
 ---
 # 構造化データ
 
