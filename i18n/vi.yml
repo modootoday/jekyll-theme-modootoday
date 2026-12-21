@@ -202,3 +202,4 @@ translation:
   note: "Trang này được dịch từ [original]; nếu có khác biệt, bản gốc được ưu tiên."
   original: "bản gốc"
   outdated: "Bản dịch này có thể đã cũ; xem [original] để đọc phiên bản mới nhất."
+repo: {stars: "Sao", forks: "Fork", license: "Giấy phép", release: "Bản phát hành", contributors: "Người đóng góp"}

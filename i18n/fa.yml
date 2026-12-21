@@ -202,3 +202,4 @@ translation:
   note: "این صفحه از [original] ترجمه شده است؛ در صورت تفاوت، متن اصلی معتبر است."
   original: "متن اصلی"
   outdated: "ممکن است این ترجمه قدیمی باشد؛ برای جدیدترین نسخه، [original] را ببینید."
+repo: {stars: "ستاره‌ها", forks: "انشعاب‌ها", license: "مجوز", release: "انتشار", contributors: "مشارکت‌کنندگان"}

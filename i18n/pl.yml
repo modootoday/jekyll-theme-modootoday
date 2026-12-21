@@ -202,3 +202,4 @@ translation:
   note: "Ta strona jest tłumaczeniem [original]; w razie rozbieżności obowiązuje oryginał."
   original: "oryginału"
   outdated: "To tłumaczenie może być nieaktualne; najnowszą wersję znajdziesz w treści [original]."
+repo: {stars: "Gwiazdki", forks: "Forki", license: "Licencja", release: "Wydanie", contributors: "Współautorzy"}

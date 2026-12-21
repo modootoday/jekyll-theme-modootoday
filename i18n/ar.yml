@@ -202,3 +202,4 @@ translation:
   note: "هذه الصفحة مترجمة عن [original]، وعند أي اختلاف يُعتمد الأصل."
   original: "الصفحة الأصلية"
   outdated: "قد تكون هذه الترجمة قديمة؛ راجع [original] للاطلاع على أحدث نسخة."
+repo: {stars: "النجوم", forks: "التفريعات", license: "الترخيص", release: "الإصدار", contributors: "المساهمون"}

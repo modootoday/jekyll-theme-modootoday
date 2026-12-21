@@ -49,6 +49,7 @@ sections:
   - {c: features, name: cards-2, cols: 2}
   - {c: features, name: cards-3, cols: 3, reveal: true}
   - {c: features, name: cards-4, cols: 4, badge: bottom}
+  - {c: contributors, name: contributors}
   - {c: install, name: install}
   - {c: linkcards, name: linkcards}
   - {c: pricing, name: pricing, recommended: 2}
@@ -485,6 +486,10 @@ gem install jekyll bundler
 - **Markdown 版** — エージェント向けの Markdown。 `status:available`
 - **グリッド** — 幅が 67rem 以上のセクションでは 4列、本文の列では 2×2。
 - **行** — 8 枚のカードがどの行も埋めます。
+
+## コントリビューター
+
+直近のビルド時点の数値とコントリビューターです。
 
 ## インストール
 

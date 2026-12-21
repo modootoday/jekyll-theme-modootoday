@@ -9,7 +9,7 @@ zoom: true
 title: 컴포넌트
 description: 모든 컴포넌트를 만드는 Markdown 소스와 실제 렌더링 결과를 나란히 보여 주므로, 원하는 모양을 골라 소스를 그대로 복사해 쓸 수 있습니다.
 schema: {faq: auto}
-examples: [badge, kbd, loading, progress, callout, callout-content, code, code-titles, filetree, quote, embed, figure, gallery, widget, chart, params, table, accordion, details, faq, steps, steps-headings, tabs, timeline, timeline-list, cards, cards-3, cards-4, buttons, install, linkcards, pricing, split, subscribe]
+examples: [badge, kbd, loading, progress, callout, callout-content, code, code-titles, filetree, quote, embed, figure, gallery, widget, chart, params, table, accordion, details, faq, steps, steps-headings, tabs, timeline, timeline-list, cards, cards-3, cards-4, buttons, contributors, install, linkcards, pricing, split, subscribe]
 sections:
   - group-text
   - badge
@@ -50,6 +50,7 @@ sections:
   - {c: features, name: cards, cols: 2, badge: bottom}
   - {c: features, name: cards-3, cols: 3, reveal: true}
   - {c: features, name: cards-4, cols: 4}
+  - {c: contributors, name: contributors}
   - {c: install, name: install}
   - {c: linkcards, name: linkcards}
   - {c: pricing, name: pricing, recommended: 2}
@@ -434,6 +435,12 @@ sudo apt install ruby-full
 - **탭** — 접근성을 갖춘 코드 탭.
 - **검색** — 클라이언트 쪽 검색.
 - **카드** — 두 열에서 네 열까지의 그리드.
+
+## 기여자
+
+`status:available` `c: contributors` 섹션은 `_data/contributors.yml`(또는 `.json`, `data:`로 지정한 파일)이나 `site.github` 메타데이터에서 빌드 타임 저장소 수치와 기여자 목록을 출력합니다. 클라이언트 JavaScript와 런타임 네트워크 호출이 없습니다. 선택 키는 `figures: false`, `limit:`, `cols: 2|3|4`이며, URL은 `http://`, `https://`, 단일 슬래시 사이트 경로만 허용합니다. `modootoday-check`가 필수 필드와 스킴을 검증합니다.
+
+마지막 빌드 기준 수치와 기여자 목록입니다.
 
 ## 설치
 

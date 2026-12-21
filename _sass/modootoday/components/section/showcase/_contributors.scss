@@ -1,0 +1,21 @@
+// Contributors: c: contributors; build-time repository figures (dl.mt-repo-figures) and contributor list (ul.mt-contributors).
+@include mt-layer(components) {
+  .mt-repo-figures { display: flex; flex-wrap: wrap; gap: 1rem 2rem; margin: 1.25rem 0; padding: 1rem 1.25rem;
+    border: 1px solid mt(border); border-radius: mt(radius); background: mt(card); }
+  .mt-repo-figures > div { display: flex; flex-direction: column; gap: .2rem; margin: 0; }
+  .mt-repo-figures dt { font-size: .8125rem; color: mt(muted-foreground); }
+  .mt-repo-figures dd { margin: 0; font-size: 1.125rem; font-weight: 600; color: mt(foreground); }
+  .mt-contributors { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+    gap: .75rem; margin: 1.25rem 0 0; padding: 0; list-style: none; }
+  .mt-c-contributors.mt-cols-2 .mt-contributors { grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); }
+  .mt-c-contributors.mt-cols-3 .mt-contributors { grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); }
+  .mt-c-contributors.mt-cols-4 .mt-contributors { grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr)); }
+  .mt-contributor { display: flex; align-items: center; gap: .75rem; padding: .75rem 1rem;
+    border: 1px solid mt(border); border-radius: mt(radius); background: mt(card); }
+  .mt-contributor-avatar { width: 2.5rem; height: 2.5rem; border-radius: 999px; object-fit: cover; flex: none; }
+  .mt-contributor-body { display: flex; flex-direction: column; gap: .1rem; min-width: 0; }
+  .mt-contributor-body a, .mt-contributor-name { font-weight: 600; color: mt(foreground); text-decoration: none;
+    overflow-wrap: anywhere; }
+  .mt-contributor-body a:hover { color: mt(link-hover); text-decoration: underline; }
+  .mt-contributor-meta { font-size: .8125rem; color: mt(muted-foreground); }
+}

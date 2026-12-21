@@ -202,3 +202,4 @@ translation:
   note: "本頁譯自[original]，內容如有出入，以原文為準。"
   original: "原文"
   outdated: "此翻譯可能已過期，請查看[original]以取得最新內容。"
+repo: {stars: "星標", forks: "分支", license: "授權條款", release: "版本", contributors: "貢獻者"}

@@ -4,6 +4,7 @@
 # parts: stable selectors you may style; each must appear in the Component structure table of api.md and in the built HTML.
 accordion: {slots: {panels: {min: 1}}, parts: [section.mt-c-accordion, 'h3 > button[aria-expanded]']}
 chart: {i18n: [chart.data], params: {type: {allowed: [bar, line, area, pie, doughnut], required: true}, data: {required: false}, stacked: {allowed: [true, false], required: false}, horizontal: {allowed: [true, false], required: false}}, parts: [figure.mt-chart, .mt-chart-canvas, .mt-chart-data, 'figure.mt-chart table']}
+contributors: {i18n: [repo.stars, repo.forks, repo.license, repo.release, repo.contributors], params: {data: {required: false}, figures: {allowed: [true, false], required: false}, limit: {required: false}, cols: {allowed: [2, 3, 4], required: false}}, parts: [section.mt-c-contributors, .mt-repo-figures, .mt-contributors]}
 cta: {slots: {actions: {required: true}}, parts: [.mt-cta]}
 details: {params: {exclusive: {allowed: [true, false], required: false}}, slots: {panels: {min: 1}}, parts: [section.mt-c-details, details.mt-details, summary > h3]}
 faq: {params: {exclusive: {allowed: [true, false], required: false}}, slots: {panels: {min: 1}}, parts: [section.mt-c-faq, details.mt-details]}

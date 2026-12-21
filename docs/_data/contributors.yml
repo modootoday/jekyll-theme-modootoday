@@ -1,0 +1,13 @@
+figures:
+  license: MIT
+  release: v1.15.0
+contributors:
+  - name: Alex Rivera
+    role: Maintainer
+    url: https://example.com/alex
+  - name: Mina Park
+    role: Documentation
+    url: https://example.com/mina
+  - name: Kenji Sato
+    role: Accessibility
+    url: https://example.com/kenji

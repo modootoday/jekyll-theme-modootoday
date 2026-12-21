@@ -9,7 +9,7 @@ zoom: true
 title: コンポーネント
 description: すべてのコンポーネントについて、元の Markdown と実際の表示結果を並べて紹介します。欲しい見た目を選び、そのソースをそのままコピーして使えます。
 schema: {faq: auto}
-examples: [badge, kbd, loading, progress, callout, callout-content, code, code-titles, filetree, quote, embed, figure, gallery, widget, chart, params, table, accordion, details, faq, steps, steps-headings, tabs, timeline, timeline-list, cards, cards-3, cards-4, buttons, install, linkcards, pricing, split, subscribe]
+examples: [badge, kbd, loading, progress, callout, callout-content, code, code-titles, filetree, quote, embed, figure, gallery, widget, chart, params, table, accordion, details, faq, steps, steps-headings, tabs, timeline, timeline-list, cards, cards-3, cards-4, buttons, contributors, install, linkcards, pricing, split, subscribe]
 sections:
   - group-text
   - badge
@@ -50,6 +50,7 @@ sections:
   - {c: features, name: cards, cols: 2, badge: bottom}
   - {c: features, name: cards-3, cols: 3, reveal: true}
   - {c: features, name: cards-4, cols: 4}
+  - {c: contributors, name: contributors}
   - {c: install, name: install}
   - {c: linkcards, name: linkcards}
   - {c: pricing, name: pricing, recommended: 2}
@@ -434,6 +435,12 @@ sudo apt install ruby-full
 - **タブ** — アクセシブルなコードタブ。
 - **検索** — クライアント側の検索。
 - **カード** — 2列から 4列のグリッド。
+
+## コントリビューター
+
+`status:available` `c: contributors` セクションは `_data/contributors.yml`（または `.json`、`data:` で指定したファイル）や `site.github` メタデータから、ビルド時のリポジトリ数値とコントリビューター一覧を出力します。クライアント JavaScript や実行時のネットワーク通信は使いません。任意キーは `figures: false`、`limit:`、`cols: 2|3|4` です。URL は `http://`、`https://`、単一スラッシュのサイトパスのみ許可され、`modootoday-check` が必須項目とスキームを検証します。
+
+直近のビルド時点の数値とコントリビューターです。
 
 ## インストール
 
