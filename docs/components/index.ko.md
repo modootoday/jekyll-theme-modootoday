@@ -312,7 +312,7 @@ table.mt-table--fixed  같은 너비의 열, 어디서든 줄바꿈(비교표용
 
 ## 아코디언
 
-`status:available` `c: accordion` 섹션에서 `###` 제목이 아래 내용을 펼치고 접는 버튼(`aria-expanded`)이 됩니다. Enter나 Space로 전환합니다. JavaScript가 없으면 모든 답이 보입니다.
+`status:available` `c: accordion` 섹션에서 `###` 제목이 아래 내용을 펼치고 접는 버튼(`aria-expanded`)이 됩니다. Enter나 Space로 전환합니다. `exclusive: true`를 주면 그 섹션에서 패널 하나만 열려 있고, `exclusive: <group>`을 주면 페이지의 여러 아코디언 섹션이 같은 배타 그룹을 공유합니다(`data-accordion-exclusive`). JavaScript가 없으면 모든 답이 보입니다.
 
 ### JavaScript 없이도 동작하나요?
 
@@ -326,7 +326,7 @@ bundle exec jekyll serve
 
 ## 세부 정보
 
-`status:available` `c: details` 섹션에서는 각 `###` 제목이 브라우저 기본 펼침 요소가 됩니다. JavaScript 없이 열고 닫힙니다. 섹션에 `exclusive: true`를 주면 항목들이 같은 이름을 나눠 가져서, 하나를 열면 열려 있던 항목이 닫힙니다. 아래 자주 묻는 질문이 이 설정을 씁니다. 자동 높이로 애니메이션할 수 있는 브라우저에서는 항목이 부드럽게 열리고, 동작 줄이기를 켠 독자에게는 바로 열립니다.
+`status:available` `c: details` 섹션에서는 각 `###` 제목이 브라우저 기본 펼침 요소가 됩니다. JavaScript 없이 열고 닫힙니다. 섹션에 `exclusive: true`를 주면 항목들이 같은 이름을 나눠 가져서, 하나를 열면 열려 있던 항목이 닫힙니다. 아래 자주 묻는 질문이 이 설정을 씁니다. 그룹 이름(`exclusive: <group>`)을 주면 여러 `c: details`나 `c: faq` 섹션이 `name="mt-x-<group>"` 하나를 함께 씁니다. 자동 높이로 애니메이션할 수 있는 브라우저에서는 항목이 부드럽게 열리고, 동작 줄이기를 켠 독자에게는 바로 열립니다.
 
 ### 무엇이 필요한가요?
 
