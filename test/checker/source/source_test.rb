@@ -1,6 +1,7 @@
 # frozen_string_literal: true
 # Site sources (lib/modootoday/check/source/): Sass portability and the github-pages pin. Run: bundle exec rake test
 require_relative "../checker_case"
+require_relative "../../../lib/modootoday/check"
 
 class CheckSourceTest < CheckerCase
   def test_github_pages_is_optional
@@ -30,5 +31,31 @@ class CheckSourceTest < CheckerCase
       refute_match(/^\s*@(use|forward)\b|@supports\s+(not\s+)?selector\(/, t, f)
       refute_match(/--[\w-]+:\s*\$/, t, "#{f}: write --x: \#{$v} (Ruby Sass prints $v literally)")
     end
+  end
+
+  def test_legacy_partials_map_matches_theme_files
+    base = File.join(ROOT, Modootoday::Check::Stylesheets::LEGACY_PREFIX)
+    actual = %w[core/chrome core/inline section/showcase section/structure].flat_map do |dir|
+      Dir.glob(File.join(base, dir, "*.scss")).map { |f| f.sub("#{base}", "") }
+    end.sort
+    map = Modootoday::Check::Stylesheets::LEGACY_PARTIALS
+    assert_equal actual, map.keys.sort
+    map.each_value { |target| assert_match(%r{\A[a-z-]+/_[a-z0-9-]+\.scss\z}, target) }
+  end
+
+  def test_legacy_partial_shadow_warns_with_target_path
+    page "a.md", "---\n---\n# A\n"
+    page "_sass/modootoday/components/core/inline/_code.scss", ".x { color: inherit; }\n"
+    o, code = check
+    assert_equal 0, code
+    assert_match(%r{core/inline/_code\.scss: legacy Sass partial path remains compatible in 1\.x; next-major target is _sass/modootoday/components/content/_code\.scss}, o)
+  end
+
+  def test_target_partial_shadow_has_no_legacy_warning
+    page "a.md", "---\n---\n# A\n"
+    page "_sass/modootoday/components/content/_code.scss", ".x { color: inherit; }\n"
+    o, code = check
+    assert_equal 0, code
+    refute_match(/legacy Sass partial path/, o)
   end
 end

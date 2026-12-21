@@ -2,7 +2,7 @@
 lang: ko
 permalink: /ko/guides/customize/
 translation_of: true
-source_rev: sha256:5a5764a7b0da
+source_rev: sha256:75bfaf06d34d
 nav_order: 50
 title: 커스터마이즈
 description: 프리셋 다섯 가지 중 하나를 고르고, 토큰과 토큰 브리지로 색, 모서리, 글꼴을 바꾸고, 직접 만든 스타일시트를 더하거나 Sass 파셜을 덮어써서 테마를 사이트에 맞추는 방법을 설명합니다.
@@ -17,7 +17,7 @@ sections:
   - visuals
   - sass
   - shadow
-last_modified_at: 2026-12-19T14:46:42+00:00
+last_modified_at: 2026-12-21T15:19:52+00:00
 ---
 # 커스터마이즈
 
@@ -202,6 +202,49 @@ Jekyll은 테마보다 사이트의 `_sass/`를 먼저 읽습니다. 이미 `ass
 
 > [!CAUTION]
 > 섀도잉한 파일은 테마 업데이트를 받지 못합니다. 토큰과 `head-custom.html`을 먼저 쓰세요.
+
+### 구 Sass 파셜 경로 (다음 메이저 마이그레이션 매핑표)
+
+`_sass/modootoday/components/` 아래의 기존 `1.x` 파셜 경로는 하위 호환을 위해 그대로 유지합니다. `1.17`부터 사이트의 `_sass/`가 구 경로를 섀도잉하면 `modootoday-check`가 다음 메이저 버전의 네임스페이스 대상 경로를 경고로 알려 줍니다. 새로 추가한 파셜은 처음부터 `components/<ns>/_<id>.scss`에 있습니다.
+
+| 구 경로 (`_sass/modootoday/components/...`) | 대상 경로 (`_sass/modootoday/components/...`) |
+| --- | --- |
+| `core/chrome/_banner.scss` | `chrome/_banner.scss` |
+| `core/chrome/_breadcrumb.scss` | `chrome/_breadcrumb.scss` |
+| `core/chrome/_header.scss` | `chrome/_header.scss` |
+| `core/chrome/_nav.scss` | `chrome/_nav.scss` |
+| `core/chrome/_pagination.scss` | `chrome/_pagination.scss` |
+| `core/chrome/_theme-toggle.scss` | `chrome/_theme-toggle.scss` |
+| `core/inline/_badge.scss` | `content/_badge.scss` |
+| `core/inline/_callout.scss` | `content/_callout.scss` |
+| `core/inline/_code-copy.scss` | `content/_code-copy.scss` |
+| `core/inline/_code.scss` | `content/_code.scss` |
+| `core/inline/_cta.scss` | `marketing/_cta.scss` |
+| `core/inline/_embed.scss` | `media/_embed.scss` |
+| `core/inline/_figure.scss` | `media/_figure.scss` |
+| `core/inline/_footnotes.scss` | `content/_footnotes.scss` |
+| `core/inline/_hero.scss` | `marketing/_hero.scss` |
+| `core/inline/_kbd.scss` | `content/_kbd.scss` |
+| `core/inline/_progress.scss` | `content/_progress.scss` |
+| `core/inline/_reveal.scss` | `content/_reveal.scss` |
+| `section/showcase/_card.scss` | `showcase/_card.scss` |
+| `section/showcase/_contributors.scss` | `showcase/_contributors.scss` |
+| `section/showcase/_cta.scss` | `showcase/_cta.scss` |
+| `section/showcase/_gallery.scss` | `showcase/_gallery.scss` |
+| `section/showcase/_install.scss` | `showcase/_install.scss` |
+| `section/showcase/_linkcards.scss` | `showcase/_linkcards.scss` |
+| `section/showcase/_pricing.scss` | `showcase/_pricing.scss` |
+| `section/showcase/_quote.scss` | `showcase/_quote.scss` |
+| `section/showcase/_subscribe.scss` | `showcase/_subscribe.scss` |
+| `section/structure/_accordion.scss` | `structure/_accordion.scss` |
+| `section/structure/_details.scss` | `structure/_details.scss` |
+| `section/structure/_faq.scss` | `structure/_faq.scss` |
+| `section/structure/_filetree.scss` | `structure/_filetree.scss` |
+| `section/structure/_params.scss` | `structure/_params.scss` |
+| `section/structure/_split.scss` | `structure/_split.scss` |
+| `section/structure/_steps.scss` | `structure/_steps.scss` |
+| `section/structure/_tabs.scss` | `structure/_tabs.scss` |
+| `section/structure/_timeline.scss` | `structure/_timeline.scss` |
 
 class가 없는 목록은 항목 사이에 작은 간격이 생깁니다. 레이아웃이나 include에서 class가 없는 Markdown 목록을 grid나 flex 행으로 바꾸면(예: `.c-body > ul`) `<div class="c-body mt-flat-list">`처럼 상위 요소에 `mt-flat-list`를 붙입니다. 그러면 첫 항목이 나머지 항목과 맞게 정렬됩니다. 자체 class가 있는 목록에는 간격이 생기지 않습니다.
 
