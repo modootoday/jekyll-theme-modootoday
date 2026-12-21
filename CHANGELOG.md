@@ -11,6 +11,17 @@ The content rules have their own version header (`md-components v1`) in [RULES.m
 - Add --strict-schema and modootoday.schema.strict
 - Warn on legacy Sass partial shadows and document migration map
 - Add diff styling, J4 line-mark docs, and exclusive disclosure groups
+- Add standards.yml SSOT, spec checks, and commit-check coverage
+
+### Changed
+
+- Optimize Liquid/Sass wiring, checker caching, and parallel CI (adr:modootoday/20261221163516)
+- Improve human/agent readability, group llms.txt, and close out v1.17 docs (adr:modootoday/20261221171129, adr:modootoday/20261220181503)
+
+### Fixed
+
+- Harden SRI, custom elements, PWA routing, WCAG contrast, and DTCG
+- Harden Atom/RSS feeds, Schema.org v30, WebMCP, and RFC 8615
 
 ## [1.16.0] - 2026-12-21
 
