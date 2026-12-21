@@ -2,7 +2,7 @@
 lang: ja
 permalink: /ja/components/
 translation_of: true
-source_rev: sha256:9bb8d9ce0519
+source_rev: sha256:360d9af08694
 nav_order: 0
 layout: examples
 zoom: true
@@ -65,7 +65,7 @@ sections:
   - pagination
   - search
   - theme-toggle
-last_modified_at: 2026-12-21T01:18:13+00:00
+last_modified_at: 2026-12-21T16:06:32+00:00
 ---
 # コンポーネント
 
