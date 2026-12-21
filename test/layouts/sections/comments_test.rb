@@ -2,7 +2,6 @@
 
 require "minitest/autorun"
 require "fileutils"
-require "ostruct"
 require "tmpdir"
 require "zlib"
 require_relative "../../support/layout_site"
@@ -79,13 +78,13 @@ class CommentsTest < Minitest::Test
     good = { "provider" => "giscus", "repo" => "octo/site", "repo_id" => "R_1", "category" => "Gen", "category_id" => "C_1",
              "mapping" => "pathname", "strict" => false, "reactions_enabled" => "1", "input_position" => "top",
              "discussion_url" => "https://github.com/octo/site/discussions" }
-    ctx = OpenStruct.new(errs: [], warns: [])
+    ctx = Struct.new(:errs, :warns).new([], [])
     Modootoday::Check::Config::Validate.value(ctx, "modootoday.comments", key, good)
     assert_empty ctx.errs
 
     bad = { "provider" => "disqus", "repo" => "invalid", "repo_id" => "", "category" => " ", "mapping" => "bad",
             "strict" => "yes", "input_position" => "side", "discussion_url" => "javascript:alert(1)" }
-    ctx2 = OpenStruct.new(errs: [], warns: [])
+    ctx2 = Struct.new(:errs, :warns).new([], [])
     Modootoday::Check::Config::Validate.value(ctx2, "modootoday.comments", key, bad)
     assert_includes ctx2.errs.join("\n"), "comments.provider"
     assert_includes ctx2.errs.join("\n"), "comments.repo"
@@ -107,7 +106,7 @@ class CommentsTest < Minitest::Test
       <iframe src="https://utteranc.es/iframe"></iframe>
       <iframe src="https://disqus.com/embed/comments/"></iframe>
     HTML
-    ctx = OpenStruct.new(errs: [])
+    ctx = Struct.new(:errs).new([])
     Modootoday::Check::Renderers.page(ctx, "post.html", html, {})
     assert_equal 6, ctx.errs.size, ctx.errs.inspect
     ctx.errs.each { |e| assert_includes e, "auto-loading comment" }
