@@ -312,7 +312,7 @@ table.mt-table--fixed  同じ幅の列、どこでも折り返す（比較表向
 
 ## アコーディオン
 
-`status:available` `c: accordion` セクションでは、`###` 見出しが下の内容を開閉するボタン（`aria-expanded`）になります。Enter か Space で切り替えます。JavaScript がなければすべての答えが表示されます。
+`status:available` `c: accordion` セクションでは、`###` 見出しが下の内容を開閉するボタン（`aria-expanded`）になります。Enter か Space で切り替えます。`exclusive: true` でそのセクション内のパネルを一つだけに制限し、`exclusive: <group>` でページ内の複数のアコーディオンセクション間で排他グループを共有します（`data-accordion-exclusive`）。JavaScript がなければすべての答えが表示されます。
 
 ### JavaScript なしでも動きますか?
 
@@ -326,7 +326,7 @@ bundle exec jekyll serve
 
 ## 詳細
 
-`status:available` `c: details` セクションでは、各 `###` 見出しがブラウザー標準の開閉要素になります。JavaScript なしで開閉します。セクションに `exclusive: true` を指定すると項目が同じ名前を共有し、一つを開くと開いていた項目が閉じます。下のよくある質問がこの設定を使っています。自動の高さへアニメーションできるブラウザーでは項目が滑らかに開き、視差効果を減らす設定の読者にはすぐに開きます。
+`status:available` `c: details` セクションでは、各 `###` 見出しがブラウザー標準の開閉要素になります。JavaScript なしで開閉します。セクションに `exclusive: true` を指定すると項目が同じ名前を共有し、一つを開くと開いていた項目が閉じます。下のよくある質問がこの設定を使っています。グループ名（`exclusive: <group>`）を指定すると、複数の `c: details` や `c: faq` セクションで同じ `name="mt-x-<group>"` を共有できます。自動の高さへアニメーションできるブラウザーでは項目が滑らかに開き、視差効果を減らす設定の読者にはすぐに開きます。
 
 ### 何が必要ですか？
 

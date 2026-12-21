@@ -126,6 +126,8 @@ modootoday:
 
 색은 GitHub의 편집기 테마(github-light-default, github-dark-default)에서 가져왔습니다. Rouge는 편집기와 다른 기준으로 토큰을 나누므로, 팔레트는 GitHub와 같아도 단어 하나의 색은 다를 수 있습니다. 토큰은 `code-background`, `code-foreground`, `code-keyword`, `code-string`, `code-comment`, `code-function`, `code-constant`, `code-variable`, `code-type`, `code-number`, `code-operator`, `code-tag`, `code-attribute`, `code-inserted`, `code-deleted`입니다. 기본값 `theme`에서는 새로 생긴 열 개가 기존 다섯 개를 따르므로 코드가 전과 똑같이 보입니다. 토큰 브리지는 프리셋 다음에 적용되므로 `$mt-overrides: (code-comment: #57606a)`처럼 색 하나만 바꿀 수 있습니다. 코드 색은 Jekyll 기본값인 Rouge(`kramdown.syntax_highlighter`)가 있어야 하며, 다른 하이라이터를 설정하면 `modootoday-check`가 경고합니다.
 
+순수 GitHub Flavored Markdown을 벗어나지 않고 추가·삭제 줄을 강조하려면 ```` ```diff ```` 펜스 블록을 쓰세요. 테마가 시작 쪽 강조 막대와 배경 틴트, 구분된 헝크 헤더(`@@ ... @@`)를 그립니다. 기본 GitHub Pages는 사용자 플러그인을 실행하지 않고 줄 범위 info string도 파싱하지 않으므로 라인 마크 문법은 `1.x`에 넣지 않습니다. GitHub Pages 밖에서 Jekyll 4로 빌드하며 라인 마크가 필요하다면, 코드 펜스는 표준 GFM으로 유지한 채 `_includes/modootoday/markdown/sections.html`을 섀도잉하거나 로컬 `_plugins/` 훅으로 Rouge가 만든 HTML 줄 스팬을 감싸세요.
+
 ## 섹션 비주얼과 전체 폭 페이지
 
 `sections:` 항목에 `visual: <name>`을 쓰면 그 섹션 끝에 사이트의 `_includes/sections/<name>.html`이 렌더링됩니다. include는 항목을 `include.section`으로 받으므로 `scene:` 같은 추가 키도 전달됩니다. front matter의 `hero: {visual: <name>}`은 첫 `##` 앞부분에 같은 일을 합니다(`sections:`가 있어야 합니다). include가 없으면 `modootoday-check`가 실패합니다.

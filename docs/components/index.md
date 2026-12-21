@@ -308,7 +308,7 @@ Content that opens on request or reads in order.
 
 ## Accordion
 
-`status:available` In a `c: accordion` section, each `###` heading becomes a button that shows or hides the content under it (`aria-expanded`). Enter or Space toggles it. Without JavaScript every answer stays visible.
+`status:available` In a `c: accordion` section, each `###` heading becomes a button that shows or hides the content under it (`aria-expanded`). Enter or Space toggles it. Set `exclusive: true` to keep one panel open in that section, or `exclusive: <group>` to share the mutual-exclusion group across multiple accordion sections on the page (`data-accordion-exclusive`). Without JavaScript every answer stays visible.
 
 ### Does it work without JavaScript?
 
@@ -322,7 +322,7 @@ bundle exec jekyll serve
 
 ## Details
 
-`status:available` In a `c: details` section, each `###` heading becomes a native disclosure. It opens and closes without JavaScript. With `exclusive: true` on the section, its items share one name, so opening one closes the one that was open; the FAQ below uses it. Where the browser can animate to an automatic height, an item eases open, unless the reader asks for reduced motion.
+`status:available` In a `c: details` section, each `###` heading becomes a native disclosure. It opens and closes without JavaScript. With `exclusive: true` on the section, its items share one name, so opening one closes the one that was open; the FAQ below uses it. Pass a group string (`exclusive: <group>`) to share one `name="mt-x-<group>"` across multiple `c: details` or `c: faq` sections. Where the browser can animate to an automatic height, an item eases open, unless the reader asks for reduced motion.
 
 ### What does it need?
 

@@ -126,6 +126,8 @@ modootoday:
 
 色は GitHub のエディターテーマ（github-light-default と github-dark-default）から取っています。Rouge はエディターとは違う基準でトークンを分けるため、パレットは GitHub と同じでも、単語ひとつの色が異なることがあります。トークンは `code-background`、`code-foreground`、`code-keyword`、`code-string`、`code-comment`、`code-function`、`code-constant`、`code-variable`、`code-type`、`code-number`、`code-operator`、`code-tag`、`code-attribute`、`code-inserted`、`code-deleted` です。既定の `theme` では、新しい十個が従来の五個に従うので、コードの見た目は変わりません。トークンブリッジはプリセットの後に適用されるので、`$mt-overrides: (code-comment: #57606a)` のように一色だけ変えられます。コードの色には Jekyll の既定である Rouge（`kramdown.syntax_highlighter`）が必要で、別のハイライターを設定すると `modootoday-check` が警告します。
 
+純粋な GitHub Flavored Markdown のまま追加行と削除行を強調するには、```` ```diff ```` のフェンスブロックを使ってください。テーマは先頭側のアクセントバー、行の背景色、区別されたハンクヘッダー（`@@ ... @@`）を描画します。標準の GitHub Pages はカスタムプラグインを実行せず、行範囲の info string も解釈しないため、行マーク構文は `1.x` には含めません。GitHub Pages 外で Jekyll 4 を使ってビルドし行マークが必要な場合は、フェンスブロックを標準の GFM に保ったまま、`_includes/modootoday/markdown/sections.html` を上書きするかローカルの `_plugins/` フックで Rouge の HTML 行スパンを囲んでください。
+
 ## セクションのビジュアルと全幅ページ
 
 `sections:` の項目に `visual: <name>` を書くと、そのセクションの末尾にサイトの `_includes/sections/<name>.html` が描画されます。include は項目を `include.section` として受け取るので、`scene:` のような追加キーも渡ります。front matter の `hero: {visual: <name>}` は最初の `##` より前の部分に同じことをします（`sections:` が必要です）。include がないと `modootoday-check` が失敗します。
