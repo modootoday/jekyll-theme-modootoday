@@ -56,7 +56,7 @@ sections:
   - {c: split, name: split, visual: split-demo, decor: decor-demo, tag: "일러스트", side: start, ratio: "5:7", label: "제목, 텍스트 두 줄, 버튼이 있는 화면"}
   - {c: split, name: split-code, visual: code, chrome: terminal}
   - {c: subscribe, name: subscribe, bleed: true}
-last_modified_at: 2026-12-17T12:27:03+00:00
+last_modified_at: 2026-12-21T01:18:13+00:00
 ---
 # 키친싱크
 
