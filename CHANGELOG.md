@@ -23,6 +23,10 @@ The content rules have their own version header (`md-components v1`) in [RULES.m
 - Harden SRI, custom elements, PWA routing, WCAG contrast, and DTCG
 - Harden Atom/RSS feeds, Schema.org v30, WebMCP, and RFC 8615
 
+### Security
+
+- Resolve verifier findings across SRI, WebMCP, feeds, Schema, and SAM
+
 ## [1.16.0] - 2026-12-21
 
 Visual: docs `components/kitchen-sink` grows from the new `c: contributors` section, `guides/configuration` grows from the new `comments` row, and `recipes/pwa` grows with the "Make available offline" page-action note; no unintended layout changes to starter demos or existing pages.
