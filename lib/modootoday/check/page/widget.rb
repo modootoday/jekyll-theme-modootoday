@@ -8,7 +8,7 @@ module Modootoday
     module Widget
       SPAN = /\A`widget:([^`]*)`\z/
       # HTML5 autonomous custom element name syntax and reserved names.
-      CUSTOM_ELEMENT = /\A[a-z][a-z0-9._-]*-[a-z0-9._-]*\z/
+      CUSTOM_ELEMENT = /\A[a-z][a-z0-9._]*-[a-z0-9._-]*\z/
       RESERVED_ELEMENTS = %w[annotation-xml color-profile font-face font-face-src font-face-uri font-face-format font-face-name missing-glyph].freeze
 
       module_function
