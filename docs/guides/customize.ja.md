@@ -2,7 +2,7 @@
 lang: ja
 permalink: /ja/guides/customize/
 translation_of: true
-source_rev: sha256:d560b18acc2d
+source_rev: sha256:307635387c34
 nav_order: 50
 title: カスタマイズ
 description: 5つのプリセットから1つを選び、トークンとトークンブリッジで色、角丸、フォントを変え、独自のスタイルシートを足したり Sass パーシャルを上書きしたりして、テーマをサイトに合わせる方法を説明します。
@@ -17,7 +17,7 @@ sections:
   - visuals
   - sass
   - shadow
-last_modified_at: 2026-12-21T15:21:16+00:00
+last_modified_at: 2026-12-21T16:06:32+00:00
 ---
 # カスタマイズ
 
