@@ -2,7 +2,7 @@
 nav_order: 20
 title: Command line
 description: Every option of modootoday-check, modootoday-stubs and modootoday-marketplace, and what each exit code means.
-last_modified_at: 2026-12-21T09:15:45+00:00
+last_modified_at: 2026-12-21T17:28:15+00:00
 ---
 # Command line
 

@@ -19,7 +19,7 @@
 "/guides/structured-data/": sha256:ca8d0eee40d8
 "/guides/translate-site/": sha256:44b297db3891
 "/guides/translation/": sha256:b9e722e19688
-"/guides/upgrade/": sha256:9c2fc43bf56f
+"/guides/upgrade/": sha256:8ed0cf64bf3c
 "/layouts/": sha256:fa8836cac047
 "/layouts/blog-news/": sha256:50a072721d9f
 "/layouts/blog-news/archive/": sha256:0dd9a86de101
@@ -97,10 +97,10 @@
 "/recipes/updates/": sha256:c72fa5ca0438
 "/recipes/widgets/": sha256:8b686881705d
 "/reference/": sha256:76c84548b8d9
-"/reference/api/": sha256:33b3bc0afd4e
+"/reference/api/": sha256:31b1a015c938
 "/reference/changelog/": sha256:a6ae06fb7d25
 "/reference/cli/": sha256:d0b5b61e5436
-"/reference/roadmap/": sha256:007fffc0474f
+"/reference/roadmap/": sha256:3c98395a65e9
 "/reference/rules/": sha256:141e47eea414
 "/reference/showcase/": sha256:704f64596705
 "/tags/": sha256:abbfd196c0da
