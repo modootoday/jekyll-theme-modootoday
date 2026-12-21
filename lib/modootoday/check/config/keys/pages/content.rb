@@ -33,11 +33,12 @@ module Modootoday
                               message: "must be a map with tags: and/or categories: (archive page URLs)", check: site_paths))
 
       # Only the keys the checker reads are judged; the JSON-LD includes ignore the rest.
-      faq = lambda do |ctx, path, v|
-        next unless v.is_a?(Hash) && v.key?("faq") && !["auto", false].include?(v["faq"])
-        ctx.errs << "_config.yml: #{path}.faq must be auto or false (got #{v['faq'].inspect})"
+      schema_opts = lambda do |ctx, path, v|
+        next unless v.is_a?(Hash)
+        ctx.errs << "_config.yml: #{path}.faq must be auto or false (got #{v['faq'].inspect})" if v.key?("faq") && !["auto", false].include?(v["faq"])
+        ctx.errs << "_config.yml: #{path}.strict must be true or false (got #{v['strict'].inspect})" if v.key?("strict") && ![true, false].include?(v["strict"])
       end
-      Schema.register(Key.new(name: "schema", type: :off_or_map, check: faq))
+      Schema.register(Key.new(name: "schema", type: :off_or_map, check: schema_opts))
 
       robots_opts = lambda do |ctx, path, map|
         if map.key?("image_preview") && !%w[none standard large].include?(map["image_preview"])

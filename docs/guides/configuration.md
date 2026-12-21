@@ -56,7 +56,7 @@ A description that starts with a release number in bold marks a key, or the newe
 | `seo` | `true` | `false` removes the built-in canonical, `hreflang` and Open Graph tags. |
 | `robots` | none | **1.14** Site-wide snippet defaults, such as `{image_preview: large}`. Front matter `robots:` overrides it per page. See [Snippet controls](#snippet-controls). |
 | `hreflang` | follows `seo` | `true` keeps the `hreflang` links when `seo: false`, for sites that use `jekyll-seo-tag`. |
-| `schema` | on when `url` is set | Adds schema.org structured data. `false` turns it off. See [Structured data](structured-data.md). |
+| `schema` | on when `url` is set | Adds schema.org structured data. `false` turns it off; `strict: true` (**1.17**) promotes nested object warnings (such as `Offer` lacking `price` or `priceCurrency`) to errors, matching `modootoday-check --strict-schema`. See [Structured data](structured-data.md). |
 | `languages` | none | The site's language codes, such as `[en, ko]`, used for `hreflang` and the language menu. The `hreflang` links also need `url:`. |
 | `full_languages` | none | Languages that translate every page, such as `[ko, ja]`. `modootoday-check --i18n-pages` warns about missing pages. |
 | `lists` | none | `{link_chips: true, titled_items: true}` turns link-only lists into chips and `**Title**:` items into titled items. |

@@ -60,7 +60,7 @@ modootoday:
 | `seo` | `true` | `false` で組み込みの canonical、`hreflang`、Open Graph タグを出さない。 |
 | `robots` | なし | **1.14** `{image_preview: large}` のようなサイト全体のスニペットの既定値。ページの front matter の `robots:` が優先する。[スニペットの制御](#スニペットの制御)を参照。 |
 | `hreflang` | `seo` に従う | `true` なら `seo: false` でも `hreflang` リンクを残す。`jekyll-seo-tag` を使うサイト向け。 |
-| `schema` | `url` があれば有効 | schema.org の構造化データを出す。`false` で無効。[構造化データ](structured-data.ja.md)を参照。 |
+| `schema` | `url` があれば有効 | schema.org の構造化データを出す。`false` で無効。`strict: true`（**1.17**）は入れ子オブジェクトの警告（`price`/`priceCurrency` のない `Offer` など）をエラーに昇格する（`modootoday-check --strict-schema` と同じ）。[構造化データ](structured-data.ja.md)を参照。 |
 | `languages` | なし | `[en, ko]` のようなサイトの言語コード。`hreflang` と言語メニューに使う。`hreflang` リンクには `url:` も必要。 |
 | `full_languages` | なし | すべてのページを翻訳する言語(例: `[ko, ja]`)。`modootoday-check --i18n-pages` が足りない翻訳を警告する。 |
 | `lists` | なし | `{link_chips: true, titled_items: true}` で、リンクだけのリストをチップに、`**タイトル**:` の項目を見出し付きの項目にする。 |

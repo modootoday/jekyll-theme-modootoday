@@ -60,7 +60,7 @@ modootoday:
 | `seo` | `true` | `false`면 내장 canonical, `hreflang`, Open Graph 태그를 뺍니다. |
 | `robots` | 없음 | **1.14** `{image_preview: large}` 같은 사이트 전체 스니펫 기본값입니다. 페이지의 front matter `robots:`가 우선합니다. [스니펫 제어](#스니펫-제어) 참고. |
 | `hreflang` | `seo`를 따름 | `true`면 `seo: false`여도 `hreflang` 링크를 남깁니다. `jekyll-seo-tag`를 쓰는 사이트용입니다. |
-| `schema` | `url`이 있으면 켜짐 | schema.org 구조화 데이터를 넣습니다. `false`면 끕니다. [구조화 데이터](structured-data.ko.md) 참고. |
+| `schema` | `url`이 있으면 켜짐 | schema.org 구조화 데이터를 넣습니다. `false`면 끄고, `strict: true`(**1.17**)는 중첩 객체 경고(예: `price`/`priceCurrency`가 없는 `Offer`)를 오류로 승격합니다(`modootoday-check --strict-schema`와 동일). [구조화 데이터](structured-data.ko.md) 참고. |
 | `languages` | 없음 | `[en, ko]` 같은 사이트 언어 코드입니다. `hreflang`과 언어 메뉴에 쓰입니다. `hreflang` 링크에는 `url:`도 필요합니다. |
 | `full_languages` | 없음 | 모든 페이지를 번역하는 언어입니다(예: `[ko, ja]`). `modootoday-check --i18n-pages`가 빠진 번역을 알려 줍니다. |
 | `lists` | 없음 | `{link_chips: true, titled_items: true}`면 링크만 있는 목록은 칩으로, `**제목**:` 항목은 제목 있는 항목으로 바뀝니다. |
