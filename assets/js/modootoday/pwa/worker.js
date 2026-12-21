@@ -7,7 +7,8 @@
   const PAGES = prefix + "pages:" + C.assets;
   const MEDIA = prefix + "media";
   const THEME = new RegExp("^" + C.scope + "assets/(css|js)/modootoday");
-  const NETWORK = /(\.md|\/llms[^/]*\.txt|\/feed[^/]*\.xml|\/sitemap\.xml|\.webmanifest|\/sw\.js)$/;
+  const NETWORK = /(\.md|\.jsonl|\/llms[^/]*\.txt|\/[^/]*\.xml|\/\.well-known\/.*|\/robots\.txt|\.webmanifest|\/sw\.js)$/;
+  const SEARCH = /^\/(?:.*\/)?search(?:\.[a-z0-9-]+)?\.json$/;
   const MEDIA_FILE = /\.(png|jpe?g|gif|webp|avif|svg|ico|woff2?|ttf|otf)$/;
   const pinned = C.precache.map((u) => new URL(u, sw.location).href);
   const noop = () => {};
@@ -27,9 +28,7 @@
     if (req.mode == "navigate" || /\/$|\.html$/.test(path)) {
       return "page";
     }
-    if (path == C.scope + "search.json") {
-      return "search";
-    }
+    if (SEARCH.test(path)) return "search";
     return req.destination == "image" || req.destination == "font" || MEDIA_FILE.test(path) ? "media" : "site";
   };
   const bucket = (k) => (k == "assets" ? ASSETS : k == "media" ? MEDIA : PAGES);
@@ -102,15 +101,14 @@
   sw.addEventListener("install", (e) => {
     const pages = Object.values(C.offline);
     e.waitUntil((async () => {
-      if (await caches.has(ASSETS)) {
-        sw.skipWaiting();
-      }
+      const hadAssets = await caches.has(ASSETS);
       await caches.open(ASSETS);
       await Promise.all(C.precache.map((u) => {
         const req = new Request(u, { cache: "reload" });
         const done = store(kind(req) || "page", req);
         return pages.includes(u) ? done : done.catch(noop);
       }));
+      if (hadAssets) sw.skipWaiting();
     })());
   });
   sw.addEventListener("activate", (e) => {
@@ -142,7 +140,8 @@
     }
     const urls = e.data && e.data.type == "mt:warm" && Array.isArray(e.data.urls) ? e.data.urls : [];
     e.waitUntil(Promise.all(urls.map((u) => {
-      const req = new Request(u);
+      let req;
+      try { req = new Request(u); } catch { return 0; }
       const k = kind(req);
       return k ? store(k, req).catch(noop) : 0;
     })));

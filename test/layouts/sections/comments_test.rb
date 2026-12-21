@@ -117,4 +117,21 @@ class CommentsTest < Minitest::Test
     assert_equal 8, comment_errs.size, ctx.errs.inspect
     assert_equal 1, ctx.errs.count { |e| e.include?("evil.com?x=.disqus.com") && e.include?("declared renderer URL") }, ctx.errs.inspect
   end
+
+  def test_third_party_sri_case_quotes_and_preload
+    allowed = { "https://cdn.example/a.css" => "sha384-ok", "https://cdn.example/b.js" => "sha384-js" }
+    html = <<~HTML
+      <LINK rel='stylesheet' href='https://cdn.example/a.css' integrity='sha384-ok' crossorigin>
+      <link rel="preload" href="https://cdn.example/a.css" integrity="sha384-bad" crossorigin="anonymous">
+      <link rel="modulepreload" href="https://cdn.example/b.js" crossorigin="use-credentials">
+      <link rel="preload" href="https://evil.example/c.js">
+    HTML
+    ctx = Struct.new(:errs).new([])
+    Modootoday::Check::Renderers.page(ctx, "p.html", html, allowed)
+    assert_equal 4, ctx.errs.size, ctx.errs.inspect
+    assert_includes ctx.errs[0], "integrity differs"
+    assert_includes ctx.errs[1], "without integrity"
+    assert_includes ctx.errs[2], "without crossorigin"
+    assert_includes ctx.errs[3], "not a declared renderer URL"
+  end
 end

@@ -84,6 +84,10 @@ class V04Test < Minitest::Test
     css = read("assets/css/modootoday.css")
     root = css[/:root\s*\{(.*?)\}/m, 1]
     dark = css[/:root\[data-theme="?dark"?\]\s*\{(.*?)\}/m, 1]
+    %w[primitive base light dark].each do |g|
+      assert tokens[g].is_a?(Hash) && !tokens[g].empty?, "missing group #{g}"
+      tokens[g].each { |k, t| assert %w[color dimension fontFamily fontWeight number].include?(t["$type"]), "#{g}.#{k}: bad $type #{t['$type'].inspect}" }
+    end
     tokens["primitive"].each do |k, t|
       v = root[/--mt-p-#{Regexp.escape(k)}:\s*([^;]+)/, 1] or flunk("--mt-p-#{k} missing in CSS")
       assert_equal t["$value"].downcase, v.strip.downcase, k if t["$type"] == "color"
@@ -92,6 +96,18 @@ class V04Test < Minitest::Test
     tokens["dark"].each do |k, t|
       exp = t["$value"].to_s.sub(/\A\{primitive\.(.+)\}\z/, 'var(--mt-p-\1)').sub(/\A\{(?:base|light|dark)\.(.+)\}\z/, 'var(--mt-\1)')
       assert_match(/--mt-#{Regexp.escape(k)}:\s*#{Regexp.escape(exp)}/, dark, "dark #{k}")
+    end
+  end
+
+  def test_tokens_json_2025_10
+    tokens = build(format: "2025.10")
+    assert_equal "https://www.designtokens.org/tr/2025.10/format/", tokens["$schema"]
+    colors = tokens["primitive"].values.select { |t| t["$type"] == "color" }
+    refute_empty colors
+    colors.each do |t|
+      assert_equal "srgb", t["$value"]["colorSpace"]
+      assert_equal 3, t["$value"]["components"].size
+      assert_match(/\A#[0-9a-f]{6}\z/, t["$value"]["hex"])
     end
   end
 end

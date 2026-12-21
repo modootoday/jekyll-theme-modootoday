@@ -2,7 +2,7 @@
 # frozen_string_literal: true
 # Generates a read-only DTCG (Design Tokens Community Group) tokens.json from the Sass token maps
 # (_sass/modootoday/tokens/_primitive.scss and _semantic.scss). The Sass maps stay the source of truth.
-# Usage: script/tokens-json [OUT]   (stdout when OUT is omitted)
+# Usage: script/tokens-json [--format=2025.10] [OUT]   (stdout when OUT is omitted)
 require "json"
 
 ROOT = File.expand_path("..", __dir__)
@@ -36,10 +36,18 @@ end
 SEMANTIC_REF = /\Avar\(--mt-(?!p-)([\w-]+)\)\z/
 
 # A semantic token that points at another one (link: var(--mt-primary)) becomes a DTCG alias in its own group,
-# or in base when the target is a base token.
-def tok(k, v, group = nil, base = {})
+# or in base when the target is a base token, preserving the target's inferred type.
+def tok(k, v, group = nil, base = {}, raw_map = {})
   if (m = v.match(SEMANTIC_REF))
-    return { "$type" => k.start_with?("font-") ? "fontFamily" : "color", "$value" => "{#{base.key?(m[1]) ? 'base' : group}.#{m[1]}}" }
+    tgt = m[1]
+    tgrp = base.key?(tgt) ? "base" : group
+    tsrc = base.key?(tgt) ? base[tgt] : raw_map[tgt]
+    ttype = if k.start_with?("font-") && k != "font-size" then "fontFamily"
+            elsif k.end_with?("weight") then "fontWeight"
+            elsif tsrc then type_of(tgt, ref(tsrc))
+            else type_of(k, v)
+            end
+    return { "$type" => ttype, "$value" => "{#{tgrp}.#{tgt}}" }
   end
   return { "$type" => "fontWeight", "$value" => v.to_i } if k.end_with?("weight")
   v = ref(v)
@@ -48,21 +56,43 @@ def tok(k, v, group = nil, base = {})
   { "$type" => t, "$value" => (t == "number" && v.match?(/\A[\d.]+\z/) ? v.to_f : val) }
 end
 
-def build
+def hex_to_dtcg_color(hex)
+  h = hex.delete_prefix("#")
+  h = h.chars.map { |c| c * 2 }.join if h.size == 3
+  return hex unless h.size == 6
+  comps = h.scan(/../).map { |c| (c.to_i(16) / 255.0).round(4) }
+  { "colorSpace" => "srgb", "components" => comps, "hex" => "##{h.downcase}" }
+end
+
+def build(format: "legacy")
   prim = File.read(File.join(ROOT, "_sass/modootoday/tokens/_primitive.scss"))
   sem = File.read(File.join(ROOT, "_sass/modootoday/tokens/_semantic.scss"))
   base = sass_map(sem, "mt-base")
-  grp = ->(m, g = nil) { m.to_h { |k, v| [k, tok(k, v, g, base)] } }
-  {
+  prim_map = sass_map(prim, "mt-primitive")
+  light_map = sass_map(sem, "mt-light")
+  dark_map = sass_map(sem, "mt-dark")
+  grp = ->(m, g = nil) { m.to_h { |k, v| [k, tok(k, v, g, base, m)] } }
+  out = {
     "$description" => "jekyll-theme-modootoday design tokens (generated from Sass; read-only). CSS: --mt-p-<primitive>, --mt-<semantic>.",
-    "primitive" => grp.(sass_map(prim, "mt-primitive")),
+    "primitive" => grp.(prim_map),
     "base" => grp.(base, "base"),
-    "light" => grp.(sass_map(sem, "mt-light"), "light"),
-    "dark" => grp.(sass_map(sem, "mt-dark"), "dark")
+    "light" => grp.(light_map, "light"),
+    "dark" => grp.(dark_map, "dark")
   }
+  if format == "2025.10"
+    out = { "$schema" => "https://www.designtokens.org/tr/2025.10/format/" }.merge(out)
+    %w[primitive base light dark].each do |g|
+      out[g].each_value do |t|
+        t["$value"] = hex_to_dtcg_color(t["$value"]) if t["$type"] == "color" && t["$value"].is_a?(String) && t["$value"].start_with?("#")
+      end
+    end
+  end
+  out
 end
 
 if $PROGRAM_NAME == __FILE__
-  json = JSON.pretty_generate(build) + "\n"
-  ARGV[0] ? File.write(ARGV[0], json) : print(json)
+  fmt = "legacy"
+  args = ARGV.reject { |a| a.start_with?("--format=") && (fmt = a.delete_prefix("--format=")) }
+  json = JSON.pretty_generate(build(format: fmt)) + "\n"
+  args[0] ? File.write(args[0], json) : print(json)
 end

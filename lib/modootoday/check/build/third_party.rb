@@ -21,23 +21,26 @@ module Modootoday
       # Each third-party script, stylesheet or comment iframe on one built page.
       def page(ctx, name, html, allowed)
         html.scan(%r{<script\b[^>]*>|<link\b[^>]*>|<iframe\b[^>]*>}i) do |tag|
-          if tag.downcase.start_with?("<iframe")
+          tl = tag.downcase
+          if tl.start_with?("<iframe")
             u = tag[/\bsrc=["']([^"']*)["']/i, 1]
             ctx.errs << "#{name}: auto-loading comment iframe #{u} sends reader requests on load; use modootoday.comments (click-to-load facade)" if u && u.match?(COMMENT_IFRAME)
             next
           end
-          next if tag.start_with?("<link") && tag !~ /\brel="?stylesheet/i
+          is_link = tl.start_with?("<link")
+          next if is_link && tag !~ /\brel=["']?(?:stylesheet|preload|modulepreload)\b/i
           u = tag[/\b(?:src|href)=["']([^"']*)["']/i, 1]
           next unless u && u =~ EXTERNAL
-          if tag.downcase.start_with?("<script") && u.match?(COMMENT_SCRIPT)
+          if tl.start_with?("<script") && u.match?(COMMENT_SCRIPT)
             next ctx.errs << "#{name}: auto-loading comment script #{u} sends reader requests on load; use modootoday.comments (click-to-load facade)"
           end
-          kind = tag.start_with?("<link") ? "stylesheet" : "script"
+          kind = is_link ? "stylesheet" : "script"
           next ctx.errs << "#{name}: external #{kind} #{u} is not a declared renderer URL (modootoday.mermaid, modootoday.math, modootoday.chart); self-host it or declare it" unless allowed.key?(u)
-          sri = tag[/\bintegrity="([^"]*)"/i, 1]
+          sri = tag[/\bintegrity=["']([^"']*)["']/i, 1]
           ctx.errs << "#{name}: external #{kind} #{u} without integrity=\"…\" (SRI)" if sri.to_s.empty?
           ctx.errs << "#{name}: external #{kind} #{u}: integrity differs from _config.yml" if sri && !allowed[u].empty? && sri != allowed[u]
-          ctx.errs << "#{name}: external #{kind} #{u} without crossorigin=\"anonymous\"" unless tag =~ /\bcrossorigin="anonymous"/i
+          cors_ok = tag.match?(/\bcrossorigin(?:=["']anonymous["'])?(?=[\s>\/]|\z)/i) && !tag.match?(/\bcrossorigin=["']use-credentials["']/i)
+          ctx.errs << "#{name}: external #{kind} #{u} without crossorigin=\"anonymous\"" unless cors_ok
         end
       end
     end
