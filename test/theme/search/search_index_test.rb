@@ -143,6 +143,11 @@ class SearchIndexTest < Minitest::Test
       lcfg = Jekyll.configuration("source" => local_dir, "destination" => File.join(d, "_local_site"), "quiet" => true)
       Dir.chdir(local_dir) { Jekyll::Site.new(lcfg).process }
       assert_includes File.read(File.join(d, "_local_site/find/index.html")), "toolautosubmit"
+      ["https://x.test.evil.com/s", "https://x.test@evil.com/s", "https://x.test:8443/s", "/\\evil.com"].each do |bad|
+        self.class.write(local_dir, "_config.yml", "title: L\nurl: https://x.test\npermalink: pretty\nsass: {silence_deprecations: [import, global-builtin]}\nmodootoday: {webmcp: true, search: {fallback: {url: '#{bad}'}}}\n")
+        Dir.chdir(local_dir) { Jekyll::Site.new(Jekyll.configuration("source" => local_dir, "destination" => File.join(d, "_local_bad"), "quiet" => true)).process }
+        refute_includes File.read(File.join(d, "_local_bad/find/index.html")), "toolautosubmit", bad
+      end
       require_relative "../../../lib/modootoday/check"
       out, st = Open3.capture2e(RbConfig.ruby, "#{ROOT}/exe/modootoday-check", src, site, chdir: ROOT)
       assert st.success?, out

@@ -19,26 +19,30 @@ files.each_with_index { |f, i| buckets[i % jobs] << f }
 
 t0 = Process.clock_gettime(Process::CLOCK_MONOTONIC)
 loader = "ARGV.each { |f| require File.expand_path(f) }"
-workers = buckets.each_with_index.map do |bucket, idx|
-  log = Tempfile.new(["mt-test-w#{idx}", ".log"])
-  log.close
-  pid = Process.spawn(RbConfig.ruby, "-W0", "-Itest", "-e", loader, *bucket, out: log.path, err: %i[child out])
-  { idx: idx, pid: pid, log: log, count: bucket.size }
-end
-
+workers = []
 failed = []
-workers.each do |w|
-  _, st = Process.wait2(w[:pid])
-  out = File.read(w[:log].path)
-  w[:log].unlink
-  puts "=== worker #{w[:idx]} (#{w[:count]} files, exit #{st.exitstatus}) ==="
-  summary = out.lines.select { |l| l.match?(/^\d+ runs, \d+ assertions/) }.last
-  if st.success?
-    puts(summary || out.lines.last(3).join)
-  else
-    puts out
-    failed << w[:idx]
+begin
+  workers = buckets.each_with_index.map do |bucket, idx|
+    log = Tempfile.new(["mt-test-w#{idx}", ".log"])
+    log.close
+    pid = Process.spawn(RbConfig.ruby, "-W0", "-Itest", "-e", loader, *bucket, out: log.path, err: %i[child out])
+    { idx: idx, pid: pid, log: log, count: bucket.size }
   end
+
+  workers.each do |w|
+    _, st = Process.wait2(w[:pid])
+    out = File.read(w[:log].path)
+    puts "=== worker #{w[:idx]} (#{w[:count]} files, exit #{st.exitstatus}) ==="
+    summary = out.lines.select { |l| l.match?(/^\d+ runs, \d+ assertions/) }.last
+    if st.success?
+      puts(summary || out.lines.last(3).join)
+    else
+      puts out
+      failed << w[:idx]
+    end
+  end
+ensure
+  workers.each { |w| w[:log].unlink if File.exist?(w[:log].path) }
 end
 
 elapsed = Process.clock_gettime(Process::CLOCK_MONOTONIC) - t0

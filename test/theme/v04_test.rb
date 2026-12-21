@@ -4,6 +4,7 @@ require "minitest/autorun"
 require "tmpdir"
 require "fileutils"
 require "json"
+require "open3"
 require "jekyll"
 load File.expand_path("../../script/tokens-json", __dir__)
 
@@ -109,5 +110,9 @@ class V04Test < Minitest::Test
       assert_equal 3, t["$value"]["components"].size
       assert_match(/\A#[0-9a-f]{6}\z/, t["$value"]["hex"])
     end
+    rgba = hex_to_dtcg_color("#33669980")
+    assert_equal({ "colorSpace" => "srgb", "components" => [0.2, 0.4, 0.6], "hex" => "#336699", "alpha" => 0.502 }, rgba)
+    _, st = Open3.capture2e(RbConfig.ruby, File.join(ROOT, "script/tokens-json"), "--format=bogus")
+    refute st.success?
   end
 end

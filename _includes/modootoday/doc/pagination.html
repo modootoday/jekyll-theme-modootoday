@@ -4,7 +4,7 @@
 {%- assign _flat = "" | split: "" -%}
 {%- for it in mt_nav -%}
 {%- if it.url -%}{%- assign _flat = _flat | push: it -%}{%- endif -%}
-{%- for sub in it.items -%}{%- assign _flat = _flat | push: sub -%}{%- if sub.items -%}{%- assign _flat = _flat | concat: sub.items -%}{%- endif -%}{%- endfor -%}
+{%- for sub in it.items -%}{%- if sub.url -%}{%- assign _flat = _flat | push: sub -%}{%- endif -%}{%- for _lf in sub.items -%}{%- if _lf.url -%}{%- assign _flat = _flat | push: _lf -%}{%- endif -%}{%- endfor -%}{%- endfor -%}
 {%- endfor -%}
 {%- assign _ix = -1 -%}
 {%- for it in _flat -%}{%- if it.url == page.url and _ix < 0 -%}{%- assign _ix = forloop.index0 -%}{%- endif -%}{%- endfor -%}

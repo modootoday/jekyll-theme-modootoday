@@ -1,5 +1,7 @@
 # frozen_string_literal: true
 
+require "uri"
+
 module Modootoday
   module Check
     module MarketplaceBuild
@@ -43,6 +45,15 @@ module Modootoday
           return rel if b.empty?
 
           rel.start_with?("#{b}/") ? rel.delete_prefix("#{b}/") : rel
+        end
+
+        def https_origin?(raw)
+          return false unless raw.is_a?(String) && !raw.match?(/\s/)
+
+          u = URI.parse(raw)
+          u.is_a?(URI::HTTPS) && !u.host.to_s.empty? && u.userinfo.nil? && u.query.nil? && u.fragment.nil? && ["", "/"].include?(u.path)
+        rescue URI::InvalidURIError
+          false
         end
       end
     end

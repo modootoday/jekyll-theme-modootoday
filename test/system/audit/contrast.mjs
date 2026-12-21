@@ -36,7 +36,7 @@ export async function checkContrast(page, scheme, rows, fails) {
   })))));
   for (const [f, b, min] of [...PAIRS, ...[1, 2, 3, 4, 5, 6, 7, 8].map((i) => [`chart-${i}`, "bg", 3])]) {
     if (!rgb[f] || !rgb[b]) {
-      if (!f.startsWith("chart-") && !f.startsWith("code-")) fails.push(`contrast ${scheme}: missing token ${!rgb[f] ? f : b}`);
+      if (!rgb[b] || (!f.startsWith("chart-") && !f.startsWith("code-"))) fails.push(`contrast ${scheme}: missing token ${!rgb[f] ? f : b}`);
       continue;
     }
     const r = +ratio(rgb[f].c, rgb[b].c).toFixed(2);

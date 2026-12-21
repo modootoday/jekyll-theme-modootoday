@@ -73,6 +73,8 @@ module Modootoday
 
       def check_entry(ctx, file, ln, obj)
         REQUIRED_KEYS.each do |k|
+          next if k == "@type"
+
           ctx.errs << "#{file}:#{ln}: schema feed entry lacks required #{k}" if obj[k].to_s.strip.empty?
         end
         unless obj["@context"].to_s.match?(CONTEXT)
@@ -84,8 +86,13 @@ module Modootoday
 
           ctx.errs << "#{file}:#{ln}: schema feed #{k} must be an absolute https URL (got #{v[0, 60].inspect})"
         end
-        Array(obj["@type"]).each do |t|
-          ctx.errs << "#{file}:#{ln}: schema feed @type #{t} is not in the schema.org vocabulary" unless Schema.type?(t.to_s)
+        types = Array(obj["@type"]).compact
+        if types.empty?
+          ctx.errs << "#{file}:#{ln}: schema feed entry lacks required @type"
+        else
+          types.each do |t|
+            ctx.errs << "#{file}:#{ln}: schema feed @type #{t} is not in the schema.org vocabulary" unless t.is_a?(String) && Schema.type?(t)
+          end
         end
         check_quantity_deep(ctx, file, ln, obj, "line #{ln}")
       end

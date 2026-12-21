@@ -22,11 +22,11 @@
 <link href="{{ page.url | absolute_url | xml_escape }}" rel="self" type="application/atom+xml"/>
 <link href="{{ _fhome | default: page.home | default: '/' | absolute_url | xml_escape }}" rel="alternate" type="text/html"/>
 <id>{{ page.url | absolute_url | xml_escape }}</id>
-{%- assign _fupd = "" -%}
+{%- assign _fupd = "" -%}{%- assign _fupd_ts = -1 -%}
 {%- if page.feed_source -%}
-  {%- for _r in _frel limit: _flim -%}{%- assign _ru = _r.date | date_to_xmlschema -%}{%- if _ru > _fupd -%}{%- assign _fupd = _ru -%}{%- endif -%}{%- endfor -%}
+  {%- for _r in _frel limit: _flim -%}{%- if _r.date -%}{%- assign _rt = _r.date | date: "%s" | plus: 0 -%}{%- if _rt > _fupd_ts -%}{%- assign _fupd_ts = _rt -%}{%- assign _fupd = _r.date | date_to_xmlschema -%}{%- endif -%}{%- endif -%}{%- endfor -%}
 {%- else -%}
-  {%- for _p in mt_posts limit: _flim -%}{%- assign _pu = _p.last_modified_at | default: _p.updated | default: _p.date | date_to_xmlschema -%}{%- if _pu > _fupd -%}{%- assign _fupd = _pu -%}{%- endif -%}{%- endfor -%}
+  {%- for _p in mt_posts limit: _flim -%}{%- assign _ps = _p.last_modified_at | default: _p.updated | default: _p.date -%}{%- if _ps -%}{%- assign _pt = _ps | date: "%s" | plus: 0 -%}{%- if _pt > _fupd_ts -%}{%- assign _fupd_ts = _pt -%}{%- assign _fupd = _ps | date_to_xmlschema -%}{%- endif -%}{%- endif -%}{%- endfor -%}
 {%- endif -%}
 <updated>{% if _fupd != "" %}{{ _fupd }}{% else %}{{ site.time | date_to_xmlschema }}{% endif %}</updated>
 <generator uri="https://github.com/modootoday/jekyll-theme-modootoday">jekyll-theme-modootoday</generator>
