@@ -28,6 +28,8 @@ last_modified_at: 2026-12-20T20:07:53+00:00
 - Opt-in `llms-<section>.txt` shards, a Liquid-only `sitemap` layout with reciprocal `hreflang` links, translation-lag notices from `source_rev`, Bing `ai-grounding` and `ai-training` meta controls, IETF `aipref` `content_usage`, and NLWeb `schemamap` / `schema-feed` (`.jsonl`) layouts.
 - Static Agent Marketplace (`modootoday-marketplace`) publishing canonical catalogs, deterministic archives, checksums, and ordered discovery links.
 - Single-source record generation from `_data/agent_marketplace.json` and CI drift checks for marketplace sites.
+- "Make available offline" in the page actions menu when `modootoday.pwa` is enabled.
+- A build-time `c: contributors` section and repository figures (zero JS, zero runtime network calls), plus opt-in click-to-load `modootoday.comments` (`provider: giscus`) with checker blocking for auto-loading embeds.
 
 ## Compatibility
 
@@ -38,8 +40,6 @@ last_modified_at: 2026-12-20T20:07:53+00:00
 
 The work planned next, in no promised order. New components and options are added without breaking existing sites.
 
-- "Make available offline" in the page actions menu.
-- A contributors section and repository figures built at build time; comments only behind a click-to-load facade, after a decision on its CSP and privacy.
 - Opt-in strict nested structured-data checks, migration diagnostics for older Sass partial paths, and non-breaking disclosure and code enhancements that keep `md-components v1` body rules intact.
 
 Later, each with its own design decision first: versioned docs, a command palette and web push.
