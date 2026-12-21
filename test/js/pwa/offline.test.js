@@ -7,7 +7,7 @@ const { load } = require("../support/module.js");
 
 const BODY = '<section data-mt-offline hidden><h2>Pages</h2><ul></ul></section>';
 const LINK = '<link rel="manifest" href="/docs/manifest.webmanifest" data-mt-sw="/docs/sw.js" data-mt-scope="/docs/">';
-const ACT = '<details class="mt-menu mt-page-actions" hidden data-mt-offline-menu><summary>Page actions</summary><ul>' +
+const ACT = '<details class="mt-menu mt-page-actions"><summary>Page actions</summary><ul>' +
   '<li hidden><button type="button" data-mt-offline-act aria-pressed="false" data-mt-offline-save="Make available offline" ' +
   'data-mt-offline-saved="Saved for offline reading" data-mt-offline-remove="Remove offline copy" ' +
   'data-mt-offline-removed="Removed offline copy"><span>Make available offline</span></button></li></ul></details>';
@@ -81,7 +81,6 @@ test("offline save button stays hidden without service worker or caches", async 
   const w = new JSDOM(`<!doctype html><html><head>${LINK}</head><body>${ACT}</body></html>`, { url: "https://x.test/docs/guide/" }).window;
   w.caches = fakeCaches({ "mt:/docs/:pages:1": {} });
   await (await load("pwa/offline.js")).init(w.document);
-  assert.strictEqual(w.document.querySelector("details").hidden, true);
   assert.strictEqual(w.document.querySelector("li").hidden, true);
 });
 
@@ -103,10 +102,8 @@ test("offline save button saves page + same-origin subresources and removes on s
   });
   w.fetch = async (url) => new Response(`body:${url}`, { status: 200 });
   await (await load("pwa/offline.js")).init(w.document);
-  const menu = w.document.querySelector("details");
   const btn = w.document.querySelector("[data-mt-offline-act]");
   const live = w.document.querySelector('[role="status"]');
-  assert.strictEqual(menu.hidden, false);
   assert.strictEqual(btn.parentElement.hidden, false);
   assert.strictEqual(btn.getAttribute("aria-pressed"), "false");
 
