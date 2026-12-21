@@ -1,9 +1,9 @@
 ---
 id: plan:modootoday/20261220181500
 title: v1.x completion plan covering 1.15 through 1.17
-status: draft
+status: archived
 created: 2026-12-20T18:15:00Z
-updated: 2026-12-20T18:15:00Z
+updated: 2026-12-21T17:27:26Z
 rel:
   depends_on: [adr:modootoday/20261219133600, adr:modootoday/20261220181501, adr:modootoday/20261220181502, adr:modootoday/20261220181503]
   governs: [_layouts, _includes/modootoday, _sass/modootoday, assets/js/modootoday, lib/modootoday, script/starters, i18n, docs, example/starters.yml]

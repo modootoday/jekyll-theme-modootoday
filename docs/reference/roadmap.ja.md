@@ -2,7 +2,7 @@
 lang: ja
 permalink: /ja/reference/roadmap/
 translation_of: true
-source_rev: sha256:007fffc0474f
+source_rev: sha256:3c98395a65e9
 nav_order: 50
 title: ロードマップ
 description: テーマがいまサポートしている機能、動作する環境とバージョン、次に計画している作業のテーマをまとめます。進み具合はリポジトリの Issue で追えます。
@@ -34,6 +34,7 @@ last_modified_at: 2026-12-21T04:06:37+00:00
 - `_data/agent_marketplace.json` を単一の元データとしたレコード生成と、マーケットプレイスサイト向けの CI ドリフト検証。
 - `modootoday.pwa` 有効時のページ操作メニューの「オフラインで読めるようにする」/「オフラインコピーを削除」ボタン。
 - ビルド時の `c: contributors` セクションとリポジトリ数値（JS・実行時通信なし）、自動読み込み埋め込み拒否チェック付きの任意クリック読み込み式 `modootoday.comments`（`provider: giscus`）コメントファサード。
+- 任意の入れ子の構造化データ厳格チェック（`--strict-schema` / `modootoday.schema.strict`）、古い Sass パーシャルパスの移行診断、diff 可読性と Jekyll 4 行マークフックの説明、`c: details`・`c: faq`・`c: accordion` の任意 `exclusive:` グループ化。
 
 ## 互換性
 
@@ -43,8 +44,6 @@ last_modified_at: 2026-12-21T04:06:37+00:00
 ## 今後
 
 次に予定している作業で、順序は約束しません。新しいコンポーネントとオプションは、既存のサイトを壊さずに追加します。
-
-- 任意の入れ子の構造化データ厳格チェック、古い Sass パーシャルパス向けの移行診断、`md-components v1` の本文ルールを保ったままの非破壊な開閉・コード表現の強化。
 
 その後は、それぞれ設計の決定を先に行ってから、バージョンごとのドキュメント、コマンドパレット、Web プッシュを扱います。
 

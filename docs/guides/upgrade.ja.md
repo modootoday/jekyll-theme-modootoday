@@ -2,7 +2,7 @@
 lang: ja
 permalink: /ja/guides/upgrade/
 translation_of: true
-source_rev: sha256:9c2fc43bf56f
+source_rev: sha256:8ed0cf64bf3c
 nav_order: 30
 title: 移行とアップグレード
 description: 別の Jekyll テーマからサイトを移す方法、既存のプロジェクトにテーマを導入する方法、バージョン間でアップグレードするときに変える点を順に説明します。
@@ -68,6 +68,7 @@ Markdown 版はスタブファイル、プラグイン、ソースモードの�
 | 1.13 | 1.14 | `~> 1.14` に固定する（`remote_theme` では `@v1.14.0`）。 |
 | 1.14 | 1.15 | `~> 1.15` に固定する（`remote_theme` では `@v1.15.0`）。 |
 | 1.15 | 1.16 | `~> 1.16` に固定する（`remote_theme` では `@v1.16.0`）。 |
+| 1.16 | 1.17 | `~> 1.17` に固定する（`remote_theme` では `@v1.17.0`）。 |
 
 どのアップグレードでもページの修正は不要です。各バージョンで加わったもの:
 
@@ -90,6 +91,7 @@ Markdown 版はスタブファイル、プラグイン、ソースモードの�
   - 次の変更は、新しい設定なしで既存のサイトの出力を変えます。`layout: author` と `layout: profile` が `Person` の `mainEntity` がある `ProfilePage` を出し、記事は著者の `@id` ノードを参照します。本文以外のクロームの許可タグに `data-nosnippet` が付き、`/llms.txt` が存在するときページが `rel="describedby"` でリンクします。`modootoday-check` は Schema.org v30 の `Quantity` サブクラスの規則を検査します。
 - 1.15: `modootoday.records.<set>` にマップ形式のデータファイル用の `list:` が加わり、`data: agent_marketplace` では `key:` と `title:` の既定値が `name` になって `marketplace_plugin:` と `marketplace_skill:` の front matter が自動で出力されます（[生成ページ](../recipes/generated-pages.ja.md)を参照）。レコードの情報一覧は `{name, url}` マップを安全な URL 検証付きで表示します。`modootoday.marketplace` を設定したスターターのワークフローは CI で `modootoday-marketplace . --check` を実行します。
 - 1.16: `modootoday.pwa` が有効なとき、ページ操作メニューに「オフラインで読めるようにする」/「オフライン保存を削除」ボタンが追加されます（Cache API で現在のページと同一オリジンのサブリソースを保存・削除し、JS/SW 非対応では非表示、[インストールできるサイト](../recipes/pwa.ja.md#オフラインで読む)を参照）。`_data/contributors.{yml,json}` や `site.github` を読む Liquid 専用の `c: contributors` セクションとビルド時のリポジトリ数値（JS・実行時通信なし、`modootoday-check` が必須項目と URL スキームを検証）、初回読み込みでサードパーティ要求を出さない任意のクリック読み込み式 `modootoday.comments`（`provider: giscus`）ファサード、CSP 例外の説明（[CSP](../recipes/csp.ja.md#コメント)）、自動読み込みのコメントスクリプト・iframe 拒否チェックが追加されます。
+- 1.17: 次のメジャーバージョンに向けた非破壊ブリッジ（`modootoday-check --strict-schema` / `modootoday.schema.strict: true`、古い Sass パーシャルパスのシャドーイング警告と[カスタマイズ](customize.ja.md)の対応表、diff 可読性と Jekyll 4 行マークフックの説明、`c: details`・`c: faq`・`c: accordion` の任意 `exclusive: true | false | <group>`）、機械可読の標準レジストリ（`lib/modootoday/schema/standards.yml`）、SRI・PWA・WCAG・DTCG・フィード・Schema.org v30・WebMCP・RFC 8615 チェック強化、バイト同一性を保つ Liquid/Sass 配線最適化と並列 CI、README・CONTRIBUTING・変更履歴・`AGENTS.md`・グループ化 `llms.txt` の可読性改善が追加されます。
 
 `##` 見出しより少ない `sections:` 項目を許していた 1.0 以前の草案を使っていたなら、残りの見出しごとに `notes` のような名前だけを足してください。今は数が一致する必要があり、`modootoday-check` がページと両方の数を報告します。
 

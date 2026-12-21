@@ -1,9 +1,9 @@
 ---
 id: plan:modootoday/20261221163514
 title: Standards, modularity, governance, and dual-track build performance plan
-status: draft
+status: archived
 created: 2026-12-21T16:35:14Z
-updated: 2026-12-21T16:54:00Z
+updated: 2026-12-21T17:27:26Z
 rel:
   governs: [.spec, lib/modootoday, _layouts, _includes/modootoday, assets]
   depends_on: [adr:modootoday/20261219133600, sot:modootoday/governance-and-conventions, sot:modootoday/modularity-and-extensibility, sot:modootoday/technical-standards, research:modootoday/20261221163513]

@@ -20,9 +20,20 @@ npm ci && npm test
 gem build jekyll-theme-modootoday.gemspec
 ```
 
-A shared pre-push hook runs the checks that need no build in under a minute: the docs structure, the component order, the docs consistency rules, the docs-to-registry doctests, the CHANGELOG lint, the spec id resolution, the other `test/project` files except `docs_checks_test.rb` (which repeats the docs checks; `docs_index_test.rb` and `readme_test.rb` run `script/docs-index --check` and `script/readme-commands --check`), the checker's stdlib-only requires (`test/checker/stdlib_requires_test.rb`), `script/i18n-build --check`, the docs pages' `last_modified_at` stamps (`ruby exe/modootoday-stubs docs --last-modified --check`) and `script/commit-check` on the pushed commits. It is opt-in; turn it on once per clone with `git config core.hooksPath script/hooks`, or run `script/hooks/pre-push` by hand. Push CI runs the same checks, so `git push --no-verify` only moves a failure later.
+A shared pre-push hook (`git config core.hooksPath script/hooks`, or run `script/hooks/pre-push` manually) completes all build-free checks in under a minute:
 
-Generators fix, checks verify (adr:modootoday/20261109225836): `bundle exec rake fix` runs `script/docs-index`, `script/readme-commands`, `script/i18n-build`, `script/version-include` and `script/changelog` in write mode and lists the files that changed, for you to review and commit; when a hook check fails on stale output, that is the fix. Stamping a translation (`ruby script/docs-index --stamp`) stays a deliberate step, because a stamp says someone compared the meaning. CI runs the `--check` forms.
+- Docs structure, component order, consistency rules, and docs-to-registry doctests.
+- `CHANGELOG.md` lint, spec ID resolution, and checker stdlib-only requires (`test/checker/stdlib_requires_test.rb`).
+- `test/project/*_test.rb` (excluding `docs_checks_test.rb`), `script/i18n-build --check`, `script/docs-index --check`, and `script/readme-commands --check`.
+- Docs `last_modified_at` stamps (`modootoday-stubs docs --last-modified --check`) and `script/commit-check` on pushed commits.
+
+Push CI runs the same checks, so `--no-verify` only delays a failure.
+
+Generators fix, checks verify (`adr:modootoday/20261109225836`):
+
+- Run `bundle exec rake fix` to regenerate `docs-index`, `readme-commands`, `i18n-build`, `version-include`, and `changelog` output, then review and commit.
+- Stamp reviewed translations deliberately with `ruby script/docs-index --stamp`.
+- CI runs the `--check` forms and fails on stale generated output.
 
 ### Commits and the changelog
 
@@ -38,13 +49,25 @@ The CHANGELOG's sections are generated from commit messages by [git-cliff](https
 | `Deprecated: <text>`, `Removed: <text>` | the line, in Deprecated or Removed |
 | `BREAKING CHANGE: <text>` | the commit goes to Changed with the "Breaking" mark |
 
-A pushed commit's message cannot change without a force push, so `.changelog-overrides.yml` at the repository root corrects its line (adr:modootoday/20261217151339). Each entry names the commit by `subject:` and `date:`, its subject line and ISO author date (`git log -1 --format='%s%n%aI' <sha>`), because a rebase merge gives every commit a new sha but keeps both; then `why:` (required) and `line:`, either `none`, which drops the line and its `Visual:` footers, or the replacement text; optional `refs:` and `visual:` (text or `none`) replace those footers. Quote every value; `date:` keeps its offset, and `refs:` or `visual:`, when present, are not empty. Use `none` for a fix to a change made since the last release and put the final behaviour in the original change's line, so the entry reads as the release rather than its history. `script/changelog` and `--check` apply the file; an entry that names no commit since the last tag, or more than one, fails both, and `script/release-prep` empties the list in the release commit.
+A pushed commit cannot be amended without force-pushing, so use `.changelog-overrides.yml` at the repo root to correct its changelog line (`adr:modootoday/20261217151339`):
 
-`script/commit-check [RANGE]` checks the rules the generator relies on: a commit that changes what the gem ships (`_layouts`, `_includes`, `_sass`, `assets`, `lib`, `exe`, `i18n`) has a Conventional subject, and one whose type is left out carries `Changelog: <text>` or `Changelog: none`; a footer is not empty and `Refs:` names spec ids. The pre-push hook runs it on the pushed commits and push CI on the pushed range or the pull request; fix a message with `git commit --amend` or a rebase before pushing.
+- Identify each commit by `subject:` and ISO author `date:` (`git log -1 --format='%s%n%aI' <sha>`), which survive rebase merges.
+- Provide `why:` (required) and `line:` (`none` to drop the line and its `Visual:` footers, or replacement text), plus optional `refs:` and `visual:`.
+- Quote every value and keep the timezone offset in `date:`. `script/release-prep` clears the list in the release commit.
 
-`## [Unreleased]` is generated too: never edit it by hand. After a commit, `ruby script/changelog` (or `bundle exec rake fix`) rewrites it from the commits since the last tag; amend the commit with it, which renders the same text because only messages count. `test/project/changelog_test.rb` and the CI `js` job (`ruby script/changelog --check`) fail while it is stale. Released entries are never regenerated.
+`script/commit-check [RANGE]` enforces these rules: commits touching shipped directories (`_layouts`, `_includes`, `_sass`, `assets`, `lib`, `exe`, `i18n`) need a Conventional subject, and skipped types need `Changelog: <text>` or `Changelog: none`. Run `ruby script/changelog` (or `bundle exec rake fix`) after committing to refresh `## [Unreleased]`; never edit released entries.
 
-Changes to `docs/` or the theme's look: `test/system/site/build-docs.sh docs/_site && test/system/site/build-pwa.sh && npm run qa` takes screenshots (4 widths, light and dark, every language) and runs axe, token contrast, size budgets, the CSP audit and the PWA flows (PWA checks below); CI runs the same job and uploads `qa-out/`. Every theme CSS and JS file has a gzip cap on its row in `_includes/modootoday/assets/registry.html` (the measured size plus 10 %, rounded up to 128 bytes): a file over its cap, a row without a cap and a theme file without a row fail, and a file within 5 % of its cap warns; each message prints the cap to use, so the arithmetic is never done by hand. Per page type (`PAGE_TYPES` in `test/system/audit/config.mjs`) the limit is the sum of the caps of what one page loads; the `GUIDE` targets (8 KiB CSS, 6 KiB JavaScript, six theme sheets) only warn. The CSP audit serves `CSP_PAGES` with a strict `Content-Security-Policy` header and fails on any violation or console error; a new feature adds its demo page there. A demo that moved into a starter is checked in that starter's demo build instead (`STARTERS` in the same file).
+### Browser QA and size budgets
+
+Run the full browser audit on `docs/` and the PWA fixtures:
+
+```sh
+test/system/site/build-docs.sh docs/_site && test/system/site/build-pwa.sh && npm run qa
+```
+
+- **Audits:** screenshots (4 widths, light/dark, all languages), axe, token contrast, strict CSP (`CSP_PAGES` in `test/system/audit/config.mjs`), and PWA flows.
+- **Per-file gzip caps:** defined in `_includes/modootoday/assets/registry.html` (`measured + 10%`, rounded up to 128 B). Over-cap or missing rows fail; within 5% warns.
+- **Page-type targets:** `PAGE_TYPES` sums caps per page; `GUIDE` targets (8 KiB CSS, 6 KiB JS, 6 sheets) warn only. Starter demos are audited in `STARTERS`.
 
 ### Visual regression
 
@@ -74,7 +97,7 @@ node test/system/lighthouse/budget.mjs qa-out/lighthouse
 
 ### PWA checks
 
-The service worker's flows (`modootoday.pwa`) run on a fixture site. The docs site has the PWA on as well (its stubs are under `docs/generated/`, written by `script/docs-index`), and `features/pwa/docs.mjs` checks it on the strict CSP demo: the manifest and installability as Chromium reports them, the worker's scope and cache names, the install section's hidden button, and the precache total, a warning over 150 KiB. `test/fixtures/sites/pwa/` holds three pages (English and Korean) and the stubs `modootoday-stubs --pwa --write` writes; `test/stubs/pwa_test.rb` runs `--check` on them. `test/system/site/build-pwa.sh [OUT]` builds it six times into `pkg/pwa/`: `v1`, `v2` (another `time:`, so `sw.js` changes), `next` (another theme version, so the theme files change too) and `kill` (`enabled: kill`) at `/a`, then `v1` at `/b` and at the origin root, the way project sites share `<user>.github.io` with the user site. `test/system/site/server.mjs` serves them on one origin under the strict CSP header; it can swap the build behind a base path (a deploy) and cut every socket (a lost network). `npm run qa` runs the four flows in `test/system/audit/features/pwa/`:
+Service worker flows (`modootoday.pwa`) run against `test/fixtures/sites/pwa/` built six ways (`v1`, `v2`, `next`, `kill` at `/a`, plus `v1` at `/b` and `/`) via `test/system/site/build-pwa.sh`. `test/system/site/server.mjs` serves them under the strict CSP header and simulates offline drops by cutting sockets rather than relying on `navigator.onLine`. Docs PWA stubs live under `docs/generated/` (checked by `features/pwa/docs.mjs`).
 
 | Flow | What it checks |
 | --- | --- |
@@ -99,7 +122,9 @@ node test/system/audit/features/pwa.mjs pkg/pwa --cdp=wss://browser.example/devt
 
 ### Starter sites
 
-`example/` holds thirteen starter sites: `docs` (a guide, records with a byte-exact API folder, Korean and Japanese pages in `ko/` and `ja/`), `blog` (posts, an author page, the archive and the feed), `landing` (a home hero, pricing and a legal page), `saas` (features, pricing, a customer story, a changelog and a roadmap), `help-center` (topic hubs, articles, questions and a glossary in English, Korean and Japanese as sibling pages, with an Arabic 404 page), `portfolio` (work with project pages, a resume, a link page and a contact form), `company` (a team page, open positions and job postings), `oss` (install steps, releases and sponsors), `course` (a syllabus, lessons and a handbook), `newsroom` (a front page, sections, articles and authors), `conference` (a schedule, session pages and a venue), `podcast` (episodes with audio and show notes, and a subscribe page) and `marketplace` (plugin and skill records with filters, publishers, a policy and a byte-exact catalog file). All thirteen are published: each folder is a git submodule (a gitlink) of its own template repository, which holds the rendered `github-pages` tree and deploys the live demo (adr:modootoday/20261104171142); `.gitmodules` follows the manifest (`test/starters/published_test.rb`). `example/starters.yml` lists them with the repository each one is published to and its one-line `description`, its languages, its stacks, its `modootoday-check` flags, its demo's `showcase: {style}` and the `qa:` pages of its demo build; `demo.docs_url` is the documentation address every demo links to. The repository's Pages site is the starter's live demo (`https://<owner>.github.io/<repo>/`), and its template link (`https://github.com/<repo>/generate`) is the demo's "Use this starter"; both are derived from `repo:` and written nowhere else. `rake starters:repos` prints each repository's description, website and topics as JSON. A starter that is not published yet is a plain folder holding only what a person writes. `bundle exec rake starters:render` writes each starter for each of its stacks to `pkg/starters/<stack>/<name>/` and adds what the theme owns (a published starter's `github-pages` tree is its work tree, copied as committed):
+`example/` holds thirteen published starter template repositories as git submodules listed in `example/starters.yml` (`docs`, `blog`, `landing`, `saas`, `help-center`, `portfolio`, `company`, `oss`, `course`, `newsroom`, `conference`, `podcast`, `marketplace`). Each live demo URL (`https://<owner>.github.io/<repo>/`) and template link derives from `repo:`. `rake starters:repos` prints repository metadata as JSON.
+
+`bundle exec rake starters:render` writes each starter to `pkg/starters/<stack>/<name>/` with theme-owned files:
 
 - `_config.yml`: on the `github-pages` stack, the `theme:` line becomes `remote_theme:` pinned to the gemspec version.
 - `Gemfile` from the gem lines of `gemfiles/<stack>.gemfile`; `README.md` and `.github/workflows/pages.yml` from `script/starters/templates/`, shared by every starter. `pages.yml` also runs when a release is published: it starts itself again on the default branch, since a tag may not deploy to `github-pages`, and it carries a weekly `schedule` commented out (adr:modootoday/20261111011655).
@@ -107,7 +132,14 @@ node test/system/audit/features/pwa.mjs pkg/pwa --cdp=wss://browser.example/devt
 - `_config.demo.yml`: the showcase settings of the live demo, and nothing else. The Pages workflow merges it into `_config.yml` before the build and restores `_config.yml` after it, in two steps guarded by `if: github.repository == '<repo>'`, so a fork or a repository created from the template builds without the showcase and without `noindex`. The GitHub Pages builder takes no list of config files, hence the merge; `test/starters/demo_overlay_test.rb` pins the guard and runs both steps.
 - The twin, record and alias stubs `modootoday-stubs` writes. No interface catalog is copied: the theme ships every language a starter may list, and a starter's `_data/i18n/<lang>.yml` holds only the strings that site changes (a test fails on one that repeats the theme's).
 
-Do not commit those files in a plain starter folder; the tests fail on a committed stub. A published starter holds them, and `rake starters:render[NAME]` rewrites them in its work tree, pinned to the gemspec version. `rake starters:check` fails when `pkg/starters/` differs from a fresh render, when a published starter differs from a render of its own content at the release its `remote_theme` pins, or when that pin is not a released version (a dated CHANGELOG heading); it warns when the pin is behind the gemspec version, and `rake starters:build[NAME]` builds the starters with the current bundle and runs the checker with their manifest flags (plain `rake` runs it after the tests). `rake starters:demo[NAME,OUT]` builds a starter as its demo deploys it (`_config.demo.yml` layered, at the repository's base path) into `OUT/<name>/` (default `pkg/demo/`), checks it and its `qa:` pages, and `node test/system/starters.mjs OUT` runs the starter audit on those builds: the showcase on the first two `qa:` pages, then shots, overflow and axe on every `qa:` page, the page types, header and anchor offsets and the CSP check that `STARTERS` in `test/system/audit/config.mjs` names for that starter. The `starters.yml` workflow renders, builds and checks every starter on github-pages 232, Jekyll 4 and the GitHub Pages builder image, then builds each demo and runs the starter audit on it; `visual.yml` and `lighthouse.yml` also run on the demo builds (`visual.mjs --demo`, `lighthouse.sh` with `BASE` and `PAGES`, SEO not scored because a demo is `noindex`). Sites that only tests use, such as the front-matter-less one, live in `test/fixtures/sites/`.
+Do not commit theme-owned generated files inside an unpublished starter folder. Common starter tasks:
+
+- `bundle exec rake starters:render[NAME]` — rewrite a published starter's work tree pinned to the gemspec version.
+- `bundle exec rake starters:check` — verify `pkg/starters/` and published pins against fresh renders.
+- `bundle exec rake starters:build[NAME]` — build and check starters with the current bundle.
+- `bundle exec rake starters:demo[NAME,OUT]` — build demo overlays (`_config.demo.yml`), then run `node test/system/starters.mjs OUT`.
+
+CI (`starters.yml`) tests every starter across `github-pages` 232, Jekyll 4, and the Pages builder image, plus starter audits. Test-only fixture sites live in `test/fixtures/sites/`.
 
 To change a published starter:
 
@@ -116,7 +148,7 @@ To change a published starter:
 3. Commit and push in the starter's repository.
 4. In the theme repository, stage `example/<name>` and commit `chore(starters): bump <name>`, or let the Starter gitlinks workflow move it (`gh workflow run starter-gitlinks.yml`).
 
-When a starter is published, its demo pages move out of `docs/` as the docs demo to starter map (`.spec/sot/docs-demo-to-starter-map.sot.md`) lists them: the wave's status becomes `done`, and `ruby script/docs-index` writes the redirect stubs and `docs/_data/starters.yml`, which `docs/_includes/live-demo.html` reads for the static preview and "Live demo" link of each such demo page (its keys are in the layout group index) (`layout: layout-reference` places them after the lead, so the page body stays plain Markdown and matches its twin). The previews are generated, never edited by hand: `node script/docs/previews.mjs` removes `pkg/previews`, builds the starters it needs there with `rake starters:demo`, one at a time, and writes a light and a dark 800 by 500 WebP per reference row into `docs/assets/images/layouts/` (adr:modootoday/20261217113142). `--only jobs,job` shoots some rows, `--built DIR` reuses builds you made yourself, and `--help` lists the options; run it after a change to a starter page or to the theme that shows in one. Other pages link a moved demo with a plain Markdown link titled `new-window`. `test/project/docs_moves_test.rb` fails on a page list that names a moved URL, a starter page the starter lacks and a layout without a starter.
+When a demo page moves from `docs/` to a starter (`.spec/sot/docs-demo-to-starter-map.sot.md`), mark the wave `done` and run `ruby script/docs-index` to generate redirect stubs and `docs/_data/starters.yml`. Regenerate layout preview WebPs with `node script/docs/previews.mjs` (`adr:modootoday/20261217113142`; supports `--only` and `--built DIR`). `test/project/docs_moves_test.rb` guards moved URLs and starter coverage.
 
 A page that moves inside `docs/` keeps its old URL: list the old source path in the English page's front matter (`moved_from: [recipes/charts.md]`) and `ruby script/docs-index` writes a redirect stub there, in English and in each language the page has (adr:modootoday/20261109192542). A sidebar group past 12 entries gets another group, never an exception.
 
@@ -153,7 +185,7 @@ A decision lives in an ADR under `.spec/adr/`, not in a commit message, an issue
 
 No ADR is needed for a registry cap moved by its rule (measured size plus 10 %), a fix that restores documented behaviour, or a wording change.
 
-Use the spec CLI (the `@modootoday/specfold` npm package, command `spec`) so ids and file names stay consistent; never name a `.spec/` file by hand:
+Use the `specfold` CLI (command `spec`) so ids and file names stay consistent; never name a `.spec/` file by hand:
 
 ```sh
 spec new adr --governs <path> --title "<the decision, as a sentence>" --write

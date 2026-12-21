@@ -2,7 +2,7 @@
 lang: ko
 permalink: /ko/reference/api/
 translation_of: true
-source_rev: sha256:33b3bc0afd4e
+source_rev: sha256:31b1a015c938
 nav_order: 10
 title: 공개 API
 description: 이 테마가 사이트용으로 문서화한 이름, 클래스, include, 파일을 정리합니다. 이들은 메이저 버전 안에서 그대로 유지되며, 바뀌는 방식도 설명합니다.
@@ -97,7 +97,7 @@ last_modified_at: 2026-12-21T04:55:57+00:00
 | 본문(`sections:` 없음) | `div.mt-prose` | 렌더된 본문 | — |
 | 카드 그리드 | `section.mt-section` | `ul > li`, 맨 앞 `strong`이 제목 | `.mt-cols-2`, `.mt-cols-3`, `.mt-cols-4`, `.mt-badge-bottom` (`c: features`) |
 | 탭 | `section.mt-c-tabs[data-tabs]` | `[role=tablist]`, `[role=tab]`, `[role=tabpanel]` | `[aria-selected]` |
-| 아코디언 | `section.mt-c-accordion` | `h3 > button[aria-expanded]`, 그 뒤 패널 | `[aria-expanded=true\|false]` |
+| 아코디언 | `section.mt-c-accordion` | `h3 > button[aria-expanded]`, 그 뒤 패널 | `[aria-expanded=true\|false]`, `[data-accordion-exclusive]` |
 | 단계 / 타임라인 | `section.mt-c-steps`, `section.mt-c-timeline` | `ol > li` 또는 `h3` 항목 | — |
 | 파일 트리 | `section.mt-c-filetree` | `ul[aria-label]`, 중첩 `ul`(폴더) | — |
 | 세부 정보 / FAQ | `section.mt-c-details`, `section.mt-c-faq` | `details.mt-details`, `summary > h3`, 그 뒤의 내용 | `[open]` |

@@ -2,7 +2,7 @@
 lang: ja
 permalink: /ja/reference/api/
 translation_of: true
-source_rev: sha256:33b3bc0afd4e
+source_rev: sha256:31b1a015c938
 nav_order: 10
 title: 公開 API
 description: このテーマがサイト向けに文書化している名前、クラス、include、ファイルをまとめます。メジャーバージョンの中では変わらず、変わるときの決まりも説明します。
@@ -97,7 +97,7 @@ last_modified_at: 2026-12-21T04:55:57+00:00
 | 本文 (`sections:` なし) | `div.mt-prose` | 描画された本文 | — |
 | カードグリッド | `section.mt-section` | `ul > li`、先頭の `strong` がタイトル | `.mt-cols-2`, `.mt-cols-3`, `.mt-cols-4`, `.mt-badge-bottom` (`c: features`) |
 | タブ | `section.mt-c-tabs[data-tabs]` | `[role=tablist]`、`[role=tab]`、`[role=tabpanel]` | `[aria-selected]` |
-| アコーディオン | `section.mt-c-accordion` | `h3 > button[aria-expanded]`、その後のパネル | `[aria-expanded=true\|false]` |
+| アコーディオン | `section.mt-c-accordion` | `h3 > button[aria-expanded]`、その後のパネル | `[aria-expanded=true\|false]`, `[data-accordion-exclusive]` |
 | ステップ / タイムライン | `section.mt-c-steps`, `section.mt-c-timeline` | `ol > li` または `h3` の項目 | — |
 | ファイルツリー | `section.mt-c-filetree` | `ul[aria-label]`、入れ子の `ul`(フォルダー) | — |
 | 詳細 / FAQ | `section.mt-c-details`, `section.mt-c-faq` | `details.mt-details`、`summary > h3`、その後の内容 | `[open]` |

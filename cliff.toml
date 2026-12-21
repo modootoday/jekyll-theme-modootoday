@@ -18,12 +18,12 @@ body = """
 ## [Unreleased]
 {%- endif %}
 {% if visual | length > 0 %}
-Visual: {{ visual | join(sep=" ") }}
+Visual: {{ visual | join(sep="; ") }}
 {% elif version %}
-Visual: <!-- release-prep: name the intended differences the visual run reports against the last release, or say there are none -->
+Visual: <!-- release-prep: short semicolon-separated list of intended visual diffs, or "none" -->
 {% endif -%}
 {% if version %}
-<!-- release-prep: write a one-paragraph summary of this release here -->
+<!-- release-prep: write 2-3 concise user-facing sentences summarizing this release (no internal ADR IDs or commit plumbing) -->
 {% endif -%}
 {%- for group, commits in commits | filter(attribute="merge_commit", value=false) | group_by(attribute="group") -%}
 {%- if group is not ending_with("Unlisted") %}

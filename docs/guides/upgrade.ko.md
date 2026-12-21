@@ -2,7 +2,7 @@
 lang: ko
 permalink: /ko/guides/upgrade/
 translation_of: true
-source_rev: sha256:9c2fc43bf56f
+source_rev: sha256:8ed0cf64bf3c
 nav_order: 30
 title: 마이그레이션과 업그레이드
 description: 다른 Jekyll 테마에서 사이트를 옮기는 방법, 기존 프로젝트에 테마를 도입하는 방법, 버전 사이에서 업그레이드할 때 바꿀 점을 단계별로 설명합니다.
@@ -68,6 +68,7 @@ Markdown 버전은 스텁 파일, 플러그인, 소스 모드 중 하나로 만�
 | 1.13 | 1.14 | `~> 1.14`로 고정합니다(`remote_theme`은 `@v1.14.0`). |
 | 1.14 | 1.15 | `~> 1.15`로 고정합니다(`remote_theme`은 `@v1.15.0`). |
 | 1.15 | 1.16 | `~> 1.16`으로 고정합니다(`remote_theme`은 `@v1.16.0`). |
+| 1.16 | 1.17 | `~> 1.17`로 고정합니다(`remote_theme`은 `@v1.17.0`). |
 
 어느 업그레이드도 페이지를 고칠 필요가 없습니다. 버전마다 더해진 것:
 
@@ -90,6 +91,7 @@ Markdown 버전은 스텁 파일, 플러그인, 소스 모드 중 하나로 만�
   - 다음은 새 설정 없이도 기존 사이트의 출력을 바꿉니다. `layout: author`와 `layout: profile`이 `Person` `mainEntity`가 포함된 `ProfilePage`를 내보내고 기사는 저자 `@id` 노드를 연결합니다. 비본문 크롬의 허용 태그에 `data-nosnippet`이 붙고, `/llms.txt`가 있을 때 페이지가 `rel="describedby"`로 연결합니다. `modootoday-check`는 Schema.org v30 `Quantity` 하위 타입 규칙을 검사합니다.
 - 1.15: `modootoday.records.<set>`에 맵 형식 데이터용 `list:` 키가 추가되고, `data: agent_marketplace`일 때 `key:`·`title:` 기본값이 `name`이 되며 `marketplace_plugin:`·`marketplace_skill:` front matter가 자동 생성됩니다([생성 페이지](../recipes/generated-pages.ko.md) 참고). 레코드 정보 목록은 `{name, url}` 맵을 안전한 URL 검증과 함께 표시합니다. `modootoday.marketplace`가 설정된 스타터 워크플로는 CI에서 `modootoday-marketplace . --check`를 실행합니다.
 - 1.16: `modootoday.pwa`가 켜져 있을 때 페이지 동작 메뉴에 "오프라인에서 보기" / "오프라인 저장 삭제" 버튼이 추가됩니다(Cache API로 현재 페이지와 동일 출처 하위 리소스를 저장·제거하며 JS/SW 미지원 시 숨김, [설치할 수 있는 사이트](../recipes/pwa.ko.md#오프라인에서-읽기) 참고). `_data/contributors.{yml,json}`이나 `site.github`를 읽는 Liquid 전용 `c: contributors` 섹션과 빌드 타임 저장소 수치(JS·런타임 네트워크 호출 없음, `modootoday-check`가 필수 필드·URL 스킴 검증), 초기 로드 시 서드파티 요청이 없는 선택형 클릭-투-로드 `modootoday.comments`(`provider: giscus`) 파사드와 CSP 예외 문서([CSP](../recipes/csp.ko.md#댓글)), 자동 로드 댓글 스크립트·iframe 차단 검사 규칙이 추가됩니다.
+- 1.17: 다음 메이저 버전을 대비한 비파괴 브리지(`modootoday-check --strict-schema` / `modootoday.schema.strict: true`, 구 Sass 파셜 경로 섀도잉 경고와 [커스터마이즈](customize.ko.md) 매핑표, diff 가독성과 Jekyll 4 라인 마크 훅 문서, `c: details`·`c: faq`·`c: accordion`의 선택형 `exclusive: true | false | <group>`), 기계 판독 가능 표준 레지스트리(`lib/modootoday/schema/standards.yml`), SRI·PWA·WCAG·DTCG·피드·Schema.org v30·WebMCP·RFC 8615 검사 강화, 바이트 동등성을 유지하는 Liquid/Sass 배선 최적화와 병렬 CI, README·CONTRIBUTING·변경 이력·`AGENTS.md`·그룹화 `llms.txt` 가독성 개선이 추가됩니다.
 
 `sections:` 항목이 `##` 제목보다 적어도 되던 1.0 이전 초안을 쓰고 있었다면, 남은 제목마다 `notes` 같은 이름만 추가하세요. 이제 개수가 같아야 하고, `modootoday-check`가 페이지와 두 개수를 알려 줍니다.
 

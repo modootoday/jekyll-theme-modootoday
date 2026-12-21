@@ -64,6 +64,7 @@ Read `CHANGELOG.md` for every version you skip. The [Public API](../reference/ap
 | 1.13 | 1.14 | Pin `~> 1.14` (with `remote_theme`, `@v1.14.0`). |
 | 1.14 | 1.15 | Pin `~> 1.15` (with `remote_theme`, `@v1.15.0`). |
 | 1.15 | 1.16 | Pin `~> 1.16` (with `remote_theme`, `@v1.16.0`). |
+| 1.16 | 1.17 | Pin `~> 1.17` (with `remote_theme`, `@v1.17.0`). |
 
 None of these upgrades needs page edits. What each one adds:
 
@@ -86,6 +87,7 @@ None of these upgrades needs page edits. What each one adds:
   - These change the output of an existing site with no new setting: `layout: author` and `layout: profile` emit `ProfilePage` with `Person` `mainEntity` and articles link author `@id` nodes; non-body chrome carries `data-nosnippet` on valid elements; pages link `/llms.txt` with `rel="describedby"` when `/llms.txt` exists; `modootoday-check` enforces Schema.org v30 `Quantity` subclass rules.
 - 1.15: `modootoday.records.<set>` adds `list:` for map-wrapped data files and defaults `key:`/`title:` to `name` for `data: agent_marketplace`, automatically emitting `marketplace_plugin:` and `marketplace_skill:` front matter so marketplace sites keep one source of truth (see [Generated pages](../recipes/generated-pages.md)). Record facts render `{name, url}` maps with safe URL validation. Starter workflows with `modootoday.marketplace` run `modootoday-marketplace . --check` in CI.
 - 1.16: opt-in "Make available offline" / "Remove offline copy" button in the page actions menu when `modootoday.pwa` is enabled (Cache API per-page save/remove of the page and same-origin subresources; hidden without JS or service worker support; see [Installable site](../recipes/pwa.md#offline-reading)); Liquid-only `c: contributors` section and build-time repository figures reading `_data/contributors.{yml,json}` or `site.github` with zero JS and zero runtime network calls (`modootoday-check` validates required fields and URL schemes); opt-in click-to-load `modootoday.comments` (`provider: giscus`) facade with zero third-party requests on initial load, explicit CSP exception docs ([CSP](../recipes/csp.md#comments)), and checker rejection of auto-loading comment scripts and iframes.
+- 1.17: non-breaking next-major preparation bridge (`modootoday-check --strict-schema` / `modootoday.schema.strict: true`, shadow warnings and full mapping table for older Sass partial paths in [Customize](customize.md), diff line readability and Jekyll 4 line-mark hook docs, and optional `exclusive: true | false | <group>` on `c: details`, `c: faq`, and `c: accordion`), machine-readable standards registry (`lib/modootoday/schema/standards.yml`), hardened SRI/PWA/WCAG/DTCG/feeds/Schema.org v30/WebMCP/RFC 8615 checks, faster byte-identical Liquid/Sass wiring and parallel CI, and improved README, CONTRIBUTING, changelog, `AGENTS.md`, and grouped `llms.txt` readability.
 
 If your pages come from a pre-1.0 draft that allowed fewer `sections:` items than `##` headings, add a plain name (such as `notes`) for each remaining heading: the count must now match, and `modootoday-check` reports the page and both numbers.
 
