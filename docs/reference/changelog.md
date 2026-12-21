@@ -11,6 +11,15 @@ last_modified_at: 2026-12-20T21:20:50+00:00
 Every release, newest first, with the opening words of each change. The full entries, with the reasons and the decisions they cite, are in [CHANGELOG.md](https://github.com/modootoday/jekyll-theme-modootoday/blob/main/CHANGELOG.md); each version links its release on GitHub. To move a site to a newer release, read [Migrate and upgrade](../guides/upgrade.md). Feed readers can follow [this list as Atom](../changelog.xml), one entry per release, or [GitHub's releases feed](https://github.com/modootoday/jekyll-theme-modootoday/releases.atom).
 
 <!-- spec:docs-index:begin -->
+## 1.16
+
+### [1.16.0](https://github.com/modootoday/jekyll-theme-modootoday/releases/tag/v1.16.0) – 2026-12-21
+
+- **Added (3)**
+  - Add Make available offline page action
+  - Add build-time c: contributors section and repo figures
+  - Add opt-in click-to-load giscus comment facade
+
 ## 1.15
 
 ### [1.15.0](https://github.com/modootoday/jekyll-theme-modootoday/releases/tag/v1.15.0) – 2026-12-20

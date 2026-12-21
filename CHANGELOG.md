@@ -6,6 +6,12 @@ The content rules have their own version header (`md-components v1`) in [RULES.m
 
 ## [Unreleased]
 
+## [1.16.0] - 2026-12-21
+
+Visual: docs `components/kitchen-sink` grows from the new `c: contributors` section, `guides/configuration` grows from the new `comments` row, and `recipes/pwa` grows with the "Make available offline" page-action note; no unintended layout changes to starter demos or existing pages.
+
+1.16.0 ships the three remaining non-breaking `1.x` roadmap features under `adr:modootoday/20261220181502`. Sites with `modootoday.pwa` enabled now offer a localized "Make available offline" / "Remove offline copy" action (`data-mt-offline-act`) in the page-actions menu backed by the Cache API, keeping the control hidden without JS or service worker support and catching failed fetches cleanly. A new Liquid-only `c: contributors` section and build-time repository figures summary read `_data/contributors.{yml,json}` or `site.github` with zero client JavaScript, zero runtime network calls, and checker validation of fields and safe URL schemes (blocking backslash paths). Opt-in `modootoday.comments` (`provider: giscus`) renders a static click-to-load facade with zero third-party requests on initial load, hides the trigger until JS is ready, moves keyboard focus safely on activation, documents explicit CSP exceptions, and adds checker rules blocking auto-loading comment scripts and iframes (including protocol-relative URLs).
+
 ### Added
 
 - Add Make available offline page action
@@ -799,7 +805,8 @@ Internal development milestones, never released. They are all part of 1.0.0.
 - Example: `sass.silence_deprecations: [import]` for Dart Sass; `llms.txt` per language generated instead of hand-written.
 - Raw `<name>.md` copies in `_site` on GitHub Pages: caused by content files without front matter (rendered by `jekyll-optional-front-matter` and also copied). Front matter is now required and checked.
 
-[Unreleased]: https://github.com/modootoday/jekyll-theme-modootoday/compare/v1.15.0...HEAD
+[Unreleased]: https://github.com/modootoday/jekyll-theme-modootoday/compare/v1.16.0...HEAD
+[1.16.0]: https://github.com/modootoday/jekyll-theme-modootoday/releases/tag/v1.16.0
 [1.15.0]: https://github.com/modootoday/jekyll-theme-modootoday/releases/tag/v1.15.0
 [1.14.0]: https://github.com/modootoday/jekyll-theme-modootoday/releases/tag/v1.14.0
 [1.13.0]: https://github.com/modootoday/jekyll-theme-modootoday/releases/tag/v1.13.0
