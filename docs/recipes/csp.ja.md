@@ -7,7 +7,7 @@ nav_order: 20
 nav_title: CSP
 title: コンテンツセキュリティポリシー
 description: unsafe-inline なしの厳格な Content Security Policy でテーマを動かす方法です。送るヘッダーと、すべてのページを正しく動かす設定を説明します。
-last_modified_at: 2026-12-17T12:23:43+00:00
+last_modified_at: 2026-12-21T02:34:13+00:00
 ---
 # コンテンツセキュリティポリシー
 

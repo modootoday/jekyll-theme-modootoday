@@ -11,7 +11,7 @@
 "/guides/": sha256:757c59e09039
 "/guides/accessibility/": sha256:629abd66ec01
 "/guides/agents/": sha256:41e6bc34afcc
-"/guides/configuration/": sha256:cf90fef155a0
+"/guides/configuration/": sha256:09de1e974142
 "/guides/customize/": sha256:5a5764a7b0da
 "/guides/first-page/": sha256:7b5c5644d682
 "/guides/install/": sha256:f8a87294f461
@@ -79,7 +79,7 @@
 "/recipes/charts/": sha256:3971828f1225
 "/recipes/community/": sha256:a4092b351184
 "/recipes/company/": sha256:a4092b351184
-"/recipes/csp/": sha256:ea53ca74b580
+"/recipes/csp/": sha256:fff8c82bc881
 "/recipes/docs/": sha256:a4092b351184
 "/recipes/figures/": sha256:e242e2dd1f34
 "/recipes/figures/charts/": sha256:f4f8d8428aa4
