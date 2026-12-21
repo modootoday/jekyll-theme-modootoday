@@ -1,7 +1,7 @@
 ---
 # md-components v1 — jekyll-theme-modootoday optional sheet (charts: figure.mt-chart around its table). Linked only by pages that use it.
 ---
-{%- include modootoday/config.html -%}
+{%- include modootoday/css-config.html color=true registry=true -%}
 $mt-css-layers: {{ mt_css_layers }};
 $mt-color: ({{ mt_color }});
 @import "modootoday/sheet";

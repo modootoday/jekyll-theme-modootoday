@@ -2,7 +2,7 @@
 # md-components v1 — jekyll-theme-modootoday preset sheet (modootoday.preset: editorial).
 # Linked after every theme sheet (both css modes), only by sites that choose it; the site's own sheets and tokens win.
 ---
-{%- include modootoday/config.html -%}
+{%- include modootoday/css-config.html -%}
 $mt-css-layers: {{ mt_css_layers }};
 @import "modootoday/sheet";
 @import "modootoday/presets/editorial";

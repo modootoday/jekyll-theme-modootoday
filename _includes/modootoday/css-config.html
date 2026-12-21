@@ -1,0 +1,14 @@
+{%- comment -%}Lightweight config for stylesheet entry points that only need mt_css_layers (optional color=true for
+  mt_color, optional registry=true for assets/imports.html), avoiding full nav/i18n evaluation (adr:modootoday/20261221163516).{%- endcomment -%}
+{%- assign mt = site.modootoday -%}
+{%- if mt.css_layers == true -%}{%- assign mt_css_layers = "true" -%}{%- else -%}{%- assign mt_css_layers = "false" -%}{%- endif -%}
+{%- if include.registry == true -%}
+{%- assign mt_all_components = "callout,badge,hero,cta,card,tabs,code-copy,nav,sidebar,page-actions,pagination,theme-toggle,breadcrumb,toc,accordion,steps,figure,timeline,kbd,search,code,footnotes,progress,embed,banner,filetree,details,faq,params,linkcards,quote,gallery,pricing,subscribe,split,loading,figure-svg,diagram,lists,reveal,bleed,terminal,visual,filter,table,table-stack,footer,chart,widget,showcase,install,anchor,contributors" | split: "," -%}
+{%- include modootoday/assets/registry.html -%}
+{%- assign mt_components = mt_all_components -%}
+{%- if mt.components -%}{%- assign _mt_optin = "lists,bleed,terminal,visual,filter,table,table-stack,showcase" | split: "," -%}{%- assign mt_components = mt.components | concat: _mt_optin | uniq -%}{%- endif -%}
+{%- endif -%}
+{%- if include.color == true -%}
+{%- assign _mt_ck = "accent,accent_foreground" | split: "," -%}{%- assign _mt_rb = "%7D" | url_decode -%}{%- assign _mt_bs = "%5C" | url_decode -%}
+{%- capture mt_color -%}{%- for _k in _mt_ck -%}{%- if mt.color[_k] -%}{%- assign _v = mt.color[_k] | strip | remove: ";" | remove: "(" | remove: ")" | remove: "{" | remove: _mt_rb | remove: "<" | remove: ">" | remove: "$" | remove: '"' | remove: _mt_bs -%}{{ _k | replace: "_", "-" }}: unquote("{{ _v }}"), {% endif -%}{%- endfor -%}{%- if mt.color.neutral == "warm" or mt.color.neutral == "cool" -%}neutral: {{ mt.color.neutral }}, {% endif -%}{%- if mt.color.contrast == "more" -%}contrast: more{%- endif -%}{%- endcapture -%}
+{%- endif -%}

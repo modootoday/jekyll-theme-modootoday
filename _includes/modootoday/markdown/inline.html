@@ -38,17 +38,27 @@
 {%- else -%}<div class="mt-embed"><iframe src="https://{{ _u }}" title="{{ _t }}" loading="lazy" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>{%- endif -%}{{ _b | remove_first: _v | remove_first: "</code></p>" }}
 {%- endif -%}{%- endfor -%}{%- endcapture -%}{%- endif -%}
 {%- assign _key = _o | append: "loading:" -%}
+{%- if _x contains _key -%}
 {%- capture _ld %}<span class="mt-sr-only">{{ mt_t_loading_label }}</span>{% endcapture -%}
 {%- capture _sp %}<span class="mt-spinner" role="status">{{ _ld }}</span>{% endcapture -%}
 {%- capture _tb %}<span class="mt-topbar" role="status">{{ _ld }}</span>{% endcapture -%}
 {%- assign _f1 = _key | append: "spinner</code>" -%}{%- assign _f2 = _key | append: "bar</code>" -%}
 {%- assign _x = _x | replace: _f1, _sp | replace: _f2, _tb -%}
+{%- endif -%}
+{%- if _x contains "skeleton:" -%}
+{%- capture _ld %}<span class="mt-sr-only">{{ mt_t_loading_label }}</span>{% endcapture -%}
 {%- assign _sks = "text,card,image,avatar,row" | split: "," -%}
 {%- for _sk in _sks -%}{%- capture _sf %}{{ _o }}skeleton:{{ _sk }}</code>{% endcapture -%}
+{%- if _x contains _sf -%}
 {%- capture _st %}<span class="mt-skeleton mt-skeleton-{{ _sk }}" role="status" aria-busy="true">{{ _ld }}</span>{% endcapture -%}
-{%- assign _x = _x | replace: _sf, _st -%}{%- endfor -%}
+{%- assign _x = _x | replace: _sf, _st -%}{%- endif -%}{%- endfor -%}
+{%- endif -%}
 {%- endfor -%}
+{%- if _x contains 'reversefootnote' -%}
 {%- capture _fb %}class="reversefootnote" role="doc-backlink" aria-label="{{ mt_t_footnote_back }}"{% endcapture -%}
+{%- assign _x = _x | replace: 'class="reversefootnote" role="doc-backlink"', _fb -%}
+{%- endif -%}
 {%- comment -%}doc-noteref is allowed on a link, not on sup: older kramdown (GitHub Pages) puts it on sup, so it moves
   to the link inside; newer kramdown already writes it there.{%- endcomment -%}
-{{ _x | replace: 'class="reversefootnote" role="doc-backlink"', _fb | replace: '" role="doc-noteref"><a href="', '"><a role="doc-noteref" href="' }}
+{%- if _x contains '" role="doc-noteref"><a href="' -%}{%- assign _x = _x | replace: '" role="doc-noteref"><a href="', '"><a role="doc-noteref" href="' -%}{%- endif -%}
+{{ _x }}

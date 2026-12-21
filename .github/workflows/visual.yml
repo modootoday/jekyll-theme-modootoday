@@ -10,6 +10,8 @@ name: Visual regression
 on:
   pull_request:
     types: [opened, synchronize, reopened, labeled, unlabeled]
+    paths-ignore:
+      - ".spec/**"
   workflow_dispatch:
     inputs:
       base:

@@ -118,6 +118,8 @@ class StructuredDataTest < Minitest::Test
       File.write("#{d}/g/index.html", ld(g(SITE, { "@type" => glossary_type, "@id" => "https://e.org/d/g/#main", "name" => "G" })))
       ctx = Ctx.new([], [], [])
       ctx.define_singleton_method(:site) { d }
+      ctx.define_singleton_method(:site_html_files) { Dir.glob("#{d}/**/*.html").sort }
+      ctx.define_singleton_method(:html_of) { |f| File.read(f) }
       Modootoday::Check::TermSets.call(ctx)
       ctx.errs
     end

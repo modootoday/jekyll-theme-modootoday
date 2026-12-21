@@ -13,7 +13,7 @@ module Modootoday
       def built(ctx)
         return unless ctx.site && File.directory?(ctx.site)
         allowed = allowed(ctx.mtc)
-        Dir.glob("#{ctx.site}/**/*.html").sort.each { |f| page(ctx, f.delete_prefix("#{ctx.site}/"), File.read(f), allowed) }
+        ctx.site_html_files.each { |f| page(ctx, f.delete_prefix("#{ctx.site}/"), ctx.html_of(f), allowed) }
       end
 
       def allowed(mtc) = assets(mtc).values.flatten(1).to_h { |_, src, sri| [src.to_s.strip, sri.to_s.strip] }

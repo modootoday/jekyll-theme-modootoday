@@ -1,9 +1,9 @@
 ---
 id: adr:modootoday/20261221163516
 title: Dual-track build-time and CI optimization phase 1
-status: draft
+status: active
 created: 2026-12-21T16:35:16Z
-updated: 2026-12-21T16:54:00Z
+updated: 2026-12-21T17:19:51Z
 rel:
   governs: [_layouts, _includes/modootoday, assets/css/modootoday, lib/modootoday/check/context.rb, .github/workflows/ci.yml]
   depends_on: [research:modootoday/20261221163513, adr:modootoday/20261104053143]
