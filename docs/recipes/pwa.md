@@ -165,6 +165,8 @@ Keep this list short: every first visit downloads it. `modootoday-check` fails w
 
 The offline page says the reader is offline, links Try again (it reloads the page they asked for) and the home page, and lists the pages the worker keeps on this device. It is not in the sitemap or the search index.
 
+On pages that show the page actions menu (`modootoday.pwa.enabled: true`, omitted on `/offline/` and when `page_actions: false`), readers also get a **Make available offline** / **Remove offline copy** button (`data-mt-offline-act`). Selecting it saves the current page and its same-origin subresources in the Cache API (or removes the saved entry); without JavaScript or service worker support the control stays hidden.
+
 When the browser reports that the network is gone, other pages show a short notice at the bottom: the reader is offline and the pages they visited still open. It closes by itself when the network is back, or with Close or `Esc`. The browser can be wrong (a network that needs a sign-in page counts as online), so the notice is a hint, and offline reading works without it.
 
 ### Caches, versions and shared origins

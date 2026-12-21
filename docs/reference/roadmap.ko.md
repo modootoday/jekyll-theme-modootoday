@@ -32,6 +32,8 @@ last_modified_at: 2026-12-20T20:07:53+00:00
 - 선택형 `llms-<section>.txt` 샤드, 상호 `hreflang` 링크를 포함한 Liquid 전용 `sitemap` 레이아웃, `source_rev` 기반 번역 지연 알림, Bing `ai-grounding`/`ai-training` 메타 제어, IETF `aipref` `content_usage`, NLWeb `schemamap` / `schema-feed`(`.jsonl`) 레이아웃.
 - 정적 카탈로그, 결정론적 아카이브, 체크섬, 순서가 고정된 검색 링크를 발행하는 Static Agent Marketplace(`modootoday-marketplace`).
 - `_data/agent_marketplace.json` 단일 원본 기반 레코드 생성과 마켓플레이스 사이트의 CI 드리프트 검사.
+- `modootoday.pwa` 활성 시 페이지 동작 메뉴의 "오프라인에서 보기" / "오프라인 사본 삭제" 버튼.
+- 빌드 타임 `c: contributors` 섹션과 저장소 수치(JS·런타임 네트워크 호출 없음), 자동 로드 임베드 차단 검사를 포함한 선택형 클릭-투-로드 `modootoday.comments`(`provider: giscus`) 댓글 파사드.
 
 ## 호환성
 
@@ -42,8 +44,6 @@ last_modified_at: 2026-12-20T20:07:53+00:00
 
 다음에 계획한 작업이며 순서는 약속하지 않습니다. 새 컴포넌트와 옵션은 기존 사이트를 깨뜨리지 않고 추가됩니다.
 
-- 페이지 동작 메뉴의 "오프라인에서 보기".
-- 빌드할 때 만드는 기여자 섹션과 저장소 수치. 댓글은 CSP와 개인정보에 관한 결정을 내린 뒤, 눌러야 불러오는 방식으로만 제공합니다.
 - 선택형 중첩 구조화 데이터 엄격 검사, 구 Sass 파셜 경로 전환 진단, `md-components v1` 본문 규칙을 그대로 유지하는 비파괴 펼침·코드 개선.
 
 그 뒤에는 각각 설계 결정을 먼저 내린 다음 버전별 문서, 명령 팔레트, 웹 푸시를 다룹니다.

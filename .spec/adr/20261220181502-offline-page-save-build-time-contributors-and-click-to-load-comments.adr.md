@@ -1,9 +1,9 @@
 ---
 id: adr:modootoday/20261220181502
 title: Offline page save, build-time contributors, and click-to-load comments
-status: draft
+status: active
 created: 2026-12-20T18:15:02Z
-updated: 2026-12-20T18:15:02Z
+updated: 2026-12-21T04:04:30Z
 rel:
   depends_on: [adr:modootoday/20261219133600]
   governs: [_includes/modootoday, assets/js/modootoday, _sass/modootoday, lib/modootoday/check, i18n, docs]
