@@ -202,3 +202,4 @@ translation:
   note: "หน้านี้แปลจาก[original] หากเนื้อหาไม่ตรงกันให้ยึดต้นฉบับ"
   original: "ต้นฉบับ"
   outdated: "คำแปลนี้อาจไม่เป็นปัจจุบัน โปรดดูเวอร์ชันล่าสุดจาก[original]"
+repo: {stars: "ดาว", forks: "ฟอร์ก", license: "ใบอนุญาต", release: "รุ่น", contributors: "ผู้ร่วมพัฒนา"}

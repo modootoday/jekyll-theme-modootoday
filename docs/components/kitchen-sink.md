@@ -45,6 +45,7 @@ sections:
   - {c: features, name: cards-2, cols: 2}
   - {c: features, name: cards-3, cols: 3, reveal: true}
   - {c: features, name: cards-4, cols: 4, badge: bottom}
+  - {c: contributors, name: contributors}
   - {c: install, name: install}
   - {c: linkcards, name: linkcards}
   - {c: pricing, name: pricing, recommended: 2}
@@ -481,6 +482,10 @@ Bands that build a landing page from `sections:` items and the hero.
 - **Twins** — Markdown for agents. `status:available`
 - **Grid** — Four across in a section 67rem wide or more, two by two in a text column.
 - **Rows** — Eight cards fill every row.
+
+## Contributors
+
+People and numbers from the last build.
 
 ## Install
 

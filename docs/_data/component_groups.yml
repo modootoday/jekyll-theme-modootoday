@@ -18,7 +18,7 @@
   components: {accordion: Accordion, details: Details, faq: FAQ, steps: Steps, tabs: Tabs, timeline: Timeline}
 - id: sections
   title: {en: Page sections, ko: 페이지 섹션, ja: ページセクション}
-  components: {cta: Buttons, card: Cards, bleed: Full-bleed band, hero: Hero, install: Install, linkcards: Link cards, pricing: Pricing, reveal: Reveal on scroll, split: Split, subscribe: Subscribe}
+  components: {cta: Buttons, card: Cards, contributors: Contributors, bleed: Full-bleed band, hero: Hero, install: Install, linkcards: Link cards, pricing: Pricing, reveal: Reveal on scroll, split: Split, subscribe: Subscribe}
 - id: chrome
   title: {en: Site chrome, ko: 사이트 공통 요소, ja: サイト共通要素}
   components: {banner: Banner, breadcrumb: Breadcrumb and table of contents, footer: Footer, icons: Icons and logo, language-switcher: Language switcher, nav: Navigation, page-actions: Page actions, posts: Posts and archives, pagination: Previous and next, search: Search, showcase: Showcase, sidebar: Sidebar, toc: Table of contents, theme-toggle: Theme toggle}

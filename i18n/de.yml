@@ -202,3 +202,4 @@ translation:
   note: "Diese Seite ist eine Übersetzung des [original]; bei Abweichungen gilt das Original."
   original: "Originals"
   outdated: "Diese Übersetzung ist möglicherweise veraltet; die neueste Fassung finden Sie im Text des [original]."
+repo: {stars: "Sterne", forks: "Forks", license: "Lizenz", release: "Version", contributors: "Mitwirkende"}

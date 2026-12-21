@@ -202,3 +202,4 @@ translation:
   note: "Halaman ini diterjemahkan dari [original]; jika ada perbedaan, naskah asli yang berlaku."
   original: "naskah asli"
   outdated: "Terjemahan ini mungkin sudah kedaluwarsa; lihat [original] untuk versi terbaru."
+repo: {stars: "Bintang", forks: "Fork", license: "Lisensi", release: "Rilis", contributors: "Kontributor"}

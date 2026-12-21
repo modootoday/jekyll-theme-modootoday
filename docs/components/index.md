@@ -5,7 +5,7 @@ zoom: true
 title: Components
 description: Every component with the Markdown that produces it and the live result.
 schema: {faq: auto}
-examples: [badge, kbd, loading, progress, callout, callout-content, code, code-titles, filetree, quote, embed, figure, gallery, widget, chart, params, table, accordion, details, faq, steps, steps-headings, tabs, timeline, timeline-list, cards, cards-3, cards-4, buttons, install, linkcards, pricing, split, subscribe]
+examples: [badge, kbd, loading, progress, callout, callout-content, code, code-titles, filetree, quote, embed, figure, gallery, widget, chart, params, table, accordion, details, faq, steps, steps-headings, tabs, timeline, timeline-list, cards, cards-3, cards-4, buttons, contributors, install, linkcards, pricing, split, subscribe]
 sections:
   - group-text
   - badge
@@ -46,6 +46,7 @@ sections:
   - {c: features, name: cards, cols: 2, badge: bottom}
   - {c: features, name: cards-3, cols: 3, reveal: true}
   - {c: features, name: cards-4, cols: 4}
+  - {c: contributors, name: contributors}
   - {c: install, name: install}
   - {c: linkcards, name: linkcards}
   - {c: pricing, name: pricing, recommended: 2}
@@ -430,6 +431,12 @@ The same idea with `cols: 4`: two by two in this text column, four across in a s
 - **Tabs** — Accessible code tabs.
 - **Search** — Client-side search.
 - **Cards** — Grids of two to four columns.
+
+## Contributors
+
+`status:available` A `c: contributors` section renders build-time repository figures and a contributor list from `_data/contributors.yml` (or `.json`, or a custom `data:` name) and falls back to `site.github` metadata. It emits zero client JavaScript and makes zero runtime network calls. Optional keys: `figures: false`, `limit:`, and `cols: 2|3|4`. URLs accept only `http://`, `https://`, or single-slash site paths; `modootoday-check` validates required fields and schemes.
+
+People and numbers from the last build.
 
 ## Install
 

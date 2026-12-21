@@ -202,3 +202,4 @@ translation:
   note: "Bu sayfa [original] çevrilmiştir; farklılık olursa asıl sayfa geçerlidir."
   original: "asıl sayfadan"
   outdated: "Bu çeviri güncel olmayabilir; en son sürümü [original] kontrol edin."
+repo: {stars: "Yıldız", forks: "Çatal", license: "Lisans", release: "Sürüm", contributors: "Katkıda bulunanlar"}

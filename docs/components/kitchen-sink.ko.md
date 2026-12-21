@@ -49,6 +49,7 @@ sections:
   - {c: features, name: cards-2, cols: 2}
   - {c: features, name: cards-3, cols: 3, reveal: true}
   - {c: features, name: cards-4, cols: 4, badge: bottom}
+  - {c: contributors, name: contributors}
   - {c: install, name: install}
   - {c: linkcards, name: linkcards}
   - {c: pricing, name: pricing, recommended: 2}
@@ -485,6 +486,10 @@ gem install jekyll bundler
 - **Markdown 버전** — 에이전트용 Markdown. `status:available`
 - **그리드** — 폭이 67rem 이상인 섹션에서는 네 열, 본문 열에서는 2×2.
 - **줄** — 카드 여덟 장이 모든 줄을 채웁니다.
+
+## 기여자
+
+마지막 빌드 기준 수치와 기여자 목록입니다.
 
 ## 설치
 
