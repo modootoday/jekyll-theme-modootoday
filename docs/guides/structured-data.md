@@ -6,7 +6,7 @@ summary: "With url: set in _config.yml, every page gets one schema.org JSON-LD g
 sources:
   - {title: "schema.org vocabulary", url: "https://schema.org/docs/full.html"}
   - {title: "Google Search Central: General structured data guidelines", url: "https://developers.google.com/search/docs/appearance/structured-data/sd-policies"}
-last_modified_at: 2026-12-20T00:07:27+00:00
+last_modified_at: 2026-12-21T09:15:45+00:00
 ---
 # Structured data
 
