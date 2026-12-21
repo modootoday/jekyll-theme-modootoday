@@ -14,7 +14,7 @@ module Modootoday
       comments = lambda do |ctx, path, v|
         ctx.errs << "_config.yml: #{path}.provider must be \"giscus\" (got #{v["provider"].inspect})" unless v["provider"] == "giscus"
         repo = v["repo"]
-        ctx.errs << "_config.yml: #{path}.repo must be OWNER/REPO (got #{repo.inspect})" unless repo.is_a?(String) && repo.match?(COMMENT_REPO)
+        ctx.errs << "_config.yml: #{path}.repo must be OWNER/REPO (got #{repo.inspect})" unless repo.is_a?(String) && repo.match?(COMMENT_REPO) && !repo.include?("..")
         %w[repo_id category category_id].each do |k|
           val = v[k]
           ctx.errs << "_config.yml: #{path}.#{k} must be a non-empty string" unless val.is_a?(String) && !val.strip.empty?
@@ -35,6 +35,8 @@ module Modootoday
 
           ctx.errs << "_config.yml: #{path}.#{k} must be a non-empty string"
         end
+        th = v["theme"]
+        ctx.errs << "_config.yml: #{path}.theme URL must use https:// (got #{th.inspect})" if th.is_a?(String) && th.include?("://") && !th.match?(%r{\Ahttps://\S+\z})
         du = v["discussion_url"]
         ctx.errs << "_config.yml: #{path}.discussion_url must be an http(s) URL (got #{du.inspect})" unless du.nil? || du.to_s.match?(Validate::URL)
       end

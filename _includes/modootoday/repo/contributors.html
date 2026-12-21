@@ -21,7 +21,11 @@
   {%- assign _li = _fig.license | default: site.github.license.spdx_id -%}
   {%- assign _rl = _fig.release | default: site.github.latest_release.tag_name -%}
   {%- assign _ct = _fig.contributors -%}{%- if _ct == nil and _items and _items.size > 0 -%}{%- assign _ct = _items.size -%}{%- endif -%}
-  {%- if _st != nil or _fk != nil or _li or _rl or _ct != nil %}
+  {%- assign _has_fig = false -%}
+  {%- if _st != nil or _fk != nil or _ct != nil -%}{%- assign _has_fig = true -%}{%- endif -%}
+  {%- if _li and _li != "" -%}{%- assign _has_fig = true -%}{%- endif -%}
+  {%- if _rl and _rl != "" -%}{%- assign _has_fig = true -%}{%- endif -%}
+  {%- if _has_fig %}
 <dl class="mt-repo-figures">
 {%- if _st != nil %}<div><dt>{{ mt_t_repo_stars }}</dt><dd>{{ _st | escape }}</dd></div>{% endif -%}
 {%- if _fk != nil %}<div><dt>{{ mt_t_repo_forks }}</dt><dd>{{ _fk | escape }}</dd></div>{% endif -%}
@@ -31,6 +35,7 @@
 </dl>
   {%- endif -%}
 {%- endunless -%}
+{%- capture _bs -%}\{%- endcapture -%}
 {%- if _items and _items.size > 0 %}
 <ul class="mt-contributors">
 {%- for _c in _items -%}
@@ -42,18 +47,18 @@
   {%- if _u != "" -%}
     {%- assign _u8 = _u | slice: 0, 8 -%}{%- assign _u7 = _u | slice: 0, 7 -%}{%- assign _u2 = _u | slice: 0, 2 -%}{%- assign _u1 = _u | slice: 0, 1 -%}
     {%- if _u8 == "https://" or _u7 == "http://" -%}{%- assign _u_ok = true -%}
-    {%- elsif _u1 == "/" and _u2 != "//" -%}{%- assign _u_ok = true -%}{%- assign _u = _u | relative_url -%}{%- endif -%}
+    {%- elsif _u1 == "/" and _u2 != "//" -%}{%- unless _u contains _bs -%}{%- assign _u_ok = true -%}{%- assign _u = _u | relative_url -%}{%- endunless -%}{%- endif -%}
   {%- endif -%}
   {%- assign _av = _c.avatar | default: _c.avatar_url | append: "" | strip -%}
   {%- assign _av_ok = false -%}
   {%- if _av != "" -%}
     {%- assign _a8 = _av | slice: 0, 8 -%}{%- assign _a7 = _av | slice: 0, 7 -%}{%- assign _a2 = _av | slice: 0, 2 -%}{%- assign _a1 = _av | slice: 0, 1 -%}
     {%- if _a8 == "https://" or _a7 == "http://" -%}{%- assign _av_ok = true -%}
-    {%- elsif _a1 == "/" and _a2 != "//" -%}{%- assign _av_ok = true -%}{%- assign _av = _av | relative_url -%}{%- endif -%}
+    {%- elsif _a1 == "/" and _a2 != "//" -%}{%- unless _av contains _bs -%}{%- assign _av_ok = true -%}{%- assign _av = _av | relative_url -%}{%- endunless -%}{%- endif -%}
   {%- endif -%}
   {%- assign _role = _c.role | append: "" | strip -%}
   {%- assign _cnt = _c.contributions -%}
-<li class="mt-contributor">{% if _av_ok %}<img class="mt-contributor-avatar" src="{{ _av | escape }}" alt="" width="40" height="40" loading="lazy" decoding="async">{% endif %}<span class="mt-contributor-body">{% if _u_ok %}<a href="{{ _u | escape }}">{{ _name | escape }}</a>{% else %}<span class="mt-contributor-name">{{ _name | escape }}</span>{% endif %}{% if _role != "" %}<span class="mt-contributor-meta">{{ _role | escape }}</span>{% elsif _cnt != nil %}<span class="mt-contributor-meta">{{ _cnt | escape }}</span>{% endif %}</span></li>
+<li class="mt-contributor">{% if _av_ok %}<img class="mt-contributor-avatar" src="{{ _av | escape }}" alt="" width="40" height="40" loading="lazy" decoding="async">{% endif %}<span class="mt-contributor-body">{% if _u_ok %}<a href="{{ _u | escape }}">{{ _name | escape }}</a>{% else %}<span class="mt-contributor-name">{{ _name | escape }}</span>{% endif %}{% if _role != "" %}<span class="mt-contributor-meta">{{ _role | escape }}</span>{% elsif _cnt != nil %}<span class="mt-contributor-meta">{{ _cnt | escape }}<span class="mt-sr-only"> {{ mt_t_repo_contributors }}</span></span>{% endif %}</span></li>
 {%- endfor %}
 </ul>
 {%- endif -%}

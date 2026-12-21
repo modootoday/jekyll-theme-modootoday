@@ -27,12 +27,13 @@ export function init(root) {
     }
     const configuredTheme = btn.dataset.theme || "preferred_color_scheme";
     const followSiteTheme = configuredTheme === "preferred_color_scheme";
+    btn.hidden = false;
     btn.addEventListener("click", () => {
       if (btn.disabled) {
         return;
       }
       const repo = btn.dataset.repo || "";
-      if (!REPO_RE.test(repo)) {
+      if (!REPO_RE.test(repo) || repo.includes("..")) {
         return;
       }
       btn.disabled = true;
@@ -50,6 +51,8 @@ export function init(root) {
       script.setAttribute("data-loading", "lazy");
       mount.appendChild(script);
       if (btn.parentElement === mount) {
+        mount.tabIndex = -1;
+        mount.focus();
         btn.remove();
       }
       if (followSiteTheme) {

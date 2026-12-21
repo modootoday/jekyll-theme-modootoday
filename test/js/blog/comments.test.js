@@ -8,7 +8,7 @@ function makeDom({ repo = "octo/site", theme = "preferred_color_scheme", htmlThe
   const html = `<!doctype html><html data-theme="${htmlTheme}"><body>
     <section class="mt-comments" data-nosnippet>
       <div class="mt-comments-mount">
-        <button type="button" class="mt-comments-load" data-mt-comments-load
+        <button type="button" class="mt-comments-load" data-mt-comments-load hidden
           data-repo="${repo}" data-repo-id="R_123" data-category="General" data-category-id="C_456"
           data-mapping="pathname" data-strict="0" data-reactions-enabled="1" data-emit-metadata="0"
           data-input-position="bottom" data-lang="en" data-theme="${theme}">Load comments</button>
@@ -17,12 +17,14 @@ function makeDom({ repo = "octo/site", theme = "preferred_color_scheme", htmlThe
   return new JSDOM(html, { url: "https://x.test/posts/hello/" }).window;
 }
 
-test("mounts zero scripts or iframes before user clicks", async () => {
+test("mounts zero scripts or iframes before user clicks and reveals button", async () => {
   const w = makeDom();
+  const btn = w.document.querySelector("[data-mt-comments-load]");
+  assert.strictEqual(btn.hidden, true);
   (await load("blog/comments.js")).init(w.document);
+  assert.strictEqual(btn.hidden, false);
   assert.strictEqual(w.document.querySelectorAll("script").length, 0);
   assert.strictEqual(w.document.querySelectorAll("iframe").length, 0);
-  assert.ok(w.document.querySelector("[data-mt-comments-load]"));
 });
 
 test("mounts giscus script on click and syncs theme via postMessage", async () => {
@@ -31,6 +33,7 @@ test("mounts giscus script on click and syncs theme via postMessage", async () =
   w.document.querySelector("[data-mt-comments-load]").click();
 
   assert.strictEqual(w.document.querySelector("[data-mt-comments-load]"), null);
+  assert.strictEqual(w.document.activeElement, w.document.querySelector(".mt-comments-mount"));
   const s = w.document.querySelector(".mt-comments-mount script");
   assert.ok(s);
   assert.strictEqual(s.src, "https://giscus.app/client.js");
@@ -71,7 +74,7 @@ test("keeps explicit theme and ignores mt:themechange", async () => {
 });
 
 test("rejects invalid data-repo without mounting script", async () => {
-  for (const repo of ["badrepo", "../evil", "a/b/c"]) {
+  for (const repo of ["badrepo", "../evil", "a/b/c", "a/b..c"]) {
     const w = makeDom({ repo });
     (await load("blog/comments.js")).init(w.document);
     w.document.querySelector("[data-mt-comments-load]").click();

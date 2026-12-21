@@ -2,8 +2,13 @@
 // from the page-actions menu (data-mt-offline-act). Titles and labels are inserted as text, never as markup.
 const SKIP = /(\.md|\/llms[^/]*\.txt|\/feed[^/]*\.xml|\/sitemap\.xml|\.webmanifest|\/sw\.js)$/;
 const MEDIA = /\.(png|jpe?g|gif|webp|avif|svg|ico|woff2?|ttf|otf)$/;
+const STATIC = new Set(["link", "script", "css", "img", "font"]);
 const ok = (r) => r && r.ok && !r.redirected;
 const pageCaches = async (cs, p) => (await cs.keys()).filter((n) => n.startsWith(p));
+const waitSw = (win, ms) => new Promise((res) => {
+  const t = win.setTimeout(res, ms);
+  win.navigator.serviceWorker.ready.then(() => { win.clearTimeout(t); res(); }, () => { win.clearTimeout(t); res(); });
+});
 
 async function listOffline(doc, box, pages) {
   const win = doc.defaultView;
@@ -15,7 +20,9 @@ async function listOffline(doc, box, pages) {
       const url = new win.URL(req.url);
       if (!/\/$|\.html$/.test(url.pathname) || url.pathname.endsWith("/offline/") || seen.has(url.href)) continue;
       seen.add(url.href);
-      const page = new win.DOMParser().parseFromString(await (await cache.match(req)).text(), "text/html");
+      const hit = await cache.match(req);
+      if (!hit) continue;
+      const page = new win.DOMParser().parseFromString(await hit.text(), "text/html");
       // Every item is on this site, so its " · <site name>" title suffix only repeats.
       const site = page.querySelector('meta[property="og:site_name"]')?.content;
       const title = (site && page.title.endsWith(` · ${site}`) ? page.title.slice(0, -site.length - 3) : page.title) || url.pathname;
@@ -39,8 +46,9 @@ async function cacheAssets(win, scope, scopeUrl, fallback) {
   const seen = new Set();
   for (const e of win.performance?.getEntriesByType?.("resource") || []) {
     const raw = e?.name;
-    if (!raw || seen.has(raw) || !raw.startsWith(scopeUrl)) continue;
-    const url = new win.URL(raw);
+    if (!raw || seen.has(raw) || !raw.startsWith(scopeUrl) || (e.initiatorType && !STATIC.has(e.initiatorType))) continue;
+    let url;
+    try { url = new win.URL(raw); } catch { continue; }
     if (url.origin !== win.location.origin || SKIP.test(url.pathname)) continue;
     seen.add(raw);
     const isAsset = url.pathname.startsWith(`${scope}assets/css/modootoday`) || url.pathname.startsWith(`${scope}assets/js/modootoday`);
@@ -79,11 +87,12 @@ async function initSave(doc, btn, link, pages) {
         live.textContent = btn.dataset.mtOfflineRemoved || "";
       } else {
         if (!names.length) {
-          await win.navigator.serviceWorker.ready.catch(() => null);
+          await waitSw(win, 2000);
           names = await pageCaches(win.caches, pages);
         }
-        const target = names[0] || pages + "saved";
-        const res = await win.fetch(pageUrl);
+        if (!names.length) return;
+        const target = names[0];
+        const res = await win.fetch(pageUrl).catch(() => null);
         if (ok(res)) {
           await (await win.caches.open(target)).put(pageUrl, res);
           await cacheAssets(win, scope, scopeUrl, target);

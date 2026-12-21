@@ -125,3 +125,62 @@ test("offline save button saves page + same-origin subresources and removes on s
   assert.strictEqual(live.textContent, "Removed offline copy");
   assert.ok(!("https://x.test/docs/guide/" in store["mt:/docs/:pages:1"]));
 });
+
+test("skips initiatorType fetch, handles failed fetch, and avoids ephemeral saved cache", async () => {
+  const store = { "mt:/docs/:pages:1": {} };
+  const fetched = [];
+  const w = new JSDOM(`<!doctype html><html><head>${LINK}</head><body>${ACT}</body></html>`, { url: "https://x.test/docs/guide/" }).window;
+  w.caches = fakeCaches(store);
+  Object.defineProperty(w.navigator, "serviceWorker", { value: { ready: Promise.resolve({}) }, configurable: true });
+  Object.defineProperty(w, "performance", {
+    value: { getEntriesByType: () => [{ name: "https://x.test/docs/api/secret.json", initiatorType: "fetch" }] },
+    configurable: true,
+  });
+  w.fetch = async (url) => { fetched.push(url); return new Response("ok", { status: 200 }); };
+  await (await load("pwa/offline.js")).init(w.document);
+  const btn = w.document.querySelector("[data-mt-offline-act]");
+  btn.click();
+  await new Promise((r) => setTimeout(r, 20));
+  assert.deepStrictEqual(fetched, ["https://x.test/docs/guide/"]);
+  assert.ok(!("https://x.test/docs/api/secret.json" in store["mt:/docs/:pages:1"]));
+
+  // Failed fetch unlocks button and keeps saved=false
+  const store2 = { "mt:/docs/:pages:1": {} };
+  const w2 = new JSDOM(`<!doctype html><html><head>${LINK}</head><body>${ACT}</body></html>`, { url: "https://x.test/docs/fail/" }).window;
+  w2.caches = fakeCaches(store2);
+  Object.defineProperty(w2.navigator, "serviceWorker", { value: { ready: Promise.resolve({}) }, configurable: true });
+  w2.fetch = async () => { throw new Error("offline"); };
+  await (await load("pwa/offline.js")).init(w2.document);
+  const btn2 = w2.document.querySelector("[data-mt-offline-act]");
+  btn2.click();
+  await new Promise((r) => setTimeout(r, 20));
+  assert.strictEqual(btn2.disabled, false);
+  assert.strictEqual(btn2.getAttribute("aria-pressed"), "false");
+
+  // Missing worker cache does not create ephemeral mt:<scope>:pages:saved
+  const store3 = {};
+  const w3 = new JSDOM(`<!doctype html><html><head>${LINK}</head><body>${ACT}</body></html>`, { url: "https://x.test/docs/nocache/" }).window;
+  w3.caches = fakeCaches(store3);
+  Object.defineProperty(w3.navigator, "serviceWorker", { value: { ready: Promise.reject(new Error("no sw")) }, configurable: true });
+  w3.fetch = async () => new Response("ok", { status: 200 });
+  await (await load("pwa/offline.js")).init(w3.document);
+  const btn3 = w3.document.querySelector("[data-mt-offline-act]");
+  btn3.click();
+  await new Promise((r) => setTimeout(r, 20));
+  assert.strictEqual(btn3.disabled, false);
+  assert.strictEqual(btn3.getAttribute("aria-pressed"), "false");
+  assert.deepStrictEqual(Object.keys(store3), []);
+});
+
+test("listOffline skips evicted null cache.match entries", async () => {
+  const w = new JSDOM(`<!doctype html><html><head>${LINK}</head><body>${BODY}</body></html>`, { url: "https://x.test/docs/offline/" }).window;
+  w.caches = {
+    keys: async () => ["mt:/docs/:pages:1"],
+    open: async () => ({
+      keys: async () => [{ url: "https://x.test/docs/evicted/" }],
+      match: async () => undefined,
+    }),
+  };
+  await (await load("pwa/offline.js")).init(w.document);
+  assert.strictEqual(w.document.querySelector("[data-mt-offline]").hidden, true);
+});

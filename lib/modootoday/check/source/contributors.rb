@@ -8,14 +8,14 @@ module Modootoday
   module Check
     # Validates build-time c: contributors sections and _data/<name>.{yml,yaml,json} files (stdlib only).
     module Contributors
-      SAFE_URL = %r{\A(?:https?://[^\s<>"]+|/(?!/)[^\s<>"]*)\z}
+      SAFE_URL = %r{\A(?:https?://[^\s<>"]+|/(?![/\\])[^\s<>"]*)\z}
       DATA_NAME = /\A[a-z0-9][a-z0-9_-]*\z/
       URL_KEYS = %w[url html_url avatar avatar_url].freeze
 
       module_function
 
       def call(ctx)
-        names = ["contributors"]
+        names = []
         check_sections(ctx, names)
         names.uniq.each { |n| check_data_file(ctx, n) }
       end
@@ -38,6 +38,8 @@ module Modootoday
               else
                 ctx.errs << "#{where}: data must match [a-z0-9_-]+ (got #{d.inspect})"
               end
+            else
+              names << "contributors"
             end
             ctx.errs << "#{where}: figures must be true or false" if s.key?("figures") && ![true, false].include?(s["figures"])
             ctx.errs << "#{where}: limit must be a positive integer" if s.key?("limit") && !(s["limit"].is_a?(Integer) && s["limit"].positive?)
