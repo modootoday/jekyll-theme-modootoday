@@ -1,9 +1,9 @@
 ---
 id: adr:modootoday/20261029223758
 title: "Consumer feedback triage for 1.0: additive hooks now, the rest deferred"
-status: draft
+status: active
 created: 2026-10-29T22:37:58Z
-updated: 2026-10-30T00:00:00Z
+updated: 2026-12-21T16:36:23Z
 ---
 
 # Consumer feedback triage for 1.0: additive hooks now, the rest deferred

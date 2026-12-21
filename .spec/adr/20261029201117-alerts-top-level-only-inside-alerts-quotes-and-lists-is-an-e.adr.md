@@ -1,9 +1,9 @@
 ---
 id: adr:modootoday/20261029201117
 title: "Alerts top-level only; ## inside alerts, quotes and lists is an error"
-status: draft
+status: active
 created: 2026-10-29T20:11:13Z
-updated: 2026-10-29T20:11:13Z
+updated: 2026-12-21T16:36:22Z
 rel:
   governs: [_includes]
 ---

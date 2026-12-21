@@ -3,7 +3,7 @@ id: sot:modootoday/documentation-site-map
 title: Documentation site map
 status: active
 created: 2026-11-03T18:40:55Z
-updated: 2026-11-03T19:03:12Z
+updated: 2026-12-21T16:35:13Z
 verify: [manual]
 rel:
   governs: [docs]
@@ -14,6 +14,8 @@ rel:
 The site map of the rebuilt documentation site: its sections, every page or page family with its URL, source and languages, the navigation, the URL continuity plan, the custom-domain cutover, the generators that own pages and the checks that keep it whole.
 
 The rebuilt site is the showcase of the `base` preset. It is built only from theme components: every page is a layout plus a `sections:` list rendered through the component registry, with no site HTML, Liquid includes, layouts or stylesheets. Component, layout, preset, configuration and starter pages are generated from their registries. Every page exists in English, Korean and Japanese, every page has a Markdown twin, and the site passes the visual and accessibility matrix.
+
+> **Alignment note (2026-12-21):** The 18-section tree below reflects the original 2026-11-03 rebuild design. The live `docs/` site is organized into `guides/`, `components/`, `layouts/`, `recipes/`, `reference/`, `blog/`, and `news/`, generated from front matter and `docs/_data/nav/` via `ruby script/docs-index`. Do not assume the historical section paths below exist on disk; verify against `docs/` and `sot:modootoday/docs-demo-to-starter-map`.
 
 ## Rule
 

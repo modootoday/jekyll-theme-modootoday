@@ -1,9 +1,9 @@
 ---
 id: adr:modootoday/20261029224006
 title: "Authoring conventions: single responsibility, grouped directories, standards first"
-status: draft
+status: active
 created: 2026-10-29T22:40:06Z
-updated: 2026-10-29T22:40:06Z
+updated: 2026-12-21T16:36:23Z
 ---
 
 # Authoring conventions: single responsibility, grouped directories, standards first
