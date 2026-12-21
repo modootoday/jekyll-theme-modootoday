@@ -2,7 +2,7 @@
 lang: ko
 permalink: /ko/guides/customize/
 translation_of: true
-source_rev: sha256:75bfaf06d34d
+source_rev: sha256:d560b18acc2d
 nav_order: 50
 title: 커스터마이즈
 description: 프리셋 다섯 가지 중 하나를 고르고, 토큰과 토큰 브리지로 색, 모서리, 글꼴을 바꾸고, 직접 만든 스타일시트를 더하거나 Sass 파셜을 덮어써서 테마를 사이트에 맞추는 방법을 설명합니다.
@@ -17,7 +17,7 @@ sections:
   - visuals
   - sass
   - shadow
-last_modified_at: 2026-12-21T15:19:52+00:00
+last_modified_at: 2026-12-21T15:21:16+00:00
 ---
 # 커스터마이즈
 
