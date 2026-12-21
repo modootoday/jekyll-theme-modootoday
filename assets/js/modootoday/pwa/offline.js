@@ -68,8 +68,6 @@ async function initSave(doc, btn, link, pages) {
   }
   setBtn(btn, saved);
   btn.parentElement.hidden = false;
-  const menu = btn.closest("details[data-mt-offline-menu]");
-  if (menu) menu.hidden = false;
   btn.addEventListener("click", async () => {
     btn.disabled = true;
     try {
