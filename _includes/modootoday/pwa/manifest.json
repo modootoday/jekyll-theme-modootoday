@@ -34,7 +34,7 @@ query, so it is also the id. shortcuts and screenshots appear only when modootod
 {%- endif -%}
 {%- if _pw.screenshots.first %}
   "screenshots": [
-{%- for _s in _pw.screenshots %}{%- assign _ext = _s.src | split: "." | last | downcase -%}{%- assign _mime = "image/png" -%}{%- if _ext == "svg" -%}{%- assign _mime = "image/svg+xml" -%}{%- elsif _ext == "webp" -%}{%- assign _mime = "image/webp" -%}{%- endif %}
+{%- for _s in _pw.screenshots %}{%- assign _ext = _s.src | split: "?" | first | split: "#" | first | split: "." | last | downcase -%}{%- assign _mime = "image/png" -%}{%- if _ext == "svg" -%}{%- assign _mime = "image/svg+xml" -%}{%- elsif _ext == "webp" -%}{%- assign _mime = "image/webp" -%}{%- elsif _ext == "jpg" or _ext == "jpeg" -%}{%- assign _mime = "image/jpeg" -%}{%- endif %}
     {"src": {{ _s.src | relative_url | jsonify }}, "sizes": {{ _s.sizes | jsonify }}, "type": {{ _mime | jsonify }}{% if _s.form_factor %}, "form_factor": {{ _s.form_factor | jsonify }}{% endif %}{% if _s.label %}, "label": {{ _s.label | jsonify }}{% endif %}}{% unless forloop.last %},{% endunless %}
 {%- endfor %}
   ],
@@ -46,7 +46,7 @@ query, so it is also the id. shortcuts and screenshots appear only when modootod
     {"src": {{ "/assets/modootoday/icon-" | append: _b | append: ".png" | relative_url | jsonify }}, "sizes": "{{ _pwz }}x{{ _pwz }}", "type": "image/png", "purpose": "{% if _b contains "maskable" %}maskable{% else %}any{% endif %}"}{% unless forloop.last %},{% endunless %}
 {%- endfor -%}
 {%- else -%}
-{%- for _i in _pw.icons %}{%- assign _ext = _i.src | split: "." | last | downcase -%}{%- assign _mime = "image/png" -%}{%- if _ext == "svg" -%}{%- assign _mime = "image/svg+xml" -%}{%- elsif _ext == "webp" -%}{%- assign _mime = "image/webp" -%}{%- endif %}
+{%- for _i in _pw.icons %}{%- assign _ext = _i.src | split: "?" | first | split: "#" | first | split: "." | last | downcase -%}{%- assign _mime = "image/png" -%}{%- if _ext == "svg" -%}{%- assign _mime = "image/svg+xml" -%}{%- elsif _ext == "webp" -%}{%- assign _mime = "image/webp" -%}{%- elsif _ext == "jpg" or _ext == "jpeg" -%}{%- assign _mime = "image/jpeg" -%}{%- endif %}
     {"src": {{ _i.src | relative_url | jsonify }}, "sizes": {{ _i.sizes | jsonify }}, "type": {{ _mime | jsonify }}, "purpose": {{ _i.purpose | default: "any" | jsonify }}}{% unless forloop.last %},{% endunless %}
 {%- endfor -%}
 {%- endif %}

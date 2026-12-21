@@ -96,7 +96,7 @@ module Modootoday
         return ctx.errs << "#{rel}: missing from built site" unless cat
 
         ctx.errs << "#{rel}: specVersion must be 0.1.0-draft" unless cat["specVersion"] == "0.1.0-draft"
-        if cat["siteUrl"] && !cat["siteUrl"].to_s.start_with?("https://")
+        if cat.key?("siteUrl") && !Paths.https_origin?(cat["siteUrl"])
           ctx.errs << "#{rel}: siteUrl must be an https:// origin (got #{cat['siteUrl'].inspect})"
         end
         Array(cat["plugins"]).each { |p| verify_pkg(ctx, p.dig("packages", "claudeArchive"), "#{rel}:#{p['name']}") }

@@ -122,16 +122,24 @@ class CommentsTest < Minitest::Test
     allowed = { "https://cdn.example/a.css" => "sha384-ok", "https://cdn.example/b.js" => "sha384-js" }
     html = <<~HTML
       <LINK rel='stylesheet' href='https://cdn.example/a.css' integrity='sha384-ok' crossorigin>
-      <link rel="preload" href="https://cdn.example/a.css" integrity="sha384-bad" crossorigin="anonymous">
+      <link rel="preload" as="style" href="https://cdn.example/a.css" integrity="sha384-bad" crossorigin="anonymous">
       <link rel="modulepreload" href="https://cdn.example/b.js" crossorigin="use-credentials">
-      <link rel="preload" href="https://evil.example/c.js">
+      <link rel="preload" as="script" href="https://evil.example/c.js">
+      <link rel="preload" as="image" href="https://cdn.example/pic.png">
+      <script src="https://cdn.example/b.js" data-integrity="sha384-js" data-crossorigin></script>
+      <script src="https://cdn.example/b.js" integrity="not-a-hash" crossorigin crossorigin=use-credentials></script>
     HTML
     ctx = Struct.new(:errs).new([])
     Modootoday::Check::Renderers.page(ctx, "p.html", html, allowed)
-    assert_equal 4, ctx.errs.size, ctx.errs.inspect
+    assert_equal 9, ctx.errs.size, ctx.errs.inspect
     assert_includes ctx.errs[0], "integrity differs"
     assert_includes ctx.errs[1], "without integrity"
     assert_includes ctx.errs[2], "without crossorigin"
     assert_includes ctx.errs[3], "not a declared renderer URL"
+    assert_includes ctx.errs[4], "without integrity"
+    assert_includes ctx.errs[5], "without crossorigin"
+    assert_includes ctx.errs[6], "without integrity"
+    assert_includes ctx.errs[7], "integrity differs"
+    assert_includes ctx.errs[8], "without crossorigin"
   end
 end

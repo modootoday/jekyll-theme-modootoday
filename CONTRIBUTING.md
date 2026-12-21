@@ -55,7 +55,7 @@ A pushed commit cannot be amended without force-pushing, so use `.changelog-over
 - Provide `why:` (required) and `line:` (`none` to drop the line and its `Visual:` footers, or replacement text), plus optional `refs:` and `visual:`.
 - Quote every value and keep the timezone offset in `date:`. `script/release-prep` clears the list in the release commit.
 
-`script/commit-check [RANGE]` enforces these rules: commits touching shipped directories (`_layouts`, `_includes`, `_sass`, `assets`, `lib`, `exe`, `i18n`) need a Conventional subject, and skipped types need `Changelog: <text>` or `Changelog: none`. Run `ruby script/changelog` (or `bundle exec rake fix`) after committing to refresh `## [Unreleased]`; never edit released entries.
+`script/commit-check [RANGE]` enforces these rules: commits touching shipped directories (`_layouts`, `_includes`, `_sass`, `assets`, `lib`, `exe`, `i18n`) or top-level shipped files (`RULES.md`, `README*.md`, `LICENSE`) need a Conventional subject, and skipped types need `Changelog: <text>` or `Changelog: none`. `Refs:` accepts committed spec IDs including `adr:`, `sot:`, `plan:`, and `change:`. Run `ruby script/changelog` (or `bundle exec rake fix`) after committing to refresh `## [Unreleased]`; never edit released entries.
 
 ### Browser QA and size budgets
 

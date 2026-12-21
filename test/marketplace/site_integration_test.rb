@@ -122,14 +122,16 @@ class SamSiteIntegrationTest < Minitest::Test
       assert_includes bad_out, ".well-known/skills: disallowed path"
       assert_includes bad_out, "sha256"
 
-      # http:// siteUrl is rejected in catalog.json.
+      # http:// and non-origin siteUrl values are rejected in catalog.json.
       cat_path = File.join(out, ".agent-marketplace/catalog.json")
       cat_obj = JSON.parse(File.read(cat_path))
-      cat_obj["siteUrl"] = "http://plugins.example.com"
-      File.write(cat_path, Modootoday::Marketplace::Canonical.json(cat_obj))
-      http_out, http_st = Open3.capture2e(RbConfig.ruby, "#{ROOT}/exe/modootoday-check", src, out, chdir: ROOT)
-      refute http_st.success?
-      assert_includes http_out, "siteUrl must be an https:// origin"
+      ["http://plugins.example.com", "https://plugins.example.com/sub", "https://user:pass@plugins.example.com"].each do |bad_url|
+        cat_obj["siteUrl"] = bad_url
+        File.write(cat_path, Modootoday::Marketplace::Canonical.json(cat_obj))
+        http_out, http_st = Open3.capture2e(RbConfig.ruby, "#{ROOT}/exe/modootoday-check", src, out, chdir: ROOT)
+        refute http_st.success?, bad_url
+        assert_includes http_out, "siteUrl must be an https:// origin", bad_url
+      end
     end
   end
 end

@@ -51,9 +51,9 @@ Allow: /
 {%- if _cu != "" %}
 Content-Usage: {{ _cu | remove_first: ", " }}
 {%- endif -%}
-{%- assign _sm = "" -%}
-{%- for _m in _maps -%}{%- assign _mc = _m | strip_newlines | strip -%}
-  {%- if _mc contains "://" -%}{%- assign _mp = _mc | slice: 0, 8 -%}{%- if _mp == "https://" -%}{%- assign _sm = _sm | append: "
+{%- assign _cr = "%0D" | url_decode -%}{%- assign _sm = "" -%}
+{%- for _m in _maps -%}{%- assign _mc = _m | strip_newlines | remove: _cr | strip -%}
+  {%- if _mc contains "://" -%}{%- assign _mp = _mc | slice: 0, 8 | downcase -%}{%- if _mp == "https://" -%}{%- assign _sm = _sm | append: "
 Sitemap: " | append: _mc -%}{%- endif -%}
   {%- elsif site.url and site.url != "" -%}{%- assign _mu = _mc | absolute_url -%}{%- assign _sm = _sm | append: "
 Sitemap: " | append: _mu -%}{%- endif -%}
@@ -61,8 +61,8 @@ Sitemap: " | append: _mu -%}{%- endif -%}
 {%- assign _scm = page.schemamap -%}
 {%- if _scm == nil -%}{%- assign _scm_pg = site.pages | where: "layout", "schemamap" | first -%}{%- if _scm_pg -%}{%- assign _scm = _scm_pg.url -%}{%- endif -%}{%- endif -%}
 {%- if _scm and _scm != false -%}
-  {%- assign _scmc = _scm | strip_newlines | strip -%}
-  {%- if _scmc contains "://" -%}{%- assign _sp = _scmc | slice: 0, 8 -%}{%- if _sp == "https://" -%}{%- assign _sm = _sm | append: "
+  {%- assign _scmc = _scm | strip_newlines | remove: _cr | strip -%}
+  {%- if _scmc contains "://" -%}{%- assign _sp = _scmc | slice: 0, 8 | downcase -%}{%- if _sp == "https://" -%}{%- assign _sm = _sm | append: "
 Schemamap: " | append: _scmc -%}{%- endif -%}
   {%- elsif site.url and site.url != "" -%}{%- assign _scu = _scmc | absolute_url -%}{%- assign _sm = _sm | append: "
 Schemamap: " | append: _scu -%}{%- endif -%}

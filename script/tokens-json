@@ -58,10 +58,12 @@ end
 
 def hex_to_dtcg_color(hex)
   h = hex.delete_prefix("#")
-  h = h.chars.map { |c| c * 2 }.join if h.size == 3
-  return hex unless h.size == 6
-  comps = h.scan(/../).map { |c| (c.to_i(16) / 255.0).round(4) }
-  { "colorSpace" => "srgb", "components" => comps, "hex" => "##{h.downcase}" }
+  h = h.chars.map { |c| c * 2 }.join if h.size == 3 || h.size == 4
+  return hex unless h.size == 6 || h.size == 8
+  comps = h[0, 6].scan(/../).map { |c| (c.to_i(16) / 255.0).round(4) }
+  out = { "colorSpace" => "srgb", "components" => comps, "hex" => "##{h[0, 6].downcase}" }
+  out["alpha"] = (h[6, 2].to_i(16) / 255.0).round(4) if h.size == 8
+  out
 end
 
 def build(format: "legacy")
@@ -93,6 +95,7 @@ end
 if $PROGRAM_NAME == __FILE__
   fmt = "legacy"
   args = ARGV.reject { |a| a.start_with?("--format=") && (fmt = a.delete_prefix("--format=")) }
+  abort "tokens-json: unknown --format #{fmt.inspect} (expected legacy or 2025.10)" unless %w[legacy 2025.10].include?(fmt)
   json = JSON.pretty_generate(build(format: fmt)) + "\n"
   args[0] ? File.write(args[0], json) : print(json)
 end

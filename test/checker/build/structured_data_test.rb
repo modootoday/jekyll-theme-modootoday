@@ -134,6 +134,8 @@ class StructuredDataTest < Minitest::Test
 
   def test_calendar_iso8601_and_quantity_and_jsonl_type
     refute Modootoday::Schema.iso8601?("2026-02-30")
+    refute Modootoday::Schema.iso8601?("2026-12-21T25:99:99Z")
+    refute Modootoday::Schema.iso8601?("2026-12-21T10:00:00+99:99")
     assert Modootoday::Schema.iso8601?("2026-02-28T12:00:00Z")
     bad_date = run_on(ld(g({ "@type" => "BlogPosting", "headline" => "h", "datePublished" => "2026-02-30" })))
     assert(bad_date.errs.any? { |e| e.include?("ISO 8601") })
@@ -147,5 +149,12 @@ class StructuredDataTest < Minitest::Test
       "@id" => "https://e.org/#1", "url" => "https://e.org/"
     })
     assert(ctx.errs.any? { |e| e.include?("@type NoSuchType is not in the schema.org vocabulary") })
+
+    ctx2 = Ctx.new([], [], [])
+    Modootoday::Check::SchemaFeeds.check_entry(ctx2, "f.jsonl", 2, {
+      "@context" => "https://schema.org", "@type" => [],
+      "@id" => "https://e.org/#2", "url" => "https://e.org/"
+    })
+    assert(ctx2.errs.any? { |e| e.include?("lacks required @type") })
   end
 end

@@ -1,6 +1,7 @@
 # frozen_string_literal: true
 
 require "date"
+require "time"
 
 module Modootoday
   # schema.org rules the checker applies to built JSON-LD: the vocabulary (vocab.txt, from script/schema-vocab),
@@ -52,9 +53,13 @@ module Modootoday
     def iso8601?(value)
       return false unless value.is_a?(String) && value.match?(ISO_8601)
 
-      Date.iso8601(value[0, 10])
+      if value.include?("T")
+        Time.iso8601(value)
+      else
+        Date.iso8601(value)
+      end
       true
-    rescue Date::Error
+    rescue Date::Error, ArgumentError
       false
     end
   end
