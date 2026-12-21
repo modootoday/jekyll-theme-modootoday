@@ -5,6 +5,17 @@ module Modootoday
     module MarketplaceBuild
       # Safe site-root containment helper preventing path traversal and symlink escapes in SAM checks.
       module Paths
+        # IANA RFC 8615 well-known URIs plus SAM 0.1.0-draft §5.1 entry points.
+        ALLOWED_WK = %w[
+          ai-catalog.json agent-skills
+          acme-challenge apple-app-site-association assetlinks.json atproto-did
+          change-password did.json dnt-policy.txt gpc.json host-meta host-meta.json
+          humans.txt matrix mta-sts.txt nodeinfo nostr.json
+          oauth-authorization-server oauth-protected-resource openid-configuration
+          passkey-endpoints privacy-sandbox-attestations.json related-website-set.json
+          security.txt traffic-advice webauthn webfinger
+        ].freeze
+
         module_function
 
         def safe_site_file(site_root, rel, baseurl: "")

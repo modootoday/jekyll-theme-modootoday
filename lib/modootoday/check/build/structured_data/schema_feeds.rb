@@ -11,7 +11,7 @@ module Modootoday
       SF_NS = "http://schema.org/schemas/schemafeed/"
       CONTENT_TYPE = "structuredData/schema.org"
       REQUIRED_KEYS = %w[@context @type @id url].freeze
-      QUANTITY_TYPES = %w[Distance Duration Energy Mass].freeze
+      QUANTITY_TYPES = %w[Quantity Distance Duration Energy Mass].freeze
       THING_PROPS = %w[name description url identifier].freeze
       CONTEXT = %r{\Ahttps?://schema\.org/?\z}
 
@@ -83,6 +83,9 @@ module Modootoday
           next if v.empty? || v.start_with?("https://")
 
           ctx.errs << "#{file}:#{ln}: schema feed #{k} must be an absolute https URL (got #{v[0, 60].inspect})"
+        end
+        Array(obj["@type"]).each do |t|
+          ctx.errs << "#{file}:#{ln}: schema feed @type #{t} is not in the schema.org vocabulary" unless Schema.type?(t.to_s)
         end
         check_quantity_deep(ctx, file, ln, obj, "line #{ln}")
       end

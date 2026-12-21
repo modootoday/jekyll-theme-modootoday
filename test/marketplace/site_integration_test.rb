@@ -86,6 +86,7 @@ class SamSiteIntegrationTest < Minitest::Test
         '<link rel="alternate" type="application/json" title="hello-world entry" href="https://plugins.example.com/.agent-marketplace/entries/hello-world.json">'
       ].join("\n")
       assert_includes plugin_html, expected_head
+      refute_includes plugin_html, 'rel="describedby" type="text/plain" href="/llms.txt"'
 
       # Skill page carries its skill entry link.
       skill_html = File.read(File.join(out, "plugins/hello-world/skills/hello-world/index.html"))
@@ -120,6 +121,15 @@ class SamSiteIntegrationTest < Minitest::Test
       assert_includes bad_out, ".nojekyll:"
       assert_includes bad_out, ".well-known/skills: disallowed path"
       assert_includes bad_out, "sha256"
+
+      # http:// siteUrl is rejected in catalog.json.
+      cat_path = File.join(out, ".agent-marketplace/catalog.json")
+      cat_obj = JSON.parse(File.read(cat_path))
+      cat_obj["siteUrl"] = "http://plugins.example.com"
+      File.write(cat_path, Modootoday::Marketplace::Canonical.json(cat_obj))
+      http_out, http_st = Open3.capture2e(RbConfig.ruby, "#{ROOT}/exe/modootoday-check", src, out, chdir: ROOT)
+      refute http_st.success?
+      assert_includes http_out, "siteUrl must be an https:// origin"
     end
   end
 end

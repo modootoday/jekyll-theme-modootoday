@@ -133,8 +133,16 @@ class SearchIndexTest < Minitest::Test
       assert_includes File.read(File.join(site, "guide/index.html")), "data-webmcp"
       find_html = File.read(File.join(site, "find/index.html"))
       assert_includes find_html, 'toolname="site_search"'
-      assert_includes find_html, "toolautosubmit"
+      refute_includes find_html, "toolautosubmit"
       assert_includes find_html, 'toolparamdescription="'
+      local_dir = File.join(d, "local")
+      FileUtils.mkdir_p(local_dir)
+      FileUtils.cp_r(%w[_layouts _includes _sass assets].map { |x| File.join(ROOT, x) }, local_dir)
+      self.class.write(local_dir, "_config.yml", "title: L\nurl: https://x.test\npermalink: pretty\nsass: {silence_deprecations: [import, global-builtin]}\nmodootoday: {webmcp: true, search: {fallback: {url: /search/}}}\n")
+      self.class.write(local_dir, "find.md", "---\ntitle: Find\nlayout: search\n---\n")
+      lcfg = Jekyll.configuration("source" => local_dir, "destination" => File.join(d, "_local_site"), "quiet" => true)
+      Dir.chdir(local_dir) { Jekyll::Site.new(lcfg).process }
+      assert_includes File.read(File.join(d, "_local_site/find/index.html")), "toolautosubmit"
       require_relative "../../../lib/modootoday/check"
       out, st = Open3.capture2e(RbConfig.ruby, "#{ROOT}/exe/modootoday-check", src, site, chdir: ROOT)
       assert st.success?, out

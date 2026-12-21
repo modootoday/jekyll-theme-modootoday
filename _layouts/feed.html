@@ -19,16 +19,22 @@
 <feed xmlns="http://www.w3.org/2005/Atom"{% unless _fl == "all" %} xml:lang="{{ _fl }}"{% endunless %}>
 <title>{{ page.feed_title | default: site.title | xml_escape }}</title>
 {%- if site.description %}<subtitle>{{ site.description | xml_escape }}</subtitle>{% endif %}
-<link href="{{ page.url | absolute_url }}" rel="self" type="application/atom+xml"/>
-<link href="{{ _fhome | default: page.home | default: '/' | absolute_url }}" rel="alternate" type="text/html"/>
+<link href="{{ page.url | absolute_url | xml_escape }}" rel="self" type="application/atom+xml"/>
+<link href="{{ _fhome | default: page.home | default: '/' | absolute_url | xml_escape }}" rel="alternate" type="text/html"/>
 <id>{{ page.url | absolute_url | xml_escape }}</id>
-<updated>{% if page.feed_source %}{% if _frel.size > 0 %}{{ _frel.first.date | date_to_xmlschema }}{% else %}{{ site.time | date_to_xmlschema }}{% endif %}{% elsif mt_posts.size > 0 %}{{ mt_posts.first.last_modified_at | default: mt_posts.first.date | date_to_xmlschema }}{% else %}{{ site.time | date_to_xmlschema }}{% endif %}</updated>
+{%- assign _fupd = "" -%}
+{%- if page.feed_source -%}
+  {%- for _r in _frel limit: _flim -%}{%- assign _ru = _r.date | date_to_xmlschema -%}{%- if _ru > _fupd -%}{%- assign _fupd = _ru -%}{%- endif -%}{%- endfor -%}
+{%- else -%}
+  {%- for _p in mt_posts limit: _flim -%}{%- assign _pu = _p.last_modified_at | default: _p.updated | default: _p.date | date_to_xmlschema -%}{%- if _pu > _fupd -%}{%- assign _fupd = _pu -%}{%- endif -%}{%- endfor -%}
+{%- endif -%}
+<updated>{% if _fupd != "" %}{{ _fupd }}{% else %}{{ site.time | date_to_xmlschema }}{% endif %}</updated>
 <generator uri="https://github.com/modootoday/jekyll-theme-modootoday">jekyll-theme-modootoday</generator>
 {%- if page.feed_source -%}{%- include modootoday/docs-extra/feed-entries.html releases=_frel home=_fhome limit=_flim -%}{%- assign mt_posts = "" | split: "" -%}{%- endif -%}
 {%- for _p in mt_posts limit: _flim %}
 <entry>
 <title type="html">{{ _p.title | strip_html | xml_escape }}</title>
-<link href="{{ _p.url | absolute_url }}" rel="alternate" type="text/html"/>
+<link href="{{ _p.url | absolute_url | xml_escape }}" rel="alternate" type="text/html"/>
 <id>{{ _p.url | absolute_url | xml_escape }}</id>
 <published>{{ _p.date | date_to_xmlschema }}</published>
 <updated>{{ _p.last_modified_at | default: _p.updated | default: _p.date | date_to_xmlschema }}</updated>

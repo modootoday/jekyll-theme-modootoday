@@ -1,5 +1,7 @@
 # frozen_string_literal: true
 
+require "date"
+
 module Modootoday
   # schema.org rules the checker applies to built JSON-LD: the vocabulary (vocab.txt, from script/schema-vocab),
   # required properties per type (schema.org and Google Search structured data guidelines) and recommended ones.
@@ -46,5 +48,14 @@ module Modootoday
 
     def type?(name) = vocab["t"].key?(name)
     def property?(name) = vocab["p"].key?(name) || EXTRA_PROPS.include?(name)
+
+    def iso8601?(value)
+      return false unless value.is_a?(String) && value.match?(ISO_8601)
+
+      Date.iso8601(value[0, 10])
+      true
+    rescue Date::Error
+      false
+    end
   end
 end

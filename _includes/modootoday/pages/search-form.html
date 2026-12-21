@@ -6,7 +6,13 @@
 {%- assign _host = "/" | absolute_url | split: "://" | last | split: "/" | first -%}
 {%- if _host == nil or _host == "" -%}{%- assign _f = false -%}{%- endif -%}
 {%- if _f != false -%}
-<search aria-labelledby="mt-search-q-label"><form class="mt-search-form" method="get" action="{{ _f.url | default: 'https://duckduckgo.com/' }}"{% if site.modootoday.webmcp == true %} toolname="site_search" tooldescription="{{ mt_t_search_label | escape }} {{ site.title | escape }}" toolautosubmit{% endif %}>
+{%- assign _action = _f.url | default: 'https://duckduckgo.com/' -%}
+{%- assign _same_origin = false -%}
+{%- assign _a1 = _action | slice: 0, 1 -%}{%- assign _a2 = _action | slice: 0, 2 -%}
+{%- assign _origin = "/" | absolute_url | split: "://" | first | append: "://" | append: _host -%}
+{%- assign _o_len = _origin.size -%}{%- assign _ap = _action | slice: 0, _o_len -%}
+{%- if _a1 == "/" and _a2 != "//" -%}{%- assign _same_origin = true -%}{%- elsif _ap == _origin -%}{%- assign _same_origin = true -%}{%- endif -%}
+<search aria-labelledby="mt-search-q-label"><form class="mt-search-form" method="get" action="{{ _action | escape }}"{% if site.modootoday.webmcp == true %} toolname="site_search" tooldescription="{{ mt_t_search_label | escape }} {{ site.title | escape }}"{% if _same_origin %} toolautosubmit{% endif %}{% endif %}>
 <label id="mt-search-q-label" for="mt-search-q">{{ mt_t_search_label }}</label>
 <input id="mt-search-q" type="search" name="{{ _f.param | default: 'q' }}" required minlength="2" autocomplete="off" aria-describedby="mt-search-hint"{% if site.modootoday.webmcp == true %} toolparamdescription="{{ mt_t_search_label | escape }}"{% endif %}>
 <input type="hidden" name="sites" value="{{ _host }}">

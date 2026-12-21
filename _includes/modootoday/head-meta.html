@@ -19,7 +19,7 @@ SEO and theme-init head tags (needs modootoday/config.html first). Liquid only, 
 <link rel="icon" href="{{ '/assets/modootoday/favicon-32.png' | relative_url }}" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="{{ '/assets/modootoday/apple-touch-icon.png' | relative_url }}">
 {%- elsif _fav %}
-<link rel="icon" href="{{ _fav | relative_url }}">
+<link rel="icon" href="{{ _fav | relative_url | escape }}">
 {%- endif -%}
 {%- include modootoday/pwa/head.html -%}
 {%- assign _mt_tt = false -%}{%- if mt_components contains "theme-toggle" and mt_theme_toggle -%}{%- assign _mt_tt = true -%}{%- endif -%}
@@ -35,7 +35,7 @@ SEO and theme-init head tags (needs modootoday/config.html first). Liquid only, 
 {%- unless site.modootoday.seo == false -%}
 {%- assign _mt_url = page.url | absolute_url -%}
 {%- if site.url and site.url != "" and layout.mt_status_page != true %}
-<link rel="canonical" href="{{ _mt_url }}">
+<link rel="canonical" href="{{ _mt_url | escape }}">
 {%- endif -%}
 {%- endunless -%}
 {%- assign _mt_hreflang = site.modootoday.hreflang -%}{%- if _mt_hreflang == nil -%}{%- if site.modootoday.seo == false -%}{%- assign _mt_hreflang = false -%}{%- else -%}{%- assign _mt_hreflang = true -%}{%- endif -%}{%- endif -%}{%- if layout.mt_status_page -%}{%- assign _mt_hreflang = false -%}{%- endif -%}
@@ -61,12 +61,12 @@ SEO and theme-init head tags (needs modootoday/config.html first). Liquid only, 
 <meta property="og:site_name" content="{{ mt_site_title | default: site.title | escape }}">
 {%- endif -%}
 {%- if site.url and site.url != "" and layout.mt_status_page != true %}
-<meta property="og:url" content="{{ _mt_url }}">
+<meta property="og:url" content="{{ _mt_url | escape }}">
 {%- endif -%}
 {%- assign _mt_ogl = page.lang | default: site.lang | default: "en" -%}{%- if _mt_ogl == "all" -%}{%- assign _mt_ogl = site.lang | default: "en" -%}{%- endif -%}{%- include modootoday/seo/og-locale.html lang=_mt_ogl -%}
 {%- include modootoday/meta/og-image.html -%}
 {%- if mt_og_img != "" %}
-<meta property="og:image" content="{{ mt_og_img | absolute_url }}">
+<meta property="og:image" content="{{ mt_og_img | absolute_url | escape }}">
 {%- if mt_og_w != "" and mt_og_h != "" %}
 <meta property="og:image:width" content="{{ mt_og_w }}">
 <meta property="og:image:height" content="{{ mt_og_h }}">

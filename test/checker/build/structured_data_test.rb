@@ -129,4 +129,21 @@ class StructuredDataTest < Minitest::Test
     assert_includes term_set_errs({ "@id" => "https://e.org/d/gone/#main" }, "DefinedTermSet").first, "is not a page of this site"
     assert_includes term_set_errs({ "@id" => "https://e.org/d/g/#main" }, "WebPage").first, "has no DefinedTermSet node"
   end
+
+  def test_calendar_iso8601_and_quantity_and_jsonl_type
+    refute Modootoday::Schema.iso8601?("2026-02-30")
+    assert Modootoday::Schema.iso8601?("2026-02-28T12:00:00Z")
+    bad_date = run_on(ld(g({ "@type" => "BlogPosting", "headline" => "h", "datePublished" => "2026-02-30" })))
+    assert(bad_date.errs.any? { |e| e.include?("ISO 8601") })
+
+    q_err = run_on(ld(g({ "@type" => "Quantity", "name" => "bad qty" })))
+    assert(q_err.errs.any? { |e| e.include?("Quantity") && e.include?("deprecated Thing") })
+
+    ctx = Ctx.new([], [], [])
+    Modootoday::Check::SchemaFeeds.check_entry(ctx, "f.jsonl", 1, {
+      "@context" => "https://schema.org", "@type" => "NoSuchType",
+      "@id" => "https://e.org/#1", "url" => "https://e.org/"
+    })
+    assert(ctx.errs.any? { |e| e.include?("@type NoSuchType is not in the schema.org vocabulary") })
+  end
 end

@@ -1,9 +1,9 @@
 ---
 id: adr:modootoday/20261221163515
 title: Syndication, Schema.org v30, AI discovery, and RFC 8615 conformance
-status: draft
+status: active
 created: 2026-12-21T16:35:15Z
-updated: 2026-12-21T16:35:15Z
+updated: 2026-12-21T17:05:37Z
 rel:
   governs: [_layouts, _includes/modootoday, assets/js/modootoday/chrome, lib/modootoday/check]
   depends_on: [sot:modootoday/technical-standards, adr:modootoday/20261219135600, adr:modootoday/20261219144501]
