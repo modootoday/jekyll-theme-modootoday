@@ -96,6 +96,7 @@ class SearchControlsTest < Minitest::Test
 
       Sitemap: https://example.org/sitemap.xml
       Sitemap: https://example.org/blog/sitemap.xml
+      Schemamap: https://example.org/schemamap.xml
 
       # Contact: see /about/
     TXT
@@ -106,7 +107,7 @@ class SearchControlsTest < Minitest::Test
     end
     refute_match(/Sitemap|Googlebot|User-agent: Applebot\n/, all)
     # The docs starter lists jekyll-sitemap, so the default sitemaps: names its /sitemap.xml.
-    assert_equal "# AI crawler policy: allow-all\n\nUser-agent: *\nAllow: /\n\nSitemap: https://example.org/sitemap.xml\n", txt("t/open.txt")
+    assert_equal "# AI crawler policy: allow-all\n\nUser-agent: *\nAllow: /\n\nSitemap: https://example.org/sitemap.xml\nSchemamap: https://example.org/schemamap.xml\n", txt("t/open.txt")
   end
 
   RCtx = Struct.new(:src, :site_cfg, :errs, :warns, :mds, :site) { def mtc = site_cfg["modootoday"] || {} }

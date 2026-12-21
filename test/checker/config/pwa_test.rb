@@ -14,12 +14,12 @@ class CheckPwaConfigTest < CheckerCase
   end
 
   def test_shapes
-    config "enabled: maybe\ndisplay: fullscreen\nname: ''\nscope: /\nstart_url: /?utm_source=app\nbackground_color: white\n"
+    config "enabled: maybe\ndisplay: popup\nname: ''\nscope: /\nstart_url: /?utm_source=app\nbackground_color: white\n"
     o, code = check
     assert_equal 1, code
     assert_includes o, "modootoday.pwa: unknown key 'scope'"
     assert_includes o, "modootoday.pwa.enabled must be true, false or kill (got \"maybe\")"
-    assert_includes o, "modootoday.pwa.display must be standalone, minimal-ui, browser (got \"fullscreen\")"
+    assert_includes o, "modootoday.pwa.display must be fullscreen, standalone, minimal-ui, browser (got \"popup\")"
     assert_includes o, "modootoday.pwa.name must be text"
     assert_includes o, "modootoday.pwa.start_url must be a site path without a query or fragment"
     assert_includes o, "modootoday.pwa.background_color must be a hex color"
