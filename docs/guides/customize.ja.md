@@ -2,7 +2,7 @@
 lang: ja
 permalink: /ja/guides/customize/
 translation_of: true
-source_rev: sha256:5a5764a7b0da
+source_rev: sha256:75bfaf06d34d
 nav_order: 50
 title: カスタマイズ
 description: 5つのプリセットから1つを選び、トークンとトークンブリッジで色、角丸、フォントを変え、独自のスタイルシートを足したり Sass パーシャルを上書きしたりして、テーマをサイトに合わせる方法を説明します。
@@ -17,7 +17,7 @@ sections:
   - visuals
   - sass
   - shadow
-last_modified_at: 2026-12-19T14:46:42+00:00
+last_modified_at: 2026-12-21T15:19:52+00:00
 ---
 # カスタマイズ
 
@@ -202,6 +202,49 @@ Jekyll はテーマより先にサイトの `_sass/` を読みます。`assets/c
 
 > [!CAUTION]
 > 上書きしたファイルにはテーマの更新が反映されません。トークンと `head-custom.html` を優先してください。
+
+### 旧 Sass パーシャルのパス（次のメジャー向け移行対応表）
+
+`_sass/modootoday/components/` 以下の既存の `1.x` パーシャルパスは、後方互換性のためそのまま維持されます。`1.17` から、サイトの `_sass/` が旧パスを上書きしていると、`modootoday-check` が次のメジャーバージョンの名前空間パスを警告で知らせます。新しく追加したパーシャルは最初から `components/<ns>/_<id>.scss` に配置されています。
+
+| 旧パス（`_sass/modootoday/components/...`） | 移行先（`_sass/modootoday/components/...`） |
+| --- | --- |
+| `core/chrome/_banner.scss` | `chrome/_banner.scss` |
+| `core/chrome/_breadcrumb.scss` | `chrome/_breadcrumb.scss` |
+| `core/chrome/_header.scss` | `chrome/_header.scss` |
+| `core/chrome/_nav.scss` | `chrome/_nav.scss` |
+| `core/chrome/_pagination.scss` | `chrome/_pagination.scss` |
+| `core/chrome/_theme-toggle.scss` | `chrome/_theme-toggle.scss` |
+| `core/inline/_badge.scss` | `content/_badge.scss` |
+| `core/inline/_callout.scss` | `content/_callout.scss` |
+| `core/inline/_code-copy.scss` | `content/_code-copy.scss` |
+| `core/inline/_code.scss` | `content/_code.scss` |
+| `core/inline/_cta.scss` | `marketing/_cta.scss` |
+| `core/inline/_embed.scss` | `media/_embed.scss` |
+| `core/inline/_figure.scss` | `media/_figure.scss` |
+| `core/inline/_footnotes.scss` | `content/_footnotes.scss` |
+| `core/inline/_hero.scss` | `marketing/_hero.scss` |
+| `core/inline/_kbd.scss` | `content/_kbd.scss` |
+| `core/inline/_progress.scss` | `content/_progress.scss` |
+| `core/inline/_reveal.scss` | `content/_reveal.scss` |
+| `section/showcase/_card.scss` | `showcase/_card.scss` |
+| `section/showcase/_contributors.scss` | `showcase/_contributors.scss` |
+| `section/showcase/_cta.scss` | `showcase/_cta.scss` |
+| `section/showcase/_gallery.scss` | `showcase/_gallery.scss` |
+| `section/showcase/_install.scss` | `showcase/_install.scss` |
+| `section/showcase/_linkcards.scss` | `showcase/_linkcards.scss` |
+| `section/showcase/_pricing.scss` | `showcase/_pricing.scss` |
+| `section/showcase/_quote.scss` | `showcase/_quote.scss` |
+| `section/showcase/_subscribe.scss` | `showcase/_subscribe.scss` |
+| `section/structure/_accordion.scss` | `structure/_accordion.scss` |
+| `section/structure/_details.scss` | `structure/_details.scss` |
+| `section/structure/_faq.scss` | `structure/_faq.scss` |
+| `section/structure/_filetree.scss` | `structure/_filetree.scss` |
+| `section/structure/_params.scss` | `structure/_params.scss` |
+| `section/structure/_split.scss` | `structure/_split.scss` |
+| `section/structure/_steps.scss` | `structure/_steps.scss` |
+| `section/structure/_tabs.scss` | `structure/_tabs.scss` |
+| `section/structure/_timeline.scss` | `structure/_timeline.scss` |
 
 class のないリストには、項目の間に小さな間隔が入ります。レイアウトや include で class のない Markdown リストを grid や flex の行にする場合は（例: `.c-body > ul`）、`<div class="c-body mt-flat-list">` のように祖先要素に `mt-flat-list` を付けます。こうすると最初の項目が他の項目とそろいます。独自の class があるリストには間隔が入りません。
 

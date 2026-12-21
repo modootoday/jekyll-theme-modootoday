@@ -9,6 +9,7 @@ The content rules have their own version header (`md-components v1`) in [RULES.m
 ### Added
 
 - Add --strict-schema and modootoday.schema.strict
+- Warn on legacy Sass partial shadows and document migration map
 
 ## [1.16.0] - 2026-12-21
 

@@ -13,7 +13,7 @@ sections:
   - visuals
   - sass
   - shadow
-last_modified_at: 2026-12-19T14:46:42+00:00
+last_modified_at: 2026-12-21T15:19:45+00:00
 ---
 # Customize
 
@@ -198,6 +198,49 @@ Add tags to the page head with `_includes/head-custom.html`:
 
 > [!CAUTION]
 > Shadowed files do not receive theme updates. Prefer tokens and `head-custom.html`.
+
+### Legacy Sass partial paths (next-major migration map)
+
+Existing `1.x` partial paths under `_sass/modootoday/components/` stay intact for backwards compatibility. Starting in `1.17`, `modootoday-check` warns when a site's `_sass/` shadows a legacy path and prints its target namespace path for the next major version. New partials already live directly under `components/<ns>/_<id>.scss`.
+
+| Legacy path (`_sass/modootoday/components/...`) | Target path (`_sass/modootoday/components/...`) |
+| --- | --- |
+| `core/chrome/_banner.scss` | `chrome/_banner.scss` |
+| `core/chrome/_breadcrumb.scss` | `chrome/_breadcrumb.scss` |
+| `core/chrome/_header.scss` | `chrome/_header.scss` |
+| `core/chrome/_nav.scss` | `chrome/_nav.scss` |
+| `core/chrome/_pagination.scss` | `chrome/_pagination.scss` |
+| `core/chrome/_theme-toggle.scss` | `chrome/_theme-toggle.scss` |
+| `core/inline/_badge.scss` | `content/_badge.scss` |
+| `core/inline/_callout.scss` | `content/_callout.scss` |
+| `core/inline/_code-copy.scss` | `content/_code-copy.scss` |
+| `core/inline/_code.scss` | `content/_code.scss` |
+| `core/inline/_cta.scss` | `marketing/_cta.scss` |
+| `core/inline/_embed.scss` | `media/_embed.scss` |
+| `core/inline/_figure.scss` | `media/_figure.scss` |
+| `core/inline/_footnotes.scss` | `content/_footnotes.scss` |
+| `core/inline/_hero.scss` | `marketing/_hero.scss` |
+| `core/inline/_kbd.scss` | `content/_kbd.scss` |
+| `core/inline/_progress.scss` | `content/_progress.scss` |
+| `core/inline/_reveal.scss` | `content/_reveal.scss` |
+| `section/showcase/_card.scss` | `showcase/_card.scss` |
+| `section/showcase/_contributors.scss` | `showcase/_contributors.scss` |
+| `section/showcase/_cta.scss` | `showcase/_cta.scss` |
+| `section/showcase/_gallery.scss` | `showcase/_gallery.scss` |
+| `section/showcase/_install.scss` | `showcase/_install.scss` |
+| `section/showcase/_linkcards.scss` | `showcase/_linkcards.scss` |
+| `section/showcase/_pricing.scss` | `showcase/_pricing.scss` |
+| `section/showcase/_quote.scss` | `showcase/_quote.scss` |
+| `section/showcase/_subscribe.scss` | `showcase/_subscribe.scss` |
+| `section/structure/_accordion.scss` | `structure/_accordion.scss` |
+| `section/structure/_details.scss` | `structure/_details.scss` |
+| `section/structure/_faq.scss` | `structure/_faq.scss` |
+| `section/structure/_filetree.scss` | `structure/_filetree.scss` |
+| `section/structure/_params.scss` | `structure/_params.scss` |
+| `section/structure/_split.scss` | `structure/_split.scss` |
+| `section/structure/_steps.scss` | `structure/_steps.scss` |
+| `section/structure/_tabs.scss` | `structure/_tabs.scss` |
+| `section/structure/_timeline.scss` | `structure/_timeline.scss` |
 
 Lists without a class get a small gap between items. If your layout or include turns an unclassed Markdown list into a grid or flex row (for example `.c-body > ul`), add `mt-flat-list` to an ancestor, such as `<div class="c-body mt-flat-list">`, so the first item lines up with the rest. A list that has a class of its own gets no gap.
 
