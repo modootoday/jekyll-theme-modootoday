@@ -1,6 +1,6 @@
 // Offline reading (modootoday.pwa): lists kept pages on layout pages/offline and toggles saving the current page
 // from the page-actions menu (data-mt-offline-act). Titles and labels are inserted as text, never as markup.
-const SKIP = /(\.md|\/llms[^/]*\.txt|\/feed[^/]*\.xml|\/sitemap\.xml|\.webmanifest|\/sw\.js)$/;
+const SKIP = /(\.md|\.jsonl|\/llms[^/]*\.txt|\/[^/]*\.xml|\/\.well-known\/.*|\/robots\.txt|\.webmanifest|\/sw\.js)$/;
 const MEDIA = /\.(png|jpe?g|gif|webp|avif|svg|ico|woff2?|ttf|otf)$/;
 const STATIC = new Set(["link", "script", "css", "img", "font"]);
 const ok = (r) => r && r.ok && !r.redirected;

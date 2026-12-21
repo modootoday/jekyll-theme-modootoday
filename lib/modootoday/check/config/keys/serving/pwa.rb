@@ -9,7 +9,7 @@ module Modootoday
       module Pwa
         KEYS = %w[enabled name short_name description display start_url icons background_color precache shortcuts screenshots].freeze
         ENABLED = [true, false, "kill"].freeze
-        DISPLAY = %w[standalone minimal-ui browser].freeze
+        DISPLAY = %w[fullscreen standalone minimal-ui browser].freeze
         PURPOSE = %w[any maskable monochrome].freeze
         ICON_KEYS = %w[src sizes purpose].freeze
         SHORTCUT_KEYS = %w[name short_name description url].freeze

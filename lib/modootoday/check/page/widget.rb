@@ -7,6 +7,9 @@ module Modootoday
     # element's fallback, so a section needs a lead paragraph.
     module Widget
       SPAN = /\A`widget:([^`]*)`\z/
+      # HTML5 autonomous custom element name syntax and reserved names.
+      CUSTOM_ELEMENT = /\A[a-z][a-z0-9._-]*-[a-z0-9._-]*\z/
+      RESERVED_ELEMENTS = %w[annotation-xml color-profile font-face font-face-src font-face-uri font-face-format font-face-name missing-glyph].freeze
 
       module_function
 
@@ -23,9 +26,18 @@ module Modootoday
         secs.each_with_index { |s, i| section(ctx, "#{r}: sections[#{i}] widget", s, mds[i], els) if s.is_a?(Hash) && s["c"] == "widget" }
       end
 
+      def valid_element?(name)
+        name.is_a?(String) && name.match?(CUSTOM_ELEMENT) && !RESERVED_ELEMENTS.include?(name)
+      end
+
       def elements(ctx)
         scripts = ctx.mtc.is_a?(Hash) && ctx.mtc["scripts"].is_a?(Hash) ? ctx.mtc["scripts"] : {}
-        scripts.values.filter_map { |e| e["element"] if e.is_a?(Hash) && e["element"].is_a?(String) }
+        scripts.values.filter_map do |e|
+          next unless e.is_a?(Hash) && e["element"].is_a?(String)
+          el = e["element"]
+          ctx.errs << "_config.yml: modootoday.scripts: invalid custom element name #{el.inspect}" unless valid_element?(el)
+          el if valid_element?(el)
+        end
       end
 
       def inline(ctx, r, lines, els)

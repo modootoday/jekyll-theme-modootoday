@@ -31,7 +31,7 @@ export const CSP_PAGES = ["components/", "", "guides/configuration/", "guides/st
 export const CONTRAST_PAGES = ["", "recipes/brand-tokens/", "recipes/figures/charts/"];
 // Where test/system/site/build-pwa.sh writes the PWA fixture builds that audit/features/pwa.mjs serves.
 export const PWA_SITES = "pkg/pwa";
-export const CSP = "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; worker-src 'self'; manifest-src 'self'";
+export const CSP = "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; worker-src 'self'; manifest-src 'self'; base-uri 'none'; object-src 'none'; form-action 'self'; connect-src 'self'";
 // The checks that moved with their rows into the starter demo builds (adr:modootoday/20261104171141). Every page named
 // here is one of that starter's qa: pages in example/starters.yml (test/project/docs_moves_test.rb), which the starter
 // audit (test/system/starters.mjs) opens: csp under the strict header, page types for the budgets, header and anchor offsets,

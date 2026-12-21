@@ -16,7 +16,7 @@ const PAIRS = [
   ...["note", "tip", "important", "warning", "caution"].map((t) => [t, "bg-subtle", 3]),
   ...CODE.map((t) => ["code-" + t, "code-background", 4.5]),
 ];
-const lum = (c) => { const [r, g, b] = c.map((v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; }); return 0.2126 * r + 0.7152 * g + 0.0722 * b; };
+const lum = (c) => { const [r, g, b] = c.map((v) => { v /= 255; return v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; }); return 0.2126 * r + 0.7152 * g + 0.0722 * b; };
 const ratio = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((p, q) => q - p); return (x + 0.05) / (y + 0.05); };
 
 // page: already on a page of the site (CONTRAST_PAGES) in the given scheme; scheme labels the rows. Appends to rows and fails.
@@ -35,7 +35,10 @@ export async function checkContrast(page, scheme, rows, fails) {
     const c = getComputedStyle(d).color.match(/[\d.]+/g).slice(0, 3).map(Number); d.remove(); return [`chart-${i}`, { c, used: `--mt-chart-${i}` }];
   })))));
   for (const [f, b, min] of [...PAIRS, ...[1, 2, 3, 4, 5, 6, 7, 8].map((i) => [`chart-${i}`, "bg", 3])]) {
-    if (!rgb[f] || !rgb[b]) continue;
+    if (!rgb[f] || !rgb[b]) {
+      if (!f.startsWith("chart-") && !f.startsWith("code-")) fails.push(`contrast ${scheme}: missing token ${!rgb[f] ? f : b}`);
+      continue;
+    }
     const r = +ratio(rgb[f].c, rgb[b].c).toFixed(2);
     rows.push({ scheme, fg: rgb[f].used, bg: rgb[b].used, ratio: r, min });
     if (r < min) fails.push(`contrast ${scheme} ${rgb[f].used} on ${rgb[b].used} = ${r} < ${min}`);

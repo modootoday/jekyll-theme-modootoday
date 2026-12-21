@@ -45,4 +45,11 @@ class CheckWidgetTest < CheckerCase
     assert_includes o, "modootoday.scripts: element x-dup is named by more than one entry"
     assert_includes o, "modootoday.scripts[d].element must be a custom element name with a hyphen"
   end
+
+  def test_invalid_html5_custom_element_names
+    %w[x-counter my-widget_1].each { |n| assert Modootoday::Check::Widget.valid_element?(n), n }
+    %w[annotation-xml color-profile font-face font-face-src font-face-uri font-face-format font-face-name missing-glyph Upper-case nohyphen 1-bad].each do |n|
+      refute Modootoday::Check::Widget.valid_element?(n), n
+    end
+  end
 end

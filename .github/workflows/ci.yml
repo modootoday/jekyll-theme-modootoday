@@ -130,7 +130,7 @@ jobs:
       - uses: ruby/setup-ruby@v1
         with:
           ruby-version: "3.3.4"
-      - run: ruby script/tokens-json tokens.json && ruby -rjson -e 'JSON.parse(File.read("tokens.json"))'
+      - run: ruby script/tokens-json tokens.json && ruby script/tokens-json --format=2025.10 tokens.2025-10.json && ruby -rjson -e '%w[tokens.json tokens.2025-10.json].each { |f| d = JSON.parse(File.read(f)); %w[primitive base light dark].each { |g| raise "#{f}: #{g}" unless d[g].is_a?(Hash) && !d[g].empty? } }; raise "missing $schema" unless JSON.parse(File.read("tokens.2025-10.json"))["$schema"]'
       - uses: actions/upload-artifact@v7
         with:
           name: tokens-json
