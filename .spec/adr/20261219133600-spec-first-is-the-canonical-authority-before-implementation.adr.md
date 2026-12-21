@@ -3,7 +3,7 @@ id: adr:modootoday/20261219133600
 title: Spec-First is the canonical authority before implementation
 status: active
 created: 2026-12-19T13:36:00Z
-updated: 2026-12-19T13:36:00Z
+updated: 2026-12-21T16:35:13Z
 rel:
   governs: [.spec, AGENTS.md, CONTRIBUTING.md, test/project/spec_ids_test.rb]
   depends_on: [sot:modootoday/md-components]
@@ -13,7 +13,7 @@ rel:
 
 ## Context
 
-This repository maintains a public gem API, strict CSP rules, 25 language catalogs, 52 layouts, 93 checker rules, and 13 starter repositories. When implementation moves ahead of `.spec/`, decisions drift into commit messages or chat logs, public-surface rules erode, and automated checks lose their contract.
+This repository maintains a public gem API, strict CSP rules, 23 language catalogs (plus `languages.yml` and `glossary.yml`), 55 layouts, 93 checker rules, and 13 starter repositories. When implementation moves ahead of `.spec/`, decisions drift into commit messages or chat logs, public-surface rules erode, and automated checks lose their contract.
 
 ## Decision
 

@@ -1,9 +1,9 @@
 ---
 id: adr:modootoday/20261029222729
 title: Measure-first optimization pass before 1.0
-status: draft
+status: active
 created: 2026-10-29T22:27:29Z
-updated: 2026-10-29T22:27:29Z
+updated: 2026-12-21T16:36:22Z
 ---
 
 # Measure-first optimization pass before 1.0

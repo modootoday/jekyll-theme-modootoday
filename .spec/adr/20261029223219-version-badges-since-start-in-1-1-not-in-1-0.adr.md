@@ -1,9 +1,9 @@
 ---
 id: adr:modootoday/20261029223219
 title: "Version badges (since:) start in 1.1, not in 1.0"
-status: draft
+status: active
 created: 2026-10-29T22:32:19Z
-updated: 2026-10-29T22:32:19Z
+updated: 2026-12-21T16:36:22Z
 ---
 
 # Version badges (since:) start in 1.1, not in 1.0
