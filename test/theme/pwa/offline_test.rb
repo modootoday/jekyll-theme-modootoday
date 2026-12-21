@@ -14,9 +14,9 @@ class PwaOfflineTest < Minitest::Test
   NAMES = {
     "api.md" => "---\ntitle: API\npage_actions: false\n---\n# API\n\nThe list is `section[data-mt-offline]`, or `<section data-mt-offline>`.\n",
     "save.md" => "---\ntitle: Save\n---\n# Save\n\nA page with a twin.\n",
-    "save.md.txt" => "---\nlayout: twin\npermalink: /save/index.md\nsource: save.md\n---\n",
+    "save.md.txt" => "---\nlayout: twin\ntwin_of: save.md\npermalink: /save/index.md\n---\n",
     "ko/save.md" => "---\ntitle: 저장\nlang: ko\n---\n# 저장\n\n트윈 있는 페이지.\n",
-    "ko/save.md.txt" => "---\nlayout: twin\npermalink: /ko/save/index.md\nsource: ko/save.md\n---\n",
+    "ko/save.md.txt" => "---\nlayout: twin\ntwin_of: save.md\npermalink: /ko/save/index.md\n---\n",
     "plain.md" => "---\ntitle: Plain\ntwin: false\n---\n# Plain\n\nNo twin here.\n",
   }.freeze
 
