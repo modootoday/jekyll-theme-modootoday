@@ -19,6 +19,7 @@
 {%- if mt_components contains "embed" and _mta_hit contains "|embed|" -%}{%- assign _mta_on = _mta_on | append: "embed|" -%}{%- endif -%}
 {%- if mt_components contains "toc" and _mta_hit contains "|toc-spy|" -%}{%- assign _mta_on = _mta_on | append: "toc-spy|" -%}{%- endif -%}
 {%- if mt_blog_css and site.modootoday.blog.share != false -%}{%- assign _mta_on = _mta_on | append: "share|" -%}{%- endif -%}
+{%- if _mta_hit contains "|comments|" -%}{%- assign _mta_on = _mta_on | append: "comments|" -%}{%- endif -%}
 {%- if mt_components contains "search" and mt_search_index -%}{%- assign _mta_on = _mta_on | append: "search-keys|" -%}{%- endif -%}
 {%- if mt_components contains "filter" and _mta_hit contains "|filter|" -%}{%- assign _mta_on = _mta_on | append: "filter|" -%}{%- endif -%}
 {%- if site.modootoday.pwa.enabled == true -%}{%- assign _mta_on = _mta_on | append: "pwa|" -%}{%- if _mta_hit contains "|offline|" -%}{%- assign _mta_on = _mta_on | append: "offline|" -%}{%- endif -%}{%- if mt_components contains "install" and _mta_hit contains "|install|" -%}{%- assign _mta_on = _mta_on | append: "install|" -%}{%- endif -%}{%- endif -%}

@@ -203,3 +203,4 @@ translation:
   original: "원문"
   outdated: "이 번역은 오래됐을 수 있어요. 최신 내용은 [original]에서 확인해 주세요."
 repo: {stars: "스타", forks: "포크", license: "라이선스", release: "릴리스", contributors: "기여자"}
+comments: {label: "댓글", load: "댓글 불러오기", notice: "giscus.app에서 댓글을 불러와요. 버튼을 누르기 전에는 외부 요청을 보내지 않아요."}

@@ -203,3 +203,4 @@ translation:
   original: "oryginału"
   outdated: "To tłumaczenie może być nieaktualne; najnowszą wersję znajdziesz w treści [original]."
 repo: {stars: "Gwiazdki", forks: "Forki", license: "Licencja", release: "Wydanie", contributors: "Współautorzy"}
+comments: {label: "Komentarze", load: "Załaduj komentarze", notice: "Komentarze są ładowane z giscus.app. Do czasu kliknięcia nie są wysyłane żadne zewnętrzne żądania."}

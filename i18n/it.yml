@@ -203,3 +203,4 @@ translation:
   original: "originale"
   outdated: "Questa traduzione potrebbe non essere aggiornata; consulta l’[original] per la versione più recente."
 repo: {stars: "Stelle", forks: "Fork", license: "Licenza", release: "Rilascio", contributors: "Collaboratori"}
+comments: {label: "Commenti", load: "Carica commenti", notice: "I commenti vengono caricati da giscus.app. Nessuna richiesta esterna viene inviata prima del clic."}

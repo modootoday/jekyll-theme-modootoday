@@ -203,3 +203,4 @@ translation:
   original: "الصفحة الأصلية"
   outdated: "قد تكون هذه الترجمة قديمة؛ راجع [original] للاطلاع على أحدث نسخة."
 repo: {stars: "النجوم", forks: "التفريعات", license: "الترخيص", release: "الإصدار", contributors: "المساهمون"}
+comments: {label: "التعليقات", load: "تحميل التعليقات", notice: "تُحمّل التعليقات من giscus.app. لا تُرسل أي طلبات خارجية قبل النقر."}

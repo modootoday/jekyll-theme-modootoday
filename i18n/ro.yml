@@ -203,3 +203,4 @@ translation:
   original: "originalului"
   outdated: "Această traducere poate fi depășită; consultați ultima versiune a [original]."
 repo: {stars: "Stele", forks: "Forkuri", license: "Licență", release: "Lansare", contributors: "Contribuitori"}
+comments: {label: "Comentarii", load: "Încarcă comentariile", notice: "Comentariile sunt încărcate din giscus.app. Nu se trimit cereri externe înainte de a face clic."}

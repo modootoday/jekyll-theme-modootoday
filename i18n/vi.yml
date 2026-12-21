@@ -203,3 +203,4 @@ translation:
   original: "bản gốc"
   outdated: "Bản dịch này có thể đã cũ; xem [original] để đọc phiên bản mới nhất."
 repo: {stars: "Sao", forks: "Fork", license: "Giấy phép", release: "Bản phát hành", contributors: "Người đóng góp"}
+comments: {label: "Bình luận", load: "Tải bình luận", notice: "Bình luận được tải từ giscus.app. Không có yêu cầu bên ngoài nào được gửi cho đến khi bạn nhấp."}

@@ -33,6 +33,7 @@ layout: default
 </article>
 {%- comment -%}Meta and pager close the text column, so a short page never waits for the sidebar's height (default.html skips them).{%- endcomment -%}
 {%- unless layout.mt_chrome == false or page.chrome == false %}
+{%- include modootoday/blog/comments.html %}
 {%- include modootoday/page-meta.html %}
 {%- include modootoday/doc/pagination.html %}
 {%- endunless %}

@@ -203,3 +203,4 @@ translation:
   original: "原文"
   outdated: "此翻译可能已过期，请查看[original]获取最新内容。"
 repo: {stars: "星标", forks: "复刻", license: "许可证", release: "版本", contributors: "贡献者"}
+comments: {label: "评论", load: "加载评论", notice: "评论从 giscus.app 加载。点击前不会发送任何外部请求。"}

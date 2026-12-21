@@ -203,3 +203,4 @@ translation:
   original: "original"
   outdated: "Esta tradução pode estar desatualizada; consulte o [original] para a versão mais recente."
 repo: {stars: "Estrelas", forks: "Forks", license: "Licença", release: "Lançamento", contributors: "Colaboradores"}
+comments: {label: "Comentários", load: "Carregar comentários", notice: "Os comentários são carregados do giscus.app. Nenhuma solicitação externa é feita antes de você clicar."}

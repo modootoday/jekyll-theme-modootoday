@@ -1,0 +1,116 @@
+# frozen_string_literal: true
+
+require "minitest/autorun"
+require "fileutils"
+require "ostruct"
+require "tmpdir"
+require "zlib"
+require_relative "../../support/layout_site"
+require_relative "../../../lib/modootoday/check"
+
+class CommentsTest < Minitest::Test
+  include LayoutSite
+
+  COMMENTS_CFG = <<~YAML
+    modootoday:
+      comments:
+        provider: giscus
+        repo: octo/site
+        repo_id: R_123
+        category: General
+        category_id: C_456
+        discussion_url: https://github.com/octo/site/discussions
+  YAML
+
+  def with_site(pages, config: COMMENTS_CFG, files: {})
+    Dir.mktmpdir("mt-comments-") do |dir|
+      build_site(dir, pages, config: config, files: files)
+      yield File.join(dir, "s")
+    end
+  end
+
+  def test_renders_static_facade_on_post_and_opt_in_doc_with_zero_third_party_tags
+    pages = {
+      "_posts/2026-12-01-hello.md" => ["layout: post\ntitle: Hello\npermalink: /posts/hello/\n", "# Hello\n\nPost body.\n"],
+      "_posts/2026-12-02-quiet.md" => ["layout: post\ntitle: Quiet\ncomments: false\npermalink: /posts/quiet/\n", "# Quiet\n\nNo comments.\n"],
+      "plain.md" => ["layout: doc\ntitle: Plain\n", "# Plain\n\nDoc body.\n"],
+      "optin.md" => ["layout: doc\ntitle: OptIn\ncomments: true\n", "# OptIn\n\nDoc with comments.\n"],
+    }
+    with_site(pages) do |dest|
+      post = File.read(File.join(dest, "posts/hello/index.html"))
+      assert_includes post, 'class="mt-comments" data-nosnippet'
+      assert_includes post, "data-mt-comments-load"
+      assert_includes post, 'data-repo="octo/site"'
+      assert_includes post, 'href="https://github.com/octo/site/discussions"'
+      assert_includes post, "giscus.app"
+      assert_includes post, "content/comments.css"
+      assert_includes post, "blog/comments.js"
+      refute_match(%r{<script\b[^>]*giscus\.app}i, post)
+      refute_match(/<iframe\b/i, post)
+
+      quiet = File.read(File.join(dest, "posts/quiet/index.html"))
+      refute_includes quiet, "mt-comments"
+
+      plain = File.read(File.join(dest, "plain/index.html"))
+      refute_includes plain, "mt-comments"
+
+      optin = File.read(File.join(dest, "optin/index.html"))
+      assert_includes optin, "data-mt-comments-load"
+
+      css_gz = Zlib.gzip(File.binread(File.join(dest, "assets/css/modootoday/content/comments.css"))).bytesize
+      js_gz = Zlib.gzip(File.binread(File.join(dest, "assets/js/modootoday/blog/comments.js"))).bytesize
+      assert_operator css_gz, :<=, 512, "comments.css #{css_gz} B gzip exceeds cap 512"
+      assert_operator js_gz, :<=, 1152, "comments.js #{js_gz} B gzip exceeds cap 1152"
+    end
+  end
+
+  def test_omits_unsafe_discussion_url
+    cfg = COMMENTS_CFG.sub("https://github.com/octo/site/discussions", "javascript:alert(1)")
+    pages = { "optin.md" => ["layout: doc\ntitle: OptIn\ncomments: true\n", "# OptIn\n\nBody.\n"] }
+    with_site(pages, config: cfg) do |dest|
+      html = File.read(File.join(dest, "optin/index.html"))
+      assert_includes html, "data-mt-comments-load"
+      refute_includes html, "javascript:"
+    end
+  end
+
+  def test_config_schema_validates_comments
+    key = Modootoday::Check::Config::Schema.keys.fetch("comments")
+    good = { "provider" => "giscus", "repo" => "octo/site", "repo_id" => "R_1", "category" => "Gen", "category_id" => "C_1",
+             "mapping" => "pathname", "strict" => false, "reactions_enabled" => "1", "input_position" => "top",
+             "discussion_url" => "https://github.com/octo/site/discussions" }
+    ctx = OpenStruct.new(errs: [], warns: [])
+    Modootoday::Check::Config::Validate.value(ctx, "modootoday.comments", key, good)
+    assert_empty ctx.errs
+
+    bad = { "provider" => "disqus", "repo" => "invalid", "repo_id" => "", "category" => " ", "mapping" => "bad",
+            "strict" => "yes", "input_position" => "side", "discussion_url" => "javascript:alert(1)" }
+    ctx2 = OpenStruct.new(errs: [], warns: [])
+    Modootoday::Check::Config::Validate.value(ctx2, "modootoday.comments", key, bad)
+    assert_includes ctx2.errs.join("\n"), "comments.provider"
+    assert_includes ctx2.errs.join("\n"), "comments.repo"
+    assert_includes ctx2.errs.join("\n"), "comments.repo_id"
+    assert_includes ctx2.errs.join("\n"), "comments.category"
+    assert_includes ctx2.errs.join("\n"), "comments.category_id"
+    assert_includes ctx2.errs.join("\n"), "comments.mapping"
+    assert_includes ctx2.errs.join("\n"), "comments.strict"
+    assert_includes ctx2.errs.join("\n"), "comments.input_position"
+    assert_includes ctx2.errs.join("\n"), "comments.discussion_url"
+  end
+
+  def test_checker_rejects_auto_loading_comment_scripts_and_iframes
+    html = <<~HTML
+      <script src="https://giscus.app/client.js" async></script>
+      <script src="https://utteranc.es/client.js"></script>
+      <script src="https://demo.disqus.com/embed.js"></script>
+      <iframe src="https://giscus.app/en/widget"></iframe>
+      <iframe src="https://utteranc.es/iframe"></iframe>
+      <iframe src="https://disqus.com/embed/comments/"></iframe>
+    HTML
+    ctx = OpenStruct.new(errs: [])
+    Modootoday::Check::Renderers.page(ctx, "post.html", html, {})
+    assert_equal 6, ctx.errs.size, ctx.errs.inspect
+    ctx.errs.each { |e| assert_includes e, "auto-loading comment" }
+    refute ctx.errs.any? { |e| e.include?("declared renderer URL") }
+  end
+end
