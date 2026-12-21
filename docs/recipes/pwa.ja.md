@@ -2,13 +2,13 @@
 lang: ja
 permalink: /ja/recipes/pwa/
 translation_of: true
-source_rev: sha256:40af19fd0ee1
+source_rev: sha256:cc190bcf661a
 nav_order: 29
 title: インストールできるサイト
 description: すでにある設定から作るウェブアプリマニフェストと、選んでオンにするサービスワーカーで、ブラウザーがサイトをアプリとしてインストールし、オフラインでも読めるようにする方法を説明します。
 diagrams:
   - {name: recipes/pwa-pages-ja, alt: "ワーカーはページをまずネットワークから取得してコピーを保存し、オフラインのときは保存したコピーを、コピーがなければオフラインページを表示します", caption: "ワーカーがページへのリクエストに応える流れ。", width: 667, height: 750}
-last_modified_at: 2026-12-17T15:54:57+00:00
+last_modified_at: 2026-12-21T04:06:37+00:00
 ---
 # インストールできるサイト
 
