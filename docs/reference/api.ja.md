@@ -2,11 +2,11 @@
 lang: ja
 permalink: /ja/reference/api/
 translation_of: true
-source_rev: sha256:7ee809303a30
+source_rev: sha256:33b3bc0afd4e
 nav_order: 10
 title: 公開 API
 description: このテーマがサイト向けに文書化している名前、クラス、include、ファイルをまとめます。メジャーバージョンの中では変わらず、変わるときの決まりも説明します。
-last_modified_at: 2026-12-21T04:06:37+00:00
+last_modified_at: 2026-12-21T04:55:57+00:00
 ---
 # 公開 API
 
