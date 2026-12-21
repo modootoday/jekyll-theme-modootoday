@@ -5,7 +5,7 @@
   .mt-comments-notice { margin: 0 0 1rem; color: mt(muted-foreground); font-size: .9375rem; }
   .mt-comments-load { display: inline-flex; align-items: center; gap: .375rem; padding: .5rem 1rem; border: 1px solid mt(border); border-radius: mt(radius); background: mt(muted); color: mt(foreground); font: inherit; font-size: .9375rem; cursor: pointer; }
   .mt-comments-load:hover { border-color: mt(primary); }
-  .mt-comments-load:focus-visible { outline: 2px solid mt(ring); outline-offset: 2px; }
+  .mt-comments-load:focus-visible { @include mt-focus-ring; }
   .mt-comments-load[disabled] { opacity: .6; cursor: default; }
   @media (forced-colors: active) { .mt-comments-load { border-color: ButtonText; } }
 }
