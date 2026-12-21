@@ -11,7 +11,8 @@ module Release
     SUBJECT = /\A(#{TYPES.join("|")})(\(([\w.\/-]+)\))?(!)?: \S/
     LISTED = /\A(feat|fix|perf)\b|\A[a-z]+(\([^)]*\))?!:|\Adocs(?!\((spec|changelog|contributing|agents|releasing)\))/
     TEXT_FOOTERS = %w[Changelog Visual Migration Deprecated Removed].freeze
-    REF = /\A(adr|audit|research|sot):[\w.\/-]+\z/
+    REF = /\A(adr|audit|research|sot|plan|change):[\w.\/-]+\z/
+    TOP_SHIPPED = %w[RULES.md README.md README.ko.md README.ja.md LICENSE].freeze
 
     # The gem's shipped directories, read from the runtime pattern in the gemspec (its one owner).
     def self.shipped
@@ -28,7 +29,7 @@ module Release
       subject = message.lines.first.to_s.strip
       footers = self.class.footers(message)
       out = footer_problems(footers)
-      return out unless files.any? { |f| @shipped.any? { |d| f.start_with?("#{d}/") } }
+      return out unless files.any? { |f| TOP_SHIPPED.include?(f) || @shipped.any? { |d| f.start_with?("#{d}/") } }
 
       return out << "changes shipped files, so the subject is a Conventional Commit (type(scope): text): #{subject}" unless subject.match?(SUBJECT)
       return out if subject.match?(LISTED) || footers.any? { |k, _| %w[Changelog Deprecated Removed BREAKING\ CHANGE].include?(k) }
@@ -65,7 +66,7 @@ module Release
         next unless k == "Refs"
 
         bad = v.split(/,\s*/).reject { |r| r.match?(REF) }
-        "Refs: #{bad.join(", ")} is not a spec id (adr:, audit:, research: or sot:)" unless bad.empty?
+        "Refs: #{bad.join(", ")} is not a spec id (adr:, audit:, research:, sot:, plan: or change:)" unless bad.empty?
       end
     end
 

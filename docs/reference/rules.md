@@ -9,7 +9,7 @@ last_modified_at: 2026-12-21T16:06:32+00:00
 These are the rules of `md-components v1`, the Markdown standard that `modootoday-check` enforces. The text below is generated from [RULES.md](https://github.com/modootoday/jekyll-theme-modootoday/blob/main/RULES.md) in the repository, which is the one source. Liquid openers are printed with a space after the brace, because this page is itself built by Jekyll. For a short version, read [Write your first page](../guides/first-page.md).
 
 <!-- spec:docs-index:begin -->
-Goal: page bodies (`*.md`, and translations such as `*.ko.md` or `<lang>/*.md`) use only standard GitHub Flavored Markdown (plus GitHub's alert extension) that renders unchanged on github.com. Design comes from layouts, includes, CSS and optional JS. Targets: the GitHub Pages build (`github-pages` gem 232, Jekyll 3.10, kramdown GFM, allowed plugins only, no build scripts) and Jekyll 4.
+Goal: page bodies (`*.md`, and translations such as `*.ko.md` or `<lang>/*.md`) use only standard GitHub Flavored Markdown (plus GitHub's alert extension) that renders unchanged on github.com. Design comes from layouts, includes, CSS and optional JS. Targets: the GitHub Pages build (`github-pages` gem 232, Jekyll 3.10, kramdown GFM, allowed plugins only, no build scripts), Jekyll 3.9+, and Jekyll 4.
 
 Status: **final** (v1, approved 2026-10-30). `md-components v1` is the name of this Markdown rules standard; changes are listed in `CHANGELOG.md`.
 

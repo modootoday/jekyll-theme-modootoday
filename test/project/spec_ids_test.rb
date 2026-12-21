@@ -2,6 +2,7 @@
 # Every spec id cited outside .spec/ (CHANGELOG, docs, tests, scripts, code) names a committed .spec document.
 # Drafts kept in the git-ignored local spec directory are never committed, so an id that lives only there fails.
 require "minitest/autorun"
+require "yaml"
 
 class SpecIdsTest < Minitest::Test
   ROOT = File.expand_path("../..", __dir__)
@@ -44,5 +45,22 @@ class SpecIdsTest < Minitest::Test
     sot = documents.find { |d| d.start_with?("sot/") }
     assert resolves?("sot", File.basename(sot, ".sot.md"))
     refute resolves?("sot", File.basename(sot, ".sot.md")[0, 4])
+  end
+
+  def test_standards_registry_is_valid_and_links_committed_specs
+    data = YAML.safe_load_file(File.join(ROOT, "lib/modootoday/schema/standards.yml"))
+    assert_equal 1, data["version"]
+    assert resolves?(*data.fetch("spec").split(":modootoday/"))
+    ids = []
+    data.fetch("domains").each_value do |entries|
+      entries.each do |e|
+        %w[id name version status url].each { |k| assert e[k] && !e[k].to_s.empty?, "missing #{k} in #{e.inspect}" }
+        assert_includes %w[active experimental deferred], e["status"], e["id"]
+        assert_match(%r{\Ahttps://}, e["url"], e["id"])
+        assert resolves?(*e["spec"].split(":modootoday/")), e["spec"] if e["spec"]
+        ids << e["id"]
+      end
+    end
+    assert_equal ids.uniq, ids, "duplicate standard ids"
   end
 end

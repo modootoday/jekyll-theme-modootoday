@@ -1,9 +1,9 @@
 ---
 id: adr:modootoday/20261221163513
 title: Machine-readable standards registry and Spec-First CI gates
-status: draft
+status: active
 created: 2026-12-21T16:35:13Z
-updated: 2026-12-21T16:35:13Z
+updated: 2026-12-21T16:55:43Z
 rel:
   governs: [lib/modootoday/schema, script/release, test/project]
   depends_on: [adr:modootoday/20261219133600, sot:modootoday/technical-standards, sot:modootoday/governance-and-conventions]
