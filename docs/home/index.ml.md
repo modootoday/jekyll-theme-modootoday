@@ -11,7 +11,7 @@ sections:
   - {c: tabs, name: quickstart}
   - journey
   - {c: cta, name: start}
-last_modified_at: 2026-12-20T21:20:50+00:00
+last_modified_at: 2026-12-21T05:52:56+00:00
 ---
 # എഴുത്ത് എന്നും സാധാരണ Markdown-ൽ
 
