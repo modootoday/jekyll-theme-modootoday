@@ -1,9 +1,9 @@
 ---
 id: adr:modootoday/20261221163514
 title: Web platform, security, SRI, PWA, and DTCG conformance hardening
-status: draft
+status: active
 created: 2026-12-21T16:35:14Z
-updated: 2026-12-21T16:35:14Z
+updated: 2026-12-21T17:05:36Z
 rel:
   governs: [lib/modootoday/check, assets/js/modootoday/pwa, script/tokens-json, test/system/audit]
   depends_on: [sot:modootoday/technical-standards, adr:modootoday/20261219133600]

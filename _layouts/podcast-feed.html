@@ -62,8 +62,10 @@
 {%- assign _pf_el = _e.lang | default: _pf_def -%}{%- if _pf_l != "all" and _pf_el != _pf_l -%}{%- continue -%}{%- endif -%}
 {%- if _pf_sel.size >= _pf_lim -%}{%- break -%}{%- endif -%}{%- assign _pf_sel = _pf_sel | push: _e -%}
 {%- endfor -%}
-{%- if _pf_sel.size > 0 %}
-<lastBuildDate>{{ _pf_sel.first.date | date_to_rfc822 }}</lastBuildDate>
+{%- if _pf_sel.size > 0 -%}
+{%- assign _pf_lbd = "" -%}
+{%- for _e in _pf_sel -%}{%- assign _eu = _e.last_modified_at | default: _e.date | date_to_xmlschema -%}{%- if _eu > _pf_lbd -%}{%- assign _pf_lbd = _eu -%}{%- assign _pf_lbd_src = _e.last_modified_at | default: _e.date -%}{%- endif -%}{%- endfor %}
+<lastBuildDate>{{ _pf_lbd_src | date_to_rfc822 }}</lastBuildDate>
 {%- endif -%}
 {%- for _e in _pf_sel -%}{%- include modootoday/feed/podcast-item.html ep=_e -%}{%- endfor %}
 </channel>

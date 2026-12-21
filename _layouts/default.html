@@ -37,7 +37,12 @@
 {%- assign _ll = "/" | append: _lang | append: "/llms.txt" -%}
 {%- include modootoday/lookup/urls.html -%}{%- assign _llp = false -%}{%- assign _llk = "|" | append: _ll | append: "|" -%}
 {%- if mt_page_urls contains _llk -%}{%- assign _llp = true -%}{%- elsif mt_page_urls contains "|/llms.txt|" -%}{%- assign _ll = "/llms.txt" -%}{%- assign _llp = true -%}{%- endif -%}
-{%- if _llp %}
+{%- assign _mp_llms_dup = false -%}
+{%- if _ll == "/llms.txt" and site.url and site.url != "" -%}
+  {%- unless mt_static_paths -%}{%- assign mt_static_paths = site.static_files | map: "path" | join: "|" | prepend: "|" | append: "|" -%}{%- endunless -%}
+  {%- if mt_static_paths contains "|/.well-known/ai-catalog.json|" or mt_page_urls contains "|/.well-known/ai-catalog.json|" or mt_static_paths contains "|/.well-known/agent-skills/index.json|" or mt_page_urls contains "|/.well-known/agent-skills/index.json|" or mt_static_paths contains "|/.claude-plugin/marketplace.json|" or mt_page_urls contains "|/.claude-plugin/marketplace.json|" -%}{%- assign _mp_llms_dup = true -%}{%- endif -%}
+{%- endif -%}
+{%- if _llp and _mp_llms_dup == false %}
 <link rel="describedby" type="text/plain" href="{{ _ll | relative_url }}">
 {%- endif %}
 {%- include modootoday/seo/marketplace.html %}

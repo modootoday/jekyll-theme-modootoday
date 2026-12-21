@@ -49,9 +49,9 @@ xhtml:link tags), include.only (pipe-delimited allowlist of URLs to link in xml 
     <xhtml:link rel="alternate" hreflang="x-default" href="{{ _hl_alt | absolute_url | xml_escape }}"/>
 {%- endif -%}
 {%- else %}
-<link rel="alternate" hreflang="{{ _l }}" href="{{ _hl_alt | absolute_url }}">
+<link rel="alternate" hreflang="{{ _l }}" href="{{ _hl_alt | absolute_url | escape }}">
 {%- if _l == _hl_def %}
-<link rel="alternate" hreflang="x-default" href="{{ _hl_alt | absolute_url }}">
+<link rel="alternate" hreflang="x-default" href="{{ _hl_alt | absolute_url | escape }}">
 {%- endif -%}
 {%- endif -%}
 {%- endif -%}

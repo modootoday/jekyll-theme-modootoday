@@ -16,12 +16,13 @@ class CheckSourceTest < CheckerCase
   end
 
   def test_sass_use_forward_and_supports_selector_are_errors
-    page "_sass/x.scss", "// @use 'ok-in-comment';\n@use 'sass:map';\n@forward 'y';\n@supports selector(:has(a)) { a { b: c } }\n"
+    page "_sass/x.scss", "// @use 'ok-in-comment';\n@use 'sass:map';\n@forward 'y';\n@supports selector(:has(a)) { a { b: c } }\na { width: math.div(1, 2); }\n"
     o, code = check
     assert_equal 1, code
     assert_match(/x\.scss:2: @use/, o)
     assert_match(/x\.scss:3: @use\/@forward/, o)
     assert_match(/x\.scss:4: @supports selector/, o)
+    assert_match(/x\.scss:5: Dart-only Sass module call/, o)
     refute_match(/x\.scss:1:/, o)
   end
 

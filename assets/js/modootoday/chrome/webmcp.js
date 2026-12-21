@@ -1,9 +1,10 @@
 // Opt-in WebMCP tool registration (adr:modootoday/20261219144501). Targets document.modelContext only.
 const empty = { content: [{ type: "text", text: "[]" }] };
+const registered = new WeakSet();
 
-export function register({ doc, form, formInput, runQ }) {
+export function register({ doc, form, formInput, runQ, signal }) {
   const mc = doc?.modelContext;
-  if (!mc || typeof mc.registerTool !== "function" || doc.mtWebmcpRegistered) {
+  if (!mc || typeof mc.registerTool !== "function" || registered.has(doc)) {
     return false;
   }
   try {
@@ -21,7 +22,7 @@ export function register({ doc, form, formInput, runQ }) {
         return text.trim() ? runQ(text) : empty;
       },
     });
-    doc.mtWebmcpRegistered = true;
+    registered.add(doc);
   } catch {
     return false;
   }
@@ -33,7 +34,7 @@ export function register({ doc, form, formInput, runQ }) {
       e.preventDefault();
       const q = formInput.value || "";
       e.respondWith(q.trim() ? runQ(q) : Promise.resolve(empty));
-    });
+    }, signal ? { signal } : undefined);
   }
   return true;
 }

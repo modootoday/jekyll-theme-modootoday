@@ -6,7 +6,7 @@ class CheckFeedsTest < CheckerCase
   def setup
     super
     page "index.md", "---\n---\n# Home\n"
-    out "feed.xml", "<feed/>"
+    out "feed.xml", "<feed><id>urn:test</id><title>T</title><updated>2026-01-01T00:00:00Z</updated></feed>"
   end
 
   def errors = check[0]
@@ -41,5 +41,20 @@ class CheckFeedsTest < CheckerCase
   def test_a_built_feed_must_be_well_formed
     out "bad.xml", "<feed><entry></feed>"
     assert_match(/bad\.xml: the Atom feed is not well-formed XML/, errors)
+  end
+
+  def test_atom_and_rss_structural_requirements
+    out "atom-bad.xml", "<feed><entry><title>E</title></entry></feed>"
+    out "rss-bad.xml", "<rss version=\"2.0\"><channel><title>C</title></channel></rss>"
+    out "rss-nochan.xml", "<rss version=\"2.0\"></rss>"
+    e = errors
+    assert_match(/atom-bad\.xml: Atom feed lacks required <id>/, e)
+    assert_match(/atom-bad\.xml: Atom feed lacks required <title>/, e)
+    assert_match(/atom-bad\.xml: Atom feed lacks required <updated>/, e)
+    assert_match(/atom-bad\.xml: Atom <entry> lacks required <id>/, e)
+    assert_match(/atom-bad\.xml: Atom <entry> lacks required <updated>/, e)
+    assert_match(/rss-bad\.xml: RSS <channel> lacks required <link>/, e)
+    assert_match(/rss-bad\.xml: RSS <channel> lacks required <description>/, e)
+    assert_match(/rss-nochan\.xml: RSS feed lacks <channel>/, e)
   end
 end

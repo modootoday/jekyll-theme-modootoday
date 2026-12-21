@@ -2,7 +2,8 @@
 
 module Modootoday
   module Check
-    # Authoring-side screen-reader rules (WCAG 1.1.1, 1.3.1, 2.4.4, 4.1.1-style ids) on one page's Markdown,
+    # Authoring-side screen-reader rules (WCAG 2.2: 1.1.1, 1.3.1, 2.4.4, and duplicate ids kept as DOM robustness
+    # check after SC 4.1.1 removal) on one page's Markdown,
     # code already blanked. Errors: images with no alt, empty links, duplicate ids. Warnings: heading skips,
     # vague link text, empty Markdown alt (decorative is allowed but should be deliberate).
     module A11yContent

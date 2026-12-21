@@ -35,12 +35,16 @@
   {%- assign _abs = _u | absolute_url -%}
   {%- assign _st = _p.schema.type -%}
   {%- assign _is_art = false -%}
-  {%- unless _st -%}
+  {%- assign _art_types = "|Article|BlogPosting|NewsArticle|TechArticle|Report|ScholarlyArticle|SocialMediaPosting|" -%}
+  {%- if _st -%}
+    {%- assign _stk = "|" | append: _st | append: "|" -%}
+    {%- if _art_types contains _stk -%}{%- assign _is_art = true -%}{%- endif -%}
+  {%- else -%}
     {%- if _p.layout == "news-article" or _p.kind == "news" -%}{%- assign _st = "NewsArticle" -%}{%- assign _is_art = true -%}
     {%- elsif _p.layout == "post" -%}{%- assign _st = "BlogPosting" -%}{%- assign _is_art = true -%}
     {%- elsif _p.layout == "doc" -%}{%- assign _st = "TechArticle" -%}{%- assign _is_art = true -%}
     {%- else -%}{%- assign _st = "WebPage" -%}{%- endif -%}
-  {%- endunless -%}
+  {%- endif -%}
   {%- assign _name = _p.title | default: site.title | strip_html | normalize_whitespace -%}
   {%- assign _desc = _p.description | default: _p.summary | strip_html | normalize_whitespace | truncate: 300 -%}
   {%- assign _pub = _p.date -%}{%- assign _mod = _p.last_modified_at | default: _p.updated | default: _p.date -%}

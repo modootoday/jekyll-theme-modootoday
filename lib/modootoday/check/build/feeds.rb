@@ -60,11 +60,26 @@ module Modootoday
           text = File.read(f)
           kind = text.include?("<feed") ? "Atom" : ("RSS" if text.include?("<rss"))
           next unless kind
-          begin
+          doc = begin
             REXML::Document.new(text)
           rescue REXML::ParseException => e
-            ctx.errs << "#{ctx.rel(f)}: the #{kind} feed is not well-formed XML: #{e.message.lines.first.to_s.strip}"
+            next ctx.errs << "#{ctx.rel(f)}: the #{kind} feed is not well-formed XML: #{e.message.lines.first.to_s.strip}"
           end
+          structure(ctx, ctx.rel(f), kind, doc)
+        end
+      end
+
+      def structure(ctx, rel, kind, doc)
+        return unless doc.root
+        if kind == "Atom"
+          %w[id title updated].each { |k| ctx.errs << "#{rel}: Atom feed lacks required <#{k}>" unless doc.root.elements[k]&.text.to_s.strip != "" }
+          doc.root.elements.each("entry") do |e|
+            %w[id title updated].each { |k| ctx.errs << "#{rel}: Atom <entry> lacks required <#{k}>" unless e.elements[k]&.text.to_s.strip != "" }
+          end
+        elsif kind == "RSS"
+          ch = doc.root.elements["channel"]
+          return ctx.errs << "#{rel}: RSS feed lacks <channel>" unless ch
+          %w[title link description].each { |k| ctx.errs << "#{rel}: RSS <channel> lacks required <#{k}>" unless ch.elements[k]&.text.to_s.strip != "" }
         end
       end
     end

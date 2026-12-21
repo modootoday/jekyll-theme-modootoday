@@ -7,7 +7,8 @@ module Modootoday
     # warnings (adr:modootoday/20261105075436, adr:modootoday/20261220181503).
     module Stylesheets
       SASS_BAD = [[/^\s*@(use|forward)\b/, "@use/@forward (Ruby Sass on GitHub Pages copies it into the CSS untouched); use @import"],
-                  [/@supports\s+(not\s+)?selector\(/, "@supports selector() (Ruby Sass syntax error on GitHub Pages)"]].freeze
+                  [/@supports\s+(not\s+)?selector\(/, "@supports selector() (Ruby Sass syntax error on GitHub Pages)"],
+                  [/(?<![.\w-])(?:math|color|list|map|string|selector|meta)\.[a-z][\w-]*\(/, "Dart-only Sass module call (fails on Ruby Sass on GitHub Pages)"]].freeze
       # Maps 1.x Sass partial paths (relative to _sass/modootoday/components/) to their 2.0 namespace paths.
       LEGACY_PARTIALS = {
         "core/chrome/_banner.scss" => "chrome/_banner.scss",

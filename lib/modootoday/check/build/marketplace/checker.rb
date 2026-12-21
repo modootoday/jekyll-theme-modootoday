@@ -9,8 +9,6 @@ module Modootoday
     # Validates Static Agent Marketplace 0.1.0-draft delivery and conformance in built sites
     # (adr:modootoday/20261219135600). Lives in a subdir to keep lib/modootoday/check/build/ within cap.
     module MarketplaceBuild
-      FORBIDDEN_WK = %w[skills agent.json llms.txt].freeze
-
       module_function
 
       def call(ctx)
@@ -47,8 +45,8 @@ module Modootoday
         return unless File.directory?(wk)
 
         Dir.children(wk).sort.each do |entry|
-          if FORBIDDEN_WK.include?(entry) || entry.start_with?("mcp")
-            ctx.errs << ".well-known/#{entry}: disallowed path under /.well-known/ (forbidden by RFC 8615 / SAM 5.1)"
+          unless Paths::ALLOWED_WK.include?(entry)
+            ctx.errs << ".well-known/#{entry}: disallowed path under /.well-known/ (not in IANA / SAM 5.1 allowlist)"
           end
         end
       end
@@ -98,6 +96,9 @@ module Modootoday
         return ctx.errs << "#{rel}: missing from built site" unless cat
 
         ctx.errs << "#{rel}: specVersion must be 0.1.0-draft" unless cat["specVersion"] == "0.1.0-draft"
+        if cat["siteUrl"] && !cat["siteUrl"].to_s.start_with?("https://")
+          ctx.errs << "#{rel}: siteUrl must be an https:// origin (got #{cat['siteUrl'].inspect})"
+        end
         Array(cat["plugins"]).each { |p| verify_pkg(ctx, p.dig("packages", "claudeArchive"), "#{rel}:#{p['name']}") }
         Array(cat["skills"]).each do |s|
           verify_pkg(ctx, s.dig("packages", "skillArchive"), "#{rel}:skill:#{s['name']}")

@@ -85,7 +85,7 @@ module Modootoday
           next unless x.is_a?(String)
 
           ctx.errs << "#{f}: JSON-LD #{path} is not an absolute URL (#{x[0, 60]})" if Schema::URL_KEYS.include?(k) && x !~ %r{\Ahttps?://}
-          ctx.errs << "#{f}: JSON-LD #{path} is not an ISO 8601 date (#{x[0, 40]})" if Schema::DATE_KEYS.include?(k) && x !~ Schema::ISO_8601
+          ctx.errs << "#{f}: JSON-LD #{path} is not an ISO 8601 date (#{x[0, 40]})" if Schema::DATE_KEYS.include?(k) && !Schema.iso8601?(x)
         end
       end
 
