@@ -2,13 +2,13 @@
 lang: ko
 permalink: /ko/recipes/pwa/
 translation_of: true
-source_rev: sha256:40af19fd0ee1
+source_rev: sha256:cc190bcf661a
 nav_order: 29
 title: 설치할 수 있는 사이트
 description: 이미 있는 사이트 설정으로 만든 웹 앱 매니페스트와 선택해서 켜는 서비스 워커로 브라우저가 사이트를 앱처럼 설치하고 오프라인에서도 읽을 수 있게 하는 방법을 설명합니다.
 diagrams:
   - {name: recipes/pwa-pages-ko, alt: "워커는 페이지를 먼저 네트워크에서 가져와 사본을 보관하고, 오프라인이면 보관한 사본을, 사본이 없으면 오프라인 페이지를 보여 줍니다", caption: "워커가 페이지 요청에 답하는 방식.", width: 663, height: 700}
-last_modified_at: 2026-12-17T12:34:56+00:00
+last_modified_at: 2026-12-21T04:06:37+00:00
 ---
 # 설치할 수 있는 사이트
 
