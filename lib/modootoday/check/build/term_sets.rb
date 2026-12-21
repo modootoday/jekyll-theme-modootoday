@@ -11,8 +11,8 @@ module Modootoday
       module_function
 
       def call(ctx)
-        Dir.glob("#{ctx.site}/**/*.html").sort.each do |f|
-          html = File.read(f)
+        ctx.site_html_files.each do |f|
+          html = ctx.html_of(f)
           next unless html.include?('"inDefinedTermSet"')
 
           nodes = graph(html) or next

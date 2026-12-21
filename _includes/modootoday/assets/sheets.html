@@ -16,8 +16,18 @@
 {%- include modootoday/meta/feedback.html -%}
 {%- if page.last_modified_at or _mta_built or mt_fb_on -%}{%- assign mt_page_c = mt_page_c | append: "doc-nav|" -%}
 {%- elsif _mta_ep and _mta_ep != "" and page.edit != false and page.path -%}{%- assign mt_page_c = mt_page_c | append: "doc-nav|" -%}
-{%- elsif mt_nav and mt_components contains "pagination" and page.pagination != false and layout.mt_doc_extras != false or page.pagination == true -%}{%- assign _mta_nj = mt_nav | jsonify -%}
-{%- assign _mta_nu = '"url":"' | append: page.url | append: '"' -%}{%- if _mta_nj contains _mta_nu -%}{%- assign mt_page_c = mt_page_c | append: "doc-nav|" -%}{%- endif -%}
+{%- elsif mt_nav and mt_components contains "pagination" and page.pagination != false and layout.mt_doc_extras != false or page.pagination == true -%}
+  {%- assign _mta_nhit = false -%}
+  {%- for _ni in mt_nav -%}
+    {%- if _ni.url == page.url -%}{%- assign _mta_nhit = true -%}{%- break -%}{%- endif -%}
+    {%- for _ns in _ni.items -%}
+      {%- if _ns.url == page.url -%}{%- assign _mta_nhit = true -%}{%- break -%}{%- endif -%}
+      {%- for _nl in _ns.items -%}{%- if _nl.url == page.url -%}{%- assign _mta_nhit = true -%}{%- break -%}{%- endif -%}{%- endfor -%}
+      {%- if _mta_nhit -%}{%- break -%}{%- endif -%}
+    {%- endfor -%}
+    {%- if _mta_nhit -%}{%- break -%}{%- endif -%}
+  {%- endfor -%}
+  {%- if _mta_nhit -%}{%- assign mt_page_c = mt_page_c | append: "doc-nav|" -%}{%- endif -%}
 {%- endif -%}
 {%- endunless -%}
 {%- endif -%}

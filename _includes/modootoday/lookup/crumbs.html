@@ -1,5 +1,7 @@
 {%- comment -%}Sets mt_crumb_home, mt_crumb_start and mt_crumb_pages (the home and parent pages that exist) for the breadcrumb
 nav and its JSON-LD; include.lang is the page language. Callers pick each page with where: "url" on this short list.{%- endcomment -%}
+{%- assign _cr_key = page.url | append: "|" | append: include.lang -%}
+{%- unless _cr_cache_key == _cr_key -%}
 {%- assign _cr_segs = page.url | split: "/" -%}
 {%- assign mt_crumb_home = "/" -%}{%- assign mt_crumb_start = 0 -%}{%- assign mt_crumb_pages = "" | split: "" -%}
 {%- if _cr_segs[1] == include.lang and include.lang != site.lang -%}{%- assign mt_crumb_home = "/" | append: include.lang | append: "/" -%}{%- assign mt_crumb_start = 1 -%}{%- endif -%}
@@ -11,3 +13,5 @@ nav and its JSON-LD; include.lang is the page language. Callers pick each page w
 {%- unless _cr_acc == page.url or forloop.last -%}{%- include modootoday/lookup/page.html url=_cr_acc -%}{%- if mt_lookup_page -%}{%- assign mt_crumb_pages = mt_crumb_pages | push: mt_lookup_page -%}{%- endif -%}{%- endunless -%}
 {%- endif -%}{%- endfor -%}
 {%- endif -%}
+{%- assign _cr_cache_key = _cr_key -%}
+{%- endunless -%}

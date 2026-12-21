@@ -13,6 +13,8 @@ module Modootoday
       def initialize(src, site, argv)
         @src, @site, @argv = src, site, argv
         @errs, @warns = [], []
+        @html_cache = {}
+        @fm_cache = {}
         @part_uses = {} # component -> source pages that use it (parts are looked up in their built HTML)
         comps_file = "#{src}/_data/components.yml"
         @comps = File.exist?(comps_file) ? (YAML.safe_load(File.read(comps_file)) || {}) : nil
@@ -43,6 +45,11 @@ module Modootoday
       def option?(name) = argv.include?(name)
       def rel(f) = f.delete_prefix("#{src}/")
       def skipped?(f) = f.delete_prefix(src) =~ SKIP
+
+      # Lazy per-run caches so build and source rules share one read per file.
+      def site_html_files = @site_html_files ||= site && Dir.exist?(site) ? Dir.glob("#{site}/**/*.html").sort : []
+      def html_of(f) = @html_cache[f] ||= File.read(f)
+      def fm_of(f) = @fm_cache.key?(f) ? @fm_cache[f] : (@fm_cache[f] = (Markdown.fm(File.read(f)) rescue nil))
 
       # Files Jekyll does not read as pages: the SITE folder, and folders starting with _ (other builds such as
       # _site_ko) other than _posts, _drafts and the collections.

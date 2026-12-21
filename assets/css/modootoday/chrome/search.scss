@@ -1,7 +1,7 @@
 ---
 # md-components v1 — jekyll-theme-modootoday context sheet (site search box). Linked only when search is on.
 ---
-{%- include modootoday/config.html -%}
+{%- include modootoday/css-config.html registry=true -%}
 $mt-css-layers: {{ mt_css_layers }};
 @import "modootoday/sheet";
 {% include modootoday/assets/imports.html row="search" %}

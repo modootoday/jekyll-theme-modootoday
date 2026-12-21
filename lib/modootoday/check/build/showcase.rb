@@ -14,7 +14,7 @@ module Modootoday
       def call(ctx)
         Config::Showcase.demo(ctx)
         return unless ctx.site && File.directory?(ctx.site) && Config::Showcase.enabled?(ctx)
-        pages = Dir.glob("#{ctx.site}/**/*.html").sort.to_h { |f| [f, File.read(f)] }.select { |_, html| html.include?("<head") }
+        pages = ctx.site_html_files.to_h { |f| [f, ctx.html_of(f)] }.select { |_, html| html.include?("<head") }
         return unless pages.values.any? { |html| html.match?(SHOWN) }
         pages.each do |f, html|
           next if html.match?(NOINDEX)

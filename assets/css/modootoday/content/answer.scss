@@ -1,7 +1,7 @@
 ---
 # md-components v1 — jekyll-theme-modootoday optional sheet (answer-first summary and Sources). Linked only by pages that use it.
 ---
-{%- include modootoday/config.html -%}
+{%- include modootoday/css-config.html registry=true -%}
 $mt-css-layers: {{ mt_css_layers }};
 @import "modootoday/sheet";
 {% include modootoday/assets/imports.html row="answer" %}

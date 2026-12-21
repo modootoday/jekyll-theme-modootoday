@@ -14,7 +14,7 @@ module Modootoday
 
       def call(ctx)
         ctx.mds.each do |f|
-          fm = (Markdown.fm(File.read(f)) rescue nil)
+          fm = ctx.fm_of(f)
           next unless fm.is_a?(Hash) && fm.key?("feed")
           problem = check(ctx.site, fm["feed"])
           ctx.errs << "#{ctx.rel(f)}: feed: #{problem}" if problem

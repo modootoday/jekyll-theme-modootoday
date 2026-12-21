@@ -23,7 +23,7 @@ module Modootoday
       module_function
 
       def call(ctx)
-        Dir.glob("#{ctx.site}/**/*.html").sort.each { |f| page(ctx, f, File.read(f)) }
+        ctx.site_html_files.each { |f| page(ctx, f, ctx.html_of(f)) }
         SchemaFeeds.call(ctx)
       end
 

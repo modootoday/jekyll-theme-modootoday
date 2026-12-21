@@ -84,6 +84,7 @@ jobs:
         run: bundle exec jekyll build --baseurl "${{ steps.pages.outputs.base_path }}"
         env:
           JEKYLL_ENV: production
+          RUBY_YJIT_ENABLE: "1"
 <% end -%>
       - name: Restore _config.yml
         if: github.repository == '<%= starter.repo %>'

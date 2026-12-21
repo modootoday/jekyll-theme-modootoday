@@ -19,6 +19,7 @@ Jekyll 3.10 / GitHub Pages, so every default lives here (Liquid). Sets mt_* vari
   site.modootoday.lists         {link_chips: true, titled_items: true}: optional list markup (markdown/lists.html, lists sheet)
   site.modootoday.heading_anchors  true: a link at the end of each h2 and h3 of a doc or post (markdown/anchors.html, anchor sheet)
 {%- endcomment -%}
+{%- unless mt_config_done -%}
 {%- assign mt = site.modootoday -%}
 {%- assign mt_all_components = "callout,badge,hero,cta,card,tabs,code-copy,nav,sidebar,page-actions,pagination,theme-toggle,breadcrumb,toc,accordion,steps,figure,timeline,kbd,search,code,footnotes,progress,embed,banner,filetree,details,faq,params,linkcards,quote,gallery,pricing,subscribe,split,loading,figure-svg,diagram,lists,reveal,bleed,terminal,visual,filter,table,table-stack,footer,chart,widget,showcase,install,anchor,contributors" | split: "," -%}
 {%- comment -%}Sass partials by context (components/<group>/_<name>.scss). Core: always in assets/css/modootoday.css.
@@ -53,3 +54,5 @@ Jekyll 3.10 / GitHub Pages, so every default lives here (Liquid). Sets mt_* vari
 {%- if mt_nav and mt_nav_groups and mt_components contains "sidebar" and mt.sidebar != false and page.sidebar != false -%}
 {%- if mt.sidebar == true -%}{%- assign mt_sidebar = true -%}{%- else -%}{%- for _it in mt_nav -%}{%- if _it.items -%}{%- assign mt_sidebar = true -%}{%- endif -%}{%- endfor -%}{%- endif -%}
 {%- endif -%}
+{%- assign mt_config_done = true -%}
+{%- endunless -%}

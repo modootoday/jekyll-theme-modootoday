@@ -9,6 +9,8 @@ on:
   push:
     branches: [main]
   pull_request:
+    paths-ignore:
+      - ".spec/**"
   workflow_dispatch:
 
 # A newer push cancels the older run on its ref; a manual run has its own queue per ref, which pushes never cancel.
