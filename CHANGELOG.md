@@ -6,6 +6,15 @@ The content rules have their own version header (`md-components v1`) in [RULES.m
 
 ## [Unreleased]
 
+### Added
+
+- Add opt-in versioned docs (modootoday.versions) with switcher, per-version navigation, older/preview notices, noindex_older defaults, and search scoping (adr:modootoday/20261222223501)
+- Add opt-in BYO Web Push (modootoday.pwa.push, c: push) with conditional worker import, RFC 8292 public-key validation, and same-origin notification guards (adr:modootoday/20261222223502)
+
+### Fixed
+
+- Fix modootoday-check crash when a site contains an empty .txt file (adr:modootoday/20261223000001)
+
 ## [1.19.0] - 2026-12-22
 
 Visual: docs `guides/agents`, `guides/upgrade`, `recipes/csp`, `reference/api`, `reference/roadmap`, and `reference/changelog` grow with 1.19 notes; install pins update to `1.19.0` across docs home and install guides; breadcrumb, byline, and blog card title hit targets expand to 24px via zero-shift padding/negative margins with no unintended visual changes.

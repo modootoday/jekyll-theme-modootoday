@@ -7,7 +7,7 @@ nav_order: 20
 nav_title: CSP
 title: 콘텐츠 보안 정책
 description: unsafe-inline 없이 엄격한 콘텐츠 보안 정책에서 테마를 쓰는 방법입니다. 보낼 헤더와 모든 페이지가 제대로 동작하게 하는 설정을 설명합니다.
-last_modified_at: 2026-12-22T02:21:36+00:00
+last_modified_at: 2026-12-22T23:34:15+00:00
 ---
 # 콘텐츠 보안 정책
 

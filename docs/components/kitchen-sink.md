@@ -53,7 +53,7 @@ sections:
   - {c: split, name: split, visual: split-demo, decor: decor-demo, tag: "Illustration", side: start, ratio: "5:7", label: "A screen with a heading, two lines of text and a button"}
   - {c: split, name: split-code, visual: code, chrome: terminal}
   - {c: subscribe, name: subscribe, bleed: true}
-last_modified_at: 2026-12-21T01:18:13+00:00
+last_modified_at: 2026-12-22T23:34:15+00:00
 ---
 # Kitchen sink
 
