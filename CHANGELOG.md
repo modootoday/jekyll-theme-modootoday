@@ -6,6 +6,19 @@ The content rules have their own version header (`md-components v1`) in [RULES.m
 
 ## [Unreleased]
 
+### Changed
+
+- Ship attested CLI tarball, shard docs QA, and fix 320px table reflow
+- Draft v1.18 upgrade, performance, roadmap, and SLSA/Sigstore registry
+- Stamp last_modified_at and source_revs for v1.18 docs
+- Stamp last_modified_at after source_rev sync
+
+### Fixed
+
+- Cap pages.yml.erb at 150 lines and pin attestation source-ref
+- Cap standards.yml at 150 lines and sync translation source_rev
+- Guard shard report, gate 1.18 pages.yml, and update CHANGELOG
+
 ## [1.17.0] - 2026-12-21
 
 Visual: docs `guides/configuration` adds `schema.strict` and `llms` rows; `guides/customize`, `guides/upgrade`, `reference/api`, `reference/cli`, `reference/roadmap`, and `reference/changelog` grow with 1.17 notes; diff code blocks gain start-side accent bars and hunk headers; no unintended layout changes to starter demos.
