@@ -82,3 +82,10 @@ HTML은 TTL을 짧게 두어야 배포 뒤 새 `?v=`가 빨리 퍼집니다.
 - 테마의 스타일시트와 스크립트 하나하나를 각자의 상한과 비교합니다(gzip 바이트). 상한은 네 가지 빌드(github-pages와 Jekyll 4, 각각 `css_layers`를 끄고 켠 압축 빌드)에서 잰 가장 큰 gzip 크기에 10%를 더한 값으로, 테마 자산 표에서 그 파일의 행에 적혀 있습니다. 그래서 기능이 커져도 자기 상한만 바뀝니다.
 - 페이지 유형(문서, 랜딩, 블로그, 컴포넌트 페이지, 모듈 스크립트 비주얼이 있는 페이지, 목록 필터가 있는 페이지, 레코드 페이지, 차트 페이지)마다 한 페이지가 불러오는 CSS와 JavaScript(가져오는 모듈 포함) 중 테마 몫을 그 파일들의 상한 합계와 비교합니다. 한 페이지에 CSS 8 KiB, JavaScript 6 KiB, 테마 스타일시트 6개라는 목표는 경고로만 알려 줍니다(모든 컴포넌트를 일부러 불러오는 컴포넌트 페이지와, gzip 약 70 KB인 Chart.js를 싣는 차트 페이지는 빼고요).
 - 예시 페이지에 [엄격한 콘텐츠 보안 정책](../recipes/csp.ko.md)을 걸었을 때 위반 0건([데모](https://modootoday.github.io/jekyll-theme-modootoday-docs-starter/ "new-window"))
+
+## 빌드와 CI 성능
+
+- **Track A(`remote_theme:`) CLI 검증**: `1.18.0` 이상으로 고정한 스타터는 `gem install jekyll-theme-modootoday` 대신 결정론적·무의존성 `modootoday-cli-vX.Y.Z.tar.gz` 릴리스 자산을 받습니다. 압축을 풀기 전에 `SHA256SUMS`와 첨부된 오프라인 Sigstore 번들을 검증하므로 스타터 권한은 `contents: read`로 유지됩니다. `nokogiri`는 선택 사항이며 `--links`를 쓸 때만 필요합니다.
+- **Track B(GitHub Actions) 빌드 캐시**: 스타터 워크플로는 `Gemfile.lock`, `_config.yml`, `_config.demo.yml` 해시로 만든 엄격한 키 아래 `.jekyll-cache`를 캐시합니다. 페이지 간 출력(`nav`, `sitemap`, `llms*.txt`, `search.json`, `hreflang`)이 오래되지 않도록 전역 `--incremental` 빌드는 쓰지 않습니다.
+- **병렬 문서 사이트 QA**: CI는 문서 사이트 검사를 빌드, 샤딩된 Chromium 감사(`QA_SHARD`), WebKit 오프라인 스모크 작업으로 나누고 `docs site QA` 종합 체크 이름을 그대로 유지합니다. `QA_SHARD`를 비워 두면 로컬 `npm run qa`는 전체 검사를 실행합니다.
+- **히어로 우선순위와 읽기 진행 표시**: 기본 히어로·표지 이미지는 `loading="lazy"` 없이 `fetchpriority="high"`를 출력하며 한 페이지에서 중복 지정하지 않습니다. `reading_progress`는 `@supports (animation-timeline: scroll())` 뒤의 무스크립트 CSS 진행 막대를 유지하며, `content_visibility: true`와 함께 쓸 때의 동작은 [긴 페이지](#긴-페이지)를 참고하세요.

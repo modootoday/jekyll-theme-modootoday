@@ -35,6 +35,7 @@ last_modified_at: 2026-12-21T17:28:15+00:00
 - `modootoday.pwa` 有効時のページ操作メニューの「オフラインで読めるようにする」/「オフラインコピーを削除」ボタン。
 - ビルド時の `c: contributors` セクションとリポジトリ数値（JS・実行時通信なし）、自動読み込み埋め込み拒否チェック付きの任意クリック読み込み式 `modootoday.comments`（`provider: giscus`）コメントファサード。
 - 任意の入れ子の構造化データ厳格チェック（`--strict-schema` / `modootoday.schema.strict`）、古い Sass パーシャルパスの移行診断、diff 可読性と Jekyll 4 行マークフックの説明、`c: details`・`c: faq`・`c: accordion` の任意 `exclusive:` グループ化。
+- Track A スターター向けのオフライン Sigstore バンドル付き `modootoday-cli` リリースアーカイブ検証、Track B ワークフロー向けの厳密キー `.jekyll-cache`、並列 `docs site QA` シャーディングと 320px 表リフローの丸め修正、`1.x` 互換のスタイルシート・ヒーロー・読み進み表示チェック。
 
 ## 互換性
 

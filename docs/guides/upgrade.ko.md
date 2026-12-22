@@ -69,6 +69,7 @@ Markdown 버전은 스텁 파일, 플러그인, 소스 모드 중 하나로 만�
 | 1.14 | 1.15 | `~> 1.15`로 고정합니다(`remote_theme`은 `@v1.15.0`). |
 | 1.15 | 1.16 | `~> 1.16`으로 고정합니다(`remote_theme`은 `@v1.16.0`). |
 | 1.16 | 1.17 | `~> 1.17`로 고정합니다(`remote_theme`은 `@v1.17.0`). |
+| 1.17 | 1.18 | `~> 1.18`로 고정합니다(`remote_theme`은 `@v1.18.0`). 페이지 수정은 필요 없습니다. |
 
 어느 업그레이드도 페이지를 고칠 필요가 없습니다. 버전마다 더해진 것:
 
@@ -92,6 +93,7 @@ Markdown 버전은 스텁 파일, 플러그인, 소스 모드 중 하나로 만�
 - 1.15: `modootoday.records.<set>`에 맵 형식 데이터용 `list:` 키가 추가되고, `data: agent_marketplace`일 때 `key:`·`title:` 기본값이 `name`이 되며 `marketplace_plugin:`·`marketplace_skill:` front matter가 자동 생성됩니다([생성 페이지](../recipes/generated-pages.ko.md) 참고). 레코드 정보 목록은 `{name, url}` 맵을 안전한 URL 검증과 함께 표시합니다. `modootoday.marketplace`가 설정된 스타터 워크플로는 CI에서 `modootoday-marketplace . --check`를 실행합니다.
 - 1.16: `modootoday.pwa`가 켜져 있을 때 페이지 동작 메뉴에 "오프라인에서 보기" / "오프라인 저장 삭제" 버튼이 추가됩니다(Cache API로 현재 페이지와 동일 출처 하위 리소스를 저장·제거하며 JS/SW 미지원 시 숨김, [설치할 수 있는 사이트](../recipes/pwa.ko.md#오프라인에서-읽기) 참고). `_data/contributors.{yml,json}`이나 `site.github`를 읽는 Liquid 전용 `c: contributors` 섹션과 빌드 타임 저장소 수치(JS·런타임 네트워크 호출 없음, `modootoday-check`가 필수 필드·URL 스킴 검증), 초기 로드 시 서드파티 요청이 없는 선택형 클릭-투-로드 `modootoday.comments`(`provider: giscus`) 파사드와 CSP 예외 문서([CSP](../recipes/csp.ko.md#댓글)), 자동 로드 댓글 스크립트·iframe 차단 검사 규칙이 추가됩니다.
 - 1.17: 다음 메이저 버전을 대비한 비파괴 브리지(`modootoday-check --strict-schema` / `modootoday.schema.strict: true`, 구 Sass 파셜 경로 섀도잉 경고와 [커스터마이즈](customize.ko.md) 매핑표, diff 가독성과 Jekyll 4 라인 마크 훅 문서, `c: details`·`c: faq`·`c: accordion`의 선택형 `exclusive: true | false | <group>`), 기계 판독 가능 표준 레지스트리(`lib/modootoday/schema/standards.yml`), SRI·PWA·WCAG·DTCG·피드·Schema.org v30·WebMCP·RFC 8615 검사 강화, 바이트 동등성을 유지하는 Liquid/Sass 배선 최적화와 병렬 CI, README·CONTRIBUTING·변경 이력·`AGENTS.md`·그룹화 `llms.txt` 가독성 개선이 추가됩니다.
+- 1.18: 기존 사이트를 깨뜨리지 않는 빌드·CI 속도 개선입니다. Track A 스타터 워크플로용 결정론적 무의존성 `modootoday-cli` GitHub Release 타볼(`SHA256SUMS`와 오프라인 Sigstore 번들, `permissions: contents: read`, `--links`용 `nokogiri` 선택 사항), Track B Actions 워크플로용 엄격한 키의 `.jekyll-cache` 캐시(`--incremental` 미사용), 병렬 `docs site QA` 샤딩(`QA_SHARD`)과 320px 표 리플로우 반올림 수정, `1.x` 호환 스타일시트 연결 정리, 히어로 `fetchpriority="high"` 및 무스크립트 `reading_progress` 회귀 검사가 추가됩니다. [성능](performance.ko.md#빌드와-ci-성능)을 참고하세요.
 
 `sections:` 항목이 `##` 제목보다 적어도 되던 1.0 이전 초안을 쓰고 있었다면, 남은 제목마다 `notes` 같은 이름만 추가하세요. 이제 개수가 같아야 하고, `modootoday-check`가 페이지와 두 개수를 알려 줍니다.
 
