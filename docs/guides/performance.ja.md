@@ -6,7 +6,7 @@ source_rev: sha256:fbe370ef1b95
 nav_order: 75
 title: パフォーマンス
 description: ページごとに読み込むファイル、CDN で長くキャッシュするためのバージョン付きアセット URL、CI が守るサイズ予算を説明し、サイトを軽く保つ方法を示します。
-last_modified_at: 2026-12-17T12:23:43+00:00
+last_modified_at: 2026-12-22T02:15:53+00:00
 ---
 # パフォーマンス
 
