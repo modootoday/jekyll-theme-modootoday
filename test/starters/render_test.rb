@@ -30,7 +30,10 @@ class StarterRenderTest < Minitest::Test
       assert_includes cfg, "remote_theme: #{THEME.repo}@v#{THEME.version}\nplugins: [jekyll-remote-theme]\n"
       refute_match(/^theme:/, cfg)
       assert_equal File.read(File.join(ROOT, "test/fixtures/starters/tiny/_config.yml")), read(d, "jekyll4", "_config.yml")
-      assert_includes read(d, "github-pages", ".github/workflows/pages.yml"), "  modootoday-check . _site --twins\n"
+      check_cmd = Gem::Version.new(THEME.version) >= Gem::Version.new("1.18.0") ?
+        %(  run: ruby "$RUNNER_TEMP/mt-cli/exe/modootoday-check" . _site --twins\n) :
+        "  modootoday-check . _site --twins\n"
+      assert_includes read(d, "github-pages", ".github/workflows/pages.yml"), check_cmd
       assert_includes read(d, "jekyll4", ".github/workflows/pages.yml"), "bundle exec modootoday-check . _site --twins\n"
       assert_includes read(d, "github-pages", "README.md"), "modootoday-check . _site --twins --github-pages\n"
     end
