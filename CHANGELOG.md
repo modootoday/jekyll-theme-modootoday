@@ -6,6 +6,19 @@ The content rules have their own version header (`md-components v1`) in [RULES.m
 
 ## [Unreleased]
 
+### Added
+
+- Add WP4-WP6 web standards, Trusted Types cleanup, target-size audit, and opt-in palette
+
+### Changed
+
+- Draft v1.19 upgrade, roadmap, API, CSP, edge negotiation, and standards registry
+- Stamp v1.19 pages and source_revs
+
+### Fixed
+
+- Address Stage 2 audit P1/P2 findings and add regression tests
+
 ## [1.18.0] - 2026-12-22
 
 Visual: docs `guides/performance`, `guides/upgrade`, `reference/roadmap`, and `reference/changelog` grow with 1.18 notes; install pins update to `1.18.0` across docs home and install guides; no unintended layout changes to starter demos.
