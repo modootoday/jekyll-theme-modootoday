@@ -121,4 +121,41 @@ class StarterWorkflowTest < Minitest::Test
       end
     end
   end
+
+  def test_cli_tarball_track_a_and_track_b_cache_at_1_18_and_above
+    Dir.mktmpdir do |d|
+      src = File.join(d, "mkt")
+      FileUtils.cp_r(File.join(ROOT, "test/fixtures/starters/tiny"), src)
+      File.write(File.join(src, "_config.yml"), "#{File.read(File.join(src, '_config.yml'))}modootoday:\n  marketplace:\n    source: marketplace\n")
+      starter = TINY.fetch("tiny").dup.tap { |s| s.dir = src }
+
+      wf_a = File.read(File.join(Starters::Render.new(TINY, THEME.at("1.18.0")).one(starter, "github-pages", "#{d}/a"), ".github/workflows/pages.yml"))
+      refute_includes wf_a, "1.18.0"
+      refute_includes wf_a, "gem install"
+      assert_includes wf_a, "Fetch and verify CLI tarball"
+      assert_includes wf_a, "sha256sum -c -"
+      assert_includes wf_a, "gh attestation verify"
+      assert_includes wf_a, "--signer-workflow #{THEME.repo}/.github/workflows/release.yml"
+      assert_includes wf_a, 'ruby "$RUNNER_TEMP/mt-cli/exe/modootoday-check"'
+      assert_includes wf_a, 'ruby "$RUNNER_TEMP/mt-cli/exe/modootoday-marketplace" . --check'
+      assert_kind_of Hash, YAML.safe_load(wf_a)
+
+      wf_b = File.read(File.join(Starters::Render.new(TINY, THEME.at("1.18.0")).one(starter, "jekyll4", "#{d}/b"), ".github/workflows/pages.yml"))
+      cache_step = YAML.safe_load(wf_b).dig("jobs", "build", "steps").find { |s| s["name"] == "Cache .jekyll-cache" }
+      assert_equal "actions/cache@v5", cache_step["uses"]
+      assert_equal ".jekyll-cache", cache_step.dig("with", "path")
+      refute cache_step["with"].key?("restore-keys"), "strict key only"
+      refute_includes wf_b, "--incremental"
+    end
+  end
+
+  def test_ci_docs_qa_sharded_with_aggregate_check_name
+    ci = YAML.safe_load(File.read(File.join(ROOT, ".github/workflows/ci.yml")))
+    jobs = ci.fetch("jobs")
+    assert_equal %w[pages-light pages-dark suite], jobs.dig("docs-audit", "strategy", "matrix", "shard")
+    assert_equal "docs-build", jobs.dig("docs-audit", "needs")
+    assert_equal "docs-build", jobs.dig("docs-webkit", "needs")
+    assert_equal "docs site QA", jobs.dig("docs-qa", "name")
+    assert_equal %w[docs-build docs-audit docs-webkit], jobs.dig("docs-qa", "needs")
+  end
 end

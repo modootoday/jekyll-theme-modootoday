@@ -54,10 +54,11 @@ test("below 40rem a table stacks by its shape: 3+ columns always, 2 columns only
     `<div class="mt-table" data-w="100"><table id="fits">${HEAD3}${BODY3}</table></div>` +
     `<div class="mt-table" data-w="100"><table id="four">${HEAD}${BODY}</table></div>` +
     `<div class="mt-table" data-w="300"><table id="two-wide">${two}</table></div>` +
+    `<div class="mt-table" data-w="101"><table id="two-edge">${two}</table></div>` +
     `<div class="mt-table" data-w="100"><table id="two-fits">${two}</table></div>` +
     `<div class="mt-table" data-w="300"><table id="fixed" class="mt-table--fixed">${HEAD3}${BODY3}</table></div>`, media(true));
   const stacked = (id) => d.getElementById(id).matches(".mt-table--stack[data-mt-labelled][role=table]");
-  assert.deepStrictEqual(["wide", "fits", "four", "two-wide", "two-fits", "fixed"].map(stacked), [true, true, true, true, false, false]);
+  assert.deepStrictEqual(["wide", "fits", "four", "two-wide", "two-edge", "two-fits", "fixed"].map(stacked), [true, true, true, true, true, false, false]);
   assert.deepStrictEqual([...d.querySelectorAll("#wide td")].map((c) => c.dataset.label), ["Key", "Default", "Effect"]);
 });
 

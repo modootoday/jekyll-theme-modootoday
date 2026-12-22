@@ -61,6 +61,11 @@ jobs:
           bundler-cache: true
       - id: pages
         uses: actions/configure-pages@v6
+      - name: Cache .jekyll-cache
+        uses: actions/cache@v5
+        with:
+          path: .jekyll-cache
+          key: jekyll-cache-${{ runner.os }}-${{ hashFiles('Gemfile.lock', '_config.yml', '_config.demo.yml') }}
 <% end -%>
       # The live demo only: in <%= starter.repo %>,
       # _config.demo.yml (the showcase and noindex) is merged into _config.yml for the build.
@@ -90,19 +95,49 @@ jobs:
         if: github.repository == '<%= starter.repo %>'
         run: mv "$RUNNER_TEMP/_config.yml" _config.yml
 <% if remote? -%>
+<% if Gem::Version.new(theme.version) >= Gem::Version.new("1.18.0") -%>
+      # No --github-pages here: the build above is the GitHub Pages builder itself, and there is no Gemfile.lock to read.
+      # Downloads the verified zero-dep CLI tarball for the pinned remote_theme tag (fail-closed sha256 + Sigstore bundle).
+      # nokogiri is optional (only --links requires it).
+      - name: Fetch and verify CLI tarball
+        shell: bash
+        run: |
+          set -euo pipefail
+          tag=$(sed -n 's/^remote_theme: .*@\(v[0-9][0-9]*\.[0-9][0-9]*\.[0-9][0-9]*\)$/\1/p' _config.yml)
+          [[ "$tag" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]] || { echo "invalid or missing remote_theme tag"; exit 1; }
+          tarball="modootoday-cli-${tag}.tar.gz"
+          bundle="modootoday-cli-${tag}.sigstore.json"
+          base="https://github.com/<%= theme.repo %>/releases/download/${tag}"
+          dl="$RUNNER_TEMP/mt-cli-dl"
+          cli="$RUNNER_TEMP/mt-cli"
+          rm -rf "$dl" "$cli" && mkdir -p "$dl" "$cli"
+          curl -fsSL --retry 3 "$base/$tarball" -o "$dl/$tarball"
+          curl -fsSL --retry 3 "$base/SHA256SUMS" -o "$dl/SHA256SUMS"
+          curl -fsSL --retry 3 "$base/$bundle" -o "$dl/$bundle"
+          (cd "$dl" && test "$(grep -Ec "^[0-9a-f]{64}  ${tarball//./\\.}$" SHA256SUMS)" -eq 1 && grep -E "^[0-9a-f]{64}  ${tarball//./\\.}$" SHA256SUMS | sha256sum -c -)
+          gh attestation verify "$dl/$tarball" --bundle "$dl/$bundle" --repo <%= theme.repo %> --signer-workflow <%= theme.repo %>/.github/workflows/release.yml
+          tar -xzf "$dl/$tarball" -C "$cli"
+      - name: Check the built site
+        run: ruby "$RUNNER_TEMP/mt-cli/exe/modootoday-check" . _site <%= starter.check.join(" ") %>
+<% else -%>
       # No --github-pages here: the build above is the GitHub Pages builder itself, and there is no Gemfile.lock to read.
       # The checker's version comes from the remote_theme pin, so a theme update leaves this workflow file unchanged.
       - name: Check the built site
         run: |
           gem install <%= theme.name %> -v "$(sed -n 's/^remote_theme: .*@v\([0-9.]*\)$/\1/p' _config.yml)" --no-document
           modootoday-check . _site <%= starter.check.join(" ") %>
+<% end -%>
 <% else -%>
       - name: Check the built site
         run: bundle exec modootoday-check . _site <%= starter.check.join(" ") %>
 <% end -%>
 <% if mt["marketplace"].is_a?(Hash) && Gem::Version.new(theme.version) >= Gem::Version.new("1.15.0") -%>
       - name: Check marketplace artifacts
+<% if remote? && Gem::Version.new(theme.version) >= Gem::Version.new("1.18.0") -%>
+        run: ruby "$RUNNER_TEMP/mt-cli/exe/modootoday-marketplace" . --check
+<% else -%>
         run: <%= remote? ? "" : "bundle exec " %>modootoday-marketplace . --check
+<% end -%>
 <% end -%>
       - uses: actions/upload-pages-artifact@v5
         if: github.event_name != 'pull_request'

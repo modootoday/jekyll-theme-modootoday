@@ -27,7 +27,7 @@ const label = (t) => {
 // Decided by the table's shape, not its rendered text, so a page stacks the same tables in every language: three or
 // more columns always; two only when the region scrolls, which a word or code span longer than its column causes.
 const cols = (row) => [...(row?.cells || [])].reduce((n, c) => n + (c.colSpan || 1), 0);
-const crowded = (t) => cols(t.tHead.rows[0]) > 2 || t.parentElement.scrollWidth > t.parentElement.clientWidth + 1;
+const crowded = (t) => cols(t.tHead.rows[0]) > 2 || t.parentElement.scrollWidth > t.parentElement.clientWidth;
 
 const stackCrowded = (root) => {
   root.querySelectorAll(".mt-main .mt-table > table:not([data-mt-labelled], [class*='mt-table--'])").forEach((t) => {

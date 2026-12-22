@@ -141,9 +141,9 @@ jobs:
           path: tokens.json
           if-no-files-found: error
 
-  docs-qa:
-    name: docs site QA
-    # About ten minutes of browser checks: pull requests and the manual release check only.
+  docs-build:
+    name: docs build & static checks
+    # Pull requests and the manual release check only.
     if: github.event_name != 'push'
     runs-on: ubuntu-24.04
     env:
@@ -159,11 +159,6 @@ jobs:
         with:
           ruby-version: "3.3.4"
           bundler-cache: true
-      - uses: actions/setup-node@v7
-        with:
-          node-version: 24
-          cache: npm
-      - run: npm ci
       - name: Docs last_modified_at stamps match git (fix with bundle exec rake fix after committing)
         run: ruby exe/modootoday-stubs docs --last-modified --check
       - name: Docs source_revs.yml is up to date (fix with ruby exe/modootoday-stubs docs --source-revs --write)
@@ -182,18 +177,96 @@ jobs:
       # The PWA flows of npm run qa serve these: v1, v2, next and kill at /a, v1 at /b and at the origin root.
       - name: Build the PWA fixture site six times
         run: test/system/site/build-pwa.sh
+      - uses: actions/upload-artifact@v7
+        with:
+          name: docs-site
+          path: docs/_site
+          include-hidden-files: true
+          retention-days: 1
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v7
+        with:
+          name: pwa-sites
+          path: pkg/pwa
+          include-hidden-files: true
+          retention-days: 1
+          if-no-files-found: error
+
+  docs-audit:
+    name: docs audit (${{ matrix.shard }})
+    if: github.event_name != 'push'
+    needs: docs-build
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [pages-light, pages-dark, suite]
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - uses: actions/download-artifact@v8
+        with:
+          name: docs-site
+          path: docs/_site
+      - uses: actions/download-artifact@v8
+        with:
+          name: pwa-sites
+          path: pkg/pwa
       - name: Install Chromium
         run: test/system/site/install-browser.sh chromium
-      - name: Screenshots, axe, contrast, budgets, CSP, PWA flows
+      - name: Screenshots, axe, contrast, budgets, CSP, PWA flows (${{ matrix.shard }})
+        env:
+          QA_SHARD: ${{ matrix.shard }}
         run: npm run qa
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: docs-qa-${{ matrix.shard }}
+          path: qa-out
+          retention-days: 14
+
+  docs-webkit:
+    name: docs WebKit smoke
+    if: github.event_name != 'push'
+    needs: docs-build
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - uses: actions/download-artifact@v8
+        with:
+          name: pwa-sites
+          path: pkg/pwa
       # WebKit is a smoke test of offline reading only: registration, a kept page and the offline page.
       - name: Install WebKit
         run: test/system/site/install-browser.sh webkit
       - name: PWA offline smoke (WebKit)
         run: node test/system/audit/features/pwa.mjs pkg/pwa --browser=webkit --only=offline --smoke
-      - uses: actions/upload-artifact@v7
-        if: always()
-        with:
-          name: docs-qa
-          path: qa-out
-          retention-days: 14
+
+  # Preserves the single "docs site QA" check name for branch protection and release-status verification.
+  docs-qa:
+    name: docs site QA
+    if: always() && github.event_name != 'push'
+    needs: [docs-build, docs-audit, docs-webkit]
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Require all docs QA shards to succeed
+        env:
+          BUILD: ${{ needs.docs-build.result }}
+          AUDIT: ${{ needs.docs-audit.result }}
+          WEBKIT: ${{ needs.docs-webkit.result }}
+        run: |
+          echo "docs-build=$BUILD docs-audit=$AUDIT docs-webkit=$WEBKIT"
+          test "$BUILD" = "success" && test "$AUDIT" = "success" && test "$WEBKIT" = "success"
