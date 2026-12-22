@@ -4,7 +4,7 @@ require "minitest/autorun"
 require "fileutils"
 require "json"
 require "tmpdir"
-require_relative "../support/layout_site"
+require_relative "../../support/layout_site"
 
 class VersionsTest < Minitest::Test
   include LayoutSite

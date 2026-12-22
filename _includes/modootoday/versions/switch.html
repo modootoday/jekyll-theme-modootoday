@@ -30,8 +30,12 @@
   {%- if _vs_cfirst == "/" -%}
     {%- assign _vs_csz = _vs_cp.size -%}
     {%- assign _vs_bhead = _vs_base | slice: 0, _vs_csz -%}
+    {%- assign _vs_cm1 = _vs_csz | minus: 1 -%}
+    {%- assign _vs_ctrim = _vs_cp | slice: 0, _vs_cm1 -%}
     {%- if _vs_bhead == _vs_cp -%}
       {%- assign _vs_rel = _vs_base | remove_first: _vs_cp -%}
+    {%- elsif _vs_csz > 1 and _vs_base == _vs_ctrim -%}
+      {%- assign _vs_rel = "" -%}
     {%- endif -%}
   {%- endif -%}
 {%- endif -%}
@@ -56,7 +60,7 @@
     {%- else -%}{%- assign _vs_alt = _vp -%}{%- endif -%}
     {%- assign _vs_href = _vs_alt | relative_url -%}
   {%- endif -%}
-<li><a href="{{ _vs_href }}"{% if _vs_ext %}{% include modootoday/links/attrs.html url=_vp %}{% endif %}{% if _v.id == _vs_cur.id %} aria-current="true"{% endif %}>{{ _vl }}{% if _vs_ext %}{% include modootoday/brand/icon.html name="external" size=12 %}{% endif %}</a></li>
+<li><a href="{{ _vs_href | escape }}"{% if _vs_ext %}{% include modootoday/links/attrs.html url=_vp %}{% endif %}{% if _v.id == _vs_cur.id %} aria-current="true"{% endif %}>{{ _vl }}{% if _vs_ext %}{% include modootoday/brand/icon.html name="external" size=12 %}{% endif %}</a></li>
 {%- endfor -%}
 {%- endcapture -%}
 <details class="mt-ver mt-menu{% if include.style == "sidebar" %} mt-ver-sidebar{% endif %}"><summary aria-label="{{ mt_t_versions_label }}: {{ _vs_label }}" title="{{ mt_t_versions_label }}"><span class="mt-ver-label">{{ _vs_label }}</span>{% include modootoday/brand/icon.html name="chevron-down" size=14 %}</summary><ul>{{ _vs_items }}</ul></details>
