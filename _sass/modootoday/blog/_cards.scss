@@ -14,7 +14,7 @@
   // Inside .mt-doc (related posts) the document h2/h3 rules would add a rule and a 2em gap above the title.
   .mt-card-post .mt-card-post-title { margin: 0; padding: 0; border: 0; }
   .mt-card-post-meta :is(time, .mt-card-post-rt) { white-space: nowrap; }
-  .mt-card-post-title a { color: inherit; text-decoration: none; }
+  .mt-card-post-title a { display: inline-block; padding-block: .125rem; margin-block: -.125rem; color: inherit; text-decoration: none; }
   .mt-card-post-title a::after { content: ""; position: absolute; inset: 0; }
   .mt-card-post-title a:focus-visible { outline: none; }
   .mt-card-post:has(.mt-card-post-title a:focus-visible) { @include mt-focus-ring; outline-offset: calc(var(--mt-focus-offset, 2px) + 2px); border-radius: mt(radius); }
