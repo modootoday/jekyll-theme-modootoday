@@ -32,12 +32,12 @@ Several modules in `lib/modootoday/` also read theme files relative to `__dir__`
    - Build `modootoday-cli-$TAG.tar.gz` deterministically with `tar --sort=name --mtime=@0 --owner=0 --group=0 --numeric-owner -cf - ... | gzip -n > modootoday-cli-$TAG.tar.gz` (`gzip -n` zeroes the gzip header timestamp).
    - Write `SHA256SUMS` via `sha256sum modootoday-cli-$TAG.tar.gz > SHA256SUMS`.
    - Grant `attestations: write` on the `push` job alongside `contents: write`, `id-token: write`, and `actions: read`.
-   - Attest both `modootoday-cli-$TAG.tar.gz` and `SHA256SUMS` via `actions/attest-build-provenance`, and upload both assets to the GitHub Release idempotently.
+   - Attest both `modootoday-cli-$TAG.tar.gz` and `SHA256SUMS` via `actions/attest-build-provenance`, emit the offline Sigstore bundle `modootoday-cli-$TAG.sigstore.json`, and upload all three assets to the GitHub Release idempotently.
 3. **Track A starter workflow (`script/starters/templates/pages.yml.erb`, `remote?`)**:
    - Gate tarball adoption on `Gem::Version.new(theme.version) >= Gem::Version.new("1.18.0")` (preserving compatibility for pre-1.18 pinned starters).
    - Strictly validate the parsed `remote_theme` tag against `^v[0-9]+\.[0-9]+\.[0-9]+$` and fail closed if empty or malformed.
-   - Fetch `modootoday-cli-$TAG.tar.gz` and `SHA256SUMS` with `curl -fsSL` from the immutable tag release URL.
-   - Verify fail-closed **before** extracting: run `sha256sum -c SHA256SUMS` **and** `gh attestation verify` against `--repo modootoday/jekyll-theme-modootoday`. Declare `attestations: read` alongside `contents: read` in Track A `permissions:` and pass `GH_TOKEN: ${{ github.token }}` so `gh attestation verify` succeeds with a least-privilege workflow token. Never skip verification or fall back to extracting an unverified archive.
+   - Fetch `modootoday-cli-$TAG.tar.gz`, `SHA256SUMS`, and `modootoday-cli-$TAG.sigstore.json` with `curl -fsSL` from the immutable tag release URL.
+   - Verify fail-closed **before** extracting: run `sha256sum -c SHA256SUMS` **and** offline `gh attestation verify` using `--bundle modootoday-cli-$TAG.sigstore.json --repo modootoday/jekyll-theme-modootoday --signer-workflow modootoday/jekyll-theme-modootoday/.github/workflows/release.yml`. Because cross-repo callers cannot query another repository's attestations via `GITHUB_TOKEN` `attestations: read`, verifying against the attached bundle keeps Track A starter `permissions:` at least-privilege `contents: read`. Never skip verification or fall back to extracting an unverified archive.
    - Extract into `"$RUNNER_TEMP/mt-cli"` and invoke `ruby "$RUNNER_TEMP/mt-cli/exe/modootoday-check" . _site ...` (and `modootoday-marketplace . --check` when configured).
 4. **Track B starter workflow (`script/starters/templates/pages.yml.erb`, `!remote?`)**:
    - Add `actions/cache` for `.jekyll-cache` with strict key `jekyll-cache-${{ runner.os }}-${{ hashFiles('Gemfile.lock', '_config.yml', '_config.demo.yml') }}` and no broad `restore-keys:` fallback.
