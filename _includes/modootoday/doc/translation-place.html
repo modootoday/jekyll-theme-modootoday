@@ -2,8 +2,11 @@
   default (adr:modootoday/20261217133252): after the hero (section or header .mt-hero) when the first h1 sits in one,
   else under the first h1, else first in the first .mt-prose, else first. Sets mt_tn_html.{%- endcomment -%}
 {%- assign mt_tn_html = include.html -%}
+{%- assign _vn_out = "" -%}{%- if site.modootoday.versions.list.size > 0 -%}{%- capture _vn_out %}{% include modootoday/versions/note.html %}{% endcapture -%}{%- assign _vn_out = _vn_out | strip -%}{%- endif -%}
 {%- assign _tn_on = false -%}{%- if page.translation_of or page.translation_outdated == true -%}{%- assign _tn_on = true -%}{%- elsif site.modootoday.translation_lag == true and page.source_rev -%}{%- assign _tn_on = true -%}{%- endif -%}
-{%- if _tn_on -%}{%- capture _tn %}{% include modootoday/doc/translation-note.html %}{% endcapture -%}{%- assign _tn = _tn | strip -%}
+{%- assign _tn = "" -%}
+{%- if _tn_on -%}{%- capture _tn %}{% include modootoday/doc/translation-note.html %}{% endcapture -%}{%- assign _tn = _tn | strip -%}{%- endif -%}
+{%- assign _tn = _vn_out | append: _tn -%}
 {%- if _tn != "" -%}
 {%- if mt_tn_html contains "</h1>" -%}
 {%- assign _tnx = mt_tn_html | replace_first: "</h1>", "</h1><!--mt-tn-->" | split: "<!--mt-tn-->" -%}
@@ -26,4 +29,4 @@
 {%- elsif mt_tn_html contains '<div class="mt-prose">' -%}
 {%- assign _tn = '<div class="mt-prose">' | append: _tn -%}{%- assign mt_tn_html = mt_tn_html | replace_first: '<div class="mt-prose">', _tn -%}
 {%- else -%}{%- assign mt_tn_html = _tn | append: mt_tn_html -%}{%- endif -%}
-{%- endif -%}{%- endif -%}
+{%- endif -%}

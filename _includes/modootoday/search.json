@@ -5,11 +5,14 @@ prefixes left out). Each entry: modootoday/search/record.html. Pages are in URL 
 reorders the index.{%- endcomment -%}
 {%- assign _ms = site.modootoday.search -%}{%- assign _ms_words = _ms.words | default: 300 -%}{%- assign _ms_fields = _ms.fields -%}{%- assign _ms_exclude = _ms.exclude -%}{%- assign _ms_headings = _ms.headings -%}
 {%- assign _ms_lang = include.lang | default: page.lang | downcase -%}{%- if _ms_lang == "all" -%}{%- assign _ms_lang = "" -%}{%- endif -%}
+{%- assign _ms_ver = include.version | default: page.version | append: "" -%}
+{%- assign _ms_ver_on = false -%}{%- if site.modootoday.versions.list.size > 0 -%}{%- assign _ms_ver_on = true -%}{%- endif -%}
 {%- assign _ms_pages = site.pages | sort: "url" -%}
 [{%- assign _first = true -%}
 {%- for p in _ms_pages -%}{%- if p.title and p.search != false and p.layout != nil -%}{%- unless p.layout == "error" or p.layout == "redirect" or p.layout == "twin" or p.layout == "llms" or p.layout == "llms-full" or p.layout == "feed" or p.url contains ".json" or p.url contains ".txt" or p.url contains ".md" -%}
 {%- assign _ms_pl = p.lang | default: site.lang | default: "en" | downcase -%}{%- if _ms_lang == "" or _ms_pl == _ms_lang -%}
-{%- assign _msh = p.content | markdownify -%}{%- assign _mstx = _msh | strip_html | normalize_whitespace -%}{%- include modootoday/search/record.html p=p text=_mstx html=_msh -%}
+{%- assign _ms_vok = true -%}{%- if _ms_ver_on -%}{%- include modootoday/versions/resolve.html page=p -%}{%- if _ms_ver != "" -%}{%- unless mt_ver and mt_ver.id == _ms_ver -%}{%- assign _ms_vok = false -%}{%- endunless -%}{%- elsif mt_ver_older == true and site.modootoday.versions.search_older != true -%}{%- assign _ms_vok = false -%}{%- endif -%}{%- endif -%}
+{%- if _ms_vok -%}{%- assign _msh = p.content | markdownify -%}{%- assign _mstx = _msh | strip_html | normalize_whitespace -%}{%- include modootoday/search/record.html p=p text=_mstx html=_msh -%}{%- endif -%}
 {%- endif -%}
 {%- endunless -%}{%- endif -%}{%- endfor -%}
 {%- for p in site.posts -%}{%- if p.search != false -%}

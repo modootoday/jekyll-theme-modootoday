@@ -1,0 +1,61 @@
+{%- comment -%}Resolves the active docs version from site.modootoday.versions (adr:modootoday/20261222223501).
+  Inputs: include.page (default: page).
+  Sets: mt_ver_list, mt_ver_cur_id, mt_ver_cur, mt_ver, mt_ver_older (true when mt_ver.id != mt_ver_cur_id).
+  Precedence: target.version matching an entry id, else longest matching site-local path prefix after stripping
+  a non-default /<lang>/ prefix (matching on / boundary). Exits immediately when modootoday.versions is unset.{%- endcomment -%}
+{%- assign mt_ver_list = site.modootoday.versions.list -%}
+{%- assign mt_ver_cur_id = site.modootoday.versions.current -%}
+{%- assign mt_ver_cur = nil -%}
+{%- assign mt_ver = nil -%}
+{%- assign mt_ver_older = false -%}
+{%- if mt_ver_list and mt_ver_list.size > 0 -%}
+  {%- assign _vp = include.page | default: page -%}
+  {%- assign _vp_def = site.lang | default: "en" -%}
+  {%- assign _vp_lang = _vp.lang | default: _vp_def -%}{%- if _vp_lang == "all" -%}{%- assign _vp_lang = _vp_def -%}{%- endif -%}
+  {%- assign _vp_url = _vp.url | append: "" -%}
+  {%- assign _vp_base = _vp_url -%}
+  {%- if _vp_lang != _vp_def -%}
+    {%- assign _vp_lp = "/" | append: _vp_lang | append: "/" -%}
+    {%- assign _vp_lp_sz = _vp_lp.size -%}
+    {%- assign _vp_head = _vp_url | slice: 0, _vp_lp_sz -%}
+    {%- if _vp_head == _vp_lp -%}
+      {%- assign _vp_at = _vp_lp_sz | minus: 1 -%}
+      {%- assign _vp_base = _vp_url | slice: _vp_at, _vp_url.size -%}
+    {%- endif -%}
+  {%- endif -%}
+  {%- assign _vp_best = -1 -%}
+  {%- for _ve in mt_ver_list -%}
+    {%- if _ve.id == mt_ver_cur_id -%}{%- assign mt_ver_cur = _ve -%}{%- endif -%}
+    {%- if _vp.version and _ve.id == _vp.version -%}
+      {%- assign mt_ver = _ve -%}
+      {%- assign _vp_best = 999999 -%}
+    {%- elsif _vp_best < 999999 -%}
+      {%- assign _vep = _ve.path | append: "" -%}
+      {%- assign _vep_first = _vep | slice: 0, 1 -%}
+      {%- assign _vep_two = _vep | slice: 0, 2 -%}
+      {%- if _vep_first == "/" and _vep_two != "//" -%}
+        {%- assign _vep_sz = _vep.size -%}
+        {%- assign _vp_m = false -%}
+        {%- assign _vp_uhead = _vp_url | slice: 0, _vep_sz -%}
+        {%- assign _vp_bhead = _vp_base | slice: 0, _vep_sz -%}
+        {%- if _vp_uhead == _vep or _vp_bhead == _vep -%}{%- assign _vp_m = true -%}
+        {%- else -%}
+          {%- assign _vep_no_slash = _vep | slice: 0, _vep_sz -%}
+          {%- assign _vep_len_m1 = _vep_sz | minus: 1 -%}
+          {%- assign _vep_last = _vep | slice: _vep_len_m1, 1 -%}
+          {%- if _vep_last == "/" and _vep_sz > 1 -%}
+            {%- assign _vep_trim = _vep | slice: 0, _vep_len_m1 -%}
+            {%- if _vp_url == _vep_trim or _vp_base == _vep_trim -%}{%- assign _vp_m = true -%}{%- endif -%}
+          {%- endif -%}
+        {%- endif -%}
+        {%- if _vp_m and _vep_sz > _vp_best -%}
+          {%- assign mt_ver = _ve -%}
+          {%- assign _vp_best = _vep_sz -%}
+        {%- endif -%}
+      {%- endif -%}
+    {%- endif -%}
+  {%- endfor -%}
+  {%- if mt_ver and mt_ver_cur_id and mt_ver.id != mt_ver_cur_id -%}
+    {%- assign mt_ver_older = true -%}
+  {%- endif -%}
+{%- endif -%}

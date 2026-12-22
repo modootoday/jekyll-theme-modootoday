@@ -4,7 +4,8 @@ max_image_preview, max_video_preview, noarchive, unavailable_after, bing_groundi
 directives are printed; modootoday-check reports other keys (adr:modootoday/20261217004808, adr:modootoday/20261219144502).
 data-mt-sample marks noindex: true, the sample-page flag the checker reads.{%- endcomment -%}
 {%- assign _rb = page.robots -%}{%- assign _rd = "" -%}
-{%- if page.noindex or layout.mt_noindex or mt_showcase or _rb.noindex == true or _rb.index == false -%}{%- assign _rd = _rd | append: ", noindex" -%}{%- endif -%}
+{%- assign _ver_noindex = false -%}{%- if site.modootoday.versions.list.size > 0 and site.modootoday.versions.noindex_older != false -%}{%- include modootoday/versions/resolve.html -%}{%- if mt_ver_older == true and page.noindex != false and _rb.index != true and _rb.noindex != false -%}{%- assign _ver_noindex = true -%}{%- endif -%}{%- endif -%}
+{%- if page.noindex or layout.mt_noindex or mt_showcase or _rb.noindex == true or _rb.index == false or _ver_noindex -%}{%- assign _rd = _rd | append: ", noindex" -%}{%- endif -%}
 {%- assign _rf = "nofollow noimageindex notranslate indexifembedded none all" | split: " " -%}
 {%- for _f in _rf -%}{%- if _rb[_f] == true -%}{%- assign _rd = _rd | append: ", " | append: _f -%}{%- endif -%}{%- endfor -%}
 {%- if _rb.nosnippet == true -%}{%- assign _rd = _rd | append: ", nosnippet" -%}{%- endif -%}
