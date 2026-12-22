@@ -61,11 +61,11 @@ jobs:
           bundler-cache: true
       - id: pages
         uses: actions/configure-pages@v6
+<% if Gem::Version.new(theme.version) >= Gem::Version.new("1.18.0") -%>
       - name: Cache .jekyll-cache
         uses: actions/cache@v5
-        with:
-          path: .jekyll-cache
-          key: jekyll-cache-${{ runner.os }}-${{ hashFiles('Gemfile.lock', '_config.yml', '_config.demo.yml') }}
+        with: { path: .jekyll-cache, key: "jekyll-cache-${{ runner.os }}-${{ hashFiles('Gemfile.lock', '_config.yml', '_config.demo.yml') }}" }
+<% end -%>
 <% end -%>
       # The live demo only: in <%= starter.repo %>,
       # _config.demo.yml (the showcase and noindex) is merged into _config.yml for the build.
@@ -95,9 +95,7 @@ jobs:
         if: github.repository == '<%= starter.repo %>'
         run: mv "$RUNNER_TEMP/_config.yml" _config.yml
 <% if remote? -%>
-      # No --github-pages: the build above uses the Pages builder itself (no Gemfile.lock).
 <% if Gem::Version.new(theme.version) >= Gem::Version.new("1.18.0") -%>
-      # Fetch the verified zero-dep CLI tarball for the pinned tag (nokogiri is optional; only --links needs it).
       - name: Fetch and verify CLI tarball
         shell: bash
         run: |
@@ -115,6 +113,8 @@ jobs:
       - name: Check the built site
         run: ruby "$RUNNER_TEMP/mt-cli/exe/modootoday-check" . _site <%= starter.check.join(" ") %>
 <% else -%>
+      # No --github-pages here: the build above is the GitHub Pages builder itself, and there is no Gemfile.lock to read.
+      # The checker's version comes from the remote_theme pin, so a theme update leaves this workflow file unchanged.
       - name: Check the built site
         run: |
           gem install <%= theme.name %> -v "$(sed -n 's/^remote_theme: .*@v\([0-9.]*\)$/\1/p' _config.yml)" --no-document
