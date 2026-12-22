@@ -1,9 +1,9 @@
 ---
 id: plan:modootoday/20261222021000
 title: Stage 1 (v1.18.0) performance and CI acceleration and Stage 2 (v1.19.0) web standards plan
-status: draft
+status: archived
 created: 2026-12-22T02:10:00Z
-updated: 2026-12-22T02:10:00Z
+updated: 2026-12-22T07:15:25Z
 rel:
   governs: [.spec, .github/workflows, script/starters/templates/pages.yml.erb, _layouts, _includes/modootoday, _sass/modootoday, assets/js/modootoday, lib/modootoday, test/system/audit]
   depends_on: [adr:modootoday/20261219133600, sot:modootoday/governance-and-conventions, sot:modootoday/modularity-and-extensibility, sot:modootoday/technical-standards, adr:modootoday/20261221163516, adr:modootoday/20261221171129]

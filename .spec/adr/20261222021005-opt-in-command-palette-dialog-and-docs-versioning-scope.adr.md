@@ -1,9 +1,9 @@
 ---
 id: adr:modootoday/20261222021005
 title: Opt-in command palette dialog and deferral of versioned docs
-status: draft
+status: active
 created: 2026-12-22T02:10:05Z
-updated: 2026-12-22T02:10:05Z
+updated: 2026-12-22T07:15:24Z
 rel:
   governs: [assets/js/modootoday/chrome, assets/js/modootoday/chrome/search-keys.js, lib/modootoday/check/config/keys/pages/search.rb, _includes/modootoday/assets/registry.html]
   depends_on: [adr:modootoday/20261219133603, adr:modootoday/20261219144501, adr:modootoday/20261222021004]

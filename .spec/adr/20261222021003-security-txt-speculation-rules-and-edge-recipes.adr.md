@@ -1,9 +1,9 @@
 ---
 id: adr:modootoday/20261222021003
 title: Opt-in security.txt and speculation-rules layouts, TDMRep exclusion, and edge recipes
-status: draft
+status: active
 created: 2026-12-22T02:10:03Z
-updated: 2026-12-22T02:10:03Z
+updated: 2026-12-22T07:15:24Z
 rel:
   governs: [_layouts, _layouts/sitemap.html, lib/modootoday/check/layouts, lib/modootoday/check/cli.rb]
   depends_on: [sot:modootoday/technical-standards, adr:modootoday/20261217005009, adr:modootoday/20261219144502, adr:modootoday/20261221163515]
