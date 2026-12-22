@@ -1,9 +1,9 @@
 ---
 id: adr:modootoday/20261222021004
 title: View transition classes, WCAG 2.5.8 target size audit, and Trusted Types cleanup
-status: draft
+status: active
 created: 2026-12-22T02:10:04Z
-updated: 2026-12-22T02:10:04Z
+updated: 2026-12-22T07:15:24Z
 rel:
   governs: [_sass/modootoday/base/_transitions.scss, test/system/audit, test/system/audit/pages.mjs, assets/js/modootoday-mermaid.js, assets/js/modootoday/chrome/search.js, assets/js/modootoday/content/code-copy.js, assets/js/modootoday/pwa/offline.js, assets/js/modootoday/blog/comments.js]
   depends_on: [sot:modootoday/technical-standards, adr:modootoday/20261111044513, adr:modootoday/20261221163514]
