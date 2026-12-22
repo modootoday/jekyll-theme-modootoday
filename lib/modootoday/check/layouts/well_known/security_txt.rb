@@ -1,6 +1,7 @@
 # frozen_string_literal: true
 
 require "time"
+require_relative "../../build/marketplace/paths"
 
 module Modootoday
   module Check
@@ -13,6 +14,7 @@ module Modootoday
         CONTACT_URI = %r{\A(?:https://\S+|mailto:[^\s@]+@[^\s@]+)\z}
         ENC_URI = %r{\A(?:https://\S+|openpgp4fpr:[0-9A-Fa-f]{40}|dns:\S+)\z}
         LANG_TAG = /\A[A-Za-z]{2,8}(?:-[A-Za-z0-9]{1,8})*\z/
+        ISO_DATETIME = /\A\d{4}-\d{2}-\d{2}[Tt]\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:[Zz]|[+-]\d{2}:\d{2})\z/
         MAX_EXPIRES_DAYS = 366
         HTTPS_FIELDS = %w[acknowledgments canonical policy hiring csaf].freeze
 
@@ -70,9 +72,11 @@ module Modootoday
 
         def validate_expires(errs, warns, where, val)
           return errs << "#{where}: expires is required (ISO 8601 date-time)" if val.nil?
+          return errs << "#{where}: expires must be an ISO 8601 date-time with timezone offset (got #{val.inspect})" if val.is_a?(Date) && !val.is_a?(Time)
 
           raw = val.is_a?(Time) ? val.utc.iso8601 : val.to_s
           return errs << "#{where}: expires must not contain CR/LF" if raw.match?(/[\r\n]/)
+          return errs << "#{where}: expires must be an ISO 8601 date-time with timezone offset (got #{val.inspect})" unless val.is_a?(Time) || raw.strip.match?(ISO_DATETIME)
 
           t = val.is_a?(Time) ? val : Time.iso8601(raw.strip)
           now = Time.now.utc
@@ -114,7 +118,9 @@ module Modootoday
             next unless ctx.site && Dir.exist?(ctx.site)
 
             target = fm["permalink"] ? fm["permalink"].to_s.delete_prefix("/") : rel
-            ctx.errs << "#{rel}: built file #{target} is missing from site output" unless File.file?(File.join(ctx.site, target))
+            unless MarketplaceBuild::Paths.safe_site_file(ctx.site, target)
+              ctx.errs << "#{rel}: built file #{target} is missing or escapes site root"
+            end
           end
         end
 

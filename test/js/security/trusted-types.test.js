@@ -82,7 +82,7 @@ test("offline.js extracts title and og:site_name without DOMParser", async () =>
   w.DOMParser = function () { throw new Error("DOMParser must not be called"); };
   const store = {
     "mt:/:pages:1": {
-      "https://x.test/a/": "<title>Guide &amp; Tips · Site</title><meta content=\"Site\" property=\"og:site_name\">",
+      "https://x.test/a/": "<title-x>Wrong</title-x><title>Guide &amp; Tips · Site</title><meta data-property=\"og:site_name\" content=\"Fake\"><meta content=\"Site\" property=\"og:site_name\">",
     },
   };
   w.caches = {
@@ -112,7 +112,7 @@ test("modootoday-mermaid.js sanitizes SVG and invokes trustedTypes policy", asyn
   w.mermaid = {
     initialize() {},
     render: async () => ({
-      svg: '<svg xmlns="http://www.w3.org/2000/svg"><script>alert(1)</script><a href="javascript:alert(2)" onclick="alert(3)"><text>ok</text></a></svg>',
+      svg: '<svg xmlns="http://www.w3.org/2000/svg"><script>alert(1)</script><a id="a1" href="java&#x09;script:alert(2)" onclick="alert(3)"><text>ok</text></a><a id="a2" href="data:image/svg+xml,&lt;svg/&gt;">x</a></svg>',
     }),
   };
   vm.runInNewContext(src, {
@@ -127,8 +127,9 @@ test("modootoday-mermaid.js sanitizes SVG and invokes trustedTypes policy", asyn
   const fig = w.document.querySelector(".mt-mermaid");
   assert.ok(fig);
   assert.strictEqual(fig.querySelector("script"), null);
-  const link = fig.querySelector("a");
+  const link = fig.querySelector("#a1");
   assert.strictEqual(link.getAttribute("onclick"), null);
   assert.strictEqual(link.getAttribute("href"), null);
-  assert.strictEqual(fig.textContent.trim(), "ok");
+  assert.strictEqual(fig.querySelector("#a2").getAttribute("href"), null);
+  assert.strictEqual(fig.textContent.trim(), "okx");
 });

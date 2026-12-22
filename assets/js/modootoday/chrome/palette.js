@@ -93,8 +93,8 @@ export function open(root, box) {
   if (!state || state.doc !== doc || state.box !== box) {
     state = { doc, box, prev: null, ...build(doc, box) };
   }
-  state.prev = doc.activeElement;
   if (!state.dlg.open) {
+    state.prev = doc.activeElement;
     if (state.dlg.showModal) { state.dlg.showModal(); } else { state.dlg.setAttribute("open", ""); }
   }
   state.input.focus();

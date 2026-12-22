@@ -52,8 +52,9 @@ module Modootoday
           end
           return unless fm.key?("exclude")
 
-          unless fm["exclude"].is_a?(Array) && fm["exclude"].all? { |p| same_origin_pattern?(p) }
-            ctx.errs << "#{where}: exclude must be a list of same-origin paths starting with / (got #{fm['exclude'].inspect})"
+          list = fm["exclude"].is_a?(Array) ? fm["exclude"] : [fm["exclude"]]
+          unless !list.empty? && list.all? { |p| same_origin_pattern?(p) }
+            ctx.errs << "#{where}: exclude must be a same-origin path or list of paths starting with / (got #{fm['exclude'].inspect})"
           end
         end
 

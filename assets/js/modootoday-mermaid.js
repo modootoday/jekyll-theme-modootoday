@@ -20,7 +20,7 @@ const e=new DOMParser().parseFromString(p?p.createHTML(svg):k(svg),"image/svg+xm
 if(!e||e.localName!="svg"||e.querySelector("parsererror"))return;
 for(const x of [e,...e.querySelectorAll("*")]){
 if(br.test(x.localName)){x.remove();continue;}
-for(const a of [...x.attributes])if(/^on/i.test(a.name)||(/href$/i.test(a.name)&&/^\s*(java|vb)script:|data:text\/html/i.test(a.value)))x.removeAttribute(a.name);
+for(const a of [...x.attributes])if(/^on/i.test(a.name)||(/href$/i.test(a.name)&&/^(?:java|vb)script:|data:/i.test(a.value.replace(/[\s\x00-\x1f]+/g,""))))x.removeAttribute(a.name);
 }
 let f=i.f;
 if(!f){f=i.f=d.createElement("div");f.className="mt-mermaid";f.style.overflowX="auto";i.b.before(f);i.b.hidden=true;}

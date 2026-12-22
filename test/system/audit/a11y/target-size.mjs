@@ -29,7 +29,7 @@ export async function checkTargetSize(page, scheme, url, fails) {
       return rect.width > 0 && rect.height > 0;
     };
     const isInlineProse = (el) => {
-      if (el.tagName !== "A") return false;
+      if (el.tagName !== "A" || el.closest("nav")) return false;
       const cs = getComputedStyle(el);
       if (cs.display !== "inline") return false;
       return !!el.closest("p, li, dd, blockquote, figcaption, td, th");
@@ -66,7 +66,8 @@ export async function checkTargetSize(page, scheme, url, fails) {
         if (i === j) continue;
         const b = rects[j];
         if (a.el.contains(b.el) || b.el.contains(a.el)) continue;
-        if (hitsCircle(a.cx, a.cy, b) || Math.hypot(a.cx - b.cx, a.cy - b.cy) < min - 0.5) {
+        const bSmall = !(b.width >= min - 0.5 && b.height >= min - 0.5);
+        if (hitsCircle(a.cx, a.cy, b) || (bSmall && Math.hypot(a.cx - b.cx, a.cy - b.cy) < min - 0.5)) {
           spaced = false;
           break;
         }
