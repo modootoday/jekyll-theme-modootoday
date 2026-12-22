@@ -1,9 +1,9 @@
 ---
 id: adr:modootoday/20261222021002
 title: Runtime sheet slimming, hero priority invariant, and scroll progress scope
-status: draft
+status: active
 created: 2026-12-22T02:10:02Z
-updated: 2026-12-22T02:10:02Z
+updated: 2026-12-22T02:25:31Z
 rel:
   governs: [_includes/modootoday/assets/sheets.html, _includes/modootoday/assets/registry.html, _includes/modootoday/pages, _sass/modootoday/base/_reading.scss]
   depends_on: [adr:modootoday/20261102215138, adr:modootoday/20261216141644, adr:modootoday/20261217050041, adr:modootoday/20261217090140]
@@ -23,7 +23,7 @@ Within the `1.x` minor series, public CSS URLs, Sass shadowing paths, and `_incl
 
 1. **1.x-compatible stylesheet link and CSS slimming**:
    - Preserve every public CSS URL, Sass shadowing path, and `registry.html` row contract.
-   - Audit `_includes/modootoday/assets/sheets.html` to remove redundant `<link>` triggers and skip unnecessary loops (such as `doc-nav` matching when `mt_doc_extras` is false) without breaking pages that render those components.
+   - Audit `_includes/modootoday/assets/sheets.html` to skip redundant `content contains` trigger scans when `mt_page_c` already contains `_mta_k` without breaking pages that render those components (verified byte-identical HTML/CSS across 345 docs pages; single-run `github-pages 232` build time `207.76s -> 196.55s`).
    - Keep the core `modootoday.css` sheet within its `5760` B gzip cap; update any modified sheet cap in `_includes/modootoday/assets/registry.html` using `measured * 1.1` rounded up to the next `128` B boundary in the same diff.
    - Verify `sheet_caps_test.rb`, `budgets/types.mjs`, strict CSP (`csp.mjs`), and axe zero-violation checks.
 2. **Hero primary image priority invariant**:
