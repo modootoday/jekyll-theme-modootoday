@@ -1,9 +1,9 @@
 ---
 id: adr:modootoday/20261222021001
 title: CI docs site QA parallel sharding and table reflow rounding fix
-status: draft
+status: active
 created: 2026-12-22T02:10:01Z
-updated: 2026-12-22T02:10:01Z
+updated: 2026-12-22T02:25:31Z
 rel:
   governs: [.github/workflows/ci.yml, test/system/audit.mjs, test/system/audit/layout/table-reflow.mjs, assets/js/modootoday/data/table-stack.js]
   depends_on: [adr:modootoday/20261029210930, adr:modootoday/20261029211906, adr:modootoday/20261217122705, adr:modootoday/20261221163516]
@@ -27,7 +27,7 @@ Separately, the 320 px light audit occasionally flags table 2 in `docs/guides/co
 2. **Root-cause fix for the 320 px table reflow boundary flake**:
    - Reproduce the failure first before changing code.
    - Wait for `document.fonts.ready` and `settle(page, w)` in `test/system/audit/layout/table-reflow.mjs` so measurements occur on settled layout and webfont metrics.
-   - Align `assets/js/modootoday/data/table-stack.js` stacking detection with real overflow (`scrollWidth > clientWidth` or consistent rounding) rather than weakening the `9rem` column floor in the audit.
+   - Align `assets/js/modootoday/data/table-stack.js` stacking detection with real overflow (`scrollWidth > clientWidth`) rather than weakening the `9rem` column floor in the audit. Measured reproduction at 320 px light on `guides/configuration/` table 2: `clientWidth=272`, `scrollWidth=273`, table rect `273.266px` (`1.266px` real overflow), last column `144px` (`shown=142.734px < 143px`); removing `+ 1` stacks it cleanly with zero layout overflow.
    - Leave `docs/guides/configuration.md` untouched unless reproduction proves the table content geometry itself requires editing (coordinated with docs ownership).
 
 ## Consequences
