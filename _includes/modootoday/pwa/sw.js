@@ -9,7 +9,7 @@
 {%- assign _swa = mt_asset_v -%}{%- if _swa != mt_version -%}{%- assign _swa = mt_build_v -%}{%- endif -%}
 {%- include modootoday/assets/url.html path="/assets/js/modootoday/pwa/worker.js" -%}
 {%- assign _swp = site.modootoday.pwa.push -%}
-{%- if _swp.vapid_public_key and _swp.subscribe_url -%}
+{%- if _swp.vapid_public_key and _swp.vapid_public_key != "" and _swp.subscribe_url and _swp.subscribe_url != "" -%}
 {%- assign _swp_icon = "/assets/modootoday/icon-192.png" | relative_url -%}
 {%- if site.modootoday.pwa.icons.first.src -%}
   {%- for _ic in site.modootoday.pwa.icons -%}{%- if _ic.sizes == "192x192" -%}{%- assign _swp_icon = _ic.src | relative_url -%}{%- break -%}{%- endif -%}{%- endfor -%}

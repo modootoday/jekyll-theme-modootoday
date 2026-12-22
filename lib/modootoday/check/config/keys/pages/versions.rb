@@ -1,5 +1,7 @@
 # frozen_string_literal: true
 
+require "uri"
+
 module Modootoday
   module Check
     module Config
@@ -11,8 +13,8 @@ module Modootoday
         STATUSES = %w[current maintenance eol preview].freeze
         ID_RE = /\A[A-Za-z0-9][A-Za-z0-9._-]*\z/
         NAV_RE = /\A[A-Za-z0-9_-]+\z/
-        LOCAL_PATH = %r{\A/(?!/)([^\s?#]*/)?\z}
-        EXT_URL = %r{\Ahttps://[^/\s@?#:]+(?::\d+)?(?:/\S*)?\z}
+        BAD_URL_CHARS = /[\\"'<>\s\x00-\x1f]/
+        LOCAL_PATH = %r{\A/(?!/)([^\\"'<>\s?#\x00-\x1f]*/)?\z}
 
         module_function
 
@@ -29,8 +31,29 @@ module Modootoday
             errs << ".current must be a non-empty version id"
           elsif !ids.empty? && !ids.include?(cur)
             errs << ".current '#{cur}' is not in .list (known: #{ids.join(', ')})"
+          elsif list.is_a?(Array)
+            ce = list.find { |e| e.is_a?(Hash) && e["id"] == cur }
+            errs << ".current '#{cur}' must use a site-local path starting with /, not an external URL" if ce && ce["path"].to_s.start_with?("https://")
+            list.each_with_index do |e, i|
+              next unless e.is_a?(Hash) && e["status"] == "current" && e["id"] != cur
+
+              errs << ".list[#{i}].status 'current' does not match .current '#{cur}'"
+            end
           end
           errs.each { |e| ctx.errs << "_config.yml: #{path}#{e}" }
+        end
+
+        def valid_local_path?(p)
+          p.is_a?(String) && p.match?(LOCAL_PATH) && !p.split("/").include?("..")
+        end
+
+        def valid_ext_url?(u)
+          return false unless u.is_a?(String) && u.start_with?("https://") && !u.match?(BAD_URL_CHARS)
+
+          uri = URI.parse(u)
+          uri.scheme == "https" && uri.userinfo.nil? && !uri.host.to_s.empty? && (uri.port.nil? || uri.port.between?(1, 65_535))
+        rescue URI::InvalidURIError
+          false
         end
 
         def check_list(list, errs)
@@ -56,7 +79,7 @@ module Modootoday
               ids << id
             end
             p = entry["path"]
-            if !p.is_a?(String) || !(p.match?(LOCAL_PATH) || p.match?(EXT_URL))
+            if !(valid_local_path?(p) || valid_ext_url?(p))
               errs << "#{w}.path must be a site path starting and ending with / or an https:// URL (got #{p.inspect})"
             elsif p.start_with?("/")
               if paths.include?(p)

@@ -29,13 +29,13 @@
     let data = {};
     if (e.data) {
       try {
-        data = e.data.json() || {};
+        const parsed = e.data.json();
+        data = parsed && typeof parsed === "object" && !Array.isArray(parsed) ? parsed : {};
       } catch {
         data = { body: e.data.text() };
       }
     }
-    const title = typeof data.title === "string" && data.title.trim() ? data.title : (P.title || "");
-    if (!title) return;
+    const title = typeof data.title === "string" && data.title.trim() ? data.title : (P.title || sw.location.hostname || "Notification");
     const opts = {
       body: typeof data.body === "string" ? data.body : "",
       tag: typeof data.tag === "string" ? data.tag : undefined,

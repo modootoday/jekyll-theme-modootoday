@@ -63,9 +63,10 @@ export async function init(root) {
   for (const btn of buttons) {
     btn.addEventListener("click", async () => {
       if (btn.disabled) return;
-      btn.disabled = true;
+      buttons.forEach((b) => { b.disabled = true; });
       try {
         if (current) {
+          // Unsubscribe locally first so pushes stop immediately even if the backend request fails.
           const endpoint = current.endpoint;
           await current.unsubscribe();
           current = null;

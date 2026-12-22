@@ -41,7 +41,7 @@ class CheckVersionsConfigTest < CheckerCase
   end
 
   def test_invalid_entries_and_duplicates
-    config <<~YAML
+    config <<~'YAML'
       current: v1
       list:
         - {id: "bad id", path: /v1, label: "", status: old, nav: "a/b", extra: 1}
@@ -49,6 +49,11 @@ class CheckVersionsConfigTest < CheckerCase
         - {id: v1, path: /v1/}
         - {id: v2, path: "http://archive.example/"}
         - {id: v3, path: "https://user:pass@archive.example/"}
+        - {id: v4, path: "/\\evil.example/"}
+        - {id: v5, path: "/v1/../v2/"}
+        - {id: v6, path: "https://archive.example/v0/\"onmouseover=\"x"}
+        - {id: v7, path: "https://archive.example:99999/"}
+        - {id: v8, path: /v8/, status: current}
         - not-a-map
     YAML
     o, code = check
@@ -63,7 +68,12 @@ class CheckVersionsConfigTest < CheckerCase
     assert_includes o, "modootoday.versions.list[2].path '/v1/' is duplicated"
     assert_includes o, "modootoday.versions.list[3].path must be a site path"
     assert_includes o, "modootoday.versions.list[4].path must be a site path"
-    assert_includes o, "modootoday.versions.list[5] must be a map"
+    assert_includes o, "modootoday.versions.list[5].path must be a site path"
+    assert_includes o, "modootoday.versions.list[6].path must be a site path"
+    assert_includes o, "modootoday.versions.list[7].path must be a site path"
+    assert_includes o, "modootoday.versions.list[8].path must be a site path"
+    assert_includes o, "modootoday.versions.list[9].status 'current' does not match .current 'v1'"
+    assert_includes o, "modootoday.versions.list[10] must be a map"
   end
 
   def test_sidebar_and_false_switcher_and_empty_list

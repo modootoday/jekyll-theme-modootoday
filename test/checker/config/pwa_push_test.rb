@@ -52,6 +52,12 @@ class CheckPwaPushConfigTest < CheckerCase
 
     config "push: true\n"
     assert_includes check[0], "modootoday.pwa.push must be a map"
+
+    config "push:\n  vapid_public_key: \"#{VALID_KEY}\"\n  subscribe_url: \"/\\\\evil.example/sub\"\n  unsubscribe_url: \"https://push.example.org/sub\\\"x\"\n"
+    o2, code2 = check
+    assert_equal 1, code2
+    assert_includes o2, "modootoday.pwa.push.subscribe_url must be an https:// URL or site path"
+    assert_includes o2, "modootoday.pwa.push.unsubscribe_url must be an https:// URL or site path"
   end
 
   def test_c_push_warns_without_config

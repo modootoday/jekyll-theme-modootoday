@@ -56,7 +56,7 @@ module Modootoday
         when "push"
           pwa = ctx.mtc.is_a?(Hash) ? ctx.mtc["pwa"] : nil
           push = pwa.is_a?(Hash) && pwa["push"]
-          on = pwa.is_a?(Hash) && pwa["enabled"] == true && push.is_a?(Hash) && push["vapid_public_key"] && push["subscribe_url"]
+          on = pwa.is_a?(Hash) && pwa["enabled"] == true && push.is_a?(Hash) && !push["vapid_public_key"].to_s.strip.empty? && !push["subscribe_url"].to_s.strip.empty?
           ctx.warns << "#{w}: the push button never shows until _config.yml sets modootoday.pwa.enabled: true and modootoday.pwa.push" unless on
         when "details", "faq", "accordion"
           ex = s["exclusive"]

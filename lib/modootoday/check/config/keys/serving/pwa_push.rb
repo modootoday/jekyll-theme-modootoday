@@ -1,6 +1,7 @@
 # frozen_string_literal: true
 
 require "base64"
+require "uri"
 
 module Modootoday
   module Check
@@ -10,8 +11,8 @@ module Modootoday
       module PwaPush
         KEYS = %w[vapid_public_key subscribe_url unsubscribe_url].freeze
         B64URL = /\A[A-Za-z0-9_-]+\z/
-        HTTPS_URL = %r{\Ahttps://[^/\s@?#:]+(?::\d+)?(?:/\S*)?\z}
-        LOCAL_URL = %r{\A/(?!/)[^\s?#]*\z}
+        BAD_URL_CHARS = /[\\"'<>\s\x00-\x1f]/
+        LOCAL_URL = %r{\A/(?!/)[^\\"'<>\s?#\x00-\x1f]*\z}
 
         module_function
 
@@ -44,7 +45,14 @@ module Modootoday
         end
 
         def valid_endpoint?(u)
-          u.is_a?(String) && (u.match?(HTTPS_URL) || u.match?(LOCAL_URL))
+          return false unless u.is_a?(String) && !u.empty? && !u.match?(BAD_URL_CHARS)
+          return !u.split("/").include?("..") if u.match?(LOCAL_URL)
+          return false unless u.start_with?("https://")
+
+          uri = URI.parse(u)
+          uri.scheme == "https" && uri.userinfo.nil? && !uri.host.to_s.empty? && (uri.port.nil? || uri.port.between?(1, 65_535))
+        rescue URI::InvalidURIError
+          false
         end
       end
     end

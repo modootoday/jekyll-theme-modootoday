@@ -25,7 +25,10 @@
 {%- if _vn_vf == "/" -%}
   {%- assign _vn_vsz = _vn_vp.size -%}
   {%- assign _vn_bhead = _vn_base | slice: 0, _vn_vsz -%}
-  {%- if _vn_bhead == _vn_vp -%}{%- assign _vn_rel = _vn_base | remove_first: _vn_vp -%}{%- endif -%}
+  {%- assign _vn_vm1 = _vn_vsz | minus: 1 -%}
+  {%- assign _vn_vtrim = _vn_vp | slice: 0, _vn_vm1 -%}
+  {%- if _vn_bhead == _vn_vp -%}{%- assign _vn_rel = _vn_base | remove_first: _vn_vp -%}
+  {%- elsif _vn_vsz > 1 and _vn_base == _vn_vtrim -%}{%- assign _vn_rel = "" -%}{%- endif -%}
 {%- endif -%}
 {%- assign _vn_cp = mt_ver_cur.path | append: "" -%}
 {%- assign _vn_c8 = _vn_cp | slice: 0, 8 -%}
@@ -45,7 +48,7 @@
   {%- assign _vn_href = _vn_alt | relative_url -%}
 {%- endif -%}
 {%- assign _vn_vlabel = mt_ver.label | default: mt_ver.id | escape -%}
-{%- capture _vn_a %}<a href="{{ _vn_href }}">{{ mt_t_versions_latest }}</a>{% endcapture -%}
+{%- capture _vn_a %}<a href="{{ _vn_href | escape }}">{{ mt_t_versions_latest }}</a>{% endcapture -%}
 {%- if mt_ver.status == "preview" -%}
 <blockquote class="mt-callout mt-callout-note" data-variant="note" data-part="version" role="note">
   <p class="mt-callout-title">{% include modootoday/brand/icon.html name="note" size=16 %}<span data-nosnippet>{{ mt_t_callout_note }}</span></p>
