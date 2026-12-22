@@ -2,6 +2,8 @@
 - version: 1.18.0
   date: '2026-12-22'
   url: https://github.com/modootoday/jekyll-theme-modootoday/releases/tag/v1.18.0
+  summary: 1.18.0 focuses on release verification speed, CI parallelism, and runtime
+    efficiency without changing public `1.x` authoring or CSS shadowing contracts.
   sections:
   - name: Changed
     count: 4

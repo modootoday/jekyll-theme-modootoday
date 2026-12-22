@@ -15,6 +15,8 @@ Every release, newest first, with the opening words of each change. The full ent
 
 ### [1.18.0](https://github.com/modootoday/jekyll-theme-modootoday/releases/tag/v1.18.0) – 2026-12-22
 
+1.18.0 focuses on release verification speed, CI parallelism, and runtime efficiency without changing public `1.x` authoring or CSS shadowing contracts.
+
 - **Changed (4)**
   - Ship attested CLI tarball, shard docs QA, and fix 320px table reflow
   - Draft v1.18 upgrade, performance, roadmap, and SLSA/Sigstore registry
