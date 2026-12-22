@@ -53,6 +53,11 @@ module Modootoday
           pwa = ctx.mtc.is_a?(Hash) ? ctx.mtc["pwa"] : nil
           on = pwa.is_a?(Hash) && pwa["enabled"] == true
           ctx.warns << "#{w}: the Install button never shows until _config.yml sets modootoday.pwa.enabled: true" unless on
+        when "push"
+          pwa = ctx.mtc.is_a?(Hash) ? ctx.mtc["pwa"] : nil
+          push = pwa.is_a?(Hash) && pwa["push"]
+          on = pwa.is_a?(Hash) && pwa["enabled"] == true && push.is_a?(Hash) && push["vapid_public_key"] && push["subscribe_url"]
+          ctx.warns << "#{w}: the push button never shows until _config.yml sets modootoday.pwa.enabled: true and modootoday.pwa.push" unless on
         when "details", "faq", "accordion"
           ex = s["exclusive"]
           errs << "#{w}: exclusive: must be true, false, or a group name [A-Za-z0-9][A-Za-z0-9_-]*" if s.key?("exclusive") && !([true, false].include?(ex) || (ex.is_a?(String) && ex.match?(/\A[A-Za-z0-9][A-Za-z0-9_-]*\z/)))

@@ -10,6 +10,7 @@ domains:
     - { id: csp, name: Content Security Policy, version: level-3, status: active, url: "https://www.w3.org/TR/CSP3/" }
     - { id: sri, name: Subresource Integrity, version: rec, status: active, url: "https://www.w3.org/TR/SRI/" }
     - { id: web-app-manifest, name: Web App Manifest & Service Workers, version: living, status: active, url: "https://www.w3.org/TR/appmanifest/" }
+    - { id: w3c-push-api, name: W3C Push API & RFC 8292 VAPID, version: living, status: active, spec: "adr:modootoday/20261222223502", url: "https://www.w3.org/TR/push-api/" }
     - { id: trusted-types, name: Trusted Types, version: draft, status: experimental, spec: "adr:modootoday/20261222021004", url: "https://www.w3.org/TR/trusted-types/" }
   tokens_and_media:
     - { id: dtcg, name: Design Tokens Format Module, version: "legacy+2025.10", status: active, spec: "adr:modootoday/20261221163514", url: "https://www.designtokens.org/tr/2025.10/format/" }

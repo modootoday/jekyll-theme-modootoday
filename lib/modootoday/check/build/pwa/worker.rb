@@ -27,6 +27,11 @@ module Modootoday
           c["offline"].to_h.each_value do |url|
             ctx.errs << "#{f}: the offline page #{url} is not in the build (#{HINT}, then build)" unless File.file?(file(ctx, base, url))
           end
+          push = ctx.mtc.is_a?(Hash) ? ctx.mtc.dig("pwa", "push") : nil
+          if push.is_a?(Hash) && push["vapid_public_key"] && push["subscribe_url"]
+            raw = File.read(f)
+            ctx.errs << "#{f}: modootoday.pwa.push is set but sw.js does not import push-worker.js" unless raw.include?("pwa/push-worker.js") && c["push"].is_a?(Hash)
+          end
         end
 
         # The worker's constants, or nil when sw.js is missing or not the theme's.
