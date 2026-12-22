@@ -133,6 +133,8 @@ Starters per layout. "+" lists further starters that also show it.
 | sitemap | docs (opt-in Liquid-only `sitemap.xml` alternative to `jekyll-sitemap`; documented in the Configuration guide) |
 | schemamap, schema-feed | docs (opt-in Liquid-only NLWeb Schema Feeds; documented in the Structured data guide) |
 | indexnow | docs (a key file works only at a host root, so no starter under a `baseurl` ships one; the Configuration guide shows the stub) |
+| security-txt | docs (opt-in RFC 9116 `/.well-known/security.txt`; works only at a host root, documented in the Agents and API guides) |
+| speculation-rules | docs (opt-in WICG JSON edge header recipe; documented in the CSP and API guides) |
 | blog, post | blog + saas, company |
 | archive | blog + conference, newsroom |
 | author | blog + course, newsroom |

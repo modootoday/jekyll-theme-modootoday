@@ -4,7 +4,7 @@
   .mt-post-deck { margin: 0 0 1rem; font-size: 1.1875rem; line-height: 1.55; color: mt(muted-foreground); }
   .mt-byline { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem 1rem; font-size: mt-size(sm); line-height: mt-leading(sm); color: mt(muted-foreground); }
   .mt-byline p { display: flex; flex-wrap: wrap; align-items: center; gap: .375rem; margin: 0; }
-  .mt-byline a { color: mt(foreground); font-weight: 600; }
+  .mt-byline a { display: inline-flex; align-items: center; min-block-size: 1.5rem; margin-block: -.125rem; color: mt(foreground); font-weight: 600; }
   .mt-post-header > [data-part="terms"] { margin-block: .75rem 0; }
   .mt-dateline { color: mt(foreground); font-weight: 700; text-transform: uppercase; letter-spacing: .03em; }
   .mt-post-cover { margin: 1.5rem 0 0; }
