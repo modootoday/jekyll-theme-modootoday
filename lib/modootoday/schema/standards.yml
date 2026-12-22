@@ -2,7 +2,6 @@
 # Canonical prose: sot:modootoday/technical-standards (validated by test/project/spec_ids_test.rb).
 version: 1
 spec: sot:modootoday/technical-standards
-
 domains:
   web_platform:
     - id: html5
@@ -35,7 +34,6 @@ domains:
       version: living
       status: active
       url: https://www.w3.org/TR/appmanifest/
-
   tokens_and_media:
     - id: dtcg
       name: Design Tokens Format Module
@@ -54,7 +52,6 @@ domains:
       version: core
       status: active
       url: https://www.w3.org/TR/mathml-core/
-
   discovery_and_syndication:
     - id: schema-org
       name: Schema.org
@@ -96,7 +93,6 @@ domains:
       version: RFC-8615
       status: active
       url: https://www.rfc-editor.org/rfc/rfc8615
-
   agent_protocols:
     - id: llms-txt
       name: llms.txt
@@ -120,7 +116,6 @@ domains:
       status: active
       spec: adr:modootoday/20261219135600
       url: https://static-agent-marketplace.org/spec/draft/
-
   engineering_and_portability:
     - id: semver
       name: Semantic Versioning
