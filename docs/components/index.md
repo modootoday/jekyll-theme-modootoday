@@ -5,7 +5,7 @@ zoom: true
 title: Components
 description: Every component with the Markdown that produces it and the live result.
 schema: {faq: auto}
-examples: [badge, kbd, loading, progress, callout, callout-content, code, code-titles, filetree, quote, embed, figure, gallery, widget, chart, params, table, accordion, details, faq, steps, steps-headings, tabs, timeline, timeline-list, cards, cards-3, cards-4, buttons, contributors, install, linkcards, pricing, split, subscribe]
+examples: [badge, kbd, loading, progress, callout, callout-content, code, code-titles, filetree, quote, embed, figure, gallery, widget, chart, params, table, accordion, details, faq, steps, steps-headings, tabs, timeline, timeline-list, cards, cards-3, cards-4, buttons, contributors, install, linkcards, pricing, push, split, subscribe]
 sections:
   - group-text
   - badge
@@ -50,6 +50,7 @@ sections:
   - {c: install, name: install}
   - {c: linkcards, name: linkcards}
   - {c: pricing, name: pricing, recommended: 2}
+  - {c: push, name: push}
   - {c: split, name: split, visual: split-demo, decor: decor-demo, tag: "Illustration", side: start, ratio: "5:7", label: "A screen with a heading, two lines of text and a button"}
   - {c: subscribe, name: subscribe, bleed: true}
   - group-chrome
@@ -471,6 +472,12 @@ Keep these docs on your home screen and read them offline.
 - Support
 
 [Choose Team](#)
+
+## Push notifications
+
+`status:available` A `c: push` section renders its text, an opt-in notification toggle button, a live status message, and an unsupported-browser hint. The button stays hidden until the browser supports `PushManager` and `modootoday.pwa.push` (`vapid_public_key` and `subscribe_url`) is configured with `modootoday.pwa.enabled: true`. Permission is requested only when the reader clicks the button, and zero network requests are made on load. See [Installable site](../recipes/pwa.md#web-push).
+
+Receive release alerts in your browser.
 
 ## Split
 

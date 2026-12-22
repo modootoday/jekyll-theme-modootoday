@@ -2,7 +2,7 @@
 lang: ko
 permalink: /ko/components/kitchen-sink/
 translation_of: true
-source_rev: sha256:15c01e353e38
+source_rev: sha256:79eb95c4c4d9
 nav_order: 10
 title: 키친싱크
 description: 구현된 모든 컴포넌트와 변형을 한 페이지에 모아, 라이트·다크 모드와 화면 너비마다 모양이 어긋나지 않는지 눈으로 점검합니다.
@@ -53,6 +53,7 @@ sections:
   - {c: install, name: install}
   - {c: linkcards, name: linkcards}
   - {c: pricing, name: pricing, recommended: 2}
+  - {c: push, name: push}
   - {c: split, name: split, visual: split-demo, decor: decor-demo, tag: "일러스트", side: start, ratio: "5:7", label: "제목, 텍스트 두 줄, 버튼이 있는 화면"}
   - {c: split, name: split-code, visual: code, chrome: terminal}
   - {c: subscribe, name: subscribe, bleed: true}
@@ -522,6 +523,10 @@ gem install jekyll bundler
 - 지원
 
 [팀 선택](#)
+
+## 푸시 알림
+
+브라우저에서 릴리스 알림을 받습니다.
 
 ## 분할
 

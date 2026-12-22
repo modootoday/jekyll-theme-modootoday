@@ -2,7 +2,7 @@
 lang: ko
 permalink: /ko/guides/configuration/
 translation_of: true
-source_rev: sha256:c8d32d49b904
+source_rev: sha256:6d2c99d5aaa9
 nav_order: 20
 title: 설정
 description: _config.yml의 modootoday 키 아래에 두는 사이트 전체 설정을 모두 정리하고, 각 설정의 기본값, 바뀌는 점, 자세히 설명하는 페이지를 알려 줍니다.
@@ -28,7 +28,7 @@ modootoday:
   nav: main
 ```
 
-설명이 굵은 릴리스 번호로 시작하는 행은 그 번호의 릴리스가 추가한 키, 또는 기존 키의 새 형식(`edit_url: auto` 등)입니다. 더 오래된 gem에 고정한 사이트에는 아직 없습니다. **1.8** 표시가 있는 키는 `llms`, **1.7** 표시가 있는 키는 `heading_anchors`, `og_image`, `pwa`, `edit_url`, `feedback`, `build_link`, `banner`, `print`이고, **1.11** 표시가 있는 키는 `color`, `view_transitions`, `embed_consent`, `preset`이고, **1.13** 표시가 있는 키는 `feed`, `tabs_sync`, `zoom`, `reading_progress`, `content_visibility`이고, **1.14** 표시가 있는 키는 `robots`, `translation_lag`, `webmcp`, `marketplace`이고, **1.16** 표시가 있는 키는 `comments`입니다. 릴리스마다 추가된 내용은 [마이그레이션과 업그레이드](upgrade.ko.md#업그레이드)에 있습니다.
+설명이 굵은 릴리스 번호로 시작하는 행은 그 번호의 릴리스가 추가한 키, 또는 기존 키의 새 형식(`edit_url: auto` 등)입니다. 더 오래된 gem에 고정한 사이트에는 아직 없습니다. **1.8** 표시가 있는 키는 `llms`, **1.7** 표시가 있는 키는 `heading_anchors`, `og_image`, `pwa`, `edit_url`, `feedback`, `build_link`, `banner`, `print`이고, **1.11** 표시가 있는 키는 `color`, `view_transitions`, `embed_consent`, `preset`이고, **1.13** 표시가 있는 키는 `feed`, `tabs_sync`, `zoom`, `reading_progress`, `content_visibility`이고, **1.14** 표시가 있는 키는 `robots`, `translation_lag`, `webmcp`, `marketplace`이고, **1.16** 표시가 있는 키는 `comments`, **1.20** 표시가 있는 키는 `versions`입니다. 릴리스마다 추가된 내용은 [마이그레이션과 업그레이드](upgrade.ko.md#업그레이드)에 있습니다.
 
 | 키 | 기본값 | 하는 일 |
 |---|---|---|
@@ -68,11 +68,12 @@ modootoday:
 | `zoom` | `false` | **1.13** `true`면 문단이나 그림에 홀로 있는 사진과 스크린숏을 독자가 팝오버로 크게 열어 볼 수 있습니다. 스크립트는 쓰지 않습니다. front matter `zoom:`으로 페이지마다 정합니다. [그림](../components/index.ko.md#그림)을 보세요. |
 | `language_switcher` | 없음 | 언어 메뉴를 `header`(지구본 버튼)나 `footer`(언어 이름 목록)에 표시합니다. |
 | `translation_lag` | `false` | **1.14** `source_rev`가 `_data/source_revs.yml`(`modootoday-stubs --source-revs`가 생성)보다 뒤처진 번역 페이지에 경고 안내(`data-nosnippet`)를 표시합니다. [사이트 번역하기](translate-site.ko.md) 참고. |
+| `versions` | 없음 | **1.20** 선택형 버전별 문서: `{current, list, switcher, noindex_older, search_older}`. 각 `list` 항목은 `{id, path}`와 선택형 `label`, `status`(`current`, `maintenance`, `eol`, `preview`), `nav`(버전별 `_data/nav/<name>.yml`)를 받습니다. 헤더·사이드바 전환기, 비현행 버전 `data-nosnippet` 안내, 구버전 기본 `noindex`와 사이트맵 제외, 범위가 지정된 `search.json`(`include.version`)을 추가합니다. |
 | `og_image` | 없음 | **1.7** (맵 형식) 링크 미리보기의 기본 이미지입니다. 경로, 또는 이미지의 대체 텍스트(`og:image:alt`)와 크기를 더하는 `{path, alt, width, height}`입니다. 페이지의 `image:`가 우선하고, 그다음은 hero 이미지나 포스터입니다. 페이지의 `image.alt`나 `image_alt`는 그 이미지의 대체 텍스트입니다. |
 | `feed` | `/feed.xml`이 있으면 켜짐 | **1.13** 모든 페이지의 head에 사이트 피드(`/feed.xml`, 또는 피드가 있는 언어의 페이지에서는 `/<lang>/feed.xml`)를 Atom으로, `layout: podcast-feed` 페이지면 RSS로 연결하고, `category`나 `tag`가 없는 블로그 목록에 구독 링크를 더합니다. 피드 파일을 쓰지는 않습니다. 피드는 `layout: feed`를 쓴 `feed.xml` 페이지가 플러그인 없이 씁니다([작성자와 피드](../layouts/blog-news/index.ko.md#작성자와-피드) 참고). 그 페이지와 `jekyll-feed`는 둘 다 `/feed.xml`을 쓰므로 하나만 쓰세요. 설정하지 않으면 그 페이지가 빌드에 있을 때 연결하고, `true`면 항상, `false`면 연결하지 않습니다. |
 | `logo` | 없음 | `brand`면 사이트 제목 앞에 테마 마크를, 경로를 주면 그 이미지를 보여 줍니다. |
 | `favicon` | 없음 | `brand`면 테마 마크를, 경로를 주면 그 아이콘을 사이트 아이콘으로 씁니다. |
-| `pwa` | 끔 | **1.7** `enabled: true`면 사이트 제목, `theme_color`, 브랜드 마크로 만든 웹 앱 매니페스트를 연결해 브라우저가 사이트를 설치할 수 있고, 오프라인에서 읽을 수 있도록 서비스 워커를 등록합니다. `precache:`에는 더 보관할 사이트 경로를 적습니다(페이지는 front matter `pwa: precache`로 스스로 더할 수 있습니다). `shortcuts:`와 `screenshots:`는 앱 아이콘 메뉴와 설치 대화상자의 그림을 더합니다. `enabled: kill`은 스스로를 제거하는 워커를 내보냅니다. [설치할 수 있는 사이트](../recipes/pwa.ko.md)를 보세요. |
+| `pwa` | 끔 | **1.7** `enabled: true`면 사이트 제목, `theme_color`, 브랜드 마크로 만든 웹 앱 매니페스트를 연결해 브라우저가 사이트를 설치할 수 있고, 오프라인에서 읽을 수 있도록 서비스 워커를 등록합니다. `precache:`에는 더 보관할 사이트 경로를 적습니다(페이지는 front matter `pwa: precache`로 스스로 더할 수 있습니다). `shortcuts:`와 `screenshots:`는 앱 아이콘 메뉴와 설치 대화상자의 그림을 더합니다. `push:`(**1.20**)는 `c: push`와 함께 쓰는 선택형 BYO 웹 푸시(`vapid_public_key`, `subscribe_url`, 선택형 `unsubscribe_url`)를 더합니다. `enabled: kill`은 스스로를 제거하는 워커를 내보냅니다. [설치할 수 있는 사이트](../recipes/pwa.ko.md)를 보세요. |
 | `header` | `{compact_title: true}` | `compact_title: false`면 휴대폰에서도 로고 옆에 사이트 이름을 보여 줍니다. |
 | `csp` | 없음 | `strict`면 처음 그리기 전에 도는 테마 스크립트를 인라인 대신 파일로 불러옵니다. |
 | `asset_version` | `theme` | 테마 파일 URL의 `?v=`에 붙일 값입니다. `theme`은 버전, `build`는 커밋까지, `false`는 붙이지 않습니다. [성능](performance.ko.md#버전-붙은-자산-url) 참고. |

@@ -40,7 +40,7 @@ The theme's docs QA serves sample pages, among them the [strict CSP demo](https:
 
 To add math or diagrams under this policy, see [Math and diagrams](figures/math-diagrams.md). [Static diagrams](figures/math-diagrams.md#static-diagrams) and [static math](figures/math-diagrams.md#static-math) as MathML need nothing added: the page shows each diagram as an image from your site and each formula as MathML, with no script or inline style. Static math as KaTeX HTML needs `style-src 'unsafe-inline'`, because KaTeX writes `style` attributes. [Charts](figures/charts.md) need nothing added either when Chart.js is a file on your site: it sizes the canvas through the CSSOM, which `style-src 'self'` allows, and the docs QA opens the charts page, hovers a chart and clicks its legend under this policy with zero violations.
 
-A [web app manifest and its service worker](pwa.md) (`modootoday.pwa`) need nothing added: `manifest-src` and `worker-src` fall back to `default-src 'self'`, and the worker adds no inline script. A policy whose `default-src` is narrower needs `manifest-src 'self'` and `worker-src 'self'`.
+A [web app manifest and its service worker](pwa.md) (`modootoday.pwa`) need nothing added: `manifest-src` and `worker-src` fall back to `default-src 'self'`, and the worker adds no inline script. A policy whose `default-src` is narrower needs `manifest-src 'self'` and `worker-src 'self'`. If you enable `modootoday.pwa.push` with an external endpoint, add that origin to `connect-src`.
 
 ## Comments
 

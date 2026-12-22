@@ -2,7 +2,7 @@
 lang: ja
 permalink: /ja/components/kitchen-sink/
 translation_of: true
-source_rev: sha256:15c01e353e38
+source_rev: sha256:79eb95c4c4d9
 nav_order: 10
 title: キッチンシンク
 description: 実装済みのすべてのコンポーネントとバリエーションを 1 ページに集め、ライトとダーク、画面の幅ごとに見た目が崩れていないかを目で確認します。
@@ -53,6 +53,7 @@ sections:
   - {c: install, name: install}
   - {c: linkcards, name: linkcards}
   - {c: pricing, name: pricing, recommended: 2}
+  - {c: push, name: push}
   - {c: split, name: split, visual: split-demo, decor: decor-demo, tag: "イラスト", side: start, ratio: "5:7", label: "見出し、2 行のテキスト、ボタンがある画面"}
   - {c: split, name: split-code, visual: code, chrome: terminal}
   - {c: subscribe, name: subscribe, bleed: true}
@@ -522,6 +523,10 @@ gem install jekyll bundler
 - サポート
 
 [チームを選ぶ](#)
+
+## プッシュ通知
+
+ブラウザーでリリース通知を受け取ります。
 
 ## 分割
 

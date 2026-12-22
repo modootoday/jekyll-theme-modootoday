@@ -49,6 +49,7 @@ sections:
   - {c: install, name: install}
   - {c: linkcards, name: linkcards}
   - {c: pricing, name: pricing, recommended: 2}
+  - {c: push, name: push}
   - {c: split, name: split, visual: split-demo, decor: decor-demo, tag: "Illustration", side: start, ratio: "5:7", label: "A screen with a heading, two lines of text and a button"}
   - {c: split, name: split-code, visual: code, chrome: terminal}
   - {c: subscribe, name: subscribe, bleed: true}
@@ -518,6 +519,10 @@ Two plans; the second is recommended.
 - Support
 
 [Choose Team](#)
+
+## Push notifications
+
+Receive release alerts in your browser.
 
 ## Split
 

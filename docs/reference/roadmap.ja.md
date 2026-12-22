@@ -2,7 +2,7 @@
 lang: ja
 permalink: /ja/reference/roadmap/
 translation_of: true
-source_rev: sha256:684845c501d1
+source_rev: sha256:92f7c9749445
 nav_order: 50
 title: ロードマップ
 description: テーマがいまサポートしている機能、動作する環境とバージョン、次に計画している作業のテーマをまとめます。進み具合はリポジトリの Issue で追えます。
@@ -37,6 +37,7 @@ last_modified_at: 2026-12-22T02:21:36+00:00
 - 任意の入れ子の構造化データ厳格チェック（`--strict-schema` / `modootoday.schema.strict`）、古い Sass パーシャルパスの移行診断、diff 可読性と Jekyll 4 行マークフックの説明、`c: details`・`c: faq`・`c: accordion` の任意 `exclusive:` グループ化。
 - Track A スターター向けのオフライン Sigstore バンドル付き `modootoday-cli` リリースアーカイブ検証、Track B ワークフロー向けの厳密キー `.jekyll-cache`、並列 `docs site QA` シャーディングと 320px 表リフローの丸め修正、`1.x` 互換のスタイルシート・ヒーロー・読み進み表示チェック。
 - 任意の `layout: security-txt`（RFC 9116）、`layout: speculation-rules`（WICG JSON）、段階的な `view-transition-class`、WCAG 2.2 SC 2.5.8 ターゲットサイズ監査、テーマスクリプトの Trusted Types シンク整理、任意の `Cmd/Ctrl+K` コマンドパレット（`modootoday.search.palette: true`）。
+- 任意のバージョン別ドキュメント（`modootoday.versions`）の Liquid プレフィックス解決、ヘッダー・サイドバー切り替え、バージョン別ナビゲーション、旧版・プレビュー案内、`noindex_older`・検索スコープ制御。さらに条件付き `push-worker.js` と RFC 8292 公開鍵検証を備えた任意の BYO Web プッシュ（`modootoday.pwa.push`、`c: push`）。
 
 ## 互換性
 
@@ -46,7 +47,5 @@ last_modified_at: 2026-12-22T02:21:36+00:00
 ## 今後
 
 次に予定している作業で、順序は約束しません。新しいコンポーネントとオプションは、既存のサイトを壊さずに追加します。
-
-その後は、それぞれ設計の決定を先に行ってから、バージョンごとのドキュメントと Web プッシュを扱います。
 
 マークアップの約束を変えられる次のメジャーバージョンまで見送るもの: コードの行の印とスクリプトなしのタブ切り替え（[決定の記録](https://github.com/modootoday/jekyll-theme-modootoday/blob/main/.spec/adr/20261216141824-code-line-marks-and-script-free-tabs-stay-out-of-1-x.adr.md)）、そして入れ子の構造化データの問題を警告ではなくエラーとして報告すること。

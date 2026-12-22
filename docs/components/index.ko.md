@@ -2,14 +2,14 @@
 lang: ko
 permalink: /ko/components/
 translation_of: true
-source_rev: sha256:360d9af08694
+source_rev: sha256:6d2e44d82dda
 nav_order: 0
 layout: examples
 zoom: true
 title: 컴포넌트
 description: 모든 컴포넌트를 만드는 Markdown 소스와 실제 렌더링 결과를 나란히 보여 주므로, 원하는 모양을 골라 소스를 그대로 복사해 쓸 수 있습니다.
 schema: {faq: auto}
-examples: [badge, kbd, loading, progress, callout, callout-content, code, code-titles, filetree, quote, embed, figure, gallery, widget, chart, params, table, accordion, details, faq, steps, steps-headings, tabs, timeline, timeline-list, cards, cards-3, cards-4, buttons, contributors, install, linkcards, pricing, split, subscribe]
+examples: [badge, kbd, loading, progress, callout, callout-content, code, code-titles, filetree, quote, embed, figure, gallery, widget, chart, params, table, accordion, details, faq, steps, steps-headings, tabs, timeline, timeline-list, cards, cards-3, cards-4, buttons, contributors, install, linkcards, pricing, push, split, subscribe]
 sections:
   - group-text
   - badge
@@ -54,6 +54,7 @@ sections:
   - {c: install, name: install}
   - {c: linkcards, name: linkcards}
   - {c: pricing, name: pricing, recommended: 2}
+  - {c: push, name: push}
   - {c: split, name: split, visual: split-demo, decor: decor-demo, tag: "일러스트", side: start, ratio: "5:7", label: "제목, 텍스트 두 줄, 버튼이 있는 화면"}
   - {c: subscribe, name: subscribe, bleed: true}
   - group-chrome
@@ -475,6 +476,12 @@ sudo apt install ruby-full
 - 지원
 
 [팀 선택](#)
+
+## 푸시 알림
+
+`status:available` `c: push` 섹션은 본문, 선택형 알림 전환 버튼, 실시간 상태 메시지, 미지원 브라우저 안내 문장을 출력합니다. 버튼은 브라우저가 `PushManager`를 지원하고 `modootoday.pwa.enabled: true`와 함께 `modootoday.pwa.push`(`vapid_public_key`, `subscribe_url`)가 설정될 때까지 숨겨져 있습니다. 권한은 독자가 버튼을 클릭할 때만 요청하며 초기 로드 시에는 네트워크 요청을 보내지 않습니다. [설치할 수 있는 사이트](../recipes/pwa.ko.md#웹-푸시)를 참고하세요.
+
+브라우저에서 릴리스 알림을 받습니다.
 
 ## 분할
 

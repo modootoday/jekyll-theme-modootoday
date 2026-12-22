@@ -198,9 +198,21 @@ pwa:
   close: "Tutup"
   install: "Pasang"
   install_hint: "Anda juga dapat memasang situs ini dari menu atau menu berbagi browser."
+  push_enable: "Aktifkan notifikasi"
+  push_disable: "Nonaktifkan notifikasi"
+  push_enabled: "Notifikasi diaktifkan."
+  push_disabled: "Notifikasi dinonaktifkan."
+  push_denied: "Notifikasi diblokir di pengaturan browser Anda."
+  push_unsupported: "Notifikasi push tidak tersedia di browser ini."
+  push_error: "Tidak dapat memperbarui pengaturan notifikasi. Silakan coba lagi."
 translation:
   note: "Halaman ini diterjemahkan dari [original]; jika ada perbedaan, naskah asli yang berlaku."
   original: "naskah asli"
   outdated: "Terjemahan ini mungkin sudah kedaluwarsa; lihat [original] untuk versi terbaru."
 repo: {stars: "Bintang", forks: "Fork", license: "Lisensi", release: "Rilis", contributors: "Kontributor"}
 comments: {label: "Komentar", load: "Muat komentar", notice: "Komentar dimuat dari giscus.app. Tidak ada permintaan eksternal yang dikirim sebelum Anda mengklik."}
+versions:
+  label: "Versi"
+  older: "Anda sedang melihat dokumentasi untuk [version]. Lihat [latest] untuk rilis saat ini."
+  preview: "Anda sedang melihat dokumentasi pratinjau untuk [version]. Lihat [latest] untuk rilis saat ini."
+  latest: "versi terbaru"

@@ -33,6 +33,7 @@ last_modified_at: 2026-12-22T02:21:36+00:00
 - Opt-in strict nested structured-data checks (`--strict-schema` / `modootoday.schema.strict`), migration diagnostics for older Sass partial paths, diff styling with Jekyll 4 line-mark hook docs, and optional `exclusive:` grouping on `c: details`, `c: faq`, and `c: accordion`.
 - Verified `modootoday-cli` release tarball with offline Sigstore bundle for Track A starters, strict-key `.jekyll-cache` for Track B workflows, parallel `docs site QA` sharding with a 320 px table reflow rounding fix, and `1.x`-compatible stylesheet/hero/scroll-progress checks.
 - Opt-in `layout: security-txt` (RFC 9116), `layout: speculation-rules` (WICG JSON), progressive `view-transition-class`, WCAG 2.2 SC 2.5.8 target-size audit, Trusted Types sink cleanup across theme scripts, and opt-in `Cmd/Ctrl+K` command palette (`modootoday.search.palette: true`).
+- Opt-in versioned docs (`modootoday.versions`) with Liquid prefix matching, header/sidebar switcher, per-version navigation, older/preview notices, and `noindex_older`/search scoping; plus opt-in BYO Web Push (`modootoday.pwa.push`, `c: push`) with conditional `push-worker.js` import and RFC 8292 public-key checks.
 
 ## Compatibility
 
@@ -42,7 +43,5 @@ last_modified_at: 2026-12-22T02:21:36+00:00
 ## Next
 
 The work planned next, in no promised order. New components and options are added without breaking existing sites.
-
-Later, each with its own design decision first: versioned docs and web push.
 
 Held for the next major version, when the markup contract can change: code line marks and a script-free tab switch ([the decision](https://github.com/modootoday/jekyll-theme-modootoday/blob/main/.spec/adr/20261216141824-code-line-marks-and-script-free-tabs-stay-out-of-1-x.adr.md)), and nested structured-data problems reported as errors instead of warnings.

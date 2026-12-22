@@ -198,9 +198,21 @@ pwa:
   close: "閉じる"
   install: "インストール"
   install_hint: "ブラウザーのメニューや共有メニューからもこのサイトをインストールできます。"
+  push_enable: "通知を受け取る"
+  push_disable: "通知をオフにする"
+  push_enabled: "通知を有効にしました。"
+  push_disabled: "通知を無効にしました。"
+  push_denied: "ブラウザーの設定で通知がブロックされています。"
+  push_unsupported: "このブラウザーではプッシュ通知を利用できません。"
+  push_error: "通知設定を更新できませんでした。もう一度お試しください。"
 translation:
   note: "このページは[original]の翻訳です。内容が異なる場合は原文が優先されます。"
   original: "原文"
   outdated: "この翻訳は古い可能性があります。最新の内容は[original]を確認してください。"
 repo: {stars: "スター", forks: "フォーク", license: "ライセンス", release: "リリース", contributors: "コントリビューター"}
 comments: {label: "コメント", load: "コメントを読み込む", notice: "コメントは giscus.app から読み込まれます。クリックするまで外部リクエストは送信されません。"}
+versions:
+  label: "バージョン"
+  older: "現在は [version] のドキュメントを表示しています。最新の内容は[latest]をご覧ください。"
+  preview: "現在は [version] のプレビュー版ドキュメントを表示しています。最新の内容は[latest]をご覧ください。"
+  latest: "最新バージョン"

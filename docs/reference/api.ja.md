@@ -2,7 +2,7 @@
 lang: ja
 permalink: /ja/reference/api/
 translation_of: true
-source_rev: sha256:31b1a015c938
+source_rev: sha256:54875134d348
 nav_order: 10
 title: 公開 API
 description: このテーマがサイト向けに文書化している名前、クラス、include、ファイルをまとめます。メジャーバージョンの中では変わらず、変わるときの決まりも説明します。
@@ -110,6 +110,7 @@ last_modified_at: 2026-12-22T02:21:36+00:00
 | 料金プラン | `.mt-plans` | `.mt-plan`、その `h3`、リンクだけの `p.mt-actions` | `.mt-plan-recommended` と `.mt-plan-flag` |
 | 購読 | `section.mt-c-subscribe` | `form.mt-subscribe`、`label`、`input[type=email]`、`button` | — |
 | インストール | `section.mt-c-install` | `button.mt-install`（ブラウザーがインストールを提案するまで `[hidden]`）、`p.mt-install-hint` | インストールしたアプリの中ではセクションに `[hidden]` |
+| プッシュ通知 | `section.mt-c-push` | `button.mt-push`（PushManager と `pwa.push` の準備ができるまで `[hidden]`）、`.mt-push-status`、`.mt-push-hint` | `[aria-pressed=true]`、`[disabled]` |
 | 分割 | `section.mt-c-split` | `.mt-section-in` > `.mt-section-body` + `.mt-section-visual` | `.mt-split-start`、`.mt-split-5-7`、`.mt-split-code`、`.mt-split-terminal` |
 | インライン追加要素 | `div.mt-code`, `span.mt-progress`, `div.mt-embed` | `.mt-code-title`, `progress`, `iframe` | — |
 | 読み込み表示（任意シート） | `.mt-spinner`, `.mt-topbar`, `.mt-skeleton` | `.mt-skeleton-text`, `-card`, `-image`, `-avatar`, `-row`; `.mt-ratio-16x9`, `-4x3`, `-1x1` | `[aria-busy=true]`, `[role=status]` |
@@ -150,6 +151,7 @@ last_modified_at: 2026-12-22T02:21:36+00:00
 - パラメーター表: 40rem 未満で `table.mt-table--stack` として積み重なります。
 - 購読: `form.mt-subscribe` は action を設定したときに出ます。
 - インストール: `pwa/install.js` は `modootoday.pwa.enabled: true` のとき、このセクションがあるページで読み込まれます。オフのときボタンは隠れたままで、案内文だけが表示されます。
+- プッシュ通知: `pwa/push.js` は `modootoday.pwa.enabled: true` と `modootoday.pwa.push` の両方があるときだけ読み込まれ、`sw.js` もそのときだけ `pwa/push-worker.js` を読み込みます。権限はクリック時のみ要求します。
 - 分割: `.mt-section-body` には `h2` と本文、`.mt-section-visual` には `visual:` の include が入ります。`hero: {c: split}` は `section.mt-hero` を同じラッパーで包み、`h1`、リード、チェックの行、アクションは `.mt-section-body` に入ります。`visual: code` は最初のコードブロックを `div.mt-section-visual.mt-split-code` に入れ、`chrome: terminal` は `.mt-split-terminal` と `div.mt-split-bar`(`aria-hidden`)を加えます。
 - 記事ヘッダー: `.mt-byline` の中に `.mt-byline-authors` > `.mt-post-author` と `.mt-byline-dates` > `time` があり、`p.mt-post-meta` にはタグのバッジが入ります。
 - 検索: 状態の値は `modootoday.search` から付きます。`modootoday.search.palette: true` は `[data-palette]` を付け、`Cmd/Ctrl+K` の `<dialog>` コマンドパレットモジュール（`assets/js/modootoday/chrome/palette.js`）を遅延読み込みします。

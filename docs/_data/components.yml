@@ -15,6 +15,7 @@ install: {i18n: [pwa.install, pwa.install_hint], slots: {lead: {min: 1}}, parts:
 linkcards: {slots: {items: {min: 1}}, parts: [section.mt-c-linkcards, ul > li > a]}
 params: {i18n: [params.required], slots: {rows: {min: 1}}, parts: [section.mt-c-params, 'th[scope=col]', .mt-param-required]}
 pricing: {i18n: [pricing.recommended], params: {recommended: {required: false}}, slots: {panels: {min: 1}}, parts: [.mt-plans, .mt-plan, .mt-plan-recommended, .mt-plan-flag]}
+push: {i18n: [pwa.push_enable, pwa.push_disable, pwa.push_enabled, pwa.push_disabled, pwa.push_denied, pwa.push_unsupported, pwa.push_error], slots: {lead: {min: 1}}, parts: [section.mt-c-push, button.mt-push, .mt-push-status, .mt-push-hint]}
 quote: {slots: {quotes: {min: 1}}, parts: [figure.mt-quote, figcaption]}
 split: {params: {side: {allowed: [start, end], required: false}, ratio: {allowed: ["1:1", "5:7"], required: false}}, parts: [section.mt-c-split, .mt-section-in, .mt-section-body, .mt-section-visual, .mt-split-start, .mt-split-5-7]}
 steps: {slots: [{items: {min: 1}}, {panels: {min: 1}}], parts: [section.mt-c-steps, ol > li]}

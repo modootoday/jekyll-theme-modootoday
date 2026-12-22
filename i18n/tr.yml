@@ -198,9 +198,21 @@ pwa:
   close: "Kapat"
   install: "Yükle"
   install_hint: "Bu siteyi tarayıcınızın menüsünden veya paylaş menüsünden de yükleyebilirsiniz."
+  push_enable: "Bildirimleri aç"
+  push_disable: "Bildirimleri kapat"
+  push_enabled: "Bildirimler açıldı."
+  push_disabled: "Bildirimler kapatıldı."
+  push_denied: "Bildirimler tarayıcı ayarlarınızda engellenmiş."
+  push_unsupported: "Bu tarayıcıda anlık bildirimler kullanılamıyor."
+  push_error: "Bildirim ayarları güncellenemedi. Lütfen tekrar deneyin."
 translation:
   note: "Bu sayfa [original] çevrilmiştir; farklılık olursa asıl sayfa geçerlidir."
   original: "asıl sayfadan"
   outdated: "Bu çeviri güncel olmayabilir; en son sürümü [original] kontrol edin."
 repo: {stars: "Yıldız", forks: "Çatal", license: "Lisans", release: "Sürüm", contributors: "Katkıda bulunanlar"}
 comments: {label: "Yorumlar", load: "Yorumları yükle", notice: "Yorumlar giscus.app adresinden yüklenir. Tıklayana kadar harici istek gönderilmez."}
+versions:
+  label: "Sürüm"
+  older: "[version] sürümünün belgelerini görüntülüyorsunuz. Güncel sürüm için [latest] sayfasına bakın."
+  preview: "[version] sürümünün önizleme belgelerini görüntülüyorsunuz. Güncel sürüm için [latest] sayfasına bakın."
+  latest: "en son sürüm"

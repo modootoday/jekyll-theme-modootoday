@@ -198,9 +198,21 @@ pwa:
   close: "Chiudi"
   install: "Installa"
   install_hint: "Puoi anche installare questo sito dal menu o dal menu di condivisione del browser."
+  push_enable: "Attiva notifiche"
+  push_disable: "Disattiva notifiche"
+  push_enabled: "Le notifiche sono attive."
+  push_disabled: "Le notifiche sono disattivate."
+  push_denied: "Le notifiche sono bloccate nelle impostazioni del browser."
+  push_unsupported: "Le notifiche push non sono disponibili in questo browser."
+  push_error: "Impossibile aggiornare le impostazioni delle notifiche. Riprova."
 translation:
   note: "Questa pagina è una traduzione dell’[original]; in caso di differenze vale l’originale."
   original: "originale"
   outdated: "Questa traduzione potrebbe non essere aggiornata; consulta l’[original] per la versione più recente."
 repo: {stars: "Stelle", forks: "Fork", license: "Licenza", release: "Rilascio", contributors: "Collaboratori"}
 comments: {label: "Commenti", load: "Carica commenti", notice: "I commenti vengono caricati da giscus.app. Nessuna richiesta esterna viene inviata prima del clic."}
+versions:
+  label: "Versione"
+  older: "Stai visualizzando la documentazione per [version]. Consulta la [latest] per la versione attuale."
+  preview: "Stai visualizzando la documentazione di anteprima per [version]. Consulta la [latest] per la versione attuale."
+  latest: "versione più recente"

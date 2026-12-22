@@ -2,7 +2,7 @@
 lang: ko
 permalink: /ko/reference/api/
 translation_of: true
-source_rev: sha256:31b1a015c938
+source_rev: sha256:54875134d348
 nav_order: 10
 title: 공개 API
 description: 이 테마가 사이트용으로 문서화한 이름, 클래스, include, 파일을 정리합니다. 이들은 메이저 버전 안에서 그대로 유지되며, 바뀌는 방식도 설명합니다.
@@ -110,6 +110,7 @@ last_modified_at: 2026-12-22T02:21:36+00:00
 | 요금제 | `.mt-plans` | `.mt-plan`, 그 `h3`, 링크만 있는 `p.mt-actions` | `.mt-plan-recommended`와 `.mt-plan-flag` |
 | 구독 | `section.mt-c-subscribe` | `form.mt-subscribe`, `label`, `input[type=email]`, `button` | — |
 | 설치 | `section.mt-c-install` | `button.mt-install`(브라우저가 설치를 제안할 때까지 `[hidden]`), `p.mt-install-hint` | 설치된 앱 안에서는 섹션에 `[hidden]` |
+| 푸시 알림 | `section.mt-c-push` | `button.mt-push`(PushManager와 `pwa.push`가 준비될 때까지 `[hidden]`), `.mt-push-status`, `.mt-push-hint` | `[aria-pressed=true]`, `[disabled]` |
 | 분할 | `section.mt-c-split` | `.mt-section-in` > `.mt-section-body` + `.mt-section-visual` | `.mt-split-start`, `.mt-split-5-7`, `.mt-split-code`, `.mt-split-terminal` |
 | 인라인 추가 요소 | `div.mt-code`, `span.mt-progress`, `div.mt-embed` | `.mt-code-title`, `progress`, `iframe` | — |
 | 로딩(선택 시트) | `.mt-spinner`, `.mt-topbar`, `.mt-skeleton` | `.mt-skeleton-text`, `-card`, `-image`, `-avatar`, `-row`; `.mt-ratio-16x9`, `-4x3`, `-1x1` | `[aria-busy=true]`, `[role=status]` |
@@ -150,6 +151,7 @@ last_modified_at: 2026-12-22T02:21:36+00:00
 - 매개변수 표: 40rem 미만에서 `table.mt-table--stack`으로 쌓입니다.
 - 구독: `form.mt-subscribe`는 action을 설정했을 때 나옵니다.
 - 설치: `pwa/install.js`는 `modootoday.pwa.enabled: true`일 때 이 섹션이 있는 페이지에서 불러옵니다. 꺼져 있으면 버튼은 숨겨진 채로 남고 안내 문장만 보입니다.
+- 푸시 알림: `pwa/push.js`는 `modootoday.pwa.enabled: true`와 `modootoday.pwa.push`가 모두 있을 때 불러오고, `sw.js`도 이때만 `pwa/push-worker.js`를 가져옵니다. 권한은 클릭할 때만 요청합니다.
 - 분할: `.mt-section-body`에는 `h2`와 텍스트가, `.mt-section-visual`에는 `visual:` include가 들어갑니다. `hero: {c: split}`는 `section.mt-hero`를 같은 래퍼로 감싸며, `h1`, 리드 문단, 체크 행, 액션은 `.mt-section-body`에 들어갑니다. `visual: code`는 첫 코드 블록을 `div.mt-section-visual.mt-split-code`에 넣고, `chrome: terminal`은 `.mt-split-terminal`과 `div.mt-split-bar`(`aria-hidden`)를 더합니다.
 - 글 머리: `.mt-byline` 안에 `.mt-byline-authors` > `.mt-post-author`와 `.mt-byline-dates` > `time`이 있고, `p.mt-post-meta`에는 태그 배지가 들어갑니다.
 - 검색: 상태 값은 `modootoday.search`에서 옵니다. `modootoday.search.palette: true`는 `[data-palette]`를 붙이고 `Cmd/Ctrl+K` `<dialog>` 명령 팔레트 모듈(`assets/js/modootoday/chrome/palette.js`)을 지연 로드합니다.

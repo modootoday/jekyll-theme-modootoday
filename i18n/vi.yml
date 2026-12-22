@@ -198,9 +198,21 @@ pwa:
   close: "Đóng"
   install: "Cài đặt"
   install_hint: "Bạn cũng có thể cài đặt trang web này từ menu hoặc menu chia sẻ của trình duyệt."
+  push_enable: "Bật thông báo"
+  push_disable: "Tắt thông báo"
+  push_enabled: "Đã bật thông báo."
+  push_disabled: "Đã tắt thông báo."
+  push_denied: "Thông báo đã bị chặn trong cài đặt trình duyệt của bạn."
+  push_unsupported: "Trình duyệt này không hỗ trợ thông báo đẩy."
+  push_error: "Không thể cập nhật cài đặt thông báo. Vui lòng thử lại."
 translation:
   note: "Trang này được dịch từ [original]; nếu có khác biệt, bản gốc được ưu tiên."
   original: "bản gốc"
   outdated: "Bản dịch này có thể đã cũ; xem [original] để đọc phiên bản mới nhất."
 repo: {stars: "Sao", forks: "Fork", license: "Giấy phép", release: "Bản phát hành", contributors: "Người đóng góp"}
 comments: {label: "Bình luận", load: "Tải bình luận", notice: "Bình luận được tải từ giscus.app. Không có yêu cầu bên ngoài nào được gửi cho đến khi bạn nhấp."}
+versions:
+  label: "Phiên bản"
+  older: "Bạn đang xem tài liệu cho [version]. Xem [latest] để biết bản phát hành hiện tại."
+  preview: "Bạn đang xem tài liệu xem trước cho [version]. Xem [latest] để biết bản phát hành hiện tại."
+  latest: "phiên bản mới nhất"
