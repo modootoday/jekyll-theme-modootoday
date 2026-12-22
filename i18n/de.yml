@@ -198,9 +198,21 @@ pwa:
   close: "Schließen"
   install: "Installieren"
   install_hint: "Sie können diese Website auch über das Menü oder das Teilen-Menü Ihres Browsers installieren."
+  push_enable: "Benachrichtigungen aktivieren"
+  push_disable: "Benachrichtigungen deaktivieren"
+  push_enabled: "Benachrichtigungen sind aktiviert."
+  push_disabled: "Benachrichtigungen sind deaktiviert."
+  push_denied: "Benachrichtigungen sind in Ihren Browsereinstellungen blockiert."
+  push_unsupported: "Push-Benachrichtigungen werden von diesem Browser nicht unterstützt."
+  push_error: "Benachrichtigungseinstellungen konnten nicht aktualisiert werden. Bitte erneut versuchen."
 translation:
   note: "Diese Seite ist eine Übersetzung des [original]; bei Abweichungen gilt das Original."
   original: "Originals"
   outdated: "Diese Übersetzung ist möglicherweise veraltet; die neueste Fassung finden Sie im Text des [original]."
 repo: {stars: "Sterne", forks: "Forks", license: "Lizenz", release: "Version", contributors: "Mitwirkende"}
 comments: {label: "Kommentare", load: "Kommentare laden", notice: "Kommentare werden von giscus.app geladen. Vor dem Klicken werden keine externen Anfragen gesendet."}
+versions:
+  label: "Version"
+  older: "Sie sehen die Dokumentation für [version]. Die aktuelle Fassung finden Sie in der [latest]."
+  preview: "Sie sehen die Vorschau-Dokumentation für [version]. Die aktuelle Fassung finden Sie in der [latest]."
+  latest: "neuesten Version"

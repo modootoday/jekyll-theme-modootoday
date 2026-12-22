@@ -40,9 +40,9 @@ With `modootoday.pwa` on, an open app shows a short notice when a deploy changes
 
 `modootoday.banner: {release: latest}` puts "X.Y.Z is out." (the release version) and a What's new link to the release on every page, read from `site.github` when the site is built; prereleases are left out. The field is `site.github.latest_release` (its `tag_name` and `html_url`); a leading `v` of the tag is dropped, so `vX.Y.Z` also shows as X.Y.Z. When the build has no latest release, because the repository has published none yet or the build has no GitHub metadata, no banner is shown, and `modootoday-check` warns that the built home page has no release banner. It changes only when the site is rebuilt, so pair it with a rebuild on each release (below). Outside GitHub Pages, either set a `github:` map with `latest_release` in `_config.yml`, which stands in for `site.github` (see [the example in Head and SEO](../guides/configuration.md#head-and-seo)), or give `release: {version, url}` instead.
 
-## Why there is no push
+## Push notifications (opt-in)
 
-Push notifications need a server that keeps every reader's subscription, a permission prompt, and a push service run by the browser vendor. A theme for static sites has no server, and it sends nothing anywhere, so it ships no push. The channels above need no server of yours, and a reader can leave any of them without asking you.
+The theme ships no push server of its own, so the channels above need no backend and stay off by default. If you operate your own Web Push endpoint, opt in with `modootoday.pwa.push` and a `c: push` section (see [Installable site](pwa.md#web-push)). The browser requests permission only when a reader clicks the button, and zero push code runs when the setting is omitted.
 
 ## Rebuild when a release is published
 

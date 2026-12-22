@@ -2,7 +2,7 @@
 lang: ko
 permalink: /ko/recipes/pwa/
 translation_of: true
-source_rev: sha256:cc190bcf661a
+source_rev: sha256:1738867134e2
 nav_order: 29
 title: 설치할 수 있는 사이트
 description: 이미 있는 사이트 설정으로 만든 웹 앱 매니페스트와 선택해서 켜는 서비스 워커로 브라우저가 사이트를 앱처럼 설치하고 오프라인에서도 읽을 수 있게 하는 방법을 설명합니다.
@@ -215,8 +215,27 @@ modootoday:
 
 ## 기기에 남는 것
 
-설치하면 바로 가기와 앱 창이 생깁니다. 워커는 Cache Storage의 `mt:<baseurl>/:` 아래에 테마 파일, 방문한 페이지 최대 50개, 이미지와 글꼴 최대 60개를 저장하며, 쿠키나 `localStorage`에는 아무것도 더하지 않습니다. 테마는 어디에도 데이터를 보내지 않고, 푸시나 백그라운드 동기화, 영구 저장소를 요청하지 않으며, 분석 도구를 넣지 않으며, 설치 안내를 스스로 띄우지 않습니다. 설치를 제안할 때는 브라우저가 정합니다. 방문자는 다른 앱처럼 브라우저의 앱 목록이나 홈 화면에서 앱을 지우고, 브라우저 설정에서 사이트 데이터를 지워 워커가 보관한 것을 지웁니다. 브라우저가 스스로 지우기도 하므로(Safari는 몇 주 동안 방문하지 않으면) 오프라인 읽기는 최선을 다하는 기능입니다.
+설치하면 바로 가기와 앱 창이 생깁니다. 워커는 Cache Storage의 `mt:<baseurl>/:` 아래에 테마 파일, 방문한 페이지 최대 50개, 이미지와 글꼴 최대 60개를 저장하며, 쿠키나 `localStorage`에는 아무것도 더하지 않습니다. 테마는 기본값으로 어디에도 데이터를 보내지 않고, 백그라운드 동기화나 영구 저장소를 요청하지 않으며, 분석 도구를 넣거나 설치 안내를 스스로 띄우지 않습니다. 설치를 제안할 때는 브라우저가 정합니다. 웹 푸시는 아래 `modootoday.pwa.push`에 직접 운영하는 서버를 설정하기 전까지 완전히 꺼져 있습니다. 방문자는 다른 앱처럼 브라우저의 앱 목록이나 홈 화면에서 앱을 지우고, 브라우저 설정에서 사이트 데이터를 지워 워커가 보관한 것을 지웁니다. 브라우저가 스스로 지우기도 하므로(Safari는 몇 주 동안 방문하지 않으면) 오프라인 읽기는 최선을 다하는 기능입니다.
+
+## 웹 푸시
+
+직접 운영하는 푸시 서버가 있다면 `enabled: true`와 함께 `modootoday.pwa.push`를 설정하고 페이지에 `c: push` 섹션을 둡니다.
+
+```yaml
+modootoday:
+  pwa:
+    enabled: true
+    push:
+      vapid_public_key: <65바이트 base64url P-256 공개키>
+      subscribe_url: https://push.example.org/subscribe
+      unsubscribe_url: https://push.example.org/unsubscribe # 선택 사항
+```
+
+- `pwa.push`가 없으면 `sw.js`는 푸시 워커를 불러오지 않고 매니페스트에도 추가 속성을 내보내지 않습니다.
+- `modootoday-check`는 `vapid_public_key`가 `0x04`로 시작하는 65바이트 비압축 P-256 공개키인지 확인하고, 개인키로 보이는 32바이트 값은 거부합니다.
+- `push.js`는 초기 로드 시 네트워크 요청을 보내지 않으며 독자가 버튼을 누를 때만 알림 권한을 요청합니다. `subscribe_url` `POST`가 실패하면 로컬 구독을 즉시 해제해 브라우저와 서버 상태를 맞춥니다.
+- `push-worker.js`는 알림 아이콘을 동일 출처로, 클릭 이동 경로를 사이트 스코프 안으로 제한합니다.
 
 ## 콘텐츠 보안 정책
 
-매니페스트는 사이트 자신의 파일이라 `default-src 'self'` 정책이 허용합니다. 워커와 워커가 불러오는 스크립트도 사이트의 파일입니다. 정책의 `default-src`가 그보다 좁다면 `manifest-src 'self'`와 `worker-src 'self'`를 더하세요. [CSP](csp.ko.md)를 보세요.
+매니페스트는 사이트 자신의 파일이라 `default-src 'self'` 정책이 허용합니다. 워커와 워커가 불러오는 스크립트도 사이트의 파일입니다. 정책의 `default-src`가 그보다 좁다면 `manifest-src 'self'`와 `worker-src 'self'`를 더하세요. 외부 엔드포인트로 `modootoday.pwa.push`를 켤 때는 해당 출처를 `connect-src`에 허용하세요. [CSP](csp.ko.md)를 보세요.

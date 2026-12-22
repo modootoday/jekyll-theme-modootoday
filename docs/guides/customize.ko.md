@@ -2,7 +2,7 @@
 lang: ko
 permalink: /ko/guides/customize/
 translation_of: true
-source_rev: sha256:307635387c34
+source_rev: sha256:7700b08ab13f
 nav_order: 50
 title: 커스터마이즈
 description: 프리셋 다섯 가지 중 하나를 고르고, 토큰과 토큰 브리지로 색, 모서리, 글꼴을 바꾸고, 직접 만든 스타일시트를 더하거나 Sass 파셜을 덮어써서 테마를 사이트에 맞추는 방법을 설명합니다.
@@ -236,6 +236,7 @@ Jekyll은 테마보다 사이트의 `_sass/`를 먼저 읽습니다. 이미 `ass
 | `section/showcase/_install.scss` | `showcase/_install.scss` |
 | `section/showcase/_linkcards.scss` | `showcase/_linkcards.scss` |
 | `section/showcase/_pricing.scss` | `showcase/_pricing.scss` |
+| `section/showcase/_push.scss` | `showcase/_push.scss` |
 | `section/showcase/_quote.scss` | `showcase/_quote.scss` |
 | `section/showcase/_subscribe.scss` | `showcase/_subscribe.scss` |
 | `section/structure/_accordion.scss` | `structure/_accordion.scss` |

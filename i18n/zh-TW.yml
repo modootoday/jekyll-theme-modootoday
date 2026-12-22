@@ -198,9 +198,21 @@ pwa:
   close: "關閉"
   install: "安裝"
   install_hint: "也可以從瀏覽器選單或分享選單安裝此網站。"
+  push_enable: "開啟通知"
+  push_disable: "關閉通知"
+  push_enabled: "已開啟通知。"
+  push_disabled: "已關閉通知。"
+  push_denied: "瀏覽器設定已封鎖通知。"
+  push_unsupported: "此瀏覽器不支援推播通知。"
+  push_error: "無法更新通知設定，請重試。"
 translation:
   note: "本頁譯自[original]，內容如有出入，以原文為準。"
   original: "原文"
   outdated: "此翻譯可能已過期，請查看[original]以取得最新內容。"
 repo: {stars: "星標", forks: "分支", license: "授權條款", release: "版本", contributors: "貢獻者"}
 comments: {label: "留言", load: "載入留言", notice: "留言會從 giscus.app 載入。點擊前不會送出任何外部請求。"}
+versions:
+  label: "版本"
+  older: "您正在檢視 [version] 的文件。請前往[latest]查看目前發行內容。"
+  preview: "您正在檢視 [version] 的預覽文件。請前往[latest]查看目前發行內容。"
+  latest: "最新版本"

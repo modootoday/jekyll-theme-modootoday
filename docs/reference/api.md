@@ -106,6 +106,7 @@ This is the markup you can target from your own CSS today. Classes and attribute
 | Pricing | `.mt-plans` | `.mt-plan`, its `h3`, link-only `p.mt-actions` | `.mt-plan-recommended` with `.mt-plan-flag` |
 | Subscribe | `section.mt-c-subscribe` | `form.mt-subscribe`, `label`, `input[type=email]`, `button` | — |
 | Install | `section.mt-c-install` | `button.mt-install` (`[hidden]` until the browser offers installing), `p.mt-install-hint` | `[hidden]` on the section inside the installed app |
+| Push notifications | `section.mt-c-push` | `button.mt-push` (`[hidden]` until PushManager and `pwa.push` are ready), `.mt-push-status`, `.mt-push-hint` | `[aria-pressed=true]`, `[disabled]` |
 | Split | `section.mt-c-split` | `.mt-section-in` > `.mt-section-body` + `.mt-section-visual` | `.mt-split-start`, `.mt-split-5-7`, `.mt-split-code`, `.mt-split-terminal` |
 | Inline extras | `div.mt-code`, `span.mt-progress`, `div.mt-embed` | `.mt-code-title`, `progress`, `iframe` | — |
 | Loading (optional stylesheet) | `.mt-spinner`, `.mt-topbar`, `.mt-skeleton` | `.mt-skeleton-text`, `-card`, `-image`, `-avatar`, `-row`; `.mt-ratio-16x9`, `-4x3`, `-1x1` | `[aria-busy=true]`, `[role=status]` |
@@ -146,6 +147,7 @@ Notes on the rows above:
 - Parameter table: below 40rem it stacks as `table.mt-table--stack`.
 - Subscribe: `form.mt-subscribe` appears when an action is set.
 - Install: `pwa/install.js` loads with `modootoday.pwa.enabled: true` on pages with the section; without it the button stays hidden and the hint shows.
+- Push notifications: `pwa/push.js` loads with `modootoday.pwa.enabled: true` and `modootoday.pwa.push`; `sw.js` imports `pwa/push-worker.js` only when configured. Permission is requested strictly on click.
 - Split: `.mt-section-body` holds the `h2` and text, `.mt-section-visual` the `visual:` include. `hero: {c: split}` puts `section.mt-hero` in the same wrappers, with the `h1`, lead, check row and actions in `.mt-section-body`. `visual: code` puts the first code block in `div.mt-section-visual.mt-split-code`; `chrome: terminal` adds `.mt-split-terminal` and `div.mt-split-bar` (`aria-hidden`).
 - Post header: `.mt-byline` holds `.mt-byline-authors` > `.mt-post-author` and `.mt-byline-dates` > `time`; `p.mt-post-meta` holds the tag badges.
 - Search: the states come from `modootoday.search`; `modootoday.search.palette: true` adds `[data-palette]` and lazily loads the `Cmd/Ctrl+K` `<dialog>` command palette module (`assets/js/modootoday/chrome/palette.js`).

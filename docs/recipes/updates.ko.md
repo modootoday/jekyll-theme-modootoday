@@ -2,7 +2,7 @@
 lang: ko
 permalink: /ko/recipes/updates/
 translation_of: true
-source_rev: sha256:c72fa5ca0438
+source_rev: sha256:c7843d387e8f
 nav_order: 28
 title: 독자에게 업데이트 알리기
 description: 피드, GitHub 릴리스 알림, 이메일 양식, 설치된 앱의 안내로 독자가 사이트의 변경을 따라오게 하고, 릴리스를 게시하면 사이트를 다시 빌드하는 방법을 설명합니다.
@@ -44,9 +44,9 @@ GitHub 계정이 있는 독자는 저장소에서 Watch, Custom을 차례로 고
 
 `modootoday.banner: {release: latest}`는 모든 페이지에 최신 릴리스 버전과 그 릴리스로 가는 "새 기능 보기" 링크를 보여 줍니다. 값은 사이트를 빌드할 때 `site.github`에서 읽고, 프리릴리스는 빠집니다. 읽는 필드는 `site.github.latest_release`(그 `tag_name`과 `html_url`)입니다. 태그 앞의 `v`는 빼므로 `vX.Y.Z`도 X.Y.Z로 보입니다. 저장소에 아직 게시한 릴리스가 없거나 빌드에 GitHub 메타데이터가 없어 최신 릴리스를 읽지 못하면 막대가 나타나지 않고, `modootoday-check`가 빌드된 홈 페이지에 릴리스 막대가 없다고 경고합니다. 사이트를 다시 빌드해야 바뀌므로, 릴리스마다 다시 빌드하도록(아래) 함께 설정하세요. GitHub Pages 밖에서는 `_config.yml`에 `latest_release`가 있는 `github:` 맵을 두어 `site.github`를 대신하거나([헤드와 SEO의 예시](../guides/configuration.ko.md#헤드와-seo) 참고), `release: {version, url}`을 대신 씁니다.
 
-## 푸시가 없는 이유
+## 푸시 알림 (선택 사항)
 
-푸시 알림에는 모든 독자의 구독을 보관하는 서버, 권한 요청, 브라우저 회사가 운영하는 푸시 서비스가 필요합니다. 정적 사이트용 테마에는 서버가 없고 어디에도 아무것도 보내지 않으므로 푸시를 제공하지 않습니다. 위의 채널은 직접 운영하는 서버가 필요 없고, 독자는 허락을 구하지 않고도 언제든 그만 받을 수 있습니다.
+테마 자체에는 푸시 서버가 없으므로 위의 채널들은 백엔드가 필요 없으며 기본값으로 꺼져 있습니다. 직접 운영하는 웹 푸시 엔드포인트가 있다면 `modootoday.pwa.push`와 `c: push` 섹션으로 켤 수 있습니다([설치할 수 있는 사이트](pwa.ko.md#웹-푸시) 참고). 독자가 버튼을 클릭할 때만 권한을 요청하며, 설정이 없으면 푸시 코드는 실행되지 않습니다.
 
 ## 릴리스를 게시하면 다시 빌드하기
 

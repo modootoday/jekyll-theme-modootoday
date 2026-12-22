@@ -2,7 +2,7 @@
 lang: ja
 permalink: /ja/guides/configuration/
 translation_of: true
-source_rev: sha256:c8d32d49b904
+source_rev: sha256:6d2c99d5aaa9
 nav_order: 20
 title: 設定
 description: _config.yml の modootoday キーに書くサイト全体の設定をすべてまとめ、それぞれの既定値、変わる点、詳しく説明しているページを示します。
@@ -28,7 +28,7 @@ modootoday:
   nav: main
 ```
 
-説明が太字のリリース番号で始まる行は、その番号のリリースで追加されたキー、または既存のキーの新しい形(`edit_url: auto` など)です。古い gem に固定したサイトにはまだありません。**1.8** の印が付いたキーは `llms`、**1.7** の印が付いたキーは `heading_anchors`、`og_image`、`pwa`、`edit_url`、`feedback`、`build_link`、`banner`、`print`、**1.11** の印が付いたキーは `color`、`view_transitions`、`embed_consent`、`preset`、**1.13** の印が付いたキーは `feed`、`tabs_sync`、`zoom`、`reading_progress`、`content_visibility`、**1.14** の印が付いたキーは `robots`、`translation_lag`、`webmcp`、`marketplace`、**1.16** の印が付いたキーは `comments` です。リリースごとの追加内容は[移行とアップグレード](upgrade.ja.md#アップグレード)にあります。
+説明が太字のリリース番号で始まる行は、その番号のリリースで追加されたキー、または既存のキーの新しい形(`edit_url: auto` など)です。古い gem に固定したサイトにはまだありません。**1.8** の印が付いたキーは `llms`、**1.7** の印が付いたキーは `heading_anchors`、`og_image`、`pwa`、`edit_url`、`feedback`、`build_link`、`banner`、`print`、**1.11** の印が付いたキーは `color`、`view_transitions`、`embed_consent`、`preset`、**1.13** の印が付いたキーは `feed`、`tabs_sync`、`zoom`、`reading_progress`、`content_visibility`、**1.14** の印が付いたキーは `robots`、`translation_lag`、`webmcp`、`marketplace`、**1.16** の印が付いたキーは `comments`、**1.20** の印が付いたキーは `versions` です。リリースごとの追加内容は[移行とアップグレード](upgrade.ja.md#アップグレード)にあります。
 
 | キー | 既定値 | 役割 |
 |---|---|---|
@@ -68,11 +68,12 @@ modootoday:
 | `zoom` | `false` | **1.13** `true` にすると、段落や図に単独で置いた写真やスクリーンショットを読者がポップオーバーで大きく開けます。スクリプトは使いません。front matterの `zoom:` でページごとに決められます。[図](../components/index.ja.md#図)を参照。 |
 | `language_switcher` | なし | 言語メニューを `header`(地球儀ボタン)か `footer`(言語名の一覧)に表示する。 |
 | `translation_lag` | `false` | **1.14** `source_rev` が `_data/source_revs.yml`（`modootoday-stubs --source-revs` が生成）より古い翻訳ページに警告注記（`data-nosnippet`）を表示する。[サイトを翻訳する](translate-site.ja.md)を参照。 |
+| `versions` | なし | **1.20** 任意のバージョン別ドキュメント: `{current, list, switcher, noindex_older, search_older}`。各 `list` 項目は `{id, path}` と任意の `label`、`status`（`current`、`maintenance`、`eol`、`preview`）、`nav`（バージョン別 `_data/nav/<name>.yml`）を受け取ります。ヘッダー・サイドバー切り替え、現行以外の `data-nosnippet` 案内、旧版の既定 `noindex` とサイトマップ除外、スコープ付き `search.json`（`include.version`）を追加します。 |
 | `og_image` | なし | **1.7** (マップの形) リンクプレビューの既定の画像。パス、または画像の代替テキスト(`og:image:alt`)とサイズを加える `{path, alt, width, height}`。ページの `image:` が優先し、次に hero の画像かポスター。ページの `image.alt` か `image_alt` がその画像の代替テキスト。 |
 | `feed` | `/feed.xml` があればオン | **1.13** すべてのページの head にサイトのフィード(`/feed.xml`、またはフィードがある言語のページでは `/<lang>/feed.xml`)を Atom として、`layout: podcast-feed` のページなら RSS としてリンクし、`category` も `tag` もないブログ一覧に購読リンクを加える。フィードのファイルは書かない。フィードは `layout: feed` の `feed.xml` ページがプラグインなしで書く([著者とフィード](../layouts/blog-news/index.ja.md#著者とフィード)を参照)。そのページと `jekyll-feed` はどちらも `/feed.xml` を書くので、一方だけを使う。未設定ならそのページがビルドにあるときにリンクし、`true` なら常に、`false` ならリンクしない。 |
 | `logo` | なし | `brand` でサイト名の前にテーマのマークを、パスを指定するとその画像を表示する。 |
 | `favicon` | なし | `brand` でテーマのマークを、パスを指定するとそのアイコンをサイトのアイコンにする。 |
-| `pwa` | オフ | **1.7** `enabled: true` でサイトのタイトル、`theme_color`、ブランドのマークから作るウェブアプリマニフェストをリンクし、ブラウザーがサイトをインストールできるようにして、オフラインで読むためのサービスワーカーを登録します。`precache:` には追加で保存するサイトのパスを書きます(ページは front matter の `pwa: precache` で自分を加えられます)。`shortcuts:` と `screenshots:` はアプリアイコンのメニューとインストールダイアログの画像を加えます。`enabled: kill` は自分を取り除くワーカーを出します。[インストールできるサイト](../recipes/pwa.ja.md)を参照。 |
+| `pwa` | オフ | **1.7** `enabled: true` でサイトのタイトル、`theme_color`、ブランドのマークから作るウェブアプリマニフェストをリンクし、ブラウザーがサイトをインストールできるようにして、オフラインで読むためのサービスワーカーを登録します。`precache:` には追加で保存するサイトのパスを書きます(ページは front matter の `pwa: precache` で自分を加えられます)。`shortcuts:` と `screenshots:` はアプリアイコンのメニューとインストールダイアログの画像を加えます。`push:`（**1.20**）は `c: push` と組み合わせる任意の BYO Web プッシュ（`vapid_public_key`、`subscribe_url`、任意の `unsubscribe_url`）を加えます。`enabled: kill` は自分を取り除くワーカーを出します。[インストールできるサイト](../recipes/pwa.ja.md)を参照。 |
 | `header` | `{compact_title: true}` | `compact_title: false` でスマートフォンでもロゴの横にサイト名を表示する。 |
 | `csp` | なし | `strict` で、最初の描画前に動くテーマのスクリプトをインラインではなくファイルから読み込む。 |
 | `asset_version` | `theme` | テーマのファイル URL の `?v=` に付ける値。`theme` はバージョン、`build` はコミットまで、`false` は何も付けない。[パフォーマンス](performance.ja.md#バージョン付きアセット-url)を参照。 |

@@ -198,9 +198,21 @@ pwa:
   close: "Închideți"
   install: "Instalați"
   install_hint: "Puteți instala acest site și din meniul browserului sau din meniul de partajare."
+  push_enable: "Activează notificările"
+  push_disable: "Dezactivează notificările"
+  push_enabled: "Notificările sunt activate."
+  push_disabled: "Notificările sunt dezactivate."
+  push_denied: "Notificările sunt blocate în setările browserului."
+  push_unsupported: "Notificările push nu sunt disponibile în acest browser."
+  push_error: "Nu s-au putut actualiza setările de notificare. Încercați din nou."
 translation:
   note: "Această pagină este o traducere a [original]; în caz de diferențe, prevalează originalul."
   original: "originalului"
   outdated: "Această traducere poate fi depășită; consultați ultima versiune a [original]."
 repo: {stars: "Stele", forks: "Forkuri", license: "Licență", release: "Lansare", contributors: "Contribuitori"}
 comments: {label: "Comentarii", load: "Încarcă comentariile", notice: "Comentariile sunt încărcate din giscus.app. Nu se trimit cereri externe înainte de a face clic."}
+versions:
+  label: "Versiune"
+  older: "Vizualizați documentația pentru [version]. Consultați [latest] pentru versiunea curentă."
+  preview: "Vizualizați documentația preliminară pentru [version]. Consultați [latest] pentru versiunea curentă."
+  latest: "cea mai recentă versiune"

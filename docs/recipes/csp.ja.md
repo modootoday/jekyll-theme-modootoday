@@ -2,7 +2,7 @@
 lang: ja
 permalink: /ja/recipes/csp/
 translation_of: true
-source_rev: sha256:ea53ca74b580
+source_rev: sha256:e4da4b27c8de
 nav_order: 20
 nav_title: CSP
 title: コンテンツセキュリティポリシー
@@ -44,7 +44,7 @@ GitHub Pages はレスポンスヘッダーを送れません。これらのデ�
 
 このポリシーのもとで数式や図を追加するには、[数式と図](figures/math-diagrams.ja.md)を参照してください。[静的な Mermaid の図](figures/math-diagrams.ja.md#静的な-mermaid-の図)と、MathML で書いた[静的な数式](figures/math-diagrams.ja.md#静的な数式)は追加するものがありません。ページは各図をサイトの画像として、各数式を MathML として表示するので、スクリプトもインラインスタイルもありません。KaTeX HTML で書いた静的な数式は、KaTeX が `style` 属性を使うので `style-src 'unsafe-inline'` が必要です。[グラフ](figures/charts.ja.md)も、Chart.js がサイト上のファイルなら追加するものはありません。Chart.js は CSSOM で canvas の大きさを決め、`style-src 'self'` はそれを許可します。ドキュメント QA はこのポリシーのもとでグラフのページを開き、グラフにポインターを重ね、凡例をクリックして、違反が 0件であることを確かめます。
 
-[ウェブアプリマニフェストとサービスワーカー](pwa.ja.md)(`modootoday.pwa`)も追加は不要です。`manifest-src` と `worker-src` は `default-src 'self'` に従い、ワーカーはインラインスクリプトを加えません。`default-src` がそれより狭いポリシーでは `manifest-src 'self'` と `worker-src 'self'` が必要です。
+[ウェブアプリマニフェストとサービスワーカー](pwa.ja.md)(`modootoday.pwa`)も追加は不要です。`manifest-src` と `worker-src` は `default-src 'self'` に従い、ワーカーはインラインスクリプトを加えません。`default-src` がそれより狭いポリシーでは `manifest-src 'self'` と `worker-src 'self'` が必要です。外部エンドポイントで `modootoday.pwa.push` を有効にする場合は、そのオリジンを `connect-src` に追加してください。
 
 ## コメント
 

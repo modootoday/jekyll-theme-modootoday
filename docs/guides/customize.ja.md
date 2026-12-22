@@ -2,7 +2,7 @@
 lang: ja
 permalink: /ja/guides/customize/
 translation_of: true
-source_rev: sha256:307635387c34
+source_rev: sha256:7700b08ab13f
 nav_order: 50
 title: カスタマイズ
 description: 5つのプリセットから1つを選び、トークンとトークンブリッジで色、角丸、フォントを変え、独自のスタイルシートを足したり Sass パーシャルを上書きしたりして、テーマをサイトに合わせる方法を説明します。
@@ -236,6 +236,7 @@ Jekyll はテーマより先にサイトの `_sass/` を読みます。`assets/c
 | `section/showcase/_install.scss` | `showcase/_install.scss` |
 | `section/showcase/_linkcards.scss` | `showcase/_linkcards.scss` |
 | `section/showcase/_pricing.scss` | `showcase/_pricing.scss` |
+| `section/showcase/_push.scss` | `showcase/_push.scss` |
 | `section/showcase/_quote.scss` | `showcase/_quote.scss` |
 | `section/showcase/_subscribe.scss` | `showcase/_subscribe.scss` |
 | `section/structure/_accordion.scss` | `structure/_accordion.scss` |

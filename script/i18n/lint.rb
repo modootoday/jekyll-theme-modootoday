@@ -15,7 +15,7 @@ module I18nLint
   HAMNIDA = /[가-힣]니다(?:[.!?]|\s*\z)/ # 합니다체 sentence anywhere in a ko UI string, not only its last one
   JA_PLAIN = /(?:である|だ|ない|(?<![まで])(?:する|した))。/
   EN_SENTENCE = /(?:\b[A-Za-z][a-z'’-]*\b[ ,]+){5,}[A-Za-z][a-z'’-]*[.:!?]/
-  PH = /\[(?:n|total|section|original)\]|%\{\w+\}/
+  PH = /\[(?:n|total|section|original|version|latest)\]|%\{\w+\}/
 
   module_function
 

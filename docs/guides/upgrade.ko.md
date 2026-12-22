@@ -2,7 +2,7 @@
 lang: ko
 permalink: /ko/guides/upgrade/
 translation_of: true
-source_rev: sha256:d7b718da8d29
+source_rev: sha256:75213bd50464
 nav_order: 30
 title: 마이그레이션과 업그레이드
 description: 다른 Jekyll 테마에서 사이트를 옮기는 방법, 기존 프로젝트에 테마를 도입하는 방법, 버전 사이에서 업그레이드할 때 바꿀 점을 단계별로 설명합니다.
@@ -71,6 +71,7 @@ Markdown 버전은 스텁 파일, 플러그인, 소스 모드 중 하나로 만�
 | 1.16 | 1.17 | `~> 1.17`로 고정합니다(`remote_theme`은 `@v1.17.0`). |
 | 1.17 | 1.18 | `~> 1.18`로 고정합니다(`remote_theme`은 `@v1.18.0`). 페이지 수정은 필요 없습니다. |
 | 1.18 | 1.19 | `~> 1.19`로 고정합니다(`remote_theme`은 `@v1.19.0`). 페이지 수정은 필요 없습니다. |
+| 1.19 | 1.20 | `~> 1.20`으로 고정합니다(`remote_theme`은 `@v1.20.0`). 페이지 수정은 필요 없습니다. |
 
 어느 업그레이드도 페이지를 고칠 필요가 없습니다. 버전마다 더해진 것:
 
@@ -96,6 +97,7 @@ Markdown 버전은 스텁 파일, 플러그인, 소스 모드 중 하나로 만�
 - 1.17: 다음 메이저 버전을 대비한 비파괴 브리지(`modootoday-check --strict-schema` / `modootoday.schema.strict: true`, 구 Sass 파셜 경로 섀도잉 경고와 [커스터마이즈](customize.ko.md) 매핑표, diff 가독성과 Jekyll 4 라인 마크 훅 문서, `c: details`·`c: faq`·`c: accordion`의 선택형 `exclusive: true | false | <group>`), 기계 판독 가능 표준 레지스트리(`lib/modootoday/schema/standards.yml`), SRI·PWA·WCAG·DTCG·피드·Schema.org v30·WebMCP·RFC 8615 검사 강화, 바이트 동등성을 유지하는 Liquid/Sass 배선 최적화와 병렬 CI, README·CONTRIBUTING·변경 이력·`AGENTS.md`·그룹화 `llms.txt` 가독성 개선이 추가됩니다.
 - 1.18: 기존 사이트를 깨뜨리지 않는 빌드·CI 속도 개선입니다. Track A 스타터 워크플로용 결정론적 무의존성 `modootoday-cli` GitHub Release 타볼(`SHA256SUMS`와 오프라인 Sigstore 번들, `permissions: contents: read`, `--links`용 `nokogiri` 선택 사항), Track B Actions 워크플로용 엄격한 키의 `.jekyll-cache` 캐시(`--incremental` 미사용), 병렬 `docs site QA` 샤딩(`QA_SHARD`)과 320px 표 리플로우 반올림 수정, `1.x` 호환 스타일시트 연결 정리, 히어로 `fetchpriority="high"` 및 무스크립트 `reading_progress` 회귀 검사가 추가됩니다. [성능](performance.ko.md#빌드와-ci-성능)을 참고하세요.
 - 1.19: 선택형 `layout: security-txt`(RFC 9116, `/.well-known/security.txt`)와 `layout: speculation-rules`(WICG JSON, CSP 안전) 및 `modootoday-check` 검증(TDMRep은 코어 제외), 점진적 `view-transition-class: mt-chrome`, WCAG 2.2 SC 2.5.8 터치 대상 크기 감사, 테마 스크립트의 Trusted Types DOM 싱크 정리(원시 HTML 싱크 제거), 검색 샤드와 제목 앵커를 재사용하는 선택형 `modootoday.search.palette: true` 네이티브 `<dialog>` 명령 팔레트, 에지 `Accept: text/markdown`과 RFC 8288 `Link` / `Speculation-Rules` 레시피([AI 에이전트](agents.ko.md#에지-콘텐츠-협상), [CSP](../recipes/csp.ko.md#speculation-rules와-trusted-types))가 추가됩니다.
+- 1.20: Liquid 경로 매칭, 헤더·사이드바 전환기, 버전별 내비게이션(`nav:`), 구버전·미리보기 `data-nosnippet` 안내, 기본 `noindex_older` robots·사이트맵 제외, `search.json` 범위 제한을 갖춘 선택형 버전별 문서(`modootoday.versions`)와, 조건부 `push-worker.js`, 클릭 전용 권한 요청, POST 실패 롤백, RFC 8292 P-256 공개키 검증, 동일 출처·스코프 알림 URL 검사를 포함한 선택형 BYO 웹 푸시(`modootoday.pwa.push`, `c: push`)가 추가됩니다.
 
 `sections:` 항목이 `##` 제목보다 적어도 되던 1.0 이전 초안을 쓰고 있었다면, 남은 제목마다 `notes` 같은 이름만 추가하세요. 이제 개수가 같아야 하고, `modootoday-check`가 페이지와 두 개수를 알려 줍니다.
 

@@ -211,8 +211,27 @@ With `enabled: false` the `sw.js` file still renders the self-removing worker, s
 
 ## What stays on the device
 
-Installing adds a shortcut and an app window. The worker stores, in Cache Storage under `mt:<baseurl>/:`, the theme files, at most 50 visited pages and at most 60 images and fonts; it adds no cookies and nothing to `localStorage`. The theme sends nothing anywhere, asks for no push, background sync or persistent storage, adds no analytics and starts no install prompt of its own: the browser decides when to offer installing. A visitor removes the app from the browser's app list or the Home Screen like any other app, and clears what the worker kept by clearing the site's data in the browser settings. Browsers may also clear it on their own (Safari after a few weeks without a visit), so offline reading is best effort.
+Installing adds a shortcut and an app window. The worker stores, in Cache Storage under `mt:<baseurl>/:`, the theme files, at most 50 visited pages and at most 60 images and fonts; it adds no cookies and nothing to `localStorage`. The theme sends nothing anywhere by default, asks for no background sync or persistent storage, adds no analytics and starts no install prompt of its own: the browser decides when to offer installing. Web Push stays completely off unless you configure your own push backend under `modootoday.pwa.push` (below). A visitor removes the app from the browser's app list or the Home Screen like any other app, and clears what the worker kept by clearing the site's data in the browser settings. Browsers may also clear it on their own (Safari after a few weeks without a visit), so offline reading is best effort.
+
+## Web Push
+
+If you operate your own push server, configure `modootoday.pwa.push` alongside `enabled: true` and place a `c: push` section on a page:
+
+```yaml
+modootoday:
+  pwa:
+    enabled: true
+    push:
+      vapid_public_key: <65-byte base64url P-256 public key>
+      subscribe_url: https://push.example.org/subscribe
+      unsubscribe_url: https://push.example.org/unsubscribe # optional
+```
+
+- Zero push code is imported by `sw.js` and zero extra manifest attributes are emitted when `pwa.push` is unset.
+- `modootoday-check` validates that `vapid_public_key` decodes to an uncompressed 65-byte P-256 public key (starting with `0x04`) and rejects 32-byte values that look like a private key.
+- `push.js` makes zero network calls on load and asks for notification permission only when a reader clicks the button. If the `POST` to `subscribe_url` fails, it unsubscribes locally so browser and server stay aligned.
+- `push-worker.js` constrains notification icons to your origin and click targets to your site scope.
 
 ## Content Security Policy
 
-The manifest is a file from your own site, so a policy with `default-src 'self'` allows it. The worker and the scripts it loads come from your site too. If your policy sets `default-src` to something narrower, add `manifest-src 'self'` and `worker-src 'self'`. See [CSP](csp.md).
+The manifest is a file from your own site, so a policy with `default-src 'self'` allows it. The worker and the scripts it loads come from your site too. If your policy sets `default-src` to something narrower, add `manifest-src 'self'` and `worker-src 'self'`. When you opt into `modootoday.pwa.push` with an external endpoint, allow that origin in `connect-src`. See [CSP](csp.md).

@@ -24,7 +24,7 @@ files = {}
 cats = langs.to_h do |l|
   h = leaves(YAML.safe_load(File.read("#{ROOT}/i18n/#{l}.yml"))).to_h
   abort "i18n/#{l}.yml: keys differ from en.yml: #{((reg.keys - h.keys) + (h.keys - reg.keys)).join(', ')}" unless h.keys.sort == reg.keys.sort
-  ph = ->(v) { v.scan(/\[(?:n|total|section|original)\]/).sort } # placeholders: [n] [total] [section] [original]
+  ph = ->(v) { v.scan(/\[(?:n|total|section|original|version|latest)\]/).sort } # placeholders: [n] [total] [section] [original] [version] [latest]
   h.each { |k, v| abort "i18n/#{l}.yml: #{k} placeholders differ from English" unless ph[v] == ph[reg[k]] }
   [l, h]
 end

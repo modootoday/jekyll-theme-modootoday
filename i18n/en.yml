@@ -199,9 +199,21 @@ pwa:
   close: "Close"
   install: "Install"
   install_hint: "Your browser can also install this site from its menu or share sheet."
+  push_enable: "Enable notifications"
+  push_disable: "Disable notifications"
+  push_enabled: "Notifications are enabled."
+  push_disabled: "Notifications are disabled."
+  push_denied: "Notifications are blocked in your browser settings."
+  push_unsupported: "Push notifications are not available in this browser."
+  push_error: "Could not update notification settings. Please try again."
 translation:
   note: "This page is a translation of the [original]; where they differ, the original prevails."
   original: "original page"
   outdated: "This translation may be out of date; see the [original] for the latest version."
 repo: {stars: "Stars", forks: "Forks", license: "License", release: "Release", contributors: "Contributors"}
 comments: {label: "Comments", load: "Load comments", notice: "Comments are loaded from giscus.app. No external requests are made until you click."}
+versions:
+  label: "Version"
+  older: "You are viewing documentation for [version]. See the [latest] for the current release."
+  preview: "You are viewing preview documentation for [version]. See the [latest] for the current release."
+  latest: "latest version"

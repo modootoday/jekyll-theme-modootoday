@@ -2,14 +2,14 @@
 lang: ja
 permalink: /ja/components/
 translation_of: true
-source_rev: sha256:360d9af08694
+source_rev: sha256:6d2e44d82dda
 nav_order: 0
 layout: examples
 zoom: true
 title: コンポーネント
 description: すべてのコンポーネントについて、元の Markdown と実際の表示結果を並べて紹介します。欲しい見た目を選び、そのソースをそのままコピーして使えます。
 schema: {faq: auto}
-examples: [badge, kbd, loading, progress, callout, callout-content, code, code-titles, filetree, quote, embed, figure, gallery, widget, chart, params, table, accordion, details, faq, steps, steps-headings, tabs, timeline, timeline-list, cards, cards-3, cards-4, buttons, contributors, install, linkcards, pricing, split, subscribe]
+examples: [badge, kbd, loading, progress, callout, callout-content, code, code-titles, filetree, quote, embed, figure, gallery, widget, chart, params, table, accordion, details, faq, steps, steps-headings, tabs, timeline, timeline-list, cards, cards-3, cards-4, buttons, contributors, install, linkcards, pricing, push, split, subscribe]
 sections:
   - group-text
   - badge
@@ -54,6 +54,7 @@ sections:
   - {c: install, name: install}
   - {c: linkcards, name: linkcards}
   - {c: pricing, name: pricing, recommended: 2}
+  - {c: push, name: push}
   - {c: split, name: split, visual: split-demo, decor: decor-demo, tag: "イラスト", side: start, ratio: "5:7", label: "見出し、2 行のテキスト、ボタンがある画面"}
   - {c: subscribe, name: subscribe, bleed: true}
   - group-chrome
@@ -475,6 +476,12 @@ sudo apt install ruby-full
 - サポート
 
 [チームを選ぶ](#)
+
+## プッシュ通知
+
+`status:available` `c: push` セクションは本文、任意の通知切り替えボタン、ステータスメッセージ、非対応ブラウザー向けの案内文を出力します。ボタンはブラウザーが `PushManager` に対応し、`modootoday.pwa.enabled: true` とともに `modootoday.pwa.push`（`vapid_public_key` と `subscribe_url`）が設定されるまで隠れたままです。権限は読者がボタンをクリックしたときだけ要求し、読み込み時には通信しません。[インストールできるサイト](../recipes/pwa.ja.md#web-プッシュ)を参照してください。
+
+ブラウザーでリリース通知を受け取ります。
 
 ## 分割
 

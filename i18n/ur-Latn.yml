@@ -198,9 +198,21 @@ pwa:
   close: "Band karein"
   install: "Install karein"
   install_hint: "Aap yeh site browser ke menu ya share menu se bhi install kar sakte hain."
+  push_enable: "Notifications chalu karein"
+  push_disable: "Notifications band karein"
+  push_enabled: "Notifications chalu ho gayi hain."
+  push_disabled: "Notifications band ho gayi hain."
+  push_denied: "Aapke browser ki settings mein notifications block hain."
+  push_unsupported: "Is browser mein push notifications dastiyab nahi hain."
+  push_error: "Notification settings update nahi ho sakein. Dobara koshish karein."
 translation:
   note: "Yeh page [original] ka tarjuma hai; farq ho to original maana jaye ga."
   original: "original page"
   outdated: "Yeh tarjuma purana ho sakta hai; naye version ke liye [original] dekhein."
 repo: {stars: "Stars", forks: "Forks", license: "License", release: "Release", contributors: "Contributors"}
 comments: {label: "Tabsare", load: "Tabsare load karein", notice: "Tabsare giscus.app se load hote hain. Click karne se pehle koi bahri request nahi bheji jati."}
+versions:
+  label: "Version"
+  older: "Aap [version] ki documentation dekh rahe hain. Maujooda release ke liye [latest] dekhein."
+  preview: "Aap [version] ki preview documentation dekh rahe hain. Maujooda release ke liye [latest] dekhein."
+  latest: "taza tareen version"
