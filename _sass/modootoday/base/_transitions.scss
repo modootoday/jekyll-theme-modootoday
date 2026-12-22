@@ -6,9 +6,11 @@
     // The chrome switches at once: only the page between it crossfades, so no frame shows two headers blended.
     ::view-transition-old(mt-header), ::view-transition-old(mt-doc-nav) { display: none; }
     ::view-transition-new(mt-header), ::view-transition-new(mt-doc-nav), ::view-transition-group(mt-header), ::view-transition-group(mt-doc-nav) { animation: none; }
+    ::view-transition-old(.mt-chrome) { display: none; }
+    ::view-transition-new(.mt-chrome), ::view-transition-group(.mt-chrome) { animation: none; }
   }
   @include mt-layer(base) {
-    .mt-header { view-transition-name: mt-header; }
-    .mt-doc-nav { view-transition-name: mt-doc-nav; }
+    .mt-header { view-transition-name: mt-header; view-transition-class: mt-chrome; }
+    .mt-doc-nav { view-transition-name: mt-doc-nav; view-transition-class: mt-chrome; }
   }
 }

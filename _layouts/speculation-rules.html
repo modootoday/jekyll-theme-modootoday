@@ -1,0 +1,51 @@
+{%- comment -%}Opt-in WICG Speculation Rules JSON layout. Use from a stub speculation-rules.json with front matter
+  `layout: speculation-rules` and `permalink: /speculation-rules.json`. Serve with HTTP header
+  `Speculation-Rules: "/speculation-rules.json"` (never inline `<script type="speculationrules">`) to keep strict CSP.
+  Keys: mode (prefetch|prerender, default prefetch), eagerness (conservative|moderate|eager, default conservative),
+  exclude (optional list of same-origin href_matches path exclusions).{%- endcomment -%}
+{%- assign _cr = "%0D" | url_decode -%}
+{%- assign _lf = "%0A" | url_decode -%}
+{%- assign _sr_mode = page.mode | default: "prefetch" | append: "" | downcase | strip -%}
+{%- unless _sr_mode == "prerender" -%}{%- assign _sr_mode = "prefetch" -%}{%- endunless -%}
+{%- assign _sr_eager = page.eagerness | default: "conservative" | append: "" | downcase | strip -%}
+{%- unless _sr_eager == "moderate" or _sr_eager == "eager" -%}{%- assign _sr_eager = "conservative" -%}{%- endunless -%}
+{%- assign _sr_base = site.baseurl | default: "" | append: "" | strip -%}
+{%- assign _sr_last = _sr_base | slice: -1, 1 -%}
+{%- if _sr_last == "/" -%}{%- assign _sr_len = _sr_base.size | minus: 1 -%}{%- assign _sr_base = _sr_base | slice: 0, _sr_len -%}{%- endif -%}
+{%- assign _sr_match = _sr_base | append: "/*" -%}
+{%- assign _sr_excl = "" | split: "" -%}
+{%- if page.exclude -%}
+  {%- assign _ex_raw = page.exclude -%}
+  {%- if _ex_raw.first != nil -%}{%- assign _ex_list = _ex_raw -%}
+  {%- else -%}{%- assign _ex_list = "" | split: "" | push: _ex_raw -%}{%- endif -%}
+  {%- for _ex in _ex_list -%}
+    {%- assign _exc = _ex | append: "" | strip_newlines | remove: _cr | remove: _lf | strip -%}
+    {%- assign _ex0 = _exc | slice: 0, 1 -%}
+    {%- assign _ex02 = _exc | slice: 0, 2 -%}
+    {%- if _ex0 == "/" and _ex02 != "//" and _exc != "" -%}
+      {%- unless _exc contains "://" -%}
+        {%- if _sr_base != "" -%}
+          {%- assign _bp = _sr_base | append: "/" -%}
+          {%- assign _exc_head = _exc | slice: 0, _bp.size -%}
+          {%- unless _exc == _sr_base or _exc_head == _bp -%}
+            {%- assign _exc = _sr_base | append: _exc -%}
+          {%- endunless -%}
+        {%- endif -%}
+        {%- assign _sr_excl = _sr_excl | push: _exc -%}
+      {%- endunless -%}
+    {%- endif -%}
+  {%- endfor -%}
+{%- endif -%}
+{
+  {{ _sr_mode | jsonify }}: [
+    {
+      "where": {% if _sr_excl.size > 0 %}{
+        "and": [
+          { "href_matches": {{ _sr_match | jsonify }} }{% for _e in _sr_excl %},
+          { "not": { "href_matches": {{ _e | jsonify }} } }{% endfor %}
+        ]
+      }{% else %}{ "href_matches": {{ _sr_match | jsonify }} }{% endif %},
+      "eagerness": {{ _sr_eager | jsonify }}
+    }
+  ]
+}

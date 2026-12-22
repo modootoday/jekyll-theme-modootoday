@@ -1,4 +1,6 @@
 // Click-to-load giscus comment facade: zero third-party requests until the reader clicks the button.
+// Trusted Types note: script.src is locked to GISCUS_ORIGIN; sites enforcing require-trusted-types-for 'script'
+// need a TrustedScriptURL policy allowing https://giscus.app/client.js.
 const REPO_RE = /^[A-Za-z0-9_][A-Za-z0-9_.-]*\/[A-Za-z0-9_][A-Za-z0-9_.-]*$/;
 const GISCUS_ORIGIN = "https://giscus.app";
 const ATTRS = ["repo", "repo-id", "category", "category-id", "mapping", "strict", "reactions-enabled", "emit-metadata", "input-position", "lang"];

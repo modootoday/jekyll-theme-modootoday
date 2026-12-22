@@ -3,6 +3,9 @@ import { normalize, squash, includesAll } from "../text/normalize.js";
 
 const lang = (l) => l.toLowerCase().split("-")[0];
 
+const ENT = { amp: "&", lt: "<", gt: ">", quot: '"', apos: "'", nbsp: "\u00a0", ndash: "\u2013", mdash: "\u2014", hellip: "\u2026", middot: "\u00b7" };
+const plain = (t) => String(t).replace(/&(?:#x([0-9a-f]+)|#(\d+)|([a-z]+));/gi, (m, x, d, n) => x || d ? ((c) => c <= 0x10ffff ? String.fromCodePoint(c) : m)(parseInt(x || d, x ? 16 : 10)) : ENT[n.toLowerCase()] || m);
+
 export function init(root) {
   const doc = root.ownerDocument || root, win = doc.defaultView;
   const box = root.querySelector(".mt-search");
@@ -21,8 +24,6 @@ export function init(root) {
     .catch(() => (rootIdx !== cfg.index ? fetchJson(rootIdx) : Promise.reject()))
     .then(prep)
     .catch(() => { data = null; return []; }));
-  const ta = el("textarea"); // textarea decodes entities.
-  const plain = (t) => { ta.innerHTML = t; return ta.value; };
   // Fills span with text, each query word wrapped in <mark>: text nodes only, never markup.
   const marked = (span, text, words) => {
     const low = text.toLowerCase();
@@ -84,6 +85,10 @@ export function init(root) {
   box.hidden = false;
   const render = bind(input, out);
   box.mtRender = render;
+  box.mtQuery = (q) => {
+    const nq = normalize((q || "").trim());
+    return nq.length > 1 || cjk.test(nq) ? load().then((d) => query(d, nq).hits) : Promise.resolve([]);
+  };
   load();
   const form = root.querySelector(".mt-search-form"), formInput = form && form.querySelector('input[type="search"]');
   const emptyAgent = { content: [{ type: "text", text: "[]" }] };

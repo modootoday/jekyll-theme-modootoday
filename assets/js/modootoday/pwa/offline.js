@@ -1,5 +1,4 @@
-// Offline reading (modootoday.pwa): lists kept pages on layout pages/offline and toggles saving the current page
-// from the page-actions menu (data-mt-offline-act). Titles and labels are inserted as text, never as markup.
+// Offline reading (modootoday.pwa): kept pages and save/remove toggle (text only, no HTML parser).
 const SKIP = /(\.md|\.jsonl|\/llms[^/]*\.txt|\/[^/]*\.xml|\/\.well-known\/.*|\/robots\.txt|\.webmanifest|\/sw\.js)$/;
 const MEDIA = /\.(png|jpe?g|gif|webp|avif|svg|ico|woff2?|ttf|otf)$/;
 const STATIC = new Set(["link", "script", "css", "img", "font"]);
@@ -9,6 +8,14 @@ const waitSw = (win, ms) => new Promise((res) => {
   const t = win.setTimeout(res, ms);
   win.navigator.serviceWorker.ready.then(() => { win.clearTimeout(t); res(); }, () => { win.clearTimeout(t); res(); });
 });
+
+const dec = (s) => s.replace(/&(?:#(x?)([\da-f]+)|([a-z]+));/gi, (m, x, n, w) => n ? ((c) => c <= 0x10ffff ? String.fromCodePoint(c) : m)(parseInt(n, x ? 16 : 10)) : ({ amp: "&", lt: "<", gt: ">", quot: '"', apos: "'" })[w.toLowerCase()] || m);
+const pageTitle = (h, fb) => {
+  const t = dec(h.match(/<title[^>]*>([\s\S]*?)<\/title>/i)?.[1] || "").trim();
+  const s = (h.match(/<meta[^>]*>/gi) || []).find((m) => /property=["']?og:site_name["'\s>]/i.test(m));
+  const n = s ? dec(s.match(/content=(?:"([^"]*)"|'([^']*)'|([^\s>]+))/i)?.slice(1).find((v) => v != null) || "").trim() : "";
+  return (n && t.endsWith(` · ${n}`) ? t.slice(0, -n.length - 3) : t) || fb;
+};
 
 async function listOffline(doc, box, pages) {
   const win = doc.defaultView;
@@ -22,10 +29,7 @@ async function listOffline(doc, box, pages) {
       seen.add(url.href);
       const hit = await cache.match(req);
       if (!hit) continue;
-      const page = new win.DOMParser().parseFromString(await hit.text(), "text/html");
-      // Every item is on this site, so its " · <site name>" title suffix only repeats.
-      const site = page.querySelector('meta[property="og:site_name"]')?.content;
-      const title = (site && page.title.endsWith(` · ${site}`) ? page.title.slice(0, -site.length - 3) : page.title) || url.pathname;
+      const title = pageTitle(await hit.text(), url.pathname);
       const a = Object.assign(doc.createElement("a"), { href: url.href, textContent: title });
       list.appendChild(doc.createElement("li")).appendChild(a);
     }
@@ -35,8 +39,9 @@ async function listOffline(doc, box, pages) {
 
 function setBtn(btn, saved) {
   const span = btn.querySelector("span") || btn;
-  btn.setAttribute("aria-pressed", saved ? "true" : "false");
-  span.textContent = (saved ? btn.dataset.mtOfflineRemove : btn.dataset.mtOfflineSave) || span.textContent;
+  const d = btn.dataset;
+  btn.setAttribute("aria-pressed", String(!!saved));
+  span.textContent = (saved ? d.mtOfflineRemove : d.mtOfflineSave) || span.textContent;
 }
 
 async function cacheAssets(win, scope, scopeUrl, fallback) {
@@ -67,38 +72,28 @@ async function initSave(doc, btn, link, pages) {
   live.setAttribute("role", "status");
   live.setAttribute("aria-live", "polite");
   doc.body?.append(live);
+  const d = btn.dataset, cs = win.caches, open = (n) => cs.open(n);
   let saved = false;
-  for (const name of await pageCaches(win.caches, pages)) {
-    if (await (await win.caches.open(name)).match(pageUrl)) {
-      saved = true;
-      break;
-    }
+  for (const name of await pageCaches(cs, pages)) {
+    if (await (await open(name)).match(pageUrl)) { saved = true; break; }
   }
   setBtn(btn, saved);
   btn.parentElement.hidden = false;
   btn.addEventListener("click", async () => {
     btn.disabled = true;
     try {
-      let names = await pageCaches(win.caches, pages);
+      let names = await pageCaches(cs, pages);
       if (saved) {
-        for (const n of names) await (await win.caches.open(n)).delete(pageUrl);
-        saved = false;
-        setBtn(btn, false);
-        live.textContent = btn.dataset.mtOfflineRemoved || "";
+        for (const n of names) await (await open(n)).delete(pageUrl);
+        saved = false; setBtn(btn, false); live.textContent = d.mtOfflineRemoved || "";
       } else {
-        if (!names.length) {
-          await waitSw(win, 2000);
-          names = await pageCaches(win.caches, pages);
-        }
+        if (!names.length) { await waitSw(win, 2000); names = await pageCaches(cs, pages); }
         if (!names.length) return;
-        const target = names[0];
-        const res = await win.fetch(pageUrl).catch(() => null);
+        const target = names[0], res = await win.fetch(pageUrl).catch(() => null);
         if (ok(res)) {
-          await (await win.caches.open(target)).put(pageUrl, res);
+          await (await open(target)).put(pageUrl, res);
           await cacheAssets(win, scope, scopeUrl, target);
-          saved = true;
-          setBtn(btn, true);
-          live.textContent = btn.dataset.mtOfflineSaved || "";
+          saved = true; setBtn(btn, true); live.textContent = d.mtOfflineSaved || "";
         }
       }
     } finally {
