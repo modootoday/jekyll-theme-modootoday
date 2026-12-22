@@ -32,9 +32,9 @@
 {%- endunless -%}
 {%- endif -%}
 {%- for _mta_r in mt_asset_rows -%}{%- assign _mta_c = _mta_r | split: "|" -%}
-{%- if _mta_c[1] == include.kind and _mta_c[3] and _mta_c[3] != "" -%}{%- assign _mta_ps = _mta_c[3] | split: "^" -%}{%- for _mta_p in _mta_ps -%}{%- if content contains _mta_p -%}
-{%- assign _mta_k = "|" | append: _mta_c[0] | append: "|" -%}{%- unless mt_page_c contains _mta_k -%}{%- assign mt_page_c = mt_page_c | append: _mta_c[0] | append: "|" -%}{%- endunless -%}{%- break -%}
-{%- endif -%}{%- endfor -%}{%- endif -%}{%- endfor -%}
+{%- if _mta_c[1] == include.kind and _mta_c[3] and _mta_c[3] != "" -%}{%- assign _mta_k = "|" | append: _mta_c[0] | append: "|" -%}{%- unless mt_page_c contains _mta_k -%}{%- assign _mta_ps = _mta_c[3] | split: "^" -%}{%- for _mta_p in _mta_ps -%}{%- if content contains _mta_p -%}
+{%- assign mt_page_c = mt_page_c | append: _mta_c[0] | append: "|" -%}{%- break -%}
+{%- endif -%}{%- endfor -%}{%- endunless -%}{%- endif -%}{%- endfor -%}
 {%- assign _mta_ls = layout.mt_sheets | default: "" -%}
 {%- for _mta_r in mt_asset_rows -%}{%- assign _mta_c = _mta_r | split: "|" -%}{%- assign _mta_k = "|" | append: _mta_c[0] | append: "|" -%}
 {%- if _mta_c[1] == include.kind -%}{%- if _mta_ls contains _mta_c[0] or mt_page_c contains _mta_k -%}{%- assign _mta_p = _mta_c[2] -%}{%- include modootoday/assets/url.html path=_mta_p %}

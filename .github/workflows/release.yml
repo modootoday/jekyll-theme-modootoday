@@ -14,9 +14,10 @@ jobs:
     runs-on: ubuntu-24.04
     environment: rubygems
     permissions:
-      contents: write   # release-gem pushes the tag; the last step creates the GitHub Release
-      id-token: write   # OIDC token for RubyGems trusted publishing
-      actions: read     # the release check runs on the tagged commit
+      contents: write     # release-gem pushes the tag; the last step creates the GitHub Release
+      id-token: write     # OIDC token for RubyGems trusted publishing and Sigstore signing
+      attestations: write # artifact provenance attestation for the CLI tarball
+      actions: read       # the release check runs on the tagged commit
     env:
       BUNDLE_GEMFILE: ${{ github.workspace }}/gemfiles/jekyll4.gemfile
     steps:
@@ -68,15 +69,43 @@ jobs:
       - uses: rubygems/release-gem@v1
         with:
           setup-trusted-publisher: "false"
-      # After the gem is on RubyGems: a GitHub Release for the tag, with its CHANGELOG entry as the notes.
-      # Skipped when the Release already exists, so a re-run does nothing.
-      - name: Create the GitHub Release from CHANGELOG.md
+      # Deterministic zero-dependency CLI tarball (adr:modootoday/20261221165343): includes every path lib/modootoday reads via __dir__.
+      - name: Build deterministic CLI tarball and checksum
+        id: cli
+        run: |
+          tarball="modootoday-cli-$GITHUB_REF_NAME.tar.gz"
+          bundle="modootoday-cli-$GITHUB_REF_NAME.sigstore.json"
+          tar --sort=name --mtime=@0 --owner=0 --group=0 --numeric-owner -cf - \
+            exe/modootoday-check exe/modootoday-stubs exe/modootoday-marketplace \
+            lib/modootoday i18n _includes/modootoday/version.html _includes/sections _layouts \
+            _sass/modootoday/tokens/_semantic.scss | gzip -n > "$RUNNER_TEMP/$tarball"
+          (cd "$RUNNER_TEMP" && sha256sum "$tarball" > SHA256SUMS)
+          echo "tarball=$RUNNER_TEMP/$tarball" >> "$GITHUB_OUTPUT"
+          echo "sums=$RUNNER_TEMP/SHA256SUMS" >> "$GITHUB_OUTPUT"
+          echo "bundle=$RUNNER_TEMP/$bundle" >> "$GITHUB_OUTPUT"
+      - name: Attest CLI tarball provenance (Sigstore)
+        id: attest
+        uses: actions/attest-build-provenance@v4
+        with:
+          subject-path: |
+            ${{ steps.cli.outputs.tarball }}
+            ${{ steps.cli.outputs.sums }}
+      - name: Stage Sigstore attestation bundle
+        env:
+          BUNDLE_SRC: ${{ steps.attest.outputs.bundle-path }}
+          BUNDLE_DST: ${{ steps.cli.outputs.bundle }}
+        run: cp "$BUNDLE_SRC" "$BUNDLE_DST"
+      # After the gem is on RubyGems: a GitHub Release for the tag, with its CHANGELOG entry as the notes and verified CLI assets.
+      - name: Create the GitHub Release from CHANGELOG.md and upload CLI assets
         env:
           GH_TOKEN: ${{ github.token }}
+          TARBALL: ${{ steps.cli.outputs.tarball }}
+          SUMS: ${{ steps.cli.outputs.sums }}
+          BUNDLE: ${{ steps.cli.outputs.bundle }}
         run: |
-          if gh release view "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
-            echo "Release $GITHUB_REF_NAME already exists; skipping"; exit 0
+          if ! gh release view "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            ruby script/release-notes "$GITHUB_REF_NAME" > "$RUNNER_TEMP/notes.md"
+            gh release create "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" --title "$GITHUB_REF_NAME" \
+              --notes-file "$RUNNER_TEMP/notes.md" --verify-tag
           fi
-          ruby script/release-notes "$GITHUB_REF_NAME" > "$RUNNER_TEMP/notes.md"
-          gh release create "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" --title "$GITHUB_REF_NAME" \
-            --notes-file "$RUNNER_TEMP/notes.md" --verify-tag
+          gh release upload "$GITHUB_REF_NAME" "$TARBALL" "$SUMS" "$BUNDLE" --repo "$GITHUB_REPOSITORY" --clobber

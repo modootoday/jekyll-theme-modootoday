@@ -67,6 +67,7 @@ export function tableProblems() {
 }
 
 export async function checkTableReflow(page, scheme, url, fails) {
+  await page.evaluate(() => document.fonts.ready);
   for (const w of REFLOW_WIDTHS) {
     await page.setViewportSize({ width: w, height: 900 });
     await settle(page, w);
