@@ -4,143 +4,36 @@ version: 1
 spec: sot:modootoday/technical-standards
 domains:
   web_platform:
-    - id: html5
-      name: HTML5 / WHATWG Living Standard
-      version: living
-      status: active
-      url: https://html.spec.whatwg.org/
-    - id: wai-aria
-      name: WAI-ARIA & APG
-      version: "1.2"
-      status: active
-      url: https://www.w3.org/TR/wai-aria-1.2/
-    - id: wcag
-      name: WCAG
-      version: "2.2-AA"
-      status: active
-      url: https://www.w3.org/TR/WCAG22/
-    - id: csp
-      name: Content Security Policy
-      version: "level-3"
-      status: active
-      url: https://www.w3.org/TR/CSP3/
-    - id: sri
-      name: Subresource Integrity
-      version: "rec"
-      status: active
-      url: https://www.w3.org/TR/SRI/
-    - id: web-app-manifest
-      name: Web App Manifest & Service Workers
-      version: living
-      status: active
-      url: https://www.w3.org/TR/appmanifest/
+    - { id: html5, name: HTML5 / WHATWG Living Standard, version: living, status: active, url: "https://html.spec.whatwg.org/" }
+    - { id: wai-aria, name: WAI-ARIA & APG, version: "1.2", status: active, url: "https://www.w3.org/TR/wai-aria-1.2/" }
+    - { id: wcag, name: WCAG, version: "2.2-AA", status: active, url: "https://www.w3.org/TR/WCAG22/" }
+    - { id: csp, name: Content Security Policy, version: level-3, status: active, url: "https://www.w3.org/TR/CSP3/" }
+    - { id: sri, name: Subresource Integrity, version: rec, status: active, url: "https://www.w3.org/TR/SRI/" }
+    - { id: web-app-manifest, name: Web App Manifest & Service Workers, version: living, status: active, url: "https://www.w3.org/TR/appmanifest/" }
+    - { id: trusted-types, name: Trusted Types, version: draft, status: experimental, spec: "adr:modootoday/20261222021004", url: "https://www.w3.org/TR/trusted-types/" }
   tokens_and_media:
-    - id: dtcg
-      name: Design Tokens Format Module
-      version: "legacy+2025.10"
-      status: active
-      spec: adr:modootoday/20261221163514
-      url: https://www.designtokens.org/tr/2025.10/format/
-    - id: gfm
-      name: GitHub Flavored Markdown (+ Alerts)
-      version: "0.29-gfm"
-      status: active
-      spec: sot:modootoday/md-components
-      url: https://github.github.com/gfm/
-    - id: mathml-core
-      name: MathML Core (via KaTeX 0.19.1)
-      version: core
-      status: active
-      url: https://www.w3.org/TR/mathml-core/
+    - { id: dtcg, name: Design Tokens Format Module, version: "legacy+2025.10", status: active, spec: "adr:modootoday/20261221163514", url: "https://www.designtokens.org/tr/2025.10/format/" }
+    - { id: gfm, name: "GitHub Flavored Markdown (+ Alerts)", version: "0.29-gfm", status: active, spec: "sot:modootoday/md-components", url: "https://github.github.com/gfm/" }
+    - { id: mathml-core, name: "MathML Core (via KaTeX 0.19.1)", version: core, status: active, url: "https://www.w3.org/TR/mathml-core/" }
   discovery_and_syndication:
-    - id: schema-org
-      name: Schema.org
-      version: "v30.1"
-      status: active
-      url: https://schema.org/
-    - id: json-ld
-      name: JSON-LD
-      version: "1.1"
-      status: active
-      url: https://www.w3.org/TR/json-ld11/
-    - id: sitemaps
-      name: Sitemaps XML Protocol
-      version: "0.9"
-      status: active
-      url: https://www.sitemaps.org/protocol.html
-    - id: atom
-      name: Atom Syndication Format
-      version: RFC-4287
-      status: active
-      url: https://www.rfc-editor.org/rfc/rfc4287
-    - id: rss-podcasts
-      name: RSS 2.0 & Apple Podcasts
-      version: "2.0"
-      status: active
-      url: https://www.rssboard.org/rss-specification
-    - id: robots-rep
-      name: Robots Exclusion Protocol
-      version: RFC-9309
-      status: active
-      url: https://www.rfc-editor.org/rfc/rfc9309
-    - id: aipref
-      name: IETF AIPREF / Content-Usage
-      version: draft
-      status: experimental
-      url: https://datatracker.ietf.org/wg/aipref/about/
-    - id: rfc-8615
-      name: Well-Known URIs
-      version: RFC-8615
-      status: active
-      url: https://www.rfc-editor.org/rfc/rfc8615
+    - { id: schema-org, name: Schema.org, version: "v30.1", status: active, url: "https://schema.org/" }
+    - { id: json-ld, name: JSON-LD, version: "1.1", status: active, url: "https://www.w3.org/TR/json-ld11/" }
+    - { id: sitemaps, name: Sitemaps XML Protocol, version: "0.9", status: active, url: "https://www.sitemaps.org/protocol.html" }
+    - { id: atom, name: Atom Syndication Format, version: RFC-4287, status: active, url: "https://www.rfc-editor.org/rfc/rfc4287" }
+    - { id: rss-podcasts, name: RSS 2.0 & Apple Podcasts, version: "2.0", status: active, url: "https://www.rssboard.org/rss-specification" }
+    - { id: robots-rep, name: Robots Exclusion Protocol, version: RFC-9309, status: active, url: "https://www.rfc-editor.org/rfc/rfc9309" }
+    - { id: aipref, name: IETF AIPREF / Content-Usage, version: draft, status: experimental, url: "https://datatracker.ietf.org/wg/aipref/about/" }
+    - { id: rfc-8615, name: Well-Known URIs, version: RFC-8615, status: active, url: "https://www.rfc-editor.org/rfc/rfc8615" }
+    - { id: rfc-9116, name: security.txt, version: RFC-9116, status: active, spec: "adr:modootoday/20261222021003", url: "https://www.rfc-editor.org/rfc/rfc9116" }
+    - { id: speculation-rules, name: Speculation Rules, version: draft, status: experimental, spec: "adr:modootoday/20261222021003", url: "https://wicg.github.io/nav-speculation/speculation-rules.html" }
   agent_protocols:
-    - id: llms-txt
-      name: llms.txt
-      version: "v2"
-      status: active
-      url: https://llmstxt.org/
-    - id: webmcp
-      name: WebMCP (document.modelContext)
-      version: draft
-      status: experimental
-      spec: adr:modootoday/20261219144501
-      url: https://webmachinelearning.github.io/webmcp/
-    - id: nlweb
-      name: NLWeb SchemaMap / Schema Feed
-      version: "0.1"
-      status: experimental
-      url: https://github.com/nlweb-ai/NLWeb
-    - id: sam
-      name: Static Agent Marketplace
-      version: "0.1.0-draft"
-      status: active
-      spec: adr:modootoday/20261219135600
-      url: https://static-agent-marketplace.org/spec/draft/
+    - { id: llms-txt, name: llms.txt, version: v2, status: active, url: "https://llmstxt.org/" }
+    - { id: webmcp, name: "WebMCP (document.modelContext)", version: draft, status: experimental, spec: "adr:modootoday/20261219144501", url: "https://webmachinelearning.github.io/webmcp/" }
+    - { id: nlweb, name: NLWeb SchemaMap / Schema Feed, version: "0.1", status: experimental, url: "https://github.com/nlweb-ai/NLWeb" }
+    - { id: sam, name: Static Agent Marketplace, version: "0.1.0-draft", status: active, spec: "adr:modootoday/20261219135600", url: "https://static-agent-marketplace.org/spec/draft/" }
   engineering_and_portability:
-    - id: semver
-      name: Semantic Versioning
-      version: "2.0.0"
-      status: active
-      url: https://semver.org/
-    - id: keep-a-changelog
-      name: Keep a Changelog
-      version: "1.1.0"
-      status: active
-      url: https://keepachangelog.com/
-    - id: conventional-commits
-      name: Conventional Commits
-      version: "1.0.0"
-      status: active
-      url: https://www.conventionalcommits.org/
-    - id: jekyll-dual-stack
-      name: Jekyll Dual-Stack Runtime
-      version: ">=3.9,<5.0"
-      status: active
-      spec: research:modootoday/20261221163513
-      url: https://jekyllrb.com/
-    - id: slsa-sigstore
-      name: SLSA & Sigstore Build Provenance
-      version: "1.0"
-      status: active
-      spec: adr:modootoday/20261221165343
-      url: https://slsa.dev/
+    - { id: semver, name: Semantic Versioning, version: "2.0.0", status: active, url: "https://semver.org/" }
+    - { id: keep-a-changelog, name: Keep a Changelog, version: "1.1.0", status: active, url: "https://keepachangelog.com/" }
+    - { id: conventional-commits, name: Conventional Commits, version: "1.0.0", status: active, url: "https://www.conventionalcommits.org/" }
+    - { id: jekyll-dual-stack, name: Jekyll Dual-Stack Runtime, version: ">=3.9,<5.0", status: active, spec: "research:modootoday/20261221163513", url: "https://jekyllrb.com/" }
+    - { id: slsa-sigstore, name: SLSA & Sigstore Build Provenance, version: "1.0", status: active, spec: "adr:modootoday/20261221165343", url: "https://slsa.dev/" }

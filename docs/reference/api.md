@@ -66,6 +66,7 @@ Every layout the theme ships, by the page that documents its front matter. The n
 | [AI agents](../guides/agents.md) | `twin`, `llms`, `llms-full` |
 | [Configuration: robots.txt](../guides/configuration.md#robotstxt-and-ai-crawlers) | `robots`, `sitemap`, `schemamap`, `schema-feed` |
 | [Configuration: IndexNow](../guides/configuration.md#indexnow) | `indexnow` |
+| [AI agents](../guides/agents.md#edge-content-negotiation) | `security-txt`, `speculation-rules` |
 | Internal | `detail`, the base the detail pages extend; use one of them instead |
 
 ## Markdown rules
@@ -120,7 +121,7 @@ This is the markup you can target from your own CSS today. Classes and attribute
 | Post footer | `article.mt-doc` | `.mt-share` button, `nav.mt-post-nav`, `section.mt-related`, `.mt-news-correction`, `.mt-news-sources` | `[data-part]` = share, post-nav, related, sources |
 | Post card | `article.mt-card-post` | `.mt-card-post-cover`, `.mt-card-post-meta`, `.mt-card-post-title`, `.mt-card-post-excerpt` | `.mt-card-post-featured`, `[data-kind=news]`, `.mt-post-list[data-variant=list\|grid\|magazine]` |
 | News front | `div.mt-news-top` | `.mt-news-lead`, `.mt-news-secondary`, `section.mt-news-latest`, `section.mt-news-section` | `[data-category]`, `.mt-badge[data-variant=breaking\|live]` |
-| Search | `search.mt-search` | the input, `.mt-search-results` | `[data-match=terms]`, `[data-compact]`, `[data-results]`, `[data-webmcp]` |
+| Search | `search.mt-search` | the input, `.mt-search-results` | `[data-match=terms]`, `[data-compact]`, `[data-results]`, `[data-webmcp]`, `[data-palette]` |
 | Filter | `[data-mt-filter]` | `div.mt-filter`, `.mt-filter-chips[role=group]` > `button[aria-pressed]` | `[data-facet]`; `[hidden]` on items left out |
 | Chart | `figure.mt-chart` | `.mt-chart-canvas` (`[hidden]` until the chart module draws a `canvas[role=img]` named by the caption in it), `.mt-chart-data` > `div.mt-table` > `table` (`figure.mt-chart table`; folded into `details` > `summary` once drawn), `figcaption` | `[data-type]`, `[data-opts]`; color hooks `--mt-chart-1` to `--mt-chart-8`, `--mt-chart-grid`, `--mt-chart-text` |
 | Widget | `section.mt-c-widget`, the site's custom element with `.mt-widget` | `.mt-widget-fallback` (the section text, or the `widget.fallback` sentence; hidden once the element is defined) | `[data-props]` (the props as JSON) |
@@ -147,7 +148,7 @@ Notes on the rows above:
 - Install: `pwa/install.js` loads with `modootoday.pwa.enabled: true` on pages with the section; without it the button stays hidden and the hint shows.
 - Split: `.mt-section-body` holds the `h2` and text, `.mt-section-visual` the `visual:` include. `hero: {c: split}` puts `section.mt-hero` in the same wrappers, with the `h1`, lead, check row and actions in `.mt-section-body`. `visual: code` puts the first code block in `div.mt-section-visual.mt-split-code`; `chrome: terminal` adds `.mt-split-terminal` and `div.mt-split-bar` (`aria-hidden`).
 - Post header: `.mt-byline` holds `.mt-byline-authors` > `.mt-post-author` and `.mt-byline-dates` > `time`; `p.mt-post-meta` holds the tag badges.
-- Search: the states come from `modootoday.search`.
+- Search: the states come from `modootoday.search`; `modootoday.search.palette: true` adds `[data-palette]` and lazily loads the `Cmd/Ctrl+K` `<dialog>` command palette module (`assets/js/modootoday/chrome/palette.js`).
 - Filter: the root is `section.mt-section`, `div.mt-prose` or `div.mt-dir` (front matter `filter:`, `filter_text:`). `div.mt-filter` holds `input[type=search]` and `output[aria-live]`, hidden until the script moves it before the first list or table. The chips appear with a facet; `[data-facet]` is the column. It uses the `filter` sheet.
 
 ## Slot contract

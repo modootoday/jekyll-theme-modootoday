@@ -70,6 +70,7 @@ Markdown 版はスタブファイル、プラグイン、ソースモードの�
 | 1.15 | 1.16 | `~> 1.16` に固定する（`remote_theme` では `@v1.16.0`）。 |
 | 1.16 | 1.17 | `~> 1.17` に固定する（`remote_theme` では `@v1.17.0`）。 |
 | 1.17 | 1.18 | `~> 1.18` に固定する（`remote_theme` では `@v1.18.0`）。ページの修正は不要です。 |
+| 1.18 | 1.19 | `~> 1.19` に固定する（`remote_theme` では `@v1.19.0`）。ページの修正は不要です。 |
 
 どのアップグレードでもページの修正は不要です。各バージョンで加わったもの:
 
@@ -94,6 +95,7 @@ Markdown 版はスタブファイル、プラグイン、ソースモードの�
 - 1.16: `modootoday.pwa` が有効なとき、ページ操作メニューに「オフラインで読めるようにする」/「オフライン保存を削除」ボタンが追加されます（Cache API で現在のページと同一オリジンのサブリソースを保存・削除し、JS/SW 非対応では非表示、[インストールできるサイト](../recipes/pwa.ja.md#オフラインで読む)を参照）。`_data/contributors.{yml,json}` や `site.github` を読む Liquid 専用の `c: contributors` セクションとビルド時のリポジトリ数値（JS・実行時通信なし、`modootoday-check` が必須項目と URL スキームを検証）、初回読み込みでサードパーティ要求を出さない任意のクリック読み込み式 `modootoday.comments`（`provider: giscus`）ファサード、CSP 例外の説明（[CSP](../recipes/csp.ja.md#コメント)）、自動読み込みのコメントスクリプト・iframe 拒否チェックが追加されます。
 - 1.17: 次のメジャーバージョンに向けた非破壊ブリッジ（`modootoday-check --strict-schema` / `modootoday.schema.strict: true`、古い Sass パーシャルパスのシャドーイング警告と[カスタマイズ](customize.ja.md)の対応表、diff 可読性と Jekyll 4 行マークフックの説明、`c: details`・`c: faq`・`c: accordion` の任意 `exclusive: true | false | <group>`）、機械可読の標準レジストリ（`lib/modootoday/schema/standards.yml`）、SRI・PWA・WCAG・DTCG・フィード・Schema.org v30・WebMCP・RFC 8615 チェック強化、バイト同一性を保つ Liquid/Sass 配線最適化と並列 CI、README・CONTRIBUTING・変更履歴・`AGENTS.md`・グループ化 `llms.txt` の可読性改善が追加されます。
 - 1.18: 既存サイトを壊さないビルド・CI の高速化です。Track A スターターワークフロー向けの決定論的・依存なしの `modootoday-cli` GitHub Release アーカイブ（`SHA256SUMS` とオフライン Sigstore バンドル、`permissions: contents: read`、`--links` 用の `nokogiri` は任意）、Track B Actions ワークフロー向けの厳密キー `.jekyll-cache` キャッシュ（`--incremental` は不使用）、並列 `docs site QA` シャーディング（`QA_SHARD`）と 320px 表リフローの丸め修正、`1.x` 互換のスタイルシート読み込み整理、ヒーロー `fetchpriority="high"` と JS なし `reading_progress` の回帰チェックが加わります。[パフォーマンス](performance.ja.md#ビルドと-ci-のパフォーマンス)を参照してください。
+- 1.19: 任意の `layout: security-txt`（RFC 9116、`/.well-known/security.txt`）と `layout: speculation-rules`（WICG JSON、CSP 対応）および `modootoday-check` 検証（TDMRep はコア外）、段階的な `view-transition-class: mt-chrome`、WCAG 2.2 SC 2.5.8 ターゲットサイズ監査、テーマスクリプトの Trusted Types DOM シンク整理（生 HTML シンク除去）、検索シャードと見出しアンカーを再利用する任意の `modootoday.search.palette: true` ネイティブ `<dialog>` コマンドパレット、エッジ `Accept: text/markdown` と RFC 8288 `Link` / `Speculation-Rules` レシピ（[AI エージェント](agents.ja.md#エッジのコンテンツネゴシエーション)、[CSP](../recipes/csp.ja.md#speculation-rules-と-trusted-types)）が加わります。
 
 `##` 見出しより少ない `sections:` 項目を許していた 1.0 以前の草案を使っていたなら、残りの見出しごとに `notes` のような名前だけを足してください。今は数が一致する必要があり、`modootoday-check` がページと両方の数を報告します。
 

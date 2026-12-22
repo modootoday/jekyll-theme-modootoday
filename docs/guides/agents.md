@@ -7,6 +7,7 @@ sections:
   - aliases
   - llms
   - marketplace
+  - edge
 last_modified_at: 2026-12-20T20:07:53+00:00
 ---
 # AI agents
@@ -134,3 +135,31 @@ bundle exec modootoday-check . _site --byte-exact=.well-known,.claude-plugin,.ag
 ```
 
 Commit the generated artifacts together with `agent-marketplace.lock.json` (which prevents digest changes on immutable versioned paths). The generator also writes `_data/agent_marketplace.json` so `_layouts/default.html` emits ordered `<link rel="alternate">` discovery tags, `_layouts/llms.html` adds `## Agent marketplace`, and `SoftwareApplication` JSON-LD includes matching `softwareVersion` and `downloadUrl`. Point `modootoday.records` directly at `data: agent_marketplace` to generate plugin and skill pages with automatic `marketplace_plugin:` / `marketplace_skill:` front matter (see [Generated pages](../recipes/generated-pages.md)), and run `modootoday-marketplace . --check` in CI to catch artifact drift. Starter workflows include this check automatically when `modootoday.marketplace` is set. No legacy fallbacks (`/.well-known/skills/`, `/.well-known/agent.json`, `/.well-known/mcp*`, `/.well-known/llms.txt`) are emitted.
+
+## Edge content negotiation
+
+Classic GitHub Pages serves static files without custom response headers. Place a reverse proxy or edge Worker (such as Cloudflare Workers) in front of the site to negotiate `Accept: text/markdown` and attach RFC 8288 `Link` and `Speculation-Rules` headers:
+
+```js
+export default {
+  async fetch(request) {
+    const url = new URL(request.url);
+    const accept = request.headers.get("Accept") || "";
+    const wantsMd = accept.includes("text/markdown") && url.pathname.endsWith("/");
+    const target = wantsMd ? new URL(`${url.pathname}index.md`, url) : url;
+    const res = await fetch(target, request);
+    const headers = new Headers(res.headers);
+    headers.append("Vary", "Accept");
+    if (wantsMd && res.ok) {
+      headers.set("Content-Type", "text/markdown; charset=utf-8");
+    } else if ((headers.get("Content-Type") || "").includes("text/html")) {
+      headers.append("Link", `<${url.pathname}index.md>; rel="alternate"; type="text/markdown"`);
+      headers.append("Link", '</llms.txt>; rel="describedby"; type="text/plain"');
+      headers.set("Speculation-Rules", '"/speculation-rules.json"');
+    }
+    return new Response(res.body, { status: res.status, headers });
+  },
+};
+```
+
+For vulnerability disclosure under RFC 9116, add a stub at `.well-known/security.txt` with `layout: security-txt`, `include: [.well-known]`, `contact: https://example.com/security-contact`, and an ISO 8601 `expires:` date. W3C TDMRep (`/.well-known/tdmrep.json`) stays outside theme core.

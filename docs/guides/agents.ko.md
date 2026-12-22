@@ -11,6 +11,7 @@ sections:
   - aliases
   - llms
   - marketplace
+  - edge
 last_modified_at: 2026-12-20T20:07:53+00:00
 ---
 # AI 에이전트
@@ -138,3 +139,31 @@ bundle exec modootoday-check . _site --byte-exact=.well-known,.claude-plugin,.ag
 ```
 
 생성된 산출물과 `agent-marketplace.lock.json`(불변 버전 경로의 해시 변경 방지)을 함께 커밋하세요. 생성기가 `_data/agent_marketplace.json`도 함께 쓰므로 `_layouts/default.html`은 순서가 고정된 `<link rel="alternate">` 검색 링크를 출력하고, `_layouts/llms.html`은 `## Agent marketplace` 절을 추가하며, `SoftwareApplication` JSON-LD는 같은 `softwareVersion`과 `downloadUrl`을 담습니다. `modootoday.records`에서 `data: agent_marketplace`를 지정하면 `marketplace_plugin:`·`marketplace_skill:` front matter가 자동 생성되며([생성 페이지](../recipes/generated-pages.ko.md) 참고), CI에서 `modootoday-marketplace . --check`로 산출물 드리프트를 검사할 수 있습니다. 스타터 워크플로는 `modootoday.marketplace`가 설정된 경우 이 검사를 자동으로 포함합니다. 레거시 폴백(`/.well-known/skills/`, `/.well-known/agent.json`, `/.well-known/mcp*`, `/.well-known/llms.txt`)은 만들지 않습니다.
+
+## 에지 콘텐츠 협상
+
+기본 GitHub Pages는 커스텀 응답 헤더 없이 정적 파일만 보냅니다. Cloudflare Workers 같은 리버스 프록시나 에지 함수를 앞단에 두면 `Accept: text/markdown` 협상과 RFC 8288 `Link` 및 `Speculation-Rules` 헤더를 붙일 수 있습니다.
+
+```js
+export default {
+  async fetch(request) {
+    const url = new URL(request.url);
+    const accept = request.headers.get("Accept") || "";
+    const wantsMd = accept.includes("text/markdown") && url.pathname.endsWith("/");
+    const target = wantsMd ? new URL(`${url.pathname}index.md`, url) : url;
+    const res = await fetch(target, request);
+    const headers = new Headers(res.headers);
+    headers.append("Vary", "Accept");
+    if (wantsMd && res.ok) {
+      headers.set("Content-Type", "text/markdown; charset=utf-8");
+    } else if ((headers.get("Content-Type") || "").includes("text/html")) {
+      headers.append("Link", `<${url.pathname}index.md>; rel="alternate"; type="text/markdown"`);
+      headers.append("Link", '</llms.txt>; rel="describedby"; type="text/plain"');
+      headers.set("Speculation-Rules", '"/speculation-rules.json"');
+    }
+    return new Response(res.body, { status: res.status, headers });
+  },
+};
+```
+
+RFC 9116 취약점 제보 메타데이터는 `include: [.well-known]`과 함께 `.well-known/security.txt` 스텁(`layout: security-txt`, `contact: https://example.com/security-contact`, ISO 8601 `expires:`)을 추가하면 됩니다. W3C TDMRep(`/.well-known/tdmrep.json`)은 테마 코어에 포함하지 않습니다.

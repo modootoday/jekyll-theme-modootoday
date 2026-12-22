@@ -70,6 +70,7 @@ last_modified_at: 2026-12-21T17:28:15+00:00
 | [AI エージェント](../guides/agents.ja.md) | `twin`, `llms`, `llms-full` |
 | [設定: robots.txt](../guides/configuration.ja.md#robotstxt-と-ai-クローラー) | `robots`, `sitemap`, `schemamap`, `schema-feed` |
 | [設定: IndexNow](../guides/configuration.ja.md#indexnow) | `indexnow` |
+| [AI エージェント](../guides/agents.ja.md#エッジのコンテンツネゴシエーション) | `security-txt`, `speculation-rules` |
 | 内部用 | `detail`。詳細ページのレイアウトの土台なので、そのどれかを使ってください |
 
 ## Markdown のルール
@@ -124,7 +125,7 @@ last_modified_at: 2026-12-21T17:28:15+00:00
 | 記事フッター | `article.mt-doc` | `.mt-share` ボタン、`nav.mt-post-nav`、`section.mt-related`、`.mt-news-correction`、`.mt-news-sources` | `[data-part]` = share, post-nav, related, sources |
 | 記事カード | `article.mt-card-post` | `.mt-card-post-cover`、`.mt-card-post-meta`、`.mt-card-post-title`、`.mt-card-post-excerpt` | `.mt-card-post-featured`、`[data-kind=news]`、`.mt-post-list[data-variant=list\|grid\|magazine]` |
 | ニューストップ | `div.mt-news-top` | `.mt-news-lead`、`.mt-news-secondary`、`section.mt-news-latest`、`section.mt-news-section` | `[data-category]`、`.mt-badge[data-variant=breaking\|live]` |
-| 検索 | `search.mt-search` | 入力欄、`.mt-search-results` | `[data-match=terms]`、`[data-compact]`、`[data-results]`、`[data-webmcp]` |
+| 検索 | `search.mt-search` | 入力欄、`.mt-search-results` | `[data-match=terms]`、`[data-compact]`、`[data-results]`、`[data-webmcp]`、`[data-palette]` |
 | 絞り込み | `[data-mt-filter]` | `div.mt-filter`、`.mt-filter-chips[role=group]` > `button[aria-pressed]` | `[data-facet]`、外れた項目の `[hidden]` |
 | グラフ | `figure.mt-chart` | `.mt-chart-canvas`（グラフのモジュールがキャプションを名前にした `canvas[role=img]` を描くまで `[hidden]`）、`.mt-chart-data` > `div.mt-table` > `table`（`figure.mt-chart table`。描いた後は `details` > `summary` の中に畳まれる）、`figcaption` | `[data-type]`、`[data-opts]`、色のフック `--mt-chart-1`〜`--mt-chart-8`、`--mt-chart-grid`、`--mt-chart-text` |
 | ウィジェット | `section.mt-c-widget`、`.mt-widget` を付けたサイトの custom element | `.mt-widget-fallback`（セクションのテキスト、または `widget.fallback` の文。要素が定義されると隠れる） | `[data-props]`（props の JSON） |
@@ -151,7 +152,7 @@ last_modified_at: 2026-12-21T17:28:15+00:00
 - インストール: `pwa/install.js` は `modootoday.pwa.enabled: true` のとき、このセクションがあるページで読み込まれます。オフのときボタンは隠れたままで、案内文だけが表示されます。
 - 分割: `.mt-section-body` には `h2` と本文、`.mt-section-visual` には `visual:` の include が入ります。`hero: {c: split}` は `section.mt-hero` を同じラッパーで包み、`h1`、リード、チェックの行、アクションは `.mt-section-body` に入ります。`visual: code` は最初のコードブロックを `div.mt-section-visual.mt-split-code` に入れ、`chrome: terminal` は `.mt-split-terminal` と `div.mt-split-bar`(`aria-hidden`)を加えます。
 - 記事ヘッダー: `.mt-byline` の中に `.mt-byline-authors` > `.mt-post-author` と `.mt-byline-dates` > `time` があり、`p.mt-post-meta` にはタグのバッジが入ります。
-- 検索: 状態の値は `modootoday.search` から付きます。
+- 検索: 状態の値は `modootoday.search` から付きます。`modootoday.search.palette: true` は `[data-palette]` を付け、`Cmd/Ctrl+K` の `<dialog>` コマンドパレットモジュール（`assets/js/modootoday/chrome/palette.js`）を遅延読み込みします。
 - 絞り込み: ルートは `section.mt-section`、`div.mt-prose`、`div.mt-dir` です(front matter の `filter:`、`filter_text:`)。`div.mt-filter` には `input[type=search]` と `output[aria-live]` があり、スクリプトが最初のリストか表の前に移すまで隠れています。チップは facet があるときに出て、`[data-facet]` は列番号です。`filter` シートを使います。
 
 ## スロット契約

@@ -55,3 +55,10 @@ Content-Security-Policy: default-src 'self'; script-src 'self' https://giscus.ap
 ```
 
 `modootoday-check` は自動読み込みのコメント `<script>`(`giscus.app/client.js`、`utteranc.es/client.js`、`disqus.com/embed.js`)とコメント `<iframe>` を拒否し、クリック読み込みファサードを迂回できないようにします。
+
+## Speculation Rules と Trusted Types
+
+- **Speculation Rules**: `layout: speculation-rules` はインライン `<script type="speculationrules">` ではなく独立した JSON ファイルを出力し、`script-src 'self'` を維持します。ホストがカスタム応答ヘッダーに対応している場合は、`Content-Type: application/speculationrules+json` と併せて `Speculation-Rules: "/speculation-rules.json"` を送ってください。
+- **Trusted Types**: `assets/js/modootoday/` のモジュールは生 HTML および HTML パーサーシンク（`innerHTML`、`outerHTML`、`insertAdjacentHTML`、`document.write`、`eval`、`new Function`、`DOMParser(..., "text/html")`）を使いません。`require-trusted-types-for 'script'` を強制するサイトは、該当機能を使う場合のみ次の 2 つの任意ポリシーを許可します。
+  - 実行時 Mermaid 描画（`assets/js/modootoday-mermaid.js`、挿入前に `<script>` と `on*` 属性を除去）を使う場合の `modootoday-mermaid` ポリシー。
+  - クリック読み込み式 `modootoday.comments` を使う場合に `https://giscus.app/client.js`（`GISCUS_ORIGIN`）を許可する `TrustedScriptURL` ポリシー。
