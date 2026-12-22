@@ -1,14 +1,13 @@
 # frozen_string_literal: true
 # Opt-in Web Push (adr:modootoday/20261222223502): conditional sw.js import, manifest attrs, c: push, checker.
 require "minitest/autorun"
-require "base64"
 require "json"
 require "zlib"
 require_relative "../../support/pwa_site"
 require_relative "../../../lib/modootoday/check"
 
 class PwaPushTest < Minitest::Test
-  VALID_KEY = Base64.urlsafe_encode64("\x04" + ("A" * 64), padding: false)
+  VALID_KEY = ["\x04" + ("A" * 64)].pack("m0").tr("+/", "-_").delete("=")
   SUB_URL = "https://push.example.org/subscribe"
   UNSUB_URL = "https://push.example.org/unsubscribe"
   PUSH_PAGE = {

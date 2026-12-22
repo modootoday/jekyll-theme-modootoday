@@ -1,12 +1,11 @@
 # frozen_string_literal: true
 # modootoday.pwa.push config and c: push page warnings (adr:modootoday/20261222223502).
-require "base64"
 require_relative "../checker_case"
 
 class CheckPwaPushConfigTest < CheckerCase
-  VALID_KEY = Base64.urlsafe_encode64("\x04" + ("A" * 64), padding: false)
-  PRIV_KEY = Base64.urlsafe_encode64("B" * 32, padding: false)
-  BAD_PREFIX = Base64.urlsafe_encode64("\x03" + ("A" * 64), padding: false)
+  VALID_KEY = ["\x04" + ("A" * 64)].pack("m0").tr("+/", "-_").delete("=")
+  PRIV_KEY = ["B" * 32].pack("m0").tr("+/", "-_").delete("=")
+  BAD_PREFIX = ["\x03" + ("A" * 64)].pack("m0").tr("+/", "-_").delete("=")
 
   def config(yaml)
     page("_config.yml", "title: Example Docs\nmodootoday:\n  favicon: brand\n  pwa:\n    enabled: false\n#{yaml.gsub(/^/, '    ')}")

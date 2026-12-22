@@ -1,6 +1,5 @@
 # frozen_string_literal: true
 
-require "base64"
 require "uri"
 
 module Modootoday
@@ -30,9 +29,11 @@ module Modootoday
 
         def key_errors(raw)
           return [".push.vapid_public_key must be a base64url-encoded P-256 public key"] unless raw.is_a?(String) && raw.match?(B64URL)
+          return [".push.vapid_public_key is not valid base64url"] if raw.length % 4 == 1
 
-          padded = raw + ("=" * ((4 - (raw.length % 4)) % 4))
-          bytes = Base64.urlsafe_decode64(padded)
+          std = raw.tr("-_", "+/")
+          padded = std + ("=" * ((4 - (std.length % 4)) % 4))
+          bytes = padded.unpack1("m0")
           if bytes.bytesize == 32
             [".push.vapid_public_key looks like a 32-byte VAPID private key; never commit a private key (use the 65-byte uncompressed public key)"]
           elsif bytes.bytesize != 65 || bytes.getbyte(0) != 0x04
@@ -40,8 +41,6 @@ module Modootoday
           else
             []
           end
-        rescue ArgumentError
-          [".push.vapid_public_key is not valid base64url"]
         end
 
         def valid_endpoint?(u)
