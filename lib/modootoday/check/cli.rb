@@ -28,7 +28,7 @@ module Modootoday
         ["--version", "print the gem version and the rules version, such as `modootoday-check 1.13.0 (rules md-components v1)`"],
       ].freeze
       # Rule groups in report order.
-      RULES = [Registry, SiteConfig.method(:source_mode), Pages, RobotsMeta, IndexNow, Layouts, Native::Layouts, Native::Collections, I18n, Registry.method(:i18n_keys), BuiltParts,
+      RULES = [Registry, SiteConfig.method(:source_mode), Pages, RobotsMeta, IndexNow, WellKnown::SecurityTxt, WellKnown::SpeculationRules, Layouts, Native::Layouts, Native::Collections, I18n, Registry.method(:i18n_keys), BuiltParts,
                BuildOutput.method(:residue), NewWindow.method(:built), Illustration, StructuredData, TermSets, Stylesheets, SiteHook, BuildOutput.method(:css), BuildOutput.method(:search_index), SiteConfig, ShowcaseBuild, SiteAssets, Renderers, Blog, GithubPages, Twins, Aliases, Records, Links, Feeds, ReleaseBanner, Pwa, ByteExact, MarketplaceBuild, Contributors, GhRender].freeze
 
       module_function

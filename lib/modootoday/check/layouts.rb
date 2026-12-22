@@ -13,6 +13,8 @@ require_relative "layouts/software"
 require_relative "layouts/answer"
 require_relative "layouts/indexnow"
 require_relative "layouts/accessibility"
+require_relative "layouts/well_known/security_txt"
+require_relative "layouts/well_known/speculation_rules"
 
 module Modootoday
   module Check

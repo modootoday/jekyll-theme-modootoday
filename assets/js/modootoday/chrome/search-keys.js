@@ -72,7 +72,10 @@ export function init(root) {
     const t = e.composedPath?.()[0] || e.target;
     const typing = t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName);
     const mod = e.ctrlKey || e.metaKey;
-    if ((e.key == "/" && !typing && !mod && !e.altKey) || (mod && e.key.toLowerCase() == "k")) {
+    if (mod && e.key.toLowerCase() == "k" && box.hasAttribute("data-palette")) {
+      e.preventDefault();
+      start().then(() => import("./palette.js").then((m) => m.open(root, box)).catch(() => {}));
+    } else if ((e.key == "/" && !typing && !mod && !e.altKey) || (mod && e.key.toLowerCase() == "k")) {
       e.preventDefault();
       start();
       input.focus();

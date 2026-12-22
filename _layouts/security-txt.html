@@ -1,0 +1,66 @@
+{%- comment -%}Opt-in RFC 9116 security.txt layout. Use from a stub .well-known/security.txt with front matter
+  `layout: security-txt` and `permalink: /.well-known/security.txt`. Ensure `_config.yml` includes `.well-known`.
+  Required keys: contact (https:// or mailto: string or list), expires (ISO 8601).
+  Optional keys: encryption, acknowledgments, preferred_languages, canonical, policy, hiring, csaf.
+  CR/LF characters are stripped from all field values to prevent header/line injection.{%- endcomment -%}
+{%- assign _cr = "%0D" | url_decode -%}
+{%- assign _lf = "%0A" | url_decode -%}
+{%- assign _st_fields = "contact:Contact|expires:Expires|encryption:Encryption|acknowledgments:Acknowledgments|canonical:Canonical|policy:Policy|hiring:Hiring|csaf:CSAF" | split: "|" -%}
+{%- assign _st_out = "" -%}
+{%- for _pair in _st_fields -%}
+  {%- assign _kv = _pair | split: ":" -%}
+  {%- assign _key = _kv[0] -%}
+  {%- assign _hdr = _kv[1] -%}
+  {%- assign _raw = page[_key] -%}
+  {%- if _raw == nil -%}{%- continue -%}{%- endif -%}
+  {%- if _raw.first != nil -%}
+    {%- assign _vals = _raw -%}
+  {%- elsif _key == "expires" or _raw.size > 0 -%}
+    {%- assign _vals = "" | split: "" | push: _raw -%}
+  {%- else -%}
+    {%- continue -%}
+  {%- endif -%}
+  {%- for _v in _vals -%}
+    {%- if _key == "expires" -%}
+      {%- assign _vs = _v | append: "" -%}
+      {%- if _vs contains " UTC" or _vs contains " +" or _vs contains " -" -%}
+        {%- assign _vc = _v | date_to_xmlschema -%}
+      {%- else -%}
+        {%- assign _vc = _vs | strip_newlines | remove: _cr | remove: _lf | strip -%}
+      {%- endif -%}
+    {%- else -%}
+      {%- assign _vc = _v | append: "" | strip_newlines | remove: _cr | remove: _lf | strip -%}
+    {%- endif -%}
+    {%- if _vc != "" -%}
+      {%- assign _st_out = _st_out | append: _hdr | append: ": " | append: _vc | append: _lf -%}
+    {%- endif -%}
+  {%- endfor -%}
+  {%- if _key == "acknowledgments" and page.preferred_languages -%}
+    {%- assign _pl_raw = page.preferred_languages -%}
+    {%- if _pl_raw.first != nil -%}
+      {%- assign _pl = _pl_raw | join: ", " -%}
+    {%- else -%}
+      {%- assign _pl = _pl_raw | append: "" -%}
+    {%- endif -%}
+    {%- assign _plc = _pl | strip_newlines | remove: _cr | remove: _lf | strip -%}
+    {%- if _plc != "" -%}
+      {%- assign _st_out = _st_out | append: "Preferred-Languages: " | append: _plc | append: _lf -%}
+    {%- endif -%}
+  {%- endif -%}
+{%- endfor -%}
+{%- unless page.acknowledgments -%}
+  {%- if page.preferred_languages -%}
+    {%- assign _pl_raw = page.preferred_languages -%}
+    {%- if _pl_raw.first != nil -%}
+      {%- assign _pl = _pl_raw | join: ", " -%}
+    {%- else -%}
+      {%- assign _pl = _pl_raw | append: "" -%}
+    {%- endif -%}
+    {%- assign _plc = _pl | strip_newlines | remove: _cr | remove: _lf | strip -%}
+    {%- if _plc != "" -%}
+      {%- assign _st_out = _st_out | append: "Preferred-Languages: " | append: _plc | append: _lf -%}
+    {%- endif -%}
+  {%- endif -%}
+{%- endunless -%}
+{{- _st_out -}}
+{%- assign _body = content | strip -%}{%- if _body != "" %}{{ _lf }}{{ _body }}{{ _lf }}{%- endif -%}

@@ -29,9 +29,11 @@ class ViewTransitionsTest < Minitest::Test
   def test_on_by_default_for_readers_who_allow_motion
     css = self.class.css("default")
     assert_match(/@media ?\(prefers-reduced-motion: ?no-preference\) ?\{ ?@view-transition ?\{ ?navigation: ?auto;? ?\}/, css)
-    assert_match(/\.mt-header ?\{ ?view-transition-name: ?mt-header;? ?\}/, css)
-    assert_match(/\.mt-doc-nav ?\{ ?view-transition-name: ?mt-doc-nav;? ?\}/, css)
+    assert_match(/\.mt-header ?\{ ?view-transition-name: ?mt-header; ?view-transition-class: ?mt-chrome;? ?\}/, css)
+    assert_match(/\.mt-doc-nav ?\{ ?view-transition-name: ?mt-doc-nav; ?view-transition-class: ?mt-chrome;? ?\}/, css)
     assert_match(/::view-transition-old\(mt-header\), ?::view-transition-old\(mt-doc-nav\) ?\{ ?display: ?none;? ?\}/, css)
+    assert_match(/::view-transition-old\(\.mt-chrome\) ?\{ ?display: ?none;? ?\}/, css)
+    assert_match(/::view-transition-new\(\.mt-chrome\), ?::view-transition-group\(\.mt-chrome\) ?\{ ?animation: ?none;? ?\}/, css)
   end
 
   def test_off_by_config
