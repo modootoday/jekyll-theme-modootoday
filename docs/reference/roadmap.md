@@ -31,6 +31,7 @@ last_modified_at: 2026-12-21T17:28:15+00:00
 - "Make available offline" in the page actions menu when `modootoday.pwa` is enabled.
 - A build-time `c: contributors` section and repository figures (zero JS, zero runtime network calls), plus opt-in click-to-load `modootoday.comments` (`provider: giscus`) with checker blocking for auto-loading embeds.
 - Opt-in strict nested structured-data checks (`--strict-schema` / `modootoday.schema.strict`), migration diagnostics for older Sass partial paths, diff styling with Jekyll 4 line-mark hook docs, and optional `exclusive:` grouping on `c: details`, `c: faq`, and `c: accordion`.
+- Verified `modootoday-cli` release tarball with offline Sigstore bundle for Track A starters, strict-key `.jekyll-cache` for Track B workflows, parallel `docs site QA` sharding with a 320 px table reflow rounding fix, and `1.x`-compatible stylesheet/hero/scroll-progress checks.
 
 ## Compatibility
 

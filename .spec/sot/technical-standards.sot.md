@@ -46,6 +46,7 @@ Master authority pinning every external technical standard adopted by `jekyll-th
 ### 5. Engineering and portability
 - **SemVer 2.0**, **Keep a Changelog**, **Conventional Commits** (`cliff.toml`, `script/commit-check`).
 - **Dual-stack runtime**: Jekyll `>= 3.9, < 5.0` (`github-pages 232` / Jekyll 3.10 + Ruby Sass 3.7; Jekyll 3.9 + Ruby Sass 3.7; Jekyll 4.4 + Dart Sass `sass-embedded`), Liquid 4.0.x.
+- **SLSA & Sigstore build provenance**: deterministic `modootoday-cli` release tarball, `SHA256SUMS`, and offline Sigstore bundle verification (`adr:modootoday/20261221165343`).
 
 ## Why
 

@@ -35,6 +35,7 @@ last_modified_at: 2026-12-21T17:28:15+00:00
 - `modootoday.pwa` 활성 시 페이지 동작 메뉴의 "오프라인에서 보기" / "오프라인 사본 삭제" 버튼.
 - 빌드 타임 `c: contributors` 섹션과 저장소 수치(JS·런타임 네트워크 호출 없음), 자동 로드 임베드 차단 검사를 포함한 선택형 클릭-투-로드 `modootoday.comments`(`provider: giscus`) 댓글 파사드.
 - 선택형 중첩 구조화 데이터 엄격 검사(`--strict-schema` / `modootoday.schema.strict`), 구 Sass 파셜 경로 전환 진단, diff 가독성과 Jekyll 4 라인 마크 훅 문서, `c: details`·`c: faq`·`c: accordion`의 선택형 `exclusive:` 그룹핑.
+- Track A 스타터용 오프라인 Sigstore 번들 포함 `modootoday-cli` 릴리스 타볼 검증, Track B 워크플로용 엄격한 키의 `.jekyll-cache`, 병렬 `docs site QA` 샤딩과 320px 표 리플로우 반올림 수정, `1.x` 호환 스타일시트·히어로·읽기 진행 막대 검사.
 
 ## 호환성
 

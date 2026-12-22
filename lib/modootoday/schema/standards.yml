@@ -143,3 +143,9 @@ domains:
       status: active
       spec: research:modootoday/20261221163513
       url: https://jekyllrb.com/
+    - id: slsa-sigstore
+      name: SLSA & Sigstore Build Provenance
+      version: "1.0"
+      status: active
+      spec: adr:modootoday/20261221165343
+      url: https://slsa.dev/

@@ -82,3 +82,10 @@ HTML の TTL は短くしておくと、デプロイ後に新しい `?v=` がす
 - テーマのスタイルシートとスクリプトを 1つずつ、それぞれの上限と比べます (gzip バイト数)。上限は 4 種類のビルド (github-pages と Jekyll 4、それぞれ `css_layers` のオフとオンの圧縮ビルド) で測った最大の gzip サイズに 10% を足した値で、テーマのアセット表のそのファイルの行に書いてあります。機能が大きくなっても、変わるのはその上限だけです。
 - ページの種類 (ドキュメント、ランディング、ブログ、コンポーネントのページ、モジュールスクリプトのビジュアルがあるページ、リストのフィルターがあるページ、レコードのページ、グラフのページ) ごとに、1ページが読み込む CSS と JavaScript (インポートするモジュールを含む) のうちテーマの分を、それらのファイルの上限の合計と比べます。1ページあたり CSS 8 KiB、JavaScript 6 KiB、テーマのスタイルシート 6 枚という目標は警告として知らせるだけです (すべてのコンポーネントをわざと読み込むコンポーネントのページと、gzip で約 70 KB の Chart.js を載せるグラフのページは除きます)。
 - サンプルページに[厳格な Content Security Policy](../recipes/csp.ja.md) をかけたときの違反 0件 ([デモ](https://modootoday.github.io/jekyll-theme-modootoday-docs-starter/ "new-window"))
+
+## ビルドと CI のパフォーマンス
+
+- **Track A（`remote_theme:`）の CLI 検証**: `1.18.0` 以上に固定したスターターは、`gem install jekyll-theme-modootoday` の代わりに決定論的・依存なしの `modootoday-cli-vX.Y.Z.tar.gz` リリースアセットを取得します。展開前に `SHA256SUMS` と添付のオフライン Sigstore バンドルを検証するため、スターターの権限は `contents: read` のままです。`nokogiri` は任意で、`--links` を指定する場合のみ必要です。
+- **Track B（GitHub Actions）のビルドキャッシュ**: スターターのワークフローは `Gemfile.lock`、`_config.yml`、`_config.demo.yml` のハッシュによる厳密なキーで `.jekyll-cache` をキャッシュします。ページ横断の出力（`nav`、`sitemap`、`llms*.txt`、`search.json`、`hreflang`）が古くならないよう、全体の `--incremental` ビルドは無効のままにします。
+- **並列ドキュメントサイト QA**: CI はドキュメントサイトの検査をビルド、シャーディングした Chromium 監査（`QA_SHARD`）、WebKit オフラインスモークの各ジョブに分割しつつ、集約チェック名 `docs site QA` を維持します。`QA_SHARD` 未設定時は、ローカルの `npm run qa` が全件を実行します。
+- **ヒーローの優先度と読み進み表示**: 主なヒーロー・カバー画像は `loading="lazy"` なしで `fetchpriority="high"` を出し、同一ページでの重複を避けます。`reading_progress` は `@supports (animation-timeline: scroll())` の JS なし CSS バーを維持します。`content_visibility: true` との併用は[長いページ](#長いページ)を参照してください。
