@@ -11,6 +11,20 @@ last_modified_at: 2026-12-21T23:17:41+00:00
 Every release, newest first, with the opening words of each change. The full entries, with the reasons and the decisions they cite, are in [CHANGELOG.md](https://github.com/modootoday/jekyll-theme-modootoday/blob/main/CHANGELOG.md); each version links its release on GitHub. To move a site to a newer release, read [Migrate and upgrade](../guides/upgrade.md). Feed readers can follow [this list as Atom](../changelog.xml), one entry per release, or [GitHub's releases feed](https://github.com/modootoday/jekyll-theme-modootoday/releases.atom).
 
 <!-- spec:docs-index:begin -->
+## 1.18
+
+### [1.18.0](https://github.com/modootoday/jekyll-theme-modootoday/releases/tag/v1.18.0) – 2026-12-22
+
+- **Changed (4)**
+  - Ship attested CLI tarball, shard docs QA, and fix 320px table reflow
+  - Draft v1.18 upgrade, performance, roadmap, and SLSA/Sigstore registry
+  - Stamp last_modified_at and source_revs for v1.18 docs
+  - Stamp last_modified_at after source_rev sync
+- **Fixed (3)**
+  - Cap pages.yml.erb at 150 lines and pin attestation source-ref
+  - Cap standards.yml at 150 lines and sync translation source_rev
+  - Guard shard report, gate 1.18 pages.yml, and update CHANGELOG
+
 ## 1.17
 
 ### [1.17.0](https://github.com/modootoday/jekyll-theme-modootoday/releases/tag/v1.17.0) – 2026-12-21

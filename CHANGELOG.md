@@ -6,6 +6,12 @@ The content rules have their own version header (`md-components v1`) in [RULES.m
 
 ## [Unreleased]
 
+## [1.18.0] - 2026-12-22
+
+Visual: docs `guides/performance`, `guides/upgrade`, `reference/roadmap`, and `reference/changelog` grow with 1.18 notes; install pins update to `1.18.0` across docs home and install guides; no unintended layout changes to starter demos.
+
+1.18.0 focuses on release verification speed, CI parallelism, and runtime efficiency without changing public `1.x` authoring or CSS shadowing contracts. Releases now attach a deterministic, zero-dependency CLI tarball (`modootoday-cli-v1.18.0.tar.gz`) with `SHA256SUMS` and a Sigstore provenance bundle so Track A starter workflows (`>= 1.18.0`) can verify built sites fail-closed without installing Jekyll or Sass gems, while Track B workflows gain strict-key `.jekyll-cache` caching without `--incremental`. Docs QA now runs in parallel shards, `table-stack.js` fixes the 320px 143px reflow boundary by stacking on genuine 1px overflow, and redundant trigger scans are skipped in `sheets.html` for faster builds with byte-identical output.
+
 ### Changed
 
 - Ship attested CLI tarball, shard docs QA, and fix 320px table reflow
@@ -845,7 +851,8 @@ Internal development milestones, never released. They are all part of 1.0.0.
 - Example: `sass.silence_deprecations: [import]` for Dart Sass; `llms.txt` per language generated instead of hand-written.
 - Raw `<name>.md` copies in `_site` on GitHub Pages: caused by content files without front matter (rendered by `jekyll-optional-front-matter` and also copied). Front matter is now required and checked.
 
-[Unreleased]: https://github.com/modootoday/jekyll-theme-modootoday/compare/v1.17.0...HEAD
+[Unreleased]: https://github.com/modootoday/jekyll-theme-modootoday/compare/v1.18.0...HEAD
+[1.18.0]: https://github.com/modootoday/jekyll-theme-modootoday/releases/tag/v1.18.0
 [1.17.0]: https://github.com/modootoday/jekyll-theme-modootoday/releases/tag/v1.17.0
 [1.16.0]: https://github.com/modootoday/jekyll-theme-modootoday/releases/tag/v1.16.0
 [1.15.0]: https://github.com/modootoday/jekyll-theme-modootoday/releases/tag/v1.15.0
