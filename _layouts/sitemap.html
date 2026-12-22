@@ -17,6 +17,10 @@
   {%- if _p.sitemap == false or _p.noindex == true or _p.mt_status_page == true or _p.mt_noindex == true -%}{%- continue -%}{%- endif -%}
   {%- if _p.robots == "noindex" or _p.robots == "none" -%}{%- continue -%}{%- endif -%}
   {%- if _p.robots -%}{%- if _p.robots.noindex == true or _p.robots.index == false or _p.robots.none == true -%}{%- continue -%}{%- endif -%}{%- endif -%}
+  {%- if site.modootoday.versions.list.size > 0 and site.modootoday.versions.noindex_older != false -%}
+    {%- include modootoday/versions/resolve.html page=_p -%}
+    {%- if mt_ver_older == true and _p.noindex != false and _p.robots.index != true and _p.robots.noindex != false -%}{%- continue -%}{%- endif -%}
+  {%- endif -%}
   {%- assign _lk = "|" | append: _p.layout | append: "|" -%}
   {%- if _p.layout and _sm_skip contains _lk -%}{%- continue -%}{%- endif -%}
   {%- assign _uk = "|" | append: _u | append: "|" -%}

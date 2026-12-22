@@ -1,0 +1,61 @@
+{%- comment -%}Version banner notice for non-current docs versions (adr:modootoday/20261222223501).
+  Emits a data-nosnippet callout linking to the equivalent current-version page (or root).
+  Uses note variant for status: preview, warning variant otherwise. Needs modootoday/i18n.html.{%- endcomment -%}
+{%- if site.modootoday.versions.list.size > 0 -%}
+{%- include modootoday/versions/resolve.html -%}
+{%- if mt_ver_older == true and mt_ver_cur -%}
+{%- assign _vn_def = site.lang | default: "en" -%}
+{%- assign _vn_lang = page.lang | default: _vn_def -%}{%- if _vn_lang == "all" -%}{%- assign _vn_lang = _vn_def -%}{%- endif -%}
+{%- include modootoday/lookup/urls.html -%}
+{%- assign _vn_base = page.url | append: "" -%}
+{%- assign _vn_lpre = "" -%}
+{%- if _vn_lang != _vn_def -%}
+  {%- assign _vn_lp = "/" | append: _vn_lang | append: "/" -%}
+  {%- assign _vn_lpsz = _vn_lp.size -%}
+  {%- assign _vn_lhead = _vn_base | slice: 0, _vn_lpsz -%}
+  {%- if _vn_lhead == _vn_lp -%}
+    {%- assign _vn_lpre = "/" | append: _vn_lang -%}
+    {%- assign _vn_lat = _vn_lpsz | minus: 1 -%}
+    {%- assign _vn_base = _vn_base | slice: _vn_lat, _vn_base.size -%}
+  {%- endif -%}
+{%- endif -%}
+{%- assign _vn_rel = _vn_base -%}
+{%- assign _vn_vp = mt_ver.path | append: "" -%}
+{%- assign _vn_vf = _vn_vp | slice: 0, 1 -%}
+{%- if _vn_vf == "/" -%}
+  {%- assign _vn_vsz = _vn_vp.size -%}
+  {%- assign _vn_bhead = _vn_base | slice: 0, _vn_vsz -%}
+  {%- if _vn_bhead == _vn_vp -%}{%- assign _vn_rel = _vn_base | remove_first: _vn_vp -%}{%- endif -%}
+{%- endif -%}
+{%- assign _vn_cp = mt_ver_cur.path | append: "" -%}
+{%- assign _vn_c8 = _vn_cp | slice: 0, 8 -%}
+{%- if _vn_c8 == "https://" -%}{%- assign _vn_href = _vn_cp -%}
+{%- else -%}
+  {%- assign _vn_rf = _vn_rel | slice: 0, 1 -%}{%- if _vn_rf == "/" -%}{%- assign _vn_rel_t = _vn_rel | remove_first: "/" -%}{%- else -%}{%- assign _vn_rel_t = _vn_rel -%}{%- endif -%}
+  {%- assign _vn_cand = _vn_lpre | append: _vn_cp | append: _vn_rel_t -%}
+  {%- assign _vn_cand_p = _vn_cp | append: _vn_rel_t -%}
+  {%- assign _vn_ck = "|" | append: _vn_cand | append: "|" -%}
+  {%- assign _vn_ckp = "|" | append: _vn_cand_p | append: "|" -%}
+  {%- assign _vn_root_l = _vn_lpre | append: _vn_cp -%}
+  {%- assign _vn_rk = "|" | append: _vn_root_l | append: "|" -%}
+  {%- if mt_page_urls contains _vn_ck -%}{%- assign _vn_alt = _vn_cand -%}
+  {%- elsif _vn_lpre != "" and mt_page_urls contains _vn_ckp -%}{%- assign _vn_alt = _vn_cand_p -%}
+  {%- elsif _vn_lpre != "" and mt_page_urls contains _vn_rk -%}{%- assign _vn_alt = _vn_root_l -%}
+  {%- else -%}{%- assign _vn_alt = _vn_cp -%}{%- endif -%}
+  {%- assign _vn_href = _vn_alt | relative_url -%}
+{%- endif -%}
+{%- assign _vn_vlabel = mt_ver.label | default: mt_ver.id | escape -%}
+{%- capture _vn_a %}<a href="{{ _vn_href }}">{{ mt_t_versions_latest }}</a>{% endcapture -%}
+{%- if mt_ver.status == "preview" -%}
+<blockquote class="mt-callout mt-callout-note" data-variant="note" data-part="version" role="note">
+  <p class="mt-callout-title">{% include modootoday/brand/icon.html name="note" size=16 %}<span data-nosnippet>{{ mt_t_callout_note }}</span></p>
+<p><span data-nosnippet>{{ mt_t_versions_preview | replace: "[version]", _vn_vlabel | replace: "[latest]", _vn_a }}</span></p>
+</blockquote>
+{%- else -%}
+<blockquote class="mt-callout mt-callout-warning" data-variant="warning" data-part="version" data-stale="true" role="note">
+  <p class="mt-callout-title">{% include modootoday/brand/icon.html name="warning" size=16 %}<span data-nosnippet>{{ mt_t_callout_warning }}</span></p>
+<p><span data-nosnippet>{{ mt_t_versions_older | replace: "[version]", _vn_vlabel | replace: "[latest]", _vn_a }}</span></p>
+</blockquote>
+{%- endif -%}
+{%- endif -%}
+{%- endif -%}

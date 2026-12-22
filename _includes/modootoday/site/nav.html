@@ -4,6 +4,7 @@
   site.header_pages (paths). With include.auto (the header only, once per page) and none of those: site/nav-auto.html.{%- endcomment -%}
 {%- assign mt_nav_source = nil -%}{%- assign mt_nav_groups = false -%}
 {%- assign mt_nav_name = mt.nav | default: "main" -%}
+{%- if mt.versions.list.size > 0 -%}{%- include modootoday/versions/resolve.html -%}{%- if mt_ver.nav -%}{%- assign mt_nav_name = mt_ver.nav -%}{%- endif -%}{%- endif -%}
 {%- assign mt_nav = site.data.nav[mt_nav_name] -%}
 {%- assign _mt_nav_l = mt_nav_name | append: "-" | append: page.lang -%}
 {%- if page.lang and site.data.nav[_mt_nav_l] -%}{%- assign mt_nav = site.data.nav[_mt_nav_l] -%}{%- endif -%}

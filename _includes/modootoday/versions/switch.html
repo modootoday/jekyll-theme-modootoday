@@ -1,0 +1,64 @@
+{%- comment -%}Version switcher built from modootoday.versions (adr:modootoday/20261222223501).
+  include.style: "menu" (header dropdown, default) | "sidebar" (full-width dropdown in sidebar).
+  Links to the equivalent sibling page when present in mt_page_urls, else that version's root path.
+  External https:// archive paths link directly with external attributes.{%- endcomment -%}
+{%- if site.modootoday.versions.list.size > 1 -%}
+{%- include modootoday/versions/resolve.html -%}
+{%- if mt_ver_list.size > 1 -%}
+{%- assign _vs_def = site.lang | default: "en" -%}
+{%- assign _vs_lang = page.lang | default: _vs_def -%}{%- if _vs_lang == "all" -%}{%- assign _vs_lang = _vs_def -%}{%- endif -%}
+{%- include modootoday/i18n.html lang=_vs_lang -%}
+{%- include modootoday/lookup/urls.html -%}
+{%- assign _vs_cur = mt_ver | default: mt_ver_cur | default: mt_ver_list.first -%}
+{%- assign _vs_label = _vs_cur.label | default: _vs_cur.id | escape -%}
+{%- assign _vs_base = page.url | append: "" -%}
+{%- assign _vs_lpre = "" -%}
+{%- if _vs_lang != _vs_def -%}
+  {%- assign _vs_lp = "/" | append: _vs_lang | append: "/" -%}
+  {%- assign _vs_lpsz = _vs_lp.size -%}
+  {%- assign _vs_lhead = _vs_base | slice: 0, _vs_lpsz -%}
+  {%- if _vs_lhead == _vs_lp -%}
+    {%- assign _vs_lpre = "/" | append: _vs_lang -%}
+    {%- assign _vs_lat = _vs_lpsz | minus: 1 -%}
+    {%- assign _vs_base = _vs_base | slice: _vs_lat, _vs_base.size -%}
+  {%- endif -%}
+{%- endif -%}
+{%- assign _vs_rel = _vs_base -%}
+{%- if _vs_cur.path -%}
+  {%- assign _vs_cp = _vs_cur.path | append: "" -%}
+  {%- assign _vs_cfirst = _vs_cp | slice: 0, 1 -%}
+  {%- if _vs_cfirst == "/" -%}
+    {%- assign _vs_csz = _vs_cp.size -%}
+    {%- assign _vs_bhead = _vs_base | slice: 0, _vs_csz -%}
+    {%- if _vs_bhead == _vs_cp -%}
+      {%- assign _vs_rel = _vs_base | remove_first: _vs_cp -%}
+    {%- endif -%}
+  {%- endif -%}
+{%- endif -%}
+{%- capture _vs_items -%}
+{%- for _v in mt_ver_list -%}
+  {%- assign _vl = _v.label | default: _v.id | escape -%}
+  {%- assign _vp = _v.path | append: "" -%}
+  {%- assign _vs_ext = false -%}
+  {%- assign _v8 = _vp | slice: 0, 8 -%}
+  {%- if _v8 == "https://" -%}{%- assign _vs_ext = true -%}{%- assign _vs_href = _vp -%}
+  {%- else -%}
+    {%- assign _vs_rf = _vs_rel | slice: 0, 1 -%}{%- if _vs_rf == "/" -%}{%- assign _vs_rel_t = _vs_rel | remove_first: "/" -%}{%- else -%}{%- assign _vs_rel_t = _vs_rel -%}{%- endif -%}
+    {%- assign _vs_cand = _vs_lpre | append: _vp | append: _vs_rel_t -%}
+    {%- assign _vs_cand_plain = _vp | append: _vs_rel_t -%}
+    {%- assign _vs_ck = "|" | append: _vs_cand | append: "|" -%}
+    {%- assign _vs_ckp = "|" | append: _vs_cand_plain | append: "|" -%}
+    {%- assign _vs_root_l = _vs_lpre | append: _vp -%}
+    {%- assign _vs_rk = "|" | append: _vs_root_l | append: "|" -%}
+    {%- if mt_page_urls contains _vs_ck -%}{%- assign _vs_alt = _vs_cand -%}
+    {%- elsif _vs_lpre != "" and mt_page_urls contains _vs_ckp -%}{%- assign _vs_alt = _vs_cand_plain -%}
+    {%- elsif _vs_lpre != "" and mt_page_urls contains _vs_rk -%}{%- assign _vs_alt = _vs_root_l -%}
+    {%- else -%}{%- assign _vs_alt = _vp -%}{%- endif -%}
+    {%- assign _vs_href = _vs_alt | relative_url -%}
+  {%- endif -%}
+<li><a href="{{ _vs_href }}"{% if _vs_ext %}{% include modootoday/links/attrs.html url=_vp %}{% endif %}{% if _v.id == _vs_cur.id %} aria-current="true"{% endif %}>{{ _vl }}{% if _vs_ext %}{% include modootoday/brand/icon.html name="external" size=12 %}{% endif %}</a></li>
+{%- endfor -%}
+{%- endcapture -%}
+<details class="mt-ver mt-menu{% if include.style == "sidebar" %} mt-ver-sidebar{% endif %}"><summary aria-label="{{ mt_t_versions_label }}: {{ _vs_label }}" title="{{ mt_t_versions_label }}"><span class="mt-ver-label">{{ _vs_label }}</span>{% include modootoday/brand/icon.html name="chevron-down" size=14 %}</summary><ul>{{ _vs_items }}</ul></details>
+{%- endif -%}
+{%- endif -%}
