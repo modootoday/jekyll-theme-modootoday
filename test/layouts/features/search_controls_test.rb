@@ -140,6 +140,7 @@ class SearchControlsTest < Minitest::Test
       File.write("#{d}/short.txt", "---\nlayout: indexnow\n---\n")
       File.write("#{d}/keys/0123456789abcdef.txt", "---\nlayout: indexnow\n---\nkey\n")
       File.write("#{d}/notes.txt", "plain text\n")
+      File.write("#{d}/empty.txt", "")
       File.write("#{d}/list.txt", "---\n- a\n- b\n---\n")
       File.write("#{d}/scalar.txt", "---\njust text\n---\n")
       ctx = RCtx.new(d, { "baseurl" => "/repo" }, [], [], [])
