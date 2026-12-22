@@ -21,7 +21,7 @@ module Modootoday
       end
 
       def stub?(f)
-        head = File.read(f, 4096)
+        head = File.read(f, 4096).to_s
         return false unless head.start_with?("---")
 
         fm = (Markdown.fm(File.read(f)) rescue nil)
