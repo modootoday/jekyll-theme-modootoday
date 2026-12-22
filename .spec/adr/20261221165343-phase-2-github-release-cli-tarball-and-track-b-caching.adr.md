@@ -24,6 +24,7 @@ Several modules in `lib/modootoday/` also read theme files relative to `__dir__`
    - `lib/modootoday/**` (including `schema/vocab.txt` and `schema/compat/*`)
    - `i18n/*.yml` (`check/registry/i18n.rb`, `check/build/stubs/answer_frame.rb`)
    - `_includes/modootoday/version.html` (`version.rb`)
+   - `_includes/sections/**` (`check/page/page_sections.rb` checks `File.join(THEME, "_includes/sections/#{v}.html")`, e.g. `showcase.html`)
    - `_layouts/**` (`check/layouts/answer.rb`, `check/native/collections.rb`, `check/native/layouts.rb`)
    - `_sass/modootoday/tokens/_semantic.scss` (`check/source/site_hook.rb`)
    - `nokogiri` remains optional and is required only for `--links` (none of the 13 starter workflows pass `--links`).
@@ -36,7 +37,7 @@ Several modules in `lib/modootoday/` also read theme files relative to `__dir__`
    - Gate tarball adoption on `Gem::Version.new(theme.version) >= Gem::Version.new("1.18.0")` (preserving compatibility for pre-1.18 pinned starters).
    - Strictly validate the parsed `remote_theme` tag against `^v[0-9]+\.[0-9]+\.[0-9]+$` and fail closed if empty or malformed.
    - Fetch `modootoday-cli-$TAG.tar.gz` and `SHA256SUMS` with `curl -fsSL` from the immutable tag release URL.
-   - Verify fail-closed **before** extracting: run `sha256sum -c SHA256SUMS` **and** `gh attestation verify` against `--repo modootoday/jekyll-theme-modootoday` (pass `GH_TOKEN: ${{ github.token }}` and verify whether `attestations: read` is required in addition to `contents: read`). Never skip verification or fall back to extracting an unverified archive.
+   - Verify fail-closed **before** extracting: run `sha256sum -c SHA256SUMS` **and** `gh attestation verify` against `--repo modootoday/jekyll-theme-modootoday`. Declare `attestations: read` alongside `contents: read` in Track A `permissions:` and pass `GH_TOKEN: ${{ github.token }}` so `gh attestation verify` succeeds with a least-privilege workflow token. Never skip verification or fall back to extracting an unverified archive.
    - Extract into `"$RUNNER_TEMP/mt-cli"` and invoke `ruby "$RUNNER_TEMP/mt-cli/exe/modootoday-check" . _site ...` (and `modootoday-marketplace . --check` when configured).
 4. **Track B starter workflow (`script/starters/templates/pages.yml.erb`, `!remote?`)**:
    - Add `actions/cache` for `.jekyll-cache` with strict key `jekyll-cache-${{ runner.os }}-${{ hashFiles('Gemfile.lock', '_config.yml', '_config.demo.yml') }}` and no broad `restore-keys:` fallback.

@@ -35,7 +35,7 @@ Three web-platform and accessibility hardening items fit cleanly into `1.x` with
    - `assets/js/modootoday-mermaid.js`: replace `f.innerHTML = svg` with `DOMParser(..., "image/svg+xml")` or a guarded `trustedTypes` policy (`modootoday-mermaid`) when available, defensively stripping `<script>` elements and `on*` attributes.
    - `assets/js/modootoday/pwa/offline.js`: replace `DOMParser.parseFromString(..., "text/html")` with a pure-JS `<title>` and `meta[property="og:site_name"]` extractor plus entity decoding (zero HTML parser sink).
    - `assets/js/modootoday/blog/comments.js`: retain the strict `GISCUS_ORIGIN` allowlist for `script.src` and document the optional `TrustedScriptURL` policy requirement in `docs/recipes/csp.md`.
-   - Add a Node test asserting zero raw `innerHTML`, `outerHTML`, `insertAdjacentHTML`, `document.write`, `eval`, or `new Function` occurrences under `assets/js/modootoday/**`.
+   - Add a Node test asserting zero raw `innerHTML`, `outerHTML`, `insertAdjacentHTML`, `document.write`, `eval`, or `new Function` occurrences under both `assets/js/modootoday/**` and `assets/js/modootoday-*.js` (allowing only the guarded `trustedTypes` policy sink in `assets/js/modootoday-mermaid.js` if `DOMParser` replacement is not used).
 4. **Standards registry closeout**: register `trusted-types` (`status: experimental`) in `lib/modootoday/schema/standards.yml` and `sot:modootoday/technical-standards` when Stage 2 lands.
 
 ## Consequences
