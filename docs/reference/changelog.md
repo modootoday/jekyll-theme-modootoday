@@ -11,6 +11,20 @@ last_modified_at: 2026-12-22T03:56:18+00:00
 Every release, newest first, with the opening words of each change. The full entries, with the reasons and the decisions they cite, are in [CHANGELOG.md](https://github.com/modootoday/jekyll-theme-modootoday/blob/main/CHANGELOG.md); each version links its release on GitHub. To move a site to a newer release, read [Migrate and upgrade](../guides/upgrade.md). Feed readers can follow [this list as Atom](../changelog.xml), one entry per release, or [GitHub's releases feed](https://github.com/modootoday/jekyll-theme-modootoday/releases.atom).
 
 <!-- spec:docs-index:begin -->
+## 1.19
+
+### [1.19.0](https://github.com/modootoday/jekyll-theme-modootoday/releases/tag/v1.19.0) – 2026-12-22
+
+1.19.0 expands standards compliance, accessibility, and opt-in discovery while preserving strict CSP and `1.x` compatibility.
+
+- **Added (1)**
+  - Add WP4-WP6 web standards, Trusted Types cleanup, target-size audit, and opt-in palette
+- **Changed (2)**
+  - Draft v1.19 upgrade, roadmap, API, CSP, edge negotiation, and standards registry
+  - Stamp v1.19 pages and source_revs
+- **Fixed (1)**
+  - Address Stage 2 audit P1/P2 findings and add regression tests
+
 ## 1.18
 
 ### [1.18.0](https://github.com/modootoday/jekyll-theme-modootoday/releases/tag/v1.18.0) – 2026-12-22
