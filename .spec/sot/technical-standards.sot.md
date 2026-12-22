@@ -22,6 +22,7 @@ Master authority pinning every external technical standard adopted by `jekyll-th
 - **WCAG 2.2 AA**: automated axe `wcag22aa`, contrast ratio threshold (`0.04045` sRGB linearization), keyboard flows, RTL logical properties (`dir="rtl"`), `prefers-reduced-motion`, `forced-colors`, `prefers-contrast`.
 - **CSS**: Cascade Layers (`@layer`), Custom Properties (`--mt-*`), View Transitions (`@view-transition`), `content-visibility`.
 - **Strict CSP Level 3 & SRI**: zero inline scripts/styles/handlers in strict mode (`script-src 'self'`); third-party scripts/stylesheets require matching `integrity` + `crossorigin="anonymous"` (`lib/modootoday/check/build/third_party.rb`).
+- **Trusted Types** (experimental): zero raw `innerHTML` / `outerHTML` / `insertAdjacentHTML` / `document.write` / `eval` / `new Function` / HTML `DOMParser` sinks in theme JavaScript; guarded `modootoday-mermaid` policy and `GISCUS_ORIGIN` `TrustedScriptURL` notes (`adr:modootoday/20261222021004`).
 - **ES Modules & PWA**: native ESM (`modulepreload`), Web App Manifest, Service Worker, Cache API (per-page offline save/remove).
 
 ### 2. Design tokens and media
@@ -36,6 +37,8 @@ Master authority pinning every external technical standard adopted by `jekyll-th
 - **Atom (RFC 4287) & RSS 2.0 / Apple Podcasts**: `layout: feed`, `layout: podcast-feed`.
 - **Robots Exclusion Protocol (RFC 9309), IETF `aipref` / `Content-Usage`, Bing AI meta, IndexNow**: `layout: robots`, `modootoday.robots` (`image_preview`, `bing_grounding`, `bing_training`), `layout: indexnow`.
 - **RFC 8615 (`.well-known`)**: allowlist-governed well-known paths (no ad-hoc `llms.txt` or `agent.json` under `/.well-known/`).
+- **RFC 9116 (`security.txt`)**: opt-in `layout: security-txt` with `contact:` and `expires:` validation (`adr:modootoday/20261222021003`).
+- **WICG Speculation Rules** (experimental): opt-in `layout: speculation-rules` JSON stub (no inline `<script type="speculationrules">`) with same-origin `href_matches` checks (`adr:modootoday/20261222021003`).
 
 ### 4. AI agent and discovery protocols
 - **`llms.txt` v2 & Markdown twins (`text/markdown`)**: `/llms.txt`, `/llms-full.txt`, opt-in `llms-<section>.txt`, byte-identical twins with link rewriting.

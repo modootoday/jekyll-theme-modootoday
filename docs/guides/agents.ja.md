@@ -11,6 +11,7 @@ sections:
   - aliases
   - llms
   - marketplace
+  - edge
 last_modified_at: 2026-12-20T20:07:53+00:00
 ---
 # AI エージェント
@@ -138,3 +139,31 @@ bundle exec modootoday-check . _site --byte-exact=.well-known,.claude-plugin,.ag
 ```
 
 生成されたファイルと `agent-marketplace.lock.json`（不変なバージョン付きパスのダイジェスト変更を防ぐ）を一緒にコミットします。ジェネレーターは `_data/agent_marketplace.json` も書き出すため、`_layouts/default.html` が順序固定の `<link rel="alternate">` 発見リンクを出し、`_layouts/llms.html` が `## Agent marketplace` を追加し、`SoftwareApplication` JSON-LD が一致する `softwareVersion` と `downloadUrl` を含みます。`modootoday.records` で `data: agent_marketplace` を指定すると `marketplace_plugin:`・`marketplace_skill:` の front matter が自動で入り（[生成ページ](../recipes/generated-pages.ja.md)を参照）、CI では `modootoday-marketplace . --check` で差分を検出できます。スターターのワークフローは `modootoday.marketplace` が設定されている場合にこの検査を自動で含めます。レガシーなフォールバック（`/.well-known/skills/`、`/.well-known/agent.json`、`/.well-known/mcp*`、`/.well-known/llms.txt`）は出しません。
+
+## エッジのコンテンツネゴシエーション
+
+従来の GitHub Pages はカスタム応答ヘッダーなしで静的ファイルを配信します。Cloudflare Workers などのリバースプロキシやエッジ関数を前段に置くと、`Accept: text/markdown` ネゴシエーションと RFC 8288 の `Link`・`Speculation-Rules` ヘッダーを付与できます。
+
+```js
+export default {
+  async fetch(request) {
+    const url = new URL(request.url);
+    const accept = request.headers.get("Accept") || "";
+    const wantsMd = accept.includes("text/markdown") && url.pathname.endsWith("/");
+    const target = wantsMd ? new URL(`${url.pathname}index.md`, url) : url;
+    const res = await fetch(target, request);
+    const headers = new Headers(res.headers);
+    headers.append("Vary", "Accept");
+    if (wantsMd && res.ok) {
+      headers.set("Content-Type", "text/markdown; charset=utf-8");
+    } else if ((headers.get("Content-Type") || "").includes("text/html")) {
+      headers.append("Link", `<${url.pathname}index.md>; rel="alternate"; type="text/markdown"`);
+      headers.append("Link", '</llms.txt>; rel="describedby"; type="text/plain"');
+      headers.set("Speculation-Rules", '"/speculation-rules.json"');
+    }
+    return new Response(res.body, { status: res.status, headers });
+  },
+};
+```
+
+RFC 9116 の脆弱性報告メタデータは、`include: [.well-known]` のうえで `.well-known/security.txt` スタブ（`layout: security-txt`、`contact: https://example.com/security-contact`、ISO 8601 の `expires:`）を追加してください。W3C TDMRep（`/.well-known/tdmrep.json`）はテーマコアに含めません。

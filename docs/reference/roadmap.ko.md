@@ -36,6 +36,7 @@ last_modified_at: 2026-12-22T02:27:07+00:00
 - 빌드 타임 `c: contributors` 섹션과 저장소 수치(JS·런타임 네트워크 호출 없음), 자동 로드 임베드 차단 검사를 포함한 선택형 클릭-투-로드 `modootoday.comments`(`provider: giscus`) 댓글 파사드.
 - 선택형 중첩 구조화 데이터 엄격 검사(`--strict-schema` / `modootoday.schema.strict`), 구 Sass 파셜 경로 전환 진단, diff 가독성과 Jekyll 4 라인 마크 훅 문서, `c: details`·`c: faq`·`c: accordion`의 선택형 `exclusive:` 그룹핑.
 - Track A 스타터용 오프라인 Sigstore 번들 포함 `modootoday-cli` 릴리스 타볼 검증, Track B 워크플로용 엄격한 키의 `.jekyll-cache`, 병렬 `docs site QA` 샤딩과 320px 표 리플로우 반올림 수정, `1.x` 호환 스타일시트·히어로·읽기 진행 막대 검사.
+- 선택형 `layout: security-txt`(RFC 9116), `layout: speculation-rules`(WICG JSON), 점진적 `view-transition-class`, WCAG 2.2 SC 2.5.8 터치 대상 크기 감사, 테마 스크립트의 Trusted Types 싱크 정리, 선택형 `Cmd/Ctrl+K` 명령 팔레트(`modootoday.search.palette: true`).
 
 ## 호환성
 
@@ -46,6 +47,6 @@ last_modified_at: 2026-12-22T02:27:07+00:00
 
 다음에 계획한 작업이며 순서는 약속하지 않습니다. 새 컴포넌트와 옵션은 기존 사이트를 깨뜨리지 않고 추가됩니다.
 
-그 뒤에는 각각 설계 결정을 먼저 내린 다음 버전별 문서, 명령 팔레트, 웹 푸시를 다룹니다.
+그 뒤에는 각각 설계 결정을 먼저 내린 다음 버전별 문서와 웹 푸시를 다룹니다.
 
 마크업 약속을 바꿀 수 있는 다음 메이저 버전까지 미루는 것: 코드 줄 표시와 스크립트 없는 탭 전환([결정 기록](https://github.com/modootoday/jekyll-theme-modootoday/blob/main/.spec/adr/20261216141824-code-line-marks-and-script-free-tabs-stay-out-of-1-x.adr.md)), 그리고 중첩된 구조화 데이터 문제를 경고 대신 오류로 알리는 것.

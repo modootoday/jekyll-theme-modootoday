@@ -70,6 +70,7 @@ last_modified_at: 2026-12-21T17:28:15+00:00
 | [AI 에이전트](../guides/agents.ko.md) | `twin`, `llms`, `llms-full` |
 | [설정: robots.txt](../guides/configuration.ko.md#robotstxt와-ai-크롤러) | `robots`, `sitemap`, `schemamap`, `schema-feed` |
 | [설정: IndexNow](../guides/configuration.ko.md#indexnow) | `indexnow` |
+| [AI 에이전트](../guides/agents.ko.md#에지-콘텐츠-협상) | `security-txt`, `speculation-rules` |
 | 내부용 | `detail`. 상세 페이지 레이아웃들의 바탕이니 그중 하나를 쓰세요 |
 
 ## Markdown 규칙
@@ -124,7 +125,7 @@ last_modified_at: 2026-12-21T17:28:15+00:00
 | 글 끝 | `article.mt-doc` | `.mt-share` 버튼, `nav.mt-post-nav`, `section.mt-related`, `.mt-news-correction`, `.mt-news-sources` | `[data-part]` = share, post-nav, related, sources |
 | 글 카드 | `article.mt-card-post` | `.mt-card-post-cover`, `.mt-card-post-meta`, `.mt-card-post-title`, `.mt-card-post-excerpt` | `.mt-card-post-featured`, `[data-kind=news]`, `.mt-post-list[data-variant=list\|grid\|magazine]` |
 | 뉴스 첫 화면 | `div.mt-news-top` | `.mt-news-lead`, `.mt-news-secondary`, `section.mt-news-latest`, `section.mt-news-section` | `[data-category]`, `.mt-badge[data-variant=breaking\|live]` |
-| 검색 | `search.mt-search` | 입력란, `.mt-search-results` | `[data-match=terms]`, `[data-compact]`, `[data-results]`, `[data-webmcp]` |
+| 검색 | `search.mt-search` | 입력란, `.mt-search-results` | `[data-match=terms]`, `[data-compact]`, `[data-results]`, `[data-webmcp]`, `[data-palette]` |
 | 필터 | `[data-mt-filter]` | `div.mt-filter`, `.mt-filter-chips[role=group]` > `button[aria-pressed]` | `[data-facet]`, 빠진 항목의 `[hidden]` |
 | 차트 | `figure.mt-chart` | `.mt-chart-canvas`(차트 모듈이 캡션을 이름으로 단 `canvas[role=img]`를 그리기 전까지 `[hidden]`), `.mt-chart-data` > `div.mt-table` > `table`(`figure.mt-chart table`, 그린 뒤에는 `details` > `summary` 안으로 접힘), `figcaption` | `[data-type]`, `[data-opts]`, 색 훅 `--mt-chart-1`~`--mt-chart-8`, `--mt-chart-grid`, `--mt-chart-text` |
 | 위젯 | `section.mt-c-widget`, `.mt-widget`을 단 사이트의 custom element | `.mt-widget-fallback`(섹션 텍스트 또는 `widget.fallback` 문장, 요소가 정의되면 숨김) | `[data-props]`(props의 JSON) |
@@ -151,7 +152,7 @@ last_modified_at: 2026-12-21T17:28:15+00:00
 - 설치: `pwa/install.js`는 `modootoday.pwa.enabled: true`일 때 이 섹션이 있는 페이지에서 불러옵니다. 꺼져 있으면 버튼은 숨겨진 채로 남고 안내 문장만 보입니다.
 - 분할: `.mt-section-body`에는 `h2`와 텍스트가, `.mt-section-visual`에는 `visual:` include가 들어갑니다. `hero: {c: split}`는 `section.mt-hero`를 같은 래퍼로 감싸며, `h1`, 리드 문단, 체크 행, 액션은 `.mt-section-body`에 들어갑니다. `visual: code`는 첫 코드 블록을 `div.mt-section-visual.mt-split-code`에 넣고, `chrome: terminal`은 `.mt-split-terminal`과 `div.mt-split-bar`(`aria-hidden`)를 더합니다.
 - 글 머리: `.mt-byline` 안에 `.mt-byline-authors` > `.mt-post-author`와 `.mt-byline-dates` > `time`이 있고, `p.mt-post-meta`에는 태그 배지가 들어갑니다.
-- 검색: 상태 값은 `modootoday.search`에서 옵니다.
+- 검색: 상태 값은 `modootoday.search`에서 옵니다. `modootoday.search.palette: true`는 `[data-palette]`를 붙이고 `Cmd/Ctrl+K` `<dialog>` 명령 팔레트 모듈(`assets/js/modootoday/chrome/palette.js`)을 지연 로드합니다.
 - 필터: 루트는 `section.mt-section`, `div.mt-prose`, `div.mt-dir`입니다(front matter `filter:`, `filter_text:`). `div.mt-filter`에는 `input[type=search]`와 `output[aria-live]`가 있고, 스크립트가 첫 목록이나 표 앞으로 옮기기 전까지 숨겨져 있습니다. 칩은 facet이 있을 때 나오며, `[data-facet]`은 열 번호입니다. `filter` 시트를 씁니다.
 
 ## 슬롯 계약

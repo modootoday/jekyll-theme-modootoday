@@ -55,3 +55,10 @@ Content-Security-Policy: default-src 'self'; script-src 'self' https://giscus.ap
 ```
 
 `modootoday-check`는 자동 로드 댓글 `<script>`(`giscus.app/client.js`, `utteranc.es/client.js`, `disqus.com/embed.js`)와 댓글 `<iframe>`을 차단해 클릭-투-로드 파사드를 우회하지 못하게 합니다.
+
+## Speculation Rules와 Trusted Types
+
+- **Speculation Rules**: `layout: speculation-rules`는 인라인 `<script type="speculationrules">` 대신 독립 JSON 파일을 내보내 `script-src 'self'`를 유지합니다. 호스트가 커스텀 응답 헤더를 지원하면 `Content-Type: application/speculationrules+json`과 함께 `Speculation-Rules: "/speculation-rules.json"`을 보내세요.
+- **Trusted Types**: `assets/js/modootoday/` 모듈은 원시 HTML 및 HTML 파서 싱크(`innerHTML`, `outerHTML`, `insertAdjacentHTML`, `document.write`, `eval`, `new Function`, `DOMParser(..., "text/html")`)를 쓰지 않습니다. `require-trusted-types-for 'script'`를 강제하는 사이트는 해당 기능을 켤 때만 아래 두 선택 정책을 허용하면 됩니다.
+  - 런타임 Mermaid 렌더링(`assets/js/modootoday-mermaid.js`, 삽입 전 `<script>`와 `on*` 속성 제거)을 쓸 때의 `modootoday-mermaid` 정책.
+  - 클릭-투-로드 `modootoday.comments`를 쓸 때 `https://giscus.app/client.js`(`GISCUS_ORIGIN`)를 허용하는 `TrustedScriptURL` 정책.

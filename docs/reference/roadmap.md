@@ -32,6 +32,7 @@ last_modified_at: 2026-12-22T02:15:53+00:00
 - A build-time `c: contributors` section and repository figures (zero JS, zero runtime network calls), plus opt-in click-to-load `modootoday.comments` (`provider: giscus`) with checker blocking for auto-loading embeds.
 - Opt-in strict nested structured-data checks (`--strict-schema` / `modootoday.schema.strict`), migration diagnostics for older Sass partial paths, diff styling with Jekyll 4 line-mark hook docs, and optional `exclusive:` grouping on `c: details`, `c: faq`, and `c: accordion`.
 - Verified `modootoday-cli` release tarball with offline Sigstore bundle for Track A starters, strict-key `.jekyll-cache` for Track B workflows, parallel `docs site QA` sharding with a 320 px table reflow rounding fix, and `1.x`-compatible stylesheet/hero/scroll-progress checks.
+- Opt-in `layout: security-txt` (RFC 9116), `layout: speculation-rules` (WICG JSON), progressive `view-transition-class`, WCAG 2.2 SC 2.5.8 target-size audit, Trusted Types sink cleanup across theme scripts, and opt-in `Cmd/Ctrl+K` command palette (`modootoday.search.palette: true`).
 
 ## Compatibility
 
@@ -42,6 +43,6 @@ last_modified_at: 2026-12-22T02:15:53+00:00
 
 The work planned next, in no promised order. New components and options are added without breaking existing sites.
 
-Later, each with its own design decision first: versioned docs, a command palette and web push.
+Later, each with its own design decision first: versioned docs and web push.
 
 Held for the next major version, when the markup contract can change: code line marks and a script-free tab switch ([the decision](https://github.com/modootoday/jekyll-theme-modootoday/blob/main/.spec/adr/20261216141824-code-line-marks-and-script-free-tabs-stay-out-of-1-x.adr.md)), and nested structured-data problems reported as errors instead of warnings.
