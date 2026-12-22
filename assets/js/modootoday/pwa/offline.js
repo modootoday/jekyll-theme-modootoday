@@ -11,9 +11,9 @@ const waitSw = (win, ms) => new Promise((res) => {
 
 const dec = (s) => s.replace(/&(?:#(x?)([\da-f]+)|([a-z]+));/gi, (m, x, n, w) => n ? ((c) => c <= 0x10ffff ? String.fromCodePoint(c) : m)(parseInt(n, x ? 16 : 10)) : ({ amp: "&", lt: "<", gt: ">", quot: '"', apos: "'" })[w.toLowerCase()] || m);
 const pageTitle = (h, fb) => {
-  const t = dec(h.match(/<title[^>]*>([\s\S]*?)<\/title>/i)?.[1] || "").trim();
-  const s = (h.match(/<meta[^>]*>/gi) || []).find((m) => /property=["']?og:site_name["'\s>]/i.test(m));
-  const n = s ? dec(s.match(/content=(?:"([^"]*)"|'([^']*)'|([^\s>]+))/i)?.slice(1).find((v) => v != null) || "").trim() : "";
+  const t = dec(h.match(/<title(?:\s[^>]*)?>([\s\S]*?)<\/title>/i)?.[1] || "").trim();
+  const s = (h.match(/<meta(?:\s[^>]*)?>/gi) || []).find((m) => /\sproperty=["']?og:site_name["'\s>]/i.test(m));
+  const n = s ? dec(s.match(/\scontent=(?:"([^"]*)"|'([^']*)'|([^\s>]+))/i)?.slice(1).find((v) => v != null) || "").trim() : "";
   return (n && t.endsWith(` · ${n}`) ? t.slice(0, -n.length - 3) : t) || fb;
 };
 

@@ -77,7 +77,7 @@ class WellKnownCheckTest < Minitest::Test
       assert ctx.errs.any? { |e| e.include?("policy must be a https:// URI") }
       assert ctx.errs.any? { |e| e.include?("preferred_languages tag") }
       assert ctx.errs.any? { |e| e.include?("include must list .well-known") }
-      assert ctx.errs.any? { |e| e.include?("missing from site output") }
+      assert ctx.errs.any? { |e| e.include?("missing or escapes site root") }
       assert ctx.warns.any? { |w| w.include?("in the past") }
       assert ctx.warns.any? { |w| w.include?("baseurl /docs") }
     end
@@ -86,6 +86,18 @@ class WellKnownCheckTest < Minitest::Test
       Modootoday::Check::WellKnown::SecurityTxt.call(ctx)
       assert ctx.errs.any? { |e| e.include?("contact is required") }
       assert ctx.warns.any? { |w| w.include?("more than 366 days") }
+    end
+
+    bare_date = "---\nlayout: security-txt\ncontact: https://example.org/sec\nexpires: \"2027-06-01\"\n---\n"
+    with_site("include: [.well-known]\n", { ".well-known/security.txt" => bare_date }, { ".well-known/security.txt" => "ok" }) do |ctx|
+      Modootoday::Check::WellKnown::SecurityTxt.call(ctx)
+      assert ctx.errs.any? { |e| e.include?("timezone offset") }
+    end
+
+    escape_src = "---\nlayout: security-txt\npermalink: \"/../secret.txt\"\ncontact: https://example.org/sec\nexpires: \"#{future_iso(90)}\"\n---\n"
+    with_site("include: [.well-known]\n", { ".well-known/security.txt" => escape_src }, {}) do |ctx|
+      Modootoday::Check::WellKnown::SecurityTxt.call(ctx)
+      assert ctx.errs.any? { |e| e.include?("missing or escapes site root") }
     end
   end
 
@@ -107,6 +119,12 @@ class WellKnownCheckTest < Minitest::Test
       assert_empty ctx.errs
     end
 
+    str_excl = { "speculation-rules.json" => "---\nlayout: speculation-rules\nexclude: /logout/*\n---\n" }
+    with_site("title: T\n", str_excl, ok_built) do |ctx|
+      Modootoday::Check::WellKnown::SpeculationRules.call(ctx)
+      assert_empty ctx.errs
+    end
+
     bad_src = {
       "speculation-rules.json" => <<~MD,
         ---
@@ -122,7 +140,7 @@ class WellKnownCheckTest < Minitest::Test
       Modootoday::Check::WellKnown::SpeculationRules.call(ctx)
       assert ctx.errs.any? { |e| e.include?("mode must be prefetch or prerender") }
       assert ctx.errs.any? { |e| e.include?("eagerness must be conservative, moderate, or eager") }
-      assert ctx.errs.any? { |e| e.include?("exclude must be a list of same-origin paths") }
+      assert ctx.errs.any? { |e| e.include?("exclude must be a same-origin path or list of paths") }
       assert ctx.errs.any? { |e| e.include?("href_matches must be a same-origin path") }
     end
   end

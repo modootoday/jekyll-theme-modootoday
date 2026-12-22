@@ -75,6 +75,9 @@ test("opt-in palette opens dialog on Ctrl+K, supports ARIA combobox/listbox, sha
   input.dispatchEvent(new w.KeyboardEvent("keydown", { key: "Enter", bubbles: true, cancelable: true }));
   assert.strictEqual(clickedHref, "/install/");
 
+  // Pressing Cmd+K again while open must not overwrite previous focus target.
+  input.dispatchEvent(new w.KeyboardEvent("keydown", { key: "k", metaKey: true, bubbles: true, cancelable: true }));
+  await settle();
   input.dispatchEvent(new w.KeyboardEvent("keydown", { key: "Escape", bubbles: true, cancelable: true }));
   assert.strictEqual(dlg.hasAttribute("open"), false);
   assert.strictEqual(w.document.activeElement, prev);
