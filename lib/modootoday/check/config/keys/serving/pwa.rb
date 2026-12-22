@@ -1,5 +1,7 @@
 # frozen_string_literal: true
 
+require_relative "pwa_push"
+
 module Modootoday
   module Check
     module Config
@@ -7,7 +9,7 @@ module Modootoday
       # theme_color come from the baseurl and modootoday.theme_color. Paths carry no query, so no tracking parameters.
       # shortcuts and screenshots are opt-in lists for the app icon menu and the install dialog.
       module Pwa
-        KEYS = %w[enabled name short_name description display start_url icons background_color precache shortcuts screenshots].freeze
+        KEYS = %w[enabled name short_name description display start_url icons background_color precache shortcuts screenshots push].freeze
         ENABLED = [true, false, "kill"].freeze
         DISPLAY = %w[fullscreen standalone minimal-ui browser].freeze
         PURPOSE = %w[any maskable monochrome].freeze
@@ -35,6 +37,7 @@ module Modootoday
           errs.concat(icon_errors(v["icons"])) if v.key?("icons")
           errs.concat(shortcut_errors(v["shortcuts"])) if v.key?("shortcuts")
           errs.concat(screenshot_errors(v["screenshots"])) if v.key?("screenshots")
+          errs.concat(PwaPush.errors(v["push"])) if v.key?("push")
           errs << ".precache must be a list of site paths without a query, such as [/guides/] (got #{v['precache'].inspect})" if v.key?("precache") && !(v["precache"].is_a?(Array) && v["precache"].all? { |p| p.to_s.match?(START) })
           errs.each { |e| ctx.errs << "_config.yml: #{path}#{e}" }
           warnings(ctx, path, v)

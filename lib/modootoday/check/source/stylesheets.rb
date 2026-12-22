@@ -36,6 +36,7 @@ module Modootoday
         "section/showcase/_install.scss" => "showcase/_install.scss",
         "section/showcase/_linkcards.scss" => "showcase/_linkcards.scss",
         "section/showcase/_pricing.scss" => "showcase/_pricing.scss",
+        "section/showcase/_push.scss" => "showcase/_push.scss",
         "section/showcase/_quote.scss" => "showcase/_quote.scss",
         "section/showcase/_subscribe.scss" => "showcase/_subscribe.scss",
         "section/structure/_accordion.scss" => "structure/_accordion.scss",
