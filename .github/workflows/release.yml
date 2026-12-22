@@ -87,9 +87,7 @@ jobs:
         id: attest
         uses: actions/attest-build-provenance@v4
         with:
-          subject-path: |
-            ${{ steps.cli.outputs.tarball }}
-            ${{ steps.cli.outputs.sums }}
+          subject-path: ${{ steps.cli.outputs.tarball }}
       - name: Stage Sigstore attestation bundle
         env:
           BUNDLE_SRC: ${{ steps.attest.outputs.bundle-path }}

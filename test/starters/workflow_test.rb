@@ -136,6 +136,7 @@ class StarterWorkflowTest < Minitest::Test
       assert_includes wf_a, "sha256sum -c -"
       assert_includes wf_a, "gh attestation verify"
       assert_includes wf_a, "--signer-workflow #{THEME.repo}/.github/workflows/release.yml"
+      assert_includes wf_a, '--source-ref "refs/tags/${tag}"'
       assert_includes wf_a, 'ruby "$RUNNER_TEMP/mt-cli/exe/modootoday-check"'
       assert_includes wf_a, 'ruby "$RUNNER_TEMP/mt-cli/exe/modootoday-marketplace" . --check'
       assert_kind_of Hash, YAML.safe_load(wf_a)
