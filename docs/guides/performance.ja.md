@@ -2,7 +2,7 @@
 lang: ja
 permalink: /ja/guides/performance/
 translation_of: true
-source_rev: sha256:fbe370ef1b95
+source_rev: sha256:e5a615a79f17
 nav_order: 75
 title: パフォーマンス
 description: ページごとに読み込むファイル、CDN で長くキャッシュするためのバージョン付きアセット URL、CI が守るサイズ予算を説明し、サイトを軽く保つ方法を示します。
