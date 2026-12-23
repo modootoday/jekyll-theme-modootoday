@@ -4,32 +4,31 @@ import { parseObjects, collectPageIds } from "../../test/system/audit/features/p
 const unescapeLit = (s) => s.replace(/\\([nrtbf()\\]|[0-7]{1,3})/g, (_, e) =>
   /[0-7]/.test(e[0]) ? String.fromCharCode(parseInt(e, 8)) : (({ n: "\n", r: "\r", t: "\t", b: "\b", f: "\f" })[e] ?? e));
 
+function decodeBytes(bytes) {
+  if (bytes[0] === 0xfe && bytes[1] === 0xff) {
+    let out = "";
+    for (let i = 2; i + 1 < bytes.length; i += 2) out += String.fromCharCode((bytes[i] << 8) | bytes[i + 1]);
+    return out;
+  }
+  if (bytes[0] === 0xff && bytes[1] === 0xfe) {
+    let out = "";
+    for (let i = 2; i + 1 < bytes.length; i += 2) out += String.fromCharCode(bytes[i] | (bytes[i + 1] << 8));
+    return out;
+  }
+  return Buffer.from(bytes).toString("latin1");
+}
+
 function decodePdfString(token) {
   if (!token) return "";
   if (token.startsWith("<") && token.endsWith(">")) {
     const hex = token.slice(1, -1).replace(/\s+/g, "");
     const bytes = [];
     for (let i = 0; i + 1 < hex.length; i += 2) bytes.push(parseInt(hex.slice(i, i + 2), 16));
-    if (bytes[0] === 0xfe && bytes[1] === 0xff) {
-      let out = "";
-      for (let i = 2; i + 1 < bytes.length; i += 2) out += String.fromCharCode((bytes[i] << 8) | bytes[i + 1]);
-      return out;
-    }
-    if (bytes[0] === 0xff && bytes[1] === 0xfe) {
-      let out = "";
-      for (let i = 2; i + 1 < bytes.length; i += 2) out += String.fromCharCode(bytes[i] | (bytes[i + 1] << 8));
-      return out;
-    }
-    return Buffer.from(bytes).toString("latin1");
+    return decodeBytes(bytes);
   }
   if (token.startsWith("(") && token.endsWith(")")) {
     const raw = unescapeLit(token.slice(1, -1));
-    if (raw.charCodeAt(0) === 0xfe && raw.charCodeAt(1) === 0xff) {
-      let out = "";
-      for (let i = 2; i + 1 < raw.length; i += 2) out += String.fromCharCode((raw.charCodeAt(i) << 8) | raw.charCodeAt(i + 1));
-      return out;
-    }
-    return raw;
+    return decodeBytes([...raw].map((c) => c.charCodeAt(0) & 0xff));
   }
   return token.startsWith("/") ? token.slice(1) : token;
 }

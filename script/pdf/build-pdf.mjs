@@ -114,7 +114,7 @@ export async function buildPdf(opts) {
     }
 
     const cspViolations = opts.strictCsp || opts.check
-      ? await page.evaluate(() => (window.mtCsp || []).filter((v) => !v.startsWith("style-src-attr")))
+      ? await page.evaluate(() => window.mtCsp || [])
       : [];
     if (opts.check && cspViolations.length > 0) {
       throw new Error(`Strict CSP violations during PDF build: ${cspViolations.join(", ")}`);
