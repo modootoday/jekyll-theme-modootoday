@@ -2,7 +2,7 @@
 nav_order: 10
 title: Responsive images and OG cards
 description: Build-time recipe for AVIF and WebP srcset variants and deterministic 1200x630 OpenGraph cards using optional dev scripts outside Ruby.
-last_modified_at: 2026-12-23T22:27:27+00:00
+last_modified_at: 2026-12-23T22:32:43+00:00
 ---
 # Responsive images and OG cards
 
@@ -14,7 +14,7 @@ The scripts check for optional encoders and print an install hint if unavailable
 
 ## 2. Generate assets
 
-1. Run `node script/media/images.mjs` against your source images directory to emit resized AVIF/WebP variants (`sharp`, `cwebp`, or `avifenc`) and check drift with `--check`.
+1. Run `node script/media/images.mjs` against your source images directory to emit resized WebP (`sharp` or `cwebp`) and AVIF (`sharp`) variants and check drift with `--check`.
 2. Run `node script/media/og-cards.mjs` (zero-dependency) to generate deterministic `1200x630` XML-escaped SVG social preview cards (`--check`).
 3. Commit generated outputs or run both steps in Actions before building `_site`, then point front matter `image:` / `og_image:` at the deterministic output paths.
 
