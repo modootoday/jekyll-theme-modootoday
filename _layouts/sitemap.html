@@ -3,7 +3,7 @@
   alternates restricted to indexable URLs, and <image:image> for page images (no site fallback). Automatically excludes
   sitemap: false, noindex/robots.noindex/robots.index: false/robots.none, status/error pages, utility layouts, and
   non-HTML URLs. jekyll-sitemap stays supported and default in 1.x.{%- endcomment -%}
-{%- assign _sm_skip = "|error|redirect|twin|llms|llms-full|feed|podcast-feed|robots|indexnow|sitemap|pwa-manifest|pwa-sw|pages/offline|schemamap|schema-feed|security-txt|speculation-rules|" -%}
+{%- assign _sm_skip = "|error|redirect|twin|llms|llms-full|feed|changelog-feed|podcast-feed|robots|indexnow|sitemap|pwa-manifest|pwa-sw|pages/offline|schemamap|schema-feed|security-txt|speculation-rules|" -%}
 {%- assign _sm_all = site.pages -%}
 {%- for _c in site.collections -%}{%- if _c.output -%}{%- assign _sm_all = _sm_all | concat: _c.docs -%}{%- endif -%}{%- endfor -%}
 {%- assign _sm_items = "" | split: "" -%}

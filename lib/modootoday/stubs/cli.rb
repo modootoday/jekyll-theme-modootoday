@@ -4,7 +4,7 @@ module Modootoday
   module Stubs
     # Command line: options, modes (preview by default, --write, --check) and exit codes.
     module CLI
-      USAGE = "usage: modootoday-stubs SRC [--twins] [--aliases] [--records[=SET,...]] [--pwa] [--last-modified] [--source-revs] [--write | --check] [--no-prune] [--json] [--quiet]"
+      USAGE = "usage: modootoday-stubs SRC [--twins] [--aliases] [--records[=SET,...]] [--pwa] [--last-modified] [--source-revs] [--openapi=SPEC [--out=DIR]] [--write | --check] [--no-prune] [--json] [--quiet]"
       # Single source for --help and the README "Commands" table (script/readme-commands).
       OPTIONS = [
         ["SRC", "the site source; without `--write` or `--check` nothing is written and the planned creates, updates and deletes are listed"],
@@ -14,6 +14,8 @@ module Modootoday
         ["--pwa", "the files `modootoday.pwa` needs (with `enabled: true` or `kill`): `manifest.webmanifest`, the service worker `sw.js` and the offline pages `offline.md` and `offline.<lang>.md` for each `full_languages` entry; never pruned, and a site file already at one of those paths is never overwritten"],
         ["--last-modified", "set `last_modified_at:` in the front matter of every page, post and document of a collection with `output: true` to the author date of the newest commit that changed the file other than in that line (so committing the stamp does not move it); files git does not track, record pages, `layout: redirect` pages, PWA stubs and `last_modified_at: false` are left alone. Needs the full git history"],
         ["--source-revs", "write `_data/source_revs.yml` mapping each translated default-language page URL to its current `source_rev` hash for opt-in `modootoday.translation_lag: true` notices"],
+        ["--openapi=SPEC", "generate deterministic `md-components v1` API reference pages from an OpenAPI 3.x JSON or YAML spec (default output: `SRC/api-reference`)"],
+        ["--out=DIR", "output directory relative to `SRC` for `--openapi=SPEC` (default: `api-reference`)"],
         ["--write", "write the planned stubs; files whose content is already right are not touched"],
         ["--check", "write nothing; exit 1 when a stub is missing, out of date or orphaned"],
         ["--no-prune", "keep orphan stubs (by default a twin stub whose page is gone, an alias stub no page wants, or a record page whose record is gone, is deleted)"],
@@ -32,15 +34,36 @@ module Modootoday
         return (puts Modootoday.version_line("modootoday-stubs"); 0) if argv.include?("--version")
         opts, pos = argv.partition { |a| a.start_with?("-") }
         sets = opts.find { |a| a.start_with?("--records=") }&.delete_prefix("--records=")&.split(",")
-        opts = opts.map { |a| a.start_with?("--records=") ? "--records" : a }
+        openapi = opts.find { |a| a.start_with?("--openapi=") }&.delete_prefix("--openapi=")
+        out_rel = opts.find { |a| a.start_with?("--out=") }&.delete_prefix("--out=") || "api-reference"
+        opts = opts.map { |a| a.start_with?("--records=") ? "--records" : (a.start_with?("--openapi=", "--out=") ? nil : a) }.compact
         bad = opts - FLAGS
         return usage("unknown option #{bad.first}") unless bad.empty?
         return usage("give one SRC") unless pos.size == 1
         return usage("--write and --check exclude each other") if opts.include?("--write") && opts.include?("--check")
         return usage("--records=: name at least one set") if sets && sets.empty?
+        return run_openapi(pos.first, openapi, out_rel, opts) if openapi
+
         kinds = KINDS.select { |flag, _| opts.include?(flag) }.values
-        return usage("choose what to make: --twins, --aliases, --records, --pwa, --last-modified, --source-revs or a mix") if kinds.empty?
+        return usage("choose what to make: --twins, --aliases, --records, --pwa, --last-modified, --source-revs, --openapi=SPEC or a mix") if kinds.empty?
         execute(pos.first, kinds, opts, { records: { only: sets } })
+      end
+
+      def run_openapi(src, spec_path, out_rel, opts)
+        return usage("--openapi=: give a spec file path") if spec_path.empty?
+
+        changes = OpenAPI::Render.plan(src, spec_path, out_rel: out_rel)
+        mode = opts.include?("--write") ? "write" : (opts.include?("--check") ? "check" : "preview")
+        OpenAPI::Render.write(src, changes) if mode == "write"
+        if opts.include?("--json")
+          puts JSON.generate({ mode: mode, kinds: ["openapi"], changes: changes.map { |c| c.slice(:path, :action, :reason) } })
+        elsif !opts.include?("--quiet") || (mode == "check" && !changes.empty?)
+          changes.each { |c| puts "#{c[:action]} #{c[:path]} (#{c[:reason]})" }
+        end
+        mode == "check" && !changes.empty? ? 1 : 0
+      rescue DataError => e
+        warn "modootoday-stubs: #{e.message}"
+        3
       end
 
       def execute(src, kinds, opts, args = {})

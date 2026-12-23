@@ -1,0 +1,35 @@
+{%- comment -%}Opt-in build-time backlinks (adr:modootoday/20261223091505). Pure Liquid, zero JS.
+Enabled with modootoday.backlinks: true; disabled per page with backlinks: false.{%- endcomment -%}
+{%- if site.modootoday.backlinks == true and page.backlinks != false and page.url and page.url != "" -%}
+{%- assign _bl_self = page.url | append: "" -%}
+{%- assign _bl_abs = _bl_self | relative_url -%}
+{%- assign _bl_href1 = 'href="' | append: _bl_abs | append: '"' -%}
+{%- assign _bl_href2 = 'href="' | append: _bl_self | append: '"' -%}
+{%- assign _bl_md1 = '](' | append: _bl_self | append: ')' -%}
+{%- assign _bl_md2 = '](' | append: _bl_abs | append: ')' -%}
+{%- assign _bl_seen = "|" | append: _bl_self | append: "|" -%}
+{%- assign _bl_all = site.pages -%}
+{%- for _c in site.collections -%}{%- if _c.output -%}{%- assign _bl_all = _bl_all | concat: _c.docs -%}{%- endif -%}{%- endfor -%}
+{%- assign _bl_items = "" | split: "" -%}
+{%- for _p in _bl_all -%}
+  {%- assign _u = _p.url | append: "" -%}
+  {%- if _u == "" or _p.layout == "twin" or _p.layout == "redirect" or _p.layout == "error" or _p.sitemap == false or _p.mt_status_page == true -%}{%- continue -%}{%- endif -%}
+  {%- assign _k = "|" | append: _u | append: "|" -%}
+  {%- if _bl_seen contains _k -%}{%- continue -%}{%- endif -%}
+  {%- assign _body = _p.content | append: "" -%}
+  {%- if _body contains _bl_href1 or _body contains _bl_href2 or _body contains _bl_md1 or _body contains _bl_md2 -%}
+    {%- assign _bl_seen = _bl_seen | append: _u | append: "|" -%}
+    {%- assign _bl_items = _bl_items | push: _p -%}
+  {%- endif -%}
+{%- endfor -%}
+{%- if _bl_items.size > 0 -%}
+<nav class="mt-backlinks" aria-labelledby="mt-backlinks-title">
+<h2 id="mt-backlinks-title" class="mt-backlinks-title">Backlinks</h2>
+<ul class="mt-backlinks-list">
+{%- for _b in _bl_items %}
+<li><a href="{{ _b.url | relative_url | escape }}">{{ _b.title | default: _b.url | escape }}</a></li>
+{%- endfor %}
+</ul>
+</nav>
+{%- endif -%}
+{%- endif -%}

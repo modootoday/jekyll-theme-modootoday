@@ -26,6 +26,8 @@ class ChangelogFeedTest < Minitest::Test
       File.write(File.join(src, "changes.md"), "---\ntitle: Changes\nlayout: changelog\nfeed: /changes.xml\nreleases_feed: true\n" \
                                                "releases:\n  - {version: 1.1.0, date: 2026-10-20, added: [\"`code` bit\"], fixed: [Bug]}\n---\nBody.\n")
       File.write(File.join(src, "data.xml"), "---\nlayout: feed\nfeed_source: data\nhome: /changes/\n---\n")
+      File.write(File.join(src, "changelog.xml"), "---\nlayout: changelog-feed\nhome: /changes/\n---\n")
+      File.write(File.join(src, "sitemap.xml"), "---\nlayout: sitemap\npermalink: /sitemap.xml\n---\n")
       File.write(File.join(src, "changes.xml"), "---\nlayout: feed\nfeed_source: /changes/\n---\n")
       cfg = Jekyll.configuration("source" => src, "destination" => File.join(dir, "_site"), "quiet" => true)
       Jekyll.logger.log_level = :error
@@ -57,6 +59,13 @@ class ChangelogFeedTest < Minitest::Test
     assert_equal ["1.1.0"], list.map { |e| text(e, "a:title") }
     assert_match(%r{<li><code[^>]*>code</code> bit</li>}, text(list[0], "a:content"))
     assert_includes text(list[0], "a:content"), "<h3>Fixed</h3>"
+  end
+
+  def test_changelog_feed_layout_wraps_data_feed_and_skips_sitemap
+    list = entries(feed("changelog.xml"))
+    assert_equal %w[2.0.0 1.0.0], list.map { |e| text(e, "a:title") }
+    assert_includes text(list[0], "a:content"), "<h3>Added</h3><ul><li>A &amp; B</li></ul>"
+    refute_includes File.read(File.join(self.class.site, "sitemap.xml")), "changelog.xml"
   end
 
   def test_releases_feed_and_the_page_feed_are_linked

@@ -12,6 +12,9 @@ export function init(root) {
   if (!box || box.mtRender) { return; }
   const input = box.querySelector("input"), out = box.querySelector("ul"), cfg = box.dataset;
   const byTerms = cfg.match == "terms", compact = cfg.compact != null, max = +cfg.results || 8;
+  const useFuzzy = cfg.fuzzy != null || !!cfg.synonyms, useFacets = cfg.facets != null;
+  let syns = null, mods = null, activeFacet = "";
+  if (cfg.synonyms) { try { syns = JSON.parse(cfg.synonyms); } catch { syns = null; } }
   const el = (t, c) => Object.assign(doc.createElement(t), { className: c || "" });
   const prep = (d) => {
     d.forEach((p) => { p.k = normalize((p.parent ? p.parent + " " : "") + p.title + " " + p.text); p.f = compact && squash(p.k); });
@@ -20,10 +23,15 @@ export function init(root) {
   let data;
   const fetchJson = (u) => win.fetch(u).then((r) => (r.ok === false ? Promise.reject(r.status) : r.json()));
   const rootIdx = cfg.index.replace(/\/[^/]+\/search\.json$/, "/search.json");
-  const load = () => data || (data = fetchJson(cfg.index)
-    .catch(() => (rootIdx !== cfg.index ? fetchJson(rootIdx) : Promise.reject()))
-    .then(prep)
-    .catch(() => { data = null; return []; }));
+  const loadMods = () => (mods || !useFuzzy && !useFacets ? Promise.resolve(mods) : Promise.all([
+    useFuzzy ? import("./search/fuzzy.js") : null,
+    useFuzzy ? import("./search/rank.js") : null,
+    useFacets ? import("./search/facets.js") : null,
+  ]).then(([fuzzy, rank, facets]) => (mods = { fuzzy, rank, facets })).catch(() => (mods = {})));
+  const load = () => data || (data = Promise.all([
+    fetchJson(cfg.index).catch(() => (rootIdx !== cfg.index ? fetchJson(rootIdx) : Promise.reject())).then(prep),
+    loadMods(),
+  ]).then(([d]) => d).catch(() => { data = null; return []; }));
   // Fills span with text, each query word wrapped in <mark>: text nodes only, never markup.
   const marked = (span, text, words) => {
     const low = text.toLowerCase();
@@ -43,16 +51,21 @@ export function init(root) {
   };
   const query = (d, q) => {
     const words = byTerms ? q.split(/\s+/) : [q], fw = words.map(squash);
-    const match = (k, f) => includesAll(k, words) || (compact && includesAll(f, fw));
+    const fz = useFuzzy && mods?.fuzzy, groups = fz ? fz.expandTerms(words, syns) : null;
+    const match = (k, f) => groups ? groups.every((g) => g.some((w) => fz.fuzzyIncludes(k, w)))
+      : includesAll(k, words) || (compact && includesAll(f, fw));
     let hits = d.filter((p) => match(p.k, p.f));
     for (const l of [doc.documentElement.lang, cfg.lang]) {
       const same = hits.filter((p) => !l || !p.lang || lang(p.lang) == lang(l));
       if (same.length) { hits = same; break; }
     }
-    hits.forEach((p) => { const t = normalize(p.title); p.t = match(t, squash(t)); });
+    const allHits = hits;
+    if (useFacets && mods?.facets) { hits = mods.facets.filterByFacet(hits, activeFacet); }
+    hits = (useFuzzy && mods?.rank) ? mods.rank.rankHits(hits, words, normalize, fz ? { groups, fuzzy: fz.fuzzyIncludes } : null)
+      : (hits.forEach((p) => { const t = normalize(p.title); p.t = match(t, squash(t)); }), hits.sort((a, b) => b.t - a.t));
     return {
-      words,
-      hits: hits.sort((a, b) => b.t - a.t).slice(0, max).map((p) => {
+      words: groups ? groups.flat() : words, allHits,
+      hits: hits.slice(0, max).map((p) => {
         const txt = plain(p.text).normalize("NFC"), i = txt.toLowerCase().indexOf(words[0]);
         const snippet = i > -1 ? (i > 30 ? "…" : "") + txt.slice(Math.max(0, i - 30), i + 70).trim() + "…" : "";
         return { title: p.title, parent: p.parent || "", url: p.url, lang: p.lang, snippet };
@@ -61,14 +74,19 @@ export function init(root) {
   };
   const show = (d, q, field, list) => {
     if (normalize(field.value.trim()) != q) { return; }
-    const { words, hits } = query(d, q);
+    const { words, allHits, hits } = query(d, q);
+    if (useFacets && mods?.facets) {
+      let bar = list.previousElementSibling?.classList?.contains("mt-search-facets") ? list.previousElementSibling : null;
+      if (!bar) { bar = el("div", "mt-search-facets"); list.before(bar); }
+      mods.facets.renderFacets(doc, bar, mods.facets.collectFacets(allHits), activeFacet, (v) => { activeFacet = v; show(d, q, field, list); });
+    }
+    list.textContent = "";
     hits.forEach((p) => {
       const li = el("li"), a = el("a");
       a.href = p.url;
       a.append(marked(el("span", "mt-search-title"), p.parent ? p.parent + " · " + p.title : p.title, words));
       if (p.snippet) { a.append(marked(el("span", "mt-search-snippet"), p.snippet, words)); }
-      li.append(a);
-      list.append(li);
+      li.append(a); list.append(li);
     });
   };
   // One Han, kana or Hangul character is already a word (표, 表).
@@ -79,7 +97,7 @@ export function init(root) {
       list.textContent = "";
       if (q.length > 1 || cjk.test(q)) { load().then((d) => show(d, q, field, list)); }
     };
-    field.addEventListener("input", () => render(field.value));
+    field.addEventListener("input", () => { activeFacet = ""; render(field.value); });
     return render;
   };
   box.hidden = false;

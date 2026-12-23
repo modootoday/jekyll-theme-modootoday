@@ -19,6 +19,8 @@ require_relative "i18n/source_revs"
 require_relative "stubs/plan"
 require_relative "stubs/writer"
 require_relative "stubs/report"
+require_relative "stubs/openapi/parser"
+require_relative "stubs/openapi/render"
 require_relative "stubs/cli"
 
 module Modootoday

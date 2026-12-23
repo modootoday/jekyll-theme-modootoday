@@ -6,7 +6,7 @@ module Modootoday
       # modootoday.search: what the search.json include indexes (words, collections, fields, exclude) and how chrome/search.js
       # matches (match, compact, results). fallback belongs to the search layout (layouts/shells.rb).
       module Search
-        KEYS = %w[words collections fields exclude match compact results headings fallback palette].freeze
+        KEYS = %w[words collections fields exclude match compact results headings fallback palette fuzzy synonyms facets].freeze
         MATCH = %w[substring terms].freeze
         FIELD = /\A[A-Za-z_][\w-]*\z/
 
@@ -17,13 +17,20 @@ module Modootoday
           errs << ".words must be a whole number, 0 for no limit (got #{map['words'].inspect})" if map.key?("words") && !count?(map["words"], 0)
           errs << ".results must be a whole number from 1 (got #{map['results'].inspect})" if map.key?("results") && !count?(map["results"], 1)
           errs << ".match must be substring or terms (got #{map['match'].inspect})" if map.key?("match") && !MATCH.include?(map["match"])
-          errs << ".compact must be true or false" if map.key?("compact") && ![true, false].include?(map["compact"])
-          errs << ".headings must be true or false" if map.key?("headings") && ![true, false].include?(map["headings"])
-          errs << ".palette must be true or false" if map.key?("palette") && ![true, false].include?(map["palette"])
+          %w[compact headings palette fuzzy facets].each do |k|
+            errs << ".#{k} must be true or false" if map.key?(k) && ![true, false].include?(map[k])
+          end
+          errs << ".synonyms must be a map of term to list of non-empty strings" if map.key?("synonyms") && !synonyms?(map["synonyms"])
           errs << ".fields must be a list of front matter keys such as [description, tags]" if map.key?("fields") && !list?(map["fields"], FIELD)
           errs << ".exclude must be a list of URL prefixes that start with / (such as /v1/)" if map.key?("exclude") && !list?(map["exclude"], %r{\A/})
           errs.concat(collections(map["collections"], site_cfg)) if map.key?("collections")
           errs + (map.keys - KEYS).map { |k| ": unknown key #{k} (#{KEYS.join(', ')})" }
+        end
+
+        def synonyms?(val)
+          val.is_a?(Hash) && val.all? do |k, v|
+            k.is_a?(String) && !k.strip.empty? && v.is_a?(Array) && v.all? { |x| x.is_a?(String) && !x.strip.empty? }
+          end
         end
 
         def collections(list, site_cfg)
