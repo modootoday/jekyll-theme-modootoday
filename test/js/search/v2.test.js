@@ -37,7 +37,7 @@ test("fuzzy.js: bounded Damerau-Levenshtein handles typos and skips short/CJK to
   assert.strictEqual(fuzzyIncludes("install the theme", "instlal"), true);
   assert.strictEqual(fuzzyIncludes("theme guide", "xz"), false);
   assert.strictEqual(fuzzyIncludes("표 쓰기", "글"), false);
-  assert.deepStrictEqual(expandTerms(["cfg", "ok"], { cfg: ["config", "settings"] }), [["cfg", "config", "settings"], ["ok"]]);
+  assert.deepStrictEqual(expandTerms(["cfg", "ok", "constructor"], { cfg: ["config", "settings"] }), [["cfg", "config", "settings"], ["ok"], ["constructor"]]);
 });
 
 test("rank.js: exact title beats prefix beats body match deterministically", async () => {

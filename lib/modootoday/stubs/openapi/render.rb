@@ -12,7 +12,10 @@ module Modootoday
         module_function
 
         def pages(spec, out_rel: "api-reference")
-          base = out_rel.to_s.delete_prefix("/").chomp("/")
+          raw = out_rel.to_s
+          raise DataError, "unsafe --out path #{out_rel.inspect}" if raw.include?("\0") || raw.include?("\\")
+
+          base = raw.delete_prefix("/").chomp("/")
           raise DataError, "unsafe --out path #{out_rel.inspect}" if base.empty? || base.split("/").include?("..")
 
           groups = spec[:operations].group_by { |op| op[:tags].first || "general" }

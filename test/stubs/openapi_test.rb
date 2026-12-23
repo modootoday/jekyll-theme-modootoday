@@ -130,6 +130,10 @@ class OpenAPIStubsTest < Minitest::Test
       out, st = Open3.capture2e(RbConfig.ruby, EXE, d, "--openapi=ok.yml", "--out=../escape")
       assert_equal 3, st.exitstatus
       assert_includes out, "unsafe --out"
+
+      out_bs, st_bs = Open3.capture2e(RbConfig.ruby, EXE, d, "--openapi=ok.yml", "--out=docs\\bad")
+      assert_equal 3, st_bs.exitstatus
+      assert_includes out_bs, "unsafe --out"
     end
   end
 end
