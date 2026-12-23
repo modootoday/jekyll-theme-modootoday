@@ -15,6 +15,7 @@ import { checkKeyboard } from "./audit/keyboard.mjs";
 import { checkMobile } from "./audit/mobile.mjs";
 import { checkRedirects } from "./audit/redirects.mjs";
 import { checkCsp } from "./audit/csp.mjs";
+import { checkTrustedTypes } from "./audit/a11y/trusted-types.mjs";
 import { checkFeatures } from "./audit/features.mjs";
 import { checkComponents } from "./audit/features/components.mjs";
 
@@ -76,6 +77,9 @@ if (plan.suite) {
   report.keyboard = await checkKeyboard(browser, origin, fails);
   report.mobile = (await checkMobile(browser, origin, out, fails)).length;
   report.csp = await checkCsp(browser, site, fails);
+  if (process.env.QA_TT === "1") {
+    report.trustedTypes = await checkTrustedTypes(browser, site, fails);
+  }
   report.features = await checkFeatures(browser, site, fails, warns);
   report.components = await checkComponents(browser, origin, site, out, fails);
 }
