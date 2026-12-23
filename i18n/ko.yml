@@ -219,3 +219,4 @@ versions:
 print:
   figure: "그림"
   keywords: "핵심어"
+  table: "표"

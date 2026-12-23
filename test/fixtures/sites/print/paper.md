@@ -4,6 +4,8 @@ print: paper
 author: Alex Kim
 affiliations: [Example Lab]
 keywords: [print, web]
+tables:
+  - {index: 1, caption: Summary metrics}
 sections: [intro, method, results, refs]
 ---
 # Paper
@@ -31,6 +33,11 @@ $$
 ![Outcome](/assets/a.svg)
 
 *Outcome cap*
+
+| Metric | Value |
+| --- | --- |
+| Pages | 2 |
+| Errors | 0 |
 
 ## References
 

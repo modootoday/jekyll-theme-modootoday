@@ -2,14 +2,19 @@
 # md-components v1 — jekyll-theme-modootoday common paged print sheet (adr:modootoday/20261223000001).
 ---
 {%- assign _mp = site.modootoday.print -%}
-{%- assign _ps = "A4" -%}{%- assign _pf = "" -%}
+{%- assign _ps = "A4" -%}{%- assign _pf = "" -%}{%- assign _ph = "" -%}
 {%- if _mp.size == "Letter" -%}{%- assign _ps = "Letter" -%}{%- endif -%}
-{%- if _mp.footer -%}
 {%- assign _bs = '\' -%}{%- assign _bs2 = '\\' -%}{%- assign _q2 = '\"' -%}{%- assign _hi = '\23 {' -%}
+{%- if _mp.footer -%}
 {%- assign _pf = _mp.footer | append: "" | strip_newlines | strip | append: "X" | split: _bs | join: _bs2 | split: "#{" | join: _hi -%}
 {%- assign _pl = _pf.size | minus: 1 -%}
 {%- assign _pf = _pf | slice: 0, _pl | replace: '"', _q2 -%}
 {%- endif -%}
-@page { size: {{ _ps }}; margin: 18mm; {%- if _pf != "" %} @bottom-left { content: "{{ _pf }}"; font: 8pt sans-serif; } {%- endif %} @bottom-right { content: counter(page) " / " counter(pages); font: 8pt sans-serif; } }
+{%- if _mp.header -%}
+{%- assign _ph = _mp.header | append: "" | strip_newlines | strip | append: "X" | split: _bs | join: _bs2 | split: "#{" | join: _hi -%}
+{%- assign _hl = _ph.size | minus: 1 -%}
+{%- assign _ph = _ph | slice: 0, _hl | replace: '"', _q2 -%}
+{%- endif -%}
+@page { size: {{ _ps }}; margin: 18mm; {%- if _ph != "" %} @top-left { content: "{{ _ph }}"; font: 8pt sans-serif; } {%- endif %}{%- if _pf != "" %} @bottom-left { content: "{{ _pf }}"; font: 8pt sans-serif; } {%- endif %} @bottom-right { content: counter(page) " / " counter(pages); font: 8pt sans-serif; } }
 @page mt-wide { size: {{ _ps }} landscape; }
 @import "modootoday/print/paged";

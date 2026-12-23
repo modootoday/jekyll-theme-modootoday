@@ -219,3 +219,4 @@ versions:
 print:
   figure: "圖"
   keywords: "關鍵字"
+  table: "表格"

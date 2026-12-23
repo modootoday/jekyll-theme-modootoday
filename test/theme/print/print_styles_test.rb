@@ -128,4 +128,43 @@ class PrintStylesTest < Minitest::Test
     assert_includes html, "핵심어:"
     assert_includes html, 'data-fig-label="그림"'
   end
+
+  def test_running_header_escapes_and_suppresses_on_cover
+    s = build(
+      { "print" => { "size" => "A4", "header" => 'Guide "1" \\ #{1+1}', "footer" => "Footer", "pdf" => true } },
+      { "index.md" => "---\ntitle: Book\nprint: workbook\nedition: Second Edition\ndate: 2026-12-23\nauthor: Alex Kim\n---\n# Book\n" }
+    )
+    css = File.read(File.join(s, "assets/css/modootoday/print/paged.css"))
+    assert_match(/@top-left\s*\{[^}]*Guide/, css)
+    refute_match(/@top-left\s*\{[^}]*2/, css, "header Sass interpolation must not evaluate")
+    wb = File.read(File.join(s, "assets/css/modootoday/print/workbook.css"))
+    assert_match(/@page mt-cover\s*\{[^}]*@top-left\s*\{\s*content:\s*none/, wb)
+    html = File.read(File.join(s, "index.html"))
+    assert_includes html, 'class="mt-workbook-meta"'
+    assert_includes html, "Second Edition"
+    assert_includes html, "2026-12-23"
+    assert_includes html, "Alex Kim"
+  end
+
+  def test_table_captions_inject_localized_semantic_caption
+    ko = <<~MD
+      ---
+      title: Tables
+      lang: ko
+      print: paper
+      tables:
+        - {index: 1, caption: "요약 표"}
+      ---
+      # Tables
+
+      | 항목 | 값 |
+      | --- | --- |
+      | 페이지 | 2 |
+    MD
+    s = build({ "print" => { "size" => "A4" } }, { "index.md" => ko })
+    html = File.read(File.join(s, "index.html"))
+    assert_includes html, '<div class="mt-table"><table><caption data-table-label="표">요약 표</caption>'
+    assert_includes File.read(File.join(s, "assets/css/modootoday/print/paper.css")), "counter(mt-t)"
+    assert_includes File.read(File.join(s, "assets/css/modootoday/print/screen.css")), "counter(mt-t)"
+  end
 end

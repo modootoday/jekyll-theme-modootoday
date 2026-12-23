@@ -219,3 +219,4 @@ versions:
 print:
   figure: "Rysunek"
   keywords: "Słowa kluczowe"
+  table: "Tabela"

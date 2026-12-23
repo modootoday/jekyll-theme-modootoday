@@ -73,4 +73,33 @@ class PrintPageTest < CheckerCase
       assert_equal 0, code, "#{cfg.inspect}: #{o}"
     end
   end
+
+  def test_validates_tables_and_edition_front_matter
+    body = "# T\n\n| A | B |\n| --- | --- |\n| 1 | 2 |\n"
+    setup_page({ "title" => "T", "print" => "workbook", "edition" => "Second Edition",
+                 "tables" => [{ "index" => 1, "caption" => "Summary" }] }, body)
+    o, code = check("--strict")
+    assert_equal 0, code, o
+
+    setup_page({ "title" => "T", "edition" => "Bad\nLine" }, body)
+    o, code = check
+    assert_equal 1, code
+    assert_match(/edition: must be a non-empty single-line string/, o)
+
+    setup_page({ "title" => "T", "tables" => [{ "index" => 1, "caption" => "A" }, { "index" => 1, "caption" => "B" }] }, body)
+    o, code = check
+    assert_equal 1, code
+    assert_match(/duplicates table 1/, o)
+
+    setup_page({ "title" => "T", "tables" => [{ "index" => 0, "caption" => "Line\nBreak", "extra" => 1 }] }, body)
+    o, code = check
+    assert_equal 1, code
+    assert_match(/tables\[0\] must be a map/, o)
+
+    setup_page({ "title" => "T", "tables" => [{ "index" => 3, "caption" => "Missing" }] }, body, print_cfg: false)
+    o, code = check
+    assert_equal 0, code, o
+    assert_match(/exceeds 1 table/, o)
+    assert_match(/tables: has no effect while modootoday\.print is off/, o)
+  end
 end

@@ -1,0 +1,27 @@
+{%- comment -%}Workbook cover metadata block (page.print: workbook, adr:modootoday/20261223091503): optional edition,
+  date, and authors via site/author.html. Plain text, escaped; zero inline styles, zero markup when unset.{%- endcomment -%}
+{%- if page.print == "workbook" -%}
+{%- if page.edition or page.date or page.authors or page.author -%}
+{%- capture _wm_body -%}
+{%- if page.edition -%}
+{%- assign _wed = page.edition | append: "" | strip -%}
+{%- if _wed != "" %}<p class="mt-workbook-edition">{{ _wed | escape }}</p>{% endif -%}
+{%- endif -%}
+{%- if page.date -%}
+<p class="mt-workbook-date"><time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%Y-%m-%d" }}</time></p>
+{%- endif -%}
+{%- if page.authors or page.author -%}
+{%- include modootoday/site/author.html -%}
+{%- if mt_authors.size > 0 %}
+<p class="mt-workbook-authors">{% for _au in mt_authors %}{% unless forloop.first %}, {% endunless %}{{ _au.name | default: _au | escape }}{% endfor %}</p>
+{%- endif -%}
+{%- endif -%}
+{%- endcapture -%}
+{%- assign _wm_body = _wm_body | strip -%}
+{%- if _wm_body != "" %}
+<div class="mt-workbook-meta" data-part="workbook-meta">
+{{ _wm_body }}
+</div>
+{%- endif -%}
+{%- endif -%}
+{%- endif -%}

@@ -1,0 +1,39 @@
+{%- comment -%}Non-breaking table captions from page.tables ({index, caption}, adr:modootoday/20261223091503).
+  Inserts <caption data-table-label="..."> inside matching <table> tags before the .mt-table scroll wrapper.
+  Pure Liquid (GitHub Pages safe), zero body syntax changes, zero inline styles.{%- endcomment -%}
+{%- assign _tc_parts = include.html | split: "<table" -%}
+{%- if _tc_parts.size > 1 and page.tables.size > 0 -%}
+{%- include modootoday/i18n.html -%}
+{%- assign _tc_lbl = mt_t_print_table | escape -%}
+{%- assign _tc_out = _tc_parts[0] -%}
+{%- assign _tc_idx = 0 -%}
+{%- for _tc_chunk in _tc_parts offset: 1 -%}
+  {%- assign _tc_c0 = _tc_chunk | slice: 0, 1 -%}
+  {%- if _tc_c0 == ">" or _tc_c0 == " " or _tc_c0 == "\n" or _tc_c0 == "\t" -%}
+    {%- assign _tc_idx = _tc_idx | plus: 1 -%}
+    {%- assign _tc_cap = nil -%}
+    {%- for _t in page.tables -%}
+      {%- if _t.index == _tc_idx and _t.caption -%}{%- assign _tc_cap = _t.caption | append: "" | strip -%}{%- break -%}{%- endif -%}
+    {%- endfor -%}
+    {%- assign _tc_head_end = _tc_chunk | split: ">" | first -%}
+    {%- assign _tc_tag = _tc_head_end | append: ">" -%}
+    {%- assign _tc_rest = _tc_chunk | remove_first: _tc_tag -%}
+    {%- if _tc_cap and _tc_cap != "" -%}
+      {%- assign _tc_before_close = _tc_rest | split: "</table>" | first -%}
+      {%- unless _tc_before_close contains "<caption" -%}
+        {%- assign _tc_cap_esc = _tc_cap | escape -%}
+        {%- assign _tc_out = _tc_out | append: '<table' | append: _tc_tag | append: '<caption data-table-label="' | append: _tc_lbl | append: '">' | append: _tc_cap_esc | append: '</caption>' | append: _tc_rest -%}
+      {%- else -%}
+        {%- assign _tc_out = _tc_out | append: "<table" | append: _tc_chunk -%}
+      {%- endunless -%}
+    {%- else -%}
+      {%- assign _tc_out = _tc_out | append: "<table" | append: _tc_chunk -%}
+    {%- endif -%}
+  {%- else -%}
+    {%- assign _tc_out = _tc_out | append: "<table" | append: _tc_chunk -%}
+  {%- endif -%}
+{%- endfor -%}
+{{ _tc_out }}
+{%- else -%}
+{{ include.html }}
+{%- endif -%}

@@ -1,12 +1,15 @@
 // Paper print style (page.print: paper, adr:modootoday/20261223000001): single-column justified prose with section,
 // figure (excluding .mt-math) and equation counters. Two-column layout is deferred.
-.mt-print-paper { counter-reset: mt-s mt-f mt-e; font-family: Georgia, "Noto Serif CJK KR", "Noto Serif CJK JP", serif; }
+.mt-print-paper { counter-reset: mt-s mt-f mt-e mt-t; font-family: Georgia, "Noto Serif CJK KR", "Noto Serif CJK JP", serif; }
 .mt-print-paper .mt-section > h2 { counter-increment: mt-s; font-size: 13pt !important; margin: 4mm 0 2mm !important; }
 .mt-print-paper .mt-section > h2::before { content: counter(mt-s) ". "; }
 .mt-print-paper .mt-section p { text-align: justify; hyphens: auto; }
 .mt-print-paper figure.mt-figure:not(.mt-math) { counter-increment: mt-f; break-inside: avoid; }
 .mt-print-paper figure.mt-figure:not(.mt-math) figcaption::before { content: "Figure " counter(mt-f) ". "; }
 .mt-print-paper figure.mt-figure:not(.mt-math) figcaption[data-fig-label]::before { content: attr(data-fig-label) " " counter(mt-f) ". "; }
+.mt-print-paper table > caption { caption-side: top; text-align: start; font-weight: 600; break-after: avoid; }
+.mt-print-paper table > caption[data-table-label] { counter-increment: mt-t; }
+.mt-print-paper table > caption[data-table-label]::before { content: attr(data-table-label) " " counter(mt-t) ". "; }
 .mt-print-paper figure.mt-math { counter-increment: mt-e; position: relative; break-inside: avoid; }
 .mt-print-paper figure.mt-math::after { content: "(" counter(mt-e) ")"; position: absolute; inset-inline-end: 0; top: 50%; transform: translateY(-50%); }
 .mt-print-paper .mt-hero h1 { font-size: 20pt !important; }

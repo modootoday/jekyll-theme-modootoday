@@ -65,8 +65,11 @@ export async function checkPrintPdf(browser, fails) {
     const counters = await page.evaluate(() => ({
       figs: [...document.querySelectorAll("figure.mt-figure:not(.mt-math) figcaption")].map((f) => getComputedStyle(f, "::before").content),
       eqs: [...document.querySelectorAll("figure.mt-math")].map((f) => getComputedStyle(f, "::after").content),
+      tables: [...document.querySelectorAll("table > caption[data-table-label]")].map((c) => getComputedStyle(c, "::before").content),
     }));
-    if (counters.figs.length !== 2 || counters.eqs.length !== 1 || !counters.figs.every((c) => c.includes("counter(mt-f)")) || !counters.eqs[0].includes("counter(mt-e)")) {
+    if (counters.figs.length !== 2 || counters.eqs.length !== 1 || counters.tables.length !== 1 ||
+        !counters.figs.every((c) => c.includes("counter(mt-f)")) || !counters.eqs[0].includes("counter(mt-e)") ||
+        !counters.tables[0].includes("counter(mt-t)")) {
       fails.push(`print-pdf /paper/: unexpected screen counters ${JSON.stringify(counters)}`);
     }
     await page.emulateMedia({ media: "print" });
@@ -78,6 +81,7 @@ export async function checkPrintPdf(browser, fails) {
     const allPaperText = pPages.map(compact).join("\n");
     if (!/NOTEONE/.test(allPaperText) || !/NOTETWO/.test(allPaperText)) fails.push("print-pdf /paper/: footnotes missing from PDF");
     if (!/Figure1/.test(allPaperText) || !/Figure2/.test(allPaperText) || !/\(1\)/.test(allPaperText)) fails.push("print-pdf /paper/: figure/equation counters missing in PDF");
+    if (!/Table1\.Summarymetrics/.test(allPaperText)) fails.push("print-pdf /paper/: Table 1 caption missing in PDF");
     const pCsp = await page.evaluate(() => window.mtCsp.filter((v) => !v.startsWith("style-src-attr")));
     if (pCsp.length) fails.push(`print-pdf /paper/: CSP violations: ${pCsp.join(", ")}`);
   } finally {

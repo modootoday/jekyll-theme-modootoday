@@ -11,7 +11,7 @@ class PrintConfigTest < CheckerCase
   end
 
   def test_accepts_booleans_and_valid_maps
-    [false, true, {}, { "size" => "A4" }, { "size" => "Letter", "footer" => '© 2026 "Example" \\ Press' }].each do |val|
+    [false, true, {}, { "size" => "A4" }, { "size" => "Letter", "header" => "Guide", "footer" => '© 2026 "Example" \\ Press', "pdf" => true }].each do |val|
       config(val)
       o, code = check("--strict")
       assert_equal 0, code, "#{val.inspect}: #{o}"
@@ -46,5 +46,22 @@ class PrintConfigTest < CheckerCase
     o, code = check
     assert_equal 1, code
     assert_match(/Sass interpolation/, o)
+  end
+
+  def test_validates_header_and_pdf_flag
+    ["h1\nh2", "h1\rh2", 99].each do |val|
+      config({ "header" => val })
+      o, code = check
+      assert_equal 1, code
+      assert_match(/header must be a single-line string/, o)
+    end
+    config({ "header" => 'h #{1+1}' })
+    o, code = check
+    assert_equal 1, code
+    assert_match(/Sass interpolation/, o)
+    config({ "pdf" => "yes" })
+    o, code = check
+    assert_equal 1, code
+    assert_match(/pdf must be true or false/, o)
   end
 end

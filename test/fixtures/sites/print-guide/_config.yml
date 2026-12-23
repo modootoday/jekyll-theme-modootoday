@@ -1,0 +1,13 @@
+# Self-contained synthetic Guides migration fixture (adr:modootoday/20261223091503).
+title: Example Guide
+lang: en
+theme: jekyll-theme-modootoday
+markdown: kramdown
+permalink: pretty
+sass: {silence_deprecations: [import, global-builtin]}
+modootoday:
+  csp: strict
+  languages: [en, ko]
+  print: {size: A4, header: "Example Guide", footer: "© 2026 Example Press", pdf: true}
+defaults:
+  - {scope: {path: ""}, values: {layout: doc, toc: false, breadcrumb: false, pagination: false}}
