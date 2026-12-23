@@ -6,6 +6,12 @@ The content rules have their own version header (`md-components v1`) in [RULES.m
 
 ## [Unreleased]
 
+## [1.21.0] - 2026-12-23
+
+Visual: docs `guides/configuration` (`print` map & options), `guides/upgrade`, `reference/api`, `reference/roadmap`, `reference/rules`, and `reference/changelog` grow with 1.21 notes; install pins update to `1.21.0` across docs home and install guides; no unintended visual changes to starter demos.
+
+1.21.0 introduces opt-in print extensions for booklets and papers while keeping existing `print: true` output byte-identical. Sites can configure `modootoday.print: {size: A4|Letter, footer}`, opt pages into `print: workbook` or `print: paper` (with screen/print counters that exclude `.mt-math`, paper metadata headers, `---` print page breaks, and expanded `details`/FAQ disclosures on styled pages), and control individual sections with `print:` (`false`, `only`, `{break: none}`, or `{page: landscape}`). The release also adds `modootoday-check` print validators, real headless Chromium PDF QA under strict CSP, and the new `print` starter.
+
 ### Added
 
 - Add opt-in print extensions (modootoday.print map, page print: workbook/paper, section print controls, screen/print counters, real PDF QA check) and unpublished print starter (adr:modootoday/20261223000001)
@@ -889,7 +895,8 @@ Internal development milestones, never released. They are all part of 1.0.0.
 - Example: `sass.silence_deprecations: [import]` for Dart Sass; `llms.txt` per language generated instead of hand-written.
 - Raw `<name>.md` copies in `_site` on GitHub Pages: caused by content files without front matter (rendered by `jekyll-optional-front-matter` and also copied). Front matter is now required and checked.
 
-[Unreleased]: https://github.com/modootoday/jekyll-theme-modootoday/compare/v1.20.0...HEAD
+[Unreleased]: https://github.com/modootoday/jekyll-theme-modootoday/compare/v1.21.0...HEAD
+[1.21.0]: https://github.com/modootoday/jekyll-theme-modootoday/releases/tag/v1.21.0
 [1.20.0]: https://github.com/modootoday/jekyll-theme-modootoday/releases/tag/v1.20.0
 [1.19.0]: https://github.com/modootoday/jekyll-theme-modootoday/releases/tag/v1.19.0
 [1.18.0]: https://github.com/modootoday/jekyll-theme-modootoday/releases/tag/v1.18.0
