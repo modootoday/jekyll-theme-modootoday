@@ -6,6 +6,15 @@ The content rules have their own version header (`md-components v1`) in [RULES.m
 
 ## [Unreleased]
 
+### Added
+
+- Auto-sync marketplace catalog on publish for v1.22+
+- Add Print / Save as PDF action to page actions
+
+### Changed
+
+- Document v1.22.0 print action, ci shards, and demos (adr:modootoday/20261223091501, adr:modootoday/20261223091502)
+
 ## [1.21.0] - 2026-12-23
 
 Visual: docs `guides/configuration` (`print` map & options), `guides/upgrade`, `reference/api`, `reference/roadmap`, `reference/rules`, and `reference/changelog` grow with 1.21 notes; install pins update to `1.21.0` across docs home and install guides; no unintended visual changes to starter demos.
