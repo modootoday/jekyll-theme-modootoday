@@ -6,7 +6,7 @@ source_rev: sha256:704f64596705
 nav_order: 30
 title: 스타터 데모 쇼케이스
 description: 스타터의 라이브 데모에 테마 이름과 문서 링크를 담은 막대나 알약을 보여 주고, 복사한 사이트에는 나오지 않게 하는 방법을 설명합니다.
-last_modified_at: 2026-12-17T12:23:43+00:00
+last_modified_at: 2026-12-23T07:59:14+00:00
 ---
 # 스타터 데모 쇼케이스
 
@@ -53,5 +53,5 @@ modootoday:
 - **포커스 순서**: 쇼케이스는 "테마 쇼케이스"라는 이름의 영역이며, 그 링크는 "본문으로 건너뛰기" 바로 다음에 옵니다.
 - **숨기기**는 그 탭에서 방문이 끝날 때까지 유지됩니다(`sessionStorage`). `<head>`의 작은 스크립트가 페이지를 그리기 전에 이 값을 읽으므로, 다음 페이지에는 막대도 그 자리도 없고 화면이 밀리지 않습니다. JavaScript가 없거나 저장소가 막혀 있으면 쇼케이스는 그대로 남습니다.
 - **검색 엔진**: 쇼케이스를 켜면 모든 페이지에 `<meta name="robots" content="noindex">`가 붙습니다. 데모의 예시 글은 스타터로 만든 모든 사이트가 처음에 갖는 글이기 때문입니다. 사이트맵에는 페이지가 남지만 noindex가 우선하며, 데모 빌드의 Lighthouse SEO 감사는 페이지가 색인에서 막혔다고 보고합니다.
-- **레이블**은 페이지 언어를 따릅니다. `starter`는 `showcase.starters.<name>` 레이블을 고르며, 테마에는 스타터 열세 개(`docs`, `blog`, `landing`, `saas`, `help-center`, `portfolio`, `company`, `oss`, `course`, `newsroom`, `conference`, `podcast`, `marketplace`)의 레이블이 모두 들어 있습니다. 다른 스타터는 `_data/i18n/<lang>.yml`에 그 키를 추가하세요. 없으면 레이블에 테마 이름만 나옵니다.
+- **레이블**은 페이지 언어를 따릅니다. `starter`는 `showcase.starters.<name>` 레이블을 고르며, 테마에는 스타터 열네 개(`docs`, `blog`, `landing`, `saas`, `help-center`, `portfolio`, `company`, `oss`, `course`, `newsroom`, `conference`, `podcast`, `marketplace`, `print`)의 레이블이 모두 들어 있습니다. 다른 스타터는 `_data/i18n/<lang>.yml`에 그 키를 추가하세요. 없으면 레이블에 테마 이름만 나옵니다.
 - `modootoday-check`는 `_config.yml`과 `_config.demo.yml`의 키를 검사하고, `_config.yml` 자체에서 켜면 경고하며, 쇼케이스가 나오는 빌드에서는 noindex 태그가 없는 페이지도 경고합니다. `_config.demo.yml`이 있어도 그 파일 없이 빌드한 사이트에는 경고하지 않습니다.

@@ -8,7 +8,7 @@ sections:
   - {c: tabs, name: quickstart}
   - journey
   - {c: cta, name: start}
-last_modified_at: 2026-12-23T06:12:38+00:00
+last_modified_at: 2026-12-23T07:59:14+00:00
 ---
 # Docs that stay plain Markdown
 
@@ -21,7 +21,7 @@ jekyll-theme-modootoday turns standard GitHub Flavored Markdown into a clean doc
 - **Only standard Markdown** — Alerts, tables, lists and code blocks. No HTML, no Liquid, no kramdown extras in your pages.
 - **Works on GitHub Pages** — Liquid-only theme for the classic `github-pages` build, and Jekyll 4 for everything else.
 - **Agent-readable** — Every page has a Markdown twin of its source text, plus `llms.txt` and `llms-full.txt`.
-- **Presets and starters** — Five [presets](guides/customize.md#presets) restyle a site from one key, and thirteen [starter sites](guides/install.md#starter-sites) run as template repositories with live demos.
+- **Presets and starters** — Five [presets](guides/customize.md#presets) restyle a site from one key, and fourteen [starter sites](guides/install.md#starter-sites) run as template repositories with live demos.
 
 ## Quick start
 
@@ -47,7 +47,7 @@ permalink: pretty
 
 ## Your path through the docs
 
-1. [Install](guides/install.md) the theme on GitHub Pages or Jekyll 4, or copy one of the thirteen [starter sites](guides/install.md#starter-sites) and its live demo.
+1. [Install](guides/install.md) the theme on GitHub Pages or Jekyll 4, or copy one of the fourteen [starter sites](guides/install.md#starter-sites) and its live demo.
 2. [Write your first page](guides/first-page.md) with plain Markdown.
 3. Pick from the [components](components/index.md) and the [kitchen sink](components/kitchen-sink.md).
 4. Tune it in [configuration](guides/configuration.md), pick one of five [presets](guides/customize.md#presets), and [customize](guides/customize.md) the look with tokens and `_sass`.

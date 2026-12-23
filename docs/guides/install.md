@@ -13,7 +13,7 @@ sections:
   - check
   - starters
   - next
-last_modified_at: 2026-12-23T06:12:38+00:00
+last_modified_at: 2026-12-23T07:59:14+00:00
 ---
 # Install
 
@@ -119,7 +119,7 @@ Two warnings from the `github-pages` gem are harmless: `To use retry middleware 
 
 ## Starter sites
 
-The theme has thirteen starter sites. Each is a template repository on GitHub with its own live demo, and most set one of the [presets](customize.md#presets):
+The theme has fourteen starter sites. Each is a template repository on GitHub with its own live demo, and most set one of the [presets](customize.md#presets):
 
 | Starter | What it shows | Preset | Live demo |
 | --- | --- | --- | --- |
@@ -136,6 +136,7 @@ The theme has thirteen starter sites. Each is a template repository on GitHub wi
 | [conference](https://github.com/modootoday/jekyll-theme-modootoday-conference-starter) | a schedule, session pages and a venue | `stage` | [Demo](https://modootoday.github.io/jekyll-theme-modootoday-conference-starter/ "new-window") |
 | [podcast](https://github.com/modootoday/jekyll-theme-modootoday-podcast-starter) | episodes with audio, show notes and a subscribe page | `stage` | [Demo](https://modootoday.github.io/jekyll-theme-modootoday-podcast-starter/ "new-window") |
 | [marketplace](https://github.com/modootoday/jekyll-theme-modootoday-marketplace-starter) | plugins and skills with filters, publishers and a policy | `product` | [Demo](https://modootoday.github.io/jekyll-theme-modootoday-marketplace-starter/ "new-window") |
+| [print](https://github.com/modootoday/jekyll-theme-modootoday-print-starter) | a workbook and a paper that read on the web and print on A4 or Letter | none (base look) | [Demo](https://modootoday.github.io/jekyll-theme-modootoday-print-starter/ "new-window") |
 
 To start from one, open its repository, choose **Use this template** and turn on GitHub Pages with GitHub Actions as the source. The copy loads the theme with `remote_theme` and has a `Gemfile`, a `README.md`, the stubs, and a Pages workflow that builds the site, runs `modootoday-check` and deploys it. It also has `_config.demo.yml`, the settings of that starter's own live demo (the [showcase](../reference/showcase.md) bar or pill and `noindex`). The workflow merges them into the build only in the starter's own repository, so your copy builds without them, and you can delete the file. For Jekyll 4 with the theme gem, run `bundle exec rake starters:render` in a clone of the theme repository (with `--recurse-submodules`) and copy `pkg/starters/jekyll4/<name>/` instead.
 

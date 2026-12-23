@@ -2,7 +2,7 @@
 nav_order: 30
 title: Starter demo showcase
 description: Show a bar or a pill on a starter's live demo that names the theme and links back to its documentation, and keep it out of every copy.
-last_modified_at: 2026-12-17T03:22:26+00:00
+last_modified_at: 2026-12-23T07:59:14+00:00
 ---
 # Starter demo showcase
 
@@ -49,5 +49,5 @@ On classic GitHub Pages, build in a GitHub Actions workflow (Settings > Pages > 
 - **Focus order**: the showcase is a region named "Theme showcase", and its links come right after "Skip to content".
 - **Hiding** lasts for the rest of the visit in that tab (`sessionStorage`). A small script in `<head>` reads it before the page is drawn, so the next page shows neither the bar nor its space, and nothing moves. Without JavaScript, or when storage is blocked, the showcase stays.
 - **Search engines**: with the showcase on, every page carries `<meta name="robots" content="noindex">`, because a demo's sample text is what every site made from the starter begins with. Sitemaps still list the pages, but noindex wins, and a Lighthouse SEO audit of a demo build reports the pages as blocked from indexing.
-- **Labels** follow the page language. `starter` picks the `showcase.starters.<name>` label, which the theme has for all thirteen starters (`docs`, `blog`, `landing`, `saas`, `help-center`, `portfolio`, `company`, `oss`, `course`, `newsroom`, `conference`, `podcast`, `marketplace`); for another starter add that key to `_data/i18n/<lang>.yml`, or the label names only the theme.
+- **Labels** follow the page language. `starter` picks the `showcase.starters.<name>` label, which the theme has for all fourteen starters (`docs`, `blog`, `landing`, `saas`, `help-center`, `portfolio`, `company`, `oss`, `course`, `newsroom`, `conference`, `podcast`, `marketplace`, `print`); for another starter add that key to `_data/i18n/<lang>.yml`, or the label names only the theme.
 - `modootoday-check` checks the key in `_config.yml` and `_config.demo.yml`, warns when `_config.yml` itself turns it on, and, in a build that shows the showcase, warns about pages without the noindex tag. A site that keeps `_config.demo.yml` but builds without it gets no warning.

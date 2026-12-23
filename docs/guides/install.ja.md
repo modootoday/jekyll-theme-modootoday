@@ -17,7 +17,7 @@ sections:
   - check
   - starters
   - next
-last_modified_at: 2026-12-23T06:12:38+00:00
+last_modified_at: 2026-12-23T07:59:14+00:00
 ---
 # インストール
 
@@ -123,7 +123,7 @@ GitHub Actions では、ビルドの次のステップに同じ 2行を入れま
 
 ## スターターサイト
 
-テーマには13 のスターターサイトがあります。どれもライブデモ付きの GitHub のテンプレートリポジトリで、多くは[プリセット](customize.ja.md#プリセット)を1つ使います。
+テーマには14 のスターターサイトがあります。どれもライブデモ付きの GitHub のテンプレートリポジトリで、多くは[プリセット](customize.ja.md#プリセット)を1つ使います。
 
 | スターター | 内容 | プリセット | ライブデモ |
 | --- | --- | --- | --- |
@@ -140,6 +140,7 @@ GitHub Actions では、ビルドの次のステップに同じ 2行を入れま
 | [conference](https://github.com/modootoday/jekyll-theme-modootoday-conference-starter) | スケジュール、セッションページ、会場 | `stage` | [デモ](https://modootoday.github.io/jekyll-theme-modootoday-conference-starter/ "new-window") |
 | [podcast](https://github.com/modootoday/jekyll-theme-modootoday-podcast-starter) | 音声と番組ノートのあるエピソード、購読ページ | `stage` | [デモ](https://modootoday.github.io/jekyll-theme-modootoday-podcast-starter/ "new-window") |
 | [marketplace](https://github.com/modootoday/jekyll-theme-modootoday-marketplace-starter) | 絞り込みのあるプラグインとスキル、公開者、ポリシー | `product` | [デモ](https://modootoday.github.io/jekyll-theme-modootoday-marketplace-starter/ "new-window") |
+| [print](https://github.com/modootoday/jekyll-theme-modootoday-print-starter) | Web で読み、A4 または Letter で印刷するワークブックと論文 | なし（基本の見た目） | [デモ](https://modootoday.github.io/jekyll-theme-modootoday-print-starter/ "new-window") |
 
 どれかから始めるには、そのリポジトリで **Use this template** を選び、GitHub Pages のソースを GitHub Actions にします。コピーは `remote_theme` でテーマを読み込み、`Gemfile`、`README.md`、スタブ、そしてサイトをビルドし `modootoday-check` を実行してからデプロイする Pages ワークフローが入っています。`_config.demo.yml` も入っていますが、これはそのスターター自身のライブデモの設定（[ショーケース](../reference/showcase.ja.md)のバーまたはピルと `noindex`）です。ワークフローはスターター自身のリポジトリでだけこの設定をビルドに重ねるので、コピーはこの設定なしでビルドされます。ファイルは削除してもかまいません。テーマの gem を使う Jekyll 4 で始めるには、テーマのリポジトリを `--recurse-submodules` 付きでクローンした場所で `bundle exec rake starters:render` を実行し、`pkg/starters/jekyll4/<name>/` をコピーします。
 
