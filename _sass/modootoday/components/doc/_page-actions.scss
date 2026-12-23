@@ -5,6 +5,7 @@
   .mt-doc-bar > .mt-breadcrumb { flex: 1 1 auto; min-width: 0; }
   .mt-doc-bar .mt-breadcrumb ol { margin-block-end: 0; }
   .mt-page-actions { position: relative; flex: none; margin-inline-start: auto; z-index: 5; }
+  .mt-page-actions[data-mt-print-pending] { visibility: hidden; pointer-events: none; }
   .mt-page-actions > summary { border: 1px solid mt(border); }
   .mt-page-actions > ul { inset-inline: auto 0; }
   .mt-page-actions button { width: 100%; padding: .35rem .6rem; border: 0; border-radius: mt(radius); background: none; color: inherit; font: inherit; text-align: start; cursor: pointer; }

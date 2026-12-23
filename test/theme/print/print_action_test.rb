@@ -69,8 +69,8 @@ class PrintActionTest < Minitest::Test
 
     plain = read_page(s, "no-twin")
     menu = plain[%r{<details class="mt-menu mt-page-actions"[^>]*>.*?</details>}m]
-    assert menu, "twin-less page renders hidden menu when modootoday.print is enabled"
-    assert_match(/<details class="mt-menu mt-page-actions" hidden>/, menu)
+    assert menu, "twin-less page renders reserved menu when modootoday.print is enabled"
+    assert_match(/<details class="mt-menu mt-page-actions" data-mt-print-pending aria-hidden="true">/, menu)
     refute_includes menu, "data-mt-twin"
     refute_includes menu, "data-mt-source"
     refute_includes menu, "data-mt-url"
@@ -78,6 +78,10 @@ class PrintActionTest < Minitest::Test
     refute_includes menu, "data-mt-offline-act"
     assert_includes menu, '<li hidden><button type="button" data-mt-print-act><span data-nosnippet>Print / Save as PDF</span></button></li>'
     assert_includes plain, "print/print.js?v="
+
+    # Print sheet hides .mt-doc-bar so an empty flex row never breaks named cover pages; doc.css reserves space with visibility: hidden.
+    assert_includes File.read(File.join(s, "assets/css/modootoday/chrome/print.css")), ".mt-doc-bar"
+    assert_includes File.read(File.join(s, "assets/css/modootoday/docs/doc.css")), "data-mt-print-pending"
 
     # Strict CSP: zero inline event handlers, styles, or scripts inside the action menu.
     refute_match(/\son[a-z]+\s*=|\sstyle\s*=|<script\b/i, menu)
@@ -88,6 +92,7 @@ class PrintActionTest < Minitest::Test
     assert_includes read_page(s, "with-twin"), "data-mt-print-act"
     assert_includes read_page(s, "no-twin"), "data-mt-print-act"
     assert_includes read_page(s, "no-twin"), "print/print.js?v="
+    assert_includes File.read(File.join(s, "assets/css/modootoday/print/workbook.css")), ".mt-breadcrumb"
 
     off = read_page(s, "off")
     refute_includes off, "mt-page-actions"

@@ -4,7 +4,7 @@ const assert = require("node:assert");
 const { JSDOM } = require("jsdom");
 const { run } = require("../support/module.js");
 
-const TWIN_OFF = '<details class="mt-menu mt-page-actions" hidden><summary>Page actions</summary><ul>' +
+const TWIN_OFF = '<details class="mt-menu mt-page-actions" data-mt-print-pending aria-hidden="true"><summary>Page actions</summary><ul>' +
   '<li hidden><button type="button" data-mt-print-act><span data-nosnippet>Print / Save as PDF</span></button></li></ul></details>';
 
 const TWIN_ON = '<details class="mt-menu mt-page-actions" data-mt-twin="/guide/index.md"><summary>Page actions</summary><ul>' +
@@ -28,6 +28,8 @@ test("print.js reveals twin-less menu and button, closes menu, and calls print()
     openDuringPrint = menu.open;
   };
   await run("print/print.js", w);
+  assert.strictEqual(menu.hasAttribute("data-mt-print-pending"), false);
+  assert.strictEqual(menu.hasAttribute("aria-hidden"), false);
   assert.strictEqual(menu.hidden, false);
   assert.strictEqual(btn.closest("li").hidden, false);
   menu.open = true;
@@ -41,7 +43,9 @@ test("print.js stays hidden when window.print is unavailable", async () => {
   const w = makeDom(TWIN_OFF);
   Object.defineProperty(w, "print", { value: undefined, configurable: true });
   await run("print/print.js", w);
-  assert.strictEqual(w.document.querySelector("details").hidden, true);
+  const menu = w.document.querySelector("details");
+  assert.strictEqual(menu.hasAttribute("data-mt-print-pending"), true);
+  assert.strictEqual(menu.getAttribute("aria-hidden"), "true");
   assert.strictEqual(w.document.querySelector("[data-mt-print-act]").closest("li").hidden, true);
 });
 
