@@ -6,6 +6,12 @@ The content rules have their own version header (`md-components v1`) in [RULES.m
 
 ## [Unreleased]
 
+## [1.22.0] - 2026-12-23
+
+Visual: docs `guides/configuration`, `guides/upgrade`, `reference/api`, `reference/roadmap`, and `reference/changelog` grow with 1.22 notes; install pins update to `1.22.0` across docs home and install guides; pages with `modootoday.print` enabled show the Print / Save as PDF menu action (including `orbit`); no unintended visual changes to starter demos.
+
+1.22.0 removes release-time marketplace drift, adds a strict-CSP Print / Save as PDF action to page menus, and cuts PR CI run times by sharding `github-pages`, `jekyll39`, and Lighthouse budget jobs. Sites using `modootoday.marketplace` now have `generator.version` updated automatically on publish for `1.22.0+` releases, and pages with `modootoday.print` enabled gain a localized Print / Save as PDF button (23 languages, zero shift on twin-less pages, full keyboard menu navigation). The docs site also enables `search.palette`, `schema.strict`, and `layout: speculation-rules` alongside live starter demonstrations.
+
 ### Added
 
 - Auto-sync marketplace catalog on publish for v1.22+
@@ -904,7 +910,8 @@ Internal development milestones, never released. They are all part of 1.0.0.
 - Example: `sass.silence_deprecations: [import]` for Dart Sass; `llms.txt` per language generated instead of hand-written.
 - Raw `<name>.md` copies in `_site` on GitHub Pages: caused by content files without front matter (rendered by `jekyll-optional-front-matter` and also copied). Front matter is now required and checked.
 
-[Unreleased]: https://github.com/modootoday/jekyll-theme-modootoday/compare/v1.21.0...HEAD
+[Unreleased]: https://github.com/modootoday/jekyll-theme-modootoday/compare/v1.22.0...HEAD
+[1.22.0]: https://github.com/modootoday/jekyll-theme-modootoday/releases/tag/v1.22.0
 [1.21.0]: https://github.com/modootoday/jekyll-theme-modootoday/releases/tag/v1.21.0
 [1.20.0]: https://github.com/modootoday/jekyll-theme-modootoday/releases/tag/v1.20.0
 [1.19.0]: https://github.com/modootoday/jekyll-theme-modootoday/releases/tag/v1.19.0

@@ -4,13 +4,25 @@ title: Changelog
 description: Every release of the theme, newest first, with a one-line lead for each change and a link to its full notes.
 feed: /changelog.xml
 releases_feed: https://github.com/modootoday/jekyll-theme-modootoday/releases.atom
-last_modified_at: 2026-12-23T06:12:38+00:00
+last_modified_at: 2026-12-23T20:14:52+00:00
 ---
 # Changelog
 
 Every release, newest first, with the opening words of each change. The full entries, with the reasons and the decisions they cite, are in [CHANGELOG.md](https://github.com/modootoday/jekyll-theme-modootoday/blob/main/CHANGELOG.md); each version links its release on GitHub. To move a site to a newer release, read [Migrate and upgrade](../guides/upgrade.md). Feed readers can follow [this list as Atom](../changelog.xml), one entry per release, or [GitHub's releases feed](https://github.com/modootoday/jekyll-theme-modootoday/releases.atom).
 
 <!-- spec:docs-index:begin -->
+## 1.22
+
+### [1.22.0](https://github.com/modootoday/jekyll-theme-modootoday/releases/tag/v1.22.0) – 2026-12-23
+
+1.22.0 removes release-time marketplace drift, adds a strict-CSP Print / Save as PDF action to page menus, and cuts PR CI run times by sharding `github-pages`, `jekyll39`, and Lighthouse budget jobs.
+
+- **Added (2)**
+  - Auto-sync marketplace catalog on publish for v1.22+
+  - Add Print / Save as PDF action to page actions
+- **Changed (1)**
+  - Document v1.22.0 print action, ci shards, and demos
+
 ## 1.21
 
 ### [1.21.0](https://github.com/modootoday/jekyll-theme-modootoday/releases/tag/v1.21.0) – 2026-12-23
