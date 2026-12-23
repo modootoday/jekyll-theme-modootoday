@@ -2,7 +2,7 @@
 nav_order: 50
 title: Roadmap
 description: What the theme supports today, which stacks it runs on, and the themes of the work planned next.
-last_modified_at: 2026-12-23T02:37:03+00:00
+last_modified_at: 2026-12-23T07:59:14+00:00
 ---
 # Roadmap
 
@@ -19,7 +19,7 @@ last_modified_at: 2026-12-23T02:37:03+00:00
 - A strict Content Security Policy ([CSP](../recipes/csp.md)).
 - Documentation in English, Korean and Japanese.
 - Five presets that restyle the whole site from one key, and three color inputs (accent, neutral, contrast); see [Presets](../guides/customize.md#presets) and [Brand tokens](../recipes/brand-tokens.md#three-color-inputs).
-- Thirteen starter sites, each a template repository with a live demo ([Starter sites](../guides/install.md#starter-sites)).
+- Fourteen starter sites, each a template repository with a live demo ([Starter sites](../guides/install.md#starter-sites)).
 - An installable site that can be read offline ([Installable site](../recipes/pwa.md)), feeds for blogs and releases, release pages and download tables.
 - Heading anchor links, page footer links (edit this page, report an issue, a feedback question), a print stylesheet and crossfading page transitions.
 - Search controls: per-page `robots:` directives, a `robots` layout with AI crawler policies, `modootoday-stubs --last-modified` stamps from git, `modootoday-check --rich-results`, an `indexnow` layout and answer-first `summary:` / `sources:` blocks.

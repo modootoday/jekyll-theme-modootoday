@@ -6,7 +6,7 @@ source_rev: sha256:92f7c9749445
 nav_order: 50
 title: 로드맵
 description: 테마가 지금 지원하는 것, 동작하는 환경과 버전, 다음에 계획한 작업의 주제를 정리합니다. 작업 진행은 저장소의 이슈에서 따라갈 수 있습니다.
-last_modified_at: 2026-12-23T02:37:03+00:00
+last_modified_at: 2026-12-23T07:59:14+00:00
 ---
 # 로드맵
 
@@ -23,7 +23,7 @@ last_modified_at: 2026-12-23T02:37:03+00:00
 - 엄격한 콘텐츠 보안 정책([CSP](../recipes/csp.ko.md)).
 - 영어, 한국어, 일본어 문서.
 - 키 하나로 사이트 전체의 모습을 바꾸는 프리셋 다섯 가지와 색 입력 세 가지(강조색, 중립색, 대비). [프리셋](../guides/customize.ko.md#프리셋)과 [브랜드 토큰](../recipes/brand-tokens.ko.md#색-입력-세-가지)을 참고하세요.
-- 라이브 데모가 있는 템플릿 저장소인 스타터 열세 개([스타터 사이트](../guides/install.ko.md#스타터-사이트)).
+- 라이브 데모가 있는 템플릿 저장소인 스타터 열네 개([스타터 사이트](../guides/install.ko.md#스타터-사이트)).
 - 설치해서 오프라인으로도 읽을 수 있는 사이트([설치할 수 있는 사이트](../recipes/pwa.ko.md)), 블로그·릴리스 피드, 릴리스 페이지와 다운로드 표.
 - 제목 앵커 링크, 페이지 아래 링크(이 페이지 편집, 문제 신고, 피드백 질문), 인쇄용 스타일시트, 페이지 사이의 크로스페이드 전환.
 - 검색 제어: 페이지별 `robots:` 지시문, AI 크롤러 정책을 고를 수 있는 `robots` 레이아웃, git 기록에서 찍는 `modootoday-stubs --last-modified`, `modootoday-check --rich-results`, `indexnow` 레이아웃, 핵심 먼저 보여 주는 `summary:` / `sources:`.

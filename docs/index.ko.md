@@ -12,7 +12,7 @@ sections:
   - {c: tabs, name: quickstart}
   - journey
   - {c: cta, name: start}
-last_modified_at: 2026-12-23T06:12:38+00:00
+last_modified_at: 2026-12-23T07:59:14+00:00
 ---
 # 문서는 평범한 Markdown으로
 
@@ -25,7 +25,7 @@ jekyll-theme-modootoday는 표준 GitHub Flavored Markdown을 깔끔한 문서 �
 - **표준 Markdown만** — 알림, 표, 목록, 코드 블록. 페이지에 HTML, Liquid, kramdown 전용 문법이 없습니다.
 - **GitHub Pages에서 동작** — 기본 `github-pages` 빌드용 Liquid 전용 테마이고, 그 밖에는 Jekyll 4를 지원합니다.
 - **에이전트가 읽기 쉬움** — 모든 페이지에 원본 텍스트 그대로인 Markdown 버전과 `llms.txt`, `llms-full.txt`가 있습니다.
-- **프리셋과 스타터** — [프리셋](guides/customize.ko.md#프리셋) 다섯 가지가 키 하나로 사이트의 모습을 바꾸고, [스타터](guides/install.ko.md#스타터-사이트) 열세 개가 라이브 데모가 딸린 템플릿 저장소로 동작합니다.
+- **프리셋과 스타터** — [프리셋](guides/customize.ko.md#프리셋) 다섯 가지가 키 하나로 사이트의 모습을 바꾸고, [스타터](guides/install.ko.md#스타터-사이트) 열네 개가 라이브 데모가 딸린 템플릿 저장소로 동작합니다.
 
 ## 빠른 시작
 
@@ -51,7 +51,7 @@ permalink: pretty
 
 ## 문서 따라가기
 
-1. GitHub Pages나 Jekyll 4에 테마를 [설치](guides/install.ko.md)하거나, 라이브 데모가 있는 [스타터](guides/install.ko.md#스타터-사이트) 열세 개 중 하나를 복사합니다.
+1. GitHub Pages나 Jekyll 4에 테마를 [설치](guides/install.ko.md)하거나, 라이브 데모가 있는 [스타터](guides/install.ko.md#스타터-사이트) 열네 개 중 하나를 복사합니다.
 2. 평범한 Markdown으로 [첫 페이지](guides/first-page.ko.md)를 씁니다.
 3. [컴포넌트](components/index.ko.md)와 [키친싱크](components/kitchen-sink.ko.md)에서 고릅니다.
 4. [설정](guides/configuration.ko.md)을 조정하고, [프리셋](guides/customize.ko.md#프리셋) 다섯 가지 중 하나를 고르고, 토큰과 `_sass`로 [모양을 바꿉니다](guides/customize.ko.md).

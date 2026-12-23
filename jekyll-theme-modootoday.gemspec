@@ -5,7 +5,7 @@ Gem::Specification.new do |spec|
   spec.version       = "1.21.0"
   spec.authors       = ["modootoday"]
   spec.summary       = "A Jekyll theme that keeps page bodies in plain GitHub Markdown and styles them with layouts, includes and CSS."
-  spec.description   = "GitHub alerts, status badges, sectioned pages, install tabs, about 40 page layouts (blog, news, directory, marketing, documents), five presets (studio, editorial, product, terminal, stage), thirteen starter sites with live demos, labels in 23 languages with RTL, and agent-readable Markdown twins for Jekyll and GitHub Pages, plus a checker (modootoday-check), a stub writer (modootoday-stubs), and a Static Agent Marketplace generator (modootoday-marketplace)."
+  spec.description   = "GitHub alerts, status badges, sectioned pages, install tabs, about 40 page layouts (blog, news, directory, marketing, documents), five presets (studio, editorial, product, terminal, stage), fourteen starter sites with live demos, labels in 23 languages with RTL, and agent-readable Markdown twins for Jekyll and GitHub Pages, plus a checker (modootoday-check), a stub writer (modootoday-stubs), and a Static Agent Marketplace generator (modootoday-marketplace)."
   spec.homepage      = "https://github.com/modootoday/jekyll-theme-modootoday"
   spec.license       = "MIT"
   spec.required_ruby_version = ">= 3.3" # oldest Ruby in CI (3.2 is end-of-life); sass-embedded needs 3.2; exe uses endless methods

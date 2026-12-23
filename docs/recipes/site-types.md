@@ -3,11 +3,11 @@ moved_from: [recipes/marketing/index.md, recipes/company/index.md, recipes/docs/
 nav_order: 30
 title: Site types
 description: Which layouts make a product, company, documentation, blog or news, personal or community site, and the system pages every site needs.
-last_modified_at: 2026-12-17T03:22:26+00:00
+last_modified_at: 2026-12-23T07:59:14+00:00
 ---
 # Site types
 
-Each section names the layouts one kind of site is built from and how they fit together. The layout group it links documents every front matter key and has a live demo of each layout. To start from a working site instead, copy one of the thirteen [starter sites](../guides/install.md#starter-sites): each puts one of these kinds together and has its own live demo.
+Each section names the layouts one kind of site is built from and how they fit together. The layout group it links documents every front matter key and has a live demo of each layout. To start from a working site instead, copy one of the fourteen [starter sites](../guides/install.md#starter-sites): each puts one of these kinds together and has its own live demo.
 
 ## Product site
 

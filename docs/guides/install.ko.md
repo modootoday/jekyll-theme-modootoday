@@ -17,7 +17,7 @@ sections:
   - check
   - starters
   - next
-last_modified_at: 2026-12-23T06:12:38+00:00
+last_modified_at: 2026-12-23T07:59:14+00:00
 ---
 # 설치
 
@@ -123,7 +123,7 @@ GitHub Actions에서는 빌드 다음 단계에 같은 두 줄을 넣습니다. 
 
 ## 스타터 사이트
 
-테마에는 스타터 사이트 열세 개가 있습니다. 각각 라이브 데모가 딸린 GitHub 템플릿 저장소이고, 대부분 [프리셋](customize.ko.md#프리셋) 하나를 씁니다.
+테마에는 스타터 사이트 열네 개가 있습니다. 각각 라이브 데모가 딸린 GitHub 템플릿 저장소이고, 대부분 [프리셋](customize.ko.md#프리셋) 하나를 씁니다.
 
 | 스타터 | 보여 주는 것 | 프리셋 | 라이브 데모 |
 | --- | --- | --- | --- |
@@ -140,6 +140,7 @@ GitHub Actions에서는 빌드 다음 단계에 같은 두 줄을 넣습니다. 
 | [conference](https://github.com/modootoday/jekyll-theme-modootoday-conference-starter) | 일정, 세션 페이지, 장소 | `stage` | [데모](https://modootoday.github.io/jekyll-theme-modootoday-conference-starter/ "new-window") |
 | [podcast](https://github.com/modootoday/jekyll-theme-modootoday-podcast-starter) | 오디오와 방송 노트가 있는 에피소드, 구독 페이지 | `stage` | [데모](https://modootoday.github.io/jekyll-theme-modootoday-podcast-starter/ "new-window") |
 | [marketplace](https://github.com/modootoday/jekyll-theme-modootoday-marketplace-starter) | 필터가 있는 플러그인과 스킬, 퍼블리셔, 정책 | `product` | [데모](https://modootoday.github.io/jekyll-theme-modootoday-marketplace-starter/ "new-window") |
+| [print](https://github.com/modootoday/jekyll-theme-modootoday-print-starter) | 웹에서 읽고 A4 또는 Letter로 인쇄하는 교재와 논문 | 없음(기본 모습) | [데모](https://modootoday.github.io/jekyll-theme-modootoday-print-starter/ "new-window") |
 
 하나로 시작하려면 그 저장소에서 **Use this template**을 고르고, GitHub Pages의 소스를 GitHub Actions로 켭니다. 복사본은 `remote_theme`으로 테마를 불러오고, `Gemfile`, `README.md`, 스텁, 그리고 사이트를 빌드하고 `modootoday-check`를 실행한 뒤 배포하는 Pages 워크플로가 들어 있습니다. `_config.demo.yml`도 함께 들어 있는데, 그 스타터 자체 라이브 데모의 설정([쇼케이스](../reference/showcase.ko.md) 바나 필, `noindex`)입니다. 워크플로는 스타터 자신의 저장소에서만 이 설정을 빌드에 합치므로 복사본은 이 설정 없이 빌드되고, 파일을 지워도 됩니다. 테마 gem을 쓰는 Jekyll 4로 시작하려면 테마 저장소를 `--recurse-submodules`로 복제한 곳에서 `bundle exec rake starters:render`를 실행하고 `pkg/starters/jekyll4/<name>/`을 복사합니다.
 
