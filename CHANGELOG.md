@@ -6,6 +6,15 @@ The content rules have their own version header (`md-components v1`) in [RULES.m
 
 ## [Unreleased]
 
+### Added
+
+- Add opt-in two-pass PDF workflow steps for v1.23+
+- Add 2-pass PDF TOC builder, table captions, and print extensions
+
+### Changed
+
+- Document v1.23.0 two-pass PDF, table captions, and migration kit (adr:modootoday/20261223091503)
+
 ## [1.22.0] - 2026-12-23
 
 Visual: docs `guides/configuration`, `guides/upgrade`, `reference/api`, `reference/roadmap`, and `reference/changelog` grow with 1.22 notes; install pins update to `1.22.0` across docs home and install guides; pages with `modootoday.print` enabled show the Print / Save as PDF menu action (including `orbit`); no unintended visual changes to starter demos.
