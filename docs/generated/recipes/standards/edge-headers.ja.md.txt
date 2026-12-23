@@ -1,0 +1,7 @@
+---
+layout: twin
+twin_of: edge-headers.ja.md
+lang: ja
+path: recipes/standards/edge-headers.ja.md.txt
+permalink: /ja/recipes/standards/edge-headers/index.md
+---

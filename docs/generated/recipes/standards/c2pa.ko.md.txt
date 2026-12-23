@@ -1,0 +1,7 @@
+---
+layout: twin
+twin_of: c2pa.ko.md
+lang: ko
+path: recipes/standards/c2pa.ko.md.txt
+permalink: /ko/recipes/standards/c2pa/index.md
+---

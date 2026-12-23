@@ -1,0 +1,7 @@
+---
+layout: twin
+twin_of: c2pa.ja.md
+lang: ja
+path: recipes/standards/c2pa.ja.md.txt
+permalink: /ja/recipes/standards/c2pa/index.md
+---

@@ -1,0 +1,7 @@
+---
+layout: twin
+twin_of: edge-headers.ko.md
+lang: ko
+path: recipes/standards/edge-headers.ko.md.txt
+permalink: /ko/recipes/standards/edge-headers/index.md
+---

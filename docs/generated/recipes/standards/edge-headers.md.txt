@@ -1,0 +1,6 @@
+---
+layout: twin
+twin_of: edge-headers.md
+path: recipes/standards/edge-headers.md.txt
+permalink: /recipes/standards/edge-headers/index.md
+---

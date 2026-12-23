@@ -6,7 +6,7 @@ source_rev: sha256:c54d63f6760b
 nav_order: 0
 title: 레시피
 description: 가이드를 바탕으로 작업 하나씩을 다루는 짧은 안내입니다. 그림과 브랜드 토큰부터 검색, 엄격한 CSP, 데이터로 만드는 페이지까지 다룹니다.
-last_modified_at: 2026-12-23T21:09:19+00:00
+last_modified_at: 2026-12-23T23:08:51+00:00
 ---
 # 레시피
 
@@ -22,4 +22,6 @@ last_modified_at: 2026-12-23T21:09:19+00:00
 - [설치할 수 있는 사이트](pwa.ko.md) — 이미 있는 사이트 설정으로 만든 웹 앱 매니페스트와 선택해서 켜는 서비스 워커로 브라우저가 사이트를 앱처럼 설치하고 오프라인에서도 읽을 수 있게 하는 방법을 설명합니다.
 - [사이트 유형](site-types.ko.md) — 제품, 회사, 문서, 블로그·뉴스, 개인, 커뮤니티 사이트를 어떤 레이아웃으로 만드는지, 그리고 모든 사이트에 필요한 시스템 페이지를 정리합니다.
 - [인쇄 및 PDF 마이그레이션](print-migration.ko.md) — 여러 페이지 기술 가이드를 쪽 나눔 인쇄 모드, 표 캡션, 머리글, 2패스 PDF 빌드로 옮기는 자체 완결형 체크리스트입니다.
+- [표준과 출처 증명](standards/index.ko.md) — 정적 GitHub Pages 출력을 확장하는 AIPREF Content-Usage 에지 헤더 레시피와 외부 GitHub Actions 기반 C2PA 콘텐츠 자격 증명 안내입니다.
+- [미디어와 OpenAPI 워크플로](media/index.ko.md) — 순수 Liquid 빌드에 의존성을 더하지 않고 반응형 AVIF/WebP 이미지, 결정론적 OG 카드, 다중 저장소 정적 문서를 생성하는 레시피입니다.
 <!-- spec:docs-index:end -->

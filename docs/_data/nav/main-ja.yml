@@ -90,6 +90,16 @@
     - {title: インストールできるサイト, url: /ja/recipes/pwa/}
     - {title: サイトの種類, url: /ja/recipes/site-types/}
     - {title: 印刷と PDF の移行, url: /ja/recipes/print-migration/}
+    - title: 標準と来歴証明
+      url: /ja/recipes/standards/
+      items:
+        - {title: エッジヘッダーと AIPREF, url: /ja/recipes/standards/edge-headers/}
+        - {title: C2PA コンテンツ資格情報, url: /ja/recipes/standards/c2pa/}
+    - title: メディアと OpenAPI ワークフロー
+      url: /ja/recipes/media/
+      items:
+        - {title: レスポンシブ画像と OG カード, url: /ja/recipes/media/media-og/}
+        - {title: 複数リポジトリの静的文書公開, url: /ja/recipes/media/multi-repo/}
 - title: リファレンス
   url: /ja/reference/
   items:

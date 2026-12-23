@@ -1,0 +1,6 @@
+---
+layout: twin
+twin_of: media-og.md
+path: recipes/media/media-og.md.txt
+permalink: /recipes/media/media-og/index.md
+---
