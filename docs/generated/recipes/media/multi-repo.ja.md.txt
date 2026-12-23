@@ -1,0 +1,7 @@
+---
+layout: twin
+twin_of: multi-repo.ja.md
+lang: ja
+path: recipes/media/multi-repo.ja.md.txt
+permalink: /ja/recipes/media/multi-repo/index.md
+---

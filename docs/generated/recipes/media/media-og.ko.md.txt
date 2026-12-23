@@ -1,0 +1,7 @@
+---
+layout: twin
+twin_of: media-og.ko.md
+lang: ko
+path: recipes/media/media-og.ko.md.txt
+permalink: /ko/recipes/media/media-og/index.md
+---

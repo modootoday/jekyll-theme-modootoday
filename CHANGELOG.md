@@ -6,6 +6,18 @@ The content rules have their own version header (`md-components v1`) in [RULES.m
 
 ## [Unreleased]
 
+### Added
+
+- Add search v2 modules, OpenAPI stubs, media scripts, backlinks, and changelog-feed
+
+### Changed
+
+- Document v1.24.0 standards, search v2, openapi, media, and backlinks (adr:modootoday/20261223091504, adr:modootoday/20261223091505)
+
+### Fixed
+
+- Require sharp for AVIF resize, guard synonym prototype keys, reject backslash --out
+
 ## [1.23.0] - 2026-12-23
 
 Visual: install pins update to `1.23.0` across docs home and install guides; docs `reference/changelog` gains the 1.23.0 release entry; no unintended visual changes to starter demos.

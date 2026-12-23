@@ -90,6 +90,16 @@
     - {title: 설치할 수 있는 사이트, url: /ko/recipes/pwa/}
     - {title: 사이트 유형, url: /ko/recipes/site-types/}
     - {title: 인쇄 및 PDF 마이그레이션, url: /ko/recipes/print-migration/}
+    - title: 표준과 출처 증명
+      url: /ko/recipes/standards/
+      items:
+        - {title: 에지 헤더와 AIPREF, url: /ko/recipes/standards/edge-headers/}
+        - {title: C2PA 콘텐츠 자격 증명, url: /ko/recipes/standards/c2pa/}
+    - title: 미디어와 OpenAPI 워크플로
+      url: /ko/recipes/media/
+      items:
+        - {title: 반응형 이미지와 OG 카드, url: /ko/recipes/media/media-og/}
+        - {title: 다중 저장소 정적 문서 배포, url: /ko/recipes/media/multi-repo/}
 - title: 레퍼런스
   url: /ko/reference/
   items:

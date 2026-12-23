@@ -1,0 +1,6 @@
+---
+layout: twin
+twin_of: c2pa.md
+path: recipes/standards/c2pa.md.txt
+permalink: /recipes/standards/c2pa/index.md
+---
