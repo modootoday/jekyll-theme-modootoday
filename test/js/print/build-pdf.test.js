@@ -4,8 +4,19 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
+import { createRequire } from "node:module";
 import { extractOutline } from "../../../script/pdf/outline.mjs";
 import { buildPdf, diffOutlines } from "../../../script/pdf/build-pdf.mjs";
+
+const require = createRequire(import.meta.url);
+function hasChromium() {
+  try {
+    const { chromium } = require("playwright");
+    return fs.existsSync(chromium.executablePath());
+  } catch {
+    return false;
+  }
+}
 
 function makeOutlinePdf() {
   const utf16 = (s) => "FEFF" + [...s].map((c) => c.charCodeAt(0).toString(16).padStart(4, "0")).join("").toUpperCase();
@@ -38,7 +49,7 @@ test("diffOutlines reports page, level, title, and length mismatches", () => {
   assert.deepStrictEqual(diffOutlines(a, a), []);
 });
 
-test("buildPdf runs 2-pass TOC injection under strict CSP and fails on pass-1/pass-2 mismatch", async () => {
+test("buildPdf runs 2-pass TOC injection under strict CSP and fails on pass-1/pass-2 mismatch", { skip: !hasChromium() && "Playwright Chromium not installed" }, async () => {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), "mt-pdf-test-"));
   fs.writeFileSync(path.join(dir, "style.css"), "@page{size:A4;margin:15mm}section{break-before:page}");
   const html = `<!doctype html><html><head><link rel="stylesheet" href="style.css"></head><body>
