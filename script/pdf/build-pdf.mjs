@@ -67,8 +67,9 @@ export async function buildPdf(opts) {
     base: opts.base || "",
     ...(opts.strictCsp ? { csp: CSP } : {}),
   });
-  const browser = await chromium.launch();
+  let browser;
   try {
+    browser = await chromium.launch();
     const ctx = await browser.newContext({ viewport: { width: 1024, height: 900 } });
     if (opts.strictCsp || opts.check) {
       await ctx.addInitScript(() => {
@@ -124,7 +125,7 @@ export async function buildPdf(opts) {
     fs.writeFileSync(opts.out, pass2Buf);
     return { entries: pass2, cspViolations, bytes: pass2Buf.length };
   } finally {
-    await browser.close();
+    if (browser) await browser.close();
     close();
   }
 }
