@@ -121,6 +121,19 @@ class SamV02Test < Minitest::Test
       assert ctx.errs.any? { |e| e.include?("broken.c2pa.json") && e.include?("invalid JSON") }
       assert ctx.errs.any? { |e| e.include?("link.c2pa.json") && e.include?("symlink") }
       refute ctx.errs.any? { |e| e.include?("good.c2pa.json") }
+
+      # Parent directory symlink and null-byte path rejected before listing directory.
+      out_dir = File.join(dir, "outside_dir")
+      FileUtils.mkdir_p(File.join(out_dir, "c2pa"))
+      File.write(File.join(out_dir, "c2pa/leak.c2pa.json"), "{}")
+      File.symlink(out_dir, File.join(site, "sym"))
+      ctx_parent = build_ctx(src, site, { "source" => "skills", "c2pa" => { "manifest_dir" => "sym/c2pa" } })
+      Modootoday::Check::MarketplaceBuild.call(ctx_parent)
+      assert ctx_parent.errs.any? { |e| e.include?("sym/c2pa") && e.include?("symlink") }
+
+      ctx_nul = build_ctx(src, site, { "source" => "skills", "c2pa" => { "manifest_dir" => "assets\0c2pa" } })
+      Modootoday::Check::MarketplaceBuild.call(ctx_nul)
+      assert ctx_nul.errs.any? { |e| e.include?("manifest_dir must be a safe site-relative path") }
     end
   end
 
