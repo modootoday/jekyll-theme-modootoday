@@ -4,13 +4,27 @@ title: Changelog
 description: Every release of the theme, newest first, with a one-line lead for each change and a link to its full notes.
 feed: /changelog.xml
 releases_feed: https://github.com/modootoday/jekyll-theme-modootoday/releases.atom
-last_modified_at: 2026-12-23T20:14:52+00:00
+last_modified_at: 2026-12-23T21:58:39+00:00
 ---
 # Changelog
 
 Every release, newest first, with the opening words of each change. The full entries, with the reasons and the decisions they cite, are in [CHANGELOG.md](https://github.com/modootoday/jekyll-theme-modootoday/blob/main/CHANGELOG.md); each version links its release on GitHub. To move a site to a newer release, read [Migrate and upgrade](../guides/upgrade.md). Feed readers can follow [this list as Atom](../changelog.xml), one entry per release, or [GitHub's releases feed](https://github.com/modootoday/jekyll-theme-modootoday/releases.atom).
 
 <!-- spec:docs-index:begin -->
+## 1.23
+
+### [1.23.0](https://github.com/modootoday/jekyll-theme-modootoday/releases/tag/v1.23.0) – 2026-12-23
+
+1.23.0 adds an opt-in two-pass Chromium PDF generator with bookmarked table-of-contents page numbers, localized semantic table captions, running print headers, and workbook cover metadata while keeping existing…
+
+- **Added (2)**
+  - Add opt-in two-pass PDF workflow steps for v1.23+
+  - Add 2-pass PDF TOC builder, table captions, and print extensions
+- **Changed (1)**
+  - Document v1.23.0 two-pass PDF, table captions, and migration kit
+- **Fixed (1)**
+  - Pass `--base` to two-pass PDF build on both stacks
+
 ## 1.22
 
 ### [1.22.0](https://github.com/modootoday/jekyll-theme-modootoday/releases/tag/v1.22.0) – 2026-12-23

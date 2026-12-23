@@ -6,6 +6,12 @@ The content rules have their own version header (`md-components v1`) in [RULES.m
 
 ## [Unreleased]
 
+## [1.23.0] - 2026-12-23
+
+Visual: install pins update to `1.23.0` across docs home and install guides; docs `reference/changelog` gains the 1.23.0 release entry; no unintended visual changes to starter demos.
+
+1.23.0 adds an opt-in two-pass Chromium PDF generator with bookmarked table-of-contents page numbers, localized semantic table captions, running print headers, and workbook cover metadata while keeping existing `print: true` output unchanged. Sites can opt into `modootoday.print.pdf: true` for automated GitHub Actions PDF builds with conditional CJK fonts and `--base` resolution on both GitHub Pages and Jekyll 4 stacks, and pages can attach `tables:` captions numbered consistently across screen and print in all 23 languages. A self-contained migration recipe and synthetic fixture document how to adopt the new print layout without custom stylesheets.
+
 ### Added
 
 - Add opt-in two-pass PDF workflow steps for v1.23+
@@ -923,7 +929,8 @@ Internal development milestones, never released. They are all part of 1.0.0.
 - Example: `sass.silence_deprecations: [import]` for Dart Sass; `llms.txt` per language generated instead of hand-written.
 - Raw `<name>.md` copies in `_site` on GitHub Pages: caused by content files without front matter (rendered by `jekyll-optional-front-matter` and also copied). Front matter is now required and checked.
 
-[Unreleased]: https://github.com/modootoday/jekyll-theme-modootoday/compare/v1.22.0...HEAD
+[Unreleased]: https://github.com/modootoday/jekyll-theme-modootoday/compare/v1.23.0...HEAD
+[1.23.0]: https://github.com/modootoday/jekyll-theme-modootoday/releases/tag/v1.23.0
 [1.22.0]: https://github.com/modootoday/jekyll-theme-modootoday/releases/tag/v1.22.0
 [1.21.0]: https://github.com/modootoday/jekyll-theme-modootoday/releases/tag/v1.21.0
 [1.20.0]: https://github.com/modootoday/jekyll-theme-modootoday/releases/tag/v1.20.0
