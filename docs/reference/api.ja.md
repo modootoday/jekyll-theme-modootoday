@@ -6,7 +6,7 @@ source_rev: sha256:54875134d348
 nav_order: 10
 title: 公開 API
 description: このテーマがサイト向けに文書化している名前、クラス、include、ファイルをまとめます。メジャーバージョンの中では変わらず、変わるときの決まりも説明します。
-last_modified_at: 2026-12-22T23:34:15+00:00
+last_modified_at: 2026-12-23T02:37:03+00:00
 ---
 # 公開 API
 
@@ -138,7 +138,7 @@ last_modified_at: 2026-12-22T23:34:15+00:00
 - ドキュメントの目次: `nav.mt-toc` はページの `h2` と `h3` を並べ (64rem 以上の横の列には `h2` だけが表示されます)、`details.mt-toc-mobile` は 64rem より狭いときに同じリストを表示します。ページを読んでいる間、`structure/toc-spy.js` が読んでいるセクションのリンクに `aria-current=location` を付けます。印は 1 つのリストに 1 つだけです。横の列では `h3` のセクションがその `h2` に印を付けます。JavaScript がないとどちらのリストにも印はありません。
 - ページの操作: ボタンは `ul` の中にあり、JS が動くまで隠れています。`a[type="text/markdown"]` は「Markdown で表示」のリンクです。
 - ヒーロー: リードは `h1` の直後の最初の `p` です。リンクだけの `p` では最初のリンクが主ボタンになります。`.mt-hero-checks` は front matter の `hero: {checks: true}` で有効になり、最初の `ul` が `--mt-ok` の色の ✓ の行になります。
-- セクション: `[data-section]` は名前、`[data-c]` と `.mt-c-<c>` はコンポーネントです。`.mt-cta` はセクションに付き、セクション内に `[data-mt-result]` 要素があればその要素に付きます。このとき `c: widget` の要素はその要素の内容だけを包みます。`sections:` の項目に `nosnippet: true` を書くと `<section>` に `data-nosnippet` が付きます。
+- セクション: `[data-section]` は名前、`[data-c]` と `.mt-c-<c>` はコンポーネントです。`.mt-cta` はセクションに付き、セクション内に `[data-mt-result]` 要素があればその要素に付きます。このとき `c: widget` の要素はその要素の内容だけを包みます。`sections:` の項目に `nosnippet: true` を書くと `<section>` に `data-nosnippet` が付きます。`sections:` の項目の `print:` は `.mt-print-none`（`false`）、`.mt-print-only`（`only`）、`.mt-print-run`（`{break: none}`）、`.mt-print-wide`（`{page: landscape}`）を付けます。
 - セクションの装飾: front matter の `decor: <include>` で有効にします。装飾は最後の子要素で、`_includes/sections/<include>.html` を含み、上の終端側の角に置かれ、ポインターイベントを受けません。
 - スクロール表示: front matter の `reveal: true` で有効にします。CSS のみで、`@supports (animation-timeline: view())` と `prefers-reduced-motion: no-preference` の場合だけゆっくり表示され、それ以外ではそのまま表示されます。
 - 全幅の帯: front matter の `bleed: true` または `bleed: wide` で有効にします。サイドバーや目次があるレイアウトでは、帯は本文の列の中に収まります。`bleed` シートを使います。

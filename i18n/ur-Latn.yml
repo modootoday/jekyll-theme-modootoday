@@ -185,7 +185,7 @@ showcase:
   docs_short: "Dastavezat"
   use: "Yeh starter istemal karein"
   dismiss: "Is visit ke liye chhupayein"
-  starters: {docs: "Docs starter", blog: "Blog starter", landing: "Landing starter", saas: "SaaS starter", help-center: "Help center starter", portfolio: "Portfolio starter", company: "Company starter", oss: "Open source starter", course: "Course starter", newsroom: "Newsroom starter", conference: "Conference starter", podcast: "Podcast starter", marketplace: "Marketplace starter"}
+  starters: {docs: "Docs starter", blog: "Blog starter", landing: "Landing starter", saas: "SaaS starter", help-center: "Help center starter", portfolio: "Portfolio starter", company: "Company starter", oss: "Open source starter", course: "Course starter", newsroom: "Newsroom starter", conference: "Conference starter", podcast: "Podcast starter", marketplace: "Marketplace starter", print: "Print starter"}
 pwa:
   offline_title: "Aap offline hain"
   offline_text: "Yeh safha is device par mehfooz nahin hai. Apna connection check karein aur dobara koshish karein."
@@ -216,3 +216,6 @@ versions:
   older: "Aap [version] ki documentation dekh rahe hain. Maujooda release ke liye [latest] dekhein."
   preview: "Aap [version] ki preview documentation dekh rahe hain. Maujooda release ke liye [latest] dekhein."
   latest: "taza tareen version"
+print:
+  figure: "Shakl"
+  keywords: "Kaleedi alfaaz"

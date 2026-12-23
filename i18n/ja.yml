@@ -185,7 +185,7 @@ showcase:
   docs_short: "ドキュメント"
   use: "このスターターで始める"
   dismiss: "このアクセス中は非表示"
-  starters: {docs: "ドキュメントのスターター", blog: "ブログのスターター", landing: "ランディングページのスターター", saas: "SaaS のスターター", help-center: "ヘルプセンターのスターター", portfolio: "ポートフォリオのスターター", company: "企業サイトのスターター", oss: "オープンソースのスターター", course: "講座のスターター", newsroom: "ニュースサイトのスターター", conference: "カンファレンスのスターター", podcast: "ポッドキャストのスターター", marketplace: "マーケットプレイスのスターター"}
+  starters: {docs: "ドキュメントのスターター", blog: "ブログのスターター", landing: "ランディングページのスターター", saas: "SaaS のスターター", help-center: "ヘルプセンターのスターター", portfolio: "ポートフォリオのスターター", company: "企業サイトのスターター", oss: "オープンソースのスターター", course: "講座のスターター", newsroom: "ニュースサイトのスターター", conference: "カンファレンスのスターター", podcast: "ポッドキャストのスターター", marketplace: "マーケットプレイスのスターター", print: "印刷スターター"}
 pwa:
   offline_title: "オフラインです"
   offline_text: "このページはこの端末に保存されていません。接続を確認して、もう一度お試しください。"
@@ -216,3 +216,6 @@ versions:
   older: "現在は [version] のドキュメントを表示しています。最新の内容は[latest]をご覧ください。"
   preview: "現在は [version] のプレビュー版ドキュメントを表示しています。最新の内容は[latest]をご覧ください。"
   latest: "最新バージョン"
+print:
+  figure: "図"
+  keywords: "キーワード"

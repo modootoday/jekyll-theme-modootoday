@@ -185,7 +185,7 @@ showcase:
   docs_short: "Doku"
   use: "Diesen Starter verwenden"
   dismiss: "Für diesen Besuch ausblenden"
-  starters: {docs: "Doku-Starter", blog: "Blog-Starter", landing: "Landingpage-Starter", saas: "SaaS-Starter", help-center: "Hilfecenter-Starter", portfolio: "Portfolio-Starter", company: "Firmen-Starter", oss: "Open-Source-Starter", course: "Kurs-Starter", newsroom: "Newsroom-Starter", conference: "Konferenz-Starter", podcast: "Podcast-Starter", marketplace: "Marktplatz-Starter"}
+  starters: {docs: "Doku-Starter", blog: "Blog-Starter", landing: "Landingpage-Starter", saas: "SaaS-Starter", help-center: "Hilfecenter-Starter", portfolio: "Portfolio-Starter", company: "Firmen-Starter", oss: "Open-Source-Starter", course: "Kurs-Starter", newsroom: "Newsroom-Starter", conference: "Konferenz-Starter", podcast: "Podcast-Starter", marketplace: "Marktplatz-Starter", print: "Druck-Starter"}
 pwa:
   offline_title: "Sie sind offline"
   offline_text: "Diese Seite ist auf diesem Gerät nicht gespeichert. Prüfen Sie Ihre Verbindung und versuchen Sie es erneut."
@@ -216,3 +216,6 @@ versions:
   older: "Sie sehen die Dokumentation für [version]. Die aktuelle Fassung finden Sie in der [latest]."
   preview: "Sie sehen die Vorschau-Dokumentation für [version]. Die aktuelle Fassung finden Sie in der [latest]."
   latest: "neuesten Version"
+print:
+  figure: "Abbildung"
+  keywords: "Schlüsselwörter"

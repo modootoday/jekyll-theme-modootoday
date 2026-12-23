@@ -6,7 +6,7 @@ source_rev: sha256:75213bd50464
 nav_order: 30
 title: 移行とアップグレード
 description: 別の Jekyll テーマからサイトを移す方法、既存のプロジェクトにテーマを導入する方法、バージョン間でアップグレードするときに変える点を順に説明します。
-last_modified_at: 2026-12-22T23:34:15+00:00
+last_modified_at: 2026-12-23T02:37:03+00:00
 ---
 # 移行とアップグレード
 
@@ -72,6 +72,7 @@ Markdown 版はスタブファイル、プラグイン、ソースモードの�
 | 1.17 | 1.18 | `~> 1.18` に固定する（`remote_theme` では `@v1.18.0`）。ページの修正は不要です。 |
 | 1.18 | 1.19 | `~> 1.19` に固定する（`remote_theme` では `@v1.19.0`）。ページの修正は不要です。 |
 | 1.19 | 1.20 | `~> 1.20` に固定する（`remote_theme` では `@v1.20.0`）。ページの修正は不要です。 |
+| 1.20 | 1.21 | `~> 1.21` に固定する（`remote_theme` では `@v1.21.0`）。ページの修正は不要です。 |
 
 どのアップグレードでもページの修正は不要です。各バージョンで加わったもの:
 
@@ -98,6 +99,7 @@ Markdown 版はスタブファイル、プラグイン、ソースモードの�
 - 1.18: 既存サイトを壊さないビルド・CI の高速化です。Track A スターターワークフロー向けの決定論的・依存なしの `modootoday-cli` GitHub Release アーカイブ（`SHA256SUMS` とオフライン Sigstore バンドル、`permissions: contents: read`、`--links` 用の `nokogiri` は任意）、Track B Actions ワークフロー向けの厳密キー `.jekyll-cache` キャッシュ（`--incremental` は不使用）、並列 `docs site QA` シャーディング（`QA_SHARD`）と 320px 表リフローの丸め修正、`1.x` 互換のスタイルシート読み込み整理、ヒーロー `fetchpriority="high"` と JS なし `reading_progress` の回帰チェックが加わります。[パフォーマンス](performance.ja.md#ビルドと-ci-のパフォーマンス)を参照してください。
 - 1.19: 任意の `layout: security-txt`（RFC 9116、`/.well-known/security.txt`）と `layout: speculation-rules`（WICG JSON、CSP 対応）および `modootoday-check` 検証（TDMRep はコア外）、段階的な `view-transition-class: mt-chrome`、WCAG 2.2 SC 2.5.8 ターゲットサイズ監査、テーマスクリプトの Trusted Types DOM シンク整理（生 HTML シンク除去）、検索シャードと見出しアンカーを再利用する任意の `modootoday.search.palette: true` ネイティブ `<dialog>` コマンドパレット、エッジ `Accept: text/markdown` と RFC 8288 `Link` / `Speculation-Rules` レシピ（[AI エージェント](agents.ja.md#エッジのコンテンツネゴシエーション)、[CSP](../recipes/csp.ja.md#speculation-rules-と-trusted-types)）が加わります。
 - 1.20: Liquid プレフィックス解決、ヘッダー・サイドバー切り替え、バージョン別ナビゲーション（`nav:`）、旧版・プレビュー `data-nosnippet` 案内、既定 `noindex_older` の robots・サイトマップ除外、`search.json` スコープ制御を備えた任意のバージョン別ドキュメント（`modootoday.versions`）と、条件付き `push-worker.js`、クリック時のみの権限要求、POST 失敗時のロールバック、RFC 8292 P-256 公開鍵検証、同一オリジン・スコープ通知 URL チェックを含む任意の BYO Web プッシュ（`modootoday.pwa.push`、`c: push`）が加わります。
+- 1.21: 教材・論文向けの任意印刷拡張（`modootoday.print: {size: A4|Letter, footer: "..."}`、`author`/`authors` と任意の `affiliations`/`keywords` を使うページ `print: workbook|paper`、セクション `print: false|only|{break: none, page: landscape}`、スタイル指定ページの `---` 改ページと `details`/FAQ 展開印刷、`.mt-math` を除いた画面・印刷の自動採番）、`modootoday-check` の印刷検証、ヘッドレス Chromium による実 PDF QA 検証、未公開の `print` スターター（`example/print/`）が加わります。既存の `print: true` の出力は変わりません。
 
 `##` 見出しより少ない `sections:` 項目を許していた 1.0 以前の草案を使っていたなら、残りの見出しごとに `notes` のような名前だけを足してください。今は数が一致する必要があり、`modootoday-check` がページと両方の数を報告します。
 

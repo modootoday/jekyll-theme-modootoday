@@ -12,7 +12,7 @@ sections:
   - head
   - i18n
   - registry
-last_modified_at: 2026-12-22T23:34:15+00:00
+last_modified_at: 2026-12-23T02:37:03+00:00
 ---
 # 設定
 
@@ -28,7 +28,7 @@ modootoday:
   nav: main
 ```
 
-説明が太字のリリース番号で始まる行は、その番号のリリースで追加されたキー、または既存のキーの新しい形(`edit_url: auto` など)です。古い gem に固定したサイトにはまだありません。**1.8** の印が付いたキーは `llms`、**1.7** の印が付いたキーは `heading_anchors`、`og_image`、`pwa`、`edit_url`、`feedback`、`build_link`、`banner`、`print`、**1.11** の印が付いたキーは `color`、`view_transitions`、`embed_consent`、`preset`、**1.13** の印が付いたキーは `feed`、`tabs_sync`、`zoom`、`reading_progress`、`content_visibility`、**1.14** の印が付いたキーは `robots`、`translation_lag`、`webmcp`、`marketplace`、**1.16** の印が付いたキーは `comments`、**1.20** の印が付いたキーは `versions` です。リリースごとの追加内容は[移行とアップグレード](upgrade.ja.md#アップグレード)にあります。
+説明が太字のリリース番号で始まる行は、その番号のリリースで追加されたキー、または既存のキーの新しい形(`edit_url: auto` など)です。古い gem に固定したサイトにはまだありません。**1.8** の印が付いたキーは `llms`、**1.7** の印が付いたキーは `heading_anchors`、`og_image`、`pwa`、`edit_url`、`feedback`、`build_link`、`banner`、`print`、**1.11** の印が付いたキーは `color`、`view_transitions`、`embed_consent`、`preset`、**1.13** の印が付いたキーは `feed`、`tabs_sync`、`zoom`、`reading_progress`、`content_visibility`、**1.14** の印が付いたキーは `robots`、`translation_lag`、`webmcp`、`marketplace`、**1.16** の印が付いたキーは `comments`、**1.20** の印が付いたキーは `versions`、**1.21** の拡張は `print` マップ形式です。リリースごとの追加内容は[移行とアップグレード](upgrade.ja.md#アップグレード)にあります。
 
 | キー | 既定値 | 役割 |
 |---|---|---|
@@ -93,7 +93,7 @@ modootoday:
 | `news` | なし | トップページの `sections:` などのニュース設定。[ブログとニュース](../layouts/blog-news/index.ja.md#設定)を参照。 |
 | `css` | `split` | `split` はページが使う CSS だけを、`bundle` はすべてを含むシート 1 つを読み込む。 |
 | `banner` | なし | **1.7** `{text: "…", url: /path/, link: "詳しく"}` で、すべてのページにお知らせバーを表示する。`text` がないとき、`release: latest` はビルド時に `site.github` からリポジトリーの最新リリースを知らせ(バージョンを入れた「X.Y.Z を公開しました。」と「新機能」リンク。タグの先頭の `v` は除く)、GitHub Pages の外では `latest_release` がある `github:` マップから読む(例は head と SEO にある)。`release: {version, url}` は指定した値で同じバーを作る。マップを別の設定ファイルに置いたときは、チェッカーにも一緒に渡す(`modootoday-check --config=_config.yml,<ファイル>`)。 |
-| `print` | `false` | **1.7** `true` で、印刷のときだけ読み込む印刷用スタイルシートを加える。ヘッダー、メニュー、バナー、更新のお知らせ、インストールのセクション、ページ下のリンクを除き、白地に黒で印刷し、タブのパネルをすべて印刷し、リンクの後にアドレスを付け、図・コード・表をページの境目で分けない。`details`、アコーディオン、FAQ の項目は、読者が先に開かなければ要約だけを印刷する。 |
+| `print` | `false` | **1.7** `true` で、印刷のときだけ読み込む印刷用スタイルシートを加える。ヘッダー、メニュー、バナー、更新のお知らせ、インストールのセクション、ページ下のリンクを除き、白地に黒で印刷し、タブのパネルをすべて印刷し、リンクの後にアドレスを付け、図・コード・表をページの境目で分けない。`details`、アコーディオン、FAQ の項目は、読者が先に開かなければ要約だけを印刷する。**1.21** マップ `{size: A4|Letter, footer: "..."}`（`size` 既定 `A4`、改行のない 1 行 `footer`）を指定するとページ分割拡張が有効になる。ページの `print: workbook`・`paper`（`paper` は `author:`/`authors:` と任意の `affiliations:`・`keywords:` に対応）、セクションの `print: false`（画面のみ）・`only`（印刷のみ。HTML と Markdown 版に残るため機密は不可）・`{break: none}`・`{page: landscape}`、`details`/FAQ の展開印刷、スタイル指定ページの `---` 改ページを扱い、既存の `print: true` の出力は変わらない。 |
 | `back_to_top` | `false` | `true` ですべてのページの末尾に「先頭へ戻る」リンクを追加する。 |
 | `reading_progress` | `false` | **1.13** `true` にすると、スクロールに合わせて伸びる細いバーをウィンドウ上端に加えます。CSS だけで描き、スクリーンリーダーには見えません。front matterの `reading_progress: false` で 1ページだけ止められます。[読み進み表示](accessibility.ja.md#読み進み表示)を参照。 |
 | `content_visibility` | `false` | **1.13** `true` にすると、長いページの画面外のセクションは読者が近くまでスクロールするまでブラウザーが描画を省きます。[長いページ](performance.ja.md#長いページ)を参照。 |

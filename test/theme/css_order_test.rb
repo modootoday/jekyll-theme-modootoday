@@ -41,7 +41,7 @@ class CssOrderTest < Minitest::Test
 
   def theme_css(site, bundle:)
     files = bundle ? ["#{site}/assets/css/modootoday.css"] : Dir.glob("#{site}/assets/css/modootoday{.css,/**/*.css}")
-    files = files.reject { |f| ON_DEMAND.any? { |o| f.end_with?("/#{o}") } || f.include?("/modootoday/presets/") }
+    files = files.reject { |f| ON_DEMAND.any? { |o| f.end_with?("/#{o}") } || f.include?("/modootoday/presets/") || f.include?("/modootoday/print/") }
     files.sum("") { |f| "#{File.read(f)}\n" }
   end
 

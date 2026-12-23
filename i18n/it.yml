@@ -185,7 +185,7 @@ showcase:
   docs_short: "Docs"
   use: "Usa questo modello"
   dismiss: "Nascondi per questa visita"
-  starters: {docs: "Modello di documentazione", blog: "Modello di blog", landing: "Modello di landing page", saas: "Modello SaaS", help-center: "Modello di centro assistenza", portfolio: "Modello di portfolio", company: "Modello aziendale", oss: "Modello di progetto open source", course: "Modello di corso", newsroom: "Modello di redazione", conference: "Modello di conferenza", podcast: "Modello di podcast", marketplace: "Modello di marketplace"}
+  starters: {docs: "Modello di documentazione", blog: "Modello di blog", landing: "Modello di landing page", saas: "Modello SaaS", help-center: "Modello di centro assistenza", portfolio: "Modello di portfolio", company: "Modello aziendale", oss: "Modello di progetto open source", course: "Modello di corso", newsroom: "Modello di redazione", conference: "Modello di conferenza", podcast: "Modello di podcast", marketplace: "Modello di marketplace", print: "Modello di stampa"}
 pwa:
   offline_title: "Sei offline"
   offline_text: "Questa pagina non è salvata su questo dispositivo. Controlla la connessione e riprova."
@@ -216,3 +216,6 @@ versions:
   older: "Stai visualizzando la documentazione per [version]. Consulta la [latest] per la versione attuale."
   preview: "Stai visualizzando la documentazione di anteprima per [version]. Consulta la [latest] per la versione attuale."
   latest: "versione più recente"
+print:
+  figure: "Figura"
+  keywords: "Parole chiave"

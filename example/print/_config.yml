@@ -1,0 +1,16 @@
+title: Example Press
+description: A print starter for jekyll-theme-modootoday, with a workbook and a paper that read on the web and print on A4 or Letter.
+lang: en
+theme: jekyll-theme-modootoday
+plugins: [jekyll-sitemap]
+markdown: kramdown
+sass: {silence_deprecations: [import, global-builtin]}  # Dart Sass (Jekyll 4); ignored by GitHub Pages
+kramdown: {input: GFM, syntax_highlighter: rouge}
+permalink: pretty
+exclude: [Gemfile, Gemfile.lock, README.md]
+modootoday:
+  favicon: brand
+  print: {size: A4, footer: "© 2026 Example Press"}
+  math: {mode: static}
+defaults:
+  - {scope: {path: ""}, values: {layout: doc, toc: false, breadcrumb: false, pagination: false}}

@@ -1,11 +1,11 @@
 ---
 id: adr:modootoday/20261223000001
 title: Print extensions (workbook and paper styles) and print starter proposal
-status: draft
+status: active
 created: 2026-12-23T00:00:01Z
-updated: 2026-12-23T00:00:01Z
+updated: 2026-12-23T02:27:00Z
 rel:
-  governs: [_includes/modootoday/stylesheets.html, _includes/modootoday/markdown/sections.html, _includes/modootoday/assets/registry.html, _sass/modootoday/print, assets/css/modootoday/chrome, lib/modootoday/check/config/keys/pages/content.rb, lib/modootoday/check/page/page_sections.rb, example/starters.yml]
+  governs: [_includes/modootoday/stylesheets.html, _includes/modootoday/markdown/sections.html, _includes/modootoday/markdown/components.html, _includes/modootoday/print/paper-meta.html, _layouts/doc.html, _includes/modootoday/assets/registry.html, _sass/modootoday/print, assets/css/modootoday/print, lib/modootoday/check/config/keys/pages/content.rb, lib/modootoday/check/page/page_sections.rb, lib/modootoday/check/page/print/print.rb, test/system/audit/features/print-pdf.mjs, example/starters.yml]
   depends_on: [adr:modootoday/20261219133600, adr:modootoday/20261112153723, adr:modootoday/20261103152846, adr:modootoday/20261103202417]
 ---
 
@@ -80,13 +80,14 @@ Existing `print.mjs` only emulates print media without pagination. Stages 1–2 
 - Paged.js or Vivliostyle (reconsider only in Stage 3 if bottom-of-page footnotes become required).
 - Configurable margins or print color palettes.
 
-## Open Decisions Pending Operator Approval (Before Stage 1)
+## Confirmed Decisions (2026-12-23)
 
-1. Ship one combined `print` starter instead of separate workbook and paper starters? (Recommended: yes.)
-2. Treat `---` (`<hr>`) as a page break only on pages with `print: workbook` or `print: paper`? (Recommended: yes.)
-3. Leave existing `print: true` FAQ printing behavior unchanged and expand collapsed FAQ answers only in the new print styles? (Recommended: yes.)
-4. Exclude 2-column layout from the initial `paper` release? (Recommended: yes, due to Edge 159 pagination variance.)
-5. Add Markdown table captions in Stage 3 rather than blocking Stages 1–2? (Recommended: yes.)
+1. Ship one combined 14th `print` starter (`modootoday/jekyll-theme-modootoday-print-starter`) rather than separate workbook and paper starters.
+2. Treat `---` (`<hr>`) as a page break only on pages with `print: workbook` or `print: paper`.
+3. Keep existing `print: true` FAQ printing behavior unchanged; expand collapsed `details` and FAQ answers only in the new print styles (`workbook`, `paper`).
+4. Exclude 2-column layout from the initial `paper` release due to Edge 159 blank-first-page pagination variance.
+5. Defer Markdown table captions/numbering to Stage 3 so Stages 1–2 do not alter `md-components v1` body rules.
+6. For `paper` metadata, reuse existing `author`/`authors` front matter keys (via `modootoday/site/author.html`) and add only optional `affiliations` and `keywords`.
 
 ## Separate Bug Tracked (Appendix B)
 

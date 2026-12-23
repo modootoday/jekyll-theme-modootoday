@@ -6,6 +6,10 @@ The content rules have their own version header (`md-components v1`) in [RULES.m
 
 ## [Unreleased]
 
+### Added
+
+- Add opt-in print extensions (modootoday.print map, page print: workbook/paper, section print controls, screen/print counters, real PDF QA check) and unpublished print starter (adr:modootoday/20261223000001)
+
 ## [1.20.0] - 2026-12-23
 
 Visual: docs `components/kitchen-sink` (`c: push`), `guides/configuration` (`versions` and `pwa.push`), `recipes/pwa` (`Web Push`), `guides/upgrade`, `reference/api`, `reference/roadmap`, and `reference/changelog` grow with 1.20 notes; install pins update to `1.20.0` across docs home and install guides; no unintended visual changes to starter demos.

@@ -185,7 +185,7 @@ showcase:
   docs_short: "문서"
   use: "이 스타터로 시작"
   dismiss: "이번 방문 동안 숨기기"
-  starters: {docs: "문서 스타터", blog: "블로그 스타터", landing: "랜딩 스타터", saas: "SaaS 스타터", help-center: "도움말 센터 스타터", portfolio: "포트폴리오 스타터", company: "회사 스타터", oss: "오픈 소스 스타터", course: "강좌 스타터", newsroom: "뉴스룸 스타터", conference: "콘퍼런스 스타터", podcast: "팟캐스트 스타터", marketplace: "마켓플레이스 스타터"}
+  starters: {docs: "문서 스타터", blog: "블로그 스타터", landing: "랜딩 스타터", saas: "SaaS 스타터", help-center: "도움말 센터 스타터", portfolio: "포트폴리오 스타터", company: "회사 스타터", oss: "오픈 소스 스타터", course: "강좌 스타터", newsroom: "뉴스룸 스타터", conference: "콘퍼런스 스타터", podcast: "팟캐스트 스타터", marketplace: "마켓플레이스 스타터", print: "인쇄 스타터"}
 pwa:
   offline_title: "오프라인 상태예요"
   offline_text: "이 페이지는 이 기기에 저장되어 있지 않아요. 연결을 확인하고 다시 시도해 주세요."
@@ -216,3 +216,6 @@ versions:
   older: "현재 [version] 문서를 보고 있어요. 최신 내용은 [latest]에서 확인해 주세요."
   preview: "현재 [version] 미리보기 문서를 보고 있어요. 최신 내용은 [latest]에서 확인해 주세요."
   latest: "최신 버전"
+print:
+  figure: "그림"
+  keywords: "핵심어"

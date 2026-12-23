@@ -1,0 +1,8 @@
+// Workbook print style (page.print: workbook, adr:modootoday/20261223000001).
+@page mt-cover { @bottom-left { content: none; } @bottom-right { content: none; } }
+.mt-print-workbook .mt-hero { page: mt-cover; min-height: 230mm; display: flex !important; flex-direction: column; justify-content: center; }
+.mt-print-workbook .mt-section { break-before: page; }
+.mt-print-workbook .mt-section.mt-print-run { break-before: auto; }
+.mt-print-workbook .mt-section img { max-height: 60mm; width: auto; }
+.mt-print-workbook h2, .mt-print-workbook h3 { break-after: avoid; }
+.mt-print-workbook figure.mt-figure { break-inside: avoid; }

@@ -51,6 +51,7 @@ export const STARTERS = {
   podcast: { header: ["episodes/"], measure: ["episodes/3/"] },
   // The submit page has filter: on a list and a table (filter.js and its imports).
   marketplace: { csp: true, header: ["plugins/"], measure: ["plugins/lantern/"], types: { filter: ["submit/"] } },
+  print: { csp: true, header: ["workbooks/first-website/"] },
 };
 export const JOBS = Math.max(1, +process.env.QA_JOBS || 4); // pages checked concurrently per colour scheme
 export const langsOf = (site) => ["", "ko/", "ja/"].filter((l) => fs.existsSync(path.join(site, l, "index.html")));
