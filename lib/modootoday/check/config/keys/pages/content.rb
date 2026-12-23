@@ -19,6 +19,7 @@ module Modootoday
         ctx.warns << "_config.yml: #{path}: true has no effect while modootoday.components leaves out figure"
       end
       Schema.register(Key.new(name: "zoom", type: :bool, check: zoom_on))
+      Schema.register(Key.new(name: "backlinks", type: :bool, message: "must be true or false"))
       # print: true links chrome/print.css; a map {size, header, footer, pdf} also links the paged print extensions.
       print_text = lambda do |ctx, path, key, val|
         unless val.is_a?(String) && !val.match?(/[\x00-\x1f\x7f]/)

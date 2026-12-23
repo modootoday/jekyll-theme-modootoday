@@ -6,45 +6,4 @@
   Content is the post's excerpt unless feed_content: full. Authors: site/author.html.
   feed_source: a changelog instead of posts: "data" (the generated _data/releases.yml) or the URL of a layout: changelog
   page; one entry per release (docs-extra/feed-entries.html), linking to home: (default the source page).{%- endcomment -%}
-{%- assign _fl = page.feed_lang | default: page.lang | default: site.lang | default: "en" -%}
-{%- include modootoday/blog/select.html lang=_fl category=page.category tag=page.tag author=page.author -%}
-{%- assign _flim = page.limit | default: 20 -%}
-{%- if page.feed_source -%}
-{%- assign _frel = nil -%}{%- assign _fhome = page.home -%}
-{%- if page.feed_source == "data" -%}{%- assign _frel = site.data.releases -%}
-{%- else -%}{%- include modootoday/lookup/page.html url=page.feed_source -%}{%- assign _frel = mt_lookup_page.releases -%}{%- assign _fhome = _fhome | default: page.feed_source -%}{%- endif -%}
-{%- unless _frel -%}{%- assign _frel = "" | split: "" -%}{%- endunless -%}
-{%- endif -%}
-<?xml version="1.0" encoding="utf-8"?>
-<feed xmlns="http://www.w3.org/2005/Atom"{% unless _fl == "all" %} xml:lang="{{ _fl }}"{% endunless %}>
-<title>{{ page.feed_title | default: site.title | xml_escape }}</title>
-{%- if site.description %}<subtitle>{{ site.description | xml_escape }}</subtitle>{% endif %}
-<link href="{{ page.url | absolute_url | xml_escape }}" rel="self" type="application/atom+xml"/>
-<link href="{{ _fhome | default: page.home | default: '/' | absolute_url | xml_escape }}" rel="alternate" type="text/html"/>
-<id>{{ page.url | absolute_url | xml_escape }}</id>
-{%- assign _fupd = "" -%}{%- assign _fupd_ts = -1 -%}
-{%- if page.feed_source -%}
-  {%- for _r in _frel limit: _flim -%}{%- if _r.date -%}{%- assign _rt = _r.date | date: "%s" | plus: 0 -%}{%- if _rt > _fupd_ts -%}{%- assign _fupd_ts = _rt -%}{%- assign _fupd = _r.date | date_to_xmlschema -%}{%- endif -%}{%- endif -%}{%- endfor -%}
-{%- else -%}
-  {%- for _p in mt_posts limit: _flim -%}{%- assign _ps = _p.last_modified_at | default: _p.updated | default: _p.date -%}{%- if _ps -%}{%- assign _pt = _ps | date: "%s" | plus: 0 -%}{%- if _pt > _fupd_ts -%}{%- assign _fupd_ts = _pt -%}{%- assign _fupd = _ps | date_to_xmlschema -%}{%- endif -%}{%- endif -%}{%- endfor -%}
-{%- endif -%}
-<updated>{% if _fupd != "" %}{{ _fupd }}{% else %}{{ site.time | date_to_xmlschema }}{% endif %}</updated>
-<generator uri="https://github.com/modootoday/jekyll-theme-modootoday">jekyll-theme-modootoday</generator>
-{%- if page.feed_source -%}{%- include modootoday/docs-extra/feed-entries.html releases=_frel home=_fhome limit=_flim -%}{%- assign mt_posts = "" | split: "" -%}{%- endif -%}
-{%- for _p in mt_posts limit: _flim %}
-<entry>
-<title type="html">{{ _p.title | strip_html | xml_escape }}</title>
-<link href="{{ _p.url | absolute_url | xml_escape }}" rel="alternate" type="text/html"/>
-<id>{{ _p.url | absolute_url | xml_escape }}</id>
-<published>{{ _p.date | date_to_xmlschema }}</published>
-<updated>{{ _p.last_modified_at | default: _p.updated | default: _p.date | date_to_xmlschema }}</updated>
-{%- include modootoday/site/author.html of=_p -%}
-{%- for _fau in mt_authors %}<author><name>{{ _fau.name | default: _fau | xml_escape }}</name></author>{% endfor -%}
-{%- for _c in _p.categories %}<category term="{{ _c | xml_escape }}"/>{% endfor -%}{%- for _t in _p.tags %}<category term="{{ _t | xml_escape }}"/>{% endfor %}
-<summary type="html">{{ _p.description | default: _p.excerpt | strip_html | normalize_whitespace | xml_escape }}</summary>
-{%- if page.feed_content == "full" %}
-<content type="html">{{ _p.content | xml_escape }}</content>
-{%- endif %}
-</entry>
-{%- endfor %}
-</feed>
+{%- include modootoday/blog/feed.html feed_source=page.feed_source -%}
