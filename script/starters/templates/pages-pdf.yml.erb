@@ -32,7 +32,19 @@
       - name: Build and verify two-pass PDF
         shell: bash
         run: |
+          set -euo pipefail
+<% if remote? -%>
+          base=$(ruby -ryaml -rdate -e '
+            c = YAML.safe_load_file("_config.yml", permitted_classes: [Date, Time], aliases: true) || {}
+            b = c["baseurl"].to_s.chomp("/")
+            puts(b == "/" ? "" : b)')
+          if [ -z "$base" ] && [ ! -f CNAME ] && [[ "$GITHUB_REPOSITORY" != *.github.io ]]; then
+            base="/${GITHUB_REPOSITORY#*/}"
+          fi
+<% else -%>
+          base="${{ steps.pages.outputs.base_path }}"
+<% end -%>
           mkdir -p _site/pdf
           node mt-pdf-theme/script/pdf/build-pdf.mjs \
-            --site _site --page / --out _site/pdf/site.pdf<%= mt["csp"] == "strict" ? " --strict-csp" : "" %> --check
+            --site _site --page / --out _site/pdf/site.pdf --base "$base"<%= mt["csp"] == "strict" ? " --strict-csp" : "" %> --check
           rm -rf mt-pdf-theme

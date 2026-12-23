@@ -246,11 +246,14 @@ class StarterWorkflowTest < Minitest::Test
         en_wf = File.read(File.join(Starters::Render.new(TINY, THEME.at("1.23.0")).one(starter_en, stack, "#{d}/en_#{stack}"), ".github/workflows/pages.yml"))
         assert_kind_of Hash, YAML.safe_load(en_wf)
         assert_includes en_wf, "build-pdf.mjs"
+        assert_includes en_wf, '--base "$base"'
         assert_includes en_wf, "--strict-csp"
         refute_includes en_wf, "1.23.0", "#{stack}: no hardcoded theme version in workflow"
         refute_includes en_wf, "fonts-noto-cjk", "#{stack}: en-only omits CJK fonts"
         want_ref = stack == "github-pages" ? "remote_theme:" : "jekyll-theme-modootoday"
+        want_base = stack == "github-pages" ? 'base="/${GITHUB_REPOSITORY#*/}"' : 'base="${{ steps.pages.outputs.base_path }}"'
         assert_includes en_wf, want_ref
+        assert_includes en_wf, want_base
 
         ko_wf = File.read(File.join(Starters::Render.new(TINY, THEME.at("1.23.0")).one(starter_ko, stack, "#{d}/ko_#{stack}"), ".github/workflows/pages.yml"))
         assert_kind_of Hash, YAML.safe_load(ko_wf)
