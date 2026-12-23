@@ -11,7 +11,7 @@ sections:
   - {c: tabs, name: quickstart}
   - journey
   - {c: cta, name: start}
-last_modified_at: 2026-12-23T20:14:52+00:00
+last_modified_at: 2026-12-23T21:58:39+00:00
 ---
 # എഴുത്ത് എന്നും സാധാരണ Markdown-ൽ
 
@@ -31,14 +31,14 @@ jekyll-theme-modootoday സാധാരണ GitHub Flavored Markdown-നെ വ�
 ### remote_theme
 
 ```yaml
-remote_theme: modootoday/jekyll-theme-modootoday@v1.22.0
+remote_theme: modootoday/jekyll-theme-modootoday@v1.23.0
 plugins: [jekyll-remote-theme]
 ```
 
 ### Gemfile
 
 ```ruby
-gem "jekyll-theme-modootoday", "~> 1.22"
+gem "jekyll-theme-modootoday", "~> 1.23"
 ```
 
 ### _config.yml
