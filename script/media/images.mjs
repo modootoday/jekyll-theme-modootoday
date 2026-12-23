@@ -81,9 +81,12 @@ async function run(opts) {
   }
 
   const sharp = await loadSharp();
-  const canWebp = hasBin("cwebp"), canAvif = hasBin("avifenc");
-  if (!sharp && files.length && opts.formats.some((f) => (f === "webp" ? !canWebp : !canAvif))) {
-    throw new Error("no image encoder available; install optional `sharp` (`npm install --no-save sharp`) or system `cwebp`/`avifenc`");
+  const canWebp = hasBin("cwebp");
+  if (!sharp && files.length && opts.formats.includes("avif")) {
+    throw new Error("AVIF resizing requires optional `sharp` (`npm install --no-save sharp`); `avifenc` does not resize");
+  }
+  if (!sharp && files.length && opts.formats.includes("webp") && !canWebp) {
+    throw new Error("no WebP encoder available; install optional `sharp` (`npm install --no-save sharp`) or system `cwebp`");
   }
 
   for (const rel of files) {
@@ -94,10 +97,8 @@ async function run(opts) {
         fs.mkdirSync(path.dirname(dest), { recursive: true });
         if (sharp) {
           await sharp(input).resize({ width: it.width, withoutEnlargement: true })[fmt]({ quality: fmt === "avif" ? 55 : 80 }).toFile(dest);
-        } else if (fmt === "webp") {
-          execFileSync("cwebp", ["-quiet", "-resize", String(it.width), "0", "-q", "80", input, "-o", dest]);
         } else {
-          execFileSync("avifenc", ["--min", "20", "--max", "35", input, dest], { stdio: "ignore" });
+          execFileSync("cwebp", ["-quiet", "-resize", String(it.width), "0", "-q", "80", input, "-o", dest]);
         }
       }
     }

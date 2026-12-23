@@ -37,7 +37,7 @@ export function fuzzyIncludes(hay, word, max = 1) {
 export function expandTerms(words, synonyms) {
   if (!synonyms || typeof synonyms !== "object") { return words.map((w) => [w]); }
   return words.map((w) => {
-    const alts = synonyms[w];
+    const alts = Object.hasOwn(synonyms, w) ? synonyms[w] : null;
     if (!Array.isArray(alts) || !alts.length) { return [w]; }
     return [w, ...alts.map((s) => String(s).toLowerCase().trim()).filter(Boolean)];
   });

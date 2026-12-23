@@ -53,6 +53,10 @@ test("images.mjs builds deterministic manifest and handles --help / --check / mi
     const badFmt = spawnSync(process.execPath, [IMG, "--src", src, "--out", out, "--formats", "bmp"], { encoding: "utf8" });
     assert.strictEqual(badFmt.status, 1);
     assert.match(badFmt.stderr, /unsupported format/);
+
+    const noAvif = spawnSync(process.execPath, [IMG, "--src", src, "--out", out, "--formats", "avif"], { encoding: "utf8" });
+    assert.strictEqual(noAvif.status, 1);
+    assert.match(noAvif.stderr, /AVIF resizing requires optional `sharp`/);
   } finally {
     fs.rmSync(dir, { recursive: true, force: true });
   }
