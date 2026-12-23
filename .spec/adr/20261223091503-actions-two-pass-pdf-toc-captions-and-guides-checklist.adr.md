@@ -1,7 +1,7 @@
 ---
 id: adr:modootoday/20261223091503
 title: Actions two-pass PDF build, table captions, print extensions, and Guides migration checklist
-status: draft
+status: active
 created: 2026-12-23T09:15:03Z
 updated: 2026-12-23T09:15:03Z
 rel:

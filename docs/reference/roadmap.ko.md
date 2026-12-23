@@ -2,11 +2,11 @@
 lang: ko
 permalink: /ko/reference/roadmap/
 translation_of: true
-source_rev: sha256:836b34a643f3
+source_rev: sha256:fdea30ec8558
 nav_order: 50
 title: 로드맵
 description: 테마가 지금 지원하는 것, 동작하는 환경과 버전, 다음에 계획한 작업의 주제를 정리합니다. 작업 진행은 저장소의 이슈에서 따라갈 수 있습니다.
-last_modified_at: 2026-12-23T09:24:40+00:00
+last_modified_at: 2026-12-23T21:05:01+00:00
 ---
 # 로드맵
 
@@ -40,6 +40,7 @@ last_modified_at: 2026-12-23T09:24:40+00:00
 - 선택형 버전별 문서(`modootoday.versions`)의 Liquid 경로 매칭, 헤더·사이드바 전환기, 버전별 내비게이션, 구버전·미리보기 안내, `noindex_older`·검색 범위 제한. 그리고 조건부 `push-worker.js`와 RFC 8292 공개키 검사를 포함한 선택형 BYO 웹 푸시(`modootoday.pwa.push`, `c: push`).
 - 선택형 인쇄 확장(`modootoday.print: {size: A4|Letter, footer}`, 페이지 `print: workbook|paper`, 섹션 `print: false|only|{break: none, page: landscape}`, 양식 지정 페이지의 `---` 쪽 자르기 및 `details`/FAQ 펼침 인쇄, `.mt-math`를 제외한 화면·인쇄 자동 번호)과 헤드리스 Chromium 실제 PDF 검사.
 - `modootoday.print` 활성 시 페이지 도구 메뉴의 "인쇄 / PDF로 저장" 버튼(`print.js`, `data-mt-print-act`, `page_actions.print`, Markdown 버전이 없어도 동작, 엄격한 CSP 준수, 표시 메뉴 버튼의 키보드 탐색), 스타터 발행 시 마켓플레이스 `generator.version` 자동 동기화(`>= 1.22.0`), 병렬 CI 및 Lighthouse 예산 샤딩, 문서 사이트의 `search.palette`·`schema.strict`·`speculation-rules` 실제 적용.
+- 선택형 2패스 헤드리스 Chromium PDF 빌드(`script/pdf/build-pdf.mjs`, 북마크 불일치 검사 및 `textContent` 전용 `[data-mt-pdf-toc]` 목차 채우기), 조건부 스타터 워크플로 PDF 단계(`>= 1.23.0`, `modootoday.print.pdf: true`, 조건부 `fonts-noto-cjk`), front matter 표 캡션(`tables:`, `mt-t` 카운터, `print.table`), 머리글(`modootoday.print.header`), 교재 표지 메타데이터(`edition`, `date`, `author`/`authors`), 자체 완결형 [인쇄 및 PDF 마이그레이션](../recipes/print-migration.ko.md) 체크리스트와 픽스처.
 
 ## 호환성
 

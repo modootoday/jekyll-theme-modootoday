@@ -2,7 +2,7 @@
 nav_order: 50
 title: Roadmap
 description: What the theme supports today, which stacks it runs on, and the themes of the work planned next.
-last_modified_at: 2026-12-23T09:24:40+00:00
+last_modified_at: 2026-12-23T21:05:01+00:00
 ---
 # Roadmap
 
@@ -36,6 +36,7 @@ last_modified_at: 2026-12-23T09:24:40+00:00
 - Opt-in versioned docs (`modootoday.versions`) with Liquid prefix matching, header/sidebar switcher, per-version navigation, older/preview notices, and `noindex_older`/search scoping; plus opt-in BYO Web Push (`modootoday.pwa.push`, `c: push`) with conditional `push-worker.js` import and RFC 8292 public-key checks.
 - Opt-in print extensions (`modootoday.print: {size: A4|Letter, footer}`, page `print: workbook|paper`, section `print: false|only|{break: none, page: landscape}`, `---` print breaks, expanded `details`/FAQ answers on styled pages, screen and print numbering excluding `.mt-math`) and real headless Chromium PDF checks.
 - Opt-in "Print / Save as PDF" `page-actions` button when `modootoday.print` is enabled (`print.js`, `data-mt-print-act`, `page_actions.print`, works with or without a Markdown twin, strict CSP clean, keyboard navigation for visible menu buttons), automatic marketplace `generator.version` sync on starter publishing (`>= 1.22.0`), sharded CI and Lighthouse budget runs, and live docs adoption of `search.palette`, `schema.strict`, and `speculation-rules`.
+- Opt-in two-pass headless Chromium PDF build (`script/pdf/build-pdf.mjs`) with bookmark mismatch checks and `textContent`-only TOC injection (`[data-mt-pdf-toc]`), gated starter workflow PDF step (`>= 1.23.0`, `modootoday.print.pdf: true`, conditional `fonts-noto-cjk`), front matter table captions (`tables:`, `mt-t` counter, `print.table`), running headers (`modootoday.print.header`), workbook cover metadata (`edition`, `date`, `author`/`authors`), and the self-contained [Print and PDF migration](../recipes/print-migration.md) checklist and fixture.
 
 ## Compatibility
 

@@ -2,11 +2,11 @@
 lang: ko
 permalink: /ko/guides/upgrade/
 translation_of: true
-source_rev: sha256:602b33b0a86e
+source_rev: sha256:d9df344accfd
 nav_order: 30
 title: 마이그레이션과 업그레이드
 description: 다른 Jekyll 테마에서 사이트를 옮기는 방법, 기존 프로젝트에 테마를 도입하는 방법, 버전 사이에서 업그레이드할 때 바꿀 점을 단계별로 설명합니다.
-last_modified_at: 2026-12-23T09:24:40+00:00
+last_modified_at: 2026-12-23T21:05:01+00:00
 ---
 # 마이그레이션과 업그레이드
 
@@ -74,6 +74,7 @@ Markdown 버전은 스텁 파일, 플러그인, 소스 모드 중 하나로 만�
 | 1.19 | 1.20 | `~> 1.20`으로 고정합니다(`remote_theme`은 `@v1.20.0`). 페이지 수정은 필요 없습니다. |
 | 1.20 | 1.21 | `~> 1.21`로 고정합니다(`remote_theme`은 `@v1.21.0`). 페이지 수정은 필요 없습니다. |
 | 1.21 | 1.22 | `~> 1.22`로 고정합니다(`remote_theme`은 `@v1.22.0`). 페이지 수정은 필요 없습니다. |
+| 1.22 | 1.23 | `~> 1.23`으로 고정합니다(`remote_theme`은 `@v1.23.0`). 페이지 수정은 필요 없습니다. |
 
 어느 업그레이드도 페이지를 고칠 필요가 없습니다. 버전마다 더해진 것:
 
@@ -102,6 +103,7 @@ Markdown 버전은 스텁 파일, 플러그인, 소스 모드 중 하나로 만�
 - 1.20: Liquid 경로 매칭, 헤더·사이드바 전환기, 버전별 내비게이션(`nav:`), 구버전·미리보기 `data-nosnippet` 안내, 기본 `noindex_older` robots·사이트맵 제외, `search.json` 범위 제한을 갖춘 선택형 버전별 문서(`modootoday.versions`)와, 조건부 `push-worker.js`, 클릭 전용 권한 요청, POST 실패 롤백, RFC 8292 P-256 공개키 검증, 동일 출처·스코프 알림 URL 검사를 포함한 선택형 BYO 웹 푸시(`modootoday.pwa.push`, `c: push`)가 추가됩니다.
 - 1.21: 교재·논문용 선택형 인쇄 확장(`modootoday.print: {size: A4|Letter, footer: "..."}`, `author`/`authors`와 선택형 `affiliations`/`keywords`를 쓰는 페이지 `print: workbook|paper`, 섹션 `print: false|only|{break: none, page: landscape}`, 양식 지정 페이지의 `---` 쪽 자르기 및 `details`/FAQ 펼침 인쇄, `.mt-math`를 제외한 화면·인쇄 자동 번호), `modootoday-check` 인쇄 검증, 헤드리스 Chromium 실제 PDF QA 검사, 비공개 `print` 스타터 초안(`example/print/`)이 추가됩니다. 기존 `print: true` 출력은 바뀌지 않습니다.
 - 1.22: `modootoday.print`가 켜져 있을 때 페이지 도구 메뉴에 나타나는 "인쇄 / PDF로 저장" 버튼(`print.js`, `data-mt-print-act`, `page_actions.print`, Markdown 버전이 없어도 동작, 엄격한 CSP 준수, `menu.js`의 표시 버튼 화살표·Home·End 키보드 탐색), 테마 버전 `>= 1.22.0` 스타터 발행 시 `modootoday-marketplace --write` 자동 동기화, 집계 검사 이름을 유지하는 병렬 CI(`github-pages`, `jekyll39`) 및 Lighthouse 예산 샤딩, 그리고 `docs/` 사이트의 `modootoday.search.palette: true`·`modootoday.schema.strict: true`·`docs/speculation-rules.json` 적용이 추가됩니다. `modootoday.print`를 쓰지 않는 사이트의 마크업은 바뀌지 않습니다.
+- 1.23: 선택형 2패스 헤드리스 Chromium PDF 빌드(`script/pdf/build-pdf.mjs`, `script/pdf/outline.mjs`, 북마크 불일치 차단 및 `textContent` 전용 `[data-mt-pdf-toc]` 목차 채우기), 조건부 스타터 워크플로 PDF 단계(`>= 1.23.0` 및 `modootoday.print.pdf: true`, 조건부 `fonts-noto-cjk`), 비파괴 front matter 표 캡션(`tables: [{index, caption}]`, `mt-t` 카운터, 23개 언어 `print.table`), 머리글(`modootoday.print.header`), 교재 표지 메타데이터(`edition`, `date`, `author`/`authors`), 쪽 나눔·북마크 다듬기, 자체 완결형 [인쇄 및 PDF 마이그레이션](../recipes/print-migration.ko.md) 체크리스트와 `test/fixtures/sites/print-guide/` 픽스처가 추가됩니다. 기존 `print: true` 출력과 `md-components v1`은 바뀌지 않습니다.
 
 `sections:` 항목이 `##` 제목보다 적어도 되던 1.0 이전 초안을 쓰고 있었다면, 남은 제목마다 `notes` 같은 이름만 추가하세요. 이제 개수가 같아야 하고, `modootoday-check`가 페이지와 두 개수를 알려 줍니다.
 
