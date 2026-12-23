@@ -76,10 +76,19 @@ module Modootoday
             !fence.nil?
           end
         end
-        clean = lines.join
-        pipe = clean.scan(/^[^\n|]*\|[^\n]*\r?\n\s*\|?\s*:?-{3,}:?\s*(?:\|\s*:?-{3,}:?\s*)+\|?\s*$/).size
-        raw = clean.scan(/<table(?:\s|>)/i).size
+        rows = lines
+        pipe = (0...rows.size - 1).count { |i| rows[i].include?("|") && gfm_separator_line?(rows[i + 1]) }
+        raw = rows.sum { |l| l.scan(/<table(?:\s|>)/i).size }
         pipe + raw
+      end
+
+      def gfm_separator_line?(line)
+        s = line.strip
+        return false unless s.include?("|") && s.include?("---")
+
+        s = s.delete_prefix("|").delete_suffix("|")
+        cells = s.split("|", -1).map(&:strip)
+        cells.size >= 2 && cells.all? { |c| c.match?(/\A:?-{3,}:?\z/) }
       end
 
       def check_page_style(ctx, r, meta, enabled)

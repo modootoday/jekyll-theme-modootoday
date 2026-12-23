@@ -7,6 +7,7 @@ require "fileutils"
 require "json"
 require "open3"
 require "jekyll"
+require_relative "../../lib/modootoday/marketplace/canonical"
 
 class SamSiteIntegrationTest < Minitest::Test
   ROOT = File.expand_path("../..", __dir__)

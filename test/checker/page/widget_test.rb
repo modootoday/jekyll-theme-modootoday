@@ -2,6 +2,7 @@
 # Widgets (page/widget.rb, the element rules of config/keys/serving/delivery.rb): the w01-widget fixtures, widget_props,
 # c: widget sections, and the element names a modootoday.scripts entry may define. Run: bundle exec rake test
 require_relative "../checker_case"
+require_relative "../../../lib/modootoday/check/page/widget"
 
 class CheckWidgetTest < CheckerCase
   FIX = File.expand_path("../../fixtures/md", __dir__)
