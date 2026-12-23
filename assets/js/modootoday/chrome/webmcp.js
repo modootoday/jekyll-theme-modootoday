@@ -1,5 +1,4 @@
-// Opt-in WebMCP tool registration (adr:modootoday/20261219144501, adr:modootoday/20261221163515).
-// W3C WebML CG draft binds document.modelContext (legacy navigator.modelContext is intentionally ignored).
+// Opt-in WebMCP tool registration (document.modelContext only).
 const empty = { content: [{ type: "text", text: "[]" }] };
 const registered = new WeakSet();
 
@@ -29,7 +28,6 @@ export function register({ doc, form, formInput, runQ, signal }) {
     return false;
   }
   if (form && formInput) {
-    // Declarative form handoff stays same-origin and read-only (never enables cross-origin toolautosubmit).
     form.addEventListener("submit", (e) => {
       if (!e.agentInvoked || typeof e.respondWith !== "function") {
         return;

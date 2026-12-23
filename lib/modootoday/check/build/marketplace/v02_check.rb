@@ -44,13 +44,15 @@ module Modootoday
           return unless ctx.site && Dir.exist?(ctx.site)
 
           rel_dir = c2pa["manifest_dir"].to_s.chomp("/")
-          if rel_dir.empty? || rel_dir.start_with?("/") || rel_dir.include?("\\") || rel_dir.split("/").include?("..")
+          segs = rel_dir.split("/", -1)
+          if rel_dir.empty? || rel_dir.include?("\0") || rel_dir.start_with?("/") || rel_dir.include?("\\") || segs.any? { |s| s.empty? || s == "." || s == ".." }
             return ctx.errs << "_config.yml: modootoday.marketplace.c2pa.manifest_dir must be a safe site-relative path (got #{rel_dir.inspect})"
           end
 
-          abs_dir = File.join(ctx.site, rel_dir)
-          return unless File.exist?(abs_dir) || File.symlink?(abs_dir)
-          return ctx.errs << "#{rel_dir}: C2PA manifest_dir must not be a symlink" if File.lstat(abs_dir).symlink?
+          root = File.expand_path(ctx.site)
+          abs_dir = safe_site_dir(root, segs)
+          return unless abs_dir
+          return ctx.errs << "#{rel_dir}: C2PA manifest_dir must not be a symlink or escape site root" if abs_dir == :unsafe
           return ctx.errs << "#{rel_dir}: C2PA manifest_dir must be a directory" unless File.directory?(abs_dir)
 
           Dir.children(abs_dir).sort.each do |entry|
@@ -65,6 +67,19 @@ module Modootoday
 
             check_c2pa_json(ctx, rel, data) if entry.end_with?(".c2pa.json")
           end
+        end
+
+        def safe_site_dir(root, segs)
+          cur = root
+          segs.each do |seg|
+            cur = File.join(cur, seg)
+            return nil unless File.exist?(cur) || File.symlink?(cur)
+            return :unsafe if File.lstat(cur).symlink?
+          end
+          expanded = File.expand_path(cur)
+          return :unsafe unless expanded.start_with?("#{root}/")
+
+          expanded
         end
 
         def check_c2pa_json(ctx, rel, data)
