@@ -28,6 +28,12 @@ module Starters
     def stub_kinds = [:twins] + (mt["records"] ? [:records] : []) + (mt["aliases"] ? [:aliases] : [])
     def stub_flags = stub_kinds.map { |k| "--#{k}" }.join(" ")
 
+    # Opt-in two-pass Chromium PDF workflow steps (adr:modootoday/20261223091503), gated to >= 1.23.0.
+    CJK_LANGS = %w[ko ja zh-CN zh-TW].freeze
+    def pdf_enabled? = Gem::Version.new(theme.version) >= Gem::Version.new("1.23.0") && mt["print"].is_a?(Hash) && mt["print"]["pdf"] == true
+    def cjk? = (Array(starter.languages) + Array(@cfg["lang"]) + Array(mt["languages"])).any? { |l| CJK_LANGS.include?(l.to_s) }
+    def pdf_steps = pdf_enabled? ? ERB.new(File.read(File.join(Render::TEMPLATES, "pages-pdf.yml.erb")), trim_mode: "-").result(binding) : ""
+
     # The classic stack loads the theme with remote_theme, pinned to this release's tag.
     def config
       return @source unless remote?

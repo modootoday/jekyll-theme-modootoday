@@ -91,7 +91,7 @@ class StarterWorkflowTest < Minitest::Test
   end
 
   def test_action_versions_match_the_theme_ci
-    starter = uses(%w[pages theme-update].map { |t| File.read(File.join(ROOT, "script/starters/templates/#{t}.yml.erb")) }.join("\n"))
+    starter = uses(%w[pages pages-pdf theme-update].map { |t| File.read(File.join(ROOT, "script/starters/templates/#{t}.yml.erb")) }.join("\n"))
     theme = uses(Dir[File.join(ROOT, ".github/workflows/*.yml")].map { |f| File.read(f) }.join("\n"))
     shared = starter.keys & theme.keys
     assert_includes shared, "actions/checkout"
@@ -222,6 +222,40 @@ class StarterWorkflowTest < Minitest::Test
       out, st = Open3.capture2e(RbConfig.ruby, runner, "--shard=6/6", File.join(d, "*_test.rb"))
       assert st.success?, out
       assert_includes out, "0 files"
+    end
+  end
+
+  def test_two_pass_pdf_workflow_gated_to_1_23_and_print_pdf_true
+    Dir.mktmpdir do |d|
+      src = File.join(d, "pdf")
+      FileUtils.cp_r(File.join(ROOT, "test/fixtures/starters/tiny"), src)
+      base_cfg = File.read(File.join(src, "_config.yml"))
+      pdf_cfg = "#{base_cfg}modootoday:\n  csp: strict\n  print:\n    pdf: true\n"
+      starter_en = TINY.fetch("tiny").dup.tap { |s| s.dir = src; s.languages = ["en"] }
+      starter_ko = TINY.fetch("tiny").dup.tap { |s| s.dir = src; s.languages = %w[en ko] }
+
+      %w[github-pages jekyll4].each do |stack|
+        File.write(File.join(src, "_config.yml"), base_cfg)
+        no_pdf = File.read(File.join(Starters::Render.new(TINY, THEME.at("1.23.0")).one(starter_en, stack, "#{d}/nopdf_#{stack}"), ".github/workflows/pages.yml"))
+        refute_includes no_pdf, "build-pdf.mjs"
+
+        File.write(File.join(src, "_config.yml"), pdf_cfg)
+        pre = File.read(File.join(Starters::Render.new(TINY, THEME.at("1.22.0")).one(starter_en, stack, "#{d}/pre_#{stack}"), ".github/workflows/pages.yml"))
+        refute_includes pre, "build-pdf.mjs", "#{stack}: pre-1.23 must omit PDF steps"
+
+        en_wf = File.read(File.join(Starters::Render.new(TINY, THEME.at("1.23.0")).one(starter_en, stack, "#{d}/en_#{stack}"), ".github/workflows/pages.yml"))
+        assert_kind_of Hash, YAML.safe_load(en_wf)
+        assert_includes en_wf, "build-pdf.mjs"
+        assert_includes en_wf, "--strict-csp"
+        refute_includes en_wf, "1.23.0", "#{stack}: no hardcoded theme version in workflow"
+        refute_includes en_wf, "fonts-noto-cjk", "#{stack}: en-only omits CJK fonts"
+        want_ref = stack == "github-pages" ? "remote_theme:" : "jekyll-theme-modootoday"
+        assert_includes en_wf, want_ref
+
+        ko_wf = File.read(File.join(Starters::Render.new(TINY, THEME.at("1.23.0")).one(starter_ko, stack, "#{d}/ko_#{stack}"), ".github/workflows/pages.yml"))
+        assert_kind_of Hash, YAML.safe_load(ko_wf)
+        assert_includes ko_wf, "fonts-noto-cjk", "#{stack}: ko starter installs CJK fonts"
+      end
     end
   end
 end

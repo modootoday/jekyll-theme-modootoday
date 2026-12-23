@@ -1,0 +1,38 @@
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+<% if cjk? -%>
+      - name: Install CJK fonts for PDF rendering
+        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends fonts-noto-cjk
+<% end -%>
+      - name: Resolve theme tag for PDF build
+        id: pdf_ref
+        shell: bash
+        run: |
+          set -euo pipefail
+<% if remote? -%>
+          tag=$(sed -nE "s/^remote_theme:[[:space:]]*['\"]?[^'\"@]+@(v[0-9]+\.[0-9]+\.[0-9]+)['\"]?$/\1/p" _config.yml)
+<% else -%>
+          tag="v$(bundle exec ruby -e 'print Gem.loaded_specs.fetch("jekyll-theme-modootoday").version')"
+<% end -%>
+          [[ "$tag" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]] || { echo "invalid or missing theme tag"; exit 1; }
+          echo "tag=$tag" >> "$GITHUB_OUTPUT"
+      - uses: actions/checkout@v7
+        with:
+          repository: <%= theme.repo %>
+          ref: ${{ steps.pdf_ref.outputs.tag }}
+          path: mt-pdf-theme
+          persist-credentials: false
+      - name: Install Playwright Chromium for PDF build
+        shell: bash
+        run: |
+          npm --prefix "$RUNNER_TEMP/mt-pdf" install --no-save --no-audit --no-fund playwright
+          "$RUNNER_TEMP/mt-pdf/node_modules/.bin/playwright" install --with-deps chromium
+          ln -sfn "$RUNNER_TEMP/mt-pdf/node_modules" mt-pdf-theme/node_modules
+      - name: Build and verify two-pass PDF
+        shell: bash
+        run: |
+          mkdir -p _site/pdf
+          node mt-pdf-theme/script/pdf/build-pdf.mjs \
+            --site _site --page / --out _site/pdf/site.pdf<%= mt["csp"] == "strict" ? " --strict-csp" : "" %> --check
+          rm -rf mt-pdf-theme
