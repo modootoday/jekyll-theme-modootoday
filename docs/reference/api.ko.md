@@ -2,11 +2,11 @@
 lang: ko
 permalink: /ko/reference/api/
 translation_of: true
-source_rev: sha256:0dea1303b659
+source_rev: sha256:0932e3ae30ab
 nav_order: 10
 title: 공개 API
 description: 이 테마가 사이트용으로 문서화한 이름, 클래스, include, 파일을 정리합니다. 이들은 메이저 버전 안에서 그대로 유지되며, 바뀌는 방식도 설명합니다.
-last_modified_at: 2026-12-23T22:27:27+00:00
+last_modified_at: 2026-12-23T22:29:51+00:00
 ---
 # 공개 API
 
@@ -64,7 +64,7 @@ last_modified_at: 2026-12-23T22:27:27+00:00
 | [디렉터리 레이아웃](../layouts/directory/index.ko.md) | `directory`, `team`, `jobs`, `events`, `sponsors`, `portfolio`, `integrations` |
 | [상세 페이지](../layouts/detail/index.ko.md) | `project`, `case-study`, `job`, `event`, `episode`, `podcast-feed` |
 | [마케팅 페이지](../layouts/marketing/index.ko.md) | `feature`, `pricing`, `download`, `brand`, `links`, `contact` |
-| [블로그와 뉴스](../layouts/blog-news/index.ko.md) | `blog`, `news`, `news-article`, `author`, `feed` |
+| [블로그와 뉴스](../layouts/blog-news/index.ko.md) | `blog`, `news`, `news-article`, `author`, `feed`, `changelog-feed` |
 | [문서 확장](../layouts/docs-extra/index.ko.md) | `reference`, `changelog`, `roadmap`, `glossary`, `hub`, `course`, `book` |
 | [문서](../layouts/documents/index.ko.md) | `legal`, `accessibility`, `resume` |
 | [AI 에이전트](../guides/agents.ko.md) | `twin`, `llms`, `llms-full` |

@@ -2,11 +2,11 @@
 lang: ja
 permalink: /ja/reference/api/
 translation_of: true
-source_rev: sha256:0dea1303b659
+source_rev: sha256:0932e3ae30ab
 nav_order: 10
 title: 公開 API
 description: このテーマがサイト向けに文書化している名前、クラス、include、ファイルをまとめます。メジャーバージョンの中では変わらず、変わるときの決まりも説明します。
-last_modified_at: 2026-12-23T22:27:27+00:00
+last_modified_at: 2026-12-23T22:29:51+00:00
 ---
 # 公開 API
 
@@ -64,7 +64,7 @@ last_modified_at: 2026-12-23T22:27:27+00:00
 | [ディレクトリレイアウト](../layouts/directory/index.ja.md) | `directory`, `team`, `jobs`, `events`, `sponsors`, `portfolio`, `integrations` |
 | [詳細ページ](../layouts/detail/index.ja.md) | `project`, `case-study`, `job`, `event`, `episode`, `podcast-feed` |
 | [マーケティングページ](../layouts/marketing/index.ja.md) | `feature`, `pricing`, `download`, `brand`, `links`, `contact` |
-| [ブログとニュース](../layouts/blog-news/index.ja.md) | `blog`, `news`, `news-article`, `author`, `feed` |
+| [ブログとニュース](../layouts/blog-news/index.ja.md) | `blog`, `news`, `news-article`, `author`, `feed`, `changelog-feed` |
 | [ドキュメント拡張](../layouts/docs-extra/index.ja.md) | `reference`, `changelog`, `roadmap`, `glossary`, `hub`, `course`, `book` |
 | [文書](../layouts/documents/index.ja.md) | `legal`, `accessibility`, `resume` |
 | [AI エージェント](../guides/agents.ja.md) | `twin`, `llms`, `llms-full` |

@@ -2,7 +2,7 @@
 nav_order: 10
 title: Public API
 description: The names, classes, includes and files this theme documents for your site, which stay stable within a major version, and how they may change.
-last_modified_at: 2026-12-23T22:27:27+00:00
+last_modified_at: 2026-12-23T22:29:51+00:00
 ---
 # Public API
 
@@ -60,7 +60,7 @@ Every layout the theme ships, by the page that documents its front matter. The n
 | [Directory layouts](../layouts/directory/index.md) | `directory`, `team`, `jobs`, `events`, `sponsors`, `portfolio`, `integrations` |
 | [Detail pages](../layouts/detail/index.md) | `project`, `case-study`, `job`, `event`, `episode`, `podcast-feed` |
 | [Marketing pages](../layouts/marketing/index.md) | `feature`, `pricing`, `download`, `brand`, `links`, `contact` |
-| [Blog and news](../layouts/blog-news/index.md) | `blog`, `news`, `news-article`, `author`, `feed` |
+| [Blog and news](../layouts/blog-news/index.md) | `blog`, `news`, `news-article`, `author`, `feed`, `changelog-feed` |
 | [Docs extras](../layouts/docs-extra/index.md) | `reference`, `changelog`, `roadmap`, `glossary`, `hub`, `course`, `book` |
 | [Documents](../layouts/documents/index.md) | `legal`, `accessibility`, `resume` |
 | [AI agents](../guides/agents.md) | `twin`, `llms`, `llms-full` |
