@@ -5,6 +5,7 @@ require "fileutils"
 require "tmpdir"
 require_relative "../../lib/modootoday/stubs"
 require_relative "manifest"
+require_relative "marketplace_sync"
 require_relative "theme"
 require_relative "site"
 
@@ -68,7 +69,7 @@ module Starters
       Dir.mktmpdir do |t|
         changed = compare(one(starter, "github-pages", File.join(t, starter.name)), starter.dir)
         mirror(File.join(t, starter.name), starter.dir)
-        changed
+        (changed + MarketplaceSync.sync(starter, theme)).uniq
       end
     end
 
