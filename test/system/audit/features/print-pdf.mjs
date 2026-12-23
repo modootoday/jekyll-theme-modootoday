@@ -68,9 +68,8 @@ export async function checkPrintPdf(browser, fails) {
       return el ? getComputedStyle(el).display === "none" : false;
     });
     if (!screenHidden) fails.push("print-pdf /workbook/: print-only section visible on screen");
-    const wbColors = await page.evaluate(() => {
-      return document.documentElement.getAttribute("data-theme");
-    });
+    const wbColors = await page.evaluate(() => document.documentElement.getAttribute("data-theme"));
+    if (wbColors !== "dark") fails.push(`print-pdf /workbook/: expected dark theme before print check, got ${wbColors}`);
     await page.emulateMedia({ media: "print" });
     const printBg = await page.evaluate(() => [getComputedStyle(document.body).color, getComputedStyle(document.body).backgroundColor]);
     if (printBg[0] !== "rgb(0, 0, 0)" || printBg[1] !== "rgb(255, 255, 255)") {
@@ -82,9 +81,9 @@ export async function checkPrintPdf(browser, fails) {
     const coverIdx = pageWith(wbPages, "COVERLEAD");
     if (coverIdx !== 0) fails.push(`print-pdf /workbook/: COVERLEAD expected page 1, got ${coverIdx + 1}`);
     const compact = (p) => p.text.replace(/\s+/g, "");
-    if (wbPages[0] && /Example/.test(compact(wbPages[0]))) fails.push("print-pdf /workbook/: footer leaked onto cover page");
-    const nonCoverFooter = wbPages.slice(1).some((p) => compact(p).includes('©2026"Example"\\Press'));
-    if (!nonCoverFooter) fails.push("print-pdf /workbook/: escaped footer missing from non-cover pages");
+    if (wbPages[0] && (/Example/.test(compact(wbPages[0])) || /1\/\d+/.test(compact(wbPages[0])))) fails.push("print-pdf /workbook/: footer or counter leaked onto cover page");
+    const nonCoverFooter = wbPages.length > 1 && wbPages.slice(1).every((p) => compact(p).includes('©2026"Example"\\Press'));
+    if (!nonCoverFooter) fails.push("print-pdf /workbook/: escaped footer missing from one or more non-cover pages");
     const beforeIdx = pageWith(wbPages, "BEFORECUT");
     const afterIdx = pageWith(wbPages, "AFTERCUT");
     if (beforeIdx < 0 || afterIdx <= beforeIdx) fails.push(`print-pdf /workbook/: hr break failed (before=${beforeIdx + 1}, after=${afterIdx + 1})`);
@@ -95,7 +94,9 @@ export async function checkPrintPdf(browser, fails) {
     if (faqIdx !== pageWith(wbPages, "RUNONCHECK")) fails.push("print-pdf /workbook/: run-on checklist did not stay with FAQ page");
     const wideIdx = pageWith(wbPages, "WIDECELL");
     if (wideIdx < 0 || !(wbPages[wideIdx].width > wbPages[wideIdx].height)) fails.push(`print-pdf /workbook/: WIDECELL page not landscape (idx=${wideIdx + 1})`);
-    if (coverIdx >= 0 && !(wbPages[coverIdx].height > wbPages[coverIdx].width)) fails.push("print-pdf /workbook/: cover page not portrait");
+    wbPages.forEach((p, i) => {
+      if (i !== wideIdx && !(p.height > p.width)) fails.push(`print-pdf /workbook/: page ${i + 1} unexpectedly landscape (${p.width}x${p.height})`);
+    });
     const wbCsp = await page.evaluate(() => window.mtCsp.filter((v) => !v.startsWith("style-src-attr")));
     if (wbCsp.length) fails.push(`print-pdf /workbook/: CSP violations: ${wbCsp.join(", ")}`);
 
@@ -105,10 +106,15 @@ export async function checkPrintPdf(browser, fails) {
       figs: [...document.querySelectorAll("figure.mt-figure:not(.mt-math) figcaption")].map((f) => getComputedStyle(f, "::before").content),
       eqs: [...document.querySelectorAll("figure.mt-math")].map((f) => getComputedStyle(f, "::after").content),
     }));
-    if (counters.figs.length !== 2 || counters.eqs.length !== 1) fails.push(`print-pdf /paper/: expected 2 figs & 1 eq, got ${JSON.stringify(counters)}`);
+    if (counters.figs.length !== 2 || counters.eqs.length !== 1 || !counters.figs.every((c) => c.includes("counter(mt-f)")) || !counters.eqs[0].includes("counter(mt-e)")) {
+      fails.push(`print-pdf /paper/: unexpected screen counters ${JSON.stringify(counters)}`);
+    }
     await page.emulateMedia({ media: "print" });
     const pPages = inspectPdf(await page.pdf({ preferCSSPageSize: true, printBackground: true }));
     checked += 1;
+    pPages.forEach((p, i) => {
+      if (!(p.height > p.width)) fails.push(`print-pdf /paper/: page ${i + 1} unexpectedly landscape (${p.width}x${p.height})`);
+    });
     const allPaperText = pPages.map(compact).join("\n");
     if (!/NOTEONE/.test(allPaperText) || !/NOTETWO/.test(allPaperText)) fails.push("print-pdf /paper/: footnotes missing from PDF");
     if (!/Figure1/.test(allPaperText) || !/Figure2/.test(allPaperText) || !/\(1\)/.test(allPaperText)) fails.push("print-pdf /paper/: figure/equation counters missing in PDF");

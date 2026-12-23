@@ -36,11 +36,15 @@ class PrintConfigTest < CheckerCase
   end
 
   def test_rejects_multiline_or_non_string_footer
-    ["line1\nline2", "line1\rline2", 123].each do |val|
+    ["line1\nline2", "line1\rline2", "a\fb", 123].each do |val|
       config({ "footer" => val })
       o, code = check
       assert_equal 1, code
-      assert_match(/single-line string/, o)
+      assert_match(/without control characters/, o)
     end
+    config({ "footer" => 'a #{1+1} b' })
+    o, code = check
+    assert_equal 1, code
+    assert_match(/Sass interpolation/, o)
   end
 end

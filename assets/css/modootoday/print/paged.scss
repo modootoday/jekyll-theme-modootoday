@@ -5,8 +5,8 @@
 {%- assign _ps = "A4" -%}{%- assign _pf = "" -%}
 {%- if _mp.size == "Letter" -%}{%- assign _ps = "Letter" -%}{%- endif -%}
 {%- if _mp.footer -%}
-{%- assign _bs = '\' -%}{%- assign _bs2 = '\\' -%}{%- assign _q2 = '\"' -%}
-{%- assign _pf = _mp.footer | append: "" | strip_newlines | strip | append: "X" | split: _bs | join: _bs2 -%}
+{%- assign _bs = '\' -%}{%- assign _bs2 = '\\' -%}{%- assign _q2 = '\"' -%}{%- assign _hi = '\23 {' -%}
+{%- assign _pf = _mp.footer | append: "" | strip_newlines | strip | append: "X" | split: _bs | join: _bs2 | split: "#{" | join: _hi -%}
 {%- assign _pl = _pf.size | minus: 1 -%}
 {%- assign _pf = _pf | slice: 0, _pl | replace: '"', _q2 -%}
 {%- endif -%}

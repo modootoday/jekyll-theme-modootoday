@@ -1,5 +1,5 @@
-// Zero-dependency PDF inspector for real Chromium page.pdf() output: extracts per-page MediaBox dimensions
-// and visible text (handling FlateDecode streams, literal/hex PDF strings, and ToUnicode CMaps).
+// Zero-dependency PDF inspector for real Chromium page.pdf() output: walks the /Catalog -> /Pages -> /Kids tree
+// and extracts per-page effective box dimensions (/CropBox or /MediaBox, respecting /Rotate) and visible text.
 import zlib from "node:zlib";
 
 function parseObjects(buf) {
@@ -15,25 +15,23 @@ function parseObjects(buf) {
 function getStream(objBuf) {
   const lat = objBuf.toString("latin1"), si = lat.indexOf("stream");
   if (si === -1) return null;
-  let dataStart = si + 6;
-  if (objBuf[dataStart] === 0x0d && objBuf[dataStart + 1] === 0x0a) dataStart += 2;
-  else if (objBuf[dataStart] === 0x0a || objBuf[dataStart] === 0x0d) dataStart += 1;
+  let start = si + 6;
+  if (objBuf[start] === 0x0d && objBuf[start + 1] === 0x0a) start += 2;
+  else if (objBuf[start] === 0x0a || objBuf[start] === 0x0d) start += 1;
   const ei = lat.lastIndexOf("endstream");
-  if (ei === -1 || ei < dataStart) return null;
-  let slice = objBuf.subarray(dataStart, ei);
+  if (ei === -1 || ei < start) return null;
+  let slice = objBuf.subarray(start, ei);
   while (slice.length > 0 && (slice[slice.length - 1] === 0x0a || slice[slice.length - 1] === 0x0d)) slice = slice.subarray(0, slice.length - 1);
-  if (/\/FlateDecode\b/.test(lat.slice(0, si))) {
-    try { return zlib.inflateSync(slice); } catch { return slice; }
-  }
+  if (/\/FlateDecode\b/.test(lat.slice(0, si))) return zlib.inflateSync(slice);
   return slice;
 }
 
 function parseCMap(text) {
   const map = new Map();
   const hexToStr = (h) => {
-    let out = "";
-    for (let i = 0; i + 3 < h.length; i += 4) out += String.fromCharCode(parseInt(h.slice(i, i + 4), 16));
-    return out;
+    const codes = [];
+    for (let i = 0; i + 3 < h.length; i += 4) codes.push(parseInt(h.slice(i, i + 4), 16));
+    return String.fromCharCode(...codes);
   };
   for (const blk of text.matchAll(/beginbfchar([\s\S]*?)endbfchar/g)) {
     for (const pair of blk[1].matchAll(/<([0-9A-Fa-f]+)>\s*<([0-9A-Fa-f]+)>/g)) map.set(pair[1].toUpperCase(), hexToStr(pair[2]));
@@ -52,8 +50,9 @@ function parseCMap(text) {
 function buildFontMaps(objs, resDict) {
   const maps = new Map();
   const fm = resDict.match(/\/Font\s+(\d+)\s+\d+\s+R/);
-  const inline = resDict.match(/\/Font\s*<<([\s\S]*?)>>/);
-  const fontDict = fm && objs.has(Number(fm[1])) ? objs.get(Number(fm[1])).toString("latin1") : (inline ? inline[1] : resDict);
+  const inlineIdx = resDict.indexOf("/Font");
+  const inline = inlineIdx !== -1 && !fm ? resDict.slice(inlineIdx) : "";
+  const fontDict = fm && objs.has(Number(fm[1])) ? objs.get(Number(fm[1])).toString("latin1") : (inline || resDict);
   for (const ref of fontDict.matchAll(/\/(\S+)\s+(\d+)\s+\d+\s+R/g)) {
     const fObj = objs.get(Number(ref[2]));
     const tu = fObj && fObj.toString("latin1").match(/\/ToUnicode\s+(\d+)\s+\d+\s+R/);
@@ -66,9 +65,12 @@ function buildFontMaps(objs, resDict) {
 function decodeHex(hex, cmap) {
   const h = hex.replace(/\s+/g, "").toUpperCase();
   if (cmap && cmap.size > 0) {
-    const keyLen = [...cmap.keys()][0].length;
+    const lens = [...new Set([...cmap.keys()].map((k) => k.length))].sort((a, b) => b - a);
     let out = "";
-    for (let i = 0; i + keyLen <= h.length; i += keyLen) out += cmap.get(h.slice(i, i + keyLen)) ?? "";
+    for (let i = 0; i < h.length; ) {
+      const hit = lens.find((l) => i + l <= h.length && cmap.has(h.slice(i, i + l)));
+      if (hit) { out += cmap.get(h.slice(i, i + hit)); i += hit; } else i += 2;
+    }
     return out;
   }
   let out = "";
@@ -96,30 +98,49 @@ function extractStreamText(streamText, fontMaps) {
   return out.replace(/[ \t]+/g, " ");
 }
 
-function getMediaBox(objs, dict) {
-  for (let i = 0, cur = dict; i < 6 && cur; i++) {
-    const mb = cur.match(/\/MediaBox\s*\[\s*([\d.-]+)\s+([\d.-]+)\s+([\d.-]+)\s+([\d.-]+)\s*\]/);
-    if (mb) return { width: Number(mb[3]) - Number(mb[1]), height: Number(mb[4]) - Number(mb[2]) };
+function getPageBox(objs, dict) {
+  let width = 0, height = 0, rot = 0, foundBox = false, foundRot = false;
+  for (let i = 0, cur = dict; i < 8 && cur && (!foundBox || !foundRot); i++) {
+    if (!foundBox) {
+      const box = cur.match(/\/(?:CropBox|MediaBox)\s*\[\s*([\d.-]+)\s+([\d.-]+)\s+([\d.-]+)\s+([\d.-]+)\s*\]/);
+      if (box) { width = Math.abs(Number(box[3]) - Number(box[1])); height = Math.abs(Number(box[4]) - Number(box[2])); foundBox = true; }
+    }
+    if (!foundRot) {
+      const r = cur.match(/\/Rotate\s+(-?\d+)/);
+      if (r) { rot = ((Number(r[1]) % 360) + 360) % 360; foundRot = true; }
+    }
     const p = cur.match(/\/Parent\s+(\d+)\s+\d+\s+R/);
     cur = p && objs.has(Number(p[1])) ? objs.get(Number(p[1])).toString("latin1") : null;
   }
-  return { width: 0, height: 0 };
+  return rot === 90 || rot === 270 ? { width: height, height: width } : { width, height };
+}
+
+function collectPageIds(objs) {
+  const catalog = [...objs.values()].map((b) => b.toString("latin1")).find((s) => /\/Type\s*\/Catalog\b/.test(s));
+  const rootRef = catalog && catalog.match(/\/Pages\s+(\d+)\s+\d+\s+R/);
+  if (!rootRef) return [...objs.entries()].filter(([, b]) => /\/Type\s*\/Page(?!s)\b/.test(b.toString("latin1"))).map(([id]) => id);
+  const out = [], walk = (id) => {
+    const lat = objs.has(id) ? objs.get(id).toString("latin1") : "";
+    if (/\/Type\s*\/Page(?!s)\b/.test(lat)) { out.push(id); return; }
+    const kids = lat.match(/\/Kids\s*\[([\s\S]*?)\]/);
+    if (kids) for (const r of kids[1].matchAll(/(\d+)\s+\d+\s+R/g)) walk(Number(r[1]));
+  };
+  walk(Number(rootRef[1]));
+  return out;
 }
 
 export function inspectPdf(buf) {
   const objs = parseObjects(buf), pages = [];
-  for (const [, objBuf] of objs) {
-    const lat = objBuf.toString("latin1");
-    if (!/\/Type\s*\/Page(?!s)\b/.test(lat)) continue;
-    const { width, height } = getMediaBox(objs, lat);
+  for (const id of collectPageIds(objs)) {
+    const lat = objs.get(id).toString("latin1"), { width, height } = getPageBox(objs, lat);
     const rr = lat.match(/\/Resources\s+(\d+)\s+\d+\s+R/);
     const resDict = rr && objs.has(Number(rr[1])) ? objs.get(Number(rr[1])).toString("latin1") : lat;
     const fontMaps = buildFontMaps(objs, resDict), refs = [];
     const arr = lat.match(/\/Contents\s*\[([\s\S]*?)\]/);
     if (arr) for (const r of arr[1].matchAll(/(\d+)\s+\d+\s+R/g)) refs.push(Number(r[1]));
     else { const one = lat.match(/\/Contents\s+(\d+)\s+\d+\s+R/); if (one) refs.push(Number(one[1])); }
-    const text = refs.map((id) => {
-      const st = objs.has(id) ? getStream(objs.get(id)) : null;
+    const text = refs.map((cid) => {
+      const st = objs.has(cid) ? getStream(objs.get(cid)) : null;
       return st ? extractStreamText(st.toString("latin1"), fontMaps) : "";
     }).join("\n");
     pages.push({ width, height, text });

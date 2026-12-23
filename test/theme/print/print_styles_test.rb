@@ -51,6 +51,10 @@ class PrintStylesTest < Minitest::Test
     assert_match(/size:\s*Letter/, css)
     assert_match(/size:\s*Letter landscape/, css)
     assert_match(/content:\s*(?:"© 2026 \\"Example\\" \\\\ Press"|'© 2026 "Example" \\\\ Press')/, css)
+    s2 = build({ "print" => { "size" => "A4", "footer" => 'a #{1+1} b' } }, { "index.md" => "---\ntitle: Home\n---\n# Home\n" })
+    css2 = File.read(File.join(s2, "assets/css/modootoday/print/paged.css"))
+    refute_match(/content:\s*["']a 2 b["']/, css2, "Sass interpolation must not evaluate")
+    assert_match(/content:\s*["']a (?:#|\\23\s*)\{1\+1\} b["']/, css2)
   end
 
   def test_workbook_links_sheets_and_section_print_classes
