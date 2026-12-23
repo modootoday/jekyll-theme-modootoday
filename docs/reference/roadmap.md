@@ -2,7 +2,7 @@
 nav_order: 50
 title: Roadmap
 description: What the theme supports today, which stacks it runs on, and the themes of the work planned next.
-last_modified_at: 2026-12-23T21:05:01+00:00
+last_modified_at: 2026-12-23T22:27:27+00:00
 ---
 # Roadmap
 
@@ -37,6 +37,7 @@ last_modified_at: 2026-12-23T21:05:01+00:00
 - Opt-in print extensions (`modootoday.print: {size: A4|Letter, footer}`, page `print: workbook|paper`, section `print: false|only|{break: none, page: landscape}`, `---` print breaks, expanded `details`/FAQ answers on styled pages, screen and print numbering excluding `.mt-math`) and real headless Chromium PDF checks.
 - Opt-in "Print / Save as PDF" `page-actions` button when `modootoday.print` is enabled (`print.js`, `data-mt-print-act`, `page_actions.print`, works with or without a Markdown twin, strict CSP clean, keyboard navigation for visible menu buttons), automatic marketplace `generator.version` sync on starter publishing (`>= 1.22.0`), sharded CI and Lighthouse budget runs, and live docs adoption of `search.palette`, `schema.strict`, and `speculation-rules`.
 - Opt-in two-pass headless Chromium PDF build (`script/pdf/build-pdf.mjs`) with bookmark mismatch checks and `textContent`-only TOC injection (`[data-mt-pdf-toc]`), gated starter workflow PDF step (`>= 1.23.0`, `modootoday.print.pdf: true`, conditional `fonts-noto-cjk`), front matter table captions (`tables:`, `mt-t` counter, `print.table`), running headers (`modootoday.print.header`), workbook cover metadata (`edition`, `date`, `author`/`authors`), and the self-contained [Print and PDF migration](../recipes/print-migration.md) checklist and fixture.
+- Opt-in Search v2 (`fuzzy`, `synonyms`, weighted ranking, `facets`), stdlib-only OpenAPI 3.x generator (`modootoday-stubs --openapi`), optional `script/media/{images,og-cards}.mjs`, build-time `modootoday.backlinks`, thin `layout: changelog-feed`, opt-in SAM `0.2.0-draft` / Agent Skills Discovery `0.2.0` helpers, `aipref` / `c2pa` sidecar checks, `QA_TT=1` Trusted Types enforcement audit, and recipes under `docs/recipes/standards/` and `docs/recipes/media/`.
 
 ## Compatibility
 

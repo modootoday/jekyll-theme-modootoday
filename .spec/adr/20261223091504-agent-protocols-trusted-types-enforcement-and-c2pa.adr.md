@@ -1,7 +1,7 @@
 ---
 id: adr:modootoday/20261223091504
 title: Agent protocol upgrades, Trusted Types enforcement QA, and C2PA guidance
-status: draft
+status: active
 created: 2026-12-23T09:15:04Z
 updated: 2026-12-23T09:15:04Z
 rel:
