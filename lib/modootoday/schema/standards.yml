@@ -11,11 +11,12 @@ domains:
     - { id: sri, name: Subresource Integrity, version: rec, status: active, url: "https://www.w3.org/TR/SRI/" }
     - { id: web-app-manifest, name: Web App Manifest & Service Workers, version: living, status: active, url: "https://www.w3.org/TR/appmanifest/" }
     - { id: w3c-push-api, name: W3C Push API & RFC 8292 VAPID, version: living, status: active, spec: "adr:modootoday/20261222223502", url: "https://www.w3.org/TR/push-api/" }
-    - { id: trusted-types, name: Trusted Types, version: draft, status: experimental, spec: "adr:modootoday/20261222021004", url: "https://www.w3.org/TR/trusted-types/" }
+    - { id: trusted-types, name: Trusted Types, version: draft, status: experimental, spec: "adr:modootoday/20261223091504", url: "https://www.w3.org/TR/trusted-types/" }
   tokens_and_media:
     - { id: dtcg, name: Design Tokens Format Module, version: "legacy+2025.10", status: active, spec: "adr:modootoday/20261221163514", url: "https://www.designtokens.org/tr/2025.10/format/" }
     - { id: gfm, name: "GitHub Flavored Markdown (+ Alerts)", version: "0.29-gfm", status: active, spec: "sot:modootoday/md-components", url: "https://github.github.com/gfm/" }
     - { id: mathml-core, name: "MathML Core (via KaTeX 0.19.1)", version: core, status: active, url: "https://www.w3.org/TR/mathml-core/" }
+    - { id: c2pa, name: C2PA Content Credentials, version: "2.x", status: experimental, spec: "adr:modootoday/20261223091504", url: "https://c2pa.org/specifications/" }
   discovery_and_syndication:
     - { id: schema-org, name: Schema.org, version: "v30.1", status: active, url: "https://schema.org/" }
     - { id: json-ld, name: JSON-LD, version: "1.1", status: active, url: "https://www.w3.org/TR/json-ld11/" }
@@ -31,7 +32,8 @@ domains:
     - { id: llms-txt, name: llms.txt, version: v2, status: active, url: "https://llmstxt.org/" }
     - { id: webmcp, name: "WebMCP (document.modelContext)", version: draft, status: experimental, spec: "adr:modootoday/20261219144501", url: "https://webmachinelearning.github.io/webmcp/" }
     - { id: nlweb, name: NLWeb SchemaMap / Schema Feed, version: "0.1", status: experimental, url: "https://github.com/nlweb-ai/NLWeb" }
-    - { id: sam, name: Static Agent Marketplace, version: "0.1.0-draft", status: active, spec: "adr:modootoday/20261219135600", url: "https://static-agent-marketplace.org/spec/draft/" }
+    - { id: sam, name: Static Agent Marketplace, version: "0.1.0-draft+0.2.0-draft", status: active, spec: "adr:modootoday/20261223091504", url: "https://static-agent-marketplace.org/spec/draft/" }
+    - { id: agent-skills-discovery, name: Agent Skills Discovery, version: "0.2.0", status: experimental, spec: "adr:modootoday/20261223091504", url: "https://github.com/agentskills/agentskills" }
   engineering_and_portability:
     - { id: semver, name: Semantic Versioning, version: "2.0.0", status: active, url: "https://semver.org/" }
     - { id: keep-a-changelog, name: Keep a Changelog, version: "1.1.0", status: active, url: "https://keepachangelog.com/" }

@@ -1,7 +1,7 @@
 ---
 id: adr:modootoday/20261223091505
 title: Search v2 enhancements, OpenAPI docs, media/OG pipeline, backlinks, changelog feed, and core cap hygiene
-status: draft
+status: active
 created: 2026-12-23T09:15:05Z
 updated: 2026-12-23T09:15:05Z
 rel:
@@ -13,7 +13,7 @@ rel:
 
 ## Context
 
-`adr:modootoday/202619133603` delivered per-language search shards with heading anchors, and `adr:modootoday/20261222021005` added the opt-in command palette dialog. Several high-value opt-in capabilities remain open before Stage 4 (`v2.0.0`): richer search relevance and filtering, static API docs from OpenAPI specs, build-time modern image/OG card generation, internal backlinks, a dedicated changelog feed, and reclaiming headroom in the core stylesheet (`5760` B gzip cap).
+`adr:modootoday/20261219133603` delivered per-language search shards with heading anchors, and `adr:modootoday/20261222021005` added the opt-in command palette dialog. Several high-value opt-in capabilities remain open before Stage 4 (`v2.0.0`): richer search relevance and filtering, static API docs from OpenAPI specs, build-time modern image/OG card generation, internal backlinks, a dedicated changelog feed, and reclaiming headroom in the core stylesheet (`5760` B gzip cap).
 
 ## Decision
 

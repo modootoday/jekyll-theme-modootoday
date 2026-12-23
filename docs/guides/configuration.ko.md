@@ -2,7 +2,7 @@
 lang: ko
 permalink: /ko/guides/configuration/
 translation_of: true
-source_rev: sha256:5f664be13968
+source_rev: sha256:5479f5b253c2
 nav_order: 20
 title: 설정
 description: _config.yml의 modootoday 키 아래에 두는 사이트 전체 설정을 모두 정리하고, 각 설정의 기본값, 바뀌는 점, 자세히 설명하는 페이지를 알려 줍니다.
@@ -12,7 +12,7 @@ sections:
   - head
   - i18n
   - registry
-last_modified_at: 2026-12-23T21:05:01+00:00
+last_modified_at: 2026-12-23T22:27:27+00:00
 ---
 # 설정
 
@@ -28,7 +28,7 @@ modootoday:
   nav: main
 ```
 
-설명이 굵은 릴리스 번호로 시작하는 행은 그 번호의 릴리스가 추가한 키, 또는 기존 키의 새 형식(`edit_url: auto` 등)입니다. 더 오래된 gem에 고정한 사이트에는 아직 없습니다. **1.8** 표시가 있는 키는 `llms`, **1.7** 표시가 있는 키는 `heading_anchors`, `og_image`, `pwa`, `edit_url`, `feedback`, `build_link`, `banner`, `print`이고, **1.11** 표시가 있는 키는 `color`, `view_transitions`, `embed_consent`, `preset`이고, **1.13** 표시가 있는 키는 `feed`, `tabs_sync`, `zoom`, `reading_progress`, `content_visibility`이고, **1.14** 표시가 있는 키는 `robots`, `translation_lag`, `webmcp`, `marketplace`이고, **1.16** 표시가 있는 키는 `comments`, **1.20** 표시가 있는 키는 `versions`, **1.21**·**1.22**·**1.23** 확장은 `print`입니다. 릴리스마다 추가된 내용은 [마이그레이션과 업그레이드](upgrade.ko.md#업그레이드)에 있습니다.
+설명이 굵은 릴리스 번호로 시작하는 행은 그 번호의 릴리스가 추가한 키, 또는 기존 키의 새 형식(`edit_url: auto` 등)입니다. 더 오래된 gem에 고정한 사이트에는 아직 없습니다. **1.8** 표시가 있는 키는 `llms`, **1.7** 표시가 있는 키는 `heading_anchors`, `og_image`, `pwa`, `edit_url`, `feedback`, `build_link`, `banner`, `print`이고, **1.11** 표시가 있는 키는 `color`, `view_transitions`, `embed_consent`, `preset`이고, **1.13** 표시가 있는 키는 `feed`, `tabs_sync`, `zoom`, `reading_progress`, `content_visibility`이고, **1.14** 표시가 있는 키는 `robots`, `translation_lag`, `webmcp`, `marketplace`이고, **1.16** 표시가 있는 키는 `comments`, **1.20** 표시가 있는 키는 `versions`, **1.21**·**1.22**·**1.23** 확장은 `print`, **1.24** 표시가 있는 키는 `backlinks`(`search`, `marketplace` 선택형 확장 포함)입니다. 릴리스마다 추가된 내용은 [마이그레이션과 업그레이드](upgrade.ko.md#업그레이드)에 있습니다.
 
 | 키 | 기본값 | 하는 일 |
 |---|---|---|
@@ -95,6 +95,7 @@ modootoday:
 | `banner` | 없음 | **1.7** `{text: "…", url: /path/, link: "더 보기"}`면 모든 페이지에 공지 막대를 표시합니다. `text`가 없을 때 `release: latest`는 빌드 시점에 `site.github`에서 저장소의 최신 릴리스 버전과 그 릴리스로 가는 "새 기능 보기" 링크를 알리고(태그 앞의 `v`는 뺍니다), GitHub Pages 밖에서는 `latest_release`가 있는 `github:` 맵에서 읽습니다(예시는 헤드와 SEO에 있습니다). `release: {version, url}`은 적은 값으로 같은 막대를 만듭니다. 맵을 따로 둔 설정 파일에 넣었다면 검사기에도 함께 넘깁니다(`modootoday-check --config=_config.yml,<파일>`). |
 | `print` | `false` | **1.7** `true`면 인쇄할 때만 불러오는 인쇄용 스타일시트를 더합니다. 머리글, 메뉴, 배너, 업데이트 알림, 설치 섹션, 페이지 아래 링크를 빼고, 흰 바탕에 검은 글자로 인쇄하며, 탭 패널을 모두 인쇄하고, 링크 뒤에 주소를 붙이고, 그림·코드·표가 페이지 사이에서 끊기지 않게 합니다. `details`, 아코디언, FAQ 항목은 독자가 먼저 열지 않으면 요약만 인쇄됩니다. **1.21** 맵 `{size: A4|Letter, footer: "..."}`(`size` 기본값 `A4`, 줄바꿈 없는 한 줄 `footer`)를 지정하면 쪽 나눔 확장을 켭니다. 페이지 `print: workbook`·`paper`(`paper`는 `author:`/`authors:`와 함께 선택형 `affiliations:`·`keywords:` 지원), 섹션 `print: false`(화면 전용)·`only`(인쇄 전용, HTML과 Markdown 사본에 남으므로 비밀 금지)·`{break: none}`·`{page: landscape}`, 펼쳐진 `details`/FAQ 인쇄, 양식 지정 페이지의 `---` 쪽 자르기를 지원하며 기존 `print: true` 출력은 바뀌지 않습니다. **1.22** `print`가 켜져 있으면(`true` 또는 맵) `page-actions` 메뉴에 "인쇄 / PDF로 저장" 버튼도 나타납니다(`print.js`, `data-mt-print-act`, Markdown 버전이 없어도 동작, JS나 `window.print`가 없으면 숨김). **1.23** 맵은 한 줄 `header: "..."`(표지에서는 숨김, `footer`와 같은 이스케이프 규칙)와 `pdf: true`(`>= 1.23.0` 스타터 워크플로 2패스 PDF 빌드 활성화)도 받으며, 페이지는 `tables: [{index, caption}]`(`mt-t` 카운터 시맨틱 `<caption>`)와 `print: workbook` 표지 메타데이터(`edition:`, `date:`, `author:`/`authors:`)를 지원합니다. [인쇄 및 PDF 마이그레이션](../recipes/print-migration.ko.md)을 참고하세요. |
 | `back_to_top` | `false` | `true`면 모든 페이지 끝에 맨 위로 링크를 더합니다. |
+| `backlinks` | `false` | **1.24** `true`면 `site.pages`와 `site.posts`에서 빌드 시점 내부 역링크 목록을 출력합니다(JS 없음, 엄격한 CSP 준수). |
 | `reading_progress` | `false` | **1.13** `true`면 창 위쪽에 스크롤할수록 채워지는 가는 막대를 더합니다. CSS만으로 그리고 스크린 리더에는 보이지 않습니다. front matter `reading_progress: false`로 한 페이지에서 끕니다. [읽기 진행 표시](accessibility.ko.md#읽기-진행-표시)를 보세요. |
 | `content_visibility` | `false` | **1.13** `true`면 긴 페이지에서 화면 밖 섹션은 독자가 근처까지 스크롤할 때까지 브라우저가 그리지 않습니다. [긴 페이지](performance.ko.md#긴-페이지)를 보세요. |
 | `loading` | `false` | `true`면 직접 만든 스크립트를 위해 스피너·스켈레톤 스타일을 모든 페이지에서 불러옵니다. |
