@@ -22,7 +22,7 @@ export function init(root) {
   menus.forEach((d) => {
     d.addEventListener("toggle", () => d.open && menus.forEach((o) => o != d && close(o)));
     d.addEventListener("keydown", (e) => {
-      const list = [...d.querySelectorAll("ul a")];
+      const list = [...d.querySelectorAll("ul a, ul li:not([hidden]) > button")];
       const i = list.indexOf(doc.activeElement);
       const k = e.key;
       if (k == "Escape" && d.open) {

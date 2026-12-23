@@ -11,7 +11,7 @@ toc: {label: في هذه الصفحة}
 anchor: {label: "رابط إلى القسم: [name]"}
 theme: {toggle: الوضع الداكن}
 sidebar: {label: "المستندات"}
-page_actions: {label: "إجراءات الصفحة", copy: "نسخ الصفحة", copy_ai: "نسخ للذكاء الاصطناعي", view: "عرض بصيغة Markdown", source: "المصدر", offline_save: "إتاحة دون اتصال", offline_saved: "حُفظت للقراءة دون اتصال", offline_remove: "إزالة النسخة المحفوظة", offline_removed: "أُزيلت النسخة المحفوظة"}
+page_actions: {label: "إجراءات الصفحة", copy: "نسخ الصفحة", copy_ai: "نسخ للذكاء الاصطناعي", view: "عرض بصيغة Markdown", source: "المصدر", offline_save: "إتاحة دون اتصال", offline_saved: "حُفظت للقراءة دون اتصال", offline_remove: "إزالة النسخة المحفوظة", offline_removed: "أُزيلت النسخة المحفوظة", print: "طباعة / حفظ بصيغة PDF"}
 breadcrumb: {label: مسار التنقل}
 nav: {label: القائمة الرئيسية, back_to_top: العودة إلى الأعلى, menu: القائمة}
 pagination: {label: الصفحات, prev: السابق, next: التالي}

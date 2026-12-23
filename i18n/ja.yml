@@ -11,7 +11,7 @@ toc: {label: このページの内容}
 anchor: {label: "セクション「[name]」へのリンク"}
 theme: {toggle: ダークモード}
 sidebar: {label: "ドキュメント"}
-page_actions: {label: "ページの操作", copy: "ページをコピー", copy_ai: "AI 向けにコピー", view: "Markdown で表示", source: "出典", offline_save: "オフラインで読めるようにする", offline_saved: "オフライン用に保存しました", offline_remove: "オフライン保存を削除", offline_removed: "オフライン保存を削除しました"}
+page_actions: {label: "ページの操作", copy: "ページをコピー", copy_ai: "AI 向けにコピー", view: "Markdown で表示", source: "出典", offline_save: "オフラインで読めるようにする", offline_saved: "オフライン用に保存しました", offline_remove: "オフライン保存を削除", offline_removed: "オフライン保存を削除しました", print: "印刷 / PDF として保存"}
 breadcrumb: {label: パンくずリスト}
 nav: {label: メインメニュー, back_to_top: ページの先頭へ, menu: メニュー}
 pagination: {label: ページ送り, prev: 前へ, next: 次へ}

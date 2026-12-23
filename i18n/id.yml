@@ -11,7 +11,7 @@ toc: {label: Di halaman ini}
 anchor: {label: "Tautan ke bagian: [name]"}
 theme: {toggle: Mode gelap}
 sidebar: {label: "Dokumentasi"}
-page_actions: {label: "Tindakan halaman", copy: "Salin halaman", copy_ai: "Salin untuk AI", view: "Lihat sebagai Markdown", source: "Sumber", offline_save: "Sediakan offline", offline_saved: "Disimpan untuk dibaca offline", offline_remove: "Hapus salinan offline", offline_removed: "Salinan offline dihapus"}
+page_actions: {label: "Tindakan halaman", copy: "Salin halaman", copy_ai: "Salin untuk AI", view: "Lihat sebagai Markdown", source: "Sumber", offline_save: "Sediakan offline", offline_saved: "Disimpan untuk dibaca offline", offline_remove: "Hapus salinan offline", offline_removed: "Salinan offline dihapus", print: "Cetak / Simpan sebagai PDF"}
 breadcrumb: {label: Jejak navigasi}
 nav: {label: Menu utama, back_to_top: Kembali ke atas, menu: Menu}
 pagination: {label: Halaman, prev: Sebelumnya, next: Berikutnya}
