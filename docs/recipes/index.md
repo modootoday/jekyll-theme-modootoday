@@ -2,7 +2,7 @@
 nav_order: 0
 title: Recipes
 description: Short how-tos for one task each, built on the guides, from figures and brand tokens to search, a strict CSP and pages generated from data.
-last_modified_at: 2026-12-17T03:22:26+00:00
+last_modified_at: 2026-12-23T21:09:19+00:00
 ---
 # Recipes
 
@@ -17,4 +17,5 @@ Each recipe solves one task on top of the guides.
 - [Tell readers about updates](updates.md) — Feeds, GitHub release notifications, an email form and the app's notice tell readers what changed; rebuild the site when a release is published.
 - [Installable site](pwa.md) — Let browsers install the site as an app and keep it readable offline, with a manifest built from the settings you already have and a service worker.
 - [Site types](site-types.md) — Which layouts make a product, company, documentation, blog or news, personal or community site, and the system pages every site needs.
+- [Print and PDF migration](print-migration.md) — Self-contained checklist for moving multi-page technical guides to paged print mode, table captions, running headers, and two-pass PDF builds.
 <!-- spec:docs-index:end -->

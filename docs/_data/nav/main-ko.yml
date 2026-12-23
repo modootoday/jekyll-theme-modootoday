@@ -89,6 +89,7 @@
     - {title: 독자에게 업데이트 알리기, url: /ko/recipes/updates/}
     - {title: 설치할 수 있는 사이트, url: /ko/recipes/pwa/}
     - {title: 사이트 유형, url: /ko/recipes/site-types/}
+    - {title: 인쇄 및 PDF 마이그레이션, url: /ko/recipes/print-migration/}
 - title: 레퍼런스
   url: /ko/reference/
   items:

@@ -1,0 +1,7 @@
+---
+layout: twin
+twin_of: print-migration.ko.md
+lang: ko
+path: recipes/print-migration.ko.md.txt
+permalink: /ko/recipes/print-migration/index.md
+---
