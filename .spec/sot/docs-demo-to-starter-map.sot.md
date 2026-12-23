@@ -138,7 +138,7 @@ Starters per layout. "+" lists further starters that also show it.
 | blog, post | blog + saas, company |
 | archive | blog + conference, newsroom |
 | author | blog + course, newsroom |
-| feed | blog + newsroom |
+| feed, changelog-feed | blog + newsroom (opt-in `changelog-feed` wraps `feed` with `feed_source: data`; documented in the API guide) |
 | news, news-article | newsroom |
 | directory | saas (customers) |
 | portfolio | portfolio |
