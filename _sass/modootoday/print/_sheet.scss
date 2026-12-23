@@ -3,7 +3,7 @@
 // section are left out; tab panels all print with their titles. details and FAQ items print only their summary (no script).
 @page { margin: 1.5cm; }
 html, body { background: #fff !important; color: #000 !important; color-scheme: light; }
-.mt-skip, .mt-header, .mt-banner, .mt-back-to-top, .mt-showcase, .mt-sidebar, .mt-sidebar-mobile, .mt-doc-aside, .mt-toc-mobile, .mt-page-actions,
+.mt-skip, .mt-header, .mt-banner, .mt-back-to-top, .mt-showcase, .mt-sidebar, .mt-sidebar-mobile, .mt-doc-aside, .mt-toc-mobile, .mt-doc-bar, .mt-page-actions,
 .mt-nav-sheet, .mt-toast, .mt-c-install, .mt-anchor, .mt-page-feedback, .mt-pagination, .mt-search, .mt-footer,
 [role="tablist"] { display: none !important; }
 [role="tabpanel"][hidden], section[data-tabs] > h3[hidden] { display: block !important; }

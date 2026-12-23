@@ -11,6 +11,8 @@ export function init(root) {
     item.hidden = false;
     if (menu) {
       menu.hidden = false;
+      menu.removeAttribute("data-mt-print-pending");
+      menu.removeAttribute("aria-hidden");
     }
     b.addEventListener("click", () => {
       if (menu) {
