@@ -83,7 +83,7 @@ const unescapeLit = (s) => s.replace(/\\([nrtbf()\\]|[0-7]{1,3})/g, (_, e) =>
 
 function extractStreamText(streamText, fontMaps) {
   let font = null, out = "";
-  const tokRe = /\/(\S+)\s+[\d.]+\s+Tf|\[((?:\\.|[^\]])*)\]\s*TJ|\(((?:\\.|[^\\)])*)\)\s*Tj|<([0-9A-Fa-f\s]+)>\s*Tj|\bET\b|\bT\*/g;
+  const tokRe = /\/(\S+)\s+[\d.]+\s+Tf|\[((?:\\.|[^\\\]])*)\]\s*TJ|\(((?:\\.|[^\\)])*)\)\s*Tj|<([0-9A-Fa-f\s]+)>\s*Tj|\bET\b|\bT\*/g;
   for (const m of streamText.matchAll(tokRe)) {
     if (m[1]) font = m[1];
     else if (m[2]) {

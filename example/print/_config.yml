@@ -10,6 +10,7 @@ permalink: pretty
 exclude: [Gemfile, Gemfile.lock, README.md]
 modootoday:
   favicon: brand
+  csp: strict
   print: {size: A4, footer: "© 2026 Example Press"}
   math: {mode: static}
 defaults:
