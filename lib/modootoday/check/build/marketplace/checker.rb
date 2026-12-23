@@ -3,6 +3,7 @@
 require "json"
 require_relative "../../../marketplace/canonical"
 require_relative "paths"
+require_relative "v02_check"
 
 module Modootoday
   module Check
@@ -24,9 +25,8 @@ module Modootoday
         check_well_known(ctx)
         check_checksums(ctx, base)
         cat = check_catalog(ctx, base)
-        check_ai_catalog(ctx)
-        check_skills_index(ctx, cat)
-        check_claude_marketplace(ctx)
+        check_ai_catalog(ctx); check_skills_index(ctx, cat); check_claude_marketplace(ctx)
+        V02Check.check_c2pa_manifests(ctx, mp)
       end
 
       def check_delivery(ctx, base)
@@ -95,7 +95,7 @@ module Modootoday
         cat = check_canonical(ctx, rel)
         return ctx.errs << "#{rel}: missing from built site" unless cat
 
-        ctx.errs << "#{rel}: specVersion must be 0.1.0-draft" unless cat["specVersion"] == "0.1.0-draft"
+        V02Check.check_spec_version(ctx, rel, cat, ctx.mtc.is_a?(Hash) ? ctx.mtc["marketplace"] : nil)
         if cat.key?("siteUrl") && !Paths.https_origin?(cat["siteUrl"])
           ctx.errs << "#{rel}: siteUrl must be an https:// origin (got #{cat['siteUrl'].inspect})"
         end
@@ -121,7 +121,8 @@ module Modootoday
         return unless exists
 
         obj = check_canonical(ctx, ".well-known/agent-skills/index.json")
-        ctx.errs << ".well-known/agent-skills/index.json: missing skills array" unless obj.is_a?(Hash) && obj["skills"].is_a?(Array)
+        return ctx.errs << ".well-known/agent-skills/index.json: missing skills array" unless obj.is_a?(Hash) && obj["skills"].is_a?(Array)
+        V02Check.check_skills_index_v02(ctx, obj)
       end
 
       def check_claude_marketplace(ctx)
