@@ -117,3 +117,11 @@ starters:
     check: [--twins, --byte-exact=api]
     showcase: {style: bar}
     qa: ["", plugins/, plugins/lantern/, skills/, publishers/, submit/, policy/, search/]
+  - name: print
+    repo: modootoday/jekyll-theme-modootoday-print-starter
+    description: A print starter for jekyll-theme-modootoday, with a workbook and a paper that read on the web and print on A4 or Letter
+    languages: [en]
+    stacks: [github-pages, jekyll4]
+    check: [--twins]
+    showcase: {style: bar}
+    qa: ["", workbooks/first-website/, papers/reading-on-paper/]

@@ -6,7 +6,7 @@ source_rev: sha256:92f7c9749445
 nav_order: 50
 title: 로드맵
 description: 테마가 지금 지원하는 것, 동작하는 환경과 버전, 다음에 계획한 작업의 주제를 정리합니다. 작업 진행은 저장소의 이슈에서 따라갈 수 있습니다.
-last_modified_at: 2026-12-22T23:34:15+00:00
+last_modified_at: 2026-12-23T02:37:03+00:00
 ---
 # 로드맵
 
@@ -38,6 +38,7 @@ last_modified_at: 2026-12-22T23:34:15+00:00
 - Track A 스타터용 오프라인 Sigstore 번들 포함 `modootoday-cli` 릴리스 타볼 검증, Track B 워크플로용 엄격한 키의 `.jekyll-cache`, 병렬 `docs site QA` 샤딩과 320px 표 리플로우 반올림 수정, `1.x` 호환 스타일시트·히어로·읽기 진행 막대 검사.
 - 선택형 `layout: security-txt`(RFC 9116), `layout: speculation-rules`(WICG JSON), 점진적 `view-transition-class`, WCAG 2.2 SC 2.5.8 터치 대상 크기 감사, 테마 스크립트의 Trusted Types 싱크 정리, 선택형 `Cmd/Ctrl+K` 명령 팔레트(`modootoday.search.palette: true`).
 - 선택형 버전별 문서(`modootoday.versions`)의 Liquid 경로 매칭, 헤더·사이드바 전환기, 버전별 내비게이션, 구버전·미리보기 안내, `noindex_older`·검색 범위 제한. 그리고 조건부 `push-worker.js`와 RFC 8292 공개키 검사를 포함한 선택형 BYO 웹 푸시(`modootoday.pwa.push`, `c: push`).
+- 선택형 인쇄 확장(`modootoday.print: {size: A4|Letter, footer}`, 페이지 `print: workbook|paper`, 섹션 `print: false|only|{break: none, page: landscape}`, 양식 지정 페이지의 `---` 쪽 자르기 및 `details`/FAQ 펼침 인쇄, `.mt-math`를 제외한 화면·인쇄 자동 번호)과 헤드리스 Chromium 실제 PDF 검사.
 
 ## 호환성
 

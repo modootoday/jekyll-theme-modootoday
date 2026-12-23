@@ -185,7 +185,7 @@ showcase:
   docs_short: "Docs"
   use: "Usar esta plantilla"
   dismiss: "Ocultar durante esta visita"
-  starters: {docs: "Plantilla de documentación", blog: "Plantilla de blog", landing: "Plantilla de landing page", saas: "Plantilla de SaaS", help-center: "Plantilla de centro de ayuda", portfolio: "Plantilla de portafolio", company: "Plantilla de empresa", oss: "Plantilla de código abierto", course: "Plantilla de curso", newsroom: "Plantilla de sala de prensa", conference: "Plantilla de conferencia", podcast: "Plantilla de pódcast", marketplace: "Plantilla de marketplace"}
+  starters: {docs: "Plantilla de documentación", blog: "Plantilla de blog", landing: "Plantilla de landing page", saas: "Plantilla de SaaS", help-center: "Plantilla de centro de ayuda", portfolio: "Plantilla de portafolio", company: "Plantilla de empresa", oss: "Plantilla de código abierto", course: "Plantilla de curso", newsroom: "Plantilla de sala de prensa", conference: "Plantilla de conferencia", podcast: "Plantilla de pódcast", marketplace: "Plantilla de marketplace", print: "Plantilla de impresión"}
 pwa:
   offline_title: "Estás sin conexión"
   offline_text: "Esta página no está guardada en este dispositivo. Comprueba tu conexión e inténtalo de nuevo."
@@ -216,3 +216,6 @@ versions:
   older: "Estás viendo la documentación de [version]. Consulta la [latest] para la versión actual."
   preview: "Estás viendo la documentación preliminar de [version]. Consulta la [latest] para la versión actual."
   latest: "versión más reciente"
+print:
+  figure: "Figura"
+  keywords: "Palabras clave"

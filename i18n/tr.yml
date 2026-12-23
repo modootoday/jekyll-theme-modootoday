@@ -185,7 +185,7 @@ showcase:
   docs_short: "Belgeler"
   use: "Bu şablonu kullan"
   dismiss: "Bu ziyaret boyunca gizle"
-  starters: {docs: "Belge şablonu", blog: "Blog şablonu", landing: "Açılış sayfası şablonu", saas: "SaaS şablonu", help-center: "Yardım merkezi şablonu", portfolio: "Portfolyo şablonu", company: "Şirket şablonu", oss: "Açık kaynak şablonu", course: "Kurs şablonu", newsroom: "Haber merkezi şablonu", conference: "Konferans şablonu", podcast: "Podcast şablonu", marketplace: "Pazar yeri şablonu"}
+  starters: {docs: "Belge şablonu", blog: "Blog şablonu", landing: "Açılış sayfası şablonu", saas: "SaaS şablonu", help-center: "Yardım merkezi şablonu", portfolio: "Portfolyo şablonu", company: "Şirket şablonu", oss: "Açık kaynak şablonu", course: "Kurs şablonu", newsroom: "Haber merkezi şablonu", conference: "Konferans şablonu", podcast: "Podcast şablonu", marketplace: "Pazar yeri şablonu", print: "Baskı şablonu"}
 pwa:
   offline_title: "Çevrimdışısınız"
   offline_text: "Bu sayfa bu cihazda kayıtlı değil. Bağlantınızı kontrol edip yeniden deneyin."
@@ -216,3 +216,6 @@ versions:
   older: "[version] sürümünün belgelerini görüntülüyorsunuz. Güncel sürüm için [latest] sayfasına bakın."
   preview: "[version] sürümünün önizleme belgelerini görüntülüyorsunuz. Güncel sürüm için [latest] sayfasına bakın."
   latest: "en son sürüm"
+print:
+  figure: "Şekil"
+  keywords: "Anahtar kelimeler"

@@ -19,8 +19,20 @@ module Modootoday
         ctx.warns << "_config.yml: #{path}: true has no effect while modootoday.components leaves out figure"
       end
       Schema.register(Key.new(name: "zoom", type: :bool, check: zoom_on))
-      # print: true links the print sheet (chrome/print.css) with media="print".
-      Schema.register(Key.new(name: "print", type: :bool))
+      # print: true links chrome/print.css; a map {size, footer} also links the paged print extensions.
+      print_opts = lambda do |ctx, path, v|
+        next if [true, false].include?(v)
+        next ctx.errs << "_config.yml: #{path} must be true, false, or a map of size and footer" unless v.is_a?(Hash)
+        extra = v.keys - %w[size footer]
+        ctx.errs << "_config.yml: #{path} has unknown key(s) #{extra.join(', ')} (allowed: size, footer)" unless extra.empty?
+        if v.key?("size") && !%w[A4 Letter].include?(v["size"])
+          ctx.errs << "_config.yml: #{path}.size must be A4 or Letter (got #{v['size'].inspect})"
+        end
+        if v.key?("footer") && !(v["footer"].is_a?(String) && !v["footer"].match?(/[\r\n]/))
+          ctx.errs << "_config.yml: #{path}.footer must be a single-line string without newlines"
+        end
+      end
+      Schema.register(Key.new(name: "print", type: :any, check: print_opts))
       Schema.register(Key.new(name: "heading_anchors", type: :bool, check: anchor_on,
                               message: "must be true or false (true links each ## and ### heading to itself)"))
 

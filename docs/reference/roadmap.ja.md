@@ -6,7 +6,7 @@ source_rev: sha256:92f7c9749445
 nav_order: 50
 title: ロードマップ
 description: テーマがいまサポートしている機能、動作する環境とバージョン、次に計画している作業のテーマをまとめます。進み具合はリポジトリの Issue で追えます。
-last_modified_at: 2026-12-22T23:34:15+00:00
+last_modified_at: 2026-12-23T02:37:03+00:00
 ---
 # ロードマップ
 
@@ -38,6 +38,7 @@ last_modified_at: 2026-12-22T23:34:15+00:00
 - Track A スターター向けのオフライン Sigstore バンドル付き `modootoday-cli` リリースアーカイブ検証、Track B ワークフロー向けの厳密キー `.jekyll-cache`、並列 `docs site QA` シャーディングと 320px 表リフローの丸め修正、`1.x` 互換のスタイルシート・ヒーロー・読み進み表示チェック。
 - 任意の `layout: security-txt`（RFC 9116）、`layout: speculation-rules`（WICG JSON）、段階的な `view-transition-class`、WCAG 2.2 SC 2.5.8 ターゲットサイズ監査、テーマスクリプトの Trusted Types シンク整理、任意の `Cmd/Ctrl+K` コマンドパレット（`modootoday.search.palette: true`）。
 - 任意のバージョン別ドキュメント（`modootoday.versions`）の Liquid プレフィックス解決、ヘッダー・サイドバー切り替え、バージョン別ナビゲーション、旧版・プレビュー案内、`noindex_older`・検索スコープ制御。さらに条件付き `push-worker.js` と RFC 8292 公開鍵検証を備えた任意の BYO Web プッシュ（`modootoday.pwa.push`、`c: push`）。
+- 任意の印刷拡張（`modootoday.print: {size: A4|Letter, footer}`、ページ `print: workbook|paper`、セクション `print: false|only|{break: none, page: landscape}`、スタイル指定ページの `---` 改ページと `details`/FAQ 展開印刷、`.mt-math` を除いた画面・印刷の自動採番）とヘッドレス Chromium による実 PDF 検証。
 
 ## 互換性
 

@@ -8,7 +8,7 @@ sections:
   - head
   - i18n
   - registry
-last_modified_at: 2026-12-22T23:34:15+00:00
+last_modified_at: 2026-12-23T02:37:03+00:00
 ---
 # Configuration
 
@@ -24,7 +24,7 @@ modootoday:
   nav: main
 ```
 
-A description that starts with a release number in bold marks a key, or the newest form of an older one (such as `edit_url: auto`), that is new in the release that added it; a site pinned to an older gem does not have it yet. The key marked **1.8** is `llms`. The keys marked **1.7** are `heading_anchors`, `og_image`, `pwa`, `edit_url`, `feedback`, `build_link`, `banner` and `print`; the keys marked **1.11** are `color`, `view_transitions`, `embed_consent` and `preset`; the keys marked **1.13** are `feed`, `tabs_sync`, `zoom`, `reading_progress` and `content_visibility`; the keys marked **1.14** are `robots`, `translation_lag`, `webmcp` and `marketplace`; the key marked **1.16** is `comments`; the key marked **1.20** is `versions`. [Migrate and upgrade](upgrade.md#upgrading) lists what each release added.
+A description that starts with a release number in bold marks a key, or the newest form of an older one (such as `edit_url: auto`), that is new in the release that added it; a site pinned to an older gem does not have it yet. The key marked **1.8** is `llms`. The keys marked **1.7** are `heading_anchors`, `og_image`, `pwa`, `edit_url`, `feedback`, `build_link`, `banner` and `print`; the keys marked **1.11** are `color`, `view_transitions`, `embed_consent` and `preset`; the keys marked **1.13** are `feed`, `tabs_sync`, `zoom`, `reading_progress` and `content_visibility`; the keys marked **1.14** are `robots`, `translation_lag`, `webmcp` and `marketplace`; the key marked **1.16** is `comments`; the key marked **1.20** is `versions`; the **1.21** form extends `print`. [Migrate and upgrade](upgrade.md#upgrading) lists what each release added.
 
 | Key | Default | What it does |
 |---|---|---|
@@ -92,7 +92,7 @@ A description that starts with a release number in bold marks a key, or the newe
 | `back_to_top` | `false` | `true` adds a Back to top link at the end of every page. |
 | `reading_progress` | `false` | **1.13** `true` adds a thin bar along the top of the window that fills as the reader scrolls, drawn by CSS only and hidden from screen readers. Front matter `reading_progress: false` turns it off on one page. See [Reading progress](accessibility.md#reading-progress). |
 | `content_visibility` | `false` | **1.13** `true` lets the browser skip drawing off-screen sections of long pages until the reader scrolls near them. See [Long pages](performance.md#long-pages). |
-| `print` | `false` | **1.7** `true` adds a print stylesheet, loaded only for printing: it leaves out the header, menus, banner, update notice, install section and page footer links, prints black on white, prints every tab panel, adds each link's address after it, and keeps figures, code and tables on one page. A `details`, accordion or FAQ item prints only its summary unless a reader opens it first. |
+| `print` | `false` | **1.7** `true` adds a print stylesheet, loaded only for printing: it leaves out the header, menus, banner, update notice, install section and page footer links, prints black on white, prints every tab panel, adds each link's address after it, and keeps figures, code and tables on one page. A `details`, accordion or FAQ item prints only its summary unless a reader opens it first. **1.21** A map `{size: A4|Letter, footer: "..."}` (`size` defaults to `A4`; single-line `footer`, escaped in CSS) also enables paged extensions: page front matter `print: workbook` or `paper` (with optional `affiliations:` and `keywords:` alongside `author:`/`authors:` for `paper`), section `print: false` (screen only), `only` (print only; stays in HTML and Markdown twins, never secret), `{break: none}`, or `{page: landscape}`, expanded `details`/FAQ answers, and `---` as a print page break on styled pages. Existing `print: true` output is unchanged. |
 | `loading` | `false` | `true` loads the spinner and skeleton styles on every page, for your own scripts. |
 | `showcase` | off | `{enabled: true, style: bar, starter:, docs_url:, use_url:}`: on a starter's demo build, a bar (or with `style: pill` a floating pill) that links back to the theme's documentation. Set it in a demo-only config file. See [Starter demo showcase](../reference/showcase.md). |
 | `chart` | off | `{enabled: true, src:, integrity:}`: a line holding only `chart:<type>` right before a table makes the table a chart figure, which your Chart.js (`src`) draws. See [Charts](../recipes/figures/charts.md). |

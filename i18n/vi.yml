@@ -185,7 +185,7 @@ showcase:
   docs_short: "Tài liệu"
   use: "Dùng mẫu này"
   dismiss: "Ẩn trong lượt truy cập này"
-  starters: {docs: "Mẫu tài liệu", blog: "Mẫu blog", landing: "Mẫu trang đích", saas: "Mẫu SaaS", help-center: "Mẫu trung tâm trợ giúp", portfolio: "Mẫu hồ sơ năng lực", company: "Mẫu trang công ty", oss: "Mẫu dự án mã nguồn mở", course: "Mẫu khóa học", newsroom: "Mẫu tòa soạn", conference: "Mẫu hội nghị", podcast: "Mẫu podcast", marketplace: "Mẫu chợ ứng dụng"}
+  starters: {docs: "Mẫu tài liệu", blog: "Mẫu blog", landing: "Mẫu trang đích", saas: "Mẫu SaaS", help-center: "Mẫu trung tâm trợ giúp", portfolio: "Mẫu hồ sơ năng lực", company: "Mẫu trang công ty", oss: "Mẫu dự án mã nguồn mở", course: "Mẫu khóa học", newsroom: "Mẫu tòa soạn", conference: "Mẫu hội nghị", podcast: "Mẫu podcast", marketplace: "Mẫu chợ ứng dụng", print: "Mẫu bản in"}
 pwa:
   offline_title: "Bạn đang ngoại tuyến"
   offline_text: "Trang này chưa được lưu trên thiết bị. Vui lòng kiểm tra kết nối rồi thử lại."
@@ -216,3 +216,6 @@ versions:
   older: "Bạn đang xem tài liệu cho [version]. Xem [latest] để biết bản phát hành hiện tại."
   preview: "Bạn đang xem tài liệu xem trước cho [version]. Xem [latest] để biết bản phát hành hiện tại."
   latest: "phiên bản mới nhất"
+print:
+  figure: "Hình"
+  keywords: "Từ khóa"

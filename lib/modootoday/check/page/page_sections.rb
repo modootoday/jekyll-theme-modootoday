@@ -83,7 +83,7 @@ module Modootoday
           params = spec["params"] || {}
           Slots.check_section(errs, r, i, s["c"], spec["slots"], sec_md[i])
           (ctx.part_uses[s["c"]] ||= []) << r if spec.is_a?(Hash) && spec["parts"].is_a?(Array)
-          (s.keys - %w[c name visual decor reveal bleed script poster filter nosnippet]).each do |k|
+          (s.keys - %w[c name visual decor reveal bleed script poster filter nosnippet print]).each do |k|
             # with visual:, other keys are the visual include's own params (include.section.<key>)
             next if !params.key?(k) && s.key?("visual")
             next errs << "#{r}: sections[#{i}] #{s['c']}: unknown param '#{k}'" unless params.key?(k)

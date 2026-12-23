@@ -1,0 +1,35 @@
+{%- comment -%}Paper metadata block (page.print: paper, adr:modootoday/20261223000001): authors via site/author.html, optional
+  affiliations and keywords. Plain text, escaped; zero inline styles.{%- endcomment -%}
+{%- if page.print == "paper" -%}
+{%- if page.authors or page.author or page.affiliations or page.keywords -%}
+{%- include modootoday/i18n.html -%}
+{%- capture _pm_body -%}
+{%- if page.authors or page.author -%}
+{%- include modootoday/site/author.html -%}
+{%- if mt_authors.size > 0 %}
+<p class="mt-paper-authors">{% for _au in mt_authors %}{% unless forloop.first %}, {% endunless %}{{ _au.name | default: _au | escape }}{% endfor %}</p>
+{%- endif -%}
+{%- endif -%}
+{%- if page.affiliations -%}
+{%- if page.affiliations.first -%}{%- assign _paf = page.affiliations -%}{%- else -%}{%- assign _paf = "" | split: "" | push: page.affiliations -%}{%- endif -%}
+{%- capture _paf_t -%}{%- assign _paf_n = 0 -%}{%- for _af in _paf -%}{%- assign _afs = _af | append: "" | strip -%}{%- if _afs != "" -%}{% if _paf_n > 0 %} · {% endif %}{{ _afs | escape }}{%- assign _paf_n = _paf_n | plus: 1 -%}{%- endif -%}{%- endfor -%}{%- endcapture -%}
+{%- if _paf_t != "" %}
+<p class="mt-paper-affiliations">{{ _paf_t }}</p>
+{%- endif -%}
+{%- endif -%}
+{%- if page.keywords -%}
+{%- if page.keywords.first -%}{%- assign _pkw = page.keywords -%}{%- else -%}{%- assign _pkw = "" | split: "" | push: page.keywords -%}{%- endif -%}
+{%- capture _pkw_t -%}{%- assign _pkw_n = 0 -%}{%- for _kw in _pkw -%}{%- assign _kws = _kw | append: "" | strip -%}{%- if _kws != "" -%}{% if _pkw_n > 0 %}, {% endif %}{{ _kws | escape }}{%- assign _pkw_n = _pkw_n | plus: 1 -%}{%- endif -%}{%- endfor -%}{%- endcapture -%}
+{%- if _pkw_t != "" %}
+<p class="mt-paper-keywords"><strong>{{ mt_t_print_keywords }}:</strong> {{ _pkw_t }}</p>
+{%- endif -%}
+{%- endif -%}
+{%- endcapture -%}
+{%- assign _pm_body = _pm_body | strip -%}
+{%- if _pm_body != "" %}
+<div class="mt-paper-meta" data-part="paper-meta">
+{{ _pm_body }}
+</div>
+{%- endif -%}
+{%- endif -%}
+{%- endif -%}

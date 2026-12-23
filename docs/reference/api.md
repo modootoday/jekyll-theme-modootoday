@@ -2,7 +2,7 @@
 nav_order: 10
 title: Public API
 description: The names, classes, includes and files this theme documents for your site, which stay stable within a major version, and how they may change.
-last_modified_at: 2026-12-22T23:34:15+00:00
+last_modified_at: 2026-12-23T02:37:03+00:00
 ---
 # Public API
 
@@ -134,7 +134,7 @@ Notes on the rows above:
 - Doc contents: `nav.mt-toc` lists the `h2` and `h3` of the page (the column from 64rem shows the `h2` only), `details.mt-toc-mobile` the same list below 64rem. While the page is read, `structure/toc-spy.js` gives the link of the section being read `aria-current=location`, one link per list; in the column an `h3` section marks its `h2`. Without JavaScript neither list has a mark.
 - Page actions: the buttons sit in a `ul` and stay hidden until JS runs; `a[type="text/markdown"]` is View as Markdown.
 - Hero: the lead is the first `p` right after the `h1`; in the link-only `p` the first link is primary. `.mt-hero-checks` comes from front matter `hero: {checks: true}`: the first `ul` becomes a row of ✓ marks in `--mt-ok`.
-- Section: `[data-section]` is the name; `[data-c]` and `.mt-c-<c>` are the component. `.mt-cta` sits on the section, or on a `[data-mt-result]` element inside it when one is present; a `c: widget` element then wraps only that element's content. `nosnippet: true` on a `sections:` entry adds `data-nosnippet` to the `<section>`.
+- Section: `[data-section]` is the name; `[data-c]` and `.mt-c-<c>` are the component. `.mt-cta` sits on the section, or on a `[data-mt-result]` element inside it when one is present; a `c: widget` element then wraps only that element's content. `nosnippet: true` on a `sections:` entry adds `data-nosnippet` to the `<section>`. `print:` on a `sections:` entry adds `.mt-print-none` (`false`), `.mt-print-only` (`only`), `.mt-print-run` (`{break: none}`), or `.mt-print-wide` (`{page: landscape}`).
 - Section decor: front matter `decor: <include>`. The decor is the last child, holds `_includes/sections/<include>.html`, sits in the top end corner and takes no pointer events.
 - Scroll reveal: front matter `reveal: true`. CSS only: it fades in inside `@supports (animation-timeline: view())` and `prefers-reduced-motion: no-preference`, and is shown as is otherwise.
 - Full-width band: front matter `bleed: true` or `bleed: wide`. Inside a sidebar or table-of-contents layout the band stays in the main column. It uses the `bleed` sheet.

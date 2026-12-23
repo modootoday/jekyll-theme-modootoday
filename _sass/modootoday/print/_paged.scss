@@ -1,0 +1,12 @@
+// Common paged print extensions (adr:modootoday/20261223000001). Linked with media="print" after chrome/print.css
+// only when modootoday.print is a map, page.print is set, or a section sets print:.
+.mt-print-none, .mt-main button, .mt-actions { display: none !important; }
+.mt-print-only { display: block !important; }
+.mt-print-wide { page: mt-wide; }
+.mt-print-styled hr { break-after: page; visibility: hidden; margin: 0 !important; border: 0; height: 0; }
+.mt-print-styled .mt-section, .mt-print-styled .mt-hero { content-visibility: visible !important; margin: 0 !important; padding-block: 0 !important; border: 0 !important; }
+// .mt-details animates with block-size: 0, so visibility alone does not expand collapsed answers in print.
+.mt-print-styled details::details-content { content-visibility: visible !important; display: block !important; block-size: auto !important; opacity: 1 !important; overflow: visible !important; }
+thead { display: table-header-group; }
+p, li { orphans: 3; widows: 3; }
+html { font-size: 10.5pt; }
