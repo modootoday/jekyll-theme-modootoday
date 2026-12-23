@@ -8,5 +8,7 @@
 // .mt-details animates with block-size: 0, so visibility alone does not expand collapsed answers in print.
 .mt-print-styled details::details-content { content-visibility: visible !important; display: block !important; block-size: auto !important; opacity: 1 !important; overflow: visible !important; }
 thead { display: table-header-group; }
+table > caption { break-after: avoid; }
+tr, pre, blockquote, .mt-callout { break-inside: avoid; }
 p, li { orphans: 3; widows: 3; }
 html { font-size: 10.5pt; }

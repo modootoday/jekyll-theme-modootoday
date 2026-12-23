@@ -219,3 +219,4 @@ versions:
 print:
   figure: "Figura"
   keywords: "Palavras-chave"
+  table: "Tabela"

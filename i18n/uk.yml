@@ -219,3 +219,4 @@ versions:
 print:
   figure: "Рисунок"
   keywords: "Ключові слова"
+  table: "Таблиця"

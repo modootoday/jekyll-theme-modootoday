@@ -1,0 +1,5 @@
+---
+layout: doc
+---
+{%- capture _g_toc %}{% include pdf-toc.html %}<h2 {% endcapture -%}
+{{ content | replace_first: "<h2 ", _g_toc }}

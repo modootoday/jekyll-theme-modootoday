@@ -19,9 +19,67 @@ module Modootoday
         enabled = print_cfg && print_cfg != false
 
         check_page_style(ctx, r, meta, enabled)
+        check_edition(ctx, r, meta)
         check_meta_list(ctx, r, meta, "affiliations")
         check_meta_list(ctx, r, meta, "keywords")
+        check_tables(ctx, r, meta, text, enabled)
         check_sections(ctx, r, meta, enabled)
+      end
+
+      def check_edition(ctx, r, meta)
+        return unless meta.key?("edition")
+
+        v = meta["edition"]
+        return if v.is_a?(String) && single_line_text?(v)
+
+        ctx.errs << "#{r}: edition: must be a non-empty single-line string"
+      end
+
+      def check_tables(ctx, r, meta, text, enabled)
+        return unless meta.key?("tables")
+
+        list = meta["tables"]
+        unless list.is_a?(Array)
+          ctx.errs << "#{r}: tables: must be a list of {index, caption} maps"
+          return
+        end
+        seen = {}
+        count = count_source_tables(text)
+        list.each_with_index do |item, i|
+          unless item.is_a?(Hash) && (item.keys - %w[index caption]).empty?
+            ctx.errs << "#{r}: tables[#{i}] must be a map with index and caption"
+            next
+          end
+          idx = item["index"]
+          cap = item["caption"]
+          if !idx.is_a?(Integer) || idx < 1
+            ctx.errs << "#{r}: tables[#{i}].index must be a positive integer"
+          elsif seen[idx]
+            ctx.errs << "#{r}: tables[#{i}].index duplicates table #{idx}"
+          else
+            seen[idx] = true
+            ctx.warns << "#{r}: tables[#{i}].index #{idx} exceeds #{count} table(s) in page body" if idx > count
+          end
+          ctx.errs << "#{r}: tables[#{i}].caption must be a non-empty single-line string" unless cap.is_a?(String) && single_line_text?(cap)
+        end
+        ctx.warns << "#{r}: tables: has no effect while modootoday.print is off" unless enabled || list.empty?
+      end
+
+      def count_source_tables(text)
+        body = text.sub(/\A---\r?\n.*?\r?\n---\r?\n/m, "")
+        fence = nil
+        lines = body.lines.reject do |l|
+          if (m = l.match(/\A\s*(```+|~~~+)/))
+            fence = fence ? (m[1].start_with?(fence) ? nil : fence) : m[1]
+            true
+          else
+            !fence.nil?
+          end
+        end
+        clean = lines.join
+        pipe = clean.scan(/^[^\n|]*\|[^\n]*\r?\n\s*\|?\s*:?-{3,}:?\s*(?:\|\s*:?-{3,}:?\s*)+\|?\s*$/).size
+        raw = clean.scan(/<table(?:\s|>)/i).size
+        pipe + raw
       end
 
       def check_page_style(ctx, r, meta, enabled)

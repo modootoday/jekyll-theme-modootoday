@@ -219,3 +219,4 @@ versions:
 print:
   figure: "รูปที่"
   keywords: "คำสำคัญ"
+  table: "ตาราง"

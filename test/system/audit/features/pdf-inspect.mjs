@@ -2,7 +2,7 @@
 // and extracts per-page effective box dimensions (/CropBox or /MediaBox, respecting /Rotate) and visible text.
 import zlib from "node:zlib";
 
-function parseObjects(buf) {
+export function parseObjects(buf) {
   const raw = buf.toString("latin1"), objs = new Map(), re = /(\d+)\s+(\d+)\s+obj\b/g;
   let m;
   while ((m = re.exec(raw))) {
@@ -115,7 +115,7 @@ function getPageBox(objs, dict) {
   return rot === 90 || rot === 270 ? { width: height, height: width } : { width, height };
 }
 
-function collectPageIds(objs) {
+export function collectPageIds(objs) {
   const catalog = [...objs.values()].map((b) => b.toString("latin1")).find((s) => /\/Type\s*\/Catalog\b/.test(s));
   const rootRef = catalog && catalog.match(/\/Pages\s+(\d+)\s+\d+\s+R/);
   if (!rootRef) return [...objs.entries()].filter(([, b]) => /\/Type\s*\/Page(?!s)\b/.test(b.toString("latin1"))).map(([id]) => id);

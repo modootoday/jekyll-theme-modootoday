@@ -219,3 +219,4 @@ versions:
 print:
   figure: "Şekil"
   keywords: "Anahtar kelimeler"
+  table: "Tablo"

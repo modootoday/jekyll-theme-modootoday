@@ -2,12 +2,16 @@
 // mirrors paper section/figure/equation counters so web readers can resolve cross-references.
 .mt-print-only { display: none; }
 @media print { .mt-print-only { display: block; } }
-.mt-print-paper { counter-reset: mt-s mt-f mt-e; }
+.mt-print-paper { counter-reset: mt-s mt-f mt-e mt-t; }
+.mt-print-workbook { counter-reset: mt-t; }
 .mt-print-paper .mt-section > h2 { counter-increment: mt-s; }
 .mt-print-paper .mt-section > h2::before { content: counter(mt-s) ". "; }
 .mt-print-paper figure.mt-figure:not(.mt-math) { counter-increment: mt-f; }
 .mt-print-paper figure.mt-figure:not(.mt-math) figcaption::before { content: "Figure " counter(mt-f) ". "; }
 .mt-print-paper figure.mt-figure:not(.mt-math) figcaption[data-fig-label]::before { content: attr(data-fig-label) " " counter(mt-f) ". "; }
+.mt-print-styled table > caption { caption-side: top; text-align: start; font-weight: 600; margin-block-end: .35rem; }
+.mt-print-styled table > caption[data-table-label] { counter-increment: mt-t; }
+.mt-print-styled table > caption[data-table-label]::before { content: attr(data-table-label) " " counter(mt-t) ". "; }
 .mt-print-paper figure.mt-math { counter-increment: mt-e; position: relative; padding-inline-end: 3rem; }
 .mt-print-paper figure.mt-math::after { content: "(" counter(mt-e) ")"; position: absolute; inset-inline-end: 0; top: 50%; transform: translateY(-50%); color: var(--mt-muted-foreground); }
 .mt-paper-meta { margin-block: .75rem 1.25rem; color: var(--mt-muted-foreground); font-size: .9375rem; }

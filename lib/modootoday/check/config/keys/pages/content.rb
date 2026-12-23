@@ -19,20 +19,26 @@ module Modootoday
         ctx.warns << "_config.yml: #{path}: true has no effect while modootoday.components leaves out figure"
       end
       Schema.register(Key.new(name: "zoom", type: :bool, check: zoom_on))
-      # print: true links chrome/print.css; a map {size, footer} also links the paged print extensions.
+      # print: true links chrome/print.css; a map {size, header, footer, pdf} also links the paged print extensions.
+      print_text = lambda do |ctx, path, key, val|
+        unless val.is_a?(String) && !val.match?(/[\x00-\x1f\x7f]/)
+          ctx.errs << "_config.yml: #{path}.#{key} must be a single-line string without control characters"
+          return
+        end
+        ctx.errs << "_config.yml: #{path}.#{key} must not contain Sass interpolation \#{" if val.include?("\#{")
+      end
       print_opts = lambda do |ctx, path, v|
         next if [true, false].include?(v)
-        next ctx.errs << "_config.yml: #{path} must be true, false, or a map of size and footer" unless v.is_a?(Hash)
-        extra = v.keys - %w[size footer]
-        ctx.errs << "_config.yml: #{path} has unknown key(s) #{extra.join(', ')} (allowed: size, footer)" unless extra.empty?
+        next ctx.errs << "_config.yml: #{path} must be true, false, or a map of size, header, footer, and pdf" unless v.is_a?(Hash)
+        extra = v.keys - %w[size header footer pdf]
+        ctx.errs << "_config.yml: #{path} has unknown key(s) #{extra.join(', ')} (allowed: size, header, footer, pdf)" unless extra.empty?
         if v.key?("size") && !%w[A4 Letter].include?(v["size"])
           ctx.errs << "_config.yml: #{path}.size must be A4 or Letter (got #{v['size'].inspect})"
         end
-        if v.key?("footer") && !(v["footer"].is_a?(String) && !v["footer"].match?(/[\x00-\x1f\x7f]/))
-          ctx.errs << "_config.yml: #{path}.footer must be a single-line string without control characters"
-        end
-        if v.key?("footer") && v["footer"].is_a?(String) && v["footer"].include?("\#{")
-          ctx.errs << "_config.yml: #{path}.footer must not contain Sass interpolation \#{"
+        print_text.call(ctx, path, "header", v["header"]) if v.key?("header")
+        print_text.call(ctx, path, "footer", v["footer"]) if v.key?("footer")
+        if v.key?("pdf") && ![true, false].include?(v["pdf"])
+          ctx.errs << "_config.yml: #{path}.pdf must be true or false (got #{v['pdf'].inspect})"
         end
       end
       Schema.register(Key.new(name: "print", type: :any, check: print_opts))

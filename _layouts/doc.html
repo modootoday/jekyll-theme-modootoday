@@ -12,7 +12,9 @@ layout: default
 {%- capture html %}{% include modootoday/markdown/components.html content=content lang=page.lang badges=_badges figure=_fig kbd=_kbd %}{% endcapture -%}
 {%- capture _h1 %}{% include modootoday/pages/title.html html=html %}{% endcapture -%}{%- assign html = _h1 | append: html -%}
 {%- if page.print == "paper" -%}{%- capture _pmeta %}{% include modootoday/print/paper-meta.html %}{% endcapture -%}{%- assign _pmeta = _pmeta | strip -%}
-{%- if _pmeta != "" -%}{%- if html contains "</h1>" -%}{%- assign _pmeta = "</h1>" | append: _pmeta -%}{%- assign html = html | replace_first: "</h1>", _pmeta -%}{%- else -%}{%- assign html = _pmeta | append: html -%}{%- endif -%}{%- endif -%}{%- endif -%}
+{%- if _pmeta != "" -%}{%- if html contains "</h1>" -%}{%- assign _pmeta = "</h1>" | append: _pmeta -%}{%- assign html = html | replace_first: "</h1>", _pmeta -%}{%- else -%}{%- assign html = _pmeta | append: html -%}{%- endif -%}{%- endif -%}
+{%- elsif page.print == "workbook" -%}{%- capture _wmeta %}{% include modootoday/print/workbook-meta.html %}{% endcapture -%}{%- assign _wmeta = _wmeta | strip -%}
+{%- if _wmeta != "" -%}{%- if html contains "</h1>" -%}{%- assign _wmeta = "</h1>" | append: _wmeta -%}{%- assign html = html | replace_first: "</h1>", _wmeta -%}{%- else -%}{%- assign html = _wmeta | append: html -%}{%- endif -%}{%- endif -%}{%- endif -%}
 {%- comment -%}The summary goes in after the title; default.html later puts the translation note between them.{%- endcomment -%}
 {%- include modootoday/doc/answer-marks.html -%}{%- unless html contains mt_mark_summary -%}{%- capture _sum %}{% include modootoday/doc/summary.html %}{% endcapture -%}
 {%- if _sum != "" -%}{%- if html contains "</h1>" -%}{%- assign _sum = "</h1>" | append: _sum -%}{%- assign html = html | replace_first: "</h1>", _sum -%}{%- else -%}{%- assign html = _sum | append: html -%}{%- endif -%}{%- endif -%}{%- endunless -%}

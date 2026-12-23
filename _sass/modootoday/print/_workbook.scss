@@ -1,7 +1,13 @@
 // Workbook print style (page.print: workbook, adr:modootoday/20261223000001).
-@page mt-cover { @bottom-left { content: none; } @bottom-right { content: none; } }
+@page mt-cover { @top-left { content: none; } @bottom-left { content: none; } @bottom-right { content: none; } }
+.mt-print-workbook { counter-reset: mt-t; }
 .mt-print-workbook .mt-breadcrumb { display: none !important; }
 .mt-print-workbook .mt-hero { page: mt-cover; min-height: 230mm; display: flex !important; flex-direction: column; justify-content: center; }
+.mt-workbook-meta { margin-top: 6mm; font-size: 10pt; }
+.mt-workbook-meta p { margin: 1mm 0; }
+.mt-print-workbook table > caption { caption-side: top; text-align: start; font-weight: 600; break-after: avoid; }
+.mt-print-workbook table > caption[data-table-label] { counter-increment: mt-t; }
+.mt-print-workbook table > caption[data-table-label]::before { content: attr(data-table-label) " " counter(mt-t) ". "; }
 .mt-print-workbook .mt-section { break-before: page; }
 .mt-print-workbook .mt-section.mt-print-run { break-before: auto; }
 .mt-print-workbook .mt-section img { max-height: 60mm; width: auto; }
