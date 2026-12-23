@@ -65,4 +65,12 @@ class PrintPageTest < CheckerCase
     assert_match(/print: workbook has no effect/, o)
     assert_match(/section print: has no effect/, o)
   end
+
+  def test_accepts_boolean_and_map_print_config_with_page_actions
+    [true, false, { "size" => "A4" }, { "size" => "Letter", "footer" => "Example" }].each do |cfg|
+      setup_page({ "title" => "T", "page_actions" => true }, print_cfg: cfg)
+      o, code = check("--strict")
+      assert_equal 0, code, "#{cfg.inspect}: #{o}"
+    end
+  end
 end

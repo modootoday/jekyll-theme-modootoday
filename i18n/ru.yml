@@ -11,7 +11,7 @@ toc: {label: На этой странице}
 anchor: {label: "Ссылка на раздел: [name]"}
 theme: {toggle: Тёмная тема}
 sidebar: {label: "Документация"}
-page_actions: {label: "Действия со страницей", copy: "Копировать страницу", copy_ai: "Копировать для ИИ", view: "Открыть как Markdown", source: "Источник", offline_save: "Сделать доступной офлайн", offline_saved: "Сохранено для чтения офлайн", offline_remove: "Удалить офлайн-копию", offline_removed: "Офлайн-копия удалена"}
+page_actions: {label: "Действия со страницей", copy: "Копировать страницу", copy_ai: "Копировать для ИИ", view: "Открыть как Markdown", source: "Источник", offline_save: "Сделать доступной офлайн", offline_saved: "Сохранено для чтения офлайн", offline_remove: "Удалить офлайн-копию", offline_removed: "Офлайн-копия удалена", print: "Печать / Сохранить как PDF"}
 breadcrumb: {label: Навигационная цепочка}
 nav: {label: Главное меню, back_to_top: Наверх, menu: Меню}
 pagination: {label: Страницы, prev: Назад, next: Далее}
