@@ -2,11 +2,11 @@
 lang: ja
 permalink: /ja/reference/roadmap/
 translation_of: true
-source_rev: sha256:92f7c9749445
+source_rev: sha256:836b34a643f3
 nav_order: 50
 title: ロードマップ
 description: テーマがいまサポートしている機能、動作する環境とバージョン、次に計画している作業のテーマをまとめます。進み具合はリポジトリの Issue で追えます。
-last_modified_at: 2026-12-23T07:59:14+00:00
+last_modified_at: 2026-12-23T09:24:40+00:00
 ---
 # ロードマップ
 
@@ -39,6 +39,7 @@ last_modified_at: 2026-12-23T07:59:14+00:00
 - 任意の `layout: security-txt`（RFC 9116）、`layout: speculation-rules`（WICG JSON）、段階的な `view-transition-class`、WCAG 2.2 SC 2.5.8 ターゲットサイズ監査、テーマスクリプトの Trusted Types シンク整理、任意の `Cmd/Ctrl+K` コマンドパレット（`modootoday.search.palette: true`）。
 - 任意のバージョン別ドキュメント（`modootoday.versions`）の Liquid プレフィックス解決、ヘッダー・サイドバー切り替え、バージョン別ナビゲーション、旧版・プレビュー案内、`noindex_older`・検索スコープ制御。さらに条件付き `push-worker.js` と RFC 8292 公開鍵検証を備えた任意の BYO Web プッシュ（`modootoday.pwa.push`、`c: push`）。
 - 任意の印刷拡張（`modootoday.print: {size: A4|Letter, footer}`、ページ `print: workbook|paper`、セクション `print: false|only|{break: none, page: landscape}`、スタイル指定ページの `---` 改ページと `details`/FAQ 展開印刷、`.mt-math` を除いた画面・印刷の自動採番）とヘッドレス Chromium による実 PDF 検証。
+- `modootoday.print` 有効時のページ操作メニュー「印刷 / PDF で保存」ボタン（`print.js`、`data-mt-print-act`、`page_actions.print`、Markdown 版がなくても動作、厳格な CSP 準拠、表示メニューボタンのキーボード移動）、スターター公開時のマーケットプレイス `generator.version` 自動同期（`>= 1.22.0`）、並列 CI・Lighthouse バジェットのシャーディング、ドキュメントサイトでの `search.palette`・`schema.strict`・`speculation-rules` 実運用。
 
 ## 互換性
 

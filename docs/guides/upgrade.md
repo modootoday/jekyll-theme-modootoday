@@ -2,7 +2,7 @@
 nav_order: 30
 title: Migrate and upgrade
 description: Move a site from another Jekyll theme, adopt the theme in an existing project, and upgrade between versions.
-last_modified_at: 2026-12-23T02:37:03+00:00
+last_modified_at: 2026-12-23T09:24:40+00:00
 ---
 # Migrate and upgrade
 
@@ -69,6 +69,7 @@ Read `CHANGELOG.md` for every version you skip. The [Public API](../reference/ap
 | 1.18 | 1.19 | Pin `~> 1.19` (with `remote_theme`, `@v1.19.0`). No page edits required. |
 | 1.19 | 1.20 | Pin `~> 1.20` (with `remote_theme`, `@v1.20.0`). No page edits required. |
 | 1.20 | 1.21 | Pin `~> 1.21` (with `remote_theme`, `@v1.21.0`). No page edits required. |
+| 1.21 | 1.22 | Pin `~> 1.22` (with `remote_theme`, `@v1.22.0`). No page edits required. |
 
 None of these upgrades needs page edits. What each one adds:
 
@@ -96,6 +97,7 @@ None of these upgrades needs page edits. What each one adds:
 - 1.19: opt-in `layout: security-txt` (RFC 9116, `/.well-known/security.txt`) and `layout: speculation-rules` (WICG JSON, CSP-safe) with `modootoday-check` validators (TDMRep remains out of core), progressive `view-transition-class: mt-chrome`, WCAG 2.2 SC 2.5.8 target-size audit, Trusted Types DOM sink cleanup across theme scripts (zero raw HTML sinks), opt-in `modootoday.search.palette: true` native `<dialog>` command palette reusing search shards and heading anchors, and edge `Accept: text/markdown` + RFC 8288 `Link` / `Speculation-Rules` recipes in [AI agents](agents.md#edge-content-negotiation) and [CSP](../recipes/csp.md#speculation-rules-and-trusted-types).
 - 1.20: opt-in versioned docs (`modootoday.versions`) with Liquid prefix matching, header/sidebar switcher, per-version navigation (`nav:`), older/preview `data-nosnippet` notices, default `noindex_older` robots/sitemap exclusion, and `search.json` scoping; plus opt-in BYO Web Push (`modootoday.pwa.push`, `c: push`) with conditional `push-worker.js` import, click-only permission prompt, POST failure rollback, RFC 8292 P-256 public-key validation, and same-origin/scope notification URL checks.
 - 1.21: opt-in print extensions for booklets and papers (`modootoday.print: {size: A4|Letter, footer: "..."}`, page `print: workbook|paper` with `author`/`authors` and optional `affiliations`/`keywords`, section `print: false|only|{break: none, page: landscape}`, `---` print page breaks on styled pages, expanded `details`/FAQ answers on styled pages, screen and print counters excluding `.mt-math`), `modootoday-check` print validators, real headless Chromium PDF verification in QA, and an unpublished `print` starter (`example/print/`). Existing `print: true` output is unchanged.
+- 1.22: an opt-in "Print / Save as PDF" button inside the `page-actions` menu when `modootoday.print` is enabled (`print.js`, `data-mt-print-act`, `page_actions.print`, works with or without a Markdown twin, strict CSP clean, keyboard arrow/Home/End support for visible buttons in `menu.js`), automatic `modootoday-marketplace --write` sync in starter publishing for theme versions `>= 1.22.0`, sharded CI (`github-pages`, `jekyll39`) and Lighthouse budget workflows preserving aggregate check names, and `docs/` adoption of `modootoday.search.palette: true`, `modootoday.schema.strict: true`, and `docs/speculation-rules.json`. Existing sites without `modootoday.print` emit unchanged markup.
 
 If your pages come from a pre-1.0 draft that allowed fewer `sections:` items than `##` headings, add a plain name (such as `notes`) for each remaining heading: the count must now match, and `modootoday-check` reports the page and both numbers.
 

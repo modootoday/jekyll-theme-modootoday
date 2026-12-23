@@ -2,7 +2,7 @@
 lang: ko
 permalink: /ko/guides/configuration/
 translation_of: true
-source_rev: sha256:6d2c99d5aaa9
+source_rev: sha256:a4e65bc028c6
 nav_order: 20
 title: 설정
 description: _config.yml의 modootoday 키 아래에 두는 사이트 전체 설정을 모두 정리하고, 각 설정의 기본값, 바뀌는 점, 자세히 설명하는 페이지를 알려 줍니다.
@@ -12,7 +12,7 @@ sections:
   - head
   - i18n
   - registry
-last_modified_at: 2026-12-23T02:37:03+00:00
+last_modified_at: 2026-12-23T09:24:40+00:00
 ---
 # 설정
 
@@ -28,7 +28,7 @@ modootoday:
   nav: main
 ```
 
-설명이 굵은 릴리스 번호로 시작하는 행은 그 번호의 릴리스가 추가한 키, 또는 기존 키의 새 형식(`edit_url: auto` 등)입니다. 더 오래된 gem에 고정한 사이트에는 아직 없습니다. **1.8** 표시가 있는 키는 `llms`, **1.7** 표시가 있는 키는 `heading_anchors`, `og_image`, `pwa`, `edit_url`, `feedback`, `build_link`, `banner`, `print`이고, **1.11** 표시가 있는 키는 `color`, `view_transitions`, `embed_consent`, `preset`이고, **1.13** 표시가 있는 키는 `feed`, `tabs_sync`, `zoom`, `reading_progress`, `content_visibility`이고, **1.14** 표시가 있는 키는 `robots`, `translation_lag`, `webmcp`, `marketplace`이고, **1.16** 표시가 있는 키는 `comments`, **1.20** 표시가 있는 키는 `versions`, **1.21** 확장은 `print` 맵 형식입니다. 릴리스마다 추가된 내용은 [마이그레이션과 업그레이드](upgrade.ko.md#업그레이드)에 있습니다.
+설명이 굵은 릴리스 번호로 시작하는 행은 그 번호의 릴리스가 추가한 키, 또는 기존 키의 새 형식(`edit_url: auto` 등)입니다. 더 오래된 gem에 고정한 사이트에는 아직 없습니다. **1.8** 표시가 있는 키는 `llms`, **1.7** 표시가 있는 키는 `heading_anchors`, `og_image`, `pwa`, `edit_url`, `feedback`, `build_link`, `banner`, `print`이고, **1.11** 표시가 있는 키는 `color`, `view_transitions`, `embed_consent`, `preset`이고, **1.13** 표시가 있는 키는 `feed`, `tabs_sync`, `zoom`, `reading_progress`, `content_visibility`이고, **1.14** 표시가 있는 키는 `robots`, `translation_lag`, `webmcp`, `marketplace`이고, **1.16** 표시가 있는 키는 `comments`, **1.20** 표시가 있는 키는 `versions`, **1.21**·**1.22** 확장은 `print`입니다. 릴리스마다 추가된 내용은 [마이그레이션과 업그레이드](upgrade.ko.md#업그레이드)에 있습니다.
 
 | 키 | 기본값 | 하는 일 |
 |---|---|---|
@@ -93,7 +93,7 @@ modootoday:
 | `news` | 없음 | 첫 화면의 `sections:` 같은 뉴스 설정입니다. [블로그와 뉴스](../layouts/blog-news/index.ko.md#설정) 참고. |
 | `css` | `split` | `split`는 페이지가 쓰는 CSS만, `bundle`은 모든 것이 담긴 시트 하나를 불러옵니다. |
 | `banner` | 없음 | **1.7** `{text: "…", url: /path/, link: "더 보기"}`면 모든 페이지에 공지 막대를 표시합니다. `text`가 없을 때 `release: latest`는 빌드 시점에 `site.github`에서 저장소의 최신 릴리스 버전과 그 릴리스로 가는 "새 기능 보기" 링크를 알리고(태그 앞의 `v`는 뺍니다), GitHub Pages 밖에서는 `latest_release`가 있는 `github:` 맵에서 읽습니다(예시는 헤드와 SEO에 있습니다). `release: {version, url}`은 적은 값으로 같은 막대를 만듭니다. 맵을 따로 둔 설정 파일에 넣었다면 검사기에도 함께 넘깁니다(`modootoday-check --config=_config.yml,<파일>`). |
-| `print` | `false` | **1.7** `true`면 인쇄할 때만 불러오는 인쇄용 스타일시트를 더합니다. 머리글, 메뉴, 배너, 업데이트 알림, 설치 섹션, 페이지 아래 링크를 빼고, 흰 바탕에 검은 글자로 인쇄하며, 탭 패널을 모두 인쇄하고, 링크 뒤에 주소를 붙이고, 그림·코드·표가 페이지 사이에서 끊기지 않게 합니다. `details`, 아코디언, FAQ 항목은 독자가 먼저 열지 않으면 요약만 인쇄됩니다. **1.21** 맵 `{size: A4|Letter, footer: "..."}`(`size` 기본값 `A4`, 줄바꿈 없는 한 줄 `footer`)를 지정하면 쪽 나눔 확장을 켭니다. 페이지 `print: workbook`·`paper`(`paper`는 `author:`/`authors:`와 함께 선택형 `affiliations:`·`keywords:` 지원), 섹션 `print: false`(화면 전용)·`only`(인쇄 전용, HTML과 Markdown 사본에 남으므로 비밀 금지)·`{break: none}`·`{page: landscape}`, 펼쳐진 `details`/FAQ 인쇄, 양식 지정 페이지의 `---` 쪽 자르기를 지원하며 기존 `print: true` 출력은 바뀌지 않습니다. |
+| `print` | `false` | **1.7** `true`면 인쇄할 때만 불러오는 인쇄용 스타일시트를 더합니다. 머리글, 메뉴, 배너, 업데이트 알림, 설치 섹션, 페이지 아래 링크를 빼고, 흰 바탕에 검은 글자로 인쇄하며, 탭 패널을 모두 인쇄하고, 링크 뒤에 주소를 붙이고, 그림·코드·표가 페이지 사이에서 끊기지 않게 합니다. `details`, 아코디언, FAQ 항목은 독자가 먼저 열지 않으면 요약만 인쇄됩니다. **1.21** 맵 `{size: A4|Letter, footer: "..."}`(`size` 기본값 `A4`, 줄바꿈 없는 한 줄 `footer`)를 지정하면 쪽 나눔 확장을 켭니다. 페이지 `print: workbook`·`paper`(`paper`는 `author:`/`authors:`와 함께 선택형 `affiliations:`·`keywords:` 지원), 섹션 `print: false`(화면 전용)·`only`(인쇄 전용, HTML과 Markdown 사본에 남으므로 비밀 금지)·`{break: none}`·`{page: landscape}`, 펼쳐진 `details`/FAQ 인쇄, 양식 지정 페이지의 `---` 쪽 자르기를 지원하며 기존 `print: true` 출력은 바뀌지 않습니다. **1.22** `print`가 켜져 있으면(`true` 또는 맵) `page-actions` 메뉴에 "인쇄 / PDF로 저장" 버튼도 나타납니다(`print.js`, `data-mt-print-act`, Markdown 버전이 없어도 동작, JS나 `window.print`가 없으면 숨김). |
 | `back_to_top` | `false` | `true`면 모든 페이지 끝에 맨 위로 링크를 더합니다. |
 | `reading_progress` | `false` | **1.13** `true`면 창 위쪽에 스크롤할수록 채워지는 가는 막대를 더합니다. CSS만으로 그리고 스크린 리더에는 보이지 않습니다. front matter `reading_progress: false`로 한 페이지에서 끕니다. [읽기 진행 표시](accessibility.ko.md#읽기-진행-표시)를 보세요. |
 | `content_visibility` | `false` | **1.13** `true`면 긴 페이지에서 화면 밖 섹션은 독자가 근처까지 스크롤할 때까지 브라우저가 그리지 않습니다. [긴 페이지](performance.ko.md#긴-페이지)를 보세요. |
@@ -110,7 +110,8 @@ modootoday:
 - `components`: `lists`, `bleed`, `terminal`, `visual`, `filter`, `table`, `table-stack`, `showcase`는 항상 포함됩니다. 그 시트는 `lists:` 또는 `hero: {checks: true}`, `bleed:`, `chrome: terminal`, `script:` 또는 `poster:`, `filter:` 또는 `filter_text:`, `modootoday.showcase`로 켜거나 본문에 표가 있는 페이지에만 연결됩니다. 목록을 줄일 때 SVG 그림 스타일(다크 톤, 가로 스크롤, 정적 수식을 감싸는 영역 포함)을 유지하려면 `figure` 옆에 `figure-svg`를, 정적 다이어그램의 밝은 모드·다크 모드 전환을 유지하려면 `diagram`을 함께 넣으세요.
 - `nav`: 이전·다음 링크는 이 파일 순서(그룹 자체 페이지, 그다음 하위 항목)를 따릅니다. 이 파일이 없으면 헤더는 `_data/navigation.yml`의 `main`, 그다음 `header_pages`(minima처럼 페이지 경로 목록), 그다음 HTML 페이지가 100개 이하인 사이트에서는 `title`이 있는 최상위 페이지(`/about/` 같은)를 모두 읽습니다(`nav_order` 먼저, 그다음 제목순. `nav: false`나 `nav_exclude: true`인 페이지는 빠짐). `nav: false`는 마지막 목록을 끕니다.
 - `sidebar`: 64rem보다 좁으면 본문 위의 접이식 메뉴가 됩니다. front matter의 `sidebar: false`로 한 페이지에서만 숨깁니다.
-- `page_actions`: Markdown 버전이 있는 페이지에 Markdown으로 보기, 페이지 복사, AI용으로 복사(출처 URL 뒤에 Markdown) 메뉴가 나옵니다. front matter의 `page_actions: false`는 그 페이지에서만 끄고, 아예 빼려면 `components`에서 `page-actions`를 제외합니다.
+- `page_actions`: Markdown 버전이 있는 페이지에 Markdown으로 보기, 페이지 복사, AI용으로 복사(출처 URL 뒤에 Markdown) 메뉴가 나옵니다. `modootoday.print`가 켜져 있으면 Markdown 버전이 없는 페이지에서도 "인쇄 / PDF로 저장" 항목을 보여 줍니다. front matter의 `page_actions: false`는 그 페이지에서만 끄고, 아예 빼려면 `components`에서 `page-actions`를 제외합니다.
+- `search.palette`, `schema.strict`, `layout: speculation-rules`: 이 문서 사이트(`docs/_config.yml`, `docs/speculation-rules.json`)에서 실제로 켜 둔 **1.17**/**1.19** 선택 기능입니다.
 - `tokens`, `tokens_dark`: 값은 인라인 `<style>`에 들어갑니다.
 - `site_css`, `preload`: `site_css` 시트에는 테마 시트와 같은 `?v=` 쿼리가 붙습니다. `preload`의 `href`는 사이트 경로, `as`는 `font`, `image`, `style`, `script`, `fetch` 중 하나입니다. 글꼴과 fetch에는 `crossorigin`이 붙고 `?v=` 쿼리는 붙지 않습니다. front matter의 `site_css:`와 `preload:`는 그 페이지에만 더합니다.
 - `scripts`: 항목마다 사이트 경로로 쓴 `{src, css, preload, element}`입니다. `src`는 `.js` 파일, `css`는 시트, `preload`는 `modulepreload`할 모듈, `element`는 모듈이 정의하는 사용자 정의 요소(하이픈이 들어간 소문자, `mt-`로 시작하지 않음, 요소마다 항목 하나)로, `c: widget`과 `widget:`이 페이지에 놓습니다.

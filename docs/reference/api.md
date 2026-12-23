@@ -2,7 +2,7 @@
 nav_order: 10
 title: Public API
 description: The names, classes, includes and files this theme documents for your site, which stay stable within a major version, and how they may change.
-last_modified_at: 2026-12-23T02:37:03+00:00
+last_modified_at: 2026-12-23T09:24:40+00:00
 ---
 # Public API
 
@@ -82,7 +82,7 @@ This is the markup you can target from your own CSS today. Classes and attribute
 | Page shell | `body.mt-body` | `a.mt-skip`, `header.mt-header`, `main.mt-main`, `footer.mt-footer` > `.mt-footer-inner` | `html[data-theme=light\|dark]`; `body.mt-body-sidebar` on a doc page with a sidebar (the header, main and footer take the doc width) |
 | Doc page | `article.mt-doc` | `.mt-doc-layout` > `.mt-doc-main` and `.mt-doc-aside` (holds `nav.mt-toc`), `nav.mt-toc-mobile`, `div.mt-doc-bar` (holds `nav.mt-breadcrumb` and the page actions), `.mt-page-meta`, `.mt-page-feedback`, `nav.mt-pagination` | `a[aria-current=location]` in `.mt-toc` and `.mt-toc-mobile` |
 | Doc sidebar | `aside.mt-doc-nav` > `nav.mt-sidebar`; `details.mt-sidebar-mobile` | `.mt-sidebar-group`, `.mt-sidebar-title`, the `ul` of links | `.mt-doc-layout.mt-has-sidebar`; `[open]` on the mobile menu |
-| Page actions | `details.mt-menu.mt-page-actions` | `summary`, `button[data-mt-act=copy\|ai]`, `a[type="text/markdown"]` | `[open]` |
+| Page actions | `details.mt-menu.mt-page-actions` | `summary`, `button[data-mt-act=copy\|ai]`, `button[data-mt-print-act]` (`page_actions.print`, when `modootoday.print` is enabled), `a[type="text/markdown"]` | `[open]` |
 | Hero | `section.mt-hero` | the `h1`, `p.mt-hero-lead`, the link-only `p` (buttons) | `.mt-hero-checks`, `.mt-hero-plain` (no lead, buttons or `hero:`: the page `h1` size) |
 | Section | `section.mt-section` | the `h2` and its content | `[data-section]`, `[data-c]`, `.mt-c-<c>`, `.mt-cols-<n>`, `.mt-cta`, `[data-nosnippet]` |
 | Section decor | `.mt-has-decor` on `section.mt-hero` or `section.mt-section` | `.mt-section-decor[aria-hidden=true]` | — |
