@@ -3,7 +3,7 @@ id: adr:modootoday/20261221165344
 title: Colocated component authoring via deterministic projection and content-hashed ESM
 status: draft
 created: 2026-12-21T16:53:44Z
-updated: 2026-12-21T16:53:44Z
+updated: 2026-12-23T09:15:06Z
 rel:
   governs: [_includes/modootoday, _sass/modootoday, assets, docs/_data, script]
   depends_on: [sot:modootoday/modularity-and-extensibility, research:modootoday/20261221163513, adr:modootoday/20261105075436]
@@ -26,3 +26,10 @@ For the next major version (keeping `1.x` runtime shadowing paths untouched):
 ## Consequences
 
 Developers author each component in one self-contained directory with a single manifest contract, while the shipped gem remains 100% compatible with both Classic GitHub Pages (`remote_theme`) and GitHub Pages Actions.
+
+## Supplement (2026-12-23 — Stage 4 Pre-Design Notes)
+
+1. **Migration order**: convert one low-risk component (`badge` or `callout`) first to validate the YAML meta-schema, `script/components-build --check`, and dual-stack Ruby Sass 3.7 / Dart Sass output before migrating remaining namespaces incrementally.
+2. **Content-hashed ESM and PWA parity**: emit a deterministic manifest map consumed by `_includes/modootoday/assets/registry.html`, `<link rel="modulepreload">`, static/dynamic `import` specifiers, and `_includes/modootoday/pwa/precache.html` so cached workers never mix hashes across versions. Keep zero inline `<script type="importmap">` under strict CSP.
+3. **CI and layout-cap invariants**: wire `script/components-build --check` into `ci.yml` and `bundle exec rake fix`, and keep every directory under `src/components/` and projected runtime paths at or under 12 tracked files per directory (`test/project/layout_test.rb`).
+4. **Coexistence with `adr:modootoday/20261223091506`**: projection targets only the canonical `_sass/modootoday/components/<ns>/_<id>.scss` paths after legacy shadowing paths are retired in `v2.0.0`.
