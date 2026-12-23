@@ -1,7 +1,7 @@
 ---
 id: adr:modootoday/20261223091501
 title: Marketplace generator sync on starter publish and CI/Lighthouse sharding
-status: draft
+status: active
 created: 2026-12-23T09:15:01Z
 updated: 2026-12-23T09:15:01Z
 rel:

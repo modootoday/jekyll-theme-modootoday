@@ -1,7 +1,7 @@
 ---
 id: adr:modootoday/20261223091502
 title: Page-actions Print/PDF button and v1.15-v1.20 opt-in feature adoption matrix
-status: draft
+status: active
 created: 2026-12-23T09:15:02Z
 updated: 2026-12-23T09:15:02Z
 rel:

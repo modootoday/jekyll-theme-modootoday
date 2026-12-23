@@ -2,7 +2,7 @@
 nav_order: 50
 title: Roadmap
 description: What the theme supports today, which stacks it runs on, and the themes of the work planned next.
-last_modified_at: 2026-12-23T07:59:14+00:00
+last_modified_at: 2026-12-23T09:24:40+00:00
 ---
 # Roadmap
 
@@ -35,6 +35,7 @@ last_modified_at: 2026-12-23T07:59:14+00:00
 - Opt-in `layout: security-txt` (RFC 9116), `layout: speculation-rules` (WICG JSON), progressive `view-transition-class`, WCAG 2.2 SC 2.5.8 target-size audit, Trusted Types sink cleanup across theme scripts, and opt-in `Cmd/Ctrl+K` command palette (`modootoday.search.palette: true`).
 - Opt-in versioned docs (`modootoday.versions`) with Liquid prefix matching, header/sidebar switcher, per-version navigation, older/preview notices, and `noindex_older`/search scoping; plus opt-in BYO Web Push (`modootoday.pwa.push`, `c: push`) with conditional `push-worker.js` import and RFC 8292 public-key checks.
 - Opt-in print extensions (`modootoday.print: {size: A4|Letter, footer}`, page `print: workbook|paper`, section `print: false|only|{break: none, page: landscape}`, `---` print breaks, expanded `details`/FAQ answers on styled pages, screen and print numbering excluding `.mt-math`) and real headless Chromium PDF checks.
+- Opt-in "Print / Save as PDF" `page-actions` button when `modootoday.print` is enabled (`print.js`, `data-mt-print-act`, `page_actions.print`, works with or without a Markdown twin, strict CSP clean, keyboard navigation for visible menu buttons), automatic marketplace `generator.version` sync on starter publishing (`>= 1.22.0`), sharded CI and Lighthouse budget runs, and live docs adoption of `search.palette`, `schema.strict`, and `speculation-rules`.
 
 ## Compatibility
 

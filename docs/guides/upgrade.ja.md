@@ -2,11 +2,11 @@
 lang: ja
 permalink: /ja/guides/upgrade/
 translation_of: true
-source_rev: sha256:75213bd50464
+source_rev: sha256:602b33b0a86e
 nav_order: 30
 title: 移行とアップグレード
 description: 別の Jekyll テーマからサイトを移す方法、既存のプロジェクトにテーマを導入する方法、バージョン間でアップグレードするときに変える点を順に説明します。
-last_modified_at: 2026-12-23T02:37:03+00:00
+last_modified_at: 2026-12-23T09:24:40+00:00
 ---
 # 移行とアップグレード
 
@@ -73,6 +73,7 @@ Markdown 版はスタブファイル、プラグイン、ソースモードの�
 | 1.18 | 1.19 | `~> 1.19` に固定する（`remote_theme` では `@v1.19.0`）。ページの修正は不要です。 |
 | 1.19 | 1.20 | `~> 1.20` に固定する（`remote_theme` では `@v1.20.0`）。ページの修正は不要です。 |
 | 1.20 | 1.21 | `~> 1.21` に固定する（`remote_theme` では `@v1.21.0`）。ページの修正は不要です。 |
+| 1.21 | 1.22 | `~> 1.22` に固定する（`remote_theme` では `@v1.22.0`）。ページの修正は不要です。 |
 
 どのアップグレードでもページの修正は不要です。各バージョンで加わったもの:
 
@@ -100,6 +101,7 @@ Markdown 版はスタブファイル、プラグイン、ソースモードの�
 - 1.19: 任意の `layout: security-txt`（RFC 9116、`/.well-known/security.txt`）と `layout: speculation-rules`（WICG JSON、CSP 対応）および `modootoday-check` 検証（TDMRep はコア外）、段階的な `view-transition-class: mt-chrome`、WCAG 2.2 SC 2.5.8 ターゲットサイズ監査、テーマスクリプトの Trusted Types DOM シンク整理（生 HTML シンク除去）、検索シャードと見出しアンカーを再利用する任意の `modootoday.search.palette: true` ネイティブ `<dialog>` コマンドパレット、エッジ `Accept: text/markdown` と RFC 8288 `Link` / `Speculation-Rules` レシピ（[AI エージェント](agents.ja.md#エッジのコンテンツネゴシエーション)、[CSP](../recipes/csp.ja.md#speculation-rules-と-trusted-types)）が加わります。
 - 1.20: Liquid プレフィックス解決、ヘッダー・サイドバー切り替え、バージョン別ナビゲーション（`nav:`）、旧版・プレビュー `data-nosnippet` 案内、既定 `noindex_older` の robots・サイトマップ除外、`search.json` スコープ制御を備えた任意のバージョン別ドキュメント（`modootoday.versions`）と、条件付き `push-worker.js`、クリック時のみの権限要求、POST 失敗時のロールバック、RFC 8292 P-256 公開鍵検証、同一オリジン・スコープ通知 URL チェックを含む任意の BYO Web プッシュ（`modootoday.pwa.push`、`c: push`）が加わります。
 - 1.21: 教材・論文向けの任意印刷拡張（`modootoday.print: {size: A4|Letter, footer: "..."}`、`author`/`authors` と任意の `affiliations`/`keywords` を使うページ `print: workbook|paper`、セクション `print: false|only|{break: none, page: landscape}`、スタイル指定ページの `---` 改ページと `details`/FAQ 展開印刷、`.mt-math` を除いた画面・印刷の自動採番）、`modootoday-check` の印刷検証、ヘッドレス Chromium による実 PDF QA 検証、未公開の `print` スターター（`example/print/`）が加わります。既存の `print: true` の出力は変わりません。
+- 1.22: `modootoday.print` 有効時にページ操作メニューへ出る「印刷 / PDF で保存」ボタン（`print.js`、`data-mt-print-act`、`page_actions.print`、Markdown 版がなくても動作、厳格な CSP 準拠、`menu.js` による表示ボタンの矢印・Home・End キーボード移動）、テーマバージョン `>= 1.22.0` のスターター公開時の `modootoday-marketplace --write` 自動同期、集約チェック名を維持した並列 CI（`github-pages`、`jekyll39`）と Lighthouse バジェットのシャーディング、および `docs/` での `modootoday.search.palette: true`・`modootoday.schema.strict: true`・`docs/speculation-rules.json` 採用が加わります。`modootoday.print` を使わないサイトのマークアップは変わりません。
 
 `##` 見出しより少ない `sections:` 項目を許していた 1.0 以前の草案を使っていたなら、残りの見出しごとに `notes` のような名前だけを足してください。今は数が一致する必要があり、`modootoday-check` がページと両方の数を報告します。
 
