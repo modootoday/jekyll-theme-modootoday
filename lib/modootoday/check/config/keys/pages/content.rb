@@ -28,8 +28,11 @@ module Modootoday
         if v.key?("size") && !%w[A4 Letter].include?(v["size"])
           ctx.errs << "_config.yml: #{path}.size must be A4 or Letter (got #{v['size'].inspect})"
         end
-        if v.key?("footer") && !(v["footer"].is_a?(String) && !v["footer"].match?(/[\r\n]/))
-          ctx.errs << "_config.yml: #{path}.footer must be a single-line string without newlines"
+        if v.key?("footer") && !(v["footer"].is_a?(String) && !v["footer"].match?(/[\x00-\x1f\x7f]/))
+          ctx.errs << "_config.yml: #{path}.footer must be a single-line string without control characters"
+        end
+        if v.key?("footer") && v["footer"].is_a?(String) && v["footer"].include?("\#{")
+          ctx.errs << "_config.yml: #{path}.footer must not contain Sass interpolation \#{"
         end
       end
       Schema.register(Key.new(name: "print", type: :any, check: print_opts))
