@@ -1,12 +1,12 @@
 ---
 lang: ja
 permalink: /ja/recipes/media/media-og/
-source_rev: sha256:b389e56b8f1a
+source_rev: sha256:53a8989ad3fd
 translation_of: true
 nav_order: 10
 title: レスポンシブ画像と OG カード
 description: Ruby 外の任意スクリプトで AVIF/WebP srcset バリアントと決定論的な 1200x630 OpenGraph カードをビルド時に生成するレシピです。
-last_modified_at: 2026-12-23T22:27:27+00:00
+last_modified_at: 2026-12-23T22:32:43+00:00
 ---
 # レスポンシブ画像と OG カード
 
@@ -18,7 +18,7 @@ last_modified_at: 2026-12-23T22:27:27+00:00
 
 ## 2. アセット生成
 
-1. 元の画像ディレクトリに対して `node script/media/images.mjs` を実行し、AVIF/WebP バリアント（`sharp`、`cwebp`、`avifenc`）を生成して `--check` で差分を確認します。
+1. 元の画像ディレクトリに対して `node script/media/images.mjs` を実行し、リサイズした WebP（`sharp` または `cwebp`）と AVIF（`sharp`）バリアントを生成して `--check` で差分を確認します。
 2. 依存ゼロの `node script/media/og-cards.mjs` を実行し、決定論的な `1200x630` XML エスケープ SVG の SNS プレビューカードを生成します（`--check`）。
 3. 生成物をコミットするか、Actions で `_site` のビルド前に実行し、front matter の `image:` / `og_image:` に決定論的なパスを指定します。
 

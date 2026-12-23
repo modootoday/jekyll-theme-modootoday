@@ -1,12 +1,12 @@
 ---
 lang: ko
 permalink: /ko/recipes/media/media-og/
-source_rev: sha256:b389e56b8f1a
+source_rev: sha256:53a8989ad3fd
 translation_of: true
 nav_order: 10
 title: 반응형 이미지와 OG 카드
 description: Ruby 외부의 선택형 개발 스크립트로 AVIF/WebP srcset 변형과 결정론적 1200x630 OpenGraph 카드를 빌드 시점에 만드는 레시피입니다.
-last_modified_at: 2026-12-23T22:27:27+00:00
+last_modified_at: 2026-12-23T22:32:43+00:00
 ---
 # 반응형 이미지와 OG 카드
 
@@ -18,7 +18,7 @@ last_modified_at: 2026-12-23T22:27:27+00:00
 
 ## 2. 자산 생성
 
-1. 원본 이미지 디렉터리를 대상으로 `node script/media/images.mjs`를 실행해 AVIF/WebP 변형(`sharp`, `cwebp`, `avifenc`)을 생성하고 `--check`로 차이를 확인합니다.
+1. 원본 이미지 디렉터리를 대상으로 `node script/media/images.mjs`를 실행해 크기 조정된 WebP(`sharp` 또는 `cwebp`)와 AVIF(`sharp`) 변형을 생성하고 `--check`로 차이를 확인합니다.
 2. 무의존성 `node script/media/og-cards.mjs`를 실행해 결정론적 `1200x630` XML 이스케이프 SVG 소셜 미리보기 카드를 만듭니다(`--check`).
 3. 생성된 파일을 커밋하거나 Actions에서 `_site` 빌드 전에 실행한 뒤, front matter `image:` / `og_image:`에 결정론적 경로를 지정합니다.
 
