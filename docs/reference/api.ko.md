@@ -2,11 +2,11 @@
 lang: ko
 permalink: /ko/reference/api/
 translation_of: true
-source_rev: sha256:01996e819563
+source_rev: sha256:d8b3a392b321
 nav_order: 10
 title: 공개 API
 description: 이 테마가 사이트용으로 문서화한 이름, 클래스, include, 파일을 정리합니다. 이들은 메이저 버전 안에서 그대로 유지되며, 바뀌는 방식도 설명합니다.
-last_modified_at: 2026-12-23T09:24:40+00:00
+last_modified_at: 2026-12-23T21:05:01+00:00
 ---
 # 공개 API
 
@@ -87,6 +87,7 @@ last_modified_at: 2026-12-23T09:24:40+00:00
 | 문서 페이지 | `article.mt-doc` | `.mt-doc-layout` > `.mt-doc-main`, `.mt-doc-aside`(`nav.mt-toc` 포함), `nav.mt-toc-mobile`, `div.mt-doc-bar`(`nav.mt-breadcrumb`와 페이지 도구를 담음), `.mt-page-meta`, `.mt-page-feedback`, `nav.mt-pagination` | `.mt-toc`·`.mt-toc-mobile` 안의 `a[aria-current=location]` |
 | 문서 사이드바 | `aside.mt-doc-nav` > `nav.mt-sidebar`, `details.mt-sidebar-mobile` | `.mt-sidebar-group`, `.mt-sidebar-title`, 링크 `ul` | `.mt-doc-layout.mt-has-sidebar`, 모바일 메뉴의 `[open]` |
 | 페이지 도구 | `details.mt-menu.mt-page-actions` | `summary`, `button[data-mt-act=copy\|ai]`, `button[data-mt-print-act]`(`page_actions.print`, `modootoday.print` 활성 시), `a[type="text/markdown"]` | `[open]` |
+| 인쇄 확장 | `caption[data-table-label]`, `[data-mt-pdf-toc]` | `[data-mt-toc-target="<id>"] .mt-toc-page`, `.mt-workbook-meta`(`print: workbook`) | `tables:`(`print.table`), `edition:`, `modootoday.print.{header,pdf}` |
 | 히어로 | `section.mt-hero` | `h1`, `p.mt-hero-lead`, 링크만 있는 `p`(버튼) | `.mt-hero-checks`, `.mt-hero-plain`(리드·버튼·`hero:`가 없을 때: 페이지 `h1` 크기) |
 | 섹션 | `section.mt-section` | `h2`와 그 내용 | `[data-section]`, `[data-c]`, `.mt-c-<c>`, `.mt-cols-<n>`, `.mt-cta`, `[data-nosnippet]` |
 | 섹션 장식 | `section.mt-hero` 또는 `section.mt-section`의 `.mt-has-decor` | `.mt-section-decor[aria-hidden=true]` | — |

@@ -11,7 +11,7 @@
 "/guides/": sha256:757c59e09039
 "/guides/accessibility/": sha256:629abd66ec01
 "/guides/agents/": sha256:fa0e59a01073
-"/guides/configuration/": sha256:a4e65bc028c6
+"/guides/configuration/": sha256:5f664be13968
 "/guides/customize/": sha256:7700b08ab13f
 "/guides/first-page/": sha256:7b5c5644d682
 "/guides/install/": sha256:3505f6bf248b
@@ -19,7 +19,7 @@
 "/guides/structured-data/": sha256:ca8d0eee40d8
 "/guides/translate-site/": sha256:44b297db3891
 "/guides/translation/": sha256:b9e722e19688
-"/guides/upgrade/": sha256:602b33b0a86e
+"/guides/upgrade/": sha256:d9df344accfd
 "/layouts/": sha256:fa8836cac047
 "/layouts/blog-news/": sha256:50a072721d9f
 "/layouts/blog-news/archive/": sha256:0dd9a86de101
@@ -90,6 +90,7 @@
 "/recipes/marketing/": sha256:a4092b351184
 "/recipes/math-diagrams/": sha256:cca92cb6687a
 "/recipes/personal/": sha256:a4092b351184
+"/recipes/print-migration/": sha256:34d8460848e9
 "/recipes/pwa/": sha256:1738867134e2
 "/recipes/search/": sha256:0c0f3aa706b1
 "/recipes/site-types/": sha256:860a92c6e84d
@@ -97,10 +98,10 @@
 "/recipes/updates/": sha256:c7843d387e8f
 "/recipes/widgets/": sha256:8b686881705d
 "/reference/": sha256:76c84548b8d9
-"/reference/api/": sha256:01996e819563
+"/reference/api/": sha256:d8b3a392b321
 "/reference/changelog/": sha256:a6ae06fb7d25
 "/reference/cli/": sha256:d0b5b61e5436
-"/reference/roadmap/": sha256:836b34a643f3
+"/reference/roadmap/": sha256:fdea30ec8558
 "/reference/rules/": sha256:141e47eea414
 "/reference/showcase/": sha256:fd1e8c876d6c
 "/tags/": sha256:abbfd196c0da

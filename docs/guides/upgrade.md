@@ -2,7 +2,7 @@
 nav_order: 30
 title: Migrate and upgrade
 description: Move a site from another Jekyll theme, adopt the theme in an existing project, and upgrade between versions.
-last_modified_at: 2026-12-23T09:24:40+00:00
+last_modified_at: 2026-12-23T21:05:01+00:00
 ---
 # Migrate and upgrade
 
@@ -70,6 +70,7 @@ Read `CHANGELOG.md` for every version you skip. The [Public API](../reference/ap
 | 1.19 | 1.20 | Pin `~> 1.20` (with `remote_theme`, `@v1.20.0`). No page edits required. |
 | 1.20 | 1.21 | Pin `~> 1.21` (with `remote_theme`, `@v1.21.0`). No page edits required. |
 | 1.21 | 1.22 | Pin `~> 1.22` (with `remote_theme`, `@v1.22.0`). No page edits required. |
+| 1.22 | 1.23 | Pin `~> 1.23` (with `remote_theme`, `@v1.23.0`). No page edits required. |
 
 None of these upgrades needs page edits. What each one adds:
 
@@ -98,6 +99,7 @@ None of these upgrades needs page edits. What each one adds:
 - 1.20: opt-in versioned docs (`modootoday.versions`) with Liquid prefix matching, header/sidebar switcher, per-version navigation (`nav:`), older/preview `data-nosnippet` notices, default `noindex_older` robots/sitemap exclusion, and `search.json` scoping; plus opt-in BYO Web Push (`modootoday.pwa.push`, `c: push`) with conditional `push-worker.js` import, click-only permission prompt, POST failure rollback, RFC 8292 P-256 public-key validation, and same-origin/scope notification URL checks.
 - 1.21: opt-in print extensions for booklets and papers (`modootoday.print: {size: A4|Letter, footer: "..."}`, page `print: workbook|paper` with `author`/`authors` and optional `affiliations`/`keywords`, section `print: false|only|{break: none, page: landscape}`, `---` print page breaks on styled pages, expanded `details`/FAQ answers on styled pages, screen and print counters excluding `.mt-math`), `modootoday-check` print validators, real headless Chromium PDF verification in QA, and an unpublished `print` starter (`example/print/`). Existing `print: true` output is unchanged.
 - 1.22: an opt-in "Print / Save as PDF" button inside the `page-actions` menu when `modootoday.print` is enabled (`print.js`, `data-mt-print-act`, `page_actions.print`, works with or without a Markdown twin, strict CSP clean, keyboard arrow/Home/End support for visible buttons in `menu.js`), automatic `modootoday-marketplace --write` sync in starter publishing for theme versions `>= 1.22.0`, sharded CI (`github-pages`, `jekyll39`) and Lighthouse budget workflows preserving aggregate check names, and `docs/` adoption of `modootoday.search.palette: true`, `modootoday.schema.strict: true`, and `docs/speculation-rules.json`. Existing sites without `modootoday.print` emit unchanged markup.
+- 1.23: opt-in two-pass headless Chromium PDF build (`script/pdf/build-pdf.mjs`, `script/pdf/outline.mjs`) with bookmark mismatch failure guard and `textContent`-only TOC injection (`[data-mt-pdf-toc]`), gated starter workflow PDF step (`>= 1.23.0` and `modootoday.print.pdf: true`, conditional `fonts-noto-cjk`), non-breaking front matter table captions (`tables: [{index, caption}]`, `mt-t` counter, 23-lang `print.table`), running headers (`modootoday.print.header`), workbook cover metadata (`edition`, `date`, `author`/`authors`), break/outline polish, and the self-contained [Print and PDF migration](../recipes/print-migration.md) checklist and `test/fixtures/sites/print-guide/` fixture. Existing `print: true` output and `md-components v1` stay unchanged.
 
 If your pages come from a pre-1.0 draft that allowed fewer `sections:` items than `##` headings, add a plain name (such as `notes`) for each remaining heading: the count must now match, and `modootoday-check` reports the page and both numbers.
 

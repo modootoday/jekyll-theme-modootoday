@@ -2,11 +2,11 @@
 lang: ja
 permalink: /ja/reference/roadmap/
 translation_of: true
-source_rev: sha256:836b34a643f3
+source_rev: sha256:fdea30ec8558
 nav_order: 50
 title: ロードマップ
 description: テーマがいまサポートしている機能、動作する環境とバージョン、次に計画している作業のテーマをまとめます。進み具合はリポジトリの Issue で追えます。
-last_modified_at: 2026-12-23T09:24:40+00:00
+last_modified_at: 2026-12-23T21:05:01+00:00
 ---
 # ロードマップ
 
@@ -40,6 +40,7 @@ last_modified_at: 2026-12-23T09:24:40+00:00
 - 任意のバージョン別ドキュメント（`modootoday.versions`）の Liquid プレフィックス解決、ヘッダー・サイドバー切り替え、バージョン別ナビゲーション、旧版・プレビュー案内、`noindex_older`・検索スコープ制御。さらに条件付き `push-worker.js` と RFC 8292 公開鍵検証を備えた任意の BYO Web プッシュ（`modootoday.pwa.push`、`c: push`）。
 - 任意の印刷拡張（`modootoday.print: {size: A4|Letter, footer}`、ページ `print: workbook|paper`、セクション `print: false|only|{break: none, page: landscape}`、スタイル指定ページの `---` 改ページと `details`/FAQ 展開印刷、`.mt-math` を除いた画面・印刷の自動採番）とヘッドレス Chromium による実 PDF 検証。
 - `modootoday.print` 有効時のページ操作メニュー「印刷 / PDF で保存」ボタン（`print.js`、`data-mt-print-act`、`page_actions.print`、Markdown 版がなくても動作、厳格な CSP 準拠、表示メニューボタンのキーボード移動）、スターター公開時のマーケットプレイス `generator.version` 自動同期（`>= 1.22.0`）、並列 CI・Lighthouse バジェットのシャーディング、ドキュメントサイトでの `search.palette`・`schema.strict`・`speculation-rules` 実運用。
+- 任意の 2パス・ヘッドレス Chromium PDF ビルド（`script/pdf/build-pdf.mjs`、しおり不一致チェックと `textContent` のみの `[data-mt-pdf-toc]` 目次差し込み）、条件付きスターターワークフロー PDF ステップ（`>= 1.23.0`、`modootoday.print.pdf: true`、条件付き `fonts-noto-cjk`）、front matter 表キャプション（`tables:`、`mt-t` カウンター、`print.table`）、ヘッダー（`modootoday.print.header`）、ワークブック表紙メタデータ（`edition`、`date`、`author`/`authors`）、自己完結型の[印刷と PDF の移行](../recipes/print-migration.ja.md)チェックリストとフィクスチャ。
 
 ## 互換性
 
