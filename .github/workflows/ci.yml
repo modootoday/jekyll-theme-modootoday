@@ -177,6 +177,9 @@ jobs:
       # The PWA flows of npm run qa serve these: v1, v2, next and kill at /a, v1 at /b and at the origin root.
       - name: Build the PWA fixture site six times
         run: test/system/site/build-pwa.sh
+      # The print PDF check in docs-audit (suite) serves this prebuilt fixture (Node-only runner).
+      - name: Build the print PDF fixture site
+        run: test/system/site/build-print.sh
       - uses: actions/upload-artifact@v7
         with:
           name: docs-site
@@ -188,6 +191,13 @@ jobs:
         with:
           name: pwa-sites
           path: pkg/pwa
+          include-hidden-files: true
+          retention-days: 1
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v7
+        with:
+          name: print-site
+          path: pkg/print
           include-hidden-files: true
           retention-days: 1
           if-no-files-found: error
@@ -218,6 +228,10 @@ jobs:
         with:
           name: pwa-sites
           path: pkg/pwa
+      - uses: actions/download-artifact@v8
+        with:
+          name: print-site
+          path: pkg/print
       - name: Install Chromium
         run: test/system/site/install-browser.sh chromium
       - name: Screenshots, axe, contrast, budgets, CSP, PWA flows (${{ matrix.shard }})
@@ -249,6 +263,10 @@ jobs:
         with:
           name: pwa-sites
           path: pkg/pwa
+      - uses: actions/download-artifact@v8
+        with:
+          name: print-site
+          path: pkg/print
       # WebKit is a smoke test of offline reading only: registration, a kept page and the offline page.
       - name: Install WebKit
         run: test/system/site/install-browser.sh webkit

@@ -1,0 +1,13 @@
+# Print PDF verification fixture (test/system/audit/features/print-pdf.mjs): built by test/system/site/build-print.sh.
+title: Print Fixture
+lang: en
+theme: jekyll-theme-modootoday
+markdown: kramdown
+permalink: pretty
+sass: {silence_deprecations: [import, global-builtin]}
+modootoday:
+  csp: strict
+  print: {size: A4, footer: '© 2026 "Example" \ Press'}
+  math: {mode: static}
+defaults:
+  - {scope: {path: ""}, values: {layout: doc, toc: false, breadcrumb: false, pagination: false}}
