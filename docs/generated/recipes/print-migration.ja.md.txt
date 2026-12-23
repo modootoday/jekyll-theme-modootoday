@@ -1,0 +1,7 @@
+---
+layout: twin
+twin_of: print-migration.ja.md
+lang: ja
+path: recipes/print-migration.ja.md.txt
+permalink: /ja/recipes/print-migration/index.md
+---
