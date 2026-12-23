@@ -159,4 +159,69 @@ class StarterWorkflowTest < Minitest::Test
     assert_equal "docs site QA", jobs.dig("docs-qa", "name")
     assert_equal %w[docs-build docs-audit docs-webkit], jobs.dig("docs-qa", "needs")
   end
+
+  def test_ci_ruby_matrix_sharded_with_github_pages_aggregate_name
+    ci = YAML.safe_load(File.read(File.join(ROOT, ".github/workflows/ci.yml")))
+    jobs = ci.fetch("jobs")
+    assert_equal %w[1/3 2/3 3/3], jobs.dig("github-pages-shard", "strategy", "matrix", "shard")
+    assert_equal "github-pages (ruby 3.3.4)", jobs.dig("github-pages", "name")
+    assert_equal ["github-pages-shard"], jobs.dig("github-pages", "needs")
+    assert_equal "always()", jobs.dig("github-pages", "if")
+    j39 = jobs.dig("ruby", "strategy", "matrix", "include").select { |e| e["stack"] == "jekyll39" }
+    assert_equal %w[1/2 2/2], j39.map { |e| e["shard"] }
+    assert_equal true, j39.first["starters"]
+    refute j39.last["starters"]
+    refute jobs.dig("ruby", "strategy", "matrix", "include").any? { |e| e["stack"] == "github-pages" }
+  end
+
+  def test_lighthouse_sharded_with_canonical_aggregate_and_full_page_coverage
+    lh = YAML.safe_load(File.read(File.join(ROOT, ".github/workflows/lighthouse.yml")))
+    jobs = lh.fetch("jobs")
+    assert_equal "lighthouse-build", jobs.dig("lighthouse-shard", "needs")
+    assert_equal "Lighthouse budget (median of 3)", jobs.dig("lighthouse", "name")
+    assert_equal %w[lighthouse-build lighthouse-shard], jobs.dig("lighthouse", "needs")
+    assert_equal "always()", jobs.dig("lighthouse", "if")
+
+    entries = jobs.dig("lighthouse-shard", "strategy", "matrix", "include")
+    assert_equal %w[1/3 2/3 3/3], entries.map { |e| e["shard"] }
+    shard_pages = entries.flat_map { |e| e["pages"].split.map { |p| p == "." ? "" : p } }
+    assert_equal shard_pages.uniq.size, shard_pages.size, "no duplicate pages across Lighthouse shards"
+
+    script = File.read(File.join(ROOT, "test/system/lighthouse/lighthouse.sh"))
+    default_pages = script[/^pages=\(([^)]+)\)/, 1].split.map { |p| p == '""' ? "" : p }
+    assert_equal default_pages.sort, shard_pages.sort, "Lighthouse shards cover every default page"
+    assert_includes script, "LH_BIN", "lighthouse.sh supports pre-installed binary"
+    refute_includes script, "npx -y lighthouse@13"
+  end
+
+  def test_test_parallel_shard_flag_partitions_deterministically
+    require "open3"
+    runner = File.join(ROOT, "script/ci/test-parallel")
+    Dir.mktmpdir do |d|
+      5.times do |i|
+        File.write(File.join(d, "sample_#{i}_test.rb"), <<~RUBY)
+          require "minitest/autorun"
+          class Sample#{i}Test < Minitest::Test
+            def test_ok = File.write(#{File.join(d, "ran_#{i}").inspect}, "1")
+          end
+        RUBY
+      end
+      counts = %w[1/2 2/2].map do |shard|
+        out, st = Open3.capture2e(RbConfig.ruby, runner, "--shard=#{shard}", File.join(d, "*_test.rb"))
+        assert st.success?, out
+        assert_includes out, "shard #{shard}:"
+        out[/shard #{shard}: (\d+) files/, 1].to_i
+      end
+      assert_equal 5, counts.sum, "union of shards equals total test file count"
+      assert_equal (0..4).map { |i| "ran_#{i}" }, Dir.children(d).grep(/\Aran_/).sort
+
+      out, st = Open3.capture2e(RbConfig.ruby, runner, "--shard=3/2", File.join(d, "*_test.rb"))
+      refute st.success?
+      assert_includes out, "invalid shard"
+
+      out, st = Open3.capture2e(RbConfig.ruby, runner, "--shard=6/6", File.join(d, "*_test.rb"))
+      assert st.success?, out
+      assert_includes out, "0 files"
+    end
+  end
 end

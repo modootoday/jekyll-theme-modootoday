@@ -16,8 +16,56 @@ permissions:
   contents: read
 
 jobs:
+  # GitHub Pages production (pages.github.com/versions.json): Ruby 3.3.4 + github-pages 232.
+  # Sharded 3 ways (adr:modootoday/20261223091501) so the slowest stack finishes in ~4-5 min instead of ~12m39s.
+  github-pages-shard:
+    name: github-pages (ruby 3.3.4) shard ${{ matrix.shard }}
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: ["1/3", "2/3", "3/3"]
+    env:
+      BUNDLE_GEMFILE: ${{ github.workspace }}/gemfiles/github-pages.gemfile
+      RUBY_YJIT_ENABLE: "1"
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+          submodules: true
+          # Release tags let test/project/changelog_test.rb compare each released entry with its tag.
+          fetch-tags: true
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: "3.3.4"
+          bundler-cache: true
+      - name: i18n catalogs in sync
+        if: matrix.shard == '1/3'
+        run: ruby script/i18n-build --check
+      - name: Ruby tests (shard ${{ matrix.shard }})
+        env:
+          MT_TEST_SHARD: ${{ matrix.shard }}
+        run: bundle exec ruby script/ci/test-parallel
+      - name: Build gem
+        if: matrix.shard == '1/3'
+        run: gem build jekyll-theme-modootoday.gemspec
+
+  # Preserves the single "github-pages (ruby 3.3.4)" check name alongside "docs site QA".
+  github-pages:
+    name: github-pages (ruby 3.3.4)
+    if: always()
+    needs: [github-pages-shard]
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Require all github-pages shards to succeed
+        env:
+          SHARDS: ${{ needs.github-pages-shard.result }}
+        run: |
+          echo "github-pages-shard=$SHARDS"
+          test "$SHARDS" = "success"
+
   ruby:
-    name: ${{ matrix.stack }} (ruby ${{ matrix.ruby }})
+    name: ${{ matrix.stack }} (ruby ${{ matrix.ruby }})${{ matrix.shard && format(' shard {0}', matrix.shard) || '' }}
     runs-on: ubuntu-24.04
     # Ruby 4.0 runs as an allowed-failure entry (not yet verified outside CI)
     continue-on-error: ${{ matrix.experimental == true }}
@@ -25,11 +73,8 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          # GitHub Pages production (pages.github.com/versions.json): Ruby 3.3.4 + github-pages 232
-          # starters: build the starter sites here too; starters.yml covers github-pages 232 and Jekyll 4 on Ruby 3.3.
-          - stack: github-pages
-            ruby: "3.3.4"
           # Jekyll 4: oldest supported Ruby (gemspec required_ruby_version) and latest
+          # starters: build the starter sites here too; starters.yml covers github-pages 232 and Jekyll 4 on Ruby 3.3.
           - stack: jekyll4
             ruby: "3.3"
           - stack: jekyll4
@@ -39,10 +84,14 @@ jobs:
             ruby: "4.0"
             starters: true
             experimental: true
-          # gemspec floor: jekyll >= 3.9 without the github-pages gem
+          # gemspec floor: jekyll >= 3.9 without the github-pages gem (sharded 2 ways)
           - stack: jekyll39
             ruby: "3.3"
+            shard: "1/2"
             starters: true
+          - stack: jekyll39
+            ruby: "3.3"
+            shard: "2/2"
     env:
       BUNDLE_GEMFILE: ${{ github.workspace }}/gemfiles/${{ matrix.stack }}.gemfile
       RUBY_YJIT_ENABLE: "1"
@@ -58,13 +107,17 @@ jobs:
           ruby-version: ${{ matrix.ruby }}
           bundler-cache: true
       - name: i18n catalogs in sync
+        if: ${{ !matrix.shard || startsWith(matrix.shard, '1/') }}
         run: ruby script/i18n-build --check
       - name: Ruby tests
+        env:
+          MT_TEST_SHARD: ${{ matrix.shard }}
         run: bundle exec ruby script/ci/test-parallel
       - name: Build and check the starter sites
         if: matrix.starters == true
         run: bundle exec rake starters:build
       - name: Build gem
+        if: ${{ !matrix.shard || startsWith(matrix.shard, '1/') }}
         run: gem build jekyll-theme-modootoday.gemspec
 
   # 250 and 1,000 record pages (test/system/bench/records.rb) built by the Pages builder image; fails over 300 s, half the Pages limit.

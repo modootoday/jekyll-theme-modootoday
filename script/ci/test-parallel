@@ -1,14 +1,39 @@
 #!/usr/bin/env ruby
 # frozen_string_literal: true
 # Stdlib multi-core Minitest runner sharding test/**/*_test.rb across worker processes.
-# Usage: bundle exec ruby script/ci/test-parallel [glob...]
+# Usage: bundle exec ruby script/ci/test-parallel [--shard=I/N] [glob...]
+# Env: MT_TEST_JOBS (default min(nproc, 4)), MT_TEST_SHARD (same as --shard=I/N, 1-indexed).
 require "etc"
 require "rbconfig"
 require "tempfile"
 
-patterns = ARGV.empty? ? ["test/**/*_test.rb"] : ARGV
+shard_spec = ENV["MT_TEST_SHARD"].to_s
+patterns = []
+ARGV.each do |arg|
+  if arg.start_with?("--shard=")
+    shard_spec = arg.delete_prefix("--shard=")
+  else
+    patterns << arg
+  end
+end
+
+patterns = ["test/**/*_test.rb"] if patterns.empty?
 files = patterns.flat_map { |p| Dir.glob(p) }.uniq.sort_by { |f| [-File.size(f), f] }
 abort "test-parallel: no test files matched #{patterns.inspect}" if files.empty?
+
+shard_label = nil
+unless shard_spec.empty?
+  m = shard_spec.match(/\A(\d+)\/(\d+)\z/)
+  idx, total = m ? [m[1].to_i, m[2].to_i] : [0, 0]
+  abort "test-parallel: invalid shard #{shard_spec.inspect} (expected I/N with 1 <= I <= N)" unless m && total >= 1 && idx >= 1 && idx <= total
+  files = files.each_with_index.select { |_, i| i % total == idx - 1 }.map(&:first)
+  shard_label = "#{idx}/#{total}"
+end
+
+if files.empty?
+  puts "test-parallel: shard #{shard_label}: 0 files (nothing to run)"
+  exit 0
+end
 
 jobs = (ENV["MT_TEST_JOBS"] || [Etc.nprocessors, 4].min).to_i
 jobs = 1 if jobs < 1
@@ -25,14 +50,23 @@ begin
   workers = buckets.each_with_index.map do |bucket, idx|
     log = Tempfile.new(["mt-test-w#{idx}", ".log"])
     log.close
+    wt0 = Process.clock_gettime(Process::CLOCK_MONOTONIC)
     pid = Process.spawn(RbConfig.ruby, "-W0", "-Itest", "-e", loader, *bucket, out: log.path, err: %i[child out])
-    { idx: idx, pid: pid, log: log, count: bucket.size }
+    { idx: idx, pid: pid, log: log, count: bucket.size, t0: wt0 }
+  end
+
+  pending = workers.to_h { |w| [w[:pid], w] }
+  until pending.empty?
+    pid, st = Process.wait2(-1)
+    w = pending.delete(pid)
+    w[:st] = st
+    w[:elapsed] = Process.clock_gettime(Process::CLOCK_MONOTONIC) - w[:t0]
   end
 
   workers.each do |w|
-    _, st = Process.wait2(w[:pid])
+    st = w[:st]
     out = File.read(w[:log].path)
-    puts "=== worker #{w[:idx]} (#{w[:count]} files, exit #{st.exitstatus}) ==="
+    puts format("=== worker %d (%d files, %.2fs, exit %d) ===", w[:idx], w[:count], w[:elapsed], st.exitstatus)
     summary = out.lines.select { |l| l.match?(/^\d+ runs, \d+ assertions/) }.last
     if st.success?
       puts(summary || out.lines.last(3).join)
@@ -46,5 +80,6 @@ ensure
 end
 
 elapsed = Process.clock_gettime(Process::CLOCK_MONOTONIC) - t0
-puts format("test-parallel: %d files across %d workers in %.2fs (%d failed)", files.size, jobs, elapsed, failed.size)
+prefix = shard_label ? "shard #{shard_label}: " : ""
+puts format("test-parallel: %s%d files across %d workers in %.2fs (%d failed)", prefix, files.size, jobs, elapsed, failed.size)
 exit(failed.empty? ? 0 : 1)

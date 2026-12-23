@@ -20,12 +20,11 @@ permissions:
   contents: read
 
 jobs:
-  lighthouse:
-    name: Lighthouse budget (median of 3)
+  lighthouse-build:
+    name: Lighthouse docs build
     runs-on: ubuntu-24.04
     env:
       BUNDLE_GEMFILE: ${{ github.workspace }}/gemfiles/github-pages.gemfile
-      RUNS: "3"
     steps:
       - uses: actions/checkout@v7
         with:
@@ -34,21 +33,98 @@ jobs:
         with:
           ruby-version: "3.3.4"
           bundler-cache: true
+      - name: Build docs/ with this checkout's theme
+        run: test/system/site/build-docs.sh docs/_site
+      - uses: actions/upload-artifact@v7
+        with:
+          name: lighthouse-docs-site
+          path: docs/_site
+          include-hidden-files: true
+          retention-days: 1
+          if-no-files-found: error
+
+  lighthouse-shard:
+    name: Lighthouse budget shard (${{ matrix.shard }})
+    needs: lighthouse-build
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - id: s1
+            shard: "1/3"
+            pages: ". components/ components/kitchen-sink/"
+          - id: s2
+            shard: "2/3"
+            pages: "guides/install/ ko/ ko/components/kitchen-sink/"
+          - id: s3
+            shard: "3/3"
+            pages: "layouts/demo/orbit/ recipes/figures/charts/ recipes/pwa/ 404.html"
+    env:
+      RUNS: "3"
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
       - uses: actions/setup-node@v7
         with:
           node-version: 24
-      - name: Build docs/ with this checkout's theme
-        run: test/system/site/build-docs.sh docs/_site
-      - name: Run Lighthouse
-        run: CHROME_PATH="$(command -v google-chrome)" test/system/lighthouse/lighthouse.sh docs/_site qa-out/lighthouse
+      - uses: actions/download-artifact@v8
+        with:
+          name: lighthouse-docs-site
+          path: docs/_site
+      - name: Install lighthouse@13 once
+        run: npm --prefix "$RUNNER_TEMP/lh" install --no-save --no-audit --no-fund lighthouse@13
+      - name: Run Lighthouse (${{ matrix.shard }})
+        env:
+          PAGES: ${{ matrix.pages }}
+        run: LH_BIN="$RUNNER_TEMP/lh/node_modules/.bin/lighthouse" CHROME_PATH="$(command -v google-chrome)" test/system/lighthouse/lighthouse.sh docs/_site qa-out/lighthouse
       - name: Check budget
         run: node test/system/lighthouse/budget.mjs qa-out/lighthouse
       - uses: actions/upload-artifact@v7
         if: always()
         with:
+          name: lighthouse-budget-shard-${{ matrix.id }}
+          path: qa-out/lighthouse
+          retention-days: 14
+
+  # Preserves the single "Lighthouse budget (median of 3)" check name and combined summary artifact.
+  lighthouse:
+    name: Lighthouse budget (median of 3)
+    if: always()
+    needs: [lighthouse-build, lighthouse-shard]
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+        if: needs.lighthouse-build.result == 'success' && needs.lighthouse-shard.result == 'success'
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        if: needs.lighthouse-build.result == 'success' && needs.lighthouse-shard.result == 'success'
+        with:
+          node-version: 24
+      - uses: actions/download-artifact@v8
+        if: needs.lighthouse-build.result == 'success' && needs.lighthouse-shard.result == 'success'
+        with:
+          pattern: lighthouse-budget-shard-*
+          merge-multiple: true
+          path: qa-out/lighthouse
+      - name: Combined budget summary
+        if: needs.lighthouse-build.result == 'success' && needs.lighthouse-shard.result == 'success'
+        run: node test/system/lighthouse/budget.mjs qa-out/lighthouse
+      - uses: actions/upload-artifact@v7
+        if: needs.lighthouse-build.result == 'success' && needs.lighthouse-shard.result == 'success'
+        with:
           name: lighthouse
           path: qa-out/lighthouse
           retention-days: 14
+      - name: Require build and all Lighthouse shards to succeed
+        env:
+          BUILD: ${{ needs.lighthouse-build.result }}
+          SHARD: ${{ needs.lighthouse-shard.result }}
+        run: |
+          echo "lighthouse-build=$BUILD lighthouse-shard=$SHARD"
+          test "$BUILD" = "success" && test "$SHARD" = "success"
 
   # The starter demo builds (rake starters:demo: _config.demo.yml layered, at the repository's base path) on their qa:
   # pages. SEO is not scored: a demo carries noindex on purpose.
