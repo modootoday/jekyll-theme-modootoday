@@ -50,7 +50,10 @@ modootoday:
   edit_url: https://github.com/modootoday/jekyll-theme-modootoday/edit/main/docs/
   # Post footers link tags and categories here (/ko/tags/ for lang: ko posts).
   archive: {tags: /tags/, categories: /categories/}
+  # Cmd/Ctrl+K command palette (lazily loaded; zero initial JS/CSS bytes).
+  search: {palette: true}
   schema:
+    strict: true
     publisher:
       same_as:
         - https://github.com/modootoday/jekyll-theme-modootoday
