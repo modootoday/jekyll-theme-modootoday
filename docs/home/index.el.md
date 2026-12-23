@@ -11,7 +11,7 @@ sections:
   - {c: tabs, name: quickstart}
   - journey
   - {c: cta, name: start}
-last_modified_at: 2026-12-22T09:11:04+00:00
+last_modified_at: 2026-12-23T00:19:23+00:00
 ---
 # Τεκμηρίωση που μένει απλό Markdown
 
@@ -31,14 +31,14 @@ last_modified_at: 2026-12-22T09:11:04+00:00
 ### remote_theme
 
 ```yaml
-remote_theme: modootoday/jekyll-theme-modootoday@v1.19.0
+remote_theme: modootoday/jekyll-theme-modootoday@v1.20.0
 plugins: [jekyll-remote-theme]
 ```
 
 ### Gemfile
 
 ```ruby
-gem "jekyll-theme-modootoday", "~> 1.19"
+gem "jekyll-theme-modootoday", "~> 1.20"
 ```
 
 ### _config.yml
