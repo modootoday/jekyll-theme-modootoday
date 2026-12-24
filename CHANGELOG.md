@@ -6,6 +6,12 @@ The content rules have their own version header (`md-components v1`) in [RULES.m
 
 ## [Unreleased]
 
+## [2.1.0] - 2026-12-24
+
+Visual: install pins update to `2.1.0` across docs home and install guides; docs `reference/changelog` gains the 2.1.0 release entry; no unintended visual differences across 90 docs shots and 14 starter demos.
+
+2.1.0 adds a deterministic Sveltia CMS schema generator (`modootoday-stubs --cms=sveltia`), multi-language OpenAPI request samples (`c: tabs` for cURL, JavaScript, and Python), and an opt-in click-to-run `openapi-try` facade with HTTPS-only requests, streaming byte caps, and strict CSP compliance. It also ships a zero-dependency stdio JSON-RPC 2.0 MCP server (`script/mcp/docs-mcp.mjs`, protocol version `2025-03-26`) with EN/KO/JA Worker `/mcp` and Sveltia CMS recipes plus a `standards.yml` entry for `mcp`. A pure static strict-CSP Theme Customizer under `docs/guides/tools/` uses CSSOM updates and YAML/SCSS snippet export with zero gem runtime payload.
+
 ### Added
 
 - Add Sveltia CMS generator and OpenAPI samples/try-it contract
@@ -972,7 +978,8 @@ Internal development milestones, never released. They are all part of 1.0.0.
 - Example: `sass.silence_deprecations: [import]` for Dart Sass; `llms.txt` per language generated instead of hand-written.
 - Raw `<name>.md` copies in `_site` on GitHub Pages: caused by content files without front matter (rendered by `jekyll-optional-front-matter` and also copied). Front matter is now required and checked.
 
-[Unreleased]: https://github.com/modootoday/jekyll-theme-modootoday/compare/v2.0.0...HEAD
+[Unreleased]: https://github.com/modootoday/jekyll-theme-modootoday/compare/v2.1.0...HEAD
+[2.1.0]: https://github.com/modootoday/jekyll-theme-modootoday/releases/tag/v2.1.0
 [2.0.0]: https://github.com/modootoday/jekyll-theme-modootoday/releases/tag/v2.0.0
 [1.24.0]: https://github.com/modootoday/jekyll-theme-modootoday/releases/tag/v1.24.0
 [1.23.0]: https://github.com/modootoday/jekyll-theme-modootoday/releases/tag/v1.23.0

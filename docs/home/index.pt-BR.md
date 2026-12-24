@@ -11,7 +11,7 @@ sections:
   - {c: tabs, name: quickstart}
   - journey
   - {c: cta, name: start}
-last_modified_at: 2026-12-24T04:51:11+00:00
+last_modified_at: 2026-12-24T11:10:05+00:00
 ---
 # Documentação que continua sendo Markdown simples
 
@@ -31,14 +31,14 @@ O jekyll-theme-modootoday transforma GitHub Flavored Markdown padrão em um site
 ### remote_theme
 
 ```yaml
-remote_theme: modootoday/jekyll-theme-modootoday@v2.0.0
+remote_theme: modootoday/jekyll-theme-modootoday@v2.1.0
 plugins: [jekyll-remote-theme]
 ```
 
 ### Gemfile
 
 ```ruby
-gem "jekyll-theme-modootoday", "~> 2.0"
+gem "jekyll-theme-modootoday", "~> 2.1"
 ```
 
 ### _config.yml
