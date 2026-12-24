@@ -43,8 +43,17 @@ module Modootoday
           end
         end
 
+        def reject_symlinks!(src, rel_path)
+          cur = File.expand_path(src)
+          rel_path.split("/").each do |seg|
+            cur = File.join(cur, seg)
+            raise DataError, "refusing symlink path #{rel_path.inspect}" if File.exist?(cur) || File.symlink?(cur) ? File.lstat(cur).symlink? : false
+          end
+        end
+
         def write(src, changes)
           changes.each do |c|
+            reject_symlinks!(src, c[:path])
             full = File.join(src, c[:path])
             FileUtils.mkdir_p(File.dirname(full))
             File.write(full, c[:content], encoding: "UTF-8")

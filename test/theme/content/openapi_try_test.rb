@@ -47,6 +47,12 @@ class OpenApiTryRenderTest < Minitest::Test
           same_origin: true
         - method: get
           url: "https://api.example.com/v1/health"
+        - method: put
+          url: "https://api.example.com/v1/flag"
+          body: false
+        - method: post
+          url: "https://api.example.com/v1/empty"
+          body: {}
     YAML
     build(fm) do |html|
       assert_includes html, 'data-openapi-try data-method="POST"'
@@ -55,6 +61,8 @@ class OpenApiTryRenderTest < Minitest::Test
       assert_includes html, 'data-body="{&quot;name&quot;:&quot;widget\\&quot;&lt;&gt;&quot;}"'
       assert_includes html, "data-same-origin>"
       assert_includes html, 'data-openapi-try data-method="GET" data-url="https://api.example.com/v1/health">'
+      assert_includes html, 'data-method="PUT" data-url="https://api.example.com/v1/flag" data-body="false">'
+      assert_includes html, 'data-method="POST" data-url="https://api.example.com/v1/empty" data-body="{}">'
       assert_includes html, "/assets/js/modootoday/content/openapi-try.js"
       refute_match(/on[a-z]+=/i, html[/<div class="mt-openapi-try"[^>]*>/])
     end

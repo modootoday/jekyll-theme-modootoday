@@ -13,12 +13,10 @@
 {%- if _ot_ct != "" -%}{%- capture _ot_hdr -%}{"Content-Type":{{ _ot_ct | jsonify }}}{%- endcapture -%}{%- endif -%}
 {%- endif -%}
 {%- assign _ot_body = "" -%}
-{%- if _ot.body -%}
-{%- if _ot.body.first -%}
-{%- assign _ot_body = _ot.body | jsonify -%}
-{%- else -%}
-{%- assign _ot_body = _ot.body | append: "" -%}
-{%- endif -%}
+{%- if _ot.body != nil -%}
+{%- assign _ot_bj = _ot.body | jsonify -%}
+{%- assign _ot_b0 = _ot_bj | slice: 0 -%}
+{%- if _ot_b0 == '"' -%}{%- assign _ot_body = _ot.body | append: "" -%}{%- else -%}{%- assign _ot_body = _ot_bj -%}{%- endif -%}
 {%- endif -%}
 <div class="mt-openapi-try" data-openapi-try data-method="{{ _ot_m | escape }}" data-url="{{ _ot_u | escape }}"{% if _ot_hdr != "" %} data-headers="{{ _ot_hdr | escape }}"{% endif %}{% if _ot_body != "" %} data-body="{{ _ot_body | escape }}"{% endif %}{% if _ot.same_origin == true %} data-same-origin{% endif %}></div>
 {%- endif -%}

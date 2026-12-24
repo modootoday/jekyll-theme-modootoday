@@ -74,7 +74,9 @@ class ThemeCustomizer extends HTMLElement {
     if (this.querySelector(".tc-root")) return;
     const doc = this.ownerDocument;
     const win = doc.defaultView;
-    const props = JSON.parse(this.getAttribute("data-props") || "{}");
+    let props = {};
+    try { props = JSON.parse(this.getAttribute("data-props") || "{}"); } catch { props = {}; }
+    if (!props || typeof props !== "object") props = {};
     const t = TEXT[props.lang] || TEXT.en;
     let state = validateState(DEFAULTS);
 
