@@ -101,6 +101,8 @@
         - {title: C2PA コンテンツ資格情報, url: /ja/recipes/standards/c2pa/}
         - {title: Docs MCP ブリッジ, url: /ja/recipes/standards/mcp-bridge/}
         - {title: Sveltia CMS セットアップ, url: /ja/recipes/standards/sveltia-cms/}
+        - {title: Pagefind とアセットハッシュ, url: /ja/recipes/standards/pagefind-and-hashing/}
+        - {title: 解析、フォーム、コードプレビュー, url: /ja/recipes/standards/analytics-forms-preview/}
     - title: メディアと OpenAPI ワークフロー
       url: /ja/recipes/media/
       items:

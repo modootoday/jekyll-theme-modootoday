@@ -101,6 +101,8 @@
         - {title: C2PA 콘텐츠 자격 증명, url: /ko/recipes/standards/c2pa/}
         - {title: Docs MCP 브리지, url: /ko/recipes/standards/mcp-bridge/}
         - {title: Sveltia CMS 설정, url: /ko/recipes/standards/sveltia-cms/}
+        - {title: Pagefind와 자산 해싱, url: /ko/recipes/standards/pagefind-and-hashing/}
+        - {title: "분석, 폼, 코드 미리보기", url: /ko/recipes/standards/analytics-forms-preview/}
     - title: 미디어와 OpenAPI 워크플로
       url: /ko/recipes/media/
       items:

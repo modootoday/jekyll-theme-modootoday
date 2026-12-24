@@ -17,4 +17,6 @@ last_modified_at: 2026-12-24T09:03:08+00:00
 - [C2PA 콘텐츠 자격 증명](c2pa.ko.md) — Ruby 의존성을 추가하지 않고 외부 GitHub Actions 워크플로에서 정적 미디어의 C2PA 콘텐츠 자격 증명을 서명하고 검증하는 가이드입니다.
 - [Docs MCP 브리지](mcp-bridge.ko.md) — 정적 llms.txt와 검색 샤드를 재사용해 로컬 stdio JSON-RPC 또는 무상태 Cloudflare Worker 엔드포인트로 코딩 에이전트에 문서를 제공합니다.
 - [Sveltia CMS 설정](sveltia-cms.ko.md) — Jekyll 컬렉션, 언어, front matter 계약에서 결정론적인 Sveltia CMS 정적 관리자 config.yml과 HTML 진입 페이지를 생성합니다.
+- [Pagefind와 자산 해싱](pagefind-and-hashing.ko.md) — 대규모 Track B 사이트에서 선택형 Pagefind 검색을 켜고 콜로케이션 컴포넌트와 CSS 스타일시트 해시 매니페스트를 함께 운영하는 방법입니다.
+- [분석, 폼, 코드 미리보기](analytics-forms-preview.ko.md) — 쿠키 없는 선택형 분석의 정확한 CSP 헤더 설정, BYO 정적 폼 HTTPS 검증과 속도 제한, 샌드박스 클릭 실행 코드 미리보기 사용법입니다.
 <!-- spec:docs-index:end -->

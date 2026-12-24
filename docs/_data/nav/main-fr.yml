@@ -101,6 +101,8 @@
         - {title: C2PA Content Credentials, url: /recipes/standards/c2pa/}
         - {title: Docs MCP bridge, url: /recipes/standards/mcp-bridge/}
         - {title: Sveltia CMS setup, url: /recipes/standards/sveltia-cms/}
+        - {title: Pagefind and asset hashing, url: /recipes/standards/pagefind-and-hashing/}
+        - {title: "Analytics, forms, and previews", url: /recipes/standards/analytics-forms-preview/}
     - title: Media and OpenAPI workflows
       url: /recipes/media/
       items:

@@ -1,0 +1,7 @@
+---
+layout: twin
+twin_of: pagefind-and-hashing.ja.md
+lang: ja
+path: recipes/standards/pagefind-and-hashing.ja.md.txt
+permalink: /ja/recipes/standards/pagefind-and-hashing/index.md
+---

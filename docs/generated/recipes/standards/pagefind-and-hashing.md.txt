@@ -1,0 +1,6 @@
+---
+layout: twin
+twin_of: pagefind-and-hashing.md
+path: recipes/standards/pagefind-and-hashing.md.txt
+permalink: /recipes/standards/pagefind-and-hashing/index.md
+---

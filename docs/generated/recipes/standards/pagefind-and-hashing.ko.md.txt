@@ -1,0 +1,7 @@
+---
+layout: twin
+twin_of: pagefind-and-hashing.ko.md
+lang: ko
+path: recipes/standards/pagefind-and-hashing.ko.md.txt
+permalink: /ko/recipes/standards/pagefind-and-hashing/index.md
+---
