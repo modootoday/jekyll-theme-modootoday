@@ -1,7 +1,7 @@
 ---
 id: adr:modootoday/20261224135006
 title: Unified AEO audit report, opt-in external HTTP link check, and translation-lag CLI
-status: draft
+status: active
 created: 2026-12-24T13:50:06Z
 updated: 2026-12-24T13:50:06Z
 rel:

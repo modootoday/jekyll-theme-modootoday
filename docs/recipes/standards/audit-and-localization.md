@@ -2,7 +2,7 @@
 nav_order: 80
 title: Audit reports and localization
 description: Generate deterministic AEO audit reports, run opt-in SSRF-safe external HTTP link checks, and export translation-lag data for BYOK or Sveltia workflows.
-last_modified_at: 2026-12-24T14:50:18+00:00
+last_modified_at: 2026-12-24T14:52:46+00:00
 ---
 # Audit reports and localization
 
@@ -29,7 +29,7 @@ modootoday-check . _site --links --external
 
 Safety guarantees built into `lib/modootoday/check/report/links.rb`:
 
-- Stdlib `Net::HTTP` (`HEAD` with bounded `GET` fallback on `405`), explicit connect/read timeouts, URL deduplication, and a maximum redirect hop cap (`3`).
+- Stdlib `Net::HTTP` (`HEAD` with bounded `GET` fallback on `405`/`501`), `5s` connect/read timeouts, URL deduplication (capped at `100`), and a maximum redirect hop cap (`3`).
 - Mandatory SSRF guard resolving DNS and blocking loopback, link-local, RFC 1918 private IPv4, IPv6 loopback/link-local/unique-local, multicast, and cloud metadata (`169.254.169.254`) addresses on every initial request and redirect hop.
 - Rejects non-HTTP(S) schemes (`file://`, `javascript:`, `data:`), embedded userinfo, and control characters.
 
