@@ -135,12 +135,14 @@ bundle exec modootoday-check . _site
 - **레퍼런스와 정책:** [공개 API](https://modootoday.github.io/jekyll-theme-modootoday/ko/reference/api/) · [명령줄](https://modootoday.github.io/jekyll-theme-modootoday/ko/reference/cli/) · [로드맵](https://modootoday.github.io/jekyll-theme-modootoday/ko/reference/roadmap/) · [변경 이력](https://modootoday.github.io/jekyll-theme-modootoday/ko/reference/changelog/) ([CHANGELOG.md](CHANGELOG.md)) · [보안 정책](SECURITY.md) · [행동 강령](CODE_OF_CONDUCT.md) · [요구 사항](https://modootoday.github.io/jekyll-theme-modootoday/ko/guides/install/#요구-사항)
 
 ## 종료 코드
+
 | 코드 | 의미 |
 |---|---|
 | 0 | 문제 없음 (`modootoday-stubs`: 할 일 없음, 미리보기 또는 쓰기 완료) |
 | 1 | 문제 발견(stderr에 출력) 또는 잘못된 사용법 (`modootoday-stubs`: `--check`가 차이를 찾음) |
 | 2 | `modootoday-stubs`: 잘못된 사용법 또는 `_config.yml` 오류 |
 | 3 | `modootoday-stubs`: 데이터 오류(front matter, 안전하지 않은 permalink, 별칭 충돌, 키가 없거나 겹치는 레코드) |
+
 ## 기여
 이슈와 풀 리퀘스트를 환영합니다. [CONTRIBUTING.md](CONTRIBUTING.md)를 보세요. 스타터 열네 개(`docs`, `blog`, `landing`, `saas`, `help-center`, `portfolio`, `company`, `oss`, `course`, `newsroom`, `conference`, `podcast`, `marketplace`, `print`)는 라이브 데모가 딸린 템플릿 저장소이고, 목록은 `example/starters.yml`에, 저장소는 [`example/`](example/)에 git 서브모듈로 있습니다(`--recurse-submodules`로 복제합니다). `bundle exec rake starters:render`는 각 사이트를 GitHub Pages(`remote_theme`)용과 Jekyll 4용으로 만들고, `Gemfile`, `README.md`, `modootoday-check`를 실행하는 Pages 워크플로, 스텁을 함께 씁니다.
 ## 라이선스

@@ -135,12 +135,14 @@ bundle exec modootoday-check . _site
 - **リファレンスとポリシー:** [公開 API](https://modootoday.github.io/jekyll-theme-modootoday/ja/reference/api/) · [コマンドライン](https://modootoday.github.io/jekyll-theme-modootoday/ja/reference/cli/) · [ロードマップ](https://modootoday.github.io/jekyll-theme-modootoday/ja/reference/roadmap/) · [変更履歴](https://modootoday.github.io/jekyll-theme-modootoday/ja/reference/changelog/)（[CHANGELOG.md](CHANGELOG.md)） · [セキュリティ](SECURITY.md) · [行動規範](CODE_OF_CONDUCT.md) · [要件](https://modootoday.github.io/jekyll-theme-modootoday/ja/guides/install/#動作要件)
 
 ## 終了コード
+
 | コード | 意味 |
 |---|---|
 | 0 | 問題なし（`modootoday-stubs`: することなし、プレビューまたは書き込み完了） |
 | 1 | 問題あり（stderr に出力）または使い方の誤り（`modootoday-stubs`: `--check` が差分を検出） |
 | 2 | `modootoday-stubs`: 使い方の誤りまたは `_config.yml` のエラー |
 | 3 | `modootoday-stubs`: データのエラー（front matter、安全でない permalink、エイリアスの衝突、キーがないか重複するレコード） |
+
 ## コントリビュート
 Issue とプルリクエストを歓迎します。[CONTRIBUTING.md](CONTRIBUTING.md) をご覧ください。14 のスターターサイト（`docs`、`blog`、`landing`、`saas`、`help-center`、`portfolio`、`company`、`oss`、`course`、`newsroom`、`conference`、`podcast`、`marketplace`、`print`）はライブデモ付きのテンプレートリポジトリで、一覧は `example/starters.yml` に、リポジトリは [`example/`](example/) に git サブモジュールとしてあります（`--recurse-submodules` でクローンします）。`bundle exec rake starters:render` は各サイトを GitHub Pages（`remote_theme`）用と Jekyll 4 用に書き出し、`Gemfile`、`README.md`、`modootoday-check` を実行する Pages のワークフロー、スタブも一緒に書きます。
 ## ライセンス
