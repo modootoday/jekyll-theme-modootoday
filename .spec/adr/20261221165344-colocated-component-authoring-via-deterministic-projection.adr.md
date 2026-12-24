@@ -20,7 +20,7 @@ Component files currently span four separate trees (`_includes/`, `_sass/`, `ass
 For the next major version (keeping `1.x` runtime shadowing paths untouched):
 
 1. Introduce a colocated authoring tree `src/components/<ns>/<id>/{template.html, style.scss, script.js, manifest.yml, test.rb}` governed by a YAML meta-schema validating props, slots, i18n keys, public CSS `parts`, and gzip budgets.
-2. Build a deterministic generator `script/components-build` (with `--check` in CI and `rake fix`, mirroring `script/i18n-build`) that projects `src/components/` into standard Jekyll runtime paths (`_includes/modootoday/`, `_sass/modootoday/components/<ns>/_<id>.scss`, `assets/`, `docs/_data/components.yml`, and `_includes/modootoday/assets/registry.html`).
+2. Build a deterministic generator `script/components/components-build` (with `--check` in CI and `rake fix`, mirroring `script/i18n-build`) that projects `src/components/` into standard Jekyll runtime paths (`_includes/modootoday/`, `_sass/modootoday/components/<ns>/_<id>.scss`, `assets/`, `docs/_data/components.yml`, and `_includes/modootoday/assets/registry.html`).
 3. Pair projection with content-hashed ES module filenames (updating static/dynamic import specifiers, `modulepreload`, and `pwa/precache.html` deterministically) so long-TTL caching is atomic without inline `importmap`.
 
 ## Consequences
@@ -29,7 +29,7 @@ Developers author each component in one self-contained directory with a single m
 
 ## Supplement (2026-12-23 — Stage 4 Pre-Design Notes)
 
-1. **Migration order**: convert one low-risk component (`badge` or `callout`) first to validate the YAML meta-schema, `script/components-build --check`, and dual-stack Ruby Sass 3.7 / Dart Sass output before migrating remaining namespaces incrementally.
+1. **Migration order**: convert one low-risk component (`badge` or `callout`) first to validate the YAML meta-schema, `script/components/components-build --check`, and dual-stack Ruby Sass 3.7 / Dart Sass output before migrating remaining namespaces incrementally.
 2. **Content-hashed ESM and PWA parity**: emit a deterministic manifest map consumed by `_includes/modootoday/assets/registry.html`, `<link rel="modulepreload">`, static/dynamic `import` specifiers, and `_includes/modootoday/pwa/precache.html` so cached workers never mix hashes across versions. Keep zero inline `<script type="importmap">` under strict CSP.
-3. **CI and layout-cap invariants**: wire `script/components-build --check` into `ci.yml` and `bundle exec rake fix`, and keep every directory under `src/components/` and projected runtime paths at or under 12 tracked files per directory (`test/project/layout_test.rb`).
+3. **CI and layout-cap invariants**: wire `script/components/components-build --check` into `ci.yml` and `bundle exec rake fix`, and keep every directory under `src/components/` and projected runtime paths at or under 12 tracked files per directory (`test/project/layout_test.rb`).
 4. **Coexistence with `adr:modootoday/20261223091506`**: projection targets only the canonical `_sass/modootoday/components/<ns>/_<id>.scss` paths after legacy shadowing paths are retired in `v2.0.0`.
