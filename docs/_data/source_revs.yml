@@ -92,7 +92,7 @@
 "/recipes/marketing/": sha256:a4092b351184
 "/recipes/math-diagrams/": sha256:cca92cb6687a
 "/recipes/media/": sha256:b942b1e93d12
-"/recipes/media/academic-publishing/": sha256:a69e07acf993
+"/recipes/media/academic-publishing/": sha256:49db4f5710b5
 "/recipes/media/media-og/": sha256:53a8989ad3fd
 "/recipes/media/multi-repo/": sha256:df0dae332734
 "/recipes/personal/": sha256:a4092b351184
@@ -102,10 +102,10 @@
 "/recipes/site-types/": sha256:860a92c6e84d
 "/recipes/standards/": sha256:8fc403b3c426
 "/recipes/standards/analytics-forms-preview/": sha256:50df30dc77fb
-"/recipes/standards/api-specs/": sha256:0167bb4fea24
+"/recipes/standards/api-specs/": sha256:6de1d41593e2
 "/recipes/standards/c2pa/": sha256:7b4b52e3f985
 "/recipes/standards/edge-headers/": sha256:ac09c4f89180
-"/recipes/standards/mcp-bridge/": sha256:dc2b479b72cd
+"/recipes/standards/mcp-bridge/": sha256:313bb3e281cc
 "/recipes/standards/pagefind-and-hashing/": sha256:ec4193d352d6
 "/recipes/standards/sveltia-cms/": sha256:1db09c217325
 "/recipes/system/": sha256:a4092b351184

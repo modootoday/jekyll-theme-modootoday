@@ -1,12 +1,12 @@
 ---
 lang: ja
 permalink: /ja/recipes/media/academic-publishing/
-source_rev: sha256:a69e07acf993
+source_rev: sha256:49db4f5710b5
 translation_of: true
 nav_order: 30
 title: 学術出版とノートブック
 description: BibTeX・CSL-JSON の参考文献と Jupyter ノートブックを print paper モードや静的 MathML 互換の静的ページへ変換する手順です。
-last_modified_at: 2026-12-24T13:55:26+00:00
+last_modified_at: 2026-12-24T13:59:07+00:00
 ---
 # 学術出版とノートブック
 
@@ -25,7 +25,7 @@ modootoday-stubs . --academic=bib:references.json --out=docs/papers --check
 対応する BibTeX エントリー種別は `article`、`inproceedings`、`book`、`misc`、`techreport`、`phdthesis` で、CSL-JSON の配列・オブジェクトも扱えます。出力ファイル:
 
 - `_data/publications.yml`: 決定論的にソートされたレコード（`id`、`type`、`title`、`authors`、`year`、`venue`、`doi`、`url`）。
-- `<out>/bibliography.md`: 生 HTML なしの `layout: doc` 静的引用ページ（`https://`/`http://` URL 許可リストおよび DOI 検証）。
+- `<out>/index.md`（既定 `out`: `publications`）: 生 HTML なしの `layout: doc`・`print: paper` 静的引用ページ（`https://`/`http://` URL 許可リストおよび DOI 検証）。
 
 ## 2. Jupyter `.ipynb` ノートブック
 

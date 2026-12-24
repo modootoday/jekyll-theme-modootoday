@@ -1,12 +1,12 @@
 ---
 lang: ko
 permalink: /ko/recipes/standards/mcp-bridge/
-source_rev: sha256:dc2b479b72cd
+source_rev: sha256:313bb3e281cc
 translation_of: true
 nav_order: 30
 title: Docs MCP 브리지
 description: 정적 llms.txt와 검색 샤드를 재사용해 로컬 stdio JSON-RPC 또는 무상태 Cloudflare Worker 엔드포인트로 코딩 에이전트에 문서를 제공합니다.
-last_modified_at: 2026-12-24T13:55:26+00:00
+last_modified_at: 2026-12-24T13:59:07+00:00
 ---
 # Docs MCP 브리지
 
@@ -40,7 +40,7 @@ npx wrangler deploy
 `worker-mcp.mjs`가 기본으로 제공하는 기능:
 
 - **`POST /mcp` Streamable HTTP MCP(`2025-03-26`)**: 공개된 `llms.txt`, Search v2 JSON 샤드, Markdown 사본 위에서 JSON-RPC 2.0 `initialize`, `notifications/initialized`, `tools/list`, `tools/call`(`search_docs`, `list_pages`, `get_page`)을 처리합니다.
-- **요청 가드**: 허용 HTTP 메서드 제한, `POST` 대상 `ALLOWED_ORIGINS` 허용 목록, `Content-Type: application/json`, 본문 바이트 상한, 그리고 `..`·`%2e%2e`·`\`·`\0`·`//`를 거부하는 동일 출처 경로 검증.
+- **요청 가드**: 허용 HTTP 메서드 제한(`POST`/`OPTIONS` 외 `405`), `POST` 대상 `ALLOWED_ORIGINS` 허용 목록(`403`), `Content-Type: application/json`(`415`), `16 KiB` 본문 상한(`413`), 그리고 `..`·`%2e%2e`·`\`·`\0`·`//`를 거부하는 동일 출처 경로 검증.
 - **Markdown 협상**: `/mcp` 외 `GET`/`HEAD` 요청이 `Accept: text/markdown`을 보내면 대응하는 `.md` 사본을 `Content-Type: text/markdown; charset=utf-8`, `Vary: Accept`, RFC 8288 `Link` 검색 헤더(`rel="alternate"`, `/llms.txt` 대상 `rel="describedby"`)와 함께 반환합니다.
 - **실패 시 안전 차단**: 스택 트레이스나 원본 출처 세부 정보를 노출하지 않고 정제된 오류만 반환합니다.
 

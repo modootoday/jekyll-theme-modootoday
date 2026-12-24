@@ -1,7 +1,7 @@
 ---
 id: adr:modootoday/20261224135002
 title: OpenAPI 3.1 schema expansion, GraphQL SDL, and AsyncAPI static Markdown generators
-status: draft
+status: active
 created: 2026-12-24T13:50:02Z
 updated: 2026-12-24T13:50:02Z
 rel:

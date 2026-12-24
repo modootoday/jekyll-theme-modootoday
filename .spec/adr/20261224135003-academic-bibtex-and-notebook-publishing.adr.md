@@ -1,7 +1,7 @@
 ---
 id: adr:modootoday/20261224135003
 title: Stdlib BibTeX/CSL-JSON citations and Jupyter notebook converter for academic publishing
-status: draft
+status: active
 created: 2026-12-24T13:50:03Z
 updated: 2026-12-24T13:50:03Z
 rel:

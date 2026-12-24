@@ -2,7 +2,7 @@
 nav_order: 70
 title: Multi-protocol API specs
 description: Generate static md-components v1 reference docs for OpenAPI 3.1 webhooks and schemas, GraphQL SDL, and AsyncAPI documents using stdlib-only Ruby.
-last_modified_at: 2026-12-24T13:55:26+00:00
+last_modified_at: 2026-12-24T13:59:07+00:00
 ---
 # Multi-protocol API specs
 
@@ -29,8 +29,8 @@ modootoday-stubs . --spec=asyncapi:asyncapi.yaml --out=docs/api/events --check
 
 | Spec kind | Accepted input | Rendered output |
 | --- | --- | --- |
-| `graphql` | `.graphql` / `.gql` SDL | `Query`, `Mutation`, `Subscription`, object/input/enum/interface/union/scalar types and descriptions |
-| `asyncapi` | AsyncAPI 2.x/3.x JSON or YAML | Channels, operations, message payloads, and bindings summary |
+| `graphql` | `.graphql` / `.gql` SDL | `index.md`, `operations.md`, `types.md` (default `graphql-reference`) |
+| `asyncapi` | AsyncAPI 2.x/3.x JSON or YAML | `index.md`, `channels.md` (default `asyncapi-reference`) |
 
 Both generators use stdlib-only Ruby (`JSON.parse`, `YAML.safe_load_file`, linear scanning), reject unknown spec kinds and unsafe `--out` paths (`\0`, `\`, leading `/`, `..`), and emit clean `layout: doc` front matter with zero raw HTML.
 

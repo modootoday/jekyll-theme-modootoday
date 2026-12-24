@@ -1,7 +1,7 @@
 ---
 id: adr:modootoday/20261224135004
 title: Local authoring DX server wrapper and Sveltia CMS local backend guide
-status: draft
+status: active
 created: 2026-12-24T13:50:04Z
 updated: 2026-12-24T13:50:04Z
 rel:

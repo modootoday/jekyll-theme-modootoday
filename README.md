@@ -105,8 +105,10 @@ Both commands are also listed on the [Command line](https://modootoday.github.io
 | `--openapi=SPEC` | generate deterministic `md-components v1` API reference pages from an OpenAPI 3.x JSON or YAML spec (default output: `SRC/api-reference`) |
 | `--samples` | with `--openapi=SPEC`, emit multi-language `c: tabs` request samples (`cURL`, `JavaScript`, `Python`) |
 | `--try-it` | with `--openapi=SPEC`, emit `openapi_try:` front matter payloads for the opt-in `openapi-try` click-to-run facade |
+| `--spec=KIND:PATH` | generate deterministic `md-components v1` reference pages from `graphql:PATH` (SDL) or `asyncapi:PATH` (2.x/3.x JSON/YAML) |
+| `--academic=KIND:PATH` | convert `bib:FILE` (BibTeX/CSL-JSON) or `ipynb:PATH` (nbformat v4) into static `md-components v1` files |
 | `--cms=sveltia` | generate deterministic Sveltia CMS `config.yml` and `index.html` from site contracts (default output: `SRC/admin`) |
-| `--out=DIR` | output directory relative to `SRC` for `--openapi=SPEC` (`api-reference`) or `--cms=sveltia` (`admin`) |
+| `--out=DIR` | output directory relative to `SRC` for `--openapi`, `--spec`, `--academic`, or `--cms` |
 | `--write` | write the planned stubs; files whose content is already right are not touched |
 | `--check` | write nothing; exit 1 when a stub is missing, out of date or orphaned |
 | `--no-prune` | keep orphan stubs (by default a twin stub whose page is gone, an alias stub no page wants, or a record page whose record is gone, is deleted) |
@@ -118,10 +120,8 @@ Both commands are also listed on the [Command line](https://modootoday.github.io
 <!-- stubs:end -->
 ## AI agents
 
-- Each page `guide.md` has a twin at `/guide/index.md` with the text of its body (links that name a source file point at the site), linked with `rel="alternate" type="text/markdown"`.
-- `llms.txt` and `llms-full.txt` exist at `/` and under each `/<lang>/`.
-- Jekyll 4: `plugins: [jekyll-theme-modootoday]` creates them; the classic GitHub Pages build uses one-file stubs, which `modootoday-stubs SRC --twins --write` writes.
-- Optional URL aliases (`modootoday.aliases`): `/guide.md` (the twin again) and `/guide.html` (a redirect to `/guide/`), from `modootoday-stubs SRC --aliases --write`.
+- Each page `guide.md` has a twin at `/guide/index.md` (`rel="alternate" type="text/markdown"`, source-relative links rewritten to site URLs), and `llms.txt` / `llms-full.txt` sit at `/` and each `/<lang>/`.
+- Jekyll 4 (`plugins: [jekyll-theme-modootoday]`) generates them; classic GitHub Pages uses `modootoday-stubs SRC --twins --write` (and `--aliases --write` for `/guide.md` and `/guide.html`).
 - Details, including source mode and `modootoday-marketplace` (Static Agent Marketplace `0.1.0-draft`): the [AI agents guide](https://modootoday.github.io/jekyll-theme-modootoday/guides/agents/), the contract in [RULES.md §5a](RULES.md#5a-markdown-twins), and this repository's own [llms.txt](https://modootoday.github.io/jekyll-theme-modootoday/llms.txt).
 
 ## Guides
