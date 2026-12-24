@@ -1,8 +1,7 @@
-// Opt-in lazy Pagefind UI adapter (adr:modootoday/20261224084504). Zero bytes/network when engine is builtin.
-// Strict CSP and Trusted Types clean: strips HTML tags to plain text (rendered via textContent/marked()).
-const TAGS = /<[^>]*>/g;
+// Opt-in lazy Pagefind adapter (adr:modootoday/20261224084504). Zero bytes/network on builtin.
 const ENT = { amp: "&", lt: "<", gt: ">", quot: '"', apos: "'", nbsp: " " };
-const plain = (t) => String(t || "").replace(TAGS, "").replace(/&(#x[0-9a-f]+|#\d+|[a-z]+);/gi, (m, k) => {
+const strip = (s) => { let o = "", t = 0; for (const c of s) { if (c === "<") t = 1; else if (c === ">" && t) t = 0; else if (!t) o += c; } return o; };
+const plain = (t) => strip(String(t || "")).replace(/&(#x[0-9a-f]+|#\d+|[a-z]+);/gi, (m, k) => {
   if (k[0] === "#") {
     const code = parseInt(k.slice(k[1] === "x" || k[1] === "X" ? 2 : 1), k[1] === "x" || k[1] === "X" ? 16 : 10);
     return code > 0 && code <= 0x10ffff ? String.fromCodePoint(code) : m;
