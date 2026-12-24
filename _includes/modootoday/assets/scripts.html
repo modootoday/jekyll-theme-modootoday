@@ -26,6 +26,7 @@
 {%- if site.modootoday.print and site.modootoday.print != false and _mta_hit contains "|print|" -%}{%- assign _mta_on = _mta_on | append: "print|" -%}{%- endif -%}
 {%- if _mta_hit contains "|openapi-try|" or page.openapi_try -%}{%- assign _mta_on = _mta_on | append: "openapi-try|" -%}{%- endif -%}
 {%- if _mta_hit contains "|code-preview|" -%}{%- assign _mta_on = _mta_on | append: "code-preview|" -%}{%- endif -%}
+{%- if _mta_hit contains "|invoker|" -%}{%- assign _mta_on = _mta_on | append: "invoker|" -%}{%- endif -%}
 {%- comment -%}The chart library tag comes before the module tags: deferred scripts run in document order.{%- endcomment -%}
 {%- if _mta_hit contains "|chart|" -%}{%- include modootoday/render/chart.html -%}{%- if mt_chart_on -%}{%- assign _mta_on = _mta_on | append: "chart|" -%}{%- endif -%}{%- endif -%}
 {%- assign _mta_done = "|" -%}{%- assign _mta_pre = "|" -%}

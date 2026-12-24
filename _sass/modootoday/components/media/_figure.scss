@@ -10,4 +10,12 @@
   .mt-illustration { position: relative; margin: 0 0 1.5rem; }
   .mt-illustration-tag { display: table; margin-bottom: .5rem; padding: .125rem .5rem; border: 1px solid mt(border); border-radius: mt(radius-pill); color: mt(muted-foreground); font-size: mt-size(xs); line-height: mt-leading(xs); }
   .mt-illustration-tag:empty { display: none; }
+  // Opt-in horizontal carousel with progressive CSS ::scroll-marker (no @supports selector() for Ruby Sass 3.7).
+  .mt-carousel { display: flex; gap: 1rem; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; scroll-marker-group: after; }
+  .mt-carousel > * { flex: 0 0 auto; scroll-snap-align: start; }
+  .mt-carousel::scroll-marker-group { display: flex; justify-content: center; gap: .5rem; margin-top: .75rem; }
+  .mt-carousel > *::scroll-marker { content: ""; min-inline-size: 1.5rem; min-block-size: 1.5rem; border: 1px solid mt(border); border-radius: mt(radius-pill); background: transparent; cursor: pointer; }
+  .mt-carousel > *::scroll-marker:target-current { background: mt(primary); border-color: mt(primary); }
+  .mt-carousel > *::scroll-marker:focus-visible { outline: 2px solid mt(ring); outline-offset: 2px; }
+  @media (prefers-reduced-motion: reduce) { .mt-carousel { scroll-behavior: auto; } }
 }
