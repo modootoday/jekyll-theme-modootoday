@@ -13,6 +13,10 @@
     - {title: Structured data, url: /guides/structured-data/}
     - {title: Translate your site, url: /guides/translate-site/}
     - {title: Translation rules, url: /guides/translation/}
+    - title: Tools
+      url: /guides/tools/
+      items:
+        - {title: Theme customizer, url: /guides/tools/theme-customizer/}
 - title: Components
   url: /components/
   items:
