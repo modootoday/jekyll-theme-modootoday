@@ -1,10 +1,12 @@
 # frozen_string_literal: true
 
+require_relative "i18n/lag"
+
 module Modootoday
   module Stubs
     # Command line: options, modes (preview by default, --write, --check) and exit codes.
     module CLI
-      USAGE = "usage: modootoday-stubs SRC [--twins] [--aliases] [--records[=SET,...]] [--pwa] [--last-modified] [--source-revs] [--openapi=SPEC [--samples] [--try-it] [--out=DIR]] [--spec=KIND:PATH [--out=DIR]] [--academic=KIND:PATH [--out=DIR]] [--cms=sveltia [--out=DIR]] [--write | --check] [--no-prune] [--json] [--quiet]"
+      USAGE = "usage: modootoday-stubs SRC [--twins] [--aliases] [--records[=SET,...]] [--pwa] [--last-modified] [--source-revs] [--translation-lag] [--openapi=SPEC [--samples] [--try-it] [--out=DIR]] [--spec=KIND:PATH [--out=DIR]] [--academic=KIND:PATH [--out=DIR]] [--cms=sveltia [--out=DIR]] [--write | --check] [--no-prune] [--json] [--quiet]"
       # Single source for --help and the README "Commands" table (script/readme-commands).
       OPTIONS = [
         ["SRC", "the site source; without `--write` or `--check` nothing is written and the planned creates, updates and deletes are listed"],
@@ -14,6 +16,7 @@ module Modootoday
         ["--pwa", "the files `modootoday.pwa` needs (with `enabled: true` or `kill`): `manifest.webmanifest`, the service worker `sw.js` and the offline pages `offline.md` and `offline.<lang>.md` for each `full_languages` entry; never pruned, and a site file already at one of those paths is never overwritten"],
         ["--last-modified", "set `last_modified_at:` in the front matter of every page, post and document of a collection with `output: true` to the author date of the newest commit that changed the file other than in that line (so committing the stamp does not move it); files git does not track, record pages, `layout: redirect` pages, PWA stubs and `last_modified_at: false` are left alone. Needs the full git history"],
         ["--source-revs", "write `_data/source_revs.yml` mapping each translated default-language page URL to its current `source_rev` hash for opt-in `modootoday.translation_lag: true` notices"],
+        ["--translation-lag", "report missing translations, missing `source_rev`, and stale `source_rev` entries per configured language (pair with `--json`)"],
         ["--openapi=SPEC", "generate deterministic `md-components v1` API reference pages from an OpenAPI 3.x JSON or YAML spec (default output: `SRC/api-reference`)"],
         ["--samples", "with `--openapi=SPEC`, emit multi-language `c: tabs` request samples (`cURL`, `JavaScript`, `Python`)"],
         ["--try-it", "with `--openapi=SPEC`, emit `openapi_try:` front matter payloads for the opt-in `openapi-try` click-to-run facade"],
@@ -30,7 +33,7 @@ module Modootoday
         ["--version", "print the gem version and the rules version, such as `modootoday-stubs 1.13.0 (rules md-components v1)`"],
       ].freeze
       KINDS = { "--twins" => :twins, "--aliases" => :aliases, "--records" => :records, "--pwa" => :pwa, "--last-modified" => :last_modified, "--source-revs" => :source_revs }.freeze
-      FLAGS = (KINDS.keys + %w[--write --check --no-prune --prune --json --quiet --samples --try-it]).freeze
+      FLAGS = (KINDS.keys + %w[--write --check --no-prune --prune --json --quiet --samples --try-it --translation-lag]).freeze
 
       module_function
 
@@ -50,6 +53,7 @@ module Modootoday
         return usage("give one SRC") unless pos.size == 1
         return usage("--write and --check exclude each other") if opts.include?("--write") && opts.include?("--check")
         return usage("--records=: name at least one set") if sets && sets.empty?
+        return I18nLag.run(pos.first, json: opts.include?("--json")) if opts.include?("--translation-lag")
         return run_openapi(pos.first, openapi, out_opt || "api-reference", opts) if openapi
         return Specs::Runner.run(pos.first, spec_arg, out_opt, opts) if spec_arg
         return Academic::Runner.run(pos.first, acad_arg, out_opt, opts) if acad_arg
