@@ -1,0 +1,5 @@
+ns: structure
+id: accordion
+outputs:
+  sass: _sass/modootoday/components/structure/_accordion.scss
+  include: _includes/modootoday/components/structure/accordion.html

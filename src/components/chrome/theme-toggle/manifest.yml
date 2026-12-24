@@ -1,0 +1,5 @@
+ns: chrome
+id: theme-toggle
+outputs:
+  sass: _sass/modootoday/components/chrome/_theme-toggle.scss
+  include: _includes/modootoday/components/chrome/theme-toggle.html

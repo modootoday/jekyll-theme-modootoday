@@ -1,0 +1,5 @@
+ns: content
+id: code
+outputs:
+  sass: _sass/modootoday/components/content/_code.scss
+  include: _includes/modootoday/components/content/code.html

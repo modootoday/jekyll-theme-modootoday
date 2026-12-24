@@ -1,0 +1,5 @@
+ns: structure
+id: details
+outputs:
+  sass: _sass/modootoday/components/structure/_details.scss
+  include: _includes/modootoday/components/structure/details.html

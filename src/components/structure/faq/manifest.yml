@@ -1,0 +1,5 @@
+ns: structure
+id: faq
+outputs:
+  sass: _sass/modootoday/components/structure/_faq.scss
+  include: _includes/modootoday/components/structure/faq.html

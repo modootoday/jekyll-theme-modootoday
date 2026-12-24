@@ -1,0 +1,5 @@
+ns: chrome
+id: nav
+outputs:
+  sass: _sass/modootoday/components/chrome/_nav.scss
+  include: _includes/modootoday/components/chrome/nav.html

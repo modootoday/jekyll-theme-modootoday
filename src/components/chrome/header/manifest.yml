@@ -1,0 +1,5 @@
+ns: chrome
+id: header
+outputs:
+  sass: _sass/modootoday/components/chrome/_header.scss
+  include: _includes/modootoday/components/chrome/header.html

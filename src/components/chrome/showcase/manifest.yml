@@ -1,0 +1,5 @@
+ns: chrome
+id: showcase
+outputs:
+  sass: _sass/modootoday/components/chrome/_showcase.scss
+  include: _includes/modootoday/components/chrome/showcase.html

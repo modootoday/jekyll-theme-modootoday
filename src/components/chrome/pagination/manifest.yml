@@ -1,0 +1,5 @@
+ns: chrome
+id: pagination
+outputs:
+  sass: _sass/modootoday/components/chrome/_pagination.scss
+  include: _includes/modootoday/components/chrome/pagination.html
