@@ -2,7 +2,7 @@
 lang: ja
 permalink: /ja/guides/configuration/
 translation_of: true
-source_rev: sha256:1df5eb2f4fa1
+source_rev: sha256:8d66ea40728e
 nav_order: 20
 title: 設定
 description: _config.yml の modootoday キーに書くサイト全体の設定をすべてまとめ、それぞれの既定値、変わる点、詳しく説明しているページを示します。
@@ -28,7 +28,7 @@ modootoday:
   nav: main
 ```
 
-説明が太字のリリース番号で始まる行は、その番号のリリースで追加されたキー、または既存のキーの新しい形(`edit_url: auto` など)です。古い gem に固定したサイトにはまだありません。**1.8** の印が付いたキーは `llms`、**1.7** の印が付いたキーは `heading_anchors`、`og_image`、`pwa`、`edit_url`、`feedback`、`build_link`、`banner`、`print`、**1.11** の印が付いたキーは `color`、`view_transitions`、`embed_consent`、`preset`、**1.13** の印が付いたキーは `feed`、`tabs_sync`、`zoom`、`reading_progress`、`content_visibility`、**1.14** の印が付いたキーは `robots`、`translation_lag`、`webmcp`、`marketplace`、**1.16** の印が付いたキーは `comments`、**1.20** の印が付いたキーは `versions`、**1.21**・**1.22**・**1.23** の拡張は `print`、**1.24** の印が付いたキーは `backlinks`（`search`・`marketplace` の任意拡張を含む）です。リリースごとの追加内容は[移行とアップグレード](upgrade.ja.md#アップグレード)にあります。
+説明が太字のリリース番号で始まる行は、その番号のリリースで追加されたキー、または既存のキーの新しい形(`edit_url: auto` など)です。古い gem に固定したサイトにはまだありません。**1.8** の印が付いたキーは `llms`、**1.7** の印が付いたキーは `heading_anchors`、`og_image`、`pwa`、`edit_url`、`feedback`、`build_link`、`banner`、`print`、**1.11** の印が付いたキーは `color`、`view_transitions`、`embed_consent`、`preset`、**1.13** の印が付いたキーは `feed`、`tabs_sync`、`zoom`、`reading_progress`、`content_visibility`、**1.14** の印が付いたキーは `robots`、`translation_lag`、`webmcp`、`marketplace`、**1.16** の印が付いたキーは `comments`、**1.20** の印が付いたキーは `versions`、**1.21**・**1.22**・**1.23** の拡張は `print`、**1.24** の印が付いたキーは `backlinks`（`search`・`marketplace` の任意拡張を含む）、**2.2** の印が付いたキーは `analytics`（`asset_version: hash` の CSS ハッシュ化と `search.engine: pagefind` を含む）です。リリースごとの追加内容は[移行とアップグレード](upgrade.ja.md#アップグレード)にあります。
 
 | キー | 既定値 | 役割 |
 |---|---|---|
@@ -81,7 +81,7 @@ modootoday:
 | `theme_color` | ページ背景 | ブラウザーのバーの色。`"#hex"` 1 つ、`{light: "#hex", dark: "#hex"}`、または出さないなら `false`。 |
 | `edit_url` | なし | **1.7** 「このページを編集」リンクの URL の先頭部分。末尾は `/`。`auto` なら GitHub Pages がビルドするリポジトリー、ブランチ、フォルダーから作ります(下記)。 |
 | `feedback` | オフ | **1.7** ページ下の一行を作るマップです(例は head と SEO にあります)。`issues` は `auto`、`https://github.com/OWNER/REPO/issues` のようなリポジトリーの issue の URL、または `false` で、問題を報告するリンクを加えます。`helpful` は `true` か `false` で、`true` ならページが役に立ったかを尋ねる二択の質問を加え、`issues` が必要です。`discuss` はリポジトリーの Discussions ページのような http(s) の URL で、そこへのリンクを加えます。`labels` は事前入力する issue に付けるラベル名のリストです。front matter の `feedback: false` でそのページから隠します。 |
-| `analytics` | オフ | **2.1** 任意の Cookie レス解析です（`provider: plausible\|umami\|cloudflare`、任意の `src`・`integrity`。Plausible は `domain`、Umami は `website_id`・`src`、Cloudflare は `token`）。外部 `https://` スクリプトは `crossorigin="anonymous"` と SRI `integrity` を必須とし、セルフホストの `/...` パスは `crossorigin` なしで `relative_url` を使います。[解析、フォーム、コードプレビュー](../recipes/standards/analytics-forms-preview.ja.md)を参照。 |
+| `analytics` | オフ | **2.2** 任意の Cookie レス解析です（`provider: plausible\|umami\|cloudflare`、任意の `src`・`integrity`。Plausible は `domain`、Umami は `website_id`・`src`、Cloudflare は `token`）。外部 `https://` スクリプトは `crossorigin="anonymous"` と SRI `integrity` を必須とし、セルフホストの `/...` パスは `crossorigin` なしで `relative_url` を使います。[解析、フォーム、コードプレビュー](../recipes/standards/analytics-forms-preview.ja.md)を参照。 |
 | `comments` | オフ | **1.16** オプトインのクリック読み込み式コメントファサードです(`provider: giscus`、`repo: OWNER/REPO`、`repo_id`、`category`、`category_id`、任意で `mapping`、`strict`、`reactions_enabled`、`emit_metadata`、`input_position`、`lang`、`theme`、`discussion_url`)。ボタンをクリックするまでサードパーティへのリクエストを送りません。`post` と `news-article` では `comments: false` でない限り表示され、通常の `doc` では `comments: true` のときだけ表示されます。厳格な CSP では `script-src https://giscus.app` と `frame-src https://giscus.app` の例外が必要です。[CSP](../recipes/csp.ja.md#コメント)を参照してください。 |
 | `build_link` | `false` | **1.7** `true` なら、サイトをビルドしたコミットを「[commit] からビルド」と表示し、GitHub のそのコミットにリンクします。 |
 | `archive` | なし | `{tags: /tags/, categories: /categories/}` のようなタグ・カテゴリーページの URL。記事フッターのリンク先になる。[記事とアーカイブ](../reference/api.ja.md#記事とアーカイブ)を参照。 |
