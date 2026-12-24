@@ -6,7 +6,7 @@ translation_of: true
 nav_order: 40
 title: 標準と来歴証明
 description: 静的 GitHub Pages の出力を補う AIPREF Content-Usage のエッジヘッダー例と、外部 GitHub Actions による C2PA 来歴証明の手順です。
-last_modified_at: 2026-12-24T09:03:08+00:00
+last_modified_at: 2026-12-24T09:49:59+00:00
 ---
 # 標準と来歴証明
 

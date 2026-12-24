@@ -2,7 +2,7 @@
 nav_order: 40
 title: Standards and provenance
 description: Edge header recipes for AIPREF Content-Usage policies and external GitHub Actions workflows for C2PA Content Credentials provenance.
-last_modified_at: 2026-12-24T09:03:08+00:00
+last_modified_at: 2026-12-24T09:49:59+00:00
 ---
 # Standards and provenance
 
