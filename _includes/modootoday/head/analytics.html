@@ -1,0 +1,25 @@
+{%- comment -%}Opt-in cookieless analytics (modootoday.analytics, adr:modootoday/20261224084505): plausible | umami | cloudflare.
+  Off by default (zero scripts, cookies, or requests). External scripts emit crossorigin="anonymous" and integrity (SRI).{%- endcomment -%}
+{%- assign _ma = site.modootoday.analytics -%}
+{%- if _ma and _ma != false and _ma.enabled != false and _ma.provider -%}
+{%- assign _ap = _ma.provider -%}
+{%- assign _asrc = _ma.src | default: "" | strip -%}
+{%- assign _asri = _ma.integrity | default: "" | strip -%}
+{%- if _ap == "plausible" and _asrc == "" -%}{%- assign _asrc = "https://plausible.io/js/script.js" -%}{%- endif -%}
+{%- if _ap == "cloudflare" and _asrc == "" -%}{%- assign _asrc = "https://static.cloudflareinsights.com/beacon.min.js" -%}{%- endif -%}
+{%- assign _a_pfx = _asrc | slice: 0, 8 -%}
+{%- assign _a_c0 = _asrc | slice: 0, 1 -%}
+{%- assign _a_c2 = _asrc | slice: 0, 2 -%}
+{%- assign _a_ext = false -%}{%- assign _a_ok = false -%}
+{%- if _a_pfx == "https://" -%}{%- assign _a_ext = true -%}{%- assign _a_ok = true -%}
+{%- elsif _a_c0 == "/" and _a_c2 != "//" -%}{%- assign _a_ok = true -%}{%- assign _asrc = _asrc | relative_url -%}{%- endif -%}
+{%- if _a_ok -%}
+{%- if _ap == "plausible" and _ma.domain %}
+<script defer{% if _a_ext %} crossorigin="anonymous"{% endif %}{% if _asri != "" %} integrity="{{ _asri | escape }}"{% endif %} data-domain="{{ _ma.domain | escape }}" src="{{ _asrc | escape }}"></script>
+{%- elsif _ap == "umami" and _ma.website_id %}
+<script defer{% if _a_ext %} crossorigin="anonymous"{% endif %}{% if _asri != "" %} integrity="{{ _asri | escape }}"{% endif %} data-website-id="{{ _ma.website_id | escape }}" src="{{ _asrc | escape }}"></script>
+{%- elsif _ap == "cloudflare" and _ma.token %}
+<script defer{% if _a_ext %} crossorigin="anonymous"{% endif %}{% if _asri != "" %} integrity="{{ _asri | escape }}"{% endif %} src="{{ _asrc | escape }}" data-cf-beacon='{"token":"{{ _ma.token | escape }}"}'></script>
+{%- endif -%}
+{%- endif -%}
+{%- endif -%}

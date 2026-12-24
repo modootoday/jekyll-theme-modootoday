@@ -17,7 +17,12 @@ module Modootoday
         ctx.site_html_files.each { |f| page(ctx, f.delete_prefix("#{ctx.site}/"), ctx.html_of(f), allowed) }
       end
 
-      def allowed(mtc) = assets(mtc).values.flatten(1).to_h { |_, src, sri| [src.to_s.strip, sri.to_s.strip] }
+      def allowed(mtc)
+        map = assets(mtc).values.flatten(1).to_h { |_, src, sri| [src.to_s.strip, sri.to_s.strip] }
+        ext = defined?(Config::Analytics) ? Config::Analytics.declared_asset(mtc) : nil
+        map[ext[0]] = ext[1] if ext
+        map
+      end
 
       # Each third-party script, stylesheet or comment iframe on one built page.
       def page(ctx, name, html, allowed)
