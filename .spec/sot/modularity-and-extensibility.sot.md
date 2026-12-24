@@ -44,7 +44,7 @@ Canonical inventory of the theme's extension contracts and modularization bounda
 
 ### Colocated component evolution contract
 - Inside `1.x`, runtime shadowing paths stay frozen for backwards compatibility.
-- For the next major version (`adr:modootoday/20261221165344`), adopt authoring colocation under `src/components/<ns>/<id>/{template.html, style.scss, script.js, manifest.yml, test.rb}` projected deterministically into standard Jekyll runtime paths via `script/components-build` (preserving 100% Track A Classic Pages and Track B Actions compatibility).
+- For the next major version (`adr:modootoday/20261221165344`), adopt authoring colocation under `src/components/<ns>/<id>/{template.html, style.scss, script.js, manifest.yml, test.rb}` projected deterministically into standard Jekyll runtime paths via `script/components/components-build` (preserving 100% Track A Classic Pages and Track B Actions compatibility).
 
 ## Why
 

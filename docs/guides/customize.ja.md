@@ -2,7 +2,7 @@
 lang: ja
 permalink: /ja/guides/customize/
 translation_of: true
-source_rev: sha256:dde6dc1291f7
+source_rev: sha256:e9f5ed667a10
 nav_order: 50
 title: カスタマイズ
 description: 5つのプリセットから1つを選び、トークンとトークンブリッジで色、角丸、フォントを変え、独自のスタイルシートを足したり Sass パーシャルを上書きしたりして、テーマをサイトに合わせる方法を説明します。
@@ -17,7 +17,7 @@ sections:
   - visuals
   - sass
   - shadow
-last_modified_at: 2026-12-24T00:26:57+00:00
+last_modified_at: 2026-12-24T00:29:19+00:00
 ---
 # カスタマイズ
 
@@ -207,7 +207,7 @@ Jekyll はテーマより先にサイトの `_sass/` を読みます。`assets/c
 
 ### 旧 Sass パーシャルのパス（次のメジャー向け移行対応表）
 
-`_sass/modootoday/components/` 以下の既存の `1.x` パーシャルパスは `2.0` で削除されました。サイトの `_sass/` が削除済みパスを上書きしていると、`modootoday-check` がエラーを出し、下の移行先名前空間パスを表示します。すべてのコンポーネントパーシャルは現在 `components/<ns>/_<id>.scss` に配置されています。テーマ開発者は `src/components/<ns>/<id>/`（`src/components/content/callout/` で試験導入）にコロケーション配置し、`script/components-build --write` / `--check` で投影できます。
+`_sass/modootoday/components/` 以下の既存の `1.x` パーシャルパスは `2.0` で削除されました。サイトの `_sass/` が削除済みパスを上書きしていると、`modootoday-check` がエラーを出し、下の移行先名前空間パスを表示します。すべてのコンポーネントパーシャルは現在 `components/<ns>/_<id>.scss` に配置されています。テーマ開発者は `src/components/<ns>/<id>/`（`src/components/content/callout/` で試験導入）にコロケーション配置し、`script/components/components-build --write` / `--check` で投影できます。
 
 | 旧パス（`_sass/modootoday/components/...`） | 移行先（`_sass/modootoday/components/...`） |
 | --- | --- |
