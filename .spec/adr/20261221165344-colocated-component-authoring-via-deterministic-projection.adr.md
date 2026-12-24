@@ -1,7 +1,7 @@
 ---
 id: adr:modootoday/20261221165344
 title: Colocated component authoring via deterministic projection and content-hashed ESM
-status: draft
+status: active
 created: 2026-12-21T16:53:44Z
 updated: 2026-12-23T09:15:06Z
 rel:

@@ -2,11 +2,11 @@
 lang: ko
 permalink: /ko/guides/upgrade/
 translation_of: true
-source_rev: sha256:a4a3c18aedee
+source_rev: sha256:37d06b18a260
 nav_order: 30
 title: 마이그레이션과 업그레이드
 description: 다른 Jekyll 테마에서 사이트를 옮기는 방법, 기존 프로젝트에 테마를 도입하는 방법, 버전 사이에서 업그레이드할 때 바꿀 점을 단계별로 설명합니다.
-last_modified_at: 2026-12-23T22:27:27+00:00
+last_modified_at: 2026-12-24T00:26:57+00:00
 ---
 # 마이그레이션과 업그레이드
 
@@ -76,6 +76,7 @@ Markdown 버전은 스텁 파일, 플러그인, 소스 모드 중 하나로 만�
 | 1.21 | 1.22 | `~> 1.22`로 고정합니다(`remote_theme`은 `@v1.22.0`). 페이지 수정은 필요 없습니다. |
 | 1.22 | 1.23 | `~> 1.23`으로 고정합니다(`remote_theme`은 `@v1.23.0`). 페이지 수정은 필요 없습니다. |
 | 1.23 | 1.24 | `~> 1.24`로 고정합니다(`remote_theme`은 `@v1.24.0`). 페이지 수정은 필요 없습니다. |
+| 1.24 | 2.0 | `~> 2.0`으로 고정합니다(`remote_theme`은 `@v2.0.0`). 아래 호환성 변경 체크리스트를 확인하세요. |
 
 어느 업그레이드도 페이지를 고칠 필요가 없습니다. 버전마다 더해진 것:
 
@@ -106,10 +107,23 @@ Markdown 버전은 스텁 파일, 플러그인, 소스 모드 중 하나로 만�
 - 1.22: `modootoday.print`가 켜져 있을 때 페이지 도구 메뉴에 나타나는 "인쇄 / PDF로 저장" 버튼(`print.js`, `data-mt-print-act`, `page_actions.print`, Markdown 버전이 없어도 동작, 엄격한 CSP 준수, `menu.js`의 표시 버튼 화살표·Home·End 키보드 탐색), 테마 버전 `>= 1.22.0` 스타터 발행 시 `modootoday-marketplace --write` 자동 동기화, 집계 검사 이름을 유지하는 병렬 CI(`github-pages`, `jekyll39`) 및 Lighthouse 예산 샤딩, 그리고 `docs/` 사이트의 `modootoday.search.palette: true`·`modootoday.schema.strict: true`·`docs/speculation-rules.json` 적용이 추가됩니다. `modootoday.print`를 쓰지 않는 사이트의 마크업은 바뀌지 않습니다.
 - 1.23: 선택형 2패스 헤드리스 Chromium PDF 빌드(`script/pdf/build-pdf.mjs`, `script/pdf/outline.mjs`, 북마크 불일치 차단 및 `textContent` 전용 `[data-mt-pdf-toc]` 목차 채우기), 조건부 스타터 워크플로 PDF 단계(`>= 1.23.0` 및 `modootoday.print.pdf: true`, 조건부 `fonts-noto-cjk`), 비파괴 front matter 표 캡션(`tables: [{index, caption}]`, `mt-t` 카운터, 23개 언어 `print.table`), 머리글(`modootoday.print.header`), 교재 표지 메타데이터(`edition`, `date`, `author`/`authors`), 쪽 나눔·북마크 다듬기, 자체 완결형 [인쇄 및 PDF 마이그레이션](../recipes/print-migration.ko.md) 체크리스트와 `test/fixtures/sites/print-guide/` 픽스처가 추가됩니다. 기존 `print: true` 출력과 `md-components v1`은 바뀌지 않습니다.
 - 1.24: 선택형 Search v2 확장(`fuzzy`, `synonyms`, 가중 랭킹, `facets`, `assets/js/modootoday/chrome/search/` 지연 로드), 표준 라이브러리 전용 OpenAPI 3.x 정적 생성기(`modootoday-stubs --openapi=SPEC`), 선택형 `script/media/{images,og-cards}.mjs`, 빌드 시점 `modootoday.backlinks: true`, `layout: feed`를 감싼 얇은 `layout: changelog-feed`, 선택형 SAM `0.2.0-draft` / Agent Skills Discovery `0.2.0`(`lib/modootoday/marketplace/v02/`), `modootoday.marketplace`의 `aipref` / `c2pa` 사이드카 검증, `QA_TT=1` Trusted Types 강제 감사, `webmcp.js` `AbortSignal` 검사, `docs/recipes/standards/`·`docs/recipes/media/` 레시피가 추가됩니다. 기존 기본값(`0.1.0-draft`, `backlinks: false`)은 바뀌지 않습니다.
+- 2.0 (**호환성 변경**): 구 Sass 파셜 경로 37개(`core/chrome/`, `core/inline/`, `section/showcase/`, `section/structure/`)를 제거해 섀도잉 시 오류로 보고합니다([구 Sass 파셜 경로](customize.ko.md#구-sass-파셜-경로-다음-메이저-마이그레이션-매핑표) 참고). `modootoday-check`의 중첩 JSON-LD `strict-schema` 기본값을 `true`로(`--no-strict-schema` / `modootoday.schema.strict: false`로 해제 가능), `script/tokens-json` 기본 형식을 `$schema`가 포함된 DTCG `2025.10`으로(`--format=legacy` 지원) 전환합니다. `search.js`를 `chrome/search/{loader,query,fuzzy,rank,facets}.js`로 분리하고, 선택형 해시 기반 ESM 매니페스트(`modootoday.asset_version: hash`, `_data/esm_manifest.json`), 콜로케이션 컴포넌트 투영 시범(`src/components/content/callout/`, `script/components-build --check`), 점진적 CSS Anchor Positioning(`@supports (position-anchor: --mt-zoom)`)을 도입하며 ```` ```diff ```` 블록과 점진적 `tabs.js`를 유지합니다(`adr:modootoday/20261216141824`). 잔여 `md-*` / `--md-*` CSS 별칭은 없습니다.
 
 `sections:` 항목이 `##` 제목보다 적어도 되던 1.0 이전 초안을 쓰고 있었다면, 남은 제목마다 `notes` 같은 이름만 추가하세요. 이제 개수가 같아야 하고, `modootoday-check`가 페이지와 두 개수를 알려 줍니다.
 
 `name:`을 쓴 `resume`이나 `links` 페이지는 사람 이름 대신 파일 이름(`resume.md`)을 보여 주었습니다. Jekyll이 페이지의 `name:`을 파일 이름으로 바꾸기 때문입니다. 키 이름을 `display_name:`으로 바꾸세요. 바꾸기 전에는 페이지 제목이 보이고 `modootoday-check`가 경고합니다.
+
+### 1.x에서 2.0으로 마이그레이션
+
+본문 Markdown 규칙(`RULES.md`의 `md-components v1`)은 그대로 유지됩니다. `1.24`에서 `2.0`으로 옮길 때 아래의 호환성 변경 및 기본값 전환을 확인하세요.
+
+1. **구 Sass 파셜 섀도잉 제거**: `core/chrome/`, `core/inline/`, `section/showcase/`, `section/structure/` 아래에 섀도잉한 파일은 [커스터마이즈](customize.ko.md#구-sass-파셜-경로-다음-메이저-마이그레이션-매핑표)의 37개 파셜 매핑표를 따라 `components/<ns>/_<id>.scss`로 옮기세요. 이제 `modootoday-check`가 구 경로 섀도잉을 오류로 보고합니다.
+2. **중첩 JSON-LD `strict-schema` 기본값 `true`**: 보고되는 중첩 객체 오류를 수정하거나, 마이그레이션 중 임시로 `--no-strict-schema`(또는 `modootoday.schema.strict: false`)를 사용하세요.
+3. **DTCG `script/tokens-json` 기본 형식 `2025.10`**: 이전 형식이 필요한 소비자는 `--format=legacy`를 넘기세요.
+4. **검색 모듈 분리와 해시 ESM 매니페스트**: `search.js`가 `registry.html` `deps`를 통해 `chrome/search/{loader,query,fuzzy,rank,facets}.js`를 불러옵니다. `modootoday.asset_version: hash`(`_data/esm_manifest.json`, 인라인 `importmap` 없음)로 모듈별 콘텐츠 해시를 선택할 수 있습니다.
+5. **콜로케이션 컴포넌트 작성 시범**: `src/components/content/callout/`가 `script/components-build --write` / `--check`(`rakelib/fix.rake`, CI)로 결정론적 투영을 수행합니다.
+6. **코드 줄 표시와 스크립트 없는 탭**: `adr:modootoday/20261216141824`에서 재검토한 결과, 기본 GitHub Pages 호환성과 WAI-ARIA 동작을 위해 ```` ```diff ```` 블록과 점진적 `tabs.js`를 유지합니다.
+7. **`md-*` CSS 별칭**: 잔여 `md-*` / `--md-*` CSS 별칭은 없습니다(`adr:modootoday/20261029224200`).
 
 ### 1.5의 모습
 

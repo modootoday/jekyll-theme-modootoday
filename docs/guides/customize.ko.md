@@ -2,7 +2,7 @@
 lang: ko
 permalink: /ko/guides/customize/
 translation_of: true
-source_rev: sha256:7700b08ab13f
+source_rev: sha256:dde6dc1291f7
 nav_order: 50
 title: 커스터마이즈
 description: 프리셋 다섯 가지 중 하나를 고르고, 토큰과 토큰 브리지로 색, 모서리, 글꼴을 바꾸고, 직접 만든 스타일시트를 더하거나 Sass 파셜을 덮어써서 테마를 사이트에 맞추는 방법을 설명합니다.
@@ -17,7 +17,7 @@ sections:
   - visuals
   - sass
   - shadow
-last_modified_at: 2026-12-22T23:34:15+00:00
+last_modified_at: 2026-12-24T00:26:57+00:00
 ---
 # 커스터마이즈
 
@@ -207,7 +207,7 @@ Jekyll은 테마보다 사이트의 `_sass/`를 먼저 읽습니다. 이미 `ass
 
 ### 구 Sass 파셜 경로 (다음 메이저 마이그레이션 매핑표)
 
-`_sass/modootoday/components/` 아래의 기존 `1.x` 파셜 경로는 하위 호환을 위해 그대로 유지합니다. `1.17`부터 사이트의 `_sass/`가 구 경로를 섀도잉하면 `modootoday-check`가 다음 메이저 버전의 네임스페이스 대상 경로를 경고로 알려 줍니다. 새로 추가한 파셜은 처음부터 `components/<ns>/_<id>.scss`에 있습니다.
+`_sass/modootoday/components/` 아래의 기존 `1.x` 파셜 경로는 `2.0`에서 제거되었습니다. 사이트의 `_sass/`가 제거된 경로를 섀도잉하면 `modootoday-check`가 오류를 내고 아래의 대상 네임스페이스 경로를 알려 줍니다. 모든 컴포넌트 파셜은 이제 `components/<ns>/_<id>.scss`에 있습니다. 테마 기여자는 `src/components/<ns>/<id>/`(`src/components/content/callout/` 시범 도입)에서 콜로케이션 컴포넌트를 작성하고 `script/components-build --write` / `--check`로 투영할 수 있습니다.
 
 | 구 경로 (`_sass/modootoday/components/...`) | 대상 경로 (`_sass/modootoday/components/...`) |
 | --- | --- |

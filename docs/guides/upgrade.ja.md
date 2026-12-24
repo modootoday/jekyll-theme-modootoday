@@ -2,11 +2,11 @@
 lang: ja
 permalink: /ja/guides/upgrade/
 translation_of: true
-source_rev: sha256:a4a3c18aedee
+source_rev: sha256:37d06b18a260
 nav_order: 30
 title: 移行とアップグレード
 description: 別の Jekyll テーマからサイトを移す方法、既存のプロジェクトにテーマを導入する方法、バージョン間でアップグレードするときに変える点を順に説明します。
-last_modified_at: 2026-12-23T22:27:27+00:00
+last_modified_at: 2026-12-24T00:26:57+00:00
 ---
 # 移行とアップグレード
 
@@ -76,6 +76,7 @@ Markdown 版はスタブファイル、プラグイン、ソースモードの�
 | 1.21 | 1.22 | `~> 1.22` に固定する（`remote_theme` では `@v1.22.0`）。ページの修正は不要です。 |
 | 1.22 | 1.23 | `~> 1.23` に固定する（`remote_theme` では `@v1.23.0`）。ページの修正は不要です。 |
 | 1.23 | 1.24 | `~> 1.24` に固定する（`remote_theme` では `@v1.24.0`）。ページの修正は不要です。 |
+| 1.24 | 2.0 | `~> 2.0` に固定する（`remote_theme` では `@v2.0.0`）。下の破壊的変更チェックリストを確認してください。 |
 
 どのアップグレードでもページの修正は不要です。各バージョンで加わったもの:
 
@@ -106,10 +107,23 @@ Markdown 版はスタブファイル、プラグイン、ソースモードの�
 - 1.22: `modootoday.print` 有効時にページ操作メニューへ出る「印刷 / PDF で保存」ボタン（`print.js`、`data-mt-print-act`、`page_actions.print`、Markdown 版がなくても動作、厳格な CSP 準拠、`menu.js` による表示ボタンの矢印・Home・End キーボード移動）、テーマバージョン `>= 1.22.0` のスターター公開時の `modootoday-marketplace --write` 自動同期、集約チェック名を維持した並列 CI（`github-pages`、`jekyll39`）と Lighthouse バジェットのシャーディング、および `docs/` での `modootoday.search.palette: true`・`modootoday.schema.strict: true`・`docs/speculation-rules.json` 採用が加わります。`modootoday.print` を使わないサイトのマークアップは変わりません。
 - 1.23: 任意の 2パス・ヘッドレス Chromium PDF ビルド（`script/pdf/build-pdf.mjs`、`script/pdf/outline.mjs`、しおり不一致ガードと `textContent` のみの `[data-mt-pdf-toc]` 目次差し込み）、条件付きスターターワークフロー PDF ステップ（`>= 1.23.0` かつ `modootoday.print.pdf: true`、条件付き `fonts-noto-cjk`）、非破壊の front matter 表キャプション（`tables: [{index, caption}]`、`mt-t` カウンター、23言語 `print.table`）、ヘッダー（`modootoday.print.header`）、ワークブック表紙メタデータ（`edition`、`date`、`author`/`authors`）、改ページ・しおりの調整、自己完結型の[印刷と PDF の移行](../recipes/print-migration.ja.md)チェックリストと `test/fixtures/sites/print-guide/` フィクスチャが加わります。既存の `print: true` の出力と `md-components v1` は変わりません。
 - 1.24: 任意の Search v2 拡張（`fuzzy`、`synonyms`、重み付きランキング、`facets`、`assets/js/modootoday/chrome/search/` で遅延読み込み）、標準ライブラリ専用の OpenAPI 3.x 静的ジェネレーター（`modootoday-stubs --openapi=SPEC`）、任意の `script/media/{images,og-cards}.mjs`、ビルド時 `modootoday.backlinks: true`、`layout: feed` を包む薄い `layout: changelog-feed`、任意の SAM `0.2.0-draft` / Agent Skills Discovery `0.2.0`（`lib/modootoday/marketplace/v02/`）、`modootoday.marketplace` の `aipref` / `c2pa` サイドカー検証、`QA_TT=1` Trusted Types 強制監査、`webmcp.js` の `AbortSignal` 対応、`docs/recipes/standards/`・`docs/recipes/media/` レシピが加わります。既存の既定値（`0.1.0-draft`、`backlinks: false`）は変わりません。
+- 2.0（**破壊的変更**）: 旧 Sass パーシャルパス 37 件（`core/chrome/`、`core/inline/`、`section/showcase/`、`section/structure/`）を削除し、上書き時はエラーになります（[旧 Sass パーシャルのパス](customize.ja.md#旧-sass-パーシャルのパス次のメジャー向け移行対応表)を参照）。`modootoday-check` の入れ子 JSON-LD `strict-schema` の既定を `true`（`--no-strict-schema` / `modootoday.schema.strict: false` で無効化可）、`script/tokens-json` の既定形式を `$schema` 付き DTCG `2025.10`（`--format=legacy` を維持）へ切り替えます。`search.js` を `chrome/search/{loader,query,fuzzy,rank,facets}.js` に分割し、任意のハッシュ付き ESM マニフェスト（`modootoday.asset_version: hash`、`_data/esm_manifest.json`）、コロケーション配置の試験投影（`src/components/content/callout/`、`script/components-build --check`）、段階的な CSS Anchor Positioning（`@supports (position-anchor: --mt-zoom)`）を導入し、```` ```diff ```` ブロックと段階的な `tabs.js` を維持します（`adr:modootoday/20261216141824`）。残存する `md-*` / `--md-*` CSS エイリアスはありません。
 
 `##` 見出しより少ない `sections:` 項目を許していた 1.0 以前の草案を使っていたなら、残りの見出しごとに `notes` のような名前だけを足してください。今は数が一致する必要があり、`modootoday-check` がページと両方の数を報告します。
 
 `name:` を書いた `resume` や `links` のページは、人の名前ではなくファイル名（`resume.md`）を表示していました。Jekyll がページの `name:` をファイル名に置き換えるためです。キーを `display_name:` に変えてください。変えるまではページのタイトルが表示され、`modootoday-check` が警告します。
+
+### 1.x から 2.0 への移行
+
+本文 Markdown の規則（`RULES.md` の `md-components v1`）は変わりません。`1.24` から `2.0` へ移る際は、下の破壊的変更と既定値変更を確認してください。
+
+1. **旧 Sass パーシャルの削除**: `core/chrome/`、`core/inline/`、`section/showcase/`、`section/structure/` で上書きしていたファイルは、[カスタマイズ](customize.ja.md#旧-sass-パーシャルのパス次のメジャー向け移行対応表)の 37 件対応表に沿って `components/<ns>/_<id>.scss` へ移してください。`modootoday-check` は旧パスの上書きをエラーで報告します。
+2. **入れ子 JSON-LD `strict-schema` の既定を `true` に**: 報告される入れ子オブジェクトのエラーを修正するか、移行中は `--no-strict-schema`（または `modootoday.schema.strict: false`）を指定してください。
+3. **DTCG `script/tokens-json` の既定形式を `2025.10` に**: 旧形式が必要な場合は `--format=legacy` を指定してください。
+4. **検索モジュール分割とハッシュ付き ESM マニフェスト**: `search.js` は `registry.html` の `deps` を通じて `chrome/search/{loader,query,fuzzy,rank,facets}.js` を読み込みます。`modootoday.asset_version: hash`（`_data/esm_manifest.json`、インライン `importmap` なし）でモジュール単位のハッシュを有効にできます。
+5. **コロケーション配置の試験導入**: `src/components/content/callout/` が `script/components-build --write` / `--check`（`rakelib/fix.rake`、CI）で決定論的に投影されます。
+6. **コード行マークとスクリプトなしタブ**: `adr:modootoday/20261216141824` の再評価により、クラシックな GitHub Pages 互換性と WAI-ARIA 操作のため ```` ```diff ```` ブロックと段階的な `tabs.js` を維持します。
+7. **`md-*` CSS エイリアス**: 残存する `md-*` / `--md-*` CSS エイリアスはありません（`adr:modootoday/20261029224200`）。
 
 ### 1.5 の見た目
 

@@ -2,7 +2,7 @@
 lang: ja
 permalink: /ja/guides/configuration/
 translation_of: true
-source_rev: sha256:5479f5b253c2
+source_rev: sha256:ca6038c148a7
 nav_order: 20
 title: 設定
 description: _config.yml の modootoday キーに書くサイト全体の設定をすべてまとめ、それぞれの既定値、変わる点、詳しく説明しているページを示します。
@@ -12,7 +12,7 @@ sections:
   - head
   - i18n
   - registry
-last_modified_at: 2026-12-23T22:27:27+00:00
+last_modified_at: 2026-12-24T00:26:57+00:00
 ---
 # 設定
 
@@ -60,7 +60,7 @@ modootoday:
 | `seo` | `true` | `false` で組み込みの canonical、`hreflang`、Open Graph タグを出さない。 |
 | `robots` | なし | **1.14** `{image_preview: large}` のようなサイト全体のスニペットの既定値。ページの front matter の `robots:` が優先する。[スニペットの制御](#スニペットの制御)を参照。 |
 | `hreflang` | `seo` に従う | `true` なら `seo: false` でも `hreflang` リンクを残す。`jekyll-seo-tag` を使うサイト向け。 |
-| `schema` | `url` があれば有効 | schema.org の構造化データを出す。`false` で無効。`strict: true`（**1.17**）は入れ子オブジェクトの警告（`price`/`priceCurrency` のない `Offer` など）をエラーに昇格する（`modootoday-check --strict-schema` と同じ）。[構造化データ](structured-data.ja.md)を参照。 |
+| `schema` | `url` があれば有効 | schema.org の構造化データを出す。`false` で無効。**2.0** では `strict` の既定が `true`（入れ子オブジェクトの問題をエラー扱い、移行中は `--no-strict-schema` や `strict: false` で無効化可）。[構造化データ](structured-data.ja.md)を参照。 |
 | `languages` | なし | `[en, ko]` のようなサイトの言語コード。`hreflang` と言語メニューに使う。`hreflang` リンクには `url:` も必要。 |
 | `full_languages` | なし | すべてのページを翻訳する言語(例: `[ko, ja]`)。`modootoday-check --i18n-pages` が足りない翻訳を警告する。 |
 | `lists` | なし | `{link_chips: true, titled_items: true}` で、リンクだけのリストをチップに、`**タイトル**:` の項目を見出し付きの項目にする。 |
@@ -76,7 +76,7 @@ modootoday:
 | `pwa` | オフ | **1.7** `enabled: true` でサイトのタイトル、`theme_color`、ブランドのマークから作るウェブアプリマニフェストをリンクし、ブラウザーがサイトをインストールできるようにして、オフラインで読むためのサービスワーカーを登録します。`precache:` には追加で保存するサイトのパスを書きます(ページは front matter の `pwa: precache` で自分を加えられます)。`shortcuts:` と `screenshots:` はアプリアイコンのメニューとインストールダイアログの画像を加えます。`push:`（**1.20**）は `c: push` と組み合わせる任意の BYO Web プッシュ（`vapid_public_key`、`subscribe_url`、任意の `unsubscribe_url`）を加えます。`enabled: kill` は自分を取り除くワーカーを出します。[インストールできるサイト](../recipes/pwa.ja.md)を参照。 |
 | `header` | `{compact_title: true}` | `compact_title: false` でスマートフォンでもロゴの横にサイト名を表示する。 |
 | `csp` | なし | `strict` で、最初の描画前に動くテーマのスクリプトをインラインではなくファイルから読み込む。 |
-| `asset_version` | `theme` | テーマのファイル URL の `?v=` に付ける値。`theme` はバージョン、`build` はコミットまで、`false` は何も付けない。[パフォーマンス](performance.ja.md#バージョン付きアセット-url)を参照。 |
+| `asset_version` | `theme` | テーマのファイル URL の `?v=` に付ける値。`theme` はバージョン、`build` はコミットまで、`hash`（**2.0**）は `_data/esm_manifest.json` のモジュール単位ハッシュ（`theme` へフォールバック）、`false` は何も付けない。[パフォーマンス](performance.ja.md#バージョン付きアセット-url)を参照。 |
 | `viewport_fit` | `cover` | `auto` でスマートフォンのノッチを避けてページを描く。[アクセシビリティ](accessibility.ja.md#設定)を参照。 |
 | `theme_color` | ページ背景 | ブラウザーのバーの色。`"#hex"` 1 つ、`{light: "#hex", dark: "#hex"}`、または出さないなら `false`。 |
 | `edit_url` | なし | **1.7** 「このページを編集」リンクの URL の先頭部分。末尾は `/`。`auto` なら GitHub Pages がビルドするリポジトリー、ブランチ、フォルダーから作ります(下記)。 |

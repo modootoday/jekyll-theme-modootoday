@@ -8,7 +8,7 @@ sections:
   - head
   - i18n
   - registry
-last_modified_at: 2026-12-23T22:27:27+00:00
+last_modified_at: 2026-12-24T00:26:57+00:00
 ---
 # Configuration
 
@@ -56,7 +56,7 @@ A description that starts with a release number in bold marks a key, or the newe
 | `seo` | `true` | `false` removes the built-in canonical, `hreflang` and Open Graph tags. |
 | `robots` | none | **1.14** Site-wide snippet defaults, such as `{image_preview: large}`. Front matter `robots:` overrides it per page. See [Snippet controls](#snippet-controls). |
 | `hreflang` | follows `seo` | `true` keeps the `hreflang` links when `seo: false`, for sites that use `jekyll-seo-tag`. |
-| `schema` | on when `url` is set | Adds schema.org structured data. `false` turns it off; `strict: true` (**1.17**) promotes nested object warnings (such as `Offer` lacking `price` or `priceCurrency`) to errors, matching `modootoday-check --strict-schema`. See [Structured data](structured-data.md). |
+| `schema` | on when `url` is set | Adds schema.org structured data. `false` turns it off; `strict` defaults to `true` in **2.0** (nested object problems are errors; `--no-strict-schema` or `strict: false` opts out during migration). See [Structured data](structured-data.md). |
 | `languages` | none | The site's language codes, such as `[en, ko]`, used for `hreflang` and the language menu. The `hreflang` links also need `url:`. |
 | `full_languages` | none | Languages that translate every page, such as `[ko, ja]`. `modootoday-check --i18n-pages` warns about missing pages. |
 | `lists` | none | `{link_chips: true, titled_items: true}` turns link-only lists into chips and `**Title**:` items into titled items. |
@@ -72,7 +72,7 @@ A description that starts with a release number in bold marks a key, or the newe
 | `pwa` | off | **1.7** `enabled: true` links a web app manifest built from the site title, `theme_color` and the brand mark, so browsers can install the site, and registers a service worker for offline reading; `precache:` lists more site paths to keep (a page can add itself with front matter `pwa: precache`); `shortcuts:` and `screenshots:` add the app icon's menu and the install dialog's pictures; `push:` (**1.20**) adds opt-in BYO Web Push (`vapid_public_key`, `subscribe_url`, optional `unsubscribe_url`) paired with `c: push`. `enabled: kill` ships a worker that removes itself. See [Installable site](../recipes/pwa.md). |
 | `header` | `{compact_title: true}` | `compact_title: false` keeps the site name beside the logo on phones. |
 | `csp` | none | `strict` loads the early theme script from a file instead of inline. |
-| `asset_version` | `theme` | What `?v=` adds to theme file URLs: `theme` the version, `build` also the commit, `false` nothing. See [Performance](performance.md#versioned-asset-urls). |
+| `asset_version` | `theme` | What `?v=` adds to theme file URLs: `theme` the version, `build` also the commit, `hash` (**2.0**) per-module content hash from `_data/esm_manifest.json` (fallback to `theme`), `false` nothing. See [Performance](performance.md#versioned-asset-urls). |
 | `viewport_fit` | `cover` | `auto` keeps the page clear of a phone's notch. See [Accessibility](accessibility.md#settings). |
 | `theme_color` | page background | Browser bar color: one `"#hex"`, `{light: "#hex", dark: "#hex"}`, or `false` for none. |
 | `edit_url` | none | **1.7** Start of the "Edit this page" link URL, ending in `/`; or `auto`: the repository, branch and folder GitHub Pages builds from (below). |
