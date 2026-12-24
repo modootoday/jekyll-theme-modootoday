@@ -16,6 +16,6 @@
   .mt-carousel::scroll-marker-group { display: flex; justify-content: center; gap: .5rem; margin-top: .75rem; }
   .mt-carousel > *::scroll-marker { content: ""; min-inline-size: 1.5rem; min-block-size: 1.5rem; border: 1px solid mt(border); border-radius: mt(radius-pill); background: transparent; cursor: pointer; }
   .mt-carousel > *::scroll-marker:target-current { background: mt(primary); border-color: mt(primary); }
-  .mt-carousel > *::scroll-marker:focus-visible { outline: 2px solid mt(ring); outline-offset: 2px; }
+  .mt-carousel > *::scroll-marker:focus-visible { @include mt-focus-ring; }
   @media (prefers-reduced-motion: reduce) { .mt-carousel { scroll-behavior: auto; } }
 }
