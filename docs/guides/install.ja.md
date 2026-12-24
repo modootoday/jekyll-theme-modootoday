@@ -17,7 +17,7 @@ sections:
   - check
   - starters
   - next
-last_modified_at: 2026-12-23T21:58:39+00:00
+last_modified_at: 2026-12-24T00:17:33+00:00
 ---
 # インストール
 
@@ -35,7 +35,7 @@ last_modified_at: 2026-12-23T21:58:39+00:00
 
 ```yaml
 # _config.yml（ローカルでのビルドは github-pages gem のタブを参照）
-remote_theme: modootoday/jekyll-theme-modootoday@v1.23.0
+remote_theme: modootoday/jekyll-theme-modootoday@v1.24.0
 plugins: [jekyll-remote-theme]
 ```
 
@@ -45,7 +45,7 @@ plugins: [jekyll-remote-theme]
 # Gemfile
 source "https://rubygems.org"
 gem "jekyll", "~> 4.4"
-gem "jekyll-theme-modootoday", "~> 1.23"
+gem "jekyll-theme-modootoday", "~> 1.24"
 gem "jekyll-relative-links", group: :jekyll_plugins   # GitHub Pages と同じく .md へのリンクをページの URL にする
 ```
 
@@ -98,7 +98,7 @@ bundle exec modootoday-check . _site --twins
 `remote_theme` のサイトは Gemfile にテーマがないため、`bundle exec modootoday-check` は使えません。テーマのタグと同じマイナーバージョンで gem を一度インストールし、ビルドしたサイトにチェッカーを実行します。
 
 ```sh
-gem install jekyll-theme-modootoday -v '~> 1.23'
+gem install jekyll-theme-modootoday -v '~> 1.24'
 modootoday-check . _site --twins
 ```
 
@@ -111,13 +111,13 @@ GEM_PATH="$(gem env gemdir)" ruby -S modootoday-check . _site --twins
 gem をインストールしない場合は、リリースのソースからチェッカーを実行します。必要なのは Ruby だけです。
 
 ```sh
-curl -sL https://github.com/modootoday/jekyll-theme-modootoday/archive/refs/tags/v1.23.0.tar.gz | tar xz -C /tmp
-ruby /tmp/jekyll-theme-modootoday-1.23.0/exe/modootoday-check . _site --twins
+curl -sL https://github.com/modootoday/jekyll-theme-modootoday/archive/refs/tags/v1.24.0.tar.gz | tar xz -C /tmp
+ruby /tmp/jekyll-theme-modootoday-1.24.0/exe/modootoday-check . _site --twins
 ```
 
 `remote_theme` の行に書いたタグを使います。
 
-GitHub Actions では、ビルドの次のステップに同じ 2行を入れます。例: `run: gem install jekyll-theme-modootoday -v '~> 1.23' && modootoday-check docs docs/_site --twins`。
+GitHub Actions では、ビルドの次のステップに同じ 2行を入れます。例: `run: gem install jekyll-theme-modootoday -v '~> 1.24' && modootoday-check docs docs/_site --twins`。
 
 `github-pages` gem が出す次の 2つの警告は問題ありません。`To use retry middleware with Faraday v2.0+, install faraday-retry gem` が出てもリモートテーマは正しく取得されます。`@import` に関する Sass の通知は、GitHub Pages の Sass が `sass: silence_deprecations` の設定を読まない古い版のため、`_config.yml` で設定しても表示されます。どちらの場合もビルド結果は正しいです。
 

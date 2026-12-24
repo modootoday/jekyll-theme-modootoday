@@ -4,13 +4,26 @@ title: Changelog
 description: Every release of the theme, newest first, with a one-line lead for each change and a link to its full notes.
 feed: /changelog.xml
 releases_feed: https://github.com/modootoday/jekyll-theme-modootoday/releases.atom
-last_modified_at: 2026-12-23T21:58:39+00:00
+last_modified_at: 2026-12-24T00:17:33+00:00
 ---
 # Changelog
 
 Every release, newest first, with the opening words of each change. The full entries, with the reasons and the decisions they cite, are in [CHANGELOG.md](https://github.com/modootoday/jekyll-theme-modootoday/blob/main/CHANGELOG.md); each version links its release on GitHub. To move a site to a newer release, read [Migrate and upgrade](../guides/upgrade.md). Feed readers can follow [this list as Atom](../changelog.xml), one entry per release, or [GitHub's releases feed](https://github.com/modootoday/jekyll-theme-modootoday/releases.atom).
 
 <!-- spec:docs-index:begin -->
+## 1.24
+
+### [1.24.0](https://github.com/modootoday/jekyll-theme-modootoday/releases/tag/v1.24.0) – 2026-12-24
+
+1.24.0 adds opt-in support for Static Agent Marketplace `0.2.0-draft` and Agent Skills Discovery `0.2.0`, AIPREF and C2PA sidecar validation, an enforcing Trusted Types Playwright audit, and stricter…
+
+- **Added (1)**
+  - Add search v2 modules, OpenAPI stubs, media scripts, backlinks, and changelog-feed
+- **Changed (1)**
+  - Document v1.24.0 standards, search v2, openapi, media, and backlinks
+- **Fixed (1)**
+  - Require sharp for AVIF resize, guard synonym prototype keys, reject backslash `--out`
+
 ## 1.23
 
 ### [1.23.0](https://github.com/modootoday/jekyll-theme-modootoday/releases/tag/v1.23.0) – 2026-12-23
