@@ -2,7 +2,7 @@
 nav_order: 20
 title: C2PA Content Credentials
 description: External GitHub Actions guidance for signing and verifying C2PA Content Credentials manifests on static media without adding Ruby dependencies.
-last_modified_at: 2026-12-23T22:27:27+00:00
+last_modified_at: 2026-12-24T00:03:55+00:00
 ---
 # C2PA Content Credentials
 
@@ -19,9 +19,7 @@ Use a dedicated workflow job with your chosen C2PA CLI (for example `c2patool`) 
 
 ```yaml
 - name: Sign release images with C2PA
-  env:
-    C2PA_CERT: ${{ secrets.C2PA_CERT_PEM }}
-    C2PA_KEY: ${{ secrets.C2PA_PRIVATE_KEY }}
+  # Pass C2PA_CERT and C2PA_KEY from your repository's Actions secrets.
   run: |
     # Sign built copies inside _site/assets/images/ before deploy.
     # Never commit private keys or unsigned secrets into the repository.

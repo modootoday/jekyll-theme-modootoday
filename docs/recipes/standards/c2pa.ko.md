@@ -1,12 +1,12 @@
 ---
 lang: ko
 permalink: /ko/recipes/standards/c2pa/
-source_rev: sha256:e495c9231012
+source_rev: sha256:7b4b52e3f985
 translation_of: true
 nav_order: 20
 title: C2PA 콘텐츠 자격 증명
 description: Ruby 의존성을 추가하지 않고 외부 GitHub Actions 워크플로에서 정적 미디어의 C2PA 콘텐츠 자격 증명을 서명하고 검증하는 가이드입니다.
-last_modified_at: 2026-12-23T22:27:27+00:00
+last_modified_at: 2026-12-24T00:03:55+00:00
 ---
 # C2PA 콘텐츠 자격 증명
 
@@ -23,9 +23,7 @@ GitHub Actions 시크릿에 저장한 인증서·키와 원하는 C2PA CLI(예: 
 
 ```yaml
 - name: Sign release images with C2PA
-  env:
-    C2PA_CERT: ${{ secrets.C2PA_CERT_PEM }}
-    C2PA_KEY: ${{ secrets.C2PA_PRIVATE_KEY }}
+  # Pass C2PA_CERT and C2PA_KEY from your repository's Actions secrets.
   run: |
     # Sign built copies inside _site/assets/images/ before deploy.
     # Never commit private keys or unsigned secrets into the repository.

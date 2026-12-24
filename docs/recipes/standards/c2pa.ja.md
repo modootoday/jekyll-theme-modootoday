@@ -1,12 +1,12 @@
 ---
 lang: ja
 permalink: /ja/recipes/standards/c2pa/
-source_rev: sha256:e495c9231012
+source_rev: sha256:7b4b52e3f985
 translation_of: true
 nav_order: 20
 title: C2PA コンテンツ資格情報
 description: Ruby の依存関係を増やさず、外部 GitHub Actions ワークフローで静的メディアの C2PA コンテンツ資格情報を署名・検証する手順です。
-last_modified_at: 2026-12-23T22:27:27+00:00
+last_modified_at: 2026-12-24T00:03:55+00:00
 ---
 # C2PA コンテンツ資格情報
 
@@ -23,9 +23,7 @@ GitHub Actions のシークレットに保存した証明書・鍵を使い、�
 
 ```yaml
 - name: Sign release images with C2PA
-  env:
-    C2PA_CERT: ${{ secrets.C2PA_CERT_PEM }}
-    C2PA_KEY: ${{ secrets.C2PA_PRIVATE_KEY }}
+  # Pass C2PA_CERT and C2PA_KEY from your repository's Actions secrets.
   run: |
     # Sign built copies inside _site/assets/images/ before deploy.
     # Never commit private keys or unsigned secrets into the repository.

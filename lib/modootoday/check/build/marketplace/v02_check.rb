@@ -33,6 +33,9 @@ module Modootoday
         def check_skills_index_v02(ctx, obj)
           return unless obj.is_a?(Hash)
 
+          mp = ctx.mtc.is_a?(Hash) ? ctx.mtc["marketplace"] : nil
+          return unless expected_spec_version(mp) == "0.2.0-draft" || obj["$schema"] == Marketplace::V02::Discovery::SKILLS_SCHEMA
+
           Marketplace::V02::Discovery.validate_skills_index(obj).each do |msg|
             ctx.errs << ".well-known/agent-skills/index.json: #{msg}"
           end
