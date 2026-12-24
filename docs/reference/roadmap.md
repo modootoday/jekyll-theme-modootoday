@@ -2,7 +2,7 @@
 nav_order: 50
 title: Roadmap
 description: What the theme supports today, which stacks it runs on, and the themes of the work planned next.
-last_modified_at: 2026-12-24T13:55:26+00:00
+last_modified_at: 2026-12-24T14:50:18+00:00
 ---
 # Roadmap
 
@@ -42,6 +42,7 @@ last_modified_at: 2026-12-24T13:55:26+00:00
 - `2.1.0` DX and AI/API: Sveltia CMS schema generator (`modootoday-stubs --cms=sveltia`), multi-language OpenAPI `c: tabs` samples and click-to-run `openapi-try.js` facade, zero-dependency stdio Docs MCP server (`script/mcp/docs-mcp.mjs`) with Cloudflare Worker `/mcp` recipe, and static strict-CSP Theme Customizer under `docs/guides/tools/`.
 - `2.2.0` scale and polish: Track B opt-in Pagefind (`modootoday.search.engine: pagefind`), Wave 2 `src/components/content/` colocation, CSS asset hashing (`script/assets/css-manifest.mjs`), cookieless `modootoday.analytics` (`plausible` | `umami` | `cloudflare`), HTTPS form endpoint validation, and sandboxed click-to-load `code-preview.js`.
 - `2.3.0` edge MCP, multi-protocol specs, academic publishing, and local DX: deployable Cloudflare Worker `/mcp` (`script/mcp/worker-mcp.mjs`), OpenAPI 3.1 `webhooks`/bounded `$ref`/examples plus GraphQL SDL & AsyncAPI (`--spec`), stdlib BibTeX/CSL-JSON & `.ipynb` converters (`--academic`), and local authoring wrapper (`script/dev/serve.rb`).
+- `2.4.0` colocation, Baseline UI, audits, and localization: Waves 3–4 `src/components/` (`26/56`), progressive `commandfor` (`invoker.js`) & `::scroll-marker` (no `@supports selector(...)`), `modootoday-check --report=json|md`, opt-in SSRF-safe `--links --external`, and `modootoday-stubs --translation-lag [--json]`.
 
 ## Compatibility
 

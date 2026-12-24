@@ -2,11 +2,11 @@
 lang: ko
 permalink: /ko/reference/roadmap/
 translation_of: true
-source_rev: sha256:b93aef079eb3
+source_rev: sha256:53f3208dd2a6
 nav_order: 50
 title: 로드맵
 description: 테마가 지금 지원하는 것, 동작하는 환경과 버전, 다음에 계획한 작업의 주제를 정리합니다. 작업 진행은 저장소의 이슈에서 따라갈 수 있습니다.
-last_modified_at: 2026-12-24T13:55:26+00:00
+last_modified_at: 2026-12-24T14:50:18+00:00
 ---
 # 로드맵
 
@@ -46,6 +46,7 @@ last_modified_at: 2026-12-24T13:55:26+00:00
 - `2.1.0` DX와 AI/API: Sveltia CMS 스키마 생성기(`modootoday-stubs --cms=sveltia`), 다국어 OpenAPI `c: tabs` 샘플 및 클릭 실행 `openapi-try.js` 파사드, 무의존성 stdio Docs MCP 서버(`script/mcp/docs-mcp.mjs`)와 Cloudflare Worker `/mcp` 레시피, `docs/guides/tools/` 정적 엄격 CSP 테마 커스터마이저.
 - `2.2.0` 확장과 마감: Track B 선택형 Pagefind(`modootoday.search.engine: pagefind`), 2차 `src/components/content/` 콜로케이션, CSS 자산 해싱(`script/assets/css-manifest.mjs`), 쿠키 없는 `modootoday.analytics`(`plausible` | `umami` | `cloudflare`), 정적 폼 HTTPS 검증, 샌드박스 클릭 실행 `code-preview.js`.
 - `2.3.0` 에지 MCP, 다중 프로토콜 명세, 학술 출판, 로컬 DX: 배포 가능한 Cloudflare Worker `/mcp`(`script/mcp/worker-mcp.mjs`), OpenAPI 3.1 `webhooks`·상한 있는 로컬 `$ref`·예시와 GraphQL SDL·AsyncAPI(`--spec`), 표준 라이브러리 BibTeX/CSL-JSON·`.ipynb` 변환(`--academic`), 로컬 개발 래퍼(`script/dev/serve.rb`).
+- `2.4.0` 콜로케이션, Baseline UI, 감사, 현지화: 3·4차 `src/components/`(`26/56`), 점진적 `commandfor`(`invoker.js`)·`::scroll-marker`(`@supports selector(...)` 미사용), `modootoday-check --report=json|md`, SSRF 방어 선택형 `--links --external`, `modootoday-stubs --translation-lag [--json]`.
 
 ## 호환성
 
