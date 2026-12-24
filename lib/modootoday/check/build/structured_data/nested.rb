@@ -4,10 +4,10 @@ module Modootoday
   module Check
     module StructuredData
       # A single object under a property (offers, acceptedAnswer, hiringOrganization) gets the rules of a top-level
-      # node. Problems are warnings by default in 1.x (adr:modootoday/20261103053804), or errors with --strict-schema
-      # or modootoday.schema.strict: true (adr:modootoday/20261220181503).
+      # node. Problems are errors by default in 2.0.0 (adr:modootoday/20261223091506); opt out with --no-strict-schema
+      # or modootoday.schema.strict: false during transition.
       module Nested
-        NOTE = " (a warning in a nested object, an error in the next major version)"
+        NOTE = ""
         # The front matter that writes an offer, so the message points at the fix rather than the JSON-LD path.
         OFFERS = "; set the offer in front matter: schema: {offers: {type: Offer, price: ..., priceCurrency: ...}} (tickets: alone gives only its url)"
 
@@ -23,11 +23,12 @@ module Modootoday
         module_function
 
         def strict?(ctx)
+          return false if ctx.option?("--no-strict-schema")
           return true if ctx.option?("--strict-schema")
-          return false unless ctx.respond_to?(:mtc)
+          return true unless ctx.respond_to?(:mtc)
 
           schema = ctx.mtc["schema"]
-          schema.is_a?(Hash) && schema["strict"] == true
+          !(schema.is_a?(Hash) && schema["strict"] == false)
         end
 
         def call(ctx, f, n, path)

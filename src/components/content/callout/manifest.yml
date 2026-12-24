@@ -1,0 +1,5 @@
+ns: content
+id: callout
+outputs:
+  sass: _sass/modootoday/components/content/_callout.scss
+  include: _includes/modootoday/components/content/callout.html

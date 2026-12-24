@@ -1,0 +1,9 @@
+{%- comment -%}Colocated callout pilot (src/components/content/callout; adr:modootoday/20261221165344).
+  Renders a semantic callout block with optional title; plain Markdown alerts remain supported.{%- endcomment -%}
+{%- assign _ct = include.type | default: "note" -%}
+<blockquote class="mt-callout mt-callout-{{ _ct | escape }}" data-variant="{{ _ct | escape }}">
+{%- if include.title and include.title != "" %}
+<p class="mt-callout-title">{{ include.title | escape }}</p>
+{%- endif %}
+{{ include.body }}
+</blockquote>

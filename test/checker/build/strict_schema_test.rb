@@ -25,13 +25,24 @@ class StrictSchemaTest < Minitest::Test
     </head><body></body></html>
   HTML
 
-  def test_default_keeps_nested_offer_as_warning
+  def test_default_treats_nested_offer_as_error_in_v2
     ctx = FakeCtx.new([], [], [], {})
+    Modootoday::Check::StructuredData.page(ctx, "ev.html", OFFER_HTML)
+    assert_empty ctx.warns
+    assert_includes ctx.errs.join("\n"), "Offer"
+    assert_includes ctx.errs.join("\n"), "set the offer in front matter"
+  end
+
+  def test_no_strict_schema_flag_and_config_opt_out_to_warning
+    ctx = FakeCtx.new([], [], ["--no-strict-schema"], {})
     Modootoday::Check::StructuredData.page(ctx, "ev.html", OFFER_HTML)
     assert_empty ctx.errs
     assert_includes ctx.warns.join("\n"), "Offer"
-    assert_includes ctx.warns.join("\n"), "set the offer in front matter"
-    assert_includes ctx.warns.join("\n"), "warning in a nested object"
+
+    ctx_cfg = FakeCtx.new([], [], [], { "schema" => { "strict" => false } })
+    Modootoday::Check::StructuredData.page(ctx_cfg, "ev.html", OFFER_HTML)
+    assert_empty ctx_cfg.errs
+    assert_includes ctx_cfg.warns.join("\n"), "Offer"
   end
 
   def test_strict_schema_flag_promotes_nested_offer_to_error

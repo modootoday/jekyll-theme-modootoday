@@ -4,7 +4,7 @@ module Modootoday
   module Check
     # Command line: usage, --help/--version, running the rule groups in order, reporting.
     module CLI
-      USAGE = "usage: modootoday-check SRC SITE [--twins] [--aliases] [--links] [--byte-exact=DIR,...] [--config=FILE,...] [--github-pages[=VERSION]] [--gh] [--strict] [--strict-schema] [--schema-recommended] [--rich-results] [--i18n] [--i18n-pages] [--i18n-init=LANG,...]\n       modootoday-check SRC --diagrams\n       modootoday-check SRC --math"
+      USAGE = "usage: modootoday-check SRC SITE [--twins] [--aliases] [--links] [--byte-exact=DIR,...] [--config=FILE,...] [--github-pages[=VERSION]] [--gh] [--strict] [--strict-schema | --no-strict-schema] [--schema-recommended] [--rich-results] [--i18n] [--i18n-pages] [--i18n-init=LANG,...]\n       modootoday-check SRC --diagrams\n       modootoday-check SRC --math"
       # Single source for --help and the README "Commands" table (script/readme-commands, test/project/readme_test.rb).
       OPTIONS = [
         ["SRC SITE", "always: front matter, `md-components v1` syntax, alerts, badges, fences, and `sections:` counts; `_data/i18n`, `_data/components.yml`, and translated page parity; Sass/CSS portability, token hook, `site_css`/`scripts`/`preload`, figures (`diagrams:`, static math, `chart:`, `widget:`, `filter:`); `search.json`, `modootoday.color` contrast (beyond `color`, use axe/Lighthouse), `preset`, `showcase`; schema.org JSON-LD (v30 `Quantity`), `summary:`/`sources:`, `robots.txt`, `sitemap`, `schemamap`, `schema-feed`, IndexNow, Static Agent Marketplace `0.1.0-draft`, `records`, `pwa`, and `banner.release` (full list: `reference/cli/`)"],
@@ -16,7 +16,8 @@ module Modootoday
         ["--github-pages[=VERSION]", "`Gemfile.lock` pins `github-pages` VERSION (default 232)"],
         ["--schema-recommended", "also warn about schema.org properties Google Search recommends (author, image, dates, ...) that a JSON-LD node lacks"],
         ["--rich-results", "also warn where a JSON-LD node misses what Google Search requires for its rich result (JobPosting with `jobLocation.address.addressCountry` or remote work, Event with a `PostalAddress` or `VirtualLocation`, every `BreadcrumbList` item with position, name and item, SoftwareApplication with `offers.price` and a rating or review, Product with a review, rating or offer, ProfilePage with a named `mainEntity`) and about markup for retired rich results (FAQ, HowTo, the sitelinks search box, and the June 2025 phase-outs: Course info, ClaimReview, estimated salary, learning video, special announcement, Book Actions)"],
-        ["--strict-schema", "promote nested schema.org object warnings (such as `Offer` lacking `price` or `priceCurrency`) to errors; same as `modootoday.schema.strict: true`"],
+        ["--strict-schema", "promote nested schema.org object problems to errors (default in `2.0.0`); same as `modootoday.schema.strict: true`"],
+        ["--no-strict-schema", "demote nested schema.org object errors to warnings during transition; same as `modootoday.schema.strict: false`"],
         ["--strict", "warnings fail the run"],
         ["--i18n", "`_data/i18n/<lang>.yml` against the theme registry (`i18n/en.yml` in the gem): unknown keys, `%{name}` placeholder mismatches, and pages marked `translation: pending`"],
         ["--i18n-pages", "warn about default-language pages with no translation in a `modootoday.full_languages` language (the page with the same `ref:`, else `<name>.<lang>.md` beside it or the same path under `<lang>/`) and about translations without `source_rev` or whose source changed since it; with `--strict` they fail. A translation beside its source whose `permalink` is not the source's URL under `/<lang>` is an error"],

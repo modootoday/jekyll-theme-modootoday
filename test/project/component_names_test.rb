@@ -80,7 +80,7 @@ class ComponentNamesTest < Minitest::Test
 
   def test_section_sheets_match_the_docs_registry
     assert_equal docs_components.sort, (section_sheets.keys + class_sheets).sort, "registry section and css rows vs docs/_data/components.yml"
-    assert_empty section_sheets.values.map { |v| "section/#{v}" } - partials, "a section sheet with no partial"
+    assert_empty section_sheets.values - partials, "a section sheet with no partial"
   end
 
   def test_bundle_imports_every_core_and_section_partial
@@ -88,7 +88,7 @@ class ComponentNamesTest < Minitest::Test
     assert_equal imports.uniq, imports, "duplicate imports in _sass/modootoday.scss"
     assert_empty imports - partials, "_sass/modootoday.scss imports a partial that does not exist"
     assert_empty core_partials - imports, "core partial missing from _sass/modootoday.scss"
-    assert_empty section_sheets.values.map { |v| "section/#{v}" } - imports, "section sheet missing from _sass/modootoday.scss"
+    assert_empty section_sheets.values - imports, "section sheet missing from _sass/modootoday.scss"
   end
 
   def test_registry_part_paths_exist
@@ -98,7 +98,7 @@ class ComponentNamesTest < Minitest::Test
   end
 
   def test_partials_outside_the_core_and_section_sheets_are_registry_parts
-    rest = partials - core_partials - section_sheets.values.map { |v| "section/#{v}" }
+    rest = partials - core_partials - section_sheets.values
     assert_empty rest.map { |p| name_of(p) } - registry_parts, "a component partial no sheet links (assets/registry.html)"
   end
 

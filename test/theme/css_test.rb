@@ -131,7 +131,7 @@ class CssTest < Minitest::Test
     core, html, = self.class.build("bundle")
     assert_includes core, ".mt-c-features"
     assert_includes core, ".mt-skeleton"
-    assert_equal 1, core.scan(/\.mt-callout-title\s*\{/).size, "the content parts fold in once, from their core/inline paths"
+    assert_equal 1, core.scan(/\.mt-callout-title\s*\{/).size, "the content parts fold in once, from their content paths"
     refute_includes html, "modootoday/docs/doc.css"
   end
 

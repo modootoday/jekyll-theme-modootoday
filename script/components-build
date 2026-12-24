@@ -1,0 +1,8 @@
+#!/usr/bin/env ruby
+# frozen_string_literal: true
+# Projects colocated components under src/components/<ns>/<id>/ into Jekyll runtime paths
+# (adr:modootoday/20261221165344). Usage: ruby script/components-build [--write | --check]
+require_relative "components/build"
+
+mode = ARGV.include?("--check") ? :check : :write
+exit Components::Build.run(File.expand_path("..", __dir__), mode: mode)
