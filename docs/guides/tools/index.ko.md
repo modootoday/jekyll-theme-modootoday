@@ -13,5 +13,5 @@ last_modified_at: 2026-12-24T08:56:40+00:00
 데이터를 서버로 보내지 않고 브라우저에서 바로 실행되는 정적 도우미입니다.
 
 <!-- spec:docs-index:begin -->
-- [테마 사용자 지정기](theme-customizer.md) — CSSOM으로 프리셋, 강조 색, 중립 톤, 대비, 모서리 반경, 글꼴을 미리 보고 검증된 설정 조각을 복사합니다.
+- [테마 사용자 지정기](theme-customizer.ko.md) — CSSOM으로 프리셋, 강조 색, 중립 톤, 대비, 모서리 반경, 글꼴을 실시간 미리 보고 검증된 _config.yml 및 Sass 토큰 설정 조각을 복사합니다.
 <!-- spec:docs-index:end -->

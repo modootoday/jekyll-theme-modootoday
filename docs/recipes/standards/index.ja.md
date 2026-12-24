@@ -15,4 +15,6 @@ last_modified_at: 2026-12-23T23:08:51+00:00
 <!-- spec:docs-index:begin -->
 - [エッジヘッダーと AIPREF](edge-headers.ja.md) — 静的 GitHub Pages サイトの CDN やリバースプロキシで layout robots の AIPREF 設定と揃えた HTTP Content-Usage ヘッダーを返す手順です。
 - [C2PA コンテンツ資格情報](c2pa.ja.md) — Ruby の依存関係を増やさず、外部 GitHub Actions ワークフローで静的メディアの C2PA コンテンツ資格情報を署名・検証する手順です。
+- [Docs MCP ブリッジ](mcp-bridge.ja.md) — 静的 llms.txt と検索シャードを使い、ローカル stdio JSON-RPC やステートレス Cloudflare Worker からコーディングエージェントへ文書を配信します。
+- [Sveltia CMS セットアップ](sveltia-cms.ja.md) — Jekyll のコレクション、言語、front matter 契約から決定論的な Sveltia CMS 静的設定と HTML 入口ページを生成します。
 <!-- spec:docs-index:end -->

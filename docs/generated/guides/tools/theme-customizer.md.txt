@@ -1,0 +1,6 @@
+---
+layout: twin
+twin_of: theme-customizer.md
+path: guides/tools/theme-customizer.md.txt
+permalink: /guides/tools/theme-customizer/index.md
+---

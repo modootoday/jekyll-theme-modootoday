@@ -1,0 +1,6 @@
+---
+layout: twin
+twin_of: mcp-bridge.md
+path: recipes/standards/mcp-bridge.md.txt
+permalink: /recipes/standards/mcp-bridge/index.md
+---

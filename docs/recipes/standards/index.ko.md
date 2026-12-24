@@ -15,4 +15,6 @@ last_modified_at: 2026-12-23T23:08:51+00:00
 <!-- spec:docs-index:begin -->
 - [에지 헤더와 AIPREF](edge-headers.ko.md) — 정적 GitHub Pages 사이트 앞단의 CDN이나 리버스 프록시에서 layout robots AIPREF 설정과 일치하는 HTTP Content-Usage 헤더를 보내는 방법입니다.
 - [C2PA 콘텐츠 자격 증명](c2pa.ko.md) — Ruby 의존성을 추가하지 않고 외부 GitHub Actions 워크플로에서 정적 미디어의 C2PA 콘텐츠 자격 증명을 서명하고 검증하는 가이드입니다.
+- [Docs MCP 브리지](mcp-bridge.ko.md) — 정적 llms.txt와 검색 샤드를 재사용해 로컬 stdio JSON-RPC 또는 무상태 Cloudflare Worker 엔드포인트로 코딩 에이전트에 문서를 제공합니다.
+- [Sveltia CMS 설정](sveltia-cms.ko.md) — Jekyll 컬렉션, 언어, front matter 계약에서 결정론적인 Sveltia CMS 정적 관리자 config.yml과 HTML 진입 페이지를 생성합니다.
 <!-- spec:docs-index:end -->

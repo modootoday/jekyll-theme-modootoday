@@ -13,6 +13,10 @@
     - {title: 構造化データ, url: /ja/guides/structured-data/}
     - {title: サイトを翻訳する, url: /ja/guides/translate-site/}
     - {title: 翻訳ルール, url: /ja/guides/translation/}
+    - title: ツール
+      url: /ja/guides/tools/
+      items:
+        - {title: テーマカスタマイザー, url: /ja/guides/tools/theme-customizer/}
 - title: コンポーネント
   url: /ja/components/
   items:
@@ -95,6 +99,8 @@
       items:
         - {title: エッジヘッダーと AIPREF, url: /ja/recipes/standards/edge-headers/}
         - {title: C2PA コンテンツ資格情報, url: /ja/recipes/standards/c2pa/}
+        - {title: Docs MCP ブリッジ, url: /ja/recipes/standards/mcp-bridge/}
+        - {title: Sveltia CMS セットアップ, url: /ja/recipes/standards/sveltia-cms/}
     - title: メディアと OpenAPI ワークフロー
       url: /ja/recipes/media/
       items:

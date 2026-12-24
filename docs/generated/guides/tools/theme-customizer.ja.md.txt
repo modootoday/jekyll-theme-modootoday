@@ -1,0 +1,7 @@
+---
+layout: twin
+twin_of: theme-customizer.ja.md
+lang: ja
+path: guides/tools/theme-customizer.ja.md.txt
+permalink: /ja/guides/tools/theme-customizer/index.md
+---

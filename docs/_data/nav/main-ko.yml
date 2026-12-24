@@ -13,6 +13,10 @@
     - {title: 구조화 데이터, url: /ko/guides/structured-data/}
     - {title: 사이트 번역하기, url: /ko/guides/translate-site/}
     - {title: 번역 규칙, url: /ko/guides/translation/}
+    - title: 도구
+      url: /ko/guides/tools/
+      items:
+        - {title: 테마 사용자 지정기, url: /ko/guides/tools/theme-customizer/}
 - title: 컴포넌트
   url: /ko/components/
   items:
@@ -95,6 +99,8 @@
       items:
         - {title: 에지 헤더와 AIPREF, url: /ko/recipes/standards/edge-headers/}
         - {title: C2PA 콘텐츠 자격 증명, url: /ko/recipes/standards/c2pa/}
+        - {title: Docs MCP 브리지, url: /ko/recipes/standards/mcp-bridge/}
+        - {title: Sveltia CMS 설정, url: /ko/recipes/standards/sveltia-cms/}
     - title: 미디어와 OpenAPI 워크플로
       url: /ko/recipes/media/
       items:

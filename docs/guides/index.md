@@ -20,4 +20,5 @@ Start with the first three: Install, Configuration, and Migrate and upgrade get 
 - [Structured data](structured-data.md) — The schema.org JSON-LD graph the theme prints on every page, and how to configure it.
 - [Translate your site](translate-site.md) — The steps to publish your own site in more than one language, from the language list to the check that finds missing and outdated translations.
 - [Translation rules](translation.md) — The canonical style rules, glossary and lint for the Korean and Japanese docs and interface strings.
+- [Tools](tools/index.md) — Browser-based static tools that work under a strict Content Security Policy with zero server or build step.
 <!-- spec:docs-index:end -->

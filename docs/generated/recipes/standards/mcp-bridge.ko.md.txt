@@ -1,0 +1,7 @@
+---
+layout: twin
+twin_of: mcp-bridge.ko.md
+lang: ko
+path: recipes/standards/mcp-bridge.ko.md.txt
+permalink: /ko/recipes/standards/mcp-bridge/index.md
+---

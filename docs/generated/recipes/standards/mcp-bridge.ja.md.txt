@@ -1,0 +1,7 @@
+---
+layout: twin
+twin_of: mcp-bridge.ja.md
+lang: ja
+path: recipes/standards/mcp-bridge.ja.md.txt
+permalink: /ja/recipes/standards/mcp-bridge/index.md
+---
