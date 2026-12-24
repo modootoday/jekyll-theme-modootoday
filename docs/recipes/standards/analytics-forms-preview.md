@@ -2,7 +2,7 @@
 nav_order: 60
 title: Analytics, forms, and previews
 description: Configure opt-in cookieless analytics with exact CSP headers, harden BYO static form endpoints over HTTPS, and use sandboxed click-to-load code previews.
-last_modified_at: 2026-12-24T09:37:31+00:00
+last_modified_at: 2026-12-24T09:42:18+00:00
 ---
 # Analytics, forms, and previews
 
@@ -25,15 +25,15 @@ Provider configuration and exact CSP allowances:
 
 | Provider | Required keys | `script-src` | `connect-src` |
 | --- | --- | --- | --- |
-| `plausible` | `domain` (optional `src`, `integrity`) | `https://plausible.io` (or custom origin) | `https://plausible.io` (or custom origin) |
-| `umami` | `website_id`, `src` (optional `integrity`) | custom origin | custom origin |
-| `cloudflare` | `token` (optional `src`, `integrity`) | `https://static.cloudflareinsights.com` (or custom origin) | `https://cloudflareinsights.com` (or custom origin) |
+| `plausible` | `domain` (optional `src`; `integrity` required for external `https://`) | `https://plausible.io` (or custom origin) | `https://plausible.io` (or custom origin) |
+| `umami` | `website_id`, `src` (`integrity` required for external `https://`) | custom origin | custom origin |
+| `cloudflare` | `token` (optional `src`; `integrity` required for external `https://`) | `https://static.cloudflareinsights.com` (or custom origin) | `https://cloudflareinsights.com` (or custom origin) |
 
-Rendered tags always use `<script defer crossorigin="anonymous">` with `data-*` attributes only (zero inline JavaScript). `modootoday-check` rejects unknown providers, non-`https://` custom `src` URLs, missing required keys, and missing `integrity` hashes under strict third-party rules.
+Rendered tags always use `<script defer>` with `data-*` attributes only (zero inline JavaScript). External `https://` scripts add `crossorigin="anonymous"` and require SRI `integrity`; self-hosted `/...` paths render with `relative_url` and omit `crossorigin`. `modootoday-check` rejects unknown providers, non-`https://` custom `src` URLs, missing required keys, and missing `integrity` hashes for external scripts.
 
 ## 2. Static form endpoint hygiene
 
-`c: subscribe` and `contact` form `action:` URLs must use `https://` with a valid host and zero embedded credentials (`user:pass@`). `modootoday-check` rejects `http://`, `javascript:`, `data:`, and control characters.
+`modootoday.subscribe.action`, `contact` `form.action`, and `c: subscribe` `sections[].action` URLs must use `https://` with a valid host and zero embedded credentials (`user:pass@`). `modootoday-check` rejects `http://`, `javascript:`, `data:`, and control characters.
 
 For your BYO form backend:
 
@@ -43,8 +43,8 @@ For your BYO form backend:
 
 ## 3. Sandboxed click-to-load code preview
 
-`assets/js/modootoday/content/code-preview.js` renders zero `<iframe>` elements and triggers zero network requests until the reader clicks Run. On click, it mounts an `<iframe sandbox="allow-scripts">` (never combined with `allow-same-origin`) with `srcdoc`, keeping the host page strict CSP and Trusted Types clean.
+`assets/js/modootoday/content/code-preview.js` activates on `[data-code-preview]` containers (accepting `data-title`, `data-label-run`, `data-label-close`, and `data-code-preview-src`, or child `<template data-code-preview-src>`, `[data-code-preview-source]`, or `<pre><code>` elements). It renders zero `<iframe>` elements and triggers zero network requests until the reader clicks Run. On click, it mounts an `<iframe sandbox="allow-scripts">` (never combined with `allow-same-origin`) with `referrerPolicy="no-referrer"` and `srcdoc`, keeping the host page strict CSP and Trusted Types clean.
 
-An explicit Close button removes the iframe and restores focus for keyboard users.
+An explicit Close button or pressing `Escape` removes the iframe and restores focus for keyboard users.
 
 See [CSP](../csp.md) and [Configuration](../../guides/configuration.md).

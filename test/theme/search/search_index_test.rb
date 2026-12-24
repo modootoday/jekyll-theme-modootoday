@@ -101,6 +101,12 @@ class SearchIndexTest < Minitest::Test
                  box("modootoday: {search: {match: terms, compact: true, results: 12}}\n")
   end
 
+  def test_pagefind_engine_attribute_only_when_pagefind
+    refute_includes box, "data-engine"
+    refute_includes box("modootoday: {search: {engine: builtin}}\n"), "data-engine"
+    assert_includes box("modootoday: {search: {engine: pagefind}}\n"), 'data-engine="pagefind"'
+  end
+
   def test_heading_anchors_and_headings_false
     Dir.mktmpdir do |d|
       src = File.join(d, "src")

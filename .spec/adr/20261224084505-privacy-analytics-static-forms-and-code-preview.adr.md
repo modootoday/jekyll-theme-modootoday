@@ -1,7 +1,7 @@
 ---
 id: adr:modootoday/20261224084505
 title: Opt-in cookieless analytics, form endpoint validation, and sandboxed code preview
-status: draft
+status: active
 created: 2026-12-24T08:45:05Z
 updated: 2026-12-24T08:45:05Z
 rel:

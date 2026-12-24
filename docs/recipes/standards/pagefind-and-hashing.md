@@ -2,7 +2,7 @@
 nav_order: 50
 title: Pagefind and asset hashing
 description: Enable opt-in Track B Pagefind search for large sites, expand colocated content components, and hash shipped CSS stylesheets alongside ES modules.
-last_modified_at: 2026-12-24T09:37:31+00:00
+last_modified_at: 2026-12-24T09:42:18+00:00
 ---
 # Pagefind and asset hashing
 
@@ -20,7 +20,7 @@ modootoday:
 
 - **Track B (`actions`, theme `>= 2.2.0`)**: starter workflows automatically add the Pagefind indexing step after building `_site`.
 - **Track A (`remote_theme`)**: `modootoday-check` warns when `engine: pagefind` is set without an Actions build step; keep `engine: builtin` (default) on classic GitHub Pages.
-- The lazy client adapter under `assets/js/modootoday/chrome/search/` loads zero bytes and makes zero requests when `engine` is `builtin`, stays strict CSP and Trusted Types clean (`textContent` only), and reuses the existing header search box.
+- The lazy client adapter (`assets/js/modootoday/chrome/search/pagefind.js`, activated by `data-engine="pagefind"` with optional `data-pagefind-path`) loads zero bytes and makes zero requests when `engine` is `builtin`, stays strict CSP and Trusted Types clean (`textContent` only), and reuses the existing header search box.
 
 ## 2. Hash CSS stylesheets alongside ES modules
 
