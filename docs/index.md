@@ -8,7 +8,7 @@ sections:
   - {c: tabs, name: quickstart}
   - journey
   - {c: cta, name: start}
-last_modified_at: 2026-12-24T00:17:33+00:00
+last_modified_at: 2026-12-24T04:51:11+00:00
 ---
 # Docs that stay plain Markdown
 
@@ -28,14 +28,14 @@ jekyll-theme-modootoday turns standard GitHub Flavored Markdown into a clean doc
 ### remote_theme
 
 ```yaml
-remote_theme: modootoday/jekyll-theme-modootoday@v1.24.0
+remote_theme: modootoday/jekyll-theme-modootoday@v2.0.0
 plugins: [jekyll-remote-theme]
 ```
 
 ### Gemfile
 
 ```ruby
-gem "jekyll-theme-modootoday", "~> 1.24"
+gem "jekyll-theme-modootoday", "~> 2.0"
 ```
 
 ### _config.yml

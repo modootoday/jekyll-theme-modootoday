@@ -4,13 +4,25 @@ title: Changelog
 description: Every release of the theme, newest first, with a one-line lead for each change and a link to its full notes.
 feed: /changelog.xml
 releases_feed: https://github.com/modootoday/jekyll-theme-modootoday/releases.atom
-last_modified_at: 2026-12-24T00:17:33+00:00
+last_modified_at: 2026-12-24T04:51:11+00:00
 ---
 # Changelog
 
 Every release, newest first, with the opening words of each change. The full entries, with the reasons and the decisions they cite, are in [CHANGELOG.md](https://github.com/modootoday/jekyll-theme-modootoday/blob/main/CHANGELOG.md); each version links its release on GitHub. To move a site to a newer release, read [Migrate and upgrade](../guides/upgrade.md). Feed readers can follow [this list as Atom](../changelog.xml), one entry per release, or [GitHub's releases feed](https://github.com/modootoday/jekyll-theme-modootoday/releases.atom).
 
 <!-- spec:docs-index:begin -->
+## 2.0
+
+### [2.0.0](https://github.com/modootoday/jekyll-theme-modootoday/releases/tag/v2.0.0) – 2026-12-24
+
+2.0.0 consolidates all 37 legacy Sass partials into `_sass/modootoday/components/<ns>/`, introduces the `src/components/content/callout/` colocation projection pilot (`script/components/components-build`), and…
+
+- **Changed (2)**
+  - Migrate 37 Sass partials, add component projection, flip strict schema & DTCG defaults
+  - Add v2.0.0 migration guide, promote Stage 4 ADRs, archive plan
+- **Fixed (1)**
+  - Move components-build into script/components/ to satisfy 12-file cap
+
 ## 1.24
 
 ### [1.24.0](https://github.com/modootoday/jekyll-theme-modootoday/releases/tag/v1.24.0) – 2026-12-24

@@ -6,6 +6,12 @@ The content rules have their own version header (`md-components v1`) in [RULES.m
 
 ## [Unreleased]
 
+## [2.0.0] - 2026-12-24
+
+Visual: install pins update to `2.0.0` across docs home and install guides; docs `reference/changelog` gains the 2.0.0 release entry; no unintended visual changes to starter demos.
+
+2.0.0 consolidates all 37 legacy Sass partials into `_sass/modootoday/components/<ns>/`, introduces the `src/components/content/callout/` colocation projection pilot (`script/components/components-build`), and promotes legacy-path shadowing checks to errors while keeping `md-components v1` content syntax unchanged. It flips strict nested JSON-LD validation (`--strict-schema`) and DTCG `2025.10` token export to default (`--no-strict-schema` and `--format=legacy` remain available for transitions). It also modularizes `search.js`, ships a deterministic gem-bundled content-hashed ESM manifest (`modootoday.asset_version: hash`), and adds progressive CSS Anchor Positioning for figure zoom popovers.
+
 ### Changed
 
 - **Breaking:** Migrate 37 Sass partials, add component projection, flip strict schema & DTCG defaults
@@ -956,7 +962,8 @@ Internal development milestones, never released. They are all part of 1.0.0.
 - Example: `sass.silence_deprecations: [import]` for Dart Sass; `llms.txt` per language generated instead of hand-written.
 - Raw `<name>.md` copies in `_site` on GitHub Pages: caused by content files without front matter (rendered by `jekyll-optional-front-matter` and also copied). Front matter is now required and checked.
 
-[Unreleased]: https://github.com/modootoday/jekyll-theme-modootoday/compare/v1.24.0...HEAD
+[Unreleased]: https://github.com/modootoday/jekyll-theme-modootoday/compare/v2.0.0...HEAD
+[2.0.0]: https://github.com/modootoday/jekyll-theme-modootoday/releases/tag/v2.0.0
 [1.24.0]: https://github.com/modootoday/jekyll-theme-modootoday/releases/tag/v1.24.0
 [1.23.0]: https://github.com/modootoday/jekyll-theme-modootoday/releases/tag/v1.23.0
 [1.22.0]: https://github.com/modootoday/jekyll-theme-modootoday/releases/tag/v1.22.0
