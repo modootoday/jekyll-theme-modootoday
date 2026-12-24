@@ -8,7 +8,7 @@ sections:
   - head
   - i18n
   - registry
-last_modified_at: 2026-12-24T09:44:24+00:00
+last_modified_at: 2026-12-24T09:51:40+00:00
 ---
 # Configuration
 
