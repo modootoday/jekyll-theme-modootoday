@@ -15,4 +15,5 @@ last_modified_at: 2026-12-23T23:08:51+00:00
 <!-- spec:docs-index:begin -->
 - [반응형 이미지와 OG 카드](media-og.ko.md) — Ruby 외부의 선택형 개발 스크립트로 AVIF/WebP srcset 변형과 결정론적 1200x630 OpenGraph 카드를 빌드 시점에 만드는 레시피입니다.
 - [다중 저장소 정적 문서 배포](multi-repo.ko.md) — OpenAPI 참조 페이지, 변경 이력 Atom 피드, 빌드 시점 역링크를 하나의 정적 GitHub Pages 사이트 빌드로 묶는 방법입니다.
+- [학술 출판과 노트북](academic-publishing.ko.md) — BibTeX 또는 CSL-JSON 참고 문헌과 Jupyter 노트북을 print paper 모드 및 정적 MathML과 호환되는 md-components v1 정적 페이지로 변환합니다.
 <!-- spec:docs-index:end -->

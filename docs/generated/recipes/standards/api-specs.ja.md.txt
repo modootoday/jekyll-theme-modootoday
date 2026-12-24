@@ -1,0 +1,7 @@
+---
+layout: twin
+twin_of: api-specs.ja.md
+lang: ja
+path: recipes/standards/api-specs.ja.md.txt
+permalink: /ja/recipes/standards/api-specs/index.md
+---

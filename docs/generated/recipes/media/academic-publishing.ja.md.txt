@@ -1,0 +1,7 @@
+---
+layout: twin
+twin_of: academic-publishing.ja.md
+lang: ja
+path: recipes/media/academic-publishing.ja.md.txt
+permalink: /ja/recipes/media/academic-publishing/index.md
+---
