@@ -1,0 +1,7 @@
+---
+layout: twin
+twin_of: audit-and-localization.ko.md
+lang: ko
+path: recipes/standards/audit-and-localization.ko.md.txt
+permalink: /ko/recipes/standards/audit-and-localization/index.md
+---

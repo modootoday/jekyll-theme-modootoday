@@ -20,4 +20,5 @@ last_modified_at: 2026-12-24T14:04:50+00:00
 - [Pagefind とアセットハッシュ](pagefind-and-hashing.ja.md) — 大規模な Track B サイトで任意の Pagefind 検索を有効にし、コロケーション配置のコンポーネントと CSS ハッシュを運用する手順です。
 - [解析、フォーム、コードプレビュー](analytics-forms-preview.ja.md) — Cookie レス解析の正確な CSP ヘッダー設定、BYO 静的フォームの HTTPS 検証とレート制限、サンドボックス実行のコードプレビュー手順です。
 - [マルチプロトコル API 仕様](api-specs.ja.md) — 標準ライブラリ Ruby のみで OpenAPI 3.1 の Webhook とスキーマ、GraphQL SDL、AsyncAPI から静的参照ページを生成する手順です。
+- [監査レポートと翻訳ラグ追跡](audit-and-localization.ja.md) — 決定論的な AEO 監査レポート生成、SSRF 保護付きの任意の外部 HTTP リンク検査、BYOK・Sveltia 連携の翻訳ラグ出力手順です。
 <!-- spec:docs-index:end -->

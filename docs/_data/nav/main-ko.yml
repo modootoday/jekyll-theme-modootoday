@@ -104,6 +104,7 @@
         - {title: Pagefind와 자산 해싱, url: /ko/recipes/standards/pagefind-and-hashing/}
         - {title: "분석, 폼, 코드 미리보기", url: /ko/recipes/standards/analytics-forms-preview/}
         - {title: 다중 프로토콜 API 명세, url: /ko/recipes/standards/api-specs/}
+        - {title: 감사 리포트와 번역 지연 추적, url: /ko/recipes/standards/audit-and-localization/}
     - title: 미디어와 OpenAPI 워크플로
       url: /ko/recipes/media/
       items:

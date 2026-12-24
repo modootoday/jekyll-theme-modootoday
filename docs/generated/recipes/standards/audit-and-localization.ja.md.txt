@@ -1,0 +1,7 @@
+---
+layout: twin
+twin_of: audit-and-localization.ja.md
+lang: ja
+path: recipes/standards/audit-and-localization.ja.md.txt
+permalink: /ja/recipes/standards/audit-and-localization/index.md
+---

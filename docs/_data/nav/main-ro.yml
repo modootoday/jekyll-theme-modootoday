@@ -104,6 +104,7 @@
         - {title: Pagefind and asset hashing, url: /recipes/standards/pagefind-and-hashing/}
         - {title: "Analytics, forms, and previews", url: /recipes/standards/analytics-forms-preview/}
         - {title: Multi-protocol API specs, url: /recipes/standards/api-specs/}
+        - {title: Audit reports and localization, url: /recipes/standards/audit-and-localization/}
     - title: Media and OpenAPI workflows
       url: /recipes/media/
       items:

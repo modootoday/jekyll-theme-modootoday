@@ -20,4 +20,5 @@ last_modified_at: 2026-12-24T14:04:50+00:00
 - [Pagefind와 자산 해싱](pagefind-and-hashing.ko.md) — 대규모 Track B 사이트에서 선택형 Pagefind 검색을 켜고 콜로케이션 컴포넌트와 CSS 스타일시트 해시 매니페스트를 함께 운영하는 방법입니다.
 - [분석, 폼, 코드 미리보기](analytics-forms-preview.ko.md) — 쿠키 없는 선택형 분석의 정확한 CSP 헤더 설정, BYO 정적 폼 HTTPS 검증과 속도 제한, 샌드박스 클릭 실행 코드 미리보기 사용법입니다.
 - [다중 프로토콜 API 명세](api-specs.ko.md) — 표준 라이브러리 Ruby만으로 OpenAPI 3.1 웹훅과 스키마, GraphQL SDL, AsyncAPI 문서에서 정적 md-components v1 참조 페이지를 생성하는 방법입니다.
+- [감사 리포트와 번역 지연 추적](audit-and-localization.ko.md) — 결정론적 AEO 감사 리포트 생성, SSRF 방어 기반 선택형 외부 HTTP 링크 검사, BYOK·Sveltia 연계 번역 지연 JSON 출력 방법입니다.
 <!-- spec:docs-index:end -->

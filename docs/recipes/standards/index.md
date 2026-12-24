@@ -16,4 +16,5 @@ These recipes pair static GitHub Pages output with optional reverse-proxy header
 - [Pagefind and asset hashing](pagefind-and-hashing.md) — Enable opt-in Track B Pagefind search for large sites, expand colocated content components, and hash shipped CSS stylesheets alongside ES modules.
 - [Analytics, forms, and previews](analytics-forms-preview.md) — Configure opt-in cookieless analytics with exact CSP headers, harden BYO static form endpoints over HTTPS, and use sandboxed click-to-load code previews.
 - [Multi-protocol API specs](api-specs.md) — Generate static md-components v1 reference docs for OpenAPI 3.1 webhooks and schemas, GraphQL SDL, and AsyncAPI documents using stdlib-only Ruby.
+- [Audit reports and localization](audit-and-localization.md) — Generate deterministic AEO audit reports, run opt-in SSRF-safe external HTTP link checks, and export translation-lag data for BYOK or Sveltia workflows.
 <!-- spec:docs-index:end -->
