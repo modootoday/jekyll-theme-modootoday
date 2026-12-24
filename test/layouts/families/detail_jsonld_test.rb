@@ -106,7 +106,11 @@ class DetailJsonldTest < Minitest::Test
     assert_includes h, '<p class="mt-dir-meta">Online</p>'
     assert_includes h, '"startDate":"2026-11-20T10:00:00+09:00"'
     out, st = check(src, s)
-    assert st.success?, out
+    refute st.success?, "sched2/sched3 nested Events lacking location are errors under v2.0 strict-schema default"
+    assert_includes out, "sched2/index.html: JSON-LD Event (@graph.itemListElement[0].item) lacks required location"
+    assert_includes out, "sched3/index.html: JSON-LD Event (@graph.itemListElement[0].item) lacks required location"
+    out_ns, st_ns = check(src, s, "--no-strict-schema")
+    assert st_ns.success?, out_ns
     assert_includes out, "address: {locality, country} gives the job location the addressCountry Google requires"
     refute_match(%r{\bj\.md: .*addressCountry}, out)
     assert_includes out, "e4.md: layout event: starts: 2026-11-20 19:00:00 has no UTC offset"
