@@ -6,6 +6,15 @@ The content rules have their own version header (`md-components v1`) in [RULES.m
 
 ## [Unreleased]
 
+### Changed
+
+- **Breaking:** Migrate 37 Sass partials, add component projection, flip strict schema & DTCG defaults
+- Add v2.0.0 migration guide, promote Stage 4 ADRs, archive plan (adr:modootoday/20261221165344, adr:modootoday/20261223091506, adr:modootoday/20261216141824, plan:modootoday/20261223091500)
+
+### Fixed
+
+- Move components-build into script/components/ to satisfy 12-file cap
+
 ## [1.24.0] - 2026-12-24
 
 Visual: install pins update to `1.24.0` across docs home and install guides; docs `reference/changelog` gains the 1.24.0 release entry; no unintended visual changes to starter demos.
