@@ -1,7 +1,7 @@
 ---
 id: plan:modootoday/20261224135000
 title: v2.3.0 to v2.4.0 edge MCP, specs, academic, DX, colocation, and platform upgrades
-status: draft
+status: archived
 created: 2026-12-24T13:50:00Z
 updated: 2026-12-24T13:50:00Z
 rel:

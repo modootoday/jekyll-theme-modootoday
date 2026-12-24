@@ -1,7 +1,7 @@
 ---
 id: adr:modootoday/20261224135005
 title: Colocation Waves 3-4 (26/56 components) and Baseline progressive UI enhancements
-status: draft
+status: active
 created: 2026-12-24T13:50:05Z
 updated: 2026-12-24T13:50:05Z
 rel:

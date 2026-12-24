@@ -1,12 +1,12 @@
 ---
 lang: ko
 permalink: /ko/recipes/standards/audit-and-localization/
-source_rev: sha256:1d1ed7057d56
+source_rev: sha256:c367663c1a80
 translation_of: true
 nav_order: 80
 title: 감사 리포트와 번역 지연 추적
 description: 결정론적 AEO 감사 리포트 생성, SSRF 방어 기반 선택형 외부 HTTP 링크 검사, BYOK·Sveltia 연계 번역 지연 JSON 출력 방법입니다.
-last_modified_at: 2026-12-24T14:50:18+00:00
+last_modified_at: 2026-12-24T14:52:46+00:00
 ---
 # 감사 리포트와 번역 지연 추적
 
@@ -33,7 +33,7 @@ modootoday-check . _site --links --external
 
 `lib/modootoday/check/report/links.rb`에 내장된 안전 장치:
 
-- 표준 라이브러리 `Net::HTTP`(`HEAD` 요청, `405` 시 제한된 `GET` 폴백), 명시적 연결·읽기 타임아웃, URL 중복 제거, 리다이렉트 최대 홉 수(`3`) 제한.
+- 표준 라이브러리 `Net::HTTP`(`HEAD` 요청, `405`/`501` 시 제한된 `GET` 폴백), `5초` 연결·읽기 타임아웃, URL 중복 제거(최대 `100`개), 리다이렉트 최대 홉 수(`3`) 제한.
 - 모든 초기 요청과 리다이렉트 대상에서 DNS를 해석해 루프백, 링크-로컬, RFC 1918 사설 IPv4, IPv6 루프백·링크-로컬·고유 로컬, 멀티캐스트, 클라우드 메타데이터(`169.254.169.254`) 주소를 차단하는 필수 SSRF 가드.
 - `http://`/`https://` 외 스킴(`file://`, `javascript:`, `data:`), 내장 자격 증명, 제어 문자를 거부합니다.
 

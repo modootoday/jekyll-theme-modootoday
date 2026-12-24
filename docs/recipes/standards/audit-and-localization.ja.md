@@ -1,12 +1,12 @@
 ---
 lang: ja
 permalink: /ja/recipes/standards/audit-and-localization/
-source_rev: sha256:1d1ed7057d56
+source_rev: sha256:c367663c1a80
 translation_of: true
 nav_order: 80
 title: 監査レポートと翻訳ラグ追跡
 description: 決定論的な AEO 監査レポート生成、SSRF 保護付きの任意の外部 HTTP リンク検査、BYOK・Sveltia 連携の翻訳ラグ出力手順です。
-last_modified_at: 2026-12-24T14:50:18+00:00
+last_modified_at: 2026-12-24T14:52:46+00:00
 ---
 # 監査レポートと翻訳ラグ追跡
 
@@ -33,7 +33,7 @@ modootoday-check . _site --links --external
 
 `lib/modootoday/check/report/links.rb` の安全機能:
 
-- 標準ライブラリ `Net::HTTP`（`HEAD` リクエスト、`405` 時は制限付き `GET` フォールバック）、明示的な接続・読み取りタイムアウト、URL 重複排除、リダイレクト最大ホップ数（`3`）制限。
+- 標準ライブラリ `Net::HTTP`（`HEAD` リクエスト、`405`/`501` 時は制限付き `GET` フォールバック）、`5秒` 接続・読み取りタイムアウト、URL 重複排除（上限 `100` 件）、リダイレクト最大ホップ数（`3`）制限。
 - 初回リクエストおよび全リダイレクト先で DNS を解決し、ループバック、リンクローカル、RFC 1918 プライベート IPv4、IPv6 ループバック・リンクローカル・ユニークローカル、マルチキャスト、クラウドメタデータ（`169.254.169.254`）を遮断する必須 SSRF ガード。
 - `http://`/`https://` 以外のスキーム（`file://`、`javascript:`、`data:`）、埋め込み認証情報、制御文字を拒否します。
 
