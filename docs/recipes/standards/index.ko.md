@@ -6,7 +6,7 @@ translation_of: true
 nav_order: 40
 title: 표준과 출처 증명
 description: 정적 GitHub Pages 출력을 확장하는 AIPREF Content-Usage 에지 헤더 레시피와 외부 GitHub Actions 기반 C2PA 콘텐츠 자격 증명 안내입니다.
-last_modified_at: 2026-12-24T14:04:50+00:00
+last_modified_at: 2026-12-24T14:57:29+00:00
 ---
 # 표준과 출처 증명
 
