@@ -53,8 +53,8 @@ module Modootoday
       end
 
       Schema.register(Key.new(name: "css", type: :enum, enum: %w[split bundle], message: "must be split or bundle"))
-      Schema.register(Key.new(name: "asset_version", type: :enum, enum: ["theme", "build", false],
-                              message: "must be theme, build or false (got %{got})"))
+      Schema.register(Key.new(name: "asset_version", type: :enum, enum: ["theme", "build", "hash", false],
+                              message: "must be theme, build, hash or false (got %{got})"))
       Schema.register(Key.new(name: "site_css", type: :list,
                               check: ->(ctx, path, v) { Delivery.site_css_errors(v).each { |e| ctx.errs << "_config.yml: #{path}: #{e}" } }))
       Schema.register(Key.new(name: "preload", type: :list,

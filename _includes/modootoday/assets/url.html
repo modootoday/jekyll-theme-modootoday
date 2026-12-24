@@ -3,7 +3,9 @@
   GitHub Pages ignores it and serves the same file. version=false leaves it off (module imports and their preloads).{%- endcomment -%}
 {%- assign mt_asset_url = include.path | relative_url -%}
 {%- assign _mta_q = mt_asset_v -%}
-{%- if site.modootoday.asset_version == "hash" and site.data.esm_manifest.modules[include.path].hash -%}
-{%- assign _mta_q = site.data.esm_manifest.modules[include.path].hash -%}
+{%- if site.modootoday.asset_version == "hash" -%}
+{%- include modootoday/assets/esm-hashes.html path=include.path -%}
+{%- if mt_esm_hash != "" -%}{%- assign _mta_q = mt_esm_hash -%}
+{%- elsif site.data.esm_manifest.modules[include.path].hash -%}{%- assign _mta_q = site.data.esm_manifest.modules[include.path].hash -%}{%- endif -%}
 {%- endif -%}
 {%- if _mta_q and _mta_q != "" and include.version != false -%}{%- assign mt_asset_url = mt_asset_url | append: "?v=" | append: _mta_q -%}{%- endif -%}

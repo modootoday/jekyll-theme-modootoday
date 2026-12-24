@@ -61,7 +61,7 @@ class CheckSiteConfigTest < CheckerCase
   end
 
   def test_asset_version_validation
-    %w[theme build false].each do |v|
+    %w[theme build hash false].each do |v|
       page "_config.yml", "modootoday:\n  asset_version: #{v}\n"
       o, code = check("--strict")
       assert_equal 0, code, "#{v}: #{o}"
@@ -69,7 +69,7 @@ class CheckSiteConfigTest < CheckerCase
     page "_config.yml", "modootoday:\n  asset_version: true\n"
     o, code = check
     assert_equal 1, code
-    assert_includes o, "asset_version must be theme, build or false (got true)"
+    assert_includes o, "asset_version must be theme, build, hash or false (got true)"
   end
 
   def test_schema_faq_validation

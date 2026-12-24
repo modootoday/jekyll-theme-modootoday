@@ -7,8 +7,8 @@ const path = require("node:path");
 
 const ROOT = path.resolve(__dirname, "../../..");
 
-test("esm-manifest builds cleanly with zero unresolved imports and matches _data/esm_manifest.json", async () => {
-  const { buildManifest, formatManifest } = await import(path.join(ROOT, "script/assets/esm-manifest.mjs"));
+test("esm-manifest builds cleanly with zero unresolved imports and matches _data/esm_manifest.json and esm-hashes.html", async () => {
+  const { buildManifest, formatManifest, formatHashInclude } = await import(path.join(ROOT, "script/assets/esm-manifest.mjs"));
   const { manifest, errors } = buildManifest(ROOT);
   assert.deepStrictEqual(errors, []);
   assert.strictEqual(manifest.schema, 1);
@@ -22,6 +22,8 @@ test("esm-manifest builds cleanly with zero unresolved imports and matches _data
   ]);
   const actual = fs.readFileSync(path.join(ROOT, "_data/esm_manifest.json"), "utf8");
   assert.strictEqual(actual, formatManifest(manifest));
+  const actualInc = fs.readFileSync(path.join(ROOT, "_includes/modootoday/assets/esm-hashes.html"), "utf8");
+  assert.strictEqual(actualInc, formatHashInclude(manifest));
 });
 
 test("esm-manifest catches unresolved import and missing registry reference", async () => {
