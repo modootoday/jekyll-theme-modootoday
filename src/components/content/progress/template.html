@@ -1,0 +1,3 @@
+{%- comment -%}Colocated progress component (src/components/content/progress; adr:modootoday/20261224084504).{%- endcomment -%}
+{%- assign _pval = include.value | default: 0 | plus: 0 -%}
+<span class="mt-progress"><progress max="100" value="{{ _pval }}">{{ _pval }}%</progress><span>{{ _pval }}%</span></span>

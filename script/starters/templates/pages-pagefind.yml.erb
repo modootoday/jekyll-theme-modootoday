@@ -1,0 +1,7 @@
+<% unless pdf_enabled? -%>
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+<% end -%>
+      - name: Build Pagefind search index
+        run: npx -y pagefind@1.3.0 --site _site

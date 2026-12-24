@@ -91,7 +91,7 @@ class StarterWorkflowTest < Minitest::Test
   end
 
   def test_action_versions_match_the_theme_ci
-    starter = uses(%w[pages pages-pdf theme-update].map { |t| File.read(File.join(ROOT, "script/starters/templates/#{t}.yml.erb")) }.join("\n"))
+    starter = uses(%w[pages pages-pdf pages-pagefind theme-update].map { |t| File.read(File.join(ROOT, "script/starters/templates/#{t}.yml.erb")) }.join("\n"))
     theme = uses(Dir[File.join(ROOT, ".github/workflows/*.yml")].map { |f| File.read(f) }.join("\n"))
     shared = starter.keys & theme.keys
     assert_includes shared, "actions/checkout"
@@ -259,6 +259,37 @@ class StarterWorkflowTest < Minitest::Test
         assert_kind_of Hash, YAML.safe_load(ko_wf)
         assert_includes ko_wf, "fonts-noto-cjk", "#{stack}: ko starter installs CJK fonts"
       end
+    end
+  end
+
+  def test_pagefind_workflow_gated_to_track_b_and_2_2_and_above
+    Dir.mktmpdir do |d|
+      src = File.join(d, "pf")
+      FileUtils.cp_r(File.join(ROOT, "test/fixtures/starters/tiny"), src)
+      base_cfg = File.read(File.join(src, "_config.yml"))
+      pf_cfg = "#{base_cfg}modootoday:\n  search:\n    engine: pagefind\n"
+      starter = TINY.fetch("tiny").dup.tap { |s| s.dir = src }
+
+      # Track A (remote_theme) never emits Pagefind step, even at 2.2.0
+      File.write(File.join(src, "_config.yml"), pf_cfg)
+      track_a = File.read(File.join(Starters::Render.new(TINY, THEME.at("2.2.0")).one(starter, "github-pages", "#{d}/a"), ".github/workflows/pages.yml"))
+      refute_includes track_a, "pagefind"
+
+      # Track B pre-2.2.0 never emits Pagefind step
+      pre = File.read(File.join(Starters::Render.new(TINY, THEME.at("2.1.0")).one(starter, "jekyll4", "#{d}/pre"), ".github/workflows/pages.yml"))
+      refute_includes pre, "pagefind"
+
+      # Track B at >= 2.2.0 emits valid Pagefind indexing step
+      track_b = File.read(File.join(Starters::Render.new(TINY, THEME.at("2.2.0")).one(starter, "jekyll4", "#{d}/b"), ".github/workflows/pages.yml"))
+      assert_kind_of Hash, YAML.safe_load(track_b)
+      assert_includes track_b, "Build Pagefind search index"
+      assert_includes track_b, "npx -y pagefind@1.3.0 --site _site"
+      refute_includes track_b, "2.2.0"
+
+      # Default builtin engine omits Pagefind step
+      File.write(File.join(src, "_config.yml"), base_cfg)
+      builtin = File.read(File.join(Starters::Render.new(TINY, THEME.at("2.2.0")).one(starter, "jekyll4", "#{d}/builtin"), ".github/workflows/pages.yml"))
+      refute_includes builtin, "pagefind"
     end
   end
 end

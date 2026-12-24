@@ -1,0 +1,3 @@
+{%- comment -%}Colocated footnotes reference helper (src/components/content/footnotes; adr:modootoday/20261224084504).{%- endcomment -%}
+{%- assign _fid = include.id | default: "1" | escape -%}
+<sup role="doc-noteref"><a href="#fn:{{ _fid }}" id="fnref:{{ _fid }}">{{ _fid }}</a></sup>
