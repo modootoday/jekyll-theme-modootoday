@@ -1,5 +1,7 @@
 // Zero-dep Cloudflare Worker: Streamable HTTP MCP (2025-03-26) + Accept: text/markdown (adr:modootoday/20261224135001).
-const MAX_REQ_BYTES = 16384, MAX_PAGE_BYTES = 65536, MAX_LIMIT = 50;
+const MAX_REQ_BYTES = 16384, MAX_PAGE_BYTES = 65536, MAX_LIMIT = 50, ENC = new TextEncoder();
+const byteLen = (s) => ENC.encode(s).byteLength;
+const safeLink = (s) => encodeURI(s).replace(/[<>;,"]/g, (c) => `%${c.charCodeAt(0).toString(16).toUpperCase()}`);
 const ASSET_EXT = /\.(?:css|m?js|json|xml|svg|png|jpe?g|webp|avif|gif|ico|woff2?|ttf|pdf|zip|txt|webmanifest)$/i;
 const TOOLS = [
   { name: "search_docs", description: "Search built site pages via Search v2 JSON shards.", inputSchema: { type: "object", properties: { query: { type: "string" }, lang: { type: "string" }, limit: { type: "integer", minimum: 1, maximum: MAX_LIMIT } }, required: ["query"] } },
@@ -30,8 +32,8 @@ const originOk = (req, env) => {
   return allow.includes(o);
 };
 const corsHeaders = (req, env) => {
-  const o = req.headers.get("origin"), allow = allowedOrigins(env);
-  if (!o || (allow.length && !allow.includes(o))) { return {}; }
+  const o = req.headers.get("origin");
+  if (!o || !originOk(req, env)) { return {}; }
   return { "access-control-allow-origin": o, vary: "Origin", "access-control-allow-methods": "POST, OPTIONS", "access-control-allow-headers": "Content-Type" };
 };
 const baseOrigin = (req, env) => {
@@ -89,7 +91,7 @@ async function callTool(env, origin, name, args = {}) {
       const r = await fetchSite(env, origin, rel);
       if (r.ok) {
         const txt = await r.text();
-        return textResult(txt.length > MAX_PAGE_BYTES ? `${txt.slice(0, MAX_PAGE_BYTES)}\n\n[truncated at ${MAX_PAGE_BYTES} bytes]` : txt);
+        return textResult(byteLen(txt) > MAX_PAGE_BYTES ? `${txt.slice(0, MAX_PAGE_BYTES)}\n\n[truncated at ${MAX_PAGE_BYTES} bytes]` : txt);
       }
     }
     return textResult(`page not found: ${p}`, true);
@@ -106,7 +108,7 @@ async function handleMcp(req, env) {
   const cl = Number(req.headers.get("content-length") || "0");
   if (Number.isFinite(cl) && cl > MAX_REQ_BYTES) { return jsonResp({ error: "Payload too large" }, 413, ch); }
   const raw = await req.text();
-  if (raw.length > MAX_REQ_BYTES) { return jsonResp({ error: "Payload too large" }, 413, ch); }
+  if (byteLen(raw) > MAX_REQ_BYTES) { return jsonResp({ error: "Payload too large" }, 413, ch); }
   let msg;
   try { msg = JSON.parse(raw); } catch { return jsonResp({ jsonrpc: "2.0", id: null, error: { code: -32700, message: "Parse error" } }, 400, ch); }
   if (!msg || msg.jsonrpc !== "2.0" || typeof msg.method !== "string") { return jsonResp({ jsonrpc: "2.0", id: msg?.id ?? null, error: { code: -32600, message: "Invalid Request" } }, 400, ch); }
@@ -130,7 +132,7 @@ export default {
     if (!origin) { return new Response("Bad Gateway", { status: 502 }); }
     const isAsset = ASSET_EXT.test(p) || p.endsWith(".md");
     const twin = isAsset ? null : `${p.replace(/\/+$/, "")}/index.md`;
-    const link = twin ? `<${twin}>; rel="alternate"; type="text/markdown", </llms.txt>; rel="describedby"; type="text/plain"` : `</llms.txt>; rel="describedby"; type="text/plain"`;
+    const link = twin ? `<${safeLink(twin)}>; rel="alternate"; type="text/markdown", </llms.txt>; rel="describedby"; type="text/plain"` : `</llms.txt>; rel="describedby"; type="text/plain"`;
     const wantsMd = !isAsset && String(req.headers.get("accept") || "").toLowerCase().includes("text/markdown");
     try {
       if (wantsMd && twin) {

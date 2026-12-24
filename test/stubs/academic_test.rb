@@ -19,7 +19,7 @@ class AcademicStubsTest < Minitest::Test
       journal = {Example Journal},
       year = {2024},
       doi = {10.1234/example.42},
-      url = {https://example.org/paper}
+      url = {https://example.org/paper(v2)}
     }
     @inproceedings{doe2025,
       title = "Bad Link Entry",
@@ -55,12 +55,13 @@ class AcademicStubsTest < Minitest::Test
       assert_equal %w[doe2025 smith2024], pubs.map { |p| p["id"] }
       assert_equal "Static Web Publishing", pubs[1]["title"]
       assert_equal "10.1234/example.42", pubs[1]["doi"]
-      assert_equal "https://example.org/paper", pubs[1]["url"]
+      assert_equal "https://example.org/paper(v2)", pubs[1]["url"]
       assert_nil pubs[0]["url"], "javascript: URL must be dropped"
 
       md = File.read(File.join(d, "publications/index.md"))
       assert_includes md, "print: paper"
       assert_includes md, "[DOI](https://doi.org/10.1234/example.42)"
+      assert_includes md, "[URL](https://example.org/paper%28v2%29)"
       refute_includes md, "javascript:"
       refute_match(/<script|<div|<a /i, md)
 
@@ -86,9 +87,9 @@ class AcademicStubsTest < Minitest::Test
     png = Base64.strict_encode64("\x89PNG\r\n\x1a\nFAKEPNG")
     nb = {
       "nbformat" => 4,
-      "metadata" => { "title" => "Analysis", "kernelspec" => { "language" => "python3;rm -rf" } },
+      "metadata" => { "title" => "Part 1: #Intro [v2]", "kernelspec" => { "language" => "python3;rm -rf" } },
       "cells" => [
-        { "cell_type" => "markdown", "source" => ["Intro $$E = mc^2$$\n", "<script>alert(1)</script>\n"] },
+        { "cell_type" => "markdown", "source" => ["Intro $$E = mc^2$$\n", "Inline <script>alert(1)</script> text\n", "```html\n<div>kept</div>\n```\n"] },
         {
           "cell_type" => "code",
           "source" => ["print('hi')\n"],
@@ -106,8 +107,11 @@ class AcademicStubsTest < Minitest::Test
       res = Modootoday::Stubs::Academic::Notebook.run(d, nb_path, out_dir: "notes", write: true)
       assert_equal %w[notes/assets/demo-1.png notes/demo.md], res[:changes].map { |c| c[:path] }
       md = File.read(File.join(d, "notes/demo.md"))
-      assert_includes md, "print: paper"
+      fm = YAML.safe_load(md[/\A---\n(.*?)\n---\n/m, 1])
+      assert_equal "Part 1: #Intro [v2]", fm["title"]
+      assert_equal "paper", fm["print"]
       assert_includes md, "$$E = mc^2$$"
+      assert_includes md, "<div>kept</div>"
       assert_includes md, "```python3rm-rf"
       assert_includes md, "Red "
       refute_includes md, "\e[31m"

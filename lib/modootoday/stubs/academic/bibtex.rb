@@ -118,8 +118,8 @@ module Modootoday
             p << "(#{e['year']})" if e["year"]
             p << "**#{e['title'].gsub(/[<>]/, '')}**" unless e["title"].empty?
             p << "*#{e['venue'].gsub(/[<>]/, '')}*" unless e["venue"].empty?
-            p << "[DOI](https://doi.org/#{e['doi']})" if e["doi"]
-            p << "[URL](#{e['url']})" if e["url"]
+            p << "[DOI](https://doi.org/#{e['doi'].gsub('(', '%28').gsub(')', '%29')})" if e["doi"]
+            p << "[URL](#{e['url'].gsub('(', '%28').gsub(')', '%29')})" if e["url"]
             "- #{p.join(' ')}"
           end
           (["---", "title: Publications", "layout: doc", "print: paper", "---", "", "# Publications", ""] + rows).join("\n") + "\n"

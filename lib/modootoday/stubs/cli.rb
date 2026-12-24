@@ -56,7 +56,7 @@ module Modootoday
         return run_cms(pos.first, cms, out_opt || "admin", opts) if cms
 
         kinds = KINDS.select { |flag, _| opts.include?(flag) }.values
-        return usage("choose what to make: --twins, --aliases, --records, --pwa, --last-modified, --source-revs, --openapi=SPEC, --cms=sveltia or a mix") if kinds.empty?
+        return usage("choose what to make: --twins, --aliases, --records, --pwa, --last-modified, --source-revs, --openapi=SPEC, --spec=KIND:PATH, --academic=KIND:PATH, --cms=sveltia or a mix") if kinds.empty?
         execute(pos.first, kinds, opts, { records: { only: sets } })
       end
 
