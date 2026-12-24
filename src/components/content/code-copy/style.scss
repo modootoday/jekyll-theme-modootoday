@@ -1,0 +1,40 @@
+// Copy button on code blocks (assets/js/modootoday/content/code-copy.js): a 32px icon button at the top end, named by its
+// aria-label. A titled block puts it in the title bar; an untitled one overlays the top-end corner on the code background.
+@include mt-layer(components) {
+  .mt-code { position: relative; }
+  .mt-code-copy { position: absolute; top: .25rem; inset-inline-end: .25rem; display: grid; place-items: center; width: 2rem; height: 2rem; padding: 0;
+    border: 0; border-radius: mt(radius); background: mt(code-background); color: mt(muted-foreground); cursor: pointer; transition: .15s; }
+  .mt-code-copy:hover, .mt-code-copy:focus-visible { color: mt(foreground); background: mt(accent); }
+  .mt-code-title + .mt-code .mt-code-copy { top: -2.25rem; }
+  // Reserved from the first paint while scripting is on, so nothing moves after load: end padding keeps lines clear of
+  // the button once scrolled, and a first line wider than the block minus the button (data-mt-line, 8ch steps from
+  // markdown/code.html) gets a 40px strip above it, so the button never covers code.
+  @media (scripting: enabled) {
+    .mt-main pre { padding-inline-end: 3rem; }
+    .mt-main .mt-code-title + div pre { padding-inline-end: 1rem; }
+    .mt-main :is(div.highlight, div.mt-code-box:has(> pre[data-mt-line])) { container: mt-code / inline-size; font-family: mt(font-mono);
+      font-size: mt-size(sm); }
+    // A container lays out on its own, so the pre's margin would add to the box's instead of collapsing into it.
+    .mt-main div.mt-code-box:has(> pre[data-mt-line]) > pre { margin-block-end: 0; }
+    .mt-main .mt-code-title + div div.highlight { container: none; }
+    // Kept at or under the coarse-pointer rules' specificity, so the 44px button's taller strip wins below.
+    pre[data-mt-line="x"] { padding-top: 2.5rem; }
+    .mt-code-title + div pre[data-mt-line="x"] { padding-top: 1rem; }
+    @for $k from 1 through 16 {
+      // 58px: the 1px border and 1rem padding at the start, the button and its .25rem inset and gap at the end.
+      @container mt-code (max-width: calc(#{$k * 8}ch + 58px)) { [data-mt-line="#{$k}"] { padding-top: 2.5rem; } }
+    }
+  }
+}
+// Touch target and forced colors last, so they win at equal specificity (the shell's part is _access.scss).
+@include mt-layer(components) {
+  @media (pointer: coarse) {
+    .mt-code-copy { min-height: 2.75rem; }
+    .mt-code-copy { width: 2.75rem; height: 2.75rem; }
+    .mt-code pre, pre.mt-code { padding-top: 3.25rem; }
+    .mt-code-title + div pre { padding-top: 1rem; }
+  }
+  @media (forced-colors: active) {
+    .mt-code-copy { border: 1px solid ButtonText; }
+  }
+}

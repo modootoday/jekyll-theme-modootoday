@@ -1,0 +1,2 @@
+{%- comment -%}Colocated details component (src/components/structure/details; adr:modootoday/20261224135005).{%- endcomment -%}
+<details class="mt-details"{% if include.name and include.name != "" %} name="{{ include.name | escape }}"{% endif %}><summary>{{ include.summary | escape }}</summary>{{ include.body }}</details>

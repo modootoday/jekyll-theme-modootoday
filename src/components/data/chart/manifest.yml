@@ -1,0 +1,5 @@
+ns: data
+id: chart
+outputs:
+  sass: _sass/modootoday/components/data/_chart.scss
+  include: _includes/modootoday/components/data/chart.html

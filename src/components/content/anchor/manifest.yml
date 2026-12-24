@@ -1,0 +1,5 @@
+ns: content
+id: anchor
+outputs:
+  sass: _sass/modootoday/components/content/_anchor.scss
+  include: _includes/modootoday/components/content/anchor.html

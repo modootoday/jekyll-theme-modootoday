@@ -1,0 +1,5 @@
+ns: chrome
+id: breadcrumb
+outputs:
+  sass: _sass/modootoday/components/chrome/_breadcrumb.scss
+  include: _includes/modootoday/components/chrome/breadcrumb.html

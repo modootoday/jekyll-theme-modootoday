@@ -1,0 +1,5 @@
+ns: structure
+id: timeline
+outputs:
+  sass: _sass/modootoday/components/structure/_timeline.scss
+  include: _includes/modootoday/components/structure/timeline.html

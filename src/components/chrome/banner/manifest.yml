@@ -1,0 +1,5 @@
+ns: chrome
+id: banner
+outputs:
+  sass: _sass/modootoday/components/chrome/_banner.scss
+  include: _includes/modootoday/components/chrome/banner.html

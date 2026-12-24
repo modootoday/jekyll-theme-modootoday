@@ -1,0 +1,5 @@
+ns: structure
+id: split
+outputs:
+  sass: _sass/modootoday/components/structure/_split.scss
+  include: _includes/modootoday/components/structure/split.html
