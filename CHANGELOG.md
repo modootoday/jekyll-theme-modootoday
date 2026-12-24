@@ -11,10 +11,19 @@ The content rules have their own version header (`md-components v1`) in [RULES.m
 - Add Sveltia CMS generator and OpenAPI samples/try-it contract
 - Add static strict-CSP theme customizer tool
 - Wire page.openapi_try include and promote v2.1.0 ADRs (adr:modootoday/20261224084501, adr:modootoday/20261224084502, adr:modootoday/20261224084503)
+- Add Track B Pagefind config/workflow and Wave 2 component colocation
+- Add cookieless analytics and HTTPS form endpoint validation
+- Wire pagefind data-engine hook and promote v2.2.0 specs (adr:modootoday/20261224084504, adr:modootoday/20261224084505, plan:modootoday/20261224084500)
 
 ### Changed
 
 - Stage v2.1.0 recipes, mcp standard, and docs updates (adr:modootoday/20261224084501, adr:modootoday/20261224084502, adr:modootoday/20261224084503)
+- Stage v2.2.0 recipes and upgrade, api, roadmap updates (adr:modootoday/20261224084504, adr:modootoday/20261224084505)
+- Document modootoday.analytics and CSS asset hashing (adr:modootoday/20261224084504, adr:modootoday/20261224084505)
+
+### Security
+
+- Resolve Stage 2 verifier P2 hardening notes
 
 ## [2.0.0] - 2026-12-24
 
