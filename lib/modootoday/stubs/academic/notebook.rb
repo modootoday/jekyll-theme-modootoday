@@ -1,6 +1,5 @@
 # frozen_string_literal: true
 
-require "base64"
 require "fileutils"
 require "json"
 require "yaml"
@@ -15,8 +14,6 @@ module Modootoday
         MAX_INPUT_BYTES = 10 * 1024 * 1024
         MAX_OUTPUT_BYTES = 4096
         MAX_IMAGE_BYTES = 512 * 1024
-        ANSI_CSI = /\e\[[0-9;?]*[ -\/]*[@-~]/
-        ANSI_OSC = /\e\][^\a\e]*(?:\a|\e\\)/
         RAW_HTML_LINE = /\A\s*<\/?[a-zA-Z!][^\n]*>\s*\z/
         RAW_HTML_INLINE = /<\/?(?:script|iframe|style|object|embed|svg|div|span|a|img|form|input|button|link|meta|base|audio|video)\b|<!--/i
         IMAGE_TYPES = { "image/png" => "png", "image/jpeg" => "jpg" }.freeze
@@ -24,7 +21,16 @@ module Modootoday
         module_function
 
         def join_src(val) = val.is_a?(Array) ? val.join : val.to_s
-        def strip_ansi(text) = text.to_s.gsub(ANSI_OSC, "").gsub(ANSI_CSI, "")
+        def strip_ansi(text)
+          s, out, i = text.to_s, +"", 0
+          while (esc = s.index("\e", i))
+            out << s[i...esc]; nxt = s[esc + 1]
+            if nxt == "[" then j = esc + 2; j += 1 while j < s.length && !("@".."~").cover?(s[j]); i = j < s.length ? j + 1 : s.length
+            elsif nxt == "]" then bel, st = s.index("\a", esc + 2), s.index("\e\\", esc + 2); i = bel && (!st || bel < st) ? bel + 1 : (st ? st + 2 : s.length)
+            else out << "\e"; i = esc + 1 end
+          end
+          out << s[i..]
+        end
         def fence_for(text) = "`" * [3, (text.scan(/`+/).map(&:length).max || 0) + 1].max
 
         def cap_output(text)
@@ -60,7 +66,9 @@ module Modootoday
         end
 
         def decode_image(b64_raw)
-          data = Base64.strict_decode64(b64_raw.to_s.gsub(/\s+/, ""))
+          clean = b64_raw.to_s.gsub(/\s+/, "")
+          return nil unless clean.match?(/\A[A-Za-z0-9+\/]*={0,2}\z/) && (clean.bytesize % 4).zero?
+          data = clean.unpack1("m0")
           data.bytesize <= MAX_IMAGE_BYTES ? data : nil
         rescue ArgumentError
           nil

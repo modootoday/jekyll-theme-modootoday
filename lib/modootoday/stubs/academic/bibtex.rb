@@ -85,10 +85,13 @@ module Modootoday
             next unless (tm = text.match(/\G([A-Za-z]+)\s*([{(])/, i))
             type, close_ch = tm[1].downcase, tm[2] == "{" ? "}" : ")"
             body, i = read_balanced(text, i + tm[0].length, tm[2], close_ch)
-            next unless TYPES.include?(type) && (km = body.match(/\A\s*([^,\s]+)\s*,/))
-            f = parse_fields(body[km.end(0)..].to_s)
-            entries << { "id" => km[1].strip, "type" => type, "title" => f["title"].to_s,
-                         "authors" => f["author"].to_s.split(/\s+and\s+/i).map(&:strip).reject(&:empty?),
+            comma = body.index(",")
+            next unless TYPES.include?(type) && comma
+            cite_id = body[0...comma].strip
+            next if cite_id.empty? || cite_id.match?(/\s/)
+            f = parse_fields(body[(comma + 1)..].to_s)
+            entries << { "id" => cite_id, "type" => type, "title" => f["title"].to_s,
+                         "authors" => f["author"].to_s.strip.gsub(/[ \t\r\n]+/, " ").split(/ and /i).map(&:strip).reject(&:empty?),
                          "year" => f["year"].to_s[/\d{4}/]&.to_i,
                          "venue" => (f["journal"] || f["booktitle"] || f["institution"] || f["school"] || f["publisher"]).to_s,
                          "doi" => clean_doi(f["doi"]), "url" => safe_url(f["url"]) }
