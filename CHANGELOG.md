@@ -6,18 +6,36 @@ The content rules have their own version header (`md-components v1`) in [RULES.m
 
 ## [Unreleased]
 
+## [2.4.0] - 2026-12-24
+
+Visual: install pins update to `2.4.0` across docs home and install guides; docs `reference/changelog` gains the 2.3.0 and 2.4.0 entries; no unintended visual changes to starter demos.
+
+2.4.0 colocates 20 more components across `content`, `chrome`, `structure`, and `data` into `src/components/<ns>/<id>/` (26/56 total, byte-identical projection with `components-build --check`), adds a lightweight strict-CSP `commandfor` invoker fallback (`assets/js/modootoday/chrome/invoker.js`), and adds progressive CSS `::scroll-marker` support for `.mt-carousel` with `mt-focus-ring` styling and reduced-motion support. It introduces deterministic JSON/Markdown audit reporting (`modootoday-check --report=json|md`) and opt-in SSRF-safe external link checking (`--links --external`, DNS-pinned with IPv4/IPv6 private and special-prefix blocking). It also adds a translation-lag report (`modootoday-stubs --translation-lag [--json]`) reusing `PageLang` and `SourceRev`.
+
 ### Added
 
-- Add OpenAPI 3.1 webhooks and GraphQL/AsyncAPI generators
-- Add stdlib BibTeX/CSL-JSON and Jupyter notebook converters
-- Wire --academic CLI, refresh README tables, promote v2.3.0 ADRs (adr:modootoday/20261224135001, adr:modootoday/20261224135002, adr:modootoday/20261224135003, adr:modootoday/20261224135004)
 - Colocate Waves 3-4 components to reach 26/56
 - Add AEO audit report, SSRF-safe external link check, and translation lag CLI
 
 ### Changed
 
-- Stage v2.3.0 recipes and upgrade, api, roadmap updates (adr:modootoday/20261224135001, adr:modootoday/20261224135002, adr:modootoday/20261224135003, adr:modootoday/20261224135004)
 - Stage v2.4.0 audit-and-localization recipe and upgrade, api, roadmap updates (adr:modootoday/20261224135005, adr:modootoday/20261224135006)
+
+## [2.3.0] - 2026-12-24
+
+Visual: install pins update to `2.3.0` across docs home and install guides; docs `reference/changelog` gains the 2.3.0 entry; no unintended visual changes to starter demos.
+
+2.3.0 adds a zero-dependency Cloudflare Worker Streamable HTTP MCP template (`script/mcp/worker-mcp.mjs`, protocol version `2025-03-26`) with `Accept: text/markdown` negotiation and strict origin allowlisting, plus a loopback-only local dev server (`script/dev/serve.rb`) with live reload and optional background checks. It extends `modootoday-stubs` with OpenAPI 3.1 webhooks, bounded local `$ref` resolution, response examples, and stdlib GraphQL and AsyncAPI generators (`--spec=graphql:PATH|asyncapi:PATH`). It also adds stdlib BibTeX/CSL-JSON and Jupyter `.ipynb` Markdown converters (`--academic=bib:FILE|ipynb:PATH`) alongside EN/KO/JA Sveltia local backend and edge MCP recipes.
+
+### Added
+
+- Add OpenAPI 3.1 webhooks and GraphQL/AsyncAPI generators
+- Add stdlib BibTeX/CSL-JSON and Jupyter notebook converters
+- Wire --academic CLI, refresh README tables, promote v2.3.0 ADRs (adr:modootoday/20261224135001, adr:modootoday/20261224135002, adr:modootoday/20261224135003, adr:modootoday/20261224135004)
+
+### Changed
+
+- Stage v2.3.0 recipes and upgrade, api, roadmap updates (adr:modootoday/20261224135001, adr:modootoday/20261224135002, adr:modootoday/20261224135003, adr:modootoday/20261224135004)
 
 ### Fixed
 
@@ -1016,7 +1034,9 @@ Internal development milestones, never released. They are all part of 1.0.0.
 - Example: `sass.silence_deprecations: [import]` for Dart Sass; `llms.txt` per language generated instead of hand-written.
 - Raw `<name>.md` copies in `_site` on GitHub Pages: caused by content files without front matter (rendered by `jekyll-optional-front-matter` and also copied). Front matter is now required and checked.
 
-[Unreleased]: https://github.com/modootoday/jekyll-theme-modootoday/compare/v2.2.0...HEAD
+[Unreleased]: https://github.com/modootoday/jekyll-theme-modootoday/compare/v2.4.0...HEAD
+[2.4.0]: https://github.com/modootoday/jekyll-theme-modootoday/releases/tag/v2.4.0
+[2.3.0]: https://github.com/modootoday/jekyll-theme-modootoday/releases/tag/v2.3.0
 [2.2.0]: https://github.com/modootoday/jekyll-theme-modootoday/releases/tag/v2.2.0
 [2.1.0]: https://github.com/modootoday/jekyll-theme-modootoday/releases/tag/v2.1.0
 [2.0.0]: https://github.com/modootoday/jekyll-theme-modootoday/releases/tag/v2.0.0
