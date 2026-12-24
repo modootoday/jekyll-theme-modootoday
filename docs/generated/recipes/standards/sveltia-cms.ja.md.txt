@@ -1,0 +1,7 @@
+---
+layout: twin
+twin_of: sveltia-cms.ja.md
+lang: ja
+path: recipes/standards/sveltia-cms.ja.md.txt
+permalink: /ja/recipes/standards/sveltia-cms/index.md
+---

@@ -11,4 +11,6 @@ These recipes pair static GitHub Pages output with optional reverse-proxy header
 <!-- spec:docs-index:begin -->
 - [Edge headers and AIPREF](edge-headers.md) — Configure HTTP Content-Usage headers at your CDN or reverse proxy to mirror layout robots AIPREF preferences on static GitHub Pages sites.
 - [C2PA Content Credentials](c2pa.md) — External GitHub Actions guidance for signing and verifying C2PA Content Credentials manifests on static media without adding Ruby dependencies.
+- [Docs MCP bridge](mcp-bridge.md) — Serve theme documentation to coding agents over local stdio JSON-RPC or a stateless Cloudflare Worker MCP endpoint using static llms.txt and search shards.
+- [Sveltia CMS setup](sveltia-cms.md) — Generate a deterministic Sveltia CMS static admin config and HTML entry page directly from Jekyll collections, languages, and front matter contracts.
 <!-- spec:docs-index:end -->

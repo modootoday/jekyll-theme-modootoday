@@ -99,6 +99,8 @@
       items:
         - {title: Edge headers and AIPREF, url: /recipes/standards/edge-headers/}
         - {title: C2PA Content Credentials, url: /recipes/standards/c2pa/}
+        - {title: Docs MCP bridge, url: /recipes/standards/mcp-bridge/}
+        - {title: Sveltia CMS setup, url: /recipes/standards/sveltia-cms/}
     - title: Media and OpenAPI workflows
       url: /recipes/media/
       items:

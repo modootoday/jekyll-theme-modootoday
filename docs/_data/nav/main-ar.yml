@@ -13,6 +13,10 @@
     - {title: Structured data, url: /guides/structured-data/}
     - {title: Translate your site, url: /guides/translate-site/}
     - {title: Translation rules, url: /guides/translation/}
+    - title: Tools
+      url: /guides/tools/
+      items:
+        - {title: Theme customizer, url: /guides/tools/theme-customizer/}
 - title: المكوّنات
   url: /components/
   items:
@@ -95,6 +99,8 @@
       items:
         - {title: Edge headers and AIPREF, url: /recipes/standards/edge-headers/}
         - {title: C2PA Content Credentials, url: /recipes/standards/c2pa/}
+        - {title: Docs MCP bridge, url: /recipes/standards/mcp-bridge/}
+        - {title: Sveltia CMS setup, url: /recipes/standards/sveltia-cms/}
     - title: Media and OpenAPI workflows
       url: /recipes/media/
       items:

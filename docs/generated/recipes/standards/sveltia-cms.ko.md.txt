@@ -1,0 +1,7 @@
+---
+layout: twin
+twin_of: sveltia-cms.ko.md
+lang: ko
+path: recipes/standards/sveltia-cms.ko.md.txt
+permalink: /ko/recipes/standards/sveltia-cms/index.md
+---

@@ -1,0 +1,7 @@
+---
+layout: twin
+twin_of: theme-customizer.ko.md
+lang: ko
+path: guides/tools/theme-customizer.ko.md.txt
+permalink: /ko/guides/tools/theme-customizer/index.md
+---
