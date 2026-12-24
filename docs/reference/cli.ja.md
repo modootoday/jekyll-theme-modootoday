@@ -6,7 +6,7 @@ source_rev: sha256:d0b5b61e5436
 nav_order: 20
 title: コマンドライン
 description: modootoday-check、modootoday-stubs、modootoday-marketplace のすべてのオプションと各終了コードの意味をまとめます。
-last_modified_at: 2026-12-23T22:29:11+00:00
+last_modified_at: 2026-12-24T00:24:13+00:00
 ---
 # コマンドライン
 

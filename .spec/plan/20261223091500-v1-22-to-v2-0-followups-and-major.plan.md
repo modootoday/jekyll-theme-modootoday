@@ -1,7 +1,7 @@
 ---
 id: plan:modootoday/20261223091500
 title: Full roadmap from v1.22.0 follow-ups through v2.0.0 major
-status: draft
+status: archived
 created: 2026-12-23T09:15:00Z
 updated: 2026-12-23T09:15:00Z
 rel:

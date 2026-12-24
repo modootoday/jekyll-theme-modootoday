@@ -2,11 +2,11 @@
 lang: ko
 permalink: /ko/reference/roadmap/
 translation_of: true
-source_rev: sha256:9617015b4dd1
+source_rev: sha256:29b58fe4fcb4
 nav_order: 50
 title: 로드맵
 description: 테마가 지금 지원하는 것, 동작하는 환경과 버전, 다음에 계획한 작업의 주제를 정리합니다. 작업 진행은 저장소의 이슈에서 따라갈 수 있습니다.
-last_modified_at: 2026-12-23T22:27:27+00:00
+last_modified_at: 2026-12-24T00:26:57+00:00
 ---
 # 로드맵
 
@@ -42,6 +42,7 @@ last_modified_at: 2026-12-23T22:27:27+00:00
 - `modootoday.print` 활성 시 페이지 도구 메뉴의 "인쇄 / PDF로 저장" 버튼(`print.js`, `data-mt-print-act`, `page_actions.print`, Markdown 버전이 없어도 동작, 엄격한 CSP 준수, 표시 메뉴 버튼의 키보드 탐색), 스타터 발행 시 마켓플레이스 `generator.version` 자동 동기화(`>= 1.22.0`), 병렬 CI 및 Lighthouse 예산 샤딩, 문서 사이트의 `search.palette`·`schema.strict`·`speculation-rules` 실제 적용.
 - 선택형 2패스 헤드리스 Chromium PDF 빌드(`script/pdf/build-pdf.mjs`, 북마크 불일치 검사 및 `textContent` 전용 `[data-mt-pdf-toc]` 목차 채우기), 조건부 스타터 워크플로 PDF 단계(`>= 1.23.0`, `modootoday.print.pdf: true`, 조건부 `fonts-noto-cjk`), front matter 표 캡션(`tables:`, `mt-t` 카운터, `print.table`), 머리글(`modootoday.print.header`), 교재 표지 메타데이터(`edition`, `date`, `author`/`authors`), 자체 완결형 [인쇄 및 PDF 마이그레이션](../recipes/print-migration.ko.md) 체크리스트와 픽스처.
 - 선택형 Search v2(`fuzzy`, `synonyms`, 가중 랭킹, `facets`), 표준 라이브러리 전용 OpenAPI 3.x 생성기(`modootoday-stubs --openapi`), 선택형 `script/media/{images,og-cards}.mjs`, 빌드 시점 `modootoday.backlinks`, 얇은 `layout: changelog-feed`, 선택형 SAM `0.2.0-draft` / Agent Skills Discovery `0.2.0` 도우미, `aipref` / `c2pa` 사이드카 검증, `QA_TT=1` Trusted Types 강제 감사, `docs/recipes/standards/`·`docs/recipes/media/` 레시피.
+- `2.0.0` 정리: 구 Sass 파셜 경로 37개 제거(`modootoday-check` 오류), `strict-schema` 기본 `true`, DTCG `2025.10` 기본, `search.js` 모듈 분리(`loader`/`query`/`fuzzy`/`rank`/`facets`), 선택형 해시 기반 ESM 매니페스트(`asset_version: hash`), 콜로케이션 컴포넌트 투영 시범(`src/components/content/callout/`), 점진적 CSS Anchor Positioning.
 
 ## 호환성
 
@@ -52,4 +53,4 @@ last_modified_at: 2026-12-23T22:27:27+00:00
 
 다음에 계획한 작업이며 순서는 약속하지 않습니다. 새 컴포넌트와 옵션은 기존 사이트를 깨뜨리지 않고 추가됩니다.
 
-마크업 약속을 바꿀 수 있는 다음 메이저 버전까지 미루는 것: 코드 줄 표시와 스크립트 없는 탭 전환([결정 기록](https://github.com/modootoday/jekyll-theme-modootoday/blob/main/.spec/adr/20261216141824-code-line-marks-and-script-free-tabs-stay-out-of-1-x.adr.md)), 그리고 중첩된 구조화 데이터 문제를 경고 대신 오류로 알리는 것.
+`2.0.0` 재검토 결과([결정 기록](https://github.com/modootoday/jekyll-theme-modootoday/blob/main/.spec/adr/20261216141824-code-line-marks-and-script-free-tabs-stay-out-of-1-x.adr.md)): 기본 GitHub Pages가 코드 줄 표시 속성을 지원하고 스크립트 없는 탭이 WAI-ARIA 키보드 동작을 만족하기 전까지 ```` ```diff ```` 블록과 점진적 `tabs.js`를 유지합니다.

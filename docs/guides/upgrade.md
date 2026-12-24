@@ -2,7 +2,7 @@
 nav_order: 30
 title: Migrate and upgrade
 description: Move a site from another Jekyll theme, adopt the theme in an existing project, and upgrade between versions.
-last_modified_at: 2026-12-23T22:27:27+00:00
+last_modified_at: 2026-12-24T00:26:57+00:00
 ---
 # Migrate and upgrade
 
@@ -72,6 +72,7 @@ Read `CHANGELOG.md` for every version you skip. The [Public API](../reference/ap
 | 1.21 | 1.22 | Pin `~> 1.22` (with `remote_theme`, `@v1.22.0`). No page edits required. |
 | 1.22 | 1.23 | Pin `~> 1.23` (with `remote_theme`, `@v1.23.0`). No page edits required. |
 | 1.23 | 1.24 | Pin `~> 1.24` (with `remote_theme`, `@v1.24.0`). No page edits required. |
+| 1.24 | 2.0 | Pin `~> 2.0` (with `remote_theme`, `@v2.0.0`). Review the breaking changes checklist below. |
 
 None of these upgrades needs page edits. What each one adds:
 
@@ -102,10 +103,23 @@ None of these upgrades needs page edits. What each one adds:
 - 1.22: an opt-in "Print / Save as PDF" button inside the `page-actions` menu when `modootoday.print` is enabled (`print.js`, `data-mt-print-act`, `page_actions.print`, works with or without a Markdown twin, strict CSP clean, keyboard arrow/Home/End support for visible buttons in `menu.js`), automatic `modootoday-marketplace --write` sync in starter publishing for theme versions `>= 1.22.0`, sharded CI (`github-pages`, `jekyll39`) and Lighthouse budget workflows preserving aggregate check names, and `docs/` adoption of `modootoday.search.palette: true`, `modootoday.schema.strict: true`, and `docs/speculation-rules.json`. Existing sites without `modootoday.print` emit unchanged markup.
 - 1.23: opt-in two-pass headless Chromium PDF build (`script/pdf/build-pdf.mjs`, `script/pdf/outline.mjs`) with bookmark mismatch failure guard and `textContent`-only TOC injection (`[data-mt-pdf-toc]`), gated starter workflow PDF step (`>= 1.23.0` and `modootoday.print.pdf: true`, conditional `fonts-noto-cjk`), non-breaking front matter table captions (`tables: [{index, caption}]`, `mt-t` counter, 23-lang `print.table`), running headers (`modootoday.print.header`), workbook cover metadata (`edition`, `date`, `author`/`authors`), break/outline polish, and the self-contained [Print and PDF migration](../recipes/print-migration.md) checklist and `test/fixtures/sites/print-guide/` fixture. Existing `print: true` output and `md-components v1` stay unchanged.
 - 1.24: opt-in Search v2 enhancements (`fuzzy`, `synonyms`, weighted ranking, `facets`, lazy-loaded under `assets/js/modootoday/chrome/search/`), stdlib-only OpenAPI 3.x static generator (`modootoday-stubs --openapi=SPEC`), optional `script/media/{images,og-cards}.mjs`, opt-in build-time `modootoday.backlinks: true`, thin `layout: changelog-feed` wrapping `layout: feed`, opt-in SAM `0.2.0-draft` / Agent Skills Discovery `0.2.0` (`lib/modootoday/marketplace/v02/`), `aipref` / `c2pa` sidecar validation in `modootoday.marketplace`, `QA_TT=1` enforcing Trusted Types Playwright audit, `webmcp.js` `AbortSignal` check, and recipes under `docs/recipes/standards/` and `docs/recipes/media/`. Existing defaults (`0.1.0-draft`, `search.js` v1 behavior, `backlinks: false`) stay unchanged.
+- 2.0 (**breaking**): removes all 37 legacy Sass partial paths (`core/chrome/`, `core/inline/`, `section/showcase/`, `section/structure/`; shadowing them is now a checker error — see [Legacy Sass partial paths](customize.md#legacy-sass-partial-paths-next-major-migration-map)), flips `modootoday-check` nested JSON-LD `strict-schema` default to `true` (`--no-strict-schema` / `modootoday.schema.strict: false` opts out), flips `script/tokens-json` default format to DTCG `2025.10` with `$schema` (`--format=legacy` opts out), splits `search.js` into `chrome/search/{loader,query,fuzzy,rank,facets}.js`, adds opt-in content-hashed ESM lookup (`modootoday.asset_version: hash` with `_data/esm_manifest.json`), introduces the colocated component projection pilot (`src/components/content/callout/`, `script/components-build --check`), adds progressive CSS Anchor Positioning (`@supports (position-anchor: --mt-zoom)`), and retains ```` ```diff ```` blocks and progressive `tabs.js` (`adr:modootoday/20261216141824`). Zero residual `md-*` / `--md-*` CSS aliases remain.
 
 If your pages come from a pre-1.0 draft that allowed fewer `sections:` items than `##` headings, add a plain name (such as `notes`) for each remaining heading: the count must now match, and `modootoday-check` reports the page and both numbers.
 
 A `resume` or `links` page that sets `name:` showed its file name (`resume.md`) as the person's name, because Jekyll replaces `name:` on a page with the file name. Rename the key to `display_name:`; until you do, the title is shown and `modootoday-check` warns.
+
+### Migrating from 1.x to 2.0
+
+Plain Markdown bodies (`md-components v1` in `RULES.md`) stay unchanged. Review these breaking and default changes when moving from `1.24` to `2.0`:
+
+1. **Legacy Sass partial shadows removed**: move any shadowed file from `core/chrome/`, `core/inline/`, `section/showcase/`, or `section/structure/` to its target under `components/<ns>/_<id>.scss` using the full 37-partial table in [Customize](customize.md#legacy-sass-partial-paths-next-major-migration-map). `modootoday-check` now reports legacy shadows as errors.
+2. **Nested JSON-LD `strict-schema` defaults to `true`**: fix reported nested object errors, or pass `--no-strict-schema` (or set `modootoday.schema.strict: false`) temporarily while migrating.
+3. **DTCG `script/tokens-json` defaults to `2025.10`**: consumers expecting the prior shape should pass `--format=legacy`.
+4. **Search modules and hashed ESM manifest**: `search.js` now loads `chrome/search/{loader,query,fuzzy,rank,facets}.js` via `registry.html` `deps`. Opt into per-module content hashes with `modootoday.asset_version: hash` (`_data/esm_manifest.json`, zero inline `importmap`).
+5. **Colocated component authoring pilot**: `src/components/content/callout/` projects deterministically via `script/components-build --write` / `--check` (`rakelib/fix.rake`, CI).
+6. **Code line marks and script-free tabs**: re-evaluated in `adr:modootoday/20261216141824`; ```` ```diff ```` blocks and progressive `tabs.js` remain the supported contracts on classic GitHub Pages.
+7. **`md-*` CSS aliases**: zero residual `md-*` / `--md-*` CSS aliases exist (`adr:modootoday/20261029224200`).
 
 ### The 1.5 look
 

@@ -2,11 +2,11 @@
 lang: ja
 permalink: /ja/reference/roadmap/
 translation_of: true
-source_rev: sha256:9617015b4dd1
+source_rev: sha256:29b58fe4fcb4
 nav_order: 50
 title: ロードマップ
 description: テーマがいまサポートしている機能、動作する環境とバージョン、次に計画している作業のテーマをまとめます。進み具合はリポジトリの Issue で追えます。
-last_modified_at: 2026-12-23T22:27:27+00:00
+last_modified_at: 2026-12-24T00:26:57+00:00
 ---
 # ロードマップ
 
@@ -42,6 +42,7 @@ last_modified_at: 2026-12-23T22:27:27+00:00
 - `modootoday.print` 有効時のページ操作メニュー「印刷 / PDF で保存」ボタン（`print.js`、`data-mt-print-act`、`page_actions.print`、Markdown 版がなくても動作、厳格な CSP 準拠、表示メニューボタンのキーボード移動）、スターター公開時のマーケットプレイス `generator.version` 自動同期（`>= 1.22.0`）、並列 CI・Lighthouse バジェットのシャーディング、ドキュメントサイトでの `search.palette`・`schema.strict`・`speculation-rules` 実運用。
 - 任意の 2パス・ヘッドレス Chromium PDF ビルド（`script/pdf/build-pdf.mjs`、しおり不一致チェックと `textContent` のみの `[data-mt-pdf-toc]` 目次差し込み）、条件付きスターターワークフロー PDF ステップ（`>= 1.23.0`、`modootoday.print.pdf: true`、条件付き `fonts-noto-cjk`）、front matter 表キャプション（`tables:`、`mt-t` カウンター、`print.table`）、ヘッダー（`modootoday.print.header`）、ワークブック表紙メタデータ（`edition`、`date`、`author`/`authors`）、自己完結型の[印刷と PDF の移行](../recipes/print-migration.ja.md)チェックリストとフィクスチャ。
 - 任意の Search v2（`fuzzy`、`synonyms`、重み付きランキング、`facets`）、標準ライブラリ専用 OpenAPI 3.x ジェネレーター（`modootoday-stubs --openapi`）、任意の `script/media/{images,og-cards}.mjs`、ビルド時 `modootoday.backlinks`、薄い `layout: changelog-feed`、任意の SAM `0.2.0-draft` / Agent Skills Discovery `0.2.0` ヘルパー、`aipref` / `c2pa` サイドカー検証、`QA_TT=1` Trusted Types 強制監査、`docs/recipes/standards/`・`docs/recipes/media/` レシピ。
+- `2.0.0` の整理: 旧 Sass パーシャルパス 37 件を削除（`modootoday-check` エラー）、`strict-schema` 既定 `true`、DTCG `2025.10` 既定、`search.js` 分割（`loader`/`query`/`fuzzy`/`rank`/`facets`）、任意のハッシュ付き ESM マニフェスト（`asset_version: hash`）、コロケーション配置の試験投影（`src/components/content/callout/`）、段階的な CSS Anchor Positioning。
 
 ## 互換性
 
@@ -52,4 +53,4 @@ last_modified_at: 2026-12-23T22:27:27+00:00
 
 次に予定している作業で、順序は約束しません。新しいコンポーネントとオプションは、既存のサイトを壊さずに追加します。
 
-マークアップの約束を変えられる次のメジャーバージョンまで見送るもの: コードの行の印とスクリプトなしのタブ切り替え（[決定の記録](https://github.com/modootoday/jekyll-theme-modootoday/blob/main/.spec/adr/20261216141824-code-line-marks-and-script-free-tabs-stay-out-of-1-x.adr.md)）、そして入れ子の構造化データの問題を警告ではなくエラーとして報告すること。
+`2.0.0` で再評価済み（[決定の記録](https://github.com/modootoday/jekyll-theme-modootoday/blob/main/.spec/adr/20261216141824-code-line-marks-and-script-free-tabs-stay-out-of-1-x.adr.md)）: クラシックな GitHub Pages が行マーク属性に対応し、スクリプトなしのタブが WAI-ARIA キーボード操作を満たすまで、```` ```diff ```` ブロックと段階的な `tabs.js` を維持します。

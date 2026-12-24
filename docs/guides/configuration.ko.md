@@ -2,7 +2,7 @@
 lang: ko
 permalink: /ko/guides/configuration/
 translation_of: true
-source_rev: sha256:5479f5b253c2
+source_rev: sha256:ca6038c148a7
 nav_order: 20
 title: 설정
 description: _config.yml의 modootoday 키 아래에 두는 사이트 전체 설정을 모두 정리하고, 각 설정의 기본값, 바뀌는 점, 자세히 설명하는 페이지를 알려 줍니다.
@@ -12,7 +12,7 @@ sections:
   - head
   - i18n
   - registry
-last_modified_at: 2026-12-23T22:27:27+00:00
+last_modified_at: 2026-12-24T00:26:57+00:00
 ---
 # 설정
 
@@ -60,7 +60,7 @@ modootoday:
 | `seo` | `true` | `false`면 내장 canonical, `hreflang`, Open Graph 태그를 뺍니다. |
 | `robots` | 없음 | **1.14** `{image_preview: large}` 같은 사이트 전체 스니펫 기본값입니다. 페이지의 front matter `robots:`가 우선합니다. [스니펫 제어](#스니펫-제어) 참고. |
 | `hreflang` | `seo`를 따름 | `true`면 `seo: false`여도 `hreflang` 링크를 남깁니다. `jekyll-seo-tag`를 쓰는 사이트용입니다. |
-| `schema` | `url`이 있으면 켜짐 | schema.org 구조화 데이터를 넣습니다. `false`면 끄고, `strict: true`(**1.17**)는 중첩 객체 경고(예: `price`/`priceCurrency`가 없는 `Offer`)를 오류로 승격합니다(`modootoday-check --strict-schema`와 동일). [구조화 데이터](structured-data.ko.md) 참고. |
+| `schema` | `url`이 있으면 켜짐 | schema.org 구조화 데이터를 넣습니다. `false`면 끄고, **2.0**부터 `strict` 기본값이 `true`입니다(중첩 객체 문제가 오류이며, 마이그레이션 중 `--no-strict-schema`나 `strict: false`로 해제 가능). [구조화 데이터](structured-data.ko.md) 참고. |
 | `languages` | 없음 | `[en, ko]` 같은 사이트 언어 코드입니다. `hreflang`과 언어 메뉴에 쓰입니다. `hreflang` 링크에는 `url:`도 필요합니다. |
 | `full_languages` | 없음 | 모든 페이지를 번역하는 언어입니다(예: `[ko, ja]`). `modootoday-check --i18n-pages`가 빠진 번역을 알려 줍니다. |
 | `lists` | 없음 | `{link_chips: true, titled_items: true}`면 링크만 있는 목록은 칩으로, `**제목**:` 항목은 제목 있는 항목으로 바뀝니다. |
@@ -76,7 +76,7 @@ modootoday:
 | `pwa` | 끔 | **1.7** `enabled: true`면 사이트 제목, `theme_color`, 브랜드 마크로 만든 웹 앱 매니페스트를 연결해 브라우저가 사이트를 설치할 수 있고, 오프라인에서 읽을 수 있도록 서비스 워커를 등록합니다. `precache:`에는 더 보관할 사이트 경로를 적습니다(페이지는 front matter `pwa: precache`로 스스로 더할 수 있습니다). `shortcuts:`와 `screenshots:`는 앱 아이콘 메뉴와 설치 대화상자의 그림을 더합니다. `push:`(**1.20**)는 `c: push`와 함께 쓰는 선택형 BYO 웹 푸시(`vapid_public_key`, `subscribe_url`, 선택형 `unsubscribe_url`)를 더합니다. `enabled: kill`은 스스로를 제거하는 워커를 내보냅니다. [설치할 수 있는 사이트](../recipes/pwa.ko.md)를 보세요. |
 | `header` | `{compact_title: true}` | `compact_title: false`면 휴대폰에서도 로고 옆에 사이트 이름을 보여 줍니다. |
 | `csp` | 없음 | `strict`면 처음 그리기 전에 도는 테마 스크립트를 인라인 대신 파일로 불러옵니다. |
-| `asset_version` | `theme` | 테마 파일 URL의 `?v=`에 붙일 값입니다. `theme`은 버전, `build`는 커밋까지, `false`는 붙이지 않습니다. [성능](performance.ko.md#버전-붙은-자산-url) 참고. |
+| `asset_version` | `theme` | 테마 파일 URL의 `?v=`에 붙일 값입니다. `theme`은 버전, `build`는 커밋까지, `hash`(**2.0**)는 `_data/esm_manifest.json`의 모듈별 콘텐츠 해시(`theme` 폴백), `false`는 붙이지 않습니다. [성능](performance.ko.md#버전-붙은-자산-url) 참고. |
 | `viewport_fit` | `cover` | `auto`면 휴대폰 노치를 피해 페이지를 그립니다. [접근성](accessibility.ko.md#설정) 참고. |
 | `theme_color` | 페이지 배경 | 브라우저 막대 색입니다. `"#hex"` 하나, `{light: "#hex", dark: "#hex"}`, 또는 없애려면 `false`. |
 | `edit_url` | 없음 | **1.7** "이 페이지 편집" 링크 URL의 앞부분입니다. `/`로 끝납니다. `auto`이면 GitHub Pages가 빌드하는 저장소, 브랜치, 폴더로 만듭니다(아래 참고). |

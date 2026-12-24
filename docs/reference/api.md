@@ -2,7 +2,7 @@
 nav_order: 10
 title: Public API
 description: The names, classes, includes and files this theme documents for your site, which stay stable within a major version, and how they may change.
-last_modified_at: 2026-12-23T22:29:51+00:00
+last_modified_at: 2026-12-24T00:26:57+00:00
 ---
 # Public API
 
@@ -84,7 +84,7 @@ This is the markup you can target from your own CSS today. Classes and attribute
 | Doc sidebar | `aside.mt-doc-nav` > `nav.mt-sidebar`; `details.mt-sidebar-mobile` | `.mt-sidebar-group`, `.mt-sidebar-title`, the `ul` of links | `.mt-doc-layout.mt-has-sidebar`; `[open]` on the mobile menu |
 | Page actions | `details.mt-menu.mt-page-actions` | `summary`, `button[data-mt-act=copy\|ai]`, `button[data-mt-print-act]` (`page_actions.print`, when `modootoday.print` is enabled), `a[type="text/markdown"]` | `[open]` |
 | Print extensions | `caption[data-table-label]`, `[data-mt-pdf-toc]` | `[data-mt-toc-target="<id>"] .mt-toc-page`, `.mt-workbook-meta` (`print: workbook`) | `tables:` (`print.table`), `edition:`, `modootoday.print.{header,pdf}` |
-| Search v2 & backlinks | `search.mt-search`, `.mt-backlinks` | `assets/js/modootoday/chrome/search/{fuzzy,rank,facets}.js` | `[data-fuzzy]`, `[data-synonyms]`, `[data-facets]`, `modootoday.backlinks`, `layout: changelog-feed` |
+| Search v2 & backlinks | `search.mt-search`, `.mt-backlinks` | `assets/js/modootoday/chrome/search/{loader,query,fuzzy,rank,facets}.js` | `[data-fuzzy]`, `[data-synonyms]`, `[data-facets]`, `modootoday.backlinks`, `layout: changelog-feed`, `asset_version: hash` |
 | Hero | `section.mt-hero` | the `h1`, `p.mt-hero-lead`, the link-only `p` (buttons) | `.mt-hero-checks`, `.mt-hero-plain` (no lead, buttons or `hero:`: the page `h1` size) |
 | Section | `section.mt-section` | the `h2` and its content | `[data-section]`, `[data-c]`, `.mt-c-<c>`, `.mt-cols-<n>`, `.mt-cta`, `[data-nosnippet]` |
 | Section decor | `.mt-has-decor` on `section.mt-hero` or `section.mt-section` | `.mt-section-decor[aria-hidden=true]` | — |

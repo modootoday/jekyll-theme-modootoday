@@ -1,7 +1,7 @@
 ---
 id: adr:modootoday/20261223091506
 title: v2.0.0 breaking cleanup and progressive markup modernization
-status: draft
+status: active
 created: 2026-12-23T09:15:06Z
 updated: 2026-12-23T09:15:06Z
 rel:

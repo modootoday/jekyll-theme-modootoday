@@ -2,11 +2,11 @@
 lang: ja
 permalink: /ja/reference/api/
 translation_of: true
-source_rev: sha256:0932e3ae30ab
+source_rev: sha256:245f26432a77
 nav_order: 10
 title: 公開 API
 description: このテーマがサイト向けに文書化している名前、クラス、include、ファイルをまとめます。メジャーバージョンの中では変わらず、変わるときの決まりも説明します。
-last_modified_at: 2026-12-23T22:29:51+00:00
+last_modified_at: 2026-12-24T00:26:57+00:00
 ---
 # 公開 API
 
@@ -88,7 +88,7 @@ last_modified_at: 2026-12-23T22:29:51+00:00
 | ドキュメントのサイドバー | `aside.mt-doc-nav` > `nav.mt-sidebar`、`details.mt-sidebar-mobile` | `.mt-sidebar-group`、`.mt-sidebar-title`、リンクの `ul` | `.mt-doc-layout.mt-has-sidebar`、モバイルメニューの `[open]` |
 | ページの操作 | `details.mt-menu.mt-page-actions` | `summary`、`button[data-mt-act=copy\|ai]`、`button[data-mt-print-act]`（`page_actions.print`、`modootoday.print` 有効時）、`a[type="text/markdown"]` | `[open]` |
 | 印刷拡張 | `caption[data-table-label]`、`[data-mt-pdf-toc]` | `[data-mt-toc-target="<id>"] .mt-toc-page`、`.mt-workbook-meta`（`print: workbook`） | `tables:`（`print.table`）、`edition:`、`modootoday.print.{header,pdf}` |
-| Search v2 とバックリンク | `search.mt-search`、`.mt-backlinks` | `assets/js/modootoday/chrome/search/{fuzzy,rank,facets}.js` | `[data-fuzzy]`、`[data-synonyms]`、`[data-facets]`、`modootoday.backlinks`、`layout: changelog-feed` |
+| Search v2 とバックリンク | `search.mt-search`、`.mt-backlinks` | `assets/js/modootoday/chrome/search/{loader,query,fuzzy,rank,facets}.js` | `[data-fuzzy]`、`[data-synonyms]`、`[data-facets]`、`modootoday.backlinks`、`layout: changelog-feed`、`asset_version: hash` |
 | ヒーロー | `section.mt-hero` | `h1`、`p.mt-hero-lead`、リンクだけの `p`(ボタン) | `.mt-hero-checks`、`.mt-hero-plain`(リード・ボタン・`hero:` がないとき: ページの `h1` の大きさ) |
 | セクション | `section.mt-section` | `h2` とその内容 | `[data-section]`、`[data-c]`、`.mt-c-<c>`、`.mt-cols-<n>`、`.mt-cta`、`[data-nosnippet]` |
 | セクションの装飾 | `section.mt-hero` または `section.mt-section` の `.mt-has-decor` | `.mt-section-decor[aria-hidden=true]` | — |

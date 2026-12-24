@@ -13,7 +13,7 @@ sections:
   - visuals
   - sass
   - shadow
-last_modified_at: 2026-12-22T23:34:15+00:00
+last_modified_at: 2026-12-24T00:26:57+00:00
 ---
 # Customize
 
@@ -203,7 +203,7 @@ Add tags to the page head with `_includes/head-custom.html`:
 
 ### Legacy Sass partial paths (next-major migration map)
 
-Existing `1.x` partial paths under `_sass/modootoday/components/` stay intact for backwards compatibility. Starting in `1.17`, `modootoday-check` warns when a site's `_sass/` shadows a legacy path and prints its target namespace path for the next major version. New partials already live directly under `components/<ns>/_<id>.scss`.
+Existing `1.x` partial paths under `_sass/modootoday/components/` were removed in `2.0`. `modootoday-check` reports an error when a site's `_sass/` shadows a removed path and prints its target namespace path below. All component partials now live directly under `components/<ns>/_<id>.scss`. Theme contributors can also author colocated components under `src/components/<ns>/<id>/` (starting with `src/components/content/callout/`) and project them with `script/components-build --write` / `--check`.
 
 | Legacy path (`_sass/modootoday/components/...`) | Target path (`_sass/modootoday/components/...`) |
 | --- | --- |
