@@ -2,11 +2,11 @@
 lang: ja
 permalink: /ja/guides/upgrade/
 translation_of: true
-source_rev: sha256:035e14a120cf
+source_rev: sha256:16122a4aedc1
 nav_order: 30
 title: 移行とアップグレード
 description: 別の Jekyll テーマからサイトを移す方法、既存のプロジェクトにテーマを導入する方法、バージョン間でアップグレードするときに変える点を順に説明します。
-last_modified_at: 2026-12-24T00:29:19+00:00
+last_modified_at: 2026-12-24T08:51:46+00:00
 ---
 # 移行とアップグレード
 
@@ -77,6 +77,7 @@ Markdown 版はスタブファイル、プラグイン、ソースモードの�
 | 1.22 | 1.23 | `~> 1.23` に固定する（`remote_theme` では `@v1.23.0`）。ページの修正は不要です。 |
 | 1.23 | 1.24 | `~> 1.24` に固定する（`remote_theme` では `@v1.24.0`）。ページの修正は不要です。 |
 | 1.24 | 2.0 | `~> 2.0` に固定する（`remote_theme` では `@v2.0.0`）。下の破壊的変更チェックリストを確認してください。 |
+| 2.0 | 2.1 | `~> 2.1` に固定する（`remote_theme` では `@v2.1.0`）。ページの修正は不要です。 |
 
 どのアップグレードでもページの修正は不要です。各バージョンで加わったもの:
 
@@ -108,6 +109,7 @@ Markdown 版はスタブファイル、プラグイン、ソースモードの�
 - 1.23: 任意の 2パス・ヘッドレス Chromium PDF ビルド（`script/pdf/build-pdf.mjs`、`script/pdf/outline.mjs`、しおり不一致ガードと `textContent` のみの `[data-mt-pdf-toc]` 目次差し込み）、条件付きスターターワークフロー PDF ステップ（`>= 1.23.0` かつ `modootoday.print.pdf: true`、条件付き `fonts-noto-cjk`）、非破壊の front matter 表キャプション（`tables: [{index, caption}]`、`mt-t` カウンター、23言語 `print.table`）、ヘッダー（`modootoday.print.header`）、ワークブック表紙メタデータ（`edition`、`date`、`author`/`authors`）、改ページ・しおりの調整、自己完結型の[印刷と PDF の移行](../recipes/print-migration.ja.md)チェックリストと `test/fixtures/sites/print-guide/` フィクスチャが加わります。既存の `print: true` の出力と `md-components v1` は変わりません。
 - 1.24: 任意の Search v2 拡張（`fuzzy`、`synonyms`、重み付きランキング、`facets`、`assets/js/modootoday/chrome/search/` で遅延読み込み）、標準ライブラリ専用の OpenAPI 3.x 静的ジェネレーター（`modootoday-stubs --openapi=SPEC`）、任意の `script/media/{images,og-cards}.mjs`、ビルド時 `modootoday.backlinks: true`、`layout: feed` を包む薄い `layout: changelog-feed`、任意の SAM `0.2.0-draft` / Agent Skills Discovery `0.2.0`（`lib/modootoday/marketplace/v02/`）、`modootoday.marketplace` の `aipref` / `c2pa` サイドカー検証、`QA_TT=1` Trusted Types 強制監査、`webmcp.js` の `AbortSignal` 対応、`docs/recipes/standards/`・`docs/recipes/media/` レシピが加わります。既存の既定値（`0.1.0-draft`、`backlinks: false`）は変わりません。
 - 2.0（**破壊的変更**）: 旧 Sass パーシャルパス 37 件（`core/chrome/`、`core/inline/`、`section/showcase/`、`section/structure/`）を削除し、上書き時はエラーになります（[旧 Sass パーシャルのパス](customize.ja.md#旧-sass-パーシャルのパス次のメジャー向け移行対応表)を参照）。`modootoday-check` の入れ子 JSON-LD `strict-schema` の既定を `true`（`--no-strict-schema` / `modootoday.schema.strict: false` で無効化可）、`script/tokens-json` の既定形式を `$schema` 付き DTCG `2025.10`（`--format=legacy` を維持）へ切り替えます。`search.js` を `chrome/search/{loader,query,fuzzy,rank,facets}.js` に分割し、任意のハッシュ付き ESM マニフェスト（`modootoday.asset_version: hash`、`_data/esm_manifest.json`）、コロケーション配置の試験投影（`src/components/content/callout/`、`script/components/components-build --check`）、段階的な CSS Anchor Positioning（`@supports (position-anchor: --mt-zoom)`）を導入し、```` ```diff ```` ブロックと段階的な `tabs.js` を維持します（`adr:modootoday/20261216141824`）。残存する `md-*` / `--md-*` CSS エイリアスはありません。
+- 2.1: 決定論的な Sveltia CMS スキーマ生成（`modootoday-stubs --cms=sveltia [--out=admin]`、[Sveltia CMS セットアップ](../recipes/standards/sveltia-cms.ja.md)）、多言語 OpenAPI `c: tabs` サンプル（`cURL`/`JavaScript`/`Python`）と任意のクリック実行 `openapi-try.js` ファサード（厳格 CSP・HTTPS 専用・初期通信ゼロ）、依存ゼロの stdio Docs MCP サーバー（`script/mcp/docs-mcp.mjs`）と Cloudflare Worker `/mcp` レシピ（[Docs MCP ブリッジ](../recipes/standards/mcp-bridge.ja.md)）、`docs/guides/tools/` の純粋静的・厳格 CSP テーマカスタマイザーを追加します。既存の `2.0` 既定値は変わりません。
 
 `##` 見出しより少ない `sections:` 項目を許していた 1.0 以前の草案を使っていたなら、残りの見出しごとに `notes` のような名前だけを足してください。今は数が一致する必要があり、`modootoday-check` がページと両方の数を報告します。
 
