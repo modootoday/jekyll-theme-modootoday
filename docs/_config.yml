@@ -66,6 +66,7 @@ modootoday:
   scripts:
     orbit: {src: /assets/js/hero/orbit.js, css: /assets/css/orbit.css}
     counter: {src: /assets/js/widgets/x-counter.js, css: /assets/css/widgets/x-counter.css, element: x-counter}
+    customizer: {src: /assets/js/tools/theme-customizer.js, css: /assets/css/tools/theme-customizer.css, element: theme-customizer}
 defaults:
   - {scope: {path: ""}, values: {layout: doc}}
   - {scope: {type: posts}, values: {layout: post}}
