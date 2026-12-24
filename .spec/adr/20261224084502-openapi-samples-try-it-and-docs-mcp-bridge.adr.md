@@ -1,7 +1,7 @@
 ---
 id: adr:modootoday/20261224084502
 title: OpenAPI multi-language samples, opt-in try-it facade, and Docs MCP bridge
-status: draft
+status: active
 created: 2026-12-24T08:45:02Z
 updated: 2026-12-24T08:45:02Z
 rel:

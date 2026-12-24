@@ -2,6 +2,7 @@
 nav_order: 120
 title: Tools
 description: Browser-based static tools that work under a strict Content Security Policy with zero server or build step.
+last_modified_at: 2026-12-24T08:52:34+00:00
 ---
 # Tools
 

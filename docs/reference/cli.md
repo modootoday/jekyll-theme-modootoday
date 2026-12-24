@@ -2,7 +2,7 @@
 nav_order: 20
 title: Command line
 description: Every option of modootoday-check, modootoday-stubs and modootoday-marketplace, and what each exit code means.
-last_modified_at: 2026-12-24T00:24:13+00:00
+last_modified_at: 2026-12-24T08:55:07+00:00
 ---
 # Command line
 
@@ -54,7 +54,10 @@ The tables come from each command's `--help=markdown`.
 | `--last-modified` | set `last_modified_at:` in the front matter of every page, post and document of a collection with `output: true` to the author date of the newest commit that changed the file other than in that line (so committing the stamp does not move it); files git does not track, record pages, `layout: redirect` pages, PWA stubs and `last_modified_at: false` are left alone. Needs the full git history |
 | `--source-revs` | write `_data/source_revs.yml` mapping each translated default-language page URL to its current `source_rev` hash for opt-in `modootoday.translation_lag: true` notices |
 | `--openapi=SPEC` | generate deterministic `md-components v1` API reference pages from an OpenAPI 3.x JSON or YAML spec (default output: `SRC/api-reference`) |
-| `--out=DIR` | output directory relative to `SRC` for `--openapi=SPEC` (default: `api-reference`) |
+| `--samples` | with `--openapi=SPEC`, emit multi-language `c: tabs` request samples (`cURL`, `JavaScript`, `Python`) |
+| `--try-it` | with `--openapi=SPEC`, emit `openapi_try:` front matter payloads for the opt-in `openapi-try` click-to-run facade |
+| `--cms=sveltia` | generate deterministic Sveltia CMS `config.yml` and `index.html` from site contracts (default output: `SRC/admin`) |
+| `--out=DIR` | output directory relative to `SRC` for `--openapi=SPEC` (`api-reference`) or `--cms=sveltia` (`admin`) |
 | `--write` | write the planned stubs; files whose content is already right are not touched |
 | `--check` | write nothing; exit 1 when a stub is missing, out of date or orphaned |
 | `--no-prune` | keep orphan stubs (by default a twin stub whose page is gone, an alias stub no page wants, or a record page whose record is gone, is deleted) |

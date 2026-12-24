@@ -5,6 +5,7 @@ source_rev: sha256:9a236ac0e750
 nav_order: 120
 title: 도구
 description: 서버나 빌드 단계 없이 엄격한 콘텐츠 보안 정책 아래에서 동작하는 정적 브라우저 도구입니다.
+last_modified_at: 2026-12-24T08:52:34+00:00
 ---
 # 도구
 

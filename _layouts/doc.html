@@ -35,6 +35,7 @@ layout: default
 {% include modootoday/markdown/sections.html content=html sections=page.sections hero=page.hero lang=page.lang filter=page.filter %}
 {%- unless html contains mt_mark_sources or html contains mt_mark_news_sources %}{% include modootoday/doc/sources.html %}{% endunless %}
 {%- if site.modootoday.backlinks == true %}{% include modootoday/doc/backlinks.html %}{% endif %}
+{%- if page.openapi_try %}{% include modootoday/doc/openapi-try.html %}{% endif %}
 </article>
 {%- comment -%}Meta and pager close the text column, so a short page never waits for the sidebar's height (default.html skips them).{%- endcomment -%}
 {%- unless layout.mt_chrome == false or page.chrome == false %}
