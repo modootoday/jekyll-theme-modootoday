@@ -1,0 +1,26 @@
+{%- comment -%}Opt-in click-to-run OpenAPI facade hooks from page.openapi_try (adr:modootoday/20261224084502).
+  Strict CSP: zero inline scripts/styles/handlers; all attribute values escaped; zero network until user click.{%- endcomment -%}
+{%- if page.openapi_try and page.openapi_try.size > 0 -%}
+{%- for _ot in page.openapi_try -%}
+{%- assign _ot_m = _ot.method | default: "GET" | append: "" | strip | upcase -%}
+{%- assign _ot_u = _ot.url | default: "" | append: "" | strip -%}
+{%- if _ot_u != "" -%}
+{%- assign _ot_hdr = "" -%}
+{%- if _ot.headers -%}
+{%- assign _ot_hdr = _ot.headers | jsonify -%}
+{%- elsif _ot.content_type -%}
+{%- assign _ot_ct = _ot.content_type | append: "" | strip -%}
+{%- if _ot_ct != "" -%}{%- capture _ot_hdr -%}{"Content-Type":{{ _ot_ct | jsonify }}}{%- endcapture -%}{%- endif -%}
+{%- endif -%}
+{%- assign _ot_body = "" -%}
+{%- if _ot.body -%}
+{%- if _ot.body.first -%}
+{%- assign _ot_body = _ot.body | jsonify -%}
+{%- else -%}
+{%- assign _ot_body = _ot.body | append: "" -%}
+{%- endif -%}
+{%- endif -%}
+<div class="mt-openapi-try" data-openapi-try data-method="{{ _ot_m | escape }}" data-url="{{ _ot_u | escape }}"{% if _ot_hdr != "" %} data-headers="{{ _ot_hdr | escape }}"{% endif %}{% if _ot_body != "" %} data-body="{{ _ot_body | escape }}"{% endif %}{% if _ot.same_origin == true %} data-same-origin{% endif %}></div>
+{%- endif -%}
+{%- endfor -%}
+{%- endif -%}

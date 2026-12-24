@@ -1,7 +1,7 @@
 ---
 id: adr:modootoday/20261224084503
 title: Pure static strict-CSP Theme Customizer under docs/guides/tools
-status: draft
+status: active
 created: 2026-12-24T08:45:03Z
 updated: 2026-12-24T08:45:03Z
 rel:

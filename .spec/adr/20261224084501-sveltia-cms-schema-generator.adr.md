@@ -1,7 +1,7 @@
 ---
 id: adr:modootoday/20261224084501
 title: Deterministic Sveltia CMS schema generator in modootoday-stubs
-status: draft
+status: active
 created: 2026-12-24T08:45:01Z
 updated: 2026-12-24T08:45:01Z
 rel:

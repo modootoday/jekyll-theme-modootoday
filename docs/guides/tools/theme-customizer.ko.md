@@ -11,6 +11,7 @@ sections:
     widget: theme-customizer
     props: {lang: ko}
   - how
+last_modified_at: 2026-12-24T08:52:34+00:00
 ---
 # 테마 사용자 지정기
 

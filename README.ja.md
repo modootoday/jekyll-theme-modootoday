@@ -106,7 +106,10 @@ bundle exec modootoday-check . _site
 | `--last-modified` | set `last_modified_at:` in the front matter of every page, post and document of a collection with `output: true` to the author date of the newest commit that changed the file other than in that line (so committing the stamp does not move it); files git does not track, record pages, `layout: redirect` pages, PWA stubs and `last_modified_at: false` are left alone. Needs the full git history |
 | `--source-revs` | write `_data/source_revs.yml` mapping each translated default-language page URL to its current `source_rev` hash for opt-in `modootoday.translation_lag: true` notices |
 | `--openapi=SPEC` | generate deterministic `md-components v1` API reference pages from an OpenAPI 3.x JSON or YAML spec (default output: `SRC/api-reference`) |
-| `--out=DIR` | output directory relative to `SRC` for `--openapi=SPEC` (default: `api-reference`) |
+| `--samples` | with `--openapi=SPEC`, emit multi-language `c: tabs` request samples (`cURL`, `JavaScript`, `Python`) |
+| `--try-it` | with `--openapi=SPEC`, emit `openapi_try:` front matter payloads for the opt-in `openapi-try` click-to-run facade |
+| `--cms=sveltia` | generate deterministic Sveltia CMS `config.yml` and `index.html` from site contracts (default output: `SRC/admin`) |
+| `--out=DIR` | output directory relative to `SRC` for `--openapi=SPEC` (`api-reference`) or `--cms=sveltia` (`admin`) |
 | `--write` | write the planned stubs; files whose content is already right are not touched |
 | `--check` | write nothing; exit 1 when a stub is missing, out of date or orphaned |
 | `--no-prune` | keep orphan stubs (by default a twin stub whose page is gone, an alias stub no page wants, or a record page whose record is gone, is deleted) |
@@ -132,17 +135,13 @@ bundle exec modootoday-check . _site
 - **リファレンスとポリシー:** [公開 API](https://modootoday.github.io/jekyll-theme-modootoday/ja/reference/api/) · [コマンドライン](https://modootoday.github.io/jekyll-theme-modootoday/ja/reference/cli/) · [ロードマップ](https://modootoday.github.io/jekyll-theme-modootoday/ja/reference/roadmap/) · [変更履歴](https://modootoday.github.io/jekyll-theme-modootoday/ja/reference/changelog/)（[CHANGELOG.md](CHANGELOG.md)） · [セキュリティ](SECURITY.md) · [行動規範](CODE_OF_CONDUCT.md) · [要件](https://modootoday.github.io/jekyll-theme-modootoday/ja/guides/install/#動作要件)
 
 ## 終了コード
-
 | コード | 意味 |
 |---|---|
 | 0 | 問題なし（`modootoday-stubs`: することなし、プレビューまたは書き込み完了） |
 | 1 | 問題あり（stderr に出力）または使い方の誤り（`modootoday-stubs`: `--check` が差分を検出） |
 | 2 | `modootoday-stubs`: 使い方の誤りまたは `_config.yml` のエラー |
 | 3 | `modootoday-stubs`: データのエラー（front matter、安全でない permalink、エイリアスの衝突、キーがないか重複するレコード） |
-
 ## コントリビュート
 Issue とプルリクエストを歓迎します。[CONTRIBUTING.md](CONTRIBUTING.md) をご覧ください。14 のスターターサイト（`docs`、`blog`、`landing`、`saas`、`help-center`、`portfolio`、`company`、`oss`、`course`、`newsroom`、`conference`、`podcast`、`marketplace`、`print`）はライブデモ付きのテンプレートリポジトリで、一覧は `example/starters.yml` に、リポジトリは [`example/`](example/) に git サブモジュールとしてあります（`--recurse-submodules` でクローンします）。`bundle exec rake starters:render` は各サイトを GitHub Pages（`remote_theme`）用と Jekyll 4 用に書き出し、`Gemfile`、`README.md`、`modootoday-check` を実行する Pages のワークフロー、スタブも一緒に書きます。
-
 ## ライセンス
-
 [MIT](LICENSE) © modootoday (모두의오늘)
