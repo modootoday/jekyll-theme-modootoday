@@ -13,7 +13,7 @@ const SHARED = {
   "data/chart-table.js": ["tableData"],
   "pwa/update-toast.js": ["close", "offline", "show", "update"],
 };
-const FEATURES = ["chrome/menu.js", "chrome/theme-toggle.js", "chrome/search-keys.js", "chrome/search.js", "content/code-copy.js", "content/scroll-region.js", "content/embed.js", "content/openapi-try.js", "content/code-preview.js",
+const FEATURES = ["chrome/menu.js", "chrome/theme-toggle.js", "chrome/search-keys.js", "chrome/search.js", "chrome/invoker.js", "content/code-copy.js", "content/scroll-region.js", "content/embed.js", "content/openapi-try.js", "content/code-preview.js",
   "structure/tabs.js", "structure/accordion.js", "structure/toc-spy.js", "data/table-stack.js", "data/filter.js", "data/chart.js", "blog/share.js",
   "pwa/register.js", "pwa/offline.js", "pwa/install.js", "print/print.js"];
 
