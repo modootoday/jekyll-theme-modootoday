@@ -1,0 +1,14 @@
+# Example Cloudflare Worker config for script/mcp/worker-mcp.mjs (adr:modootoday/20261224135001).
+# Copy to wrangler.toml, set SITE_ORIGIN to your published site origin, and deploy with: npx wrangler deploy
+name = "modootoday-docs-mcp"
+main = "worker-mcp.mjs"
+compatibility_date = "2026-01-01"
+
+[vars]
+SITE_ORIGIN = "https://example.com"
+ALLOWED_ORIGINS = "https://example.com"
+
+# Optional: uncomment to serve a built _site folder directly via Workers Static Assets (env.ASSETS).
+# [assets]
+# directory = "./_site"
+# binding = "ASSETS"
