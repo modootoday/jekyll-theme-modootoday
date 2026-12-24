@@ -1,11 +1,12 @@
 ---
 lang: ko
 permalink: /ko/guides/tools/
+translation_of: true
 source_rev: sha256:9a236ac0e750
 nav_order: 120
 title: 도구
-description: 서버나 빌드 단계 없이 엄격한 콘텐츠 보안 정책 아래에서 동작하는 정적 브라우저 도구입니다.
-last_modified_at: 2026-12-24T08:52:34+00:00
+description: 서버나 별도의 빌드 단계 없이 엄격한 콘텐츠 보안 정책 아래에서 안전하게 동작하며 브라우저에서 바로 쓰는 정적 도우미 도구 모음입니다.
+last_modified_at: 2026-12-24T08:56:40+00:00
 ---
 # 도구
 

@@ -1,17 +1,18 @@
 ---
 lang: ko
 permalink: /ko/guides/tools/theme-customizer/
+translation_of: true
 source_rev: sha256:f747622182f0
 nav_order: 10
 title: 테마 사용자 지정기
-description: CSSOM으로 프리셋, 강조 색, 중립 톤, 대비, 모서리 반경, 글꼴을 미리 보고 검증된 설정 조각을 복사합니다.
+description: CSSOM으로 프리셋, 강조 색, 중립 톤, 대비, 모서리 반경, 글꼴을 실시간 미리 보고 검증된 _config.yml 및 Sass 토큰 설정 조각을 복사합니다.
 sections:
   - c: widget
     name: customizer
     widget: theme-customizer
     props: {lang: ko}
   - how
-last_modified_at: 2026-12-24T08:52:34+00:00
+last_modified_at: 2026-12-24T08:56:40+00:00
 ---
 # 테마 사용자 지정기
 
