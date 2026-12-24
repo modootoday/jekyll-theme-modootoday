@@ -2,11 +2,11 @@
 lang: ja
 permalink: /ja/reference/api/
 translation_of: true
-source_rev: sha256:50b771f5f28f
+source_rev: sha256:edbc7653b02b
 nav_order: 10
 title: 公開 API
 description: このテーマがサイト向けに文書化している名前、クラス、include、ファイルをまとめます。メジャーバージョンの中では変わらず、変わるときの決まりも説明します。
-last_modified_at: 2026-12-24T13:55:26+00:00
+last_modified_at: 2026-12-24T14:50:18+00:00
 ---
 # 公開 API
 
@@ -92,6 +92,7 @@ last_modified_at: 2026-12-24T13:55:26+00:00
 | OpenAPI と MCP | `c: tabs`（OpenAPI サンプル）、`script/mcp/docs-mcp.mjs` | `assets/js/modootoday/content/openapi-try.js` | `modootoday-stubs --cms=sveltia`、`search_docs`、`list_pages`、`get_page` |
 | Pagefind・解析・プレビュー | `modootoday.analytics`、`code-preview` | `assets/js/modootoday/content/code-preview.js` | `modootoday.search.engine`、`script/assets/css-manifest.mjs`、`css-hashes.html` |
 | エッジ MCP・仕様・学術出版 | `script/mcp/worker-mcp.mjs`、`script/dev/serve.rb` | `wrangler.toml.example`、`_data/publications.yml` | `--spec=graphql\|asyncapi`、`--academic=bib\|ipynb`、`Accept: text/markdown` |
+| 監査・翻訳・ネイティブ UI | `assets/js/modootoday/chrome/invoker.js`、`src/components/` | `lib/modootoday/check/report/`、`lib/modootoday/stubs/i18n/lag.rb` | `--report=json\|md`、`--links --external`、`--translation-lag`、`commandfor` |
 | ヒーロー | `section.mt-hero` | `h1`、`p.mt-hero-lead`、リンクだけの `p`(ボタン) | `.mt-hero-checks`、`.mt-hero-plain`(リード・ボタン・`hero:` がないとき: ページの `h1` の大きさ) |
 | セクション | `section.mt-section` | `h2` とその内容 | `[data-section]`、`[data-c]`、`.mt-c-<c>`、`.mt-cols-<n>`、`.mt-cta`、`[data-nosnippet]` |
 | セクションの装飾 | `section.mt-hero` または `section.mt-section` の `.mt-has-decor` | `.mt-section-decor[aria-hidden=true]` | — |

@@ -2,7 +2,7 @@
 nav_order: 30
 title: Migrate and upgrade
 description: Move a site from another Jekyll theme, adopt the theme in an existing project, and upgrade between versions.
-last_modified_at: 2026-12-24T13:55:26+00:00
+last_modified_at: 2026-12-24T14:50:18+00:00
 ---
 # Migrate and upgrade
 
@@ -76,6 +76,7 @@ Read `CHANGELOG.md` for every version you skip. The [Public API](../reference/ap
 | 2.0 | 2.1 | Pin `~> 2.1` (with `remote_theme`, `@v2.1.0`). No page edits required. |
 | 2.1 | 2.2 | Pin `~> 2.2` (with `remote_theme`, `@v2.2.0`). No page edits required. |
 | 2.2 | 2.3 | Pin `~> 2.3` (with `remote_theme`, `@v2.3.0`). No page edits required. |
+| 2.3 | 2.4 | Pin `~> 2.4` (with `remote_theme`, `@v2.4.0`). No page edits required. |
 
 None of these upgrades needs page edits. What each one adds:
 
@@ -110,6 +111,7 @@ None of these upgrades needs page edits. What each one adds:
 - 2.1: adds deterministic Sveltia CMS schema generation (`modootoday-stubs --cms=sveltia [--out=admin]`, [Sveltia CMS setup](../recipes/standards/sveltia-cms.md)), multi-language OpenAPI `c: tabs` samples (`cURL`/`JavaScript`/`Python`) with opt-in click-to-run `openapi-try.js` facade (strict CSP, HTTPS-only, zero initial network), zero-dependency stdio Docs MCP server (`script/mcp/docs-mcp.mjs`) plus Cloudflare Worker `/mcp` recipe ([Docs MCP bridge](../recipes/standards/mcp-bridge.md)), and the pure static strict-CSP Theme Customizer under `docs/guides/tools/`. Existing `2.0` defaults stay unchanged.
 - 2.2: adds opt-in Track B Pagefind indexing (`modootoday.search.engine: pagefind`, starter workflow gated `>= 2.2.0` on `!remote?`, lazy strict-CSP client adapter keeping Search v2 default on Track A), Wave 2 `src/components/content/` colocation expansion, CSS asset hashing (`script/assets/css-manifest.mjs`, `_data/css_manifest.json`, `_includes/modootoday/assets/css-hashes.html`, [Pagefind and asset hashing](../recipes/standards/pagefind-and-hashing.md)), opt-in cookieless analytics (`modootoday.analytics`: `plausible` | `umami` | `cloudflare`), HTTPS form endpoint validation (`c: subscribe` / `contact`), and sandboxed click-to-load `code-preview.js` ([Analytics, forms, and previews](../recipes/standards/analytics-forms-preview.md)). Existing defaults stay unchanged.
 - 2.3: adds deployable zero-dependency Cloudflare Worker `/mcp` template (`script/mcp/worker-mcp.mjs`, `wrangler.toml.example`, Streamable HTTP MCP `2025-03-26`, `Accept: text/markdown` negotiation, RFC 8288 `Link` headers, [Docs MCP bridge](../recipes/standards/mcp-bridge.md)), OpenAPI 3.1 `webhooks`/bounded `$ref`/response examples plus GraphQL SDL and AsyncAPI generators (`modootoday-stubs --spec=graphql:PATH|asyncapi:PATH`, [Multi-protocol API specs](../recipes/standards/api-specs.md)), stdlib BibTeX/CSL-JSON and `.ipynb` converters (`modootoday-stubs --academic=bib:FILE|ipynb:PATH`, [Academic publishing](../recipes/media/academic-publishing.md)), and stdlib local authoring wrapper (`script/dev/serve.rb`, [Sveltia CMS setup](../recipes/standards/sveltia-cms.md)). Existing defaults stay unchanged.
+- 2.4: completes colocation Waves 3–4 (`26/56` components under `src/components/` projected by `components-build`), adds progressive `commandfor` invoker fallback (`assets/js/modootoday/chrome/invoker.js`) and CSS `::scroll-marker` markers (no `@supports selector(...)`, Ruby Sass 3.7 safe), unified deterministic audit reports (`modootoday-check --report=json|md`), opt-in SSRF-guarded external HTTP link checking (`--links --external`), and machine-readable translation-lag tracking (`modootoday-stubs --translation-lag [--json]`, [Audit reports and localization](../recipes/standards/audit-and-localization.md)). Existing defaults stay unchanged.
 
 If your pages come from a pre-1.0 draft that allowed fewer `sections:` items than `##` headings, add a plain name (such as `notes`) for each remaining heading: the count must now match, and `modootoday-check` reports the page and both numbers.
 

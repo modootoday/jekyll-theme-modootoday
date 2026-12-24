@@ -2,11 +2,11 @@
 lang: ja
 permalink: /ja/guides/upgrade/
 translation_of: true
-source_rev: sha256:a775b7828094
+source_rev: sha256:bd69611d0b95
 nav_order: 30
 title: 移行とアップグレード
 description: 別の Jekyll テーマからサイトを移す方法、既存のプロジェクトにテーマを導入する方法、バージョン間でアップグレードするときに変える点を順に説明します。
-last_modified_at: 2026-12-24T13:55:26+00:00
+last_modified_at: 2026-12-24T14:50:18+00:00
 ---
 # 移行とアップグレード
 
@@ -80,6 +80,7 @@ Markdown 版はスタブファイル、プラグイン、ソースモードの�
 | 2.0 | 2.1 | `~> 2.1` に固定する（`remote_theme` では `@v2.1.0`）。ページの修正は不要です。 |
 | 2.1 | 2.2 | `~> 2.2` に固定する（`remote_theme` では `@v2.2.0`）。ページの修正は不要です。 |
 | 2.2 | 2.3 | `~> 2.3` に固定する（`remote_theme` では `@v2.3.0`）。ページの修正は不要です。 |
+| 2.3 | 2.4 | `~> 2.4` に固定する（`remote_theme` では `@v2.4.0`）。ページの修正は不要です。 |
 
 どのアップグレードでもページの修正は不要です。各バージョンで加わったもの:
 
@@ -114,6 +115,7 @@ Markdown 版はスタブファイル、プラグイン、ソースモードの�
 - 2.1: 決定論的な Sveltia CMS スキーマ生成（`modootoday-stubs --cms=sveltia [--out=admin]`、[Sveltia CMS セットアップ](../recipes/standards/sveltia-cms.ja.md)）、多言語 OpenAPI `c: tabs` サンプル（`cURL`/`JavaScript`/`Python`）と任意のクリック実行 `openapi-try.js` ファサード（厳格 CSP・HTTPS 専用・初期通信ゼロ）、依存ゼロの stdio Docs MCP サーバー（`script/mcp/docs-mcp.mjs`）と Cloudflare Worker `/mcp` レシピ（[Docs MCP ブリッジ](../recipes/standards/mcp-bridge.ja.md)）、`docs/guides/tools/` の純粋静的・厳格 CSP テーマカスタマイザーを追加します。既存の `2.0` 既定値は変わりません。
 - 2.2: 任意の Track B Pagefind インデックス（`modootoday.search.engine: pagefind`、`!remote?`・`>= 2.2.0` ワークフローゲート、Track A は Search v2 を維持）、第 2 波 `src/components/content/` コロケーション拡張、CSS アセットハッシュ化（`script/assets/css-manifest.mjs`、`_data/css_manifest.json`、`_includes/modootoday/assets/css-hashes.html`、[Pagefind とアセットハッシュ](../recipes/standards/pagefind-and-hashing.ja.md)）、Cookie レス任意解析（`modootoday.analytics`: `plausible` | `umami` | `cloudflare`）、静的フォームの HTTPS 検証（`c: subscribe` / `contact`）、サンドボックスクリック実行 `code-preview.js`（[解析、フォーム、コードプレビュー](../recipes/standards/analytics-forms-preview.ja.md)）を追加します。既存の既定値は変わりません。
 - 2.3: デプロイ可能な依存ゼロ Cloudflare Worker `/mcp` テンプレート（`script/mcp/worker-mcp.mjs`、`wrangler.toml.example`、Streamable HTTP MCP `2025-03-26`、`Accept: text/markdown` ネゴシエーション、RFC 8288 `Link` ヘッダー、[Docs MCP ブリッジ](../recipes/standards/mcp-bridge.ja.md)）、OpenAPI 3.1 の `webhooks`・上限付きローカル `$ref`・レスポンス例と GraphQL SDL・AsyncAPI ジェネレーター（`modootoday-stubs --spec=graphql:PATH|asyncapi:PATH`、[マルチプロトコル API 仕様](../recipes/standards/api-specs.ja.md)）、標準ライブラリ BibTeX/CSL-JSON・`.ipynb` 変換（`modootoday-stubs --academic=bib:FILE|ipynb:PATH`、[学術出版とノートブック](../recipes/media/academic-publishing.ja.md)）、ローカル開発ラッパー（`script/dev/serve.rb`、[Sveltia CMS セットアップ](../recipes/standards/sveltia-cms.ja.md)）を追加します。既存の既定値は変わりません。
+- 2.4: 第 3・4 波コロケーション（`src/components/` 計 `26/56` コンポーネント、`components-build` 投影）、段階的 `commandfor` フォールバック（`assets/js/modootoday/chrome/invoker.js`）と Ruby Sass 3.7 互換 CSS `::scroll-marker`（`@supports selector(...)` 不使用）、決定論的統合監査レポート（`modootoday-check --report=json|md`）、SSRF 保護付きの任意の外部 HTTP リンク検査（`--links --external`）、翻訳ラグ追跡 CLI（`modootoday-stubs --translation-lag [--json]`、[監査レポートと翻訳ラグ追跡](../recipes/standards/audit-and-localization.ja.md)）を追加します。既存の既定値は変わりません。
 
 `##` 見出しより少ない `sections:` 項目を許していた 1.0 以前の草案を使っていたなら、残りの見出しごとに `notes` のような名前だけを足してください。今は数が一致する必要があり、`modootoday-check` がページと両方の数を報告します。
 

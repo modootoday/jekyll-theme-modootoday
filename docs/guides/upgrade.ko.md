@@ -2,11 +2,11 @@
 lang: ko
 permalink: /ko/guides/upgrade/
 translation_of: true
-source_rev: sha256:a775b7828094
+source_rev: sha256:bd69611d0b95
 nav_order: 30
 title: 마이그레이션과 업그레이드
 description: 다른 Jekyll 테마에서 사이트를 옮기는 방법, 기존 프로젝트에 테마를 도입하는 방법, 버전 사이에서 업그레이드할 때 바꿀 점을 단계별로 설명합니다.
-last_modified_at: 2026-12-24T13:55:26+00:00
+last_modified_at: 2026-12-24T14:50:18+00:00
 ---
 # 마이그레이션과 업그레이드
 
@@ -80,6 +80,7 @@ Markdown 버전은 스텁 파일, 플러그인, 소스 모드 중 하나로 만�
 | 2.0 | 2.1 | `~> 2.1`로 고정합니다(`remote_theme`은 `@v2.1.0`). 페이지 수정은 필요 없습니다. |
 | 2.1 | 2.2 | `~> 2.2`로 고정합니다(`remote_theme`은 `@v2.2.0`). 페이지 수정은 필요 없습니다. |
 | 2.2 | 2.3 | `~> 2.3`으로 고정합니다(`remote_theme`은 `@v2.3.0`). 페이지 수정은 필요 없습니다. |
+| 2.3 | 2.4 | `~> 2.4`로 고정합니다(`remote_theme`은 `@v2.4.0`). 페이지 수정은 필요 없습니다. |
 
 어느 업그레이드도 페이지를 고칠 필요가 없습니다. 버전마다 더해진 것:
 
@@ -114,6 +115,7 @@ Markdown 버전은 스텁 파일, 플러그인, 소스 모드 중 하나로 만�
 - 2.1: 결정론적 Sveltia CMS 스키마 생성기(`modootoday-stubs --cms=sveltia [--out=admin]`, [Sveltia CMS 설정](../recipes/standards/sveltia-cms.ko.md)), 다국어 OpenAPI `c: tabs` 샘플(`cURL`/`JavaScript`/`Python`) 및 선택형 클릭 실행 `openapi-try.js` 파사드(엄격한 CSP, HTTPS 전용, 초기 네트워크 없음), 무의존성 stdio Docs MCP 서버(`script/mcp/docs-mcp.mjs`)와 Cloudflare Worker `/mcp` 레시피([Docs MCP 브리지](../recipes/standards/mcp-bridge.ko.md)), `docs/guides/tools/` 아래 순수 정적 엄격 CSP 테마 커스터마이저를 추가합니다. 기존 `2.0` 기본값은 바뀌지 않습니다.
 - 2.2: 선택형 Track B Pagefind 색인(`modootoday.search.engine: pagefind`, `!remote?`·`>= 2.2.0` 워크플로 게이트, Track A는 Search v2 유지), 2차 `src/components/content/` 콜로케이션 확장, CSS 자산 해싱(`script/assets/css-manifest.mjs`, `_data/css_manifest.json`, `_includes/modootoday/assets/css-hashes.html`, [Pagefind와 자산 해싱](../recipes/standards/pagefind-and-hashing.ko.md)), 쿠키 없는 선택형 분석(`modootoday.analytics`: `plausible` | `umami` | `cloudflare`), 정적 폼 HTTPS 검증(`c: subscribe` / `contact`), 샌드박스 클릭 실행 `code-preview.js`([분석, 폼, 코드 미리보기](../recipes/standards/analytics-forms-preview.ko.md))를 추가합니다. 기존 기본값은 바뀌지 않습니다.
 - 2.3: 배포 가능한 무의존성 Cloudflare Worker `/mcp` 템플릿(`script/mcp/worker-mcp.mjs`, `wrangler.toml.example`, Streamable HTTP MCP `2025-03-26`, `Accept: text/markdown` 협상, RFC 8288 `Link` 헤더, [Docs MCP 브리지](../recipes/standards/mcp-bridge.ko.md)), OpenAPI 3.1 `webhooks`·상한 있는 로컬 `$ref`·응답 예시와 GraphQL SDL·AsyncAPI 생성기(`modootoday-stubs --spec=graphql:PATH|asyncapi:PATH`, [다중 프로토콜 API 명세](../recipes/standards/api-specs.ko.md)), 표준 라이브러리 BibTeX/CSL-JSON·`.ipynb` 변환기(`modootoday-stubs --academic=bib:FILE|ipynb:PATH`, [학술 출판과 노트북](../recipes/media/academic-publishing.ko.md)), 로컬 개발 래퍼(`script/dev/serve.rb`, [Sveltia CMS 설정](../recipes/standards/sveltia-cms.ko.md))를 추가합니다. 기존 기본값은 바뀌지 않습니다.
+- 2.4: 3·4차 콜로케이션(`src/components/` 총 `26/56` 컴포넌트, `components-build` 투영), 점진적 `commandfor` 폴백(`assets/js/modootoday/chrome/invoker.js`)과 Ruby Sass 3.7 호환 CSS `::scroll-marker`(`@supports selector(...)` 미사용), 결정론적 통합 감사 리포트(`modootoday-check --report=json|md`), SSRF 방어 선택형 외부 HTTP 링크 검사(`--links --external`), 번역 지연 추적 CLI(`modootoday-stubs --translation-lag [--json]`, [감사 리포트와 번역 지연 추적](../recipes/standards/audit-and-localization.ko.md))를 추가합니다. 기존 기본값은 바뀌지 않습니다.
 
 `sections:` 항목이 `##` 제목보다 적어도 되던 1.0 이전 초안을 쓰고 있었다면, 남은 제목마다 `notes` 같은 이름만 추가하세요. 이제 개수가 같아야 하고, `modootoday-check`가 페이지와 두 개수를 알려 줍니다.
 

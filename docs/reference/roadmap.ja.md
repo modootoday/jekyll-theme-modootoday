@@ -2,11 +2,11 @@
 lang: ja
 permalink: /ja/reference/roadmap/
 translation_of: true
-source_rev: sha256:b93aef079eb3
+source_rev: sha256:53f3208dd2a6
 nav_order: 50
 title: ロードマップ
 description: テーマがいまサポートしている機能、動作する環境とバージョン、次に計画している作業のテーマをまとめます。進み具合はリポジトリの Issue で追えます。
-last_modified_at: 2026-12-24T13:55:26+00:00
+last_modified_at: 2026-12-24T14:50:18+00:00
 ---
 # ロードマップ
 
@@ -46,6 +46,7 @@ last_modified_at: 2026-12-24T13:55:26+00:00
 - `2.1.0` の DX と AI/API: Sveltia CMS スキーマ生成（`modootoday-stubs --cms=sveltia`）、多言語 OpenAPI `c: tabs` サンプルとクリック実行 `openapi-try.js` ファサード、依存ゼロの stdio Docs MCP サーバー（`script/mcp/docs-mcp.mjs`）と Cloudflare Worker `/mcp` レシピ、`docs/guides/tools/` の静的・厳格 CSP テーマカスタマイザー。
 - `2.2.0` のスケールと仕上げ: Track B 任意の Pagefind（`modootoday.search.engine: pagefind`）、第 2 波 `src/components/content/` コロケーション、CSS アセットハッシュ化（`script/assets/css-manifest.mjs`）、Cookie レス `modootoday.analytics`（`plausible` | `umami` | `cloudflare`）、静的フォーム HTTPS 検証、サンドボックスクリック実行 `code-preview.js`。
 - `2.3.0` のエッジ MCP、マルチプロトコル仕様、学術出版、ローカル DX: デプロイ可能な Cloudflare Worker `/mcp`（`script/mcp/worker-mcp.mjs`）、OpenAPI 3.1 の `webhooks`・上限付きローカル `$ref`・例と GraphQL SDL・AsyncAPI（`--spec`）、標準ライブラリ BibTeX/CSL-JSON・`.ipynb` 変換（`--academic`）、ローカル開発ラッパー（`script/dev/serve.rb`）。
+- `2.4.0` のコロケーション、Baseline UI、監査、ローカライズ: 第 3・4 波 `src/components/`（`26/56`）、段階的 `commandfor`（`invoker.js`）・`::scroll-marker`（`@supports selector(...)` 不使用）、`modootoday-check --report=json|md`、SSRF 保護付き任意 `--links --external`、`modootoday-stubs --translation-lag [--json]`。
 
 ## 互換性
 

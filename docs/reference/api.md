@@ -2,7 +2,7 @@
 nav_order: 10
 title: Public API
 description: The names, classes, includes and files this theme documents for your site, which stay stable within a major version, and how they may change.
-last_modified_at: 2026-12-24T13:55:26+00:00
+last_modified_at: 2026-12-24T14:50:18+00:00
 ---
 # Public API
 
@@ -88,6 +88,7 @@ This is the markup you can target from your own CSS today. Classes and attribute
 | OpenAPI & MCP | `c: tabs` (OpenAPI samples), `script/mcp/docs-mcp.mjs` | `assets/js/modootoday/content/openapi-try.js` | `modootoday-stubs --cms=sveltia`, `search_docs`, `list_pages`, `get_page` |
 | Pagefind, analytics & preview | `modootoday.analytics`, `code-preview` | `assets/js/modootoday/content/code-preview.js` | `modootoday.search.engine`, `script/assets/css-manifest.mjs`, `css-hashes.html` |
 | Edge MCP, specs & academic | `script/mcp/worker-mcp.mjs`, `script/dev/serve.rb` | `wrangler.toml.example`, `_data/publications.yml` | `--spec=graphql\|asyncapi`, `--academic=bib\|ipynb`, `Accept: text/markdown` |
+| Audits, i18n & native UI | `assets/js/modootoday/chrome/invoker.js`, `src/components/` | `lib/modootoday/check/report/`, `lib/modootoday/stubs/i18n/lag.rb` | `--report=json\|md`, `--links --external`, `--translation-lag`, `commandfor` |
 | Hero | `section.mt-hero` | the `h1`, `p.mt-hero-lead`, the link-only `p` (buttons) | `.mt-hero-checks`, `.mt-hero-plain` (no lead, buttons or `hero:`: the page `h1` size) |
 | Section | `section.mt-section` | the `h2` and its content | `[data-section]`, `[data-c]`, `.mt-c-<c>`, `.mt-cols-<n>`, `.mt-cta`, `[data-nosnippet]` |
 | Section decor | `.mt-has-decor` on `section.mt-hero` or `section.mt-section` | `.mt-section-decor[aria-hidden=true]` | — |
