@@ -1,0 +1,3 @@
+{%- comment -%}Colocated kbd component (src/components/content/kbd; adr:modootoday/20261224084504).{%- endcomment -%}
+{%- assign _keys = include.keys | default: "" | split: "+" -%}
+<kbd class="mt-kbd">{% for _k in _keys %}{% unless forloop.first %}+{% endunless %}<kbd>{{ _k | strip | escape }}</kbd>{% endfor %}</kbd>

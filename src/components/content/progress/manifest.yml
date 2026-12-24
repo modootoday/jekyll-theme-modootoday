@@ -1,0 +1,5 @@
+ns: content
+id: progress
+outputs:
+  sass: _sass/modootoday/components/content/_progress.scss
+  include: _includes/modootoday/components/content/progress.html

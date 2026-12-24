@@ -1,0 +1,3 @@
+{%- comment -%}Colocated badge component (src/components/content/badge; adr:modootoday/20261224084504).{%- endcomment -%}
+{%- assign _bv = include.variant | default: "planned" -%}
+<span class="mt-badge mt-badge-{{ _bv | escape }}">{{ include.label | escape }}</span>

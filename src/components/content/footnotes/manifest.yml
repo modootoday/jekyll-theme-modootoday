@@ -1,0 +1,5 @@
+ns: content
+id: footnotes
+outputs:
+  sass: _sass/modootoday/components/content/_footnotes.scss
+  include: _includes/modootoday/components/content/footnotes.html

@@ -33,6 +33,9 @@ module Starters
     def pdf_enabled? = Gem::Version.new(theme.version) >= Gem::Version.new("1.23.0") && mt["print"].is_a?(Hash) && mt["print"]["pdf"] == true
     def cjk? = (Array(starter.languages) + Array(@cfg["lang"]) + Array(mt["languages"])).any? { |l| CJK_LANGS.include?(l.to_s) }
     def pdf_steps = pdf_enabled? ? ERB.new(File.read(File.join(Render::TEMPLATES, "pages-pdf.yml.erb")), trim_mode: "-").result(binding) : ""
+    # Opt-in Track B Pagefind index step (adr:modootoday/20261224084504), gated to !remote? and >= 2.2.0.
+    def pagefind_enabled? = !remote? && Gem::Version.new(theme.version) >= Gem::Version.new("2.2.0") && mt["search"].is_a?(Hash) && mt["search"]["engine"] == "pagefind"
+    def pagefind_steps = pagefind_enabled? ? ERB.new(File.read(File.join(Render::TEMPLATES, "pages-pagefind.yml.erb")), trim_mode: "-").result(binding) : ""
 
     # The classic stack loads the theme with remote_theme, pinned to this release's tag.
     def config

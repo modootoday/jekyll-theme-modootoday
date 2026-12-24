@@ -1,0 +1,5 @@
+ns: content
+id: badge
+outputs:
+  sass: _sass/modootoday/components/content/_badge.scss
+  include: _includes/modootoday/components/content/badge.html

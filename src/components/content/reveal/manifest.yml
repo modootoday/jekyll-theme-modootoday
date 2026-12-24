@@ -1,0 +1,5 @@
+ns: content
+id: reveal
+outputs:
+  sass: _sass/modootoday/components/content/_reveal.scss
+  include: _includes/modootoday/components/content/reveal.html

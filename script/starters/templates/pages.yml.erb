@@ -127,7 +127,7 @@ jobs:
 <% if mt["marketplace"].is_a?(Hash) && Gem::Version.new(theme.version) >= Gem::Version.new("1.15.0") -%>
       - name: Check marketplace artifacts
         run: <%= remote? && Gem::Version.new(theme.version) >= Gem::Version.new("1.18.0") ? 'ruby "$RUNNER_TEMP/mt-cli/exe/modootoday-marketplace" . --check' : "#{remote? ? '' : 'bundle exec '}modootoday-marketplace . --check" %>
-<% end -%><%= pdf_steps -%>
+<% end -%><%= pdf_steps -%><%= pagefind_steps -%>
       - uses: actions/upload-pages-artifact@v5
         if: github.event_name != 'pull_request'
 <% if mt["marketplace"] -%>

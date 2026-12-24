@@ -6,7 +6,8 @@ module Modootoday
       # modootoday.search: what the search.json include indexes (words, collections, fields, exclude) and how chrome/search.js
       # matches (match, compact, results). fallback belongs to the search layout (layouts/shells.rb).
       module Search
-        KEYS = %w[words collections fields exclude match compact results headings fallback palette fuzzy synonyms facets].freeze
+        KEYS = %w[words collections fields exclude match compact results headings fallback palette fuzzy synonyms facets engine].freeze
+        ENGINES = %w[builtin pagefind].freeze
         MATCH = %w[substring terms].freeze
         FIELD = /\A[A-Za-z_][\w-]*\z/
 
@@ -17,6 +18,7 @@ module Modootoday
           errs << ".words must be a whole number, 0 for no limit (got #{map['words'].inspect})" if map.key?("words") && !count?(map["words"], 0)
           errs << ".results must be a whole number from 1 (got #{map['results'].inspect})" if map.key?("results") && !count?(map["results"], 1)
           errs << ".match must be substring or terms (got #{map['match'].inspect})" if map.key?("match") && !MATCH.include?(map["match"])
+          errs << ".engine must be builtin or pagefind (got #{map['engine'].inspect})" if map.key?("engine") && !ENGINES.include?(map["engine"])
           %w[compact headings palette fuzzy facets].each do |k|
             errs << ".#{k} must be true or false" if map.key?(k) && ![true, false].include?(map[k])
           end
@@ -25,6 +27,12 @@ module Modootoday
           errs << ".exclude must be a list of URL prefixes that start with / (such as /v1/)" if map.key?("exclude") && !list?(map["exclude"], %r{\A/})
           errs.concat(collections(map["collections"], site_cfg)) if map.key?("collections")
           errs + (map.keys - KEYS).map { |k| ": unknown key #{k} (#{KEYS.join(', ')})" }
+        end
+
+        def warnings(map, site_cfg)
+          return [] unless map["engine"] == "pagefind" && site_cfg["remote_theme"]
+
+          [".engine: pagefind requires a GitHub Actions build step (not classic remote_theme GitHub Pages); built-in search stays the Track A default"]
         end
 
         def synonyms?(val)
@@ -50,7 +58,10 @@ module Modootoday
       end
 
       Schema.register(Key.new(name: "search", type: :map, message: "must be a map such as {match: terms, compact: true}",
-                              check: ->(ctx, path, v) { Search.errors(v, ctx.site_cfg).each { |e| ctx.errs << "_config.yml: #{path}#{e}" } }))
+                              check: lambda do |ctx, path, v|
+                                Search.errors(v, ctx.site_cfg).each { |e| ctx.errs << "_config.yml: #{path}#{e}" }
+                                Search.warnings(v, ctx.site_cfg).each { |w| ctx.warns << "_config.yml: #{path}#{w}" }
+                              end))
       Schema.register(Key.new(name: "webmcp", type: :bool, message: "must be true or false"))
     end
   end

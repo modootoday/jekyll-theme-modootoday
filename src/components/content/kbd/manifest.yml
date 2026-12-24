@@ -1,0 +1,5 @@
+ns: content
+id: kbd
+outputs:
+  sass: _sass/modootoday/components/content/_kbd.scss
+  include: _includes/modootoday/components/content/kbd.html
