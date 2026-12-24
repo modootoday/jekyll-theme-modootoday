@@ -26,6 +26,9 @@ class AuditReportTest < Minitest::Test
       "http://192.168.1.1/",
       "http://[::1]/",
       "http://[::ffff:127.0.0.1]/",
+      "http://[::127.0.0.1]/",
+      "http://[64:ff9b::127.0.0.1]/",
+      "http://[2002:7f00:1::1]/",
       "http://[fe80::1]/",
       "http://[fc00::1]/",
       "http://224.0.0.1/",
@@ -73,6 +76,24 @@ class AuditReportTest < Minitest::Test
     r3 = Modootoday::Check::Report::Links.check_url("https://example.org/ok", resolver: PUBLIC_RESOLVER, requester: req_405)
     assert r3[:ok]
     assert_equal %i[head get], methods
+
+    # 3xx without Location fails
+    r4 = Modootoday::Check::Report::Links.check_url("https://example.org/redir", resolver: PUBLIC_RESOLVER, requester: ->(*) { { status: 302, location: nil } })
+    refute r4[:ok]
+    assert_equal "HTTP 302", r4[:error]
+  end
+
+  def test_summary_sanitizes_expanded_roots_and_collapses_newlines
+    ctx = Struct.new(:src, :site).new("rel/src", "rel/site")
+    exp = File.expand_path("rel/src")
+    assert_equal "./a.md: bad", Modootoday::Check::Report::Summary.sanitize("#{exp}/a.md: bad", ctx)
+    md = Modootoday::Check::Report::Summary.to_markdown({
+      "ok" => false, "counts" => { "pages" => 1, "errors" => 1, "warnings" => 1 },
+      "schema" => {}, "llms_twins" => {}, "sam" => {}, "security" => {}, "links" => {},
+      "errors" => ["line1\nline2"], "warnings" => ["warn1\r\nwarn2"],
+    })
+    assert_includes md, "- line1 line2"
+    assert_includes md, "- warn1 warn2"
   end
 
   def test_report_json_and_md_are_deterministic_and_offline_by_default

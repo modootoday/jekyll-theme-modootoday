@@ -12,7 +12,8 @@ module Modootoday
 
         def sanitize(msg, ctx)
           out = msg.to_s
-          [ctx.src, ctx.site].compact.reject(&:empty?).each do |root|
+          roots = [ctx.src, ctx.site].compact.reject(&:empty?).flat_map { |r| [r, File.expand_path(r)] }.uniq.sort_by { |r| -r.length }
+          roots.each do |root|
             out = out.gsub(root, ".")
           end
           out
@@ -77,12 +78,12 @@ module Modootoday
           ]
           unless data["errors"].empty?
             lines << "## Errors" << ""
-            data["errors"].each { |e| lines << "- #{e}" }
+            data["errors"].each { |e| lines << "- #{e.to_s.gsub(/[\r\n]+/, ' ')}" }
             lines << ""
           end
           unless data["warnings"].empty?
             lines << "## Warnings" << ""
-            data["warnings"].each { |w| lines << "- #{w}" }
+            data["warnings"].each { |w| lines << "- #{w.to_s.gsub(/[\r\n]+/, ' ')}" }
             lines << ""
           end
           lines.join("\n")

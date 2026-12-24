@@ -18,7 +18,7 @@ module Modootoday
           0.0.0.0/8 10.0.0.0/8 100.64.0.0/10 127.0.0.0/8 169.254.0.0/16
           172.16.0.0/12 192.0.0.0/24 192.168.0.0/16 224.0.0.0/4 240.0.0.0/4
         ].map { |c| IPAddr.new(c) }.freeze
-        BLOCKED_V6 = %w[::/128 ::1/128 fc00::/7 fe80::/10 ff00::/8].map { |c| IPAddr.new(c) }.freeze
+        BLOCKED_V6 = %w[::/96 ::1/128 64:ff9b::/96 2002::/16 fc00::/7 fe80::/10 ff00::/8].map { |c| IPAddr.new(c) }.freeze
         HOST_RE = /\A[a-z0-9](?:[a-z0-9-]*[a-z0-9])?(?:\.[a-z0-9](?:[a-z0-9-]*[a-z0-9])?)*\z/i
 
         module_function
@@ -108,7 +108,7 @@ module Modootoday
               hops += 1
               next
             end
-            return { url: url, status: code, ok: code >= 200 && code < 400, error: (code >= 400 ? "HTTP #{code}" : nil) }
+            return { url: url, status: code, ok: code >= 200 && code < 300, error: (code >= 300 ? "HTTP #{code}" : nil) }
           rescue StandardError => e
             return { url: url, status: nil, ok: false, error: e.class.name }
           end
