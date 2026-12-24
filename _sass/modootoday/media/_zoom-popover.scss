@@ -19,5 +19,10 @@
     .mt-zoom-pop:popover-open { transition: opacity .15s; }
     @starting-style { .mt-zoom-pop:popover-open { opacity: 0; } }
   }
+  // Progressive CSS Anchor Positioning (no @supports selector(), keeping Ruby Sass 3.7 clean).
+  @supports (position-anchor: --mt-zoom) {
+    .mt-zoom-pop:popover-open { anchor-name: --mt-zoom; }
+    .mt-zoom-pop:popover-open > .mt-zoom-close { position: fixed; position-anchor: --mt-zoom; inset-block-start: calc(anchor(top) + .5rem); inset-inline-end: calc(anchor(right) + .5rem); }
+  }
   @media (forced-colors: active) { .mt-zoom-close { border-color: ButtonText; } }
 }

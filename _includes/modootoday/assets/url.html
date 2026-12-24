@@ -2,4 +2,8 @@
   tag takes its URL from here. The ?v= query (mt_asset_v, assets/registry.html) lets a CDN cache theme files for long;
   GitHub Pages ignores it and serves the same file. version=false leaves it off (module imports and their preloads).{%- endcomment -%}
 {%- assign mt_asset_url = include.path | relative_url -%}
-{%- if mt_asset_v and mt_asset_v != "" and include.version != false -%}{%- assign mt_asset_url = mt_asset_url | append: "?v=" | append: mt_asset_v -%}{%- endif -%}
+{%- assign _mta_q = mt_asset_v -%}
+{%- if site.modootoday.asset_version == "hash" and site.data.esm_manifest.modules[include.path].hash -%}
+{%- assign _mta_q = site.data.esm_manifest.modules[include.path].hash -%}
+{%- endif -%}
+{%- if _mta_q and _mta_q != "" and include.version != false -%}{%- assign mt_asset_url = mt_asset_url | append: "?v=" | append: _mta_q -%}{%- endif -%}
