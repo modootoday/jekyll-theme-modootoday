@@ -115,12 +115,12 @@ module Modootoday
         end
 
         def slugify(text)
-          s = text.to_s.downcase.gsub(/[^a-z0-9]+/, "-").gsub(/\A-+|-+\z/, "")
+          s = text.to_s.downcase.gsub(/[^a-z0-9]+/, "-").delete_prefix("-").delete_suffix("-")
           s.empty? ? "general" : s
         end
 
         def first_line(text) = text.to_s.lines.first.to_s.strip
-        def cell(text) = text.to_s.gsub(/\r?\n/, " ").gsub("|", "\\|").strip
+        def cell(text) = text.to_s.gsub(/\r?\n/, " ").gsub("\\", "\\\\").gsub("|", "\\|").strip
       end
     end
   end
