@@ -67,7 +67,7 @@ module Modootoday
           target = LEGACY_PARTIALS[sub]
           next unless target
 
-          ctx.warns << "#{ctx.rel(f)}: legacy Sass partial path remains compatible in 1.x; next-major target is #{LEGACY_PREFIX}#{target}"
+          ctx.errs << "#{ctx.rel(f)}: legacy Sass partial path removed in 2.0.0; move to #{LEGACY_PREFIX}#{target}"
         end
       end
 

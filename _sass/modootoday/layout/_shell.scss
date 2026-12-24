@@ -1,5 +1,5 @@
 // Page shell: skip link, the shared container, main (with optional sticky TOC column), footer. The header row is
-// components/core/chrome/_header.scss.
+// components/chrome/_header.scss.
 @include mt-layer(layout) {
   .mt-skip { position: absolute; inset-inline-start: -999px; top: 0; }
   .mt-skip:focus { inset-inline-start: calc(#{mt(space)} + var(--mt-safe-left)); top: calc(#{mt(space)} + var(--mt-safe-top)); background: mt(background); padding: .5rem; z-index: 30; }

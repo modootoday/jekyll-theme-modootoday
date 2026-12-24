@@ -16,7 +16,7 @@ $mt-content-visibility: {{ mt_content_visibility }};
 {% endif %}{% endfor %}
 {%- if mt.css == "bundle" -%}
 {% include modootoday/assets/imports.html %}
-{% for s in mt_section_sheets %}{% assign kv = s | split: ":" %}{% assign c = kv[1] | split: "/" | last %}{% if mt_components contains c %}@import "modootoday/components/section/{{ kv[1] }}";
+{% for s in mt_section_sheets %}{% assign kv = s | split: ":" %}{% assign c = kv[1] | split: "/" | last %}{% if mt_components contains c %}@import "modootoday/components/{{ kv[1] }}";
 {% endif %}{% endfor %}
 {%- endif -%}
 @import "modootoday/access";

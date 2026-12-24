@@ -2,7 +2,7 @@
 # frozen_string_literal: true
 # Generates a read-only DTCG (Design Tokens Community Group) tokens.json from the Sass token maps
 # (_sass/modootoday/tokens/_primitive.scss and _semantic.scss). The Sass maps stay the source of truth.
-# Usage: script/tokens-json [--format=2025.10] [OUT]   (stdout when OUT is omitted)
+# Usage: script/tokens-json [--format=2025.10|legacy] [OUT]   (stdout when OUT is omitted)
 require "json"
 
 ROOT = File.expand_path("..", __dir__)
@@ -66,7 +66,7 @@ def hex_to_dtcg_color(hex)
   out
 end
 
-def build(format: "legacy")
+def build(format: "2025.10")
   prim = File.read(File.join(ROOT, "_sass/modootoday/tokens/_primitive.scss"))
   sem = File.read(File.join(ROOT, "_sass/modootoday/tokens/_semantic.scss"))
   base = sass_map(sem, "mt-base")
@@ -93,7 +93,7 @@ def build(format: "legacy")
 end
 
 if $PROGRAM_NAME == __FILE__
-  fmt = "legacy"
+  fmt = "2025.10"
   args = ARGV.reject { |a| a.start_with?("--format=") && (fmt = a.delete_prefix("--format=")) }
   abort "tokens-json: unknown --format #{fmt.inspect} (expected legacy or 2025.10)" unless %w[legacy 2025.10].include?(fmt)
   json = JSON.pretty_generate(build(format: fmt)) + "\n"

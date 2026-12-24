@@ -4,4 +4,4 @@
 {%- include modootoday/css-config.html -%}
 $mt-css-layers: {{ mt_css_layers }};
 @import "modootoday/sheet";
-@import "modootoday/components/section/showcase/contributors";
+@import "modootoday/components/showcase/contributors";

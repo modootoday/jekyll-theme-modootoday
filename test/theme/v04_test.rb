@@ -81,7 +81,7 @@ class V04Test < Minitest::Test
   end
 
   def test_tokens_json_matches_css
-    tokens = build
+    tokens = build(format: "legacy")
     css = read("assets/css/modootoday.css")
     root = css[/:root\s*\{(.*?)\}/m, 1]
     dark = css[/:root\[data-theme="?dark"?\]\s*\{(.*?)\}/m, 1]
@@ -101,7 +101,7 @@ class V04Test < Minitest::Test
   end
 
   def test_tokens_json_2025_10
-    tokens = build(format: "2025.10")
+    tokens = build
     assert_equal "https://www.designtokens.org/tr/2025.10/format/", tokens["$schema"]
     colors = tokens["primitive"].values.select { |t| t["$type"] == "color" }
     refute_empty colors

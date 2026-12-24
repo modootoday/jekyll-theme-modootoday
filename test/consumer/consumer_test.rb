@@ -117,7 +117,7 @@ class ConsumerTest < Minitest::Test
       src = "#{d}/src"
       FileUtils.cp_r(DOCS, src)
       FileUtils.rm_rf(["#{src}/_site", "#{src}/.jekyll-cache"])
-      parts = { "_access" => true, "components/core/inline/_callout" => true, "components/section/structure/_tabs" => true,
+      parts = { "_access" => true, "components/content/_callout" => true, "components/structure/_tabs" => true,
                 "_settings" => false, "tools/_mixins" => false, "tokens/_semantic" => false, "base/_prose" => false,
                 "layout/_shell" => false, "blog/_post" => false }
       parts.each_key.with_index do |p, i|
