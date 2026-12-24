@@ -47,3 +47,22 @@ test("code-preview closes on Escape and respects template source", async () => {
   box.dispatchEvent(new w.KeyboardEvent("keydown", { key: "Escape", bubbles: true }));
   assert.strictEqual(box.querySelector("iframe"), null);
 });
+
+test("code-preview routes srcdoc through modootoday-preview Trusted Types policy when enforced", async () => {
+  const html = '<!doctype html><html><body><div data-code-preview><pre><code>&lt;b&gt;TT&lt;/b&gt;</code></pre></div></body></html>';
+  const w = new JSDOM(html, { url: "https://docs.example/" }).window;
+  let policyName = null;
+  let calls = 0;
+  w.trustedTypes = {
+    createPolicy: (name, rules) => {
+      policyName = name;
+      return { createHTML: (s) => { calls++; return rules.createHTML(s); } };
+    },
+  };
+  await run("content/code-preview.js", w);
+  const box = w.document.querySelector("[data-code-preview]");
+  box.querySelector(".mt-code-preview-run").click();
+  assert.strictEqual(policyName, "modootoday-preview");
+  assert.strictEqual(calls, 1);
+  assert.match(box.querySelector("iframe").srcdoc, /<b>TT<\/b>/);
+});

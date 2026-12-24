@@ -1,12 +1,12 @@
 ---
 lang: ja
 permalink: /ja/recipes/standards/analytics-forms-preview/
-source_rev: sha256:189f1bf7290d
+source_rev: sha256:50df30dc77fb
 translation_of: true
 nav_order: 60
 title: 解析、フォーム、コードプレビュー
 description: Cookie レス解析の正確な CSP ヘッダー設定、BYO 静的フォームの HTTPS 検証とレート制限、サンドボックス実行のコードプレビュー手順です。
-last_modified_at: 2026-12-24T09:42:18+00:00
+last_modified_at: 2026-12-24T09:48:19+00:00
 ---
 # 解析、フォーム、コードプレビュー
 
@@ -47,7 +47,7 @@ BYO フォームバックエンドの推奨事項:
 
 ## 3. サンドボックス付きクリック実行コードプレビュー
 
-`assets/js/modootoday/content/code-preview.js` は `[data-code-preview]` コンテナー（`data-title`、`data-label-run`、`data-label-close`、`data-code-preview-src`、または子要素の `<template data-code-preview-src>`、`[data-code-preview-source]`、`<pre><code>` を受け付け）で有効になります。読者が実行をクリックするまで `<iframe>` も通信も作りません。クリック時は `referrerPolicy="no-referrer"`、`srcdoc`、`<iframe sandbox="allow-scripts">`（`allow-same-origin` とは併用しない）で表示し、ホスト側の厳格な CSP と Trusted Types を維持します。
+`assets/js/modootoday/content/code-preview.js` は `[data-code-preview]` コンテナー（`data-title`、`data-label-run`、`data-label-close`、`data-code-preview-src`、または子要素の `<template data-code-preview-src>`、`[data-code-preview-source]`、`<pre><code>` を受け付け）で有効になります。読者が実行をクリックするまで `<iframe>` も通信も作りません。クリック時は `referrerPolicy="no-referrer"`、`srcdoc`、`<iframe sandbox="allow-scripts">`（`allow-same-origin` とは併用しない）で表示し、ホスト側の厳格な CSP と Trusted Types を維持します（強制時は `modootoday-preview` Trusted Types ポリシーを使用）。
 
 閉じるボタンまたは `Escape` キーで iframe を破棄し、キーボードフォーカスを元に戻します。
 

@@ -1,12 +1,12 @@
 ---
 lang: ko
 permalink: /ko/recipes/standards/analytics-forms-preview/
-source_rev: sha256:189f1bf7290d
+source_rev: sha256:50df30dc77fb
 translation_of: true
 nav_order: 60
 title: 분석, 폼, 코드 미리보기
 description: 쿠키 없는 선택형 분석의 정확한 CSP 헤더 설정, BYO 정적 폼 HTTPS 검증과 속도 제한, 샌드박스 클릭 실행 코드 미리보기 사용법입니다.
-last_modified_at: 2026-12-24T09:42:18+00:00
+last_modified_at: 2026-12-24T09:48:19+00:00
 ---
 # 분석, 폼, 코드 미리보기
 
@@ -47,7 +47,7 @@ BYO 폼 백엔드 권장 사항:
 
 ## 3. 샌드박스 클릭 실행 코드 미리보기
 
-`assets/js/modootoday/content/code-preview.js`는 `[data-code-preview]` 컨테이너에서 활성화됩니다(`data-title`, `data-label-run`, `data-label-close`, `data-code-preview-src` 또는 하위 `<template data-code-preview-src>`, `[data-code-preview-source]`, `<pre><code>` 지원). 독자가 실행을 누르기 전까지 `<iframe>`과 네트워크 요청을 만들지 않습니다. 클릭 시 `referrerPolicy="no-referrer"`, `srcdoc`, `<iframe sandbox="allow-scripts">`(`allow-same-origin`과 절대 병용하지 않음)를 마운트해 호스트 페이지의 엄격한 CSP와 Trusted Types를 유지합니다.
+`assets/js/modootoday/content/code-preview.js`는 `[data-code-preview]` 컨테이너에서 활성화됩니다(`data-title`, `data-label-run`, `data-label-close`, `data-code-preview-src` 또는 하위 `<template data-code-preview-src>`, `[data-code-preview-source]`, `<pre><code>` 지원). 독자가 실행을 누르기 전까지 `<iframe>`과 네트워크 요청을 만들지 않습니다. 클릭 시 `referrerPolicy="no-referrer"`, `srcdoc`, `<iframe sandbox="allow-scripts">`(`allow-same-origin`과 절대 병용하지 않음)를 마운트해 호스트 페이지의 엄격한 CSP와 Trusted Types를 유지합니다(강제 적용 시 `modootoday-preview` Trusted Types 정책 사용).
 
 닫기 버튼이나 `Escape` 키는 iframe을 제거하고 키보드 포커스를 돌려놓습니다.
 

@@ -4,6 +4,7 @@
 import crypto from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
+import { pathToFileURL } from "node:url";
 
 const DEFAULT_ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), "../..");
 const IMPORT_RE = /^\s*@import\s+["']([^"']+)["']/gm;
@@ -18,29 +19,32 @@ function walkScss(dir, out = []) {
   return out.sort();
 }
 
-function resolveImport(spec, fromFile, sassRoot) {
+function resolveImport(spec, fromFile, sassRoot, root) {
   if (!spec || spec.includes("{{") || spec.includes("{%")) { return null; }
+  const rootPfx = path.resolve(root) + path.sep;
   const clean = spec.replace(/\.scss$/, "");
   const bases = [path.dirname(fromFile), sassRoot, path.join(sassRoot, "modootoday")];
   for (const base of bases) {
     const dir = path.dirname(clean);
     const name = path.basename(clean);
     for (const cand of [path.join(base, clean + ".scss"), path.join(base, dir, `_${name}.scss`)]) {
-      if (fs.existsSync(cand) && fs.statSync(cand).isFile()) { return cand; }
+      const resolved = path.resolve(cand);
+      if (!resolved.startsWith(rootPfx)) { continue; }
+      if (fs.existsSync(resolved) && fs.statSync(resolved).isFile()) { return resolved; }
     }
   }
   return null;
 }
 
-function collectTree(entry, sassRoot, visited = new Set(), ordered = []) {
+function collectTree(entry, sassRoot, root, visited = new Set(), ordered = []) {
   if (visited.has(entry)) { return ordered; }
   visited.add(entry);
   const src = fs.readFileSync(entry, "utf8");
   IMPORT_RE.lastIndex = 0;
   let m;
   while ((m = IMPORT_RE.exec(src))) {
-    const target = resolveImport(m[1], entry, sassRoot);
-    if (target) { collectTree(target, sassRoot, visited, ordered); }
+    const target = resolveImport(m[1], entry, sassRoot, root);
+    if (target) { collectTree(target, sassRoot, root, visited, ordered); }
   }
   ordered.push(entry);
   return ordered;
@@ -69,7 +73,7 @@ export function buildCssManifest(root = DEFAULT_ROOT) {
   for (const entry of entries) {
     const rel = path.relative(root, entry).split(path.sep).join("/");
     const webPath = `/${rel.replace(/\.scss$/, ".css")}`;
-    const tree = collectTree(entry, sassRoot);
+    const tree = collectTree(entry, sassRoot, root);
     const deps = tree.slice(0, -1).map((f) => path.relative(root, f).split(path.sep).join("/")).sort();
     const rawBytes = fs.statSync(entry).size;
     stylesheets[webPath] = { hash: sha12(tree), bytes: rawBytes, ...(deps.length ? { deps } : {}) };
@@ -120,6 +124,6 @@ function main(argv) {
   console.log(`css-manifest: OK (${Object.keys(manifest.stylesheets).length} stylesheets)`);
 }
 
-if (import.meta.url === `file://${process.argv[1]}`) {
+if (process.argv[1] && import.meta.url === pathToFileURL(path.resolve(process.argv[1])).href) {
   main(process.argv.slice(2));
 }

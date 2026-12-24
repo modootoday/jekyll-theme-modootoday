@@ -2,7 +2,7 @@
 nav_order: 60
 title: Analytics, forms, and previews
 description: Configure opt-in cookieless analytics with exact CSP headers, harden BYO static form endpoints over HTTPS, and use sandboxed click-to-load code previews.
-last_modified_at: 2026-12-24T09:42:18+00:00
+last_modified_at: 2026-12-24T09:48:19+00:00
 ---
 # Analytics, forms, and previews
 
@@ -43,7 +43,7 @@ For your BYO form backend:
 
 ## 3. Sandboxed click-to-load code preview
 
-`assets/js/modootoday/content/code-preview.js` activates on `[data-code-preview]` containers (accepting `data-title`, `data-label-run`, `data-label-close`, and `data-code-preview-src`, or child `<template data-code-preview-src>`, `[data-code-preview-source]`, or `<pre><code>` elements). It renders zero `<iframe>` elements and triggers zero network requests until the reader clicks Run. On click, it mounts an `<iframe sandbox="allow-scripts">` (never combined with `allow-same-origin`) with `referrerPolicy="no-referrer"` and `srcdoc`, keeping the host page strict CSP and Trusted Types clean.
+`assets/js/modootoday/content/code-preview.js` activates on `[data-code-preview]` containers (accepting `data-title`, `data-label-run`, `data-label-close`, and `data-code-preview-src`, or child `<template data-code-preview-src>`, `[data-code-preview-source]`, or `<pre><code>` elements). It renders zero `<iframe>` elements and triggers zero network requests until the reader clicks Run. On click, it mounts an `<iframe sandbox="allow-scripts">` (never combined with `allow-same-origin`) with `referrerPolicy="no-referrer"` and `srcdoc`, keeping the host page strict CSP and Trusted Types clean (using the `modootoday-preview` Trusted Types policy when enforced).
 
 An explicit Close button or pressing `Escape` removes the iframe and restores focus for keyboard users.
 
