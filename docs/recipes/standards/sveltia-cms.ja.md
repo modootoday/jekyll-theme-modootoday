@@ -10,7 +10,7 @@ last_modified_at: 2026-12-24T08:51:46+00:00
 ---
 # Sveltia CMS セットアップ
 
-サーバーや必須 Ruby プラグインなしで、非技術者の編集者が使える静的ブラウザ編集 UI を構成できます。`modootoday-stubs` が `_config.yml` を読み、`admin/`（または `--out=DIR`）以下に決定論的な Sveltia CMS 設定を生成します。
+サーバーや必須 Ruby プラグインなしで、非技術者の編集者が使える静的ブラウザー編集 UI を構成できます。`modootoday-stubs` が `_config.yml` を読み、`admin/`（または `--out=DIR`）以下に決定論的な Sveltia CMS 設定を生成します。
 
 ## 1. 管理画面ファイルの生成
 
