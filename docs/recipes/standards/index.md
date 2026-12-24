@@ -13,4 +13,6 @@ These recipes pair static GitHub Pages output with optional reverse-proxy header
 - [C2PA Content Credentials](c2pa.md) — External GitHub Actions guidance for signing and verifying C2PA Content Credentials manifests on static media without adding Ruby dependencies.
 - [Docs MCP bridge](mcp-bridge.md) — Serve theme documentation to coding agents over local stdio JSON-RPC or a stateless Cloudflare Worker MCP endpoint using static llms.txt and search shards.
 - [Sveltia CMS setup](sveltia-cms.md) — Generate a deterministic Sveltia CMS static admin config and HTML entry page directly from Jekyll collections, languages, and front matter contracts.
+- [Pagefind and asset hashing](pagefind-and-hashing.md) — Enable opt-in Track B Pagefind search for large sites, expand colocated content components, and hash shipped CSS stylesheets alongside ES modules.
+- [Analytics, forms, and previews](analytics-forms-preview.md) — Configure opt-in cookieless analytics with exact CSP headers, harden BYO static form endpoints over HTTPS, and use sandboxed click-to-load code previews.
 <!-- spec:docs-index:end -->

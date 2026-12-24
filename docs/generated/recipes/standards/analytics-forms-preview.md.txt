@@ -1,0 +1,6 @@
+---
+layout: twin
+twin_of: analytics-forms-preview.md
+path: recipes/standards/analytics-forms-preview.md.txt
+permalink: /recipes/standards/analytics-forms-preview/index.md
+---

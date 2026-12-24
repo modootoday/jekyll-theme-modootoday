@@ -17,4 +17,6 @@ last_modified_at: 2026-12-24T09:03:08+00:00
 - [C2PA コンテンツ資格情報](c2pa.ja.md) — Ruby の依存関係を増やさず、外部 GitHub Actions ワークフローで静的メディアの C2PA コンテンツ資格情報を署名・検証する手順です。
 - [Docs MCP ブリッジ](mcp-bridge.ja.md) — 静的 llms.txt と検索シャードを使い、ローカル stdio JSON-RPC やステートレス Cloudflare Worker からコーディングエージェントへ文書を配信します。
 - [Sveltia CMS セットアップ](sveltia-cms.ja.md) — Jekyll のコレクション、言語、front matter 契約から決定論的な Sveltia CMS 静的設定と HTML 入口ページを生成します。
+- [Pagefind とアセットハッシュ](pagefind-and-hashing.ja.md) — 大規模な Track B サイトで任意の Pagefind 検索を有効にし、コロケーション配置のコンポーネントと CSS ハッシュを運用する手順です。
+- [解析、フォーム、コードプレビュー](analytics-forms-preview.ja.md) — Cookie レス解析の正確な CSP ヘッダー設定、BYO 静的フォームの HTTPS 検証とレート制限、サンドボックス実行のコードプレビュー手順です。
 <!-- spec:docs-index:end -->

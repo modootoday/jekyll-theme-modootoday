@@ -1,0 +1,7 @@
+---
+layout: twin
+twin_of: analytics-forms-preview.ja.md
+lang: ja
+path: recipes/standards/analytics-forms-preview.ja.md.txt
+permalink: /ja/recipes/standards/analytics-forms-preview/index.md
+---

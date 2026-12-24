@@ -1,0 +1,7 @@
+---
+layout: twin
+twin_of: analytics-forms-preview.ko.md
+lang: ko
+path: recipes/standards/analytics-forms-preview.ko.md.txt
+permalink: /ko/recipes/standards/analytics-forms-preview/index.md
+---
