@@ -10,17 +10,19 @@ export function init(root) {
   const input = box.querySelector("input"), out = box.querySelector("ul"), cfg = box.dataset;
   const byTerms = cfg.match == "terms", compact = cfg.compact != null, max = +cfg.results || 8;
   const useFuzzy = cfg.fuzzy != null || !!cfg.synonyms, useFacets = cfg.facets != null;
-  let syns = null, activeFacet = "";
+  const usePagefind = cfg.engine === "pagefind";
+  let syns = null, activeFacet = "", pfPromise = null;
   if (cfg.synonyms) { try { syns = JSON.parse(cfg.synonyms); } catch { syns = null; } }
   const el = (t, c) => Object.assign(doc.createElement(t), { className: c || "" });
   const loader = createLoader({ win, index: cfg.index, compact, useFuzzy, useFacets });
+  const loadPf = () => pfPromise || (pfPromise = import("./search/pagefind.js").then((m) => m.createPagefind({ index: cfg.index, path: cfg.pagefindPath, max })).catch(() => null));
   const query = (d, q) => runQuery(d, q, {
     byTerms, compact, max, useFuzzy, useFacets, syns, mods: loader.getMods(),
     activeFacet, docLang: doc.documentElement.lang, cfgLang: cfg.lang,
   });
-  const show = (d, q, field, list) => {
+  const show = (d, q, field, list, preHits = null) => {
     if (normalize(field.value.trim()) != q) { return; }
-    const { words, allHits, hits } = query(d, q);
+    const { words, allHits, hits } = preHits ? { words: q.split(/\s+/), allHits: preHits, hits: preHits } : query(d, q);
     const mods = loader.getMods();
     if (useFacets && mods?.facets) {
       let bar = list.previousElementSibling?.classList?.contains("mt-search-facets") ? list.previousElementSibling : null;
@@ -42,7 +44,10 @@ export function init(root) {
     const render = (q) => {
       q = normalize(q.trim());
       list.textContent = "";
-      if (q.length > 1 || cjk.test(q)) { loader.load().then((d) => show(d, q, field, list)); }
+      if (q.length > 1 || cjk.test(q)) {
+        if (usePagefind) { loadPf().then((pf) => (pf ? pf.search(q, max) : [])).then((h) => show([], q, field, list, h)); }
+        else { loader.load().then((d) => show(d, q, field, list)); }
+      }
     };
     field.addEventListener("input", () => { activeFacet = ""; render(field.value); });
     return render;
@@ -52,14 +57,17 @@ export function init(root) {
   box.mtRender = render;
   box.mtQuery = (q) => {
     const nq = normalize((q || "").trim());
-    return nq.length > 1 || cjk.test(nq) ? loader.load().then((d) => query(d, nq).hits) : Promise.resolve([]);
+    if (!(nq.length > 1 || cjk.test(nq))) { return Promise.resolve([]); }
+    return usePagefind ? loadPf().then((pf) => (pf ? pf.search(nq, max) : [])) : loader.load().then((d) => query(d, nq).hits);
   };
-  loader.load();
+  if (!usePagefind) { loader.load(); }
   const form = root.querySelector(".mt-search-form"), formInput = form && form.querySelector('input[type="search"]');
   const emptyAgent = { content: [{ type: "text", text: "[]" }] };
   const runQ = (q) => {
     const nq = normalize((q || "").trim());
-    return nq ? loader.load().then((d) => ({ content: [{ type: "text", text: JSON.stringify(query(d, nq).hits) }] })) : Promise.resolve(emptyAgent);
+    if (!nq) { return Promise.resolve(emptyAgent); }
+    const hitsP = usePagefind ? loadPf().then((pf) => (pf ? pf.search(nq, max) : [])) : loader.load().then((d) => query(d, nq).hits);
+    return hitsP.then((h) => ({ content: [{ type: "text", text: JSON.stringify(h) }] }));
   };
   const hasWebmcp = box.hasAttribute("data-webmcp");
   if (hasWebmcp) { box.mtSearchAgent = runQ; }

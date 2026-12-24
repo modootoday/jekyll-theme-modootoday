@@ -26,10 +26,11 @@
       ]
     },
     "/assets/js/modootoday/chrome/search.js": {
-      "hash": "a634c858665b",
-      "bytes": 4512,
+      "hash": "9c8c17fe335e",
+      "bytes": 5234,
       "deps": [
         "/assets/js/modootoday/chrome/search/loader.js",
+        "/assets/js/modootoday/chrome/search/pagefind.js",
         "/assets/js/modootoday/chrome/search/query.js",
         "/assets/js/modootoday/chrome/webmcp.js",
         "/assets/js/modootoday/text/normalize.js"
@@ -52,6 +53,10 @@
         "/assets/js/modootoday/chrome/search/rank.js",
         "/assets/js/modootoday/text/normalize.js"
       ]
+    },
+    "/assets/js/modootoday/chrome/search/pagefind.js": {
+      "hash": "8493ef1d73ed",
+      "bytes": 2478
     },
     "/assets/js/modootoday/chrome/search/query.js": {
       "hash": "cee4d7c7e257",
@@ -83,6 +88,10 @@
     "/assets/js/modootoday/content/code-copy.js": {
       "hash": "e399ec9a7ee1",
       "bytes": 2811
+    },
+    "/assets/js/modootoday/content/code-preview.js": {
+      "hash": "8b59dfaa142b",
+      "bytes": 2796
     },
     "/assets/js/modootoday/content/embed.js": {
       "hash": "025963d6706a",

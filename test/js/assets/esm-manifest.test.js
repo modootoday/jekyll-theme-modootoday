@@ -16,6 +16,7 @@ test("esm-manifest builds cleanly with zero unresolved imports and matches _data
   assert.ok(search && /^[0-9a-f]{12}$/.test(search.hash));
   assert.deepStrictEqual(search.deps, [
     "/assets/js/modootoday/chrome/search/loader.js",
+    "/assets/js/modootoday/chrome/search/pagefind.js",
     "/assets/js/modootoday/chrome/search/query.js",
     "/assets/js/modootoday/chrome/webmcp.js",
     "/assets/js/modootoday/text/normalize.js",
