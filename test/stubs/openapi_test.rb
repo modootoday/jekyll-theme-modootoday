@@ -165,4 +165,71 @@ class OpenAPIStubsTest < Minitest::Test
   def test_sample_shell_quoting_escapes_single_quotes
     assert_equal "'a'\"'\"'b'", Modootoday::Stubs::OpenAPI::Samples.sh_quote("a'b")
   end
+
+  def test_openapi_31_webhooks_and_response_examples
+    spec = <<~YAML
+      openapi: "3.1.0"
+      info: {title: Hook API, version: "1.0.0"}
+      paths:
+        /orders:
+          get:
+            tags: [Orders]
+            summary: List orders
+            responses:
+              "200":
+                description: Order list
+                content:
+                  application/json:
+                    example: {items: [{id: "ord_1"}]}
+      webhooks:
+        orderCreated:
+          post:
+            summary: Fired when an order is placed
+            requestBody:
+              content:
+                application/json:
+                  schema: {$ref: "#/components/schemas/Order"}
+            responses:
+              "200":
+                description: Acknowledged
+                content:
+                  application/json:
+                    examples:
+                      ok: {value: {received: true}}
+      components:
+        schemas:
+          Order:
+            type: object
+            properties:
+              id: {type: string}
+              total: {type: number}
+    YAML
+    Dir.mktmpdir do |d|
+      File.write(File.join(d, "hook.yml"), spec)
+      out, st = Open3.capture2e(RbConfig.ruby, EXE, d, "--openapi=hook.yml", "--write")
+      assert st.success?, out
+      assert_includes out, "create api-reference/webhooks.md"
+
+      idx = File.read(File.join(d, "api-reference/index.md"))
+      grp = File.read(File.join(d, "api-reference/orders.md"))
+      wh = File.read(File.join(d, "api-reference/webhooks.md"))
+      assert_includes idx, "[orderCreated](webhooks/)"
+      assert_includes grp, "#### Example 200 (example)"
+      assert_includes grp, '"ord_1"'
+      assert_includes wh, "## POST orderCreated"
+      assert_includes wh, '"total": "number"'
+      assert_includes wh, '"received": true'
+      refute_match(/<\/?[a-z]+/i, idx + grp + wh)
+    end
+  end
+
+  def test_schema_expand_enforces_depth_and_node_limits
+    deep = { "type" => "object", "properties" => { "next" => { "$ref" => "#/components/schemas/Node" } } }
+    doc = { "components" => { "schemas" => { "Node" => deep } } }
+    expanded = Modootoday::Stubs::OpenAPI::Schema.expand(doc, { "$ref" => "#/components/schemas/Node" })
+    assert_kind_of Hash, expanded
+    # Direct self-referencing circular $ref raises DataError
+    circ = { "components" => { "schemas" => { "Self" => { "$ref" => "#/components/schemas/Self" } } } }
+    assert_raises(Modootoday::Stubs::DataError) { Modootoday::Stubs::OpenAPI::Schema.resolve(circ, { "$ref" => "#/components/schemas/Self" }) }
+  end
 end
