@@ -33,3 +33,19 @@ test("css-manifest hash changes when an imported Sass partial changes", async ()
     fs.rmSync(tmp, { recursive: true, force: true });
   }
 });
+
+test("css-manifest ignores @import traversal outside root", async () => {
+  const { buildCssManifest } = await import(path.join(ROOT, "script/assets/css-manifest.mjs"));
+  const parent = fs.mkdtempSync(path.join(os.tmpdir(), "mt-cssm-trav-"));
+  try {
+    const tmp = path.join(parent, "site");
+    fs.mkdirSync(path.join(tmp, "assets/css"), { recursive: true });
+    fs.mkdirSync(path.join(tmp, "_sass"), { recursive: true });
+    fs.writeFileSync(path.join(parent, "secret.scss"), "a{color:purple}\n");
+    fs.writeFileSync(path.join(tmp, "assets/css/modootoday.scss"), '@import "../../secret";\n');
+    const entry = buildCssManifest(tmp).stylesheets["/assets/css/modootoday.css"];
+    assert.strictEqual(entry.deps, undefined);
+  } finally {
+    fs.rmSync(parent, { recursive: true, force: true });
+  }
+});

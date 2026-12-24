@@ -31,8 +31,10 @@ export function init(root) {
     }
     list.textContent = "";
     hits.forEach((p) => {
+      const u = String(p.url || "").replace(/^[\s\x00-\x1f]+/, "");
+      if (/^(?:javascript|data|vbscript):/i.test(u)) { return; }
       const li = el("li"), a = el("a");
-      a.href = p.url;
+      a.href = u;
       a.append(marked(el, el("span", "mt-search-title"), p.parent ? p.parent + " · " + p.title : p.title, words));
       if (p.snippet) { a.append(marked(el, el("span", "mt-search-snippet"), p.snippet, words)); }
       li.append(a); list.append(li);

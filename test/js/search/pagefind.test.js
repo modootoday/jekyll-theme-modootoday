@@ -11,6 +11,10 @@ test("resolvePagefindPath scopes to baseurl and blocks unsafe explicit paths", a
   assert.strictEqual(resolvePagefindPath("/search.json", "//evil.example/pf.js"), null);
   assert.strictEqual(resolvePagefindPath("/search.json", "https://evil.example/pf.js"), null);
   assert.strictEqual(resolvePagefindPath("/search.json", "/../secret.js"), null);
+  assert.strictEqual(resolvePagefindPath("/search.json", "/%2e%2e/secret.js"), null);
+  assert.strictEqual(resolvePagefindPath("/search.json", "/%252e%252e/secret.js"), null);
+  assert.strictEqual(resolvePagefindPath("/search.json", "/%2f/evil.example/pf.js"), null);
+  assert.strictEqual(resolvePagefindPath("/search.json", "/%E0%A4%A.js"), null);
   assert.strictEqual(resolvePagefindPath("/search.json", "/a\nb.js"), null);
 });
 

@@ -13,7 +13,10 @@ const plain = (t) => String(t || "").replace(TAGS, "").replace(/&(#x[0-9a-f]+|#\
 export function resolvePagefindPath(index = "/search.json", explicit = "") {
   const raw = String(explicit || "").trim();
   if (raw) {
-    if (!raw.startsWith("/") || raw.startsWith("//") || raw.includes("..") || /[\\\x00-\x1f\x7f]/.test(raw)) {
+    let dec = raw;
+    try { for (let i = 0; i < 3 && dec.includes("%"); i++) { const n = decodeURIComponent(dec); if (n === dec) { break; } dec = n; } }
+    catch { return null; }
+    if (!raw.startsWith("/") || raw.startsWith("//") || !dec.startsWith("/") || dec.startsWith("//") || dec.includes("..") || /[\\\x00-\x1f\x7f]/.test(dec)) {
       return null;
     }
     return raw;
