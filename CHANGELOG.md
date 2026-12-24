@@ -6,6 +6,20 @@ The content rules have their own version header (`md-components v1`) in [RULES.m
 
 ## [Unreleased]
 
+### Added
+
+- Add OpenAPI 3.1 webhooks and GraphQL/AsyncAPI generators
+- Add stdlib BibTeX/CSL-JSON and Jupyter notebook converters
+- Wire --academic CLI, refresh README tables, promote v2.3.0 ADRs (adr:modootoday/20261224135001, adr:modootoday/20261224135002, adr:modootoday/20261224135003, adr:modootoday/20261224135004)
+
+### Changed
+
+- Stage v2.3.0 recipes and upgrade, api, roadmap updates (adr:modootoday/20261224135001, adr:modootoday/20261224135002, adr:modootoday/20261224135003, adr:modootoday/20261224135004)
+
+### Fixed
+
+- Resolve Stage 1 verifier P1 and P2 hardening notes
+
 ## [2.2.0] - 2026-12-24
 
 Visual: install pins update to `2.2.0` across docs home and install guides; docs `guides/configuration` adds the `analytics` row and `reference/changelog` gains the 2.1.0 and 2.2.0 entries; no unintended visual changes to starter demos.
