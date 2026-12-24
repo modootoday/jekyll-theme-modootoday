@@ -2,7 +2,7 @@
 lang: ja
 permalink: /ja/guides/configuration/
 translation_of: true
-source_rev: sha256:ca6038c148a7
+source_rev: sha256:ee8d36831a54
 nav_order: 20
 title: 設定
 description: _config.yml の modootoday キーに書くサイト全体の設定をすべてまとめ、それぞれの既定値、変わる点、詳しく説明しているページを示します。
@@ -12,7 +12,7 @@ sections:
   - head
   - i18n
   - registry
-last_modified_at: 2026-12-24T00:26:57+00:00
+last_modified_at: 2026-12-24T09:44:24+00:00
 ---
 # 設定
 
@@ -76,11 +76,12 @@ modootoday:
 | `pwa` | オフ | **1.7** `enabled: true` でサイトのタイトル、`theme_color`、ブランドのマークから作るウェブアプリマニフェストをリンクし、ブラウザーがサイトをインストールできるようにして、オフラインで読むためのサービスワーカーを登録します。`precache:` には追加で保存するサイトのパスを書きます(ページは front matter の `pwa: precache` で自分を加えられます)。`shortcuts:` と `screenshots:` はアプリアイコンのメニューとインストールダイアログの画像を加えます。`push:`（**1.20**）は `c: push` と組み合わせる任意の BYO Web プッシュ（`vapid_public_key`、`subscribe_url`、任意の `unsubscribe_url`）を加えます。`enabled: kill` は自分を取り除くワーカーを出します。[インストールできるサイト](../recipes/pwa.ja.md)を参照。 |
 | `header` | `{compact_title: true}` | `compact_title: false` でスマートフォンでもロゴの横にサイト名を表示する。 |
 | `csp` | なし | `strict` で、最初の描画前に動くテーマのスクリプトをインラインではなくファイルから読み込む。 |
-| `asset_version` | `theme` | テーマのファイル URL の `?v=` に付ける値。`theme` はバージョン、`build` はコミットまで、`hash`（**2.0**）は `_data/esm_manifest.json` のモジュール単位ハッシュ（`theme` へフォールバック）、`false` は何も付けない。[パフォーマンス](performance.ja.md#バージョン付きアセット-url)を参照。 |
+| `asset_version` | `theme` | テーマのファイル URL の `?v=` に付ける値。`theme` はバージョン、`build` はコミットまで、`hash`（**2.0** ESM、**2.2** CSS）は `_data/esm_manifest.json` と `_data/css_manifest.json` のファイル単位ハッシュ（`theme` へフォールバック）、`false` は何も付けない。[パフォーマンス](performance.ja.md#バージョン付きアセット-url)を参照。 |
 | `viewport_fit` | `cover` | `auto` でスマートフォンのノッチを避けてページを描く。[アクセシビリティ](accessibility.ja.md#設定)を参照。 |
 | `theme_color` | ページ背景 | ブラウザーのバーの色。`"#hex"` 1 つ、`{light: "#hex", dark: "#hex"}`、または出さないなら `false`。 |
 | `edit_url` | なし | **1.7** 「このページを編集」リンクの URL の先頭部分。末尾は `/`。`auto` なら GitHub Pages がビルドするリポジトリー、ブランチ、フォルダーから作ります(下記)。 |
 | `feedback` | オフ | **1.7** ページ下の一行を作るマップです(例は head と SEO にあります)。`issues` は `auto`、`https://github.com/OWNER/REPO/issues` のようなリポジトリーの issue の URL、または `false` で、問題を報告するリンクを加えます。`helpful` は `true` か `false` で、`true` ならページが役に立ったかを尋ねる二択の質問を加え、`issues` が必要です。`discuss` はリポジトリーの Discussions ページのような http(s) の URL で、そこへのリンクを加えます。`labels` は事前入力する issue に付けるラベル名のリストです。front matter の `feedback: false` でそのページから隠します。 |
+| `analytics` | オフ | **2.2** 任意の Cookie レス解析です（`provider: plausible\|umami\|cloudflare`、任意の `src`・`integrity`。Plausible は `domain`、Umami は `website_id`・`src`、Cloudflare は `token`）。外部 `https://` スクリプトは `crossorigin="anonymous"` と SRI `integrity` を必須とし、セルフホストの `/...` パスは `crossorigin` なしで `relative_url` を使います。[解析、フォーム、コードプレビュー](../recipes/standards/analytics-forms-preview.ja.md)を参照。 |
 | `comments` | オフ | **1.16** オプトインのクリック読み込み式コメントファサードです(`provider: giscus`、`repo: OWNER/REPO`、`repo_id`、`category`、`category_id`、任意で `mapping`、`strict`、`reactions_enabled`、`emit_metadata`、`input_position`、`lang`、`theme`、`discussion_url`)。ボタンをクリックするまでサードパーティへのリクエストを送りません。`post` と `news-article` では `comments: false` でない限り表示され、通常の `doc` では `comments: true` のときだけ表示されます。厳格な CSP では `script-src https://giscus.app` と `frame-src https://giscus.app` の例外が必要です。[CSP](../recipes/csp.ja.md#コメント)を参照してください。 |
 | `build_link` | `false` | **1.7** `true` なら、サイトをビルドしたコミットを「[commit] からビルド」と表示し、GitHub のそのコミットにリンクします。 |
 | `archive` | なし | `{tags: /tags/, categories: /categories/}` のようなタグ・カテゴリーページの URL。記事フッターのリンク先になる。[記事とアーカイブ](../reference/api.ja.md#記事とアーカイブ)を参照。 |
