@@ -86,7 +86,7 @@ export function createServer(siteRoot) {
       const lang = typeof args.lang === "string" ? args.lang.toLowerCase() : "";
       let items = parseLlms(siteRoot);
       if (!items.length) { items = readShard(siteRoot, args.lang).map((p) => ({ title: p.title, url: p.url, lang: p.lang || "" })); }
-      items = items.filter((it) => (!prefix || String(it.url).includes(prefix)) && (!lang || !it.lang || String(it.lang).toLowerCase().startsWith(lang)));
+      items = items.filter((it) => (!prefix || String(it.url).startsWith(prefix)) && (!lang || !it.lang || String(it.lang).toLowerCase().startsWith(lang)));
       return textResult(items.slice(0, limit));
     }
     if (name === "get_page") {
@@ -97,9 +97,12 @@ export function createServer(siteRoot) {
       for (const rel of cands.filter(Boolean)) {
         const file = safeSiteFile(siteRoot, rel);
         if (!file) { continue; }
-        const buf = fs.readFileSync(file);
-        const body = buf.subarray(0, MAX_PAGE_BYTES).toString("utf8");
-        return textResult(buf.byteLength > MAX_PAGE_BYTES ? `${body}\n\n[truncated at ${MAX_PAGE_BYTES} bytes]` : body);
+        const fd = fs.openSync(file, "r");
+        let n = 0;
+        const buf = Buffer.alloc(MAX_PAGE_BYTES + 1);
+        try { n = fs.readSync(fd, buf, 0, buf.length, 0); } finally { fs.closeSync(fd); }
+        const body = buf.subarray(0, Math.min(n, MAX_PAGE_BYTES)).toString("utf8");
+        return textResult(n > MAX_PAGE_BYTES ? `${body}\n\n[truncated at ${MAX_PAGE_BYTES} bytes]` : body);
       }
       return textResult(`page not found: ${raw}`, true);
     }
@@ -112,7 +115,7 @@ export function createServer(siteRoot) {
     }
     if (msg.method === "notifications/initialized" || msg.id === undefined) { return null; }
     if (msg.method === "initialize") {
-      return { jsonrpc: "2.0", id: msg.id, result: { protocolVersion: "2024-11-05", capabilities: { tools: {} }, serverInfo: { name: "modootoday-docs-mcp", version: "1.0.0" } } };
+      return { jsonrpc: "2.0", id: msg.id, result: { protocolVersion: "2025-03-26", capabilities: { tools: {} }, serverInfo: { name: "modootoday-docs-mcp", version: "1.0.0" } } };
     }
     if (msg.method === "tools/list") { return { jsonrpc: "2.0", id: msg.id, result: { tools: TOOLS } }; }
     if (msg.method === "tools/call") {

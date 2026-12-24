@@ -33,6 +33,29 @@ function clamp(val, fallback, max) {
   return Number.isFinite(n) && n > 0 ? Math.min(max, Math.floor(n)) : fallback;
 }
 
+async function readCap(res, max) {
+  if (Number(res.headers?.get?.("content-length")) > max && res.body?.cancel) {
+    return res.body.cancel().then(() => `[response exceeded ${max} bytes]`);
+  }
+  if (!res.body?.getReader) {
+    const t = await res.text();
+    return t.length > max ? `${t.slice(0, max)}\n[truncated]` : t;
+  }
+  const r = res.body.getReader(), d = new TextDecoder();
+  let t = "", n = 0;
+  for (;;) {
+    const { done, value: v } = await r.read();
+    if (done) return t;
+    if (n + v.byteLength > max) {
+      t += d.decode(v.subarray(0, max - n));
+      await r.cancel();
+      return `${t}\n[truncated]`;
+    }
+    t += d.decode(v, { stream: true });
+    n += v.byteLength;
+  }
+}
+
 export function init(root) {
   const doc = root.ownerDocument || root;
   const win = doc.defaultView;
@@ -61,8 +84,7 @@ export function init(root) {
         const opts = { method, headers: safeHeaders(box.dataset.headers), credentials: "omit", signal: ctrl?.signal };
         if (box.dataset.body && method !== "GET" && method !== "HEAD") { opts.body = box.dataset.body; }
         const res = await win.fetch(target, opts);
-        const text = await res.text();
-        const body = text.length > maxBytes ? `${text.slice(0, maxBytes)}\n[truncated]` : text;
+        const body = await readCap(res, maxBytes);
         const ctype = res.headers?.get?.("content-type") || "";
         const head = ctype ? `${res.status} ${res.statusText || ""}\ncontent-type: ${ctype}` : `${res.status} ${res.statusText || ""}`;
         out.textContent = `${head.trim()}\n\n${body}`;
