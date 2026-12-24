@@ -1,0 +1,139 @@
+#!/usr/bin/env ruby
+# frozen_string_literal: true
+
+require "open3"
+require "fileutils"
+
+module Modootoday
+  module Dev
+    # Stdlib-only local authoring DX wrapper (adr:modootoday/20261224135004).
+    # Defaults to loopback 127.0.0.1 and requires zero extra runtime plugins or listen gem.
+    module Serve
+      USAGE = "usage: ruby script/dev/serve.rb [--src=DIR] [--port=PORT] [--host=HOST] " \
+              "[--config=FILES] [--no-livereload] [--watch-checks] [--check-only] [--dry-run] [--help]"
+      DEFAULT_HOST = "127.0.0.1"
+      DEFAULT_PORT = 4000
+      CHECKS = [
+        ["esm-manifest", ->(root) { ["node", File.join(root, "script/assets/esm-manifest.mjs"), "--check"] }],
+        ["css-manifest", ->(root) { ["node", File.join(root, "script/assets/css-manifest.mjs"), "--check"] }],
+        ["components-build", ->(root) { ["ruby", File.join(root, "script/components/components-build"), "--check"] }],
+      ].freeze
+
+      module_function
+
+      def parse_args(argv)
+        opts = { src: ".", port: DEFAULT_PORT, host: DEFAULT_HOST, config: nil,
+                 livereload: true, watch_checks: false, check_only: false, dry_run: false, help: false }
+        argv.each do |arg|
+          case arg
+          when "-h", "--help" then opts[:help] = true
+          when "--no-livereload" then opts[:livereload] = false
+          when "--watch-checks" then opts[:watch_checks] = true
+          when "--check-only" then opts[:check_only] = true
+          when "--dry-run" then opts[:dry_run] = true
+          when /\A--(?:src|source)=(.+)\z/ then opts[:src] = Regexp.last_match(1)
+          when /\A--host=(.+)\z/ then opts[:host] = Regexp.last_match(1)
+          when /\A--config=(.+)\z/ then opts[:config] = Regexp.last_match(1)
+          when /\A--port=(\d+)\z/
+            port = Regexp.last_match(1).to_i
+            raise ArgumentError, "invalid port: #{port}" unless port.between?(1, 65_535)
+
+            opts[:port] = port
+          else
+            raise ArgumentError, "unknown option: #{arg}"
+          end
+        end
+        opts
+      end
+
+      def jekyll_cmd(opts)
+        cmd = ["bundle", "exec", "jekyll", "serve", "--incremental", "--source", opts[:src],
+               "--host", opts[:host], "--port", opts[:port].to_s]
+        cmd << "--livereload" if opts[:livereload]
+        cmd.push("--config", opts[:config]) if opts[:config]
+        cmd
+      end
+
+      def env_for(root)
+        return {} if ENV["BUNDLE_GEMFILE"] && !ENV["BUNDLE_GEMFILE"].empty?
+
+        j4 = File.join(root, "gemfiles/jekyll4.gemfile")
+        File.file?(j4) ? { "BUNDLE_GEMFILE" => j4 } : {}
+      end
+
+      def available_checks(root)
+        CHECKS.filter_map do |name, builder|
+          cmd = builder.call(root)
+          [name, cmd] if File.file?(cmd[1])
+        end
+      end
+
+      def run_checks(root, out: $stdout)
+        ok = true
+        available_checks(root).each do |name, cmd|
+          stdout, stderr, status = Open3.capture3(*cmd)
+          if status.success?
+            out.puts "check #{name}: OK"
+          else
+            ok = false
+            out.puts "check #{name}: DRIFT\n#{stdout}#{stderr}".strip
+          end
+        end
+        ok
+      end
+
+      def watch_snapshot(root)
+        paths = Dir.glob(File.join(root, "{assets/js/modootoday/**/*.js,assets/css/**/*.scss,_sass/**/*.scss,src/components/**/*}"))
+        paths.select { |f| File.file?(f) }.to_h { |f| [f, File.mtime(f).to_f] }
+      end
+
+      def start_watcher(root, stop_flag, interval: 2.0, out: $stdout)
+        Thread.new do
+          prev = watch_snapshot(root)
+          until stop_flag[:stop]
+            sleep(interval)
+            break if stop_flag[:stop]
+
+            curr = watch_snapshot(root)
+            if curr != prev
+              prev = curr
+              run_checks(root, out: out)
+            end
+          end
+        end
+      end
+
+      def run(argv, root: File.expand_path("../..", __dir__), out: $stdout, err: $stderr)
+        opts = parse_args(argv)
+        if opts[:help]
+          out.puts USAGE
+          return 0
+        end
+        cmd = jekyll_cmd(opts)
+        env = env_for(root)
+        if opts[:dry_run]
+          available_checks(root).each { |name, c| out.puts "preflight #{name}: #{c.join(' ')}" }
+          prefix = env.empty? ? "" : "BUNDLE_GEMFILE=#{env['BUNDLE_GEMFILE']} "
+          out.puts "serve: #{prefix}#{cmd.join(' ')}"
+          return 0
+        end
+        ok = run_checks(root, out: out)
+        return ok ? 0 : 1 if opts[:check_only]
+
+        stop_flag = { stop: false }
+        watcher = start_watcher(root, stop_flag, out: out) if opts[:watch_checks]
+        begin
+          system(env, *cmd) ? 0 : 1
+        ensure
+          stop_flag[:stop] = true
+          watcher&.join(0.5)
+        end
+      rescue ArgumentError => e
+        err.puts "serve: #{e.message}\n#{USAGE}"
+        2
+      end
+    end
+  end
+end
+
+exit Modootoday::Dev::Serve.run(ARGV) if $PROGRAM_NAME == __FILE__
