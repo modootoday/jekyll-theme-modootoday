@@ -2,7 +2,7 @@
 lang: ko
 permalink: /ko/guides/configuration/
 translation_of: true
-source_rev: sha256:ee8d36831a54
+source_rev: sha256:1df5eb2f4fa1
 nav_order: 20
 title: 설정
 description: _config.yml의 modootoday 키 아래에 두는 사이트 전체 설정을 모두 정리하고, 각 설정의 기본값, 바뀌는 점, 자세히 설명하는 페이지를 알려 줍니다.
@@ -81,7 +81,7 @@ modootoday:
 | `theme_color` | 페이지 배경 | 브라우저 막대 색입니다. `"#hex"` 하나, `{light: "#hex", dark: "#hex"}`, 또는 없애려면 `false`. |
 | `edit_url` | 없음 | **1.7** "이 페이지 편집" 링크 URL의 앞부분입니다. `/`로 끝납니다. `auto`이면 GitHub Pages가 빌드하는 저장소, 브랜치, 폴더로 만듭니다(아래 참고). |
 | `feedback` | 꺼짐 | **1.7** 페이지 아래 한 줄을 만드는 맵입니다(예시는 헤드와 SEO에 있습니다). `issues`는 `auto`, `https://github.com/OWNER/REPO/issues` 같은 저장소의 이슈 URL, 또는 `false`이고 문제를 신고하는 링크를 더합니다. `helpful`은 `true`나 `false`이고, `true`면 페이지가 도움이 되었는지 묻는 답 두 개짜리 질문을 더하며 `issues`가 필요합니다. `discuss`는 저장소의 Discussions 페이지 같은 http(s) URL이고 그곳으로 가는 링크를 더합니다. `labels`는 미리 채운 이슈에 붙일 레이블 이름의 목록입니다. front matter `feedback: false`면 그 페이지에서 숨깁니다. |
-| `analytics` | 꺼짐 | **2.2** 쿠키 없는 선택형 분석입니다(`provider: plausible\|umami\|cloudflare`, 선택 `src`·`integrity`; Plausible은 `domain`, Umami는 `website_id`·`src`, Cloudflare는 `token`). 외부 `https://` 스크립트는 `crossorigin="anonymous"`와 SRI `integrity`를 요구하며 자체 호스팅 `/...` 경로는 `crossorigin` 없이 `relative_url`을 씁니다. [분석, 폼, 코드 미리보기](../recipes/standards/analytics-forms-preview.ko.md) 참고. |
+| `analytics` | 꺼짐 | **2.1** 쿠키 없는 선택형 분석입니다(`provider: plausible\|umami\|cloudflare`, 선택 `src`·`integrity`; Plausible은 `domain`, Umami는 `website_id`·`src`, Cloudflare는 `token`). 외부 `https://` 스크립트는 `crossorigin="anonymous"`와 SRI `integrity`를 요구하며 자체 호스팅 `/...` 경로는 `crossorigin` 없이 `relative_url`을 씁니다. [분석, 폼, 코드 미리보기](../recipes/standards/analytics-forms-preview.ko.md) 참고. |
 | `comments` | 꺼짐 | **1.16** 선택형 클릭-투-로드 댓글 파사드입니다(`provider: giscus`, `repo: OWNER/REPO`, `repo_id`, `category`, `category_id`, 선택 `mapping`, `strict`, `reactions_enabled`, `emit_metadata`, `input_position`, `lang`, `theme`, `discussion_url`). 버튼을 누르기 전에는 서드파티 요청을 보내지 않습니다. `post`와 `news-article`에서는 `comments: false`가 아니면 표시되고, 일반 `doc`에서는 `comments: true`일 때만 표시됩니다. 엄격한 CSP에서는 `script-src https://giscus.app`, `frame-src https://giscus.app` 예외가 필요하며 [CSP](../recipes/csp.ko.md#댓글)를 참고하세요. |
 | `build_link` | `false` | **1.7** `true`이면 사이트를 빌드한 커밋을 "[commit]에서 빌드"로 보여 주고 GitHub의 그 커밋으로 연결합니다. |
 | `archive` | 없음 | `{tags: /tags/, categories: /categories/}`처럼 태그·카테고리 페이지 URL입니다. 글 하단 링크가 여기로 갑니다. [글과 아카이브](../reference/api.ko.md#글과-아카이브) 참고. |
