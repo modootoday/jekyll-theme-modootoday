@@ -103,11 +103,13 @@
         - {title: Sveltia CMS setup, url: /recipes/standards/sveltia-cms/}
         - {title: Pagefind and asset hashing, url: /recipes/standards/pagefind-and-hashing/}
         - {title: "Analytics, forms, and previews", url: /recipes/standards/analytics-forms-preview/}
+        - {title: Multi-protocol API specs, url: /recipes/standards/api-specs/}
     - title: Media and OpenAPI workflows
       url: /recipes/media/
       items:
         - {title: Responsive images and OG cards, url: /recipes/media/media-og/}
         - {title: Multi-repository static publishing, url: /recipes/media/multi-repo/}
+        - {title: Academic publishing, url: /recipes/media/academic-publishing/}
 - title: 参考
   url: /reference/
   items:

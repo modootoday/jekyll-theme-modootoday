@@ -103,11 +103,13 @@
         - {title: Sveltia CMS セットアップ, url: /ja/recipes/standards/sveltia-cms/}
         - {title: Pagefind とアセットハッシュ, url: /ja/recipes/standards/pagefind-and-hashing/}
         - {title: 解析、フォーム、コードプレビュー, url: /ja/recipes/standards/analytics-forms-preview/}
+        - {title: マルチプロトコル API 仕様, url: /ja/recipes/standards/api-specs/}
     - title: メディアと OpenAPI ワークフロー
       url: /ja/recipes/media/
       items:
         - {title: レスポンシブ画像と OG カード, url: /ja/recipes/media/media-og/}
         - {title: 複数リポジトリの静的文書公開, url: /ja/recipes/media/multi-repo/}
+        - {title: 学術出版とノートブック, url: /ja/recipes/media/academic-publishing/}
 - title: リファレンス
   url: /ja/reference/
   items:

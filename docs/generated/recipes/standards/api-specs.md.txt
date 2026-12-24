@@ -1,0 +1,6 @@
+---
+layout: twin
+twin_of: api-specs.md
+path: recipes/standards/api-specs.md.txt
+permalink: /recipes/standards/api-specs/index.md
+---

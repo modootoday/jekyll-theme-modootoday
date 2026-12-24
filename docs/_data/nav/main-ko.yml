@@ -103,11 +103,13 @@
         - {title: Sveltia CMS 설정, url: /ko/recipes/standards/sveltia-cms/}
         - {title: Pagefind와 자산 해싱, url: /ko/recipes/standards/pagefind-and-hashing/}
         - {title: "분석, 폼, 코드 미리보기", url: /ko/recipes/standards/analytics-forms-preview/}
+        - {title: 다중 프로토콜 API 명세, url: /ko/recipes/standards/api-specs/}
     - title: 미디어와 OpenAPI 워크플로
       url: /ko/recipes/media/
       items:
         - {title: 반응형 이미지와 OG 카드, url: /ko/recipes/media/media-og/}
         - {title: 다중 저장소 정적 문서 배포, url: /ko/recipes/media/multi-repo/}
+        - {title: 학술 출판과 노트북, url: /ko/recipes/media/academic-publishing/}
 - title: 레퍼런스
   url: /ko/reference/
   items:

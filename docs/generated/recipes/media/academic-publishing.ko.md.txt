@@ -1,0 +1,7 @@
+---
+layout: twin
+twin_of: academic-publishing.ko.md
+lang: ko
+path: recipes/media/academic-publishing.ko.md.txt
+permalink: /ko/recipes/media/academic-publishing/index.md
+---

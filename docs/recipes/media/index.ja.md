@@ -15,4 +15,5 @@ last_modified_at: 2026-12-23T23:08:51+00:00
 <!-- spec:docs-index:begin -->
 - [レスポンシブ画像と OG カード](media-og.ja.md) — Ruby 外の任意スクリプトで AVIF/WebP srcset バリアントと決定論的な 1200x630 OpenGraph カードをビルド時に生成するレシピです。
 - [複数リポジトリの静的文書公開](multi-repo.ja.md) — OpenAPI リファレンス、変更履歴 Atom フィード、ビルド時バックリンクを 1つの静的 GitHub Pages ビルドにまとめる手順です。
+- [学術出版とノートブック](academic-publishing.ja.md) — BibTeX・CSL-JSON の参考文献と Jupyter ノートブックを print paper モードや静的 MathML 互換の静的ページへ変換する手順です。
 <!-- spec:docs-index:end -->
