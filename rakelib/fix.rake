@@ -7,7 +7,7 @@ require "open3"
 # The stamps go last and read committed history only (an uncommitted edit does not move a date): run rake fix after
 # committing, then amend (adr:modootoday/20261217005305).
 FIX_GENERATORS = [
-  %w[script/components-build --write], %w[script/docs-index], %w[script/readme-commands], %w[script/i18n-build], %w[script/version-include], %w[script/changelog],
+  %w[script/components/components-build --write], %w[script/docs-index], %w[script/readme-commands], %w[script/i18n-build], %w[script/version-include], %w[script/changelog],
   %w[exe/modootoday-stubs docs --last-modified --write]
 ].freeze
 
