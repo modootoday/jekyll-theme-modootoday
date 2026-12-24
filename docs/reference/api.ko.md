@@ -2,11 +2,11 @@
 lang: ko
 permalink: /ko/reference/api/
 translation_of: true
-source_rev: sha256:648db92b6f57
+source_rev: sha256:50b771f5f28f
 nav_order: 10
 title: 공개 API
 description: 이 테마가 사이트용으로 문서화한 이름, 클래스, include, 파일을 정리합니다. 이들은 메이저 버전 안에서 그대로 유지되며, 바뀌는 방식도 설명합니다.
-last_modified_at: 2026-12-24T09:42:18+00:00
+last_modified_at: 2026-12-24T13:55:26+00:00
 ---
 # 공개 API
 
@@ -91,6 +91,7 @@ last_modified_at: 2026-12-24T09:42:18+00:00
 | Search v2와 역링크 | `search.mt-search`, `.mt-backlinks` | `assets/js/modootoday/chrome/search/{loader,query,fuzzy,rank,facets}.js` | `[data-fuzzy]`, `[data-synonyms]`, `[data-facets]`, `modootoday.backlinks`, `layout: changelog-feed`, `asset_version: hash` |
 | OpenAPI와 MCP | `c: tabs`(OpenAPI 샘플), `script/mcp/docs-mcp.mjs` | `assets/js/modootoday/content/openapi-try.js` | `modootoday-stubs --cms=sveltia`, `search_docs`, `list_pages`, `get_page` |
 | Pagefind, 분석, 미리보기 | `modootoday.analytics`, `code-preview` | `assets/js/modootoday/content/code-preview.js` | `modootoday.search.engine`, `script/assets/css-manifest.mjs`, `css-hashes.html` |
+| 에지 MCP, 명세, 학술 출판 | `script/mcp/worker-mcp.mjs`, `script/dev/serve.rb` | `wrangler.toml.example`, `_data/publications.yml` | `--spec=graphql\|asyncapi`, `--academic=bib\|ipynb`, `Accept: text/markdown` |
 | 히어로 | `section.mt-hero` | `h1`, `p.mt-hero-lead`, 링크만 있는 `p`(버튼) | `.mt-hero-checks`, `.mt-hero-plain`(리드·버튼·`hero:`가 없을 때: 페이지 `h1` 크기) |
 | 섹션 | `section.mt-section` | `h2`와 그 내용 | `[data-section]`, `[data-c]`, `.mt-c-<c>`, `.mt-cols-<n>`, `.mt-cta`, `[data-nosnippet]` |
 | 섹션 장식 | `section.mt-hero` 또는 `section.mt-section`의 `.mt-has-decor` | `.mt-section-decor[aria-hidden=true]` | — |

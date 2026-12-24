@@ -2,7 +2,7 @@
 nav_order: 50
 title: Roadmap
 description: What the theme supports today, which stacks it runs on, and the themes of the work planned next.
-last_modified_at: 2026-12-24T09:37:31+00:00
+last_modified_at: 2026-12-24T13:55:26+00:00
 ---
 # Roadmap
 
@@ -41,6 +41,7 @@ last_modified_at: 2026-12-24T09:37:31+00:00
 - `2.0.0` cleanup: all 37 legacy Sass partial paths removed (errors in `modootoday-check`), `strict-schema` default `true`, DTCG `2025.10` default, `search.js` split (`loader`/`query`/`fuzzy`/`rank`/`facets`), opt-in content-hashed ESM manifest (`asset_version: hash`), colocated component projection pilot (`src/components/content/callout/`), and progressive CSS Anchor Positioning.
 - `2.1.0` DX and AI/API: Sveltia CMS schema generator (`modootoday-stubs --cms=sveltia`), multi-language OpenAPI `c: tabs` samples and click-to-run `openapi-try.js` facade, zero-dependency stdio Docs MCP server (`script/mcp/docs-mcp.mjs`) with Cloudflare Worker `/mcp` recipe, and static strict-CSP Theme Customizer under `docs/guides/tools/`.
 - `2.2.0` scale and polish: Track B opt-in Pagefind (`modootoday.search.engine: pagefind`), Wave 2 `src/components/content/` colocation, CSS asset hashing (`script/assets/css-manifest.mjs`), cookieless `modootoday.analytics` (`plausible` | `umami` | `cloudflare`), HTTPS form endpoint validation, and sandboxed click-to-load `code-preview.js`.
+- `2.3.0` edge MCP, multi-protocol specs, academic publishing, and local DX: deployable Cloudflare Worker `/mcp` (`script/mcp/worker-mcp.mjs`), OpenAPI 3.1 `webhooks`/bounded `$ref`/examples plus GraphQL SDL & AsyncAPI (`--spec`), stdlib BibTeX/CSL-JSON & `.ipynb` converters (`--academic`), and local authoring wrapper (`script/dev/serve.rb`).
 
 ## Compatibility
 
