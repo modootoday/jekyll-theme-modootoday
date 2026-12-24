@@ -136,4 +136,33 @@ class OpenAPIStubsTest < Minitest::Test
       assert_includes out_bs, "unsafe --out"
     end
   end
+
+  def test_samples_and_try_it_emit_tabs_and_front_matter_without_raw_html
+    Dir.mktmpdir do |d|
+      File.write(File.join(d, "openapi.yml"), YAML_SPEC)
+      out, st = Open3.capture2e(RbConfig.ruby, EXE, d, "--openapi=openapi.yml", "--samples", "--try-it", "--write")
+      assert st.success?, out
+
+      grp = File.read(File.join(d, "api-reference/widgets.md"))
+      fm = YAML.safe_load(grp.split("---\n")[1])
+      assert_equal 2, fm["sections"].size
+      assert_equal "tabs", fm["sections"].first["c"]
+      assert_equal "openapi-lang", fm["sections"].first["group"]
+      assert_equal %w[GET POST], fm["openapi_try"].map { |e| e["method"] }
+      assert_equal "https://api.example.com/v1/widgets", fm["openapi_try"].first["url"]
+      assert_equal({ "id" => "string", "name" => "string" }, fm["openapi_try"].last["body"])
+
+      assert_includes grp, "### cURL"
+      assert_includes grp, "```sh\ncurl -X GET 'https://api.example.com/v1/widgets'"
+      assert_includes grp, "### JavaScript"
+      assert_includes grp, "await fetch(\"https://api.example.com/v1/widgets\""
+      assert_includes grp, "### Python"
+      assert_includes grp, "import requests"
+      refute_match(/<\/?[a-z]+/i, grp, "no raw HTML in generated Markdown with samples/try-it")
+    end
+  end
+
+  def test_sample_shell_quoting_escapes_single_quotes
+    assert_equal "'a'\"'\"'b'", Modootoday::Stubs::OpenAPI::Samples.sh_quote("a'b")
+  end
 end

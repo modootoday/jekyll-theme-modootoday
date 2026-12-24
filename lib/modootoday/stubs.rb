@@ -20,7 +20,10 @@ require_relative "stubs/plan"
 require_relative "stubs/writer"
 require_relative "stubs/report"
 require_relative "stubs/openapi/parser"
+require_relative "stubs/openapi/samples"
 require_relative "stubs/openapi/render"
+require_relative "stubs/cms/config"
+require_relative "stubs/cms/sveltia"
 require_relative "stubs/cli"
 
 module Modootoday
