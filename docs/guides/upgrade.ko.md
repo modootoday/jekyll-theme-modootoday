@@ -2,11 +2,11 @@
 lang: ko
 permalink: /ko/guides/upgrade/
 translation_of: true
-source_rev: sha256:16122a4aedc1
+source_rev: sha256:24a6e7778499
 nav_order: 30
 title: 마이그레이션과 업그레이드
 description: 다른 Jekyll 테마에서 사이트를 옮기는 방법, 기존 프로젝트에 테마를 도입하는 방법, 버전 사이에서 업그레이드할 때 바꿀 점을 단계별로 설명합니다.
-last_modified_at: 2026-12-24T08:51:46+00:00
+last_modified_at: 2026-12-24T09:37:31+00:00
 ---
 # 마이그레이션과 업그레이드
 
@@ -78,6 +78,7 @@ Markdown 버전은 스텁 파일, 플러그인, 소스 모드 중 하나로 만�
 | 1.23 | 1.24 | `~> 1.24`로 고정합니다(`remote_theme`은 `@v1.24.0`). 페이지 수정은 필요 없습니다. |
 | 1.24 | 2.0 | `~> 2.0`으로 고정합니다(`remote_theme`은 `@v2.0.0`). 아래 호환성 변경 체크리스트를 확인하세요. |
 | 2.0 | 2.1 | `~> 2.1`로 고정합니다(`remote_theme`은 `@v2.1.0`). 페이지 수정은 필요 없습니다. |
+| 2.1 | 2.2 | `~> 2.2`로 고정합니다(`remote_theme`은 `@v2.2.0`). 페이지 수정은 필요 없습니다. |
 
 어느 업그레이드도 페이지를 고칠 필요가 없습니다. 버전마다 더해진 것:
 
@@ -110,6 +111,7 @@ Markdown 버전은 스텁 파일, 플러그인, 소스 모드 중 하나로 만�
 - 1.24: 선택형 Search v2 확장(`fuzzy`, `synonyms`, 가중 랭킹, `facets`, `assets/js/modootoday/chrome/search/` 지연 로드), 표준 라이브러리 전용 OpenAPI 3.x 정적 생성기(`modootoday-stubs --openapi=SPEC`), 선택형 `script/media/{images,og-cards}.mjs`, 빌드 시점 `modootoday.backlinks: true`, `layout: feed`를 감싼 얇은 `layout: changelog-feed`, 선택형 SAM `0.2.0-draft` / Agent Skills Discovery `0.2.0`(`lib/modootoday/marketplace/v02/`), `modootoday.marketplace`의 `aipref` / `c2pa` 사이드카 검증, `QA_TT=1` Trusted Types 강제 감사, `webmcp.js` `AbortSignal` 검사, `docs/recipes/standards/`·`docs/recipes/media/` 레시피가 추가됩니다. 기존 기본값(`0.1.0-draft`, `backlinks: false`)은 바뀌지 않습니다.
 - 2.0 (**호환성 변경**): 구 Sass 파셜 경로 37개(`core/chrome/`, `core/inline/`, `section/showcase/`, `section/structure/`)를 제거해 섀도잉 시 오류로 보고합니다([구 Sass 파셜 경로](customize.ko.md#구-sass-파셜-경로-다음-메이저-마이그레이션-매핑표) 참고). `modootoday-check`의 중첩 JSON-LD `strict-schema` 기본값을 `true`로(`--no-strict-schema` / `modootoday.schema.strict: false`로 해제 가능), `script/tokens-json` 기본 형식을 `$schema`가 포함된 DTCG `2025.10`으로(`--format=legacy` 지원) 전환합니다. `search.js`를 `chrome/search/{loader,query,fuzzy,rank,facets}.js`로 분리하고, 선택형 해시 기반 ESM 매니페스트(`modootoday.asset_version: hash`, `_data/esm_manifest.json`), 콜로케이션 컴포넌트 투영 시범(`src/components/content/callout/`, `script/components/components-build --check`), 점진적 CSS Anchor Positioning(`@supports (position-anchor: --mt-zoom)`)을 도입하며 ```` ```diff ```` 블록과 점진적 `tabs.js`를 유지합니다(`adr:modootoday/20261216141824`). 잔여 `md-*` / `--md-*` CSS 별칭은 없습니다.
 - 2.1: 결정론적 Sveltia CMS 스키마 생성기(`modootoday-stubs --cms=sveltia [--out=admin]`, [Sveltia CMS 설정](../recipes/standards/sveltia-cms.ko.md)), 다국어 OpenAPI `c: tabs` 샘플(`cURL`/`JavaScript`/`Python`) 및 선택형 클릭 실행 `openapi-try.js` 파사드(엄격한 CSP, HTTPS 전용, 초기 네트워크 없음), 무의존성 stdio Docs MCP 서버(`script/mcp/docs-mcp.mjs`)와 Cloudflare Worker `/mcp` 레시피([Docs MCP 브리지](../recipes/standards/mcp-bridge.ko.md)), `docs/guides/tools/` 아래 순수 정적 엄격 CSP 테마 커스터마이저를 추가합니다. 기존 `2.0` 기본값은 바뀌지 않습니다.
+- 2.2: 선택형 Track B Pagefind 색인(`modootoday.search.engine: pagefind`, `!remote?`·`>= 2.2.0` 워크플로 게이트, Track A는 Search v2 유지), 2차 `src/components/content/` 콜로케이션 확장, CSS 자산 해싱(`script/assets/css-manifest.mjs`, `_data/css_manifest.json`, `_includes/modootoday/assets/css-hashes.html`, [Pagefind와 자산 해싱](../recipes/standards/pagefind-and-hashing.ko.md)), 쿠키 없는 선택형 분석(`modootoday.analytics`: `plausible` | `umami` | `cloudflare`), 정적 폼 HTTPS 검증(`c: subscribe` / `contact`), 샌드박스 클릭 실행 `code-preview.js`([분석, 폼, 코드 미리보기](../recipes/standards/analytics-forms-preview.ko.md))를 추가합니다. 기존 기본값은 바뀌지 않습니다.
 
 `sections:` 항목이 `##` 제목보다 적어도 되던 1.0 이전 초안을 쓰고 있었다면, 남은 제목마다 `notes` 같은 이름만 추가하세요. 이제 개수가 같아야 하고, `modootoday-check`가 페이지와 두 개수를 알려 줍니다.
 

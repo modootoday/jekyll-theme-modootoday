@@ -2,7 +2,7 @@
 nav_order: 30
 title: Migrate and upgrade
 description: Move a site from another Jekyll theme, adopt the theme in an existing project, and upgrade between versions.
-last_modified_at: 2026-12-24T08:51:46+00:00
+last_modified_at: 2026-12-24T09:37:31+00:00
 ---
 # Migrate and upgrade
 
@@ -74,6 +74,7 @@ Read `CHANGELOG.md` for every version you skip. The [Public API](../reference/ap
 | 1.23 | 1.24 | Pin `~> 1.24` (with `remote_theme`, `@v1.24.0`). No page edits required. |
 | 1.24 | 2.0 | Pin `~> 2.0` (with `remote_theme`, `@v2.0.0`). Review the breaking changes checklist below. |
 | 2.0 | 2.1 | Pin `~> 2.1` (with `remote_theme`, `@v2.1.0`). No page edits required. |
+| 2.1 | 2.2 | Pin `~> 2.2` (with `remote_theme`, `@v2.2.0`). No page edits required. |
 
 None of these upgrades needs page edits. What each one adds:
 
@@ -106,6 +107,7 @@ None of these upgrades needs page edits. What each one adds:
 - 1.24: opt-in Search v2 enhancements (`fuzzy`, `synonyms`, weighted ranking, `facets`, lazy-loaded under `assets/js/modootoday/chrome/search/`), stdlib-only OpenAPI 3.x static generator (`modootoday-stubs --openapi=SPEC`), optional `script/media/{images,og-cards}.mjs`, opt-in build-time `modootoday.backlinks: true`, thin `layout: changelog-feed` wrapping `layout: feed`, opt-in SAM `0.2.0-draft` / Agent Skills Discovery `0.2.0` (`lib/modootoday/marketplace/v02/`), `aipref` / `c2pa` sidecar validation in `modootoday.marketplace`, `QA_TT=1` enforcing Trusted Types Playwright audit, `webmcp.js` `AbortSignal` check, and recipes under `docs/recipes/standards/` and `docs/recipes/media/`. Existing defaults (`0.1.0-draft`, `search.js` v1 behavior, `backlinks: false`) stay unchanged.
 - 2.0 (**breaking**): removes all 37 legacy Sass partial paths (`core/chrome/`, `core/inline/`, `section/showcase/`, `section/structure/`; shadowing them is now a checker error — see [Legacy Sass partial paths](customize.md#legacy-sass-partial-paths-next-major-migration-map)), flips `modootoday-check` nested JSON-LD `strict-schema` default to `true` (`--no-strict-schema` / `modootoday.schema.strict: false` opts out), flips `script/tokens-json` default format to DTCG `2025.10` with `$schema` (`--format=legacy` opts out), splits `search.js` into `chrome/search/{loader,query,fuzzy,rank,facets}.js`, adds opt-in content-hashed ESM lookup (`modootoday.asset_version: hash` with `_data/esm_manifest.json`), introduces the colocated component projection pilot (`src/components/content/callout/`, `script/components/components-build --check`), adds progressive CSS Anchor Positioning (`@supports (position-anchor: --mt-zoom)`), and retains ```` ```diff ```` blocks and progressive `tabs.js` (`adr:modootoday/20261216141824`). Zero residual `md-*` / `--md-*` CSS aliases remain.
 - 2.1: adds deterministic Sveltia CMS schema generation (`modootoday-stubs --cms=sveltia [--out=admin]`, [Sveltia CMS setup](../recipes/standards/sveltia-cms.md)), multi-language OpenAPI `c: tabs` samples (`cURL`/`JavaScript`/`Python`) with opt-in click-to-run `openapi-try.js` facade (strict CSP, HTTPS-only, zero initial network), zero-dependency stdio Docs MCP server (`script/mcp/docs-mcp.mjs`) plus Cloudflare Worker `/mcp` recipe ([Docs MCP bridge](../recipes/standards/mcp-bridge.md)), and the pure static strict-CSP Theme Customizer under `docs/guides/tools/`. Existing `2.0` defaults stay unchanged.
+- 2.2: adds opt-in Track B Pagefind indexing (`modootoday.search.engine: pagefind`, starter workflow gated `>= 2.2.0` on `!remote?`, lazy strict-CSP client adapter keeping Search v2 default on Track A), Wave 2 `src/components/content/` colocation expansion, CSS asset hashing (`script/assets/css-manifest.mjs`, `_data/css_manifest.json`, `_includes/modootoday/assets/css-hashes.html`, [Pagefind and asset hashing](../recipes/standards/pagefind-and-hashing.md)), opt-in cookieless analytics (`modootoday.analytics`: `plausible` | `umami` | `cloudflare`), HTTPS form endpoint validation (`c: subscribe` / `contact`), and sandboxed click-to-load `code-preview.js` ([Analytics, forms, and previews](../recipes/standards/analytics-forms-preview.md)). Existing defaults stay unchanged.
 
 If your pages come from a pre-1.0 draft that allowed fewer `sections:` items than `##` headings, add a plain name (such as `notes`) for each remaining heading: the count must now match, and `modootoday-check` reports the page and both numbers.
 
