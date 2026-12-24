@@ -1,7 +1,7 @@
 ---
 id: adr:modootoday/20261224084504
 title: Opt-in Pagefind adapter, Wave 2 component colocation, and CSS asset hashing
-status: draft
+status: active
 created: 2026-12-24T08:45:04Z
 updated: 2026-12-24T08:45:04Z
 rel:

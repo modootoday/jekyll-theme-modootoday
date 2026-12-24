@@ -1,12 +1,12 @@
 ---
 lang: ko
 permalink: /ko/recipes/standards/pagefind-and-hashing/
-source_rev: sha256:48413efe19dd
+source_rev: sha256:ec4193d352d6
 translation_of: true
 nav_order: 50
 title: Pagefind와 자산 해싱
 description: 대규모 Track B 사이트에서 선택형 Pagefind 검색을 켜고 콜로케이션 컴포넌트와 CSS 스타일시트 해시 매니페스트를 함께 운영하는 방법입니다.
-last_modified_at: 2026-12-24T09:37:31+00:00
+last_modified_at: 2026-12-24T09:42:18+00:00
 ---
 # Pagefind와 자산 해싱
 
@@ -24,7 +24,7 @@ modootoday:
 
 - **Track B (`actions`, 테마 `>= 2.2.0`)**: 스타터 워크플로가 `_site` 빌드 뒤에 Pagefind 색인 단계를 자동으로 추가합니다.
 - **Track A (`remote_theme`)**: Actions 빌드 단계 없이 `engine: pagefind`를 지정하면 `modootoday-check`가 경고합니다. 기본 GitHub Pages에서는 `builtin`을 유지하세요.
-- `assets/js/modootoday/chrome/search/`의 지연 로드 어댑터는 `builtin`일 때 0바이트이며 네트워크 요청이 없고, 엄격한 CSP와 Trusted Types(`textContent` 전용)를 지킵니다.
+- 지연 로드 어댑터(`assets/js/modootoday/chrome/search/pagefind.js`, `data-engine="pagefind"` 및 선택 `data-pagefind-path`로 활성)는 `builtin`일 때 0바이트이며 네트워크 요청이 없고, 엄격한 CSP와 Trusted Types(`textContent` 전용)를 지킵니다.
 
 ## 2. ES 모듈과 CSS 스타일시트 해싱
 

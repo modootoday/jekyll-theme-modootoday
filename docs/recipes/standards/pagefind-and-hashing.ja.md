@@ -1,12 +1,12 @@
 ---
 lang: ja
 permalink: /ja/recipes/standards/pagefind-and-hashing/
-source_rev: sha256:48413efe19dd
+source_rev: sha256:ec4193d352d6
 translation_of: true
 nav_order: 50
 title: Pagefind とアセットハッシュ
 description: 大規模な Track B サイトで任意の Pagefind 検索を有効にし、コロケーション配置のコンポーネントと CSS ハッシュを運用する手順です。
-last_modified_at: 2026-12-24T09:37:31+00:00
+last_modified_at: 2026-12-24T09:42:18+00:00
 ---
 # Pagefind とアセットハッシュ
 
@@ -24,7 +24,7 @@ modootoday:
 
 - **Track B（`actions`、テーマ `>= 2.2.0`）**: スターターワークフローが `_site` のビルド後に Pagefind インデックス作成ステップを自動追加します。
 - **Track A（`remote_theme`）**: Actions ビルドなしで `engine: pagefind` を指定すると `modootoday-check` が警告します。クラシックな GitHub Pages では `builtin` を使ってください。
-- `assets/js/modootoday/chrome/search/` の遅延アダプターは `builtin` 時に 0 バイト・通信ゼロで、厳格な CSP と Trusted Types（`textContent` のみ）を守ります。
+- 遅延アダプター（`assets/js/modootoday/chrome/search/pagefind.js`、`data-engine="pagefind"` と任意の `data-pagefind-path` で有効）は `builtin` 時に 0 バイト・通信ゼロで、厳格な CSP と Trusted Types（`textContent` のみ）を守ります。
 
 ## 2. ES モジュールと CSS のハッシュ化
 

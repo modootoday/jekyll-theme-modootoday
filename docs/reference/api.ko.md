@@ -2,11 +2,11 @@
 lang: ko
 permalink: /ko/reference/api/
 translation_of: true
-source_rev: sha256:3433aafea8fa
+source_rev: sha256:648db92b6f57
 nav_order: 10
 title: 공개 API
 description: 이 테마가 사이트용으로 문서화한 이름, 클래스, include, 파일을 정리합니다. 이들은 메이저 버전 안에서 그대로 유지되며, 바뀌는 방식도 설명합니다.
-last_modified_at: 2026-12-24T09:37:31+00:00
+last_modified_at: 2026-12-24T09:42:18+00:00
 ---
 # 공개 API
 
@@ -130,7 +130,7 @@ last_modified_at: 2026-12-24T09:37:31+00:00
 | 글 끝 | `article.mt-doc` | `.mt-share` 버튼, `nav.mt-post-nav`, `section.mt-related`, `.mt-news-correction`, `.mt-news-sources` | `[data-part]` = share, post-nav, related, sources |
 | 글 카드 | `article.mt-card-post` | `.mt-card-post-cover`, `.mt-card-post-meta`, `.mt-card-post-title`, `.mt-card-post-excerpt` | `.mt-card-post-featured`, `[data-kind=news]`, `.mt-post-list[data-variant=list\|grid\|magazine]` |
 | 뉴스 첫 화면 | `div.mt-news-top` | `.mt-news-lead`, `.mt-news-secondary`, `section.mt-news-latest`, `section.mt-news-section` | `[data-category]`, `.mt-badge[data-variant=breaking\|live]` |
-| 검색 | `search.mt-search` | 입력란, `.mt-search-results` | `[data-match=terms]`, `[data-compact]`, `[data-results]`, `[data-webmcp]`, `[data-palette]` |
+| 검색 | `search.mt-search` | 입력란, `.mt-search-results` | `[data-match=terms]`, `[data-compact]`, `[data-results]`, `[data-webmcp]`, `[data-palette]`, `[data-engine=pagefind]` |
 | 필터 | `[data-mt-filter]` | `div.mt-filter`, `.mt-filter-chips[role=group]` > `button[aria-pressed]` | `[data-facet]`, 빠진 항목의 `[hidden]` |
 | 차트 | `figure.mt-chart` | `.mt-chart-canvas`(차트 모듈이 캡션을 이름으로 단 `canvas[role=img]`를 그리기 전까지 `[hidden]`), `.mt-chart-data` > `div.mt-table` > `table`(`figure.mt-chart table`, 그린 뒤에는 `details` > `summary` 안으로 접힘), `figcaption` | `[data-type]`, `[data-opts]`, 색 훅 `--mt-chart-1`~`--mt-chart-8`, `--mt-chart-grid`, `--mt-chart-text` |
 | 위젯 | `section.mt-c-widget`, `.mt-widget`을 단 사이트의 custom element | `.mt-widget-fallback`(섹션 텍스트 또는 `widget.fallback` 문장, 요소가 정의되면 숨김) | `[data-props]`(props의 JSON) |
