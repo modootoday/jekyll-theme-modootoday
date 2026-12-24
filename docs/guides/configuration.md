@@ -8,7 +8,7 @@ sections:
   - head
   - i18n
   - registry
-last_modified_at: 2026-12-24T00:26:57+00:00
+last_modified_at: 2026-12-24T09:44:24+00:00
 ---
 # Configuration
 
@@ -72,11 +72,12 @@ A description that starts with a release number in bold marks a key, or the newe
 | `pwa` | off | **1.7** `enabled: true` links a web app manifest built from the site title, `theme_color` and the brand mark, so browsers can install the site, and registers a service worker for offline reading; `precache:` lists more site paths to keep (a page can add itself with front matter `pwa: precache`); `shortcuts:` and `screenshots:` add the app icon's menu and the install dialog's pictures; `push:` (**1.20**) adds opt-in BYO Web Push (`vapid_public_key`, `subscribe_url`, optional `unsubscribe_url`) paired with `c: push`. `enabled: kill` ships a worker that removes itself. See [Installable site](../recipes/pwa.md). |
 | `header` | `{compact_title: true}` | `compact_title: false` keeps the site name beside the logo on phones. |
 | `csp` | none | `strict` loads the early theme script from a file instead of inline. |
-| `asset_version` | `theme` | What `?v=` adds to theme file URLs: `theme` the version, `build` also the commit, `hash` (**2.0**) per-module content hash from `_data/esm_manifest.json` (fallback to `theme`), `false` nothing. See [Performance](performance.md#versioned-asset-urls). |
+| `asset_version` | `theme` | What `?v=` adds to theme file URLs: `theme` the version, `build` also the commit, `hash` (**2.0** ESM, **2.2** CSS) per-file content hash from `_data/esm_manifest.json` and `_data/css_manifest.json` (fallback to `theme`), `false` nothing. See [Performance](performance.md#versioned-asset-urls). |
 | `viewport_fit` | `cover` | `auto` keeps the page clear of a phone's notch. See [Accessibility](accessibility.md#settings). |
 | `theme_color` | page background | Browser bar color: one `"#hex"`, `{light: "#hex", dark: "#hex"}`, or `false` for none. |
 | `edit_url` | none | **1.7** Start of the "Edit this page" link URL, ending in `/`; or `auto`: the repository, branch and folder GitHub Pages builds from (below). |
 | `feedback` | off | **1.7** A row under the page, a map (example under Head and SEO): `issues` is `auto`, a repository's issues URL such as `https://github.com/OWNER/REPO/issues`, or `false`, and adds a link to report an issue; `helpful` is `true` or `false`, and `true` adds a question with two answers on whether the page helped, which needs `issues`; `discuss` is an http(s) URL, such as the repository's Discussions page, and adds a link to it; `labels` is a list of label names given to the prefilled issues. Front matter `feedback: false` hides the row on one page. |
+| `analytics` | off | **2.2** Opt-in cookieless analytics (`provider: plausible\|umami\|cloudflare`, optional `src` and `integrity`; `domain` for Plausible, `website_id` and `src` for Umami, `token` for Cloudflare). External `https://` scripts emit `crossorigin="anonymous"` and require SRI `integrity`; self-hosted `/...` paths use `relative_url` without `crossorigin`. See [Analytics, forms, and previews](../recipes/standards/analytics-forms-preview.md). |
 | `comments` | off | **1.16** Opt-in click-to-load comment facade (`provider: giscus`, `repo: OWNER/REPO`, `repo_id`, `category`, `category_id`; optional `mapping`, `strict`, `reactions_enabled`, `emit_metadata`, `input_position`, `lang`, `theme`, `discussion_url`). Sends zero third-party requests until the reader clicks the button; shown on `post` and `news-article` unless `comments: false`, or on any `doc` with `comments: true`. Requires explicit CSP exceptions (`script-src https://giscus.app`, `frame-src https://giscus.app`); see [CSP](../recipes/csp.md#comments). |
 | `build_link` | `false` | **1.7** `true` adds "Built from" and the commit the site was built from, linked to it on GitHub. |
 | `archive` | none | Tag and category page URLs, such as `{tags: /tags/, categories: /categories/}`. Post footers link there; see [Posts and archives](../reference/api.md#posts-and-archives). |
