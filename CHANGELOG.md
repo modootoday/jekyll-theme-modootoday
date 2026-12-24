@@ -11,10 +11,13 @@ The content rules have their own version header (`md-components v1`) in [RULES.m
 - Add OpenAPI 3.1 webhooks and GraphQL/AsyncAPI generators
 - Add stdlib BibTeX/CSL-JSON and Jupyter notebook converters
 - Wire --academic CLI, refresh README tables, promote v2.3.0 ADRs (adr:modootoday/20261224135001, adr:modootoday/20261224135002, adr:modootoday/20261224135003, adr:modootoday/20261224135004)
+- Colocate Waves 3-4 components to reach 26/56
+- Add AEO audit report, SSRF-safe external link check, and translation lag CLI
 
 ### Changed
 
 - Stage v2.3.0 recipes and upgrade, api, roadmap updates (adr:modootoday/20261224135001, adr:modootoday/20261224135002, adr:modootoday/20261224135003, adr:modootoday/20261224135004)
+- Stage v2.4.0 audit-and-localization recipe and upgrade, api, roadmap updates (adr:modootoday/20261224135005, adr:modootoday/20261224135006)
 
 ### Fixed
 
