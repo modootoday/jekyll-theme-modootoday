@@ -2,7 +2,7 @@
 nav_order: 30
 title: Academic publishing
 description: Convert BibTeX or CSL-JSON bibliographies and Jupyter notebooks into static md-components v1 pages compatible with print paper mode and static MathML.
-last_modified_at: 2026-12-24T13:55:26+00:00
+last_modified_at: 2026-12-24T13:59:07+00:00
 ---
 # Academic publishing
 
@@ -21,7 +21,7 @@ modootoday-stubs . --academic=bib:references.json --out=docs/papers --check
 Supported BibTeX entry types include `article`, `inproceedings`, `book`, `misc`, `techreport`, and `phdthesis`, plus CSL-JSON arrays/objects. Output files:
 
 - `_data/publications.yml`: deterministically sorted records (`id`, `type`, `title`, `authors`, `year`, `venue`, `doi`, `url`).
-- `<out>/bibliography.md`: static citation page with `layout: doc`, zero raw HTML, safe URL scheme checks (`https://`/`http://`), and DOI validation.
+- `<out>/index.md` (default `out`: `publications`): static citation page with `layout: doc`, `print: paper`, zero raw HTML, safe URL scheme checks (`https://`/`http://`), and DOI validation.
 
 ## 2. Jupyter `.ipynb` notebooks
 

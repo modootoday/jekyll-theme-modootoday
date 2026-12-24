@@ -1,12 +1,12 @@
 ---
 lang: ja
 permalink: /ja/recipes/standards/api-specs/
-source_rev: sha256:0167bb4fea24
+source_rev: sha256:6de1d41593e2
 translation_of: true
 nav_order: 70
 title: マルチプロトコル API 仕様
 description: 標準ライブラリ Ruby のみで OpenAPI 3.1 の Webhook とスキーマ、GraphQL SDL、AsyncAPI から静的参照ページを生成する手順です。
-last_modified_at: 2026-12-24T13:55:26+00:00
+last_modified_at: 2026-12-24T13:59:07+00:00
 ---
 # マルチプロトコル API 仕様
 
@@ -33,8 +33,8 @@ modootoday-stubs . --spec=asyncapi:asyncapi.yaml --out=docs/api/events --check
 
 | 仕様種別 | 入力形式 | 出力内容 |
 | --- | --- | --- |
-| `graphql` | `.graphql` / `.gql` SDL | `Query`、`Mutation`、`Subscription`、object/input/enum/interface/union/scalar 型と説明 |
-| `asyncapi` | AsyncAPI 2.x/3.x JSON または YAML | チャネル、オペレーション、メッセージペイロード、バインディング概要 |
+| `graphql` | `.graphql` / `.gql` SDL | `index.md`、`operations.md`、`types.md`（既定 `graphql-reference`） |
+| `asyncapi` | AsyncAPI 2.x/3.x JSON または YAML | `index.md`、`channels.md`（既定 `asyncapi-reference`） |
 
 どちらのジェネレーターも標準ライブラリ Ruby（`JSON.parse`、`YAML.safe_load_file`、線形走査）のみを使い、不正な仕様種別や安全でない `--out` パス（`\0`、`\`、先頭 `/`、`..`）を拒否し、生 HTML なしの `layout: doc` front matter を出力します。
 

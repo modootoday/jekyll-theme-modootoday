@@ -1,12 +1,12 @@
 ---
 lang: ko
 permalink: /ko/recipes/standards/api-specs/
-source_rev: sha256:0167bb4fea24
+source_rev: sha256:6de1d41593e2
 translation_of: true
 nav_order: 70
 title: 다중 프로토콜 API 명세
 description: 표준 라이브러리 Ruby만으로 OpenAPI 3.1 웹훅과 스키마, GraphQL SDL, AsyncAPI 문서에서 정적 md-components v1 참조 페이지를 생성하는 방법입니다.
-last_modified_at: 2026-12-24T13:55:26+00:00
+last_modified_at: 2026-12-24T13:59:07+00:00
 ---
 # 다중 프로토콜 API 명세
 
@@ -33,8 +33,8 @@ modootoday-stubs . --spec=asyncapi:asyncapi.yaml --out=docs/api/events --check
 
 | 명세 종류 | 입력 형식 | 출력 내용 |
 | --- | --- | --- |
-| `graphql` | `.graphql` / `.gql` SDL | `Query`, `Mutation`, `Subscription`, object/input/enum/interface/union/scalar 타입과 설명 |
-| `asyncapi` | AsyncAPI 2.x/3.x JSON 또는 YAML | 채널, 오퍼레이션, 메시지 페이로드, 바인딩 요약 |
+| `graphql` | `.graphql` / `.gql` SDL | `index.md`, `operations.md`, `types.md`(기본 `graphql-reference`) |
+| `asyncapi` | AsyncAPI 2.x/3.x JSON 또는 YAML | `index.md`, `channels.md`(기본 `asyncapi-reference`) |
 
 두 생성기 모두 표준 라이브러리 Ruby(`JSON.parse`, `YAML.safe_load_file`, 선형 스캐닝)만 쓰며, 알 수 없는 명세 종류와 안전하지 않은 `--out` 경로(`\0`, `\`, 선행 `/`, `..`)를 거부하고 원시 HTML 없는 `layout: doc` front matter를 출력합니다.
 

@@ -2,7 +2,7 @@
 nav_order: 30
 title: Docs MCP bridge
 description: Serve theme documentation to coding agents over local stdio JSON-RPC or a stateless Cloudflare Worker MCP endpoint using static llms.txt and search shards.
-last_modified_at: 2026-12-24T13:55:26+00:00
+last_modified_at: 2026-12-24T13:59:07+00:00
 ---
 # Docs MCP bridge
 
@@ -36,7 +36,7 @@ npx wrangler deploy
 What `worker-mcp.mjs` provides out of the box:
 
 - **Streamable HTTP MCP (`2025-03-26`) on `POST /mcp`**: JSON-RPC 2.0 `initialize`, `notifications/initialized`, `tools/list`, and `tools/call` (`search_docs`, `list_pages`, `get_page`) over published `llms.txt`, Search v2 JSON shards, and Markdown twins.
-- **Request guards**: strict HTTP method filtering, optional `ALLOWED_ORIGINS` allowlist on `POST`, `Content-Type: application/json`, body-size cap, and same-origin path containment rejecting `..`, `%2e%2e`, `\`, `\0`, and `//`.
+- **Request guards**: strict HTTP method filtering (`POST`/`OPTIONS` -> `405`), optional `ALLOWED_ORIGINS` allowlist on `POST` (`403`), `Content-Type: application/json` (`415`), `16 KiB` body cap (`413`), and same-origin path containment rejecting `..`, `%2e%2e`, `\`, `\0`, and `//`.
 - **Markdown negotiation**: for non-`/mcp` `GET`/`HEAD` requests sending `Accept: text/markdown`, serves the matching `.md` twin with `Content-Type: text/markdown; charset=utf-8`, `Vary: Accept`, and RFC 8288 `Link` discovery headers (`rel="alternate"` and `rel="describedby"` to `/llms.txt`).
 - **Fail-closed errors**: returns sanitized errors without leaking stack traces or upstream origin details.
 

@@ -1,12 +1,12 @@
 ---
 lang: ja
 permalink: /ja/recipes/standards/mcp-bridge/
-source_rev: sha256:dc2b479b72cd
+source_rev: sha256:313bb3e281cc
 translation_of: true
 nav_order: 30
 title: Docs MCP ブリッジ
 description: 静的 llms.txt と検索シャードを使い、ローカル stdio JSON-RPC やステートレス Cloudflare Worker からコーディングエージェントへ文書を配信します。
-last_modified_at: 2026-12-24T13:55:26+00:00
+last_modified_at: 2026-12-24T13:59:07+00:00
 ---
 # Docs MCP ブリッジ
 
@@ -40,7 +40,7 @@ npx wrangler deploy
 `worker-mcp.mjs` が標準で提供する機能:
 
 - **`POST /mcp` Streamable HTTP MCP（`2025-03-26`）**: 公開済みの `llms.txt`、Search v2 JSON シャード、Markdown 版を使って JSON-RPC 2.0 `initialize`、`notifications/initialized`、`tools/list`、`tools/call`（`search_docs`、`list_pages`、`get_page`）を処理します。
-- **リクエスト保護**: 許可 HTTP メソッド制限、`POST` に対する `ALLOWED_ORIGINS` 許可リスト、`Content-Type: application/json`、本文バイト上限、`..`・`%2e%2e`・`\`・`\0`・`//` を拒否する同一オリジンパス検証。
+- **リクエスト保護**: 許可 HTTP メソッド制限（`POST`/`OPTIONS` 以外は `405`）、`POST` に対する `ALLOWED_ORIGINS` 許可リスト（`403`）、`Content-Type: application/json`（`415`）、`16 KiB` 本文上限（`413`）、`..`・`%2e%2e`・`\`・`\0`・`//` を拒否する同一オリジンパス検証。
 - **Markdown ネゴシエーション**: `/mcp` 以外の `GET`/`HEAD` リクエストが `Accept: text/markdown` を送ると、対応する `.md` 版を `Content-Type: text/markdown; charset=utf-8`、`Vary: Accept`、RFC 8288 `Link` ヘッダー（`rel="alternate"` と `/llms.txt` への `rel="describedby"`）付きで返します。
 - **フェイルクローズ**: スタックトレースやオリジン内部情報を漏らさず、安全なエラーだけを返します。
 

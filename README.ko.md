@@ -108,8 +108,10 @@ bundle exec modootoday-check . _site
 | `--openapi=SPEC` | generate deterministic `md-components v1` API reference pages from an OpenAPI 3.x JSON or YAML spec (default output: `SRC/api-reference`) |
 | `--samples` | with `--openapi=SPEC`, emit multi-language `c: tabs` request samples (`cURL`, `JavaScript`, `Python`) |
 | `--try-it` | with `--openapi=SPEC`, emit `openapi_try:` front matter payloads for the opt-in `openapi-try` click-to-run facade |
+| `--spec=KIND:PATH` | generate deterministic `md-components v1` reference pages from `graphql:PATH` (SDL) or `asyncapi:PATH` (2.x/3.x JSON/YAML) |
+| `--academic=KIND:PATH` | convert `bib:FILE` (BibTeX/CSL-JSON) or `ipynb:PATH` (nbformat v4) into static `md-components v1` files |
 | `--cms=sveltia` | generate deterministic Sveltia CMS `config.yml` and `index.html` from site contracts (default output: `SRC/admin`) |
-| `--out=DIR` | output directory relative to `SRC` for `--openapi=SPEC` (`api-reference`) or `--cms=sveltia` (`admin`) |
+| `--out=DIR` | output directory relative to `SRC` for `--openapi`, `--spec`, `--academic`, or `--cms` |
 | `--write` | write the planned stubs; files whose content is already right are not touched |
 | `--check` | write nothing; exit 1 when a stub is missing, out of date or orphaned |
 | `--no-prune` | keep orphan stubs (by default a twin stub whose page is gone, an alias stub no page wants, or a record page whose record is gone, is deleted) |
@@ -121,10 +123,8 @@ bundle exec modootoday-check . _site
 <!-- stubs:end -->
 ## AI 에이전트
 
-- `guide.md`의 Markdown 버전은 `/guide/index.md`이며 본문 텍스트 그대로이고(소스 파일을 가리키는 링크는 사이트 주소로 바뀝니다), `rel="alternate" type="text/markdown"`으로 연결됩니다.
-- `llms.txt`와 `llms-full.txt`는 `/`와 각 `/<lang>/` 아래에 있습니다.
-- Jekyll 4에서는 `plugins: [jekyll-theme-modootoday]`가 만들고, 기본 GitHub Pages 빌드는 파일 하나짜리 스텁을 씁니다. 스텁은 `modootoday-stubs SRC --twins --write`가 씁니다.
-- 선택 URL 별칭(`modootoday.aliases`): `/guide.md`(Markdown 버전 그대로)와 `/guide.html`(`/guide/`로 리다이렉트)은 `modootoday-stubs SRC --aliases --write`가 만듭니다.
+- 각 `guide.md`의 Markdown 버전은 `/guide/index.md`에 있으며(`rel="alternate" type="text/markdown"`, 소스 링크는 사이트 주소로 변환) `llms.txt`·`llms-full.txt`는 `/`와 각 `/<lang>/` 아래에 있습니다.
+- Jekyll 4(`plugins: [jekyll-theme-modootoday]`)는 자동 생성하며, 기본 GitHub Pages는 `modootoday-stubs SRC --twins --write`(별칭 `/guide.md`·`/guide.html`은 `--aliases --write`)를 씁니다.
 - 소스 모드와 `modootoday-marketplace`(Static Agent Marketplace `0.1.0-draft`)를 포함한 자세한 내용: [AI 에이전트 가이드](https://modootoday.github.io/jekyll-theme-modootoday/ko/guides/agents/), 계약은 [RULES.md §5a](RULES.md#5a-markdown-twins), 이 저장소의 [llms.txt](https://modootoday.github.io/jekyll-theme-modootoday/llms.txt).
 
 ## 가이드

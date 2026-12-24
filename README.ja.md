@@ -108,8 +108,10 @@ bundle exec modootoday-check . _site
 | `--openapi=SPEC` | generate deterministic `md-components v1` API reference pages from an OpenAPI 3.x JSON or YAML spec (default output: `SRC/api-reference`) |
 | `--samples` | with `--openapi=SPEC`, emit multi-language `c: tabs` request samples (`cURL`, `JavaScript`, `Python`) |
 | `--try-it` | with `--openapi=SPEC`, emit `openapi_try:` front matter payloads for the opt-in `openapi-try` click-to-run facade |
+| `--spec=KIND:PATH` | generate deterministic `md-components v1` reference pages from `graphql:PATH` (SDL) or `asyncapi:PATH` (2.x/3.x JSON/YAML) |
+| `--academic=KIND:PATH` | convert `bib:FILE` (BibTeX/CSL-JSON) or `ipynb:PATH` (nbformat v4) into static `md-components v1` files |
 | `--cms=sveltia` | generate deterministic Sveltia CMS `config.yml` and `index.html` from site contracts (default output: `SRC/admin`) |
-| `--out=DIR` | output directory relative to `SRC` for `--openapi=SPEC` (`api-reference`) or `--cms=sveltia` (`admin`) |
+| `--out=DIR` | output directory relative to `SRC` for `--openapi`, `--spec`, `--academic`, or `--cms` |
 | `--write` | write the planned stubs; files whose content is already right are not touched |
 | `--check` | write nothing; exit 1 when a stub is missing, out of date or orphaned |
 | `--no-prune` | keep orphan stubs (by default a twin stub whose page is gone, an alias stub no page wants, or a record page whose record is gone, is deleted) |
@@ -121,10 +123,8 @@ bundle exec modootoday-check . _site
 <!-- stubs:end -->
 ## AI エージェント
 
-- `guide.md` の Markdown 版は `/guide/index.md` にあり、本文のテキストそのままで(ソースファイルを指すリンクはサイトの URL に変わります)、`rel="alternate" type="text/markdown"` でリンクされます。
-- `llms.txt` と `llms-full.txt` は `/` と各 `/<lang>/` の下にあります。
-- Jekyll 4 では `plugins: [jekyll-theme-modootoday]` が作ります。従来の GitHub Pages のビルドは 1 ファイルのスタブを使い、スタブは `modootoday-stubs SRC --twins --write` が書きます。
-- 任意の URL エイリアス（`modootoday.aliases`）: `/guide.md`（Markdown 版そのもの）と `/guide.html`（`/guide/` へのリダイレクト）は `modootoday-stubs SRC --aliases --write` が作ります。
+- 各 `guide.md` の Markdown 版は `/guide/index.md` にあり（`rel="alternate" type="text/markdown"`、ソースリンクはサイト URL へ変換）、`llms.txt`・`llms-full.txt` は `/` と各 `/<lang>/` の下にあります。
+- Jekyll 4（`plugins: [jekyll-theme-modootoday]`）が自動生成し、従来の GitHub Pages は `modootoday-stubs SRC --twins --write`（エイリアス `/guide.md`・`/guide.html` は `--aliases --write`）を使います。
 - ソースモードと `modootoday-marketplace`（Static Agent Marketplace `0.1.0-draft`）を含む詳細: [AI エージェントのガイド](https://modootoday.github.io/jekyll-theme-modootoday/ja/guides/agents/)、契約は [RULES.md §5a](RULES.md#5a-markdown-twins)、このリポジトリの [llms.txt](https://modootoday.github.io/jekyll-theme-modootoday/llms.txt)。
 
 ## ガイド

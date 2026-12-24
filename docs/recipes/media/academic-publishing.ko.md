@@ -1,12 +1,12 @@
 ---
 lang: ko
 permalink: /ko/recipes/media/academic-publishing/
-source_rev: sha256:a69e07acf993
+source_rev: sha256:49db4f5710b5
 translation_of: true
 nav_order: 30
 title: 학술 출판과 노트북
 description: BibTeX 또는 CSL-JSON 참고 문헌과 Jupyter 노트북을 print paper 모드 및 정적 MathML과 호환되는 md-components v1 정적 페이지로 변환합니다.
-last_modified_at: 2026-12-24T13:55:26+00:00
+last_modified_at: 2026-12-24T13:59:07+00:00
 ---
 # 학술 출판과 노트북
 
@@ -25,7 +25,7 @@ modootoday-stubs . --academic=bib:references.json --out=docs/papers --check
 지원하는 BibTeX 항목 유형은 `article`, `inproceedings`, `book`, `misc`, `techreport`, `phdthesis`이며 CSL-JSON 배열·객체도 지원합니다. 출력 파일:
 
 - `_data/publications.yml`: 결정론적으로 정렬된 레코드(`id`, `type`, `title`, `authors`, `year`, `venue`, `doi`, `url`).
-- `<out>/bibliography.md`: 원시 HTML 없는 `layout: doc` 정적 인용 페이지(`https://`/`http://` URL 허용 목록 및 DOI 검증).
+- `<out>/index.md`(기본 `out`: `publications`): 원시 HTML 없는 `layout: doc`, `print: paper` 정적 인용 페이지(`https://`/`http://` URL 허용 목록 및 DOI 검증).
 
 ## 2. Jupyter `.ipynb` 노트북
 

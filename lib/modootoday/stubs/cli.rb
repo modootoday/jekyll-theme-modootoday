@@ -4,7 +4,7 @@ module Modootoday
   module Stubs
     # Command line: options, modes (preview by default, --write, --check) and exit codes.
     module CLI
-      USAGE = "usage: modootoday-stubs SRC [--twins] [--aliases] [--records[=SET,...]] [--pwa] [--last-modified] [--source-revs] [--openapi=SPEC [--samples] [--try-it] [--out=DIR]] [--spec=KIND:PATH [--out=DIR]] [--cms=sveltia [--out=DIR]] [--write | --check] [--no-prune] [--json] [--quiet]"
+      USAGE = "usage: modootoday-stubs SRC [--twins] [--aliases] [--records[=SET,...]] [--pwa] [--last-modified] [--source-revs] [--openapi=SPEC [--samples] [--try-it] [--out=DIR]] [--spec=KIND:PATH [--out=DIR]] [--academic=KIND:PATH [--out=DIR]] [--cms=sveltia [--out=DIR]] [--write | --check] [--no-prune] [--json] [--quiet]"
       # Single source for --help and the README "Commands" table (script/readme-commands).
       OPTIONS = [
         ["SRC", "the site source; without `--write` or `--check` nothing is written and the planned creates, updates and deletes are listed"],
@@ -18,8 +18,9 @@ module Modootoday
         ["--samples", "with `--openapi=SPEC`, emit multi-language `c: tabs` request samples (`cURL`, `JavaScript`, `Python`)"],
         ["--try-it", "with `--openapi=SPEC`, emit `openapi_try:` front matter payloads for the opt-in `openapi-try` click-to-run facade"],
         ["--spec=KIND:PATH", "generate deterministic `md-components v1` reference pages from `graphql:PATH` (SDL) or `asyncapi:PATH` (2.x/3.x JSON/YAML)"],
+        ["--academic=KIND:PATH", "convert `bib:FILE` (BibTeX/CSL-JSON) or `ipynb:PATH` (nbformat v4) into static `md-components v1` files"],
         ["--cms=sveltia", "generate deterministic Sveltia CMS `config.yml` and `index.html` from site contracts (default output: `SRC/admin`)"],
-        ["--out=DIR", "output directory relative to `SRC` for `--openapi`, `--spec`, or `--cms`"],
+        ["--out=DIR", "output directory relative to `SRC` for `--openapi`, `--spec`, `--academic`, or `--cms`"],
         ["--write", "write the planned stubs; files whose content is already right are not touched"],
         ["--check", "write nothing; exit 1 when a stub is missing, out of date or orphaned"],
         ["--no-prune", "keep orphan stubs (by default a twin stub whose page is gone, an alias stub no page wants, or a record page whose record is gone, is deleted)"],
@@ -40,9 +41,10 @@ module Modootoday
         sets = opts.find { |a| a.start_with?("--records=") }&.delete_prefix("--records=")&.split(",")
         openapi = opts.find { |a| a.start_with?("--openapi=") }&.delete_prefix("--openapi=")
         spec_arg = opts.find { |a| a.start_with?("--spec=") }&.delete_prefix("--spec=")
+        acad_arg = opts.find { |a| a.start_with?("--academic=") }&.delete_prefix("--academic=")
         cms = opts.find { |a| a.start_with?("--cms=") }&.delete_prefix("--cms=")
         out_opt = opts.find { |a| a.start_with?("--out=") }&.delete_prefix("--out=")
-        opts = opts.map { |a| a.start_with?("--records=") ? "--records" : (a.start_with?("--openapi=", "--spec=", "--cms=", "--out=") ? nil : a) }.compact
+        opts = opts.map { |a| a.start_with?("--records=") ? "--records" : (a.start_with?("--openapi=", "--spec=", "--academic=", "--cms=", "--out=") ? nil : a) }.compact
         bad = opts - FLAGS
         return usage("unknown option #{bad.first}") unless bad.empty?
         return usage("give one SRC") unless pos.size == 1
@@ -50,6 +52,7 @@ module Modootoday
         return usage("--records=: name at least one set") if sets && sets.empty?
         return run_openapi(pos.first, openapi, out_opt || "api-reference", opts) if openapi
         return Specs::Runner.run(pos.first, spec_arg, out_opt, opts) if spec_arg
+        return Academic::Runner.run(pos.first, acad_arg, out_opt, opts) if acad_arg
         return run_cms(pos.first, cms, out_opt || "admin", opts) if cms
 
         kinds = KINDS.select { |flag, _| opts.include?(flag) }.values

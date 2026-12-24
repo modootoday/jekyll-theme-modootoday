@@ -1,7 +1,7 @@
 ---
 id: adr:modootoday/20261224135001
 title: Deployable zero-dependency Cloudflare Worker for Streamable HTTP MCP and Markdown negotiation
-status: draft
+status: active
 created: 2026-12-24T13:50:01Z
 updated: 2026-12-24T13:50:01Z
 rel:

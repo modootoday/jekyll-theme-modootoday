@@ -144,4 +144,31 @@ class AcademicStubsTest < Minitest::Test
       assert_raises(Modootoday::Stubs::DataError) { Modootoday::Stubs::Academic::Bibtex.run(d, bib_path, out_dir: "pub", write: true) }
     end
   end
+
+  def test_cli_academic_bib_and_ipynb_and_errors
+    require "open3"
+    exe = File.expand_path("../../exe/modootoday-stubs", __dir__)
+    Dir.mktmpdir do |d|
+      bib_path = File.join(d, "refs.bib")
+      File.write(bib_path, BIB)
+      out, st = Open3.capture2e(RbConfig.ruby, exe, d, "--academic=bib:#{bib_path}", "--write", "--json")
+      assert st.success?, out
+      assert_includes out, '"_data/publications.yml"'
+      assert File.file?(File.join(d, "publications/index.md"))
+
+      _o, bad_st = Open3.capture2e(RbConfig.ruby, exe, d, "--academic=docx:a.docx")
+      assert_equal 2, bad_st.exitstatus
+
+      _o, trav_st = Open3.capture2e(RbConfig.ruby, exe, d, "--academic=bib:#{bib_path}", "--out=../escape")
+      assert_equal 3, trav_st.exitstatus
+
+      nb_path = File.join(d, "demo.ipynb")
+      png = Base64.strict_encode64("\x89PNG\r\n\x1a\nOK")
+      nb = { "nbformat" => 4, "metadata" => {}, "cells" => [{ "cell_type" => "code", "source" => ["1\n"], "outputs" => [{ "output_type" => "display_data", "data" => { "image/png" => png } }] }] }
+      File.write(nb_path, JSON.generate(nb))
+      out2, st2 = Open3.capture2e(RbConfig.ruby, exe, d, "--academic=ipynb:#{nb_path}", "--out=notes", "--write")
+      assert st2.success?, out2
+      assert_equal "\x89PNG\r\n\x1a\nOK".b, File.binread(File.join(d, "notes/assets/demo-1.png"))
+    end
+  end
 end
