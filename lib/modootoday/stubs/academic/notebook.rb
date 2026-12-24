@@ -3,6 +3,7 @@
 require "base64"
 require "fileutils"
 require "json"
+require "yaml"
 require_relative "bibtex"
 
 module Modootoday
@@ -17,6 +18,7 @@ module Modootoday
         ANSI_CSI = /\e\[[0-9;?]*[ -\/]*[@-~]/
         ANSI_OSC = /\e\][^\a\e]*(?:\a|\e\\)/
         RAW_HTML_LINE = /\A\s*<\/?[a-zA-Z!][^\n]*>\s*\z/
+        RAW_HTML_INLINE = /<\/?(?:script|iframe|style|object|embed|svg|div|span|a|img|form|input|button|link|meta|base|audio|video)\b|<!--/i
         IMAGE_TYPES = { "image/png" => "png", "image/jpeg" => "jpg" }.freeze
 
         module_function
@@ -37,7 +39,11 @@ module Modootoday
         end
 
         def sanitize_markdown(src)
-          src.lines.map { |line| line.match?(RAW_HTML_LINE) ? "[raw HTML omitted]\n" : line }.join.strip
+          in_fence = false
+          src.lines.map do |line|
+            in_fence = !in_fence if line.lstrip.start_with?("```", "~~~")
+            !in_fence && (line.match?(RAW_HTML_LINE) || line.match?(RAW_HTML_INLINE)) ? "[raw HTML omitted]\n" : line
+          end.join.strip
         end
 
         def extract_stem(input_path)
@@ -100,7 +106,8 @@ module Modootoday
           stem, lang, assets = extract_stem(input_path), sanitize_lang(nb), {}
           title = nb.dig("metadata", "title").to_s.strip.gsub(/[\r\n]/, " ")
           title = stem.tr("-", " ").capitalize if title.empty?
-          parts = ["---", "title: #{title}", "layout: doc", "print: paper", "---", "", "# #{title}"]
+          fm = YAML.dump({ "title" => title, "layout" => "doc", "print" => "paper" })
+          parts = ["#{fm}---", "", "# #{title}"]
           nb["cells"].each do |cell|
             next unless cell.is_a?(Hash)
             raw = join_src(cell["source"])

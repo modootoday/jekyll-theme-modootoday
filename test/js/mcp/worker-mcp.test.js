@@ -86,6 +86,17 @@ test("worker-mcp enforces Origin, method, Content-Type, body cap, and path guard
     method: "POST", headers: { "content-type": "application/json" }, body: "x".repeat(17000),
   }), env);
   assert.strictEqual(tooBig.status, 413);
+
+  const utf8Big = await worker.fetch(new Request("https://example.com/mcp", {
+    method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ q: "가".repeat(6000) }),
+  }), env);
+  assert.strictEqual(utf8Big.status, 413);
+
+  const unsetOpt = await worker.fetch(new Request("https://example.com/mcp", {
+    method: "OPTIONS", headers: { origin: "https://evil.example" },
+  }), { SITE_ORIGIN: "https://example.com", ASSETS: makeMockAssets() });
+  assert.strictEqual(unsetOpt.status, 403);
+  assert.strictEqual(unsetOpt.headers.get("access-control-allow-origin"), null);
 });
 
 test("worker-mcp negotiates Accept: text/markdown with Vary and Link discovery headers", async () => {
@@ -99,6 +110,9 @@ test("worker-mcp negotiates Accept: text/markdown with Vary and Link discovery h
   assert.match(md.headers.get("link"), /rel="alternate"; type="text\/markdown"/);
   assert.match(md.headers.get("link"), /\/llms\.txt/);
   assert.match(await md.text(), /Markdown twin body/);
+
+  const enc = await worker.fetch(new Request("https://example.com/a%3B%2C%3E%22b/", { headers: { accept: "text/html" } }), env);
+  assert.doesNotMatch(enc.headers.get("link"), /<[^>]*[;,"]/);
 
   const html = await worker.fetch(new Request("https://example.com/guide/", { headers: { accept: "text/html" } }), env);
   assert.strictEqual(html.status, 200);

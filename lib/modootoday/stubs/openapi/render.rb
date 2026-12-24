@@ -43,7 +43,8 @@ module Modootoday
 
         def write(src, changes)
           changes.each do |c|
-            full = File.join(src, c[:path])
+            full = File.expand_path(src)
+            c[:path].split("/").each { |seg| full = File.join(full, seg); raise DataError, "symlink: #{full}" if File.symlink?(full) }
             FileUtils.mkdir_p(File.dirname(full))
             File.write(full, c[:content], encoding: "UTF-8")
           end

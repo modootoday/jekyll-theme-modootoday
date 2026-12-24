@@ -32,7 +32,7 @@ module Modootoday
           cur = File.expand_path(src)
           rel.split("/").each do |seg|
             cur = File.join(cur, seg)
-            raise DataError, "refusing to write through symlink: #{cur}" if File.exist?(cur) && File.lstat(cur).symlink?
+            raise DataError, "refusing to write through symlink: #{cur}" if File.symlink?(cur)
           end
         end
 
