@@ -5,7 +5,7 @@ status: active
 created: 2026-11-03T21:05:03Z
 updated: 2026-11-04T22:35:43Z
 rel:
-  governs: [_sass/modootoday/components/core/inline/_code-copy.scss, assets/js/modootoday/content/code-copy.js, _includes/modootoday/markdown/code.html]
+  governs: [_sass/modootoday/components/content/_code-copy.scss, assets/js/modootoday/content/code-copy.js, _includes/modootoday/markdown/code.html]
 ---
 
 # The code copy button is a 32px icon button named by aria-label, in the title bar or a reserved strip, with a polite status

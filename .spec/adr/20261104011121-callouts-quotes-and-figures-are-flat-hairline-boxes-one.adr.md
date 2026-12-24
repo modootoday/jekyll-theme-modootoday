@@ -5,7 +5,7 @@ status: active
 created: 2026-11-04T01:11:21Z
 updated: 2026-11-04T01:12:42Z
 rel:
-  governs: [_sass/modootoday/components/core/inline/_callout.scss, _sass/modootoday/components/core/inline/_figure.scss, _sass/modootoday/components/core/inline/_embed.scss, _sass/modootoday/components/section/showcase/_quote.scss, _sass/modootoday/base/_prose.scss]
+  governs: [_sass/modootoday/components/content/_callout.scss, _sass/modootoday/components/media/_figure.scss, _sass/modootoday/components/media/_embed.scss, _sass/modootoday/components/showcase/_quote.scss, _sass/modootoday/base/_prose.scss]
 ---
 
 # Callouts, quotes and figures are flat: hairline boxes, one quote rule and the illustration tag above the art

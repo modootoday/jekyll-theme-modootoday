@@ -5,7 +5,7 @@ status: active
 created: 2026-11-04T17:21:46Z
 updated: 2026-11-04T17:22:05Z
 rel:
-  governs: [_sass/modootoday/kit, _sass/modootoday/components/core/inline/_cta.scss]
+  governs: [_sass/modootoday/kit, _sass/modootoday/components/marketing/_cta.scss]
 ---
 
 # Primary actions are neutral; the accent fills nothing by default

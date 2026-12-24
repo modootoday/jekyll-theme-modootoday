@@ -5,7 +5,7 @@ status: active
 created: 2026-12-22T22:35:02Z
 updated: 2026-12-22T23:35:00Z
 rel:
-  governs: [assets/js/modootoday/pwa/push.js, assets/js/modootoday/pwa/push-worker.js, _includes/modootoday/pwa/sw.js, _includes/modootoday/pwa/head.html, _includes/modootoday/pwa/push.html, _sass/modootoday/components/section/showcase/_push.scss, assets/css/modootoday/showcase/push.scss, lib/modootoday/check/config/keys/serving/pwa_push.rb, lib/modootoday/check/config/keys/serving/pwa.rb, lib/modootoday/check/build/pwa/worker.rb, lib/modootoday/check/page/component_rules.rb]
+  governs: [assets/js/modootoday/pwa/push.js, assets/js/modootoday/pwa/push-worker.js, _includes/modootoday/pwa/sw.js, _includes/modootoday/pwa/head.html, _includes/modootoday/pwa/push.html, _sass/modootoday/components/showcase/_push.scss, assets/css/modootoday/showcase/push.scss, lib/modootoday/check/config/keys/serving/pwa_push.rb, lib/modootoday/check/config/keys/serving/pwa.rb, lib/modootoday/check/build/pwa/worker.rb, lib/modootoday/check/page/component_rules.rb]
   depends_on: [adr:modootoday/20261219133600, adr:modootoday/20261220181502, adr:modootoday/20261222021004]
 ---
 

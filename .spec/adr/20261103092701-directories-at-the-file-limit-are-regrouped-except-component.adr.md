@@ -5,7 +5,7 @@ status: active
 created: 2026-11-03T09:27:01Z
 updated: 2026-11-03T09:27:23Z
 rel:
-  governs: [lib/modootoday/check/config/keys, test/layouts, test/support, _sass/modootoday/components/core/inline]
+  governs: [lib/modootoday/check/config/keys, test/layouts, test/support, _sass/modootoday/components/content]
   depends_on: [adr:modootoday/20261103002031]
 ---
 

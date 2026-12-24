@@ -5,7 +5,7 @@ status: active
 created: 2026-10-29T23:30:00Z
 updated: 2026-11-11T03:30:00Z
 rel:
-  governs: [_sass/modootoday/components/core/chrome/_theme-toggle.scss, _sass/modootoday/components/search/_search.scss, test/system/audit/first-paint.mjs]
+  governs: [_sass/modootoday/components/chrome/_theme-toggle.scss, _sass/modootoday/components/search/_search.scss, test/system/audit/first-paint.mjs]
 ---
 
 # Header controls render at first paint

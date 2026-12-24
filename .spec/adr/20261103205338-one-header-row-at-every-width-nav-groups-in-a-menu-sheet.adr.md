@@ -5,7 +5,7 @@ status: active
 created: 2026-11-03T20:53:38Z
 updated: 2026-11-03T20:53:53Z
 rel:
-  governs: [_sass/modootoday/components/core/chrome, _includes/modootoday/chrome]
+  governs: [_sass/modootoday/components/chrome, _includes/modootoday/chrome]
 ---
 
 # One header row at every width; nav groups in a menu sheet below 64rem; anchors offset by scroll-padding only
