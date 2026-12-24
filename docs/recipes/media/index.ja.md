@@ -6,7 +6,7 @@ translation_of: true
 nav_order: 45
 title: メディアと OpenAPI ワークフロー
 description: 純粋な Liquid ビルドに依存関係を増やさず、レスポンシブ AVIF/WebP 画像、決定論的な OG カード、複数リポジトリ静的文書を作るレシピです。
-last_modified_at: 2026-12-23T23:08:51+00:00
+last_modified_at: 2026-12-24T14:04:50+00:00
 ---
 # メディアと OpenAPI ワークフロー
 

@@ -6,7 +6,7 @@ translation_of: true
 nav_order: 45
 title: 미디어와 OpenAPI 워크플로
 description: 순수 Liquid 빌드에 의존성을 더하지 않고 반응형 AVIF/WebP 이미지, 결정론적 OG 카드, 다중 저장소 정적 문서를 생성하는 레시피입니다.
-last_modified_at: 2026-12-23T23:08:51+00:00
+last_modified_at: 2026-12-24T14:04:50+00:00
 ---
 # 미디어와 OpenAPI 워크플로
 

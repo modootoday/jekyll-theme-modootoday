@@ -2,7 +2,7 @@
 nav_order: 45
 title: Media and OpenAPI workflows
 description: Build-time recipes for generating responsive AVIF and WebP images, deterministic OpenGraph cards, and multi-repository static docs publishing.
-last_modified_at: 2026-12-23T23:08:51+00:00
+last_modified_at: 2026-12-24T14:04:50+00:00
 ---
 # Media and OpenAPI workflows
 
