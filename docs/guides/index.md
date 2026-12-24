@@ -2,7 +2,7 @@
 nav_order: 0
 title: Guides
 description: Install the theme, write your first pages, configure and customize it, then read the topic guides on agents, accessibility, performance and more.
-last_modified_at: 2026-12-17T02:33:51+00:00
+last_modified_at: 2026-12-24T09:03:08+00:00
 ---
 # Guides
 

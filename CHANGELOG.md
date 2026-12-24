@@ -6,6 +6,16 @@ The content rules have their own version header (`md-components v1`) in [RULES.m
 
 ## [Unreleased]
 
+### Added
+
+- Add Sveltia CMS generator and OpenAPI samples/try-it contract
+- Add static strict-CSP theme customizer tool
+- Wire page.openapi_try include and promote v2.1.0 ADRs (adr:modootoday/20261224084501, adr:modootoday/20261224084502, adr:modootoday/20261224084503)
+
+### Changed
+
+- Stage v2.1.0 recipes, mcp standard, and docs updates (adr:modootoday/20261224084501, adr:modootoday/20261224084502, adr:modootoday/20261224084503)
+
 ## [2.0.0] - 2026-12-24
 
 Visual: install pins update to `2.0.0` across docs home and install guides; docs `reference/changelog` gains the 2.0.0 release entry; no unintended visual changes to starter demos.

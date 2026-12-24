@@ -6,7 +6,7 @@ translation_of: true
 nav_order: 40
 title: Sveltia CMS セットアップ
 description: Jekyll のコレクション、言語、front matter 契約から決定論的な Sveltia CMS 静的設定と HTML 入口ページを生成します。
-last_modified_at: 2026-12-24T08:51:46+00:00
+last_modified_at: 2026-12-24T09:14:09+00:00
 ---
 # Sveltia CMS セットアップ
 
