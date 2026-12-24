@@ -1,17 +1,18 @@
 ---
 lang: ja
 permalink: /ja/guides/tools/theme-customizer/
+translation_of: true
 source_rev: sha256:f747622182f0
 nav_order: 10
 title: テーマカスタマイザー
-description: CSSOM でプリセット、アクセント色、ニュートラル、コントラスト、角丸、フォントを確認し、検証済みの設定スニペットをコピーできます。
+description: CSSOM でプリセット、アクセント色、ニュートラル、コントラスト、角丸、フォントを確認し、検証済みの _config.yml と Sass スニペットをコピーできます。
 sections:
   - c: widget
     name: customizer
     widget: theme-customizer
     props: {lang: ja}
   - how
-last_modified_at: 2026-12-24T08:52:34+00:00
+last_modified_at: 2026-12-24T08:56:40+00:00
 ---
 # テーマカスタマイザー
 
