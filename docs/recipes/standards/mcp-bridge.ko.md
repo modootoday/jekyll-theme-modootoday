@@ -1,12 +1,12 @@
 ---
 lang: ko
 permalink: /ko/recipes/standards/mcp-bridge/
-source_rev: sha256:9fdaaf14c4f1
+source_rev: sha256:dc2b479b72cd
 translation_of: true
 nav_order: 30
 title: Docs MCP 브리지
 description: 정적 llms.txt와 검색 샤드를 재사용해 로컬 stdio JSON-RPC 또는 무상태 Cloudflare Worker 엔드포인트로 코딩 에이전트에 문서를 제공합니다.
-last_modified_at: 2026-12-24T08:51:46+00:00
+last_modified_at: 2026-12-24T13:55:26+00:00
 ---
 # Docs MCP 브리지
 
@@ -26,48 +26,23 @@ node script/mcp/docs-mcp.mjs --site _site
 - `list_pages`: 언어 또는 URL 접두사로 색인된 페이지 목록을 반환합니다.
 - `get_page`: 바이트 상한 안에서 해당 Markdown 사본이나 발췌문을 안전하게 읽습니다.
 
-## 2. 무상태 Cloudflare Worker `/mcp` 브리지
+## 2. 배포 가능한 Cloudflare Worker `/mcp` 브리지
 
-원격 에이전트에는 공개된 GitHub Pages 정적 파일을 읽어 `POST /mcp`에 응답하는 얇은 Worker를 앞단에 둘 수 있습니다.
+원격 에이전트에는 저장소에 포함된 무의존성 Worker 템플릿 `script/mcp/worker-mcp.mjs`와 `script/mcp/wrangler.toml.example`을 복사해 배포하세요.
 
-```js
-export default {
-  async fetch(request, env) {
-    if (request.method !== "POST" || new URL(request.url).pathname !== "/mcp") {
-      return new Response("Not Found", { status: 404 });
-    }
-    const { id, method, params } = await request.json();
-    const base = env.DOCS_ORIGIN.replace(/\/$/, "");
-    if (method === "initialize") {
-      return Response.json({
-        jsonrpc: "2.0", id,
-        result: { protocolVersion: "2025-03-26", capabilities: { tools: {} }, serverInfo: { name: "docs-mcp", version: "1.0.0" } }
-      });
-    }
-    if (method === "tools/list") {
-      return Response.json({
-        jsonrpc: "2.0", id,
-        result: {
-          tools: [
-            { name: "search_docs", description: "Search docs shards", inputSchema: { type: "object", properties: { query: { type: "string" }, lang: { type: "string" } }, required: ["query"] } },
-            { name: "get_page", description: "Fetch Markdown twin", inputSchema: { type: "object", properties: { path: { type: "string" } }, required: ["path"] } }
-          ]
-        }
-      });
-    }
-    if (method === "tools/call" && params?.name === "search_docs") {
-      const lang = /^[a-z]{2}(-[A-Z]{2})?$/.test(params.arguments?.lang || "") ? `${params.arguments.lang}/` : "";
-      const shard = await (await fetch(`${base}/${lang}search.json`)).json();
-      const q = String(params.arguments?.query || "").toLowerCase();
-      const hits = shard.filter((e) => `${e.title} ${e.text || ""}`.toLowerCase().includes(q)).slice(0, 8);
-      return Response.json({ jsonrpc: "2.0", id, result: { content: [{ type: "text", text: JSON.stringify(hits) }] } });
-    }
-    return Response.json({ jsonrpc: "2.0", id, error: { code: -32601, message: "Method not found" } }, { status: 400 });
-  }
-};
+```sh
+cp script/mcp/worker-mcp.mjs worker-mcp.mjs
+cp script/mcp/wrangler.toml.example wrangler.toml
+# wrangler.toml에 SITE_ORIGIN(및 선택 ALLOWED_ORIGINS) 설정
+npx wrangler deploy
 ```
 
-Markdown 사본을 가져오기 전에 `params.arguments.path`가 허용된 상대 경로인지 확인하고 바이트 상한과 에지 캐시를 적용하세요.
+`worker-mcp.mjs`가 기본으로 제공하는 기능:
+
+- **`POST /mcp` Streamable HTTP MCP(`2025-03-26`)**: 공개된 `llms.txt`, Search v2 JSON 샤드, Markdown 사본 위에서 JSON-RPC 2.0 `initialize`, `notifications/initialized`, `tools/list`, `tools/call`(`search_docs`, `list_pages`, `get_page`)을 처리합니다.
+- **요청 가드**: 허용 HTTP 메서드 제한, `POST` 대상 `ALLOWED_ORIGINS` 허용 목록, `Content-Type: application/json`, 본문 바이트 상한, 그리고 `..`·`%2e%2e`·`\`·`\0`·`//`를 거부하는 동일 출처 경로 검증.
+- **Markdown 협상**: `/mcp` 외 `GET`/`HEAD` 요청이 `Accept: text/markdown`을 보내면 대응하는 `.md` 사본을 `Content-Type: text/markdown; charset=utf-8`, `Vary: Accept`, RFC 8288 `Link` 검색 헤더(`rel="alternate"`, `/llms.txt` 대상 `rel="describedby"`)와 함께 반환합니다.
+- **실패 시 안전 차단**: 스택 트레이스나 원본 출처 세부 정보를 노출하지 않고 정제된 오류만 반환합니다.
 
 ## 3. 호환성
 

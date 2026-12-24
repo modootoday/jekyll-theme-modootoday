@@ -1,12 +1,12 @@
 ---
 lang: ja
 permalink: /ja/recipes/standards/mcp-bridge/
-source_rev: sha256:9fdaaf14c4f1
+source_rev: sha256:dc2b479b72cd
 translation_of: true
 nav_order: 30
 title: Docs MCP ブリッジ
 description: 静的 llms.txt と検索シャードを使い、ローカル stdio JSON-RPC やステートレス Cloudflare Worker からコーディングエージェントへ文書を配信します。
-last_modified_at: 2026-12-24T08:51:46+00:00
+last_modified_at: 2026-12-24T13:55:26+00:00
 ---
 # Docs MCP ブリッジ
 
@@ -26,48 +26,23 @@ node script/mcp/docs-mcp.mjs --site _site
 - `list_pages`: 言語または URL プレフィックスでインデックス済みページを一覧します。
 - `get_page`: バイト上限内で該当の Markdown 版または抜粋を安全に読み込みます。
 
-## 2. ステートレス Cloudflare Worker `/mcp` ブリッジ
+## 2. デプロイ可能な Cloudflare Worker `/mcp` ブリッジ
 
-リモートエージェントには、公開済み GitHub Pages の静的ファイルを取得して `POST /mcp` に応答する薄い Worker を配置できます。
+リモートエージェントには、同梱の依存ゼロ Worker テンプレート `script/mcp/worker-mcp.mjs` と `script/mcp/wrangler.toml.example` をコピーしてデプロイできます。
 
-```js
-export default {
-  async fetch(request, env) {
-    if (request.method !== "POST" || new URL(request.url).pathname !== "/mcp") {
-      return new Response("Not Found", { status: 404 });
-    }
-    const { id, method, params } = await request.json();
-    const base = env.DOCS_ORIGIN.replace(/\/$/, "");
-    if (method === "initialize") {
-      return Response.json({
-        jsonrpc: "2.0", id,
-        result: { protocolVersion: "2025-03-26", capabilities: { tools: {} }, serverInfo: { name: "docs-mcp", version: "1.0.0" } }
-      });
-    }
-    if (method === "tools/list") {
-      return Response.json({
-        jsonrpc: "2.0", id,
-        result: {
-          tools: [
-            { name: "search_docs", description: "Search docs shards", inputSchema: { type: "object", properties: { query: { type: "string" }, lang: { type: "string" } }, required: ["query"] } },
-            { name: "get_page", description: "Fetch Markdown twin", inputSchema: { type: "object", properties: { path: { type: "string" } }, required: ["path"] } }
-          ]
-        }
-      });
-    }
-    if (method === "tools/call" && params?.name === "search_docs") {
-      const lang = /^[a-z]{2}(-[A-Z]{2})?$/.test(params.arguments?.lang || "") ? `${params.arguments.lang}/` : "";
-      const shard = await (await fetch(`${base}/${lang}search.json`)).json();
-      const q = String(params.arguments?.query || "").toLowerCase();
-      const hits = shard.filter((e) => `${e.title} ${e.text || ""}`.toLowerCase().includes(q)).slice(0, 8);
-      return Response.json({ jsonrpc: "2.0", id, result: { content: [{ type: "text", text: JSON.stringify(hits) }] } });
-    }
-    return Response.json({ jsonrpc: "2.0", id, error: { code: -32601, message: "Method not found" } }, { status: 400 });
-  }
-};
+```sh
+cp script/mcp/worker-mcp.mjs worker-mcp.mjs
+cp script/mcp/wrangler.toml.example wrangler.toml
+# wrangler.toml に SITE_ORIGIN（および任意の ALLOWED_ORIGINS）を設定
+npx wrangler deploy
 ```
 
-Markdown 版を取得する前に `params.arguments.path` が許可された相対パスか検証し、バイト上限とエッジキャッシュを適用してください。
+`worker-mcp.mjs` が標準で提供する機能:
+
+- **`POST /mcp` Streamable HTTP MCP（`2025-03-26`）**: 公開済みの `llms.txt`、Search v2 JSON シャード、Markdown 版を使って JSON-RPC 2.0 `initialize`、`notifications/initialized`、`tools/list`、`tools/call`（`search_docs`、`list_pages`、`get_page`）を処理します。
+- **リクエスト保護**: 許可 HTTP メソッド制限、`POST` に対する `ALLOWED_ORIGINS` 許可リスト、`Content-Type: application/json`、本文バイト上限、`..`・`%2e%2e`・`\`・`\0`・`//` を拒否する同一オリジンパス検証。
+- **Markdown ネゴシエーション**: `/mcp` 以外の `GET`/`HEAD` リクエストが `Accept: text/markdown` を送ると、対応する `.md` 版を `Content-Type: text/markdown; charset=utf-8`、`Vary: Accept`、RFC 8288 `Link` ヘッダー（`rel="alternate"` と `/llms.txt` への `rel="describedby"`）付きで返します。
+- **フェイルクローズ**: スタックトレースやオリジン内部情報を漏らさず、安全なエラーだけを返します。
 
 ## 3. 互換性
 

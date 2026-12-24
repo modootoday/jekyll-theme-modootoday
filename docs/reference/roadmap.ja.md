@@ -2,11 +2,11 @@
 lang: ja
 permalink: /ja/reference/roadmap/
 translation_of: true
-source_rev: sha256:b03a282d7e1a
+source_rev: sha256:b93aef079eb3
 nav_order: 50
 title: ロードマップ
 description: テーマがいまサポートしている機能、動作する環境とバージョン、次に計画している作業のテーマをまとめます。進み具合はリポジトリの Issue で追えます。
-last_modified_at: 2026-12-24T09:37:31+00:00
+last_modified_at: 2026-12-24T13:55:26+00:00
 ---
 # ロードマップ
 
@@ -45,6 +45,7 @@ last_modified_at: 2026-12-24T09:37:31+00:00
 - `2.0.0` の整理: 旧 Sass パーシャルパス 37 件を削除（`modootoday-check` エラー）、`strict-schema` 既定 `true`、DTCG `2025.10` 既定、`search.js` 分割（`loader`/`query`/`fuzzy`/`rank`/`facets`）、任意のハッシュ付き ESM マニフェスト（`asset_version: hash`）、コロケーション配置の試験投影（`src/components/content/callout/`）、段階的な CSS Anchor Positioning。
 - `2.1.0` の DX と AI/API: Sveltia CMS スキーマ生成（`modootoday-stubs --cms=sveltia`）、多言語 OpenAPI `c: tabs` サンプルとクリック実行 `openapi-try.js` ファサード、依存ゼロの stdio Docs MCP サーバー（`script/mcp/docs-mcp.mjs`）と Cloudflare Worker `/mcp` レシピ、`docs/guides/tools/` の静的・厳格 CSP テーマカスタマイザー。
 - `2.2.0` のスケールと仕上げ: Track B 任意の Pagefind（`modootoday.search.engine: pagefind`）、第 2 波 `src/components/content/` コロケーション、CSS アセットハッシュ化（`script/assets/css-manifest.mjs`）、Cookie レス `modootoday.analytics`（`plausible` | `umami` | `cloudflare`）、静的フォーム HTTPS 検証、サンドボックスクリック実行 `code-preview.js`。
+- `2.3.0` のエッジ MCP、マルチプロトコル仕様、学術出版、ローカル DX: デプロイ可能な Cloudflare Worker `/mcp`（`script/mcp/worker-mcp.mjs`）、OpenAPI 3.1 の `webhooks`・上限付きローカル `$ref`・例と GraphQL SDL・AsyncAPI（`--spec`）、標準ライブラリ BibTeX/CSL-JSON・`.ipynb` 変換（`--academic`）、ローカル開発ラッパー（`script/dev/serve.rb`）。
 
 ## 互換性
 
