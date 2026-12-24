@@ -5,6 +5,8 @@ $TMP/_site/p/index.html: .mt-illustration must be <figure role="img" aria-label=
 $TMP/_site/p/index.html: JSON-LD @graph.@id is not an absolute URL (#a)
 $TMP/_site/p/index.html: JSON-LD @graph.url is not an absolute URL (/a/)
 $TMP/_site/p/index.html: JSON-LD @graph.colour is not a schema.org property
+$TMP/_site/p/index.html: JSON-LD Organization (@graph.publisher) lacks required name
+$TMP/_site/p/index.html: JSON-LD @graph.publisher.url is not an absolute URL (/o/)
 $TMP/_site/p/index.html: JSON-LD @type Webpage is not in the schema.org vocabulary
 _sass/x.scss:2: @use/@forward (Ruby Sass on GitHub Pages copies it into the CSS untouched); use @import
 _sass/x.scss:3: @use/@forward (Ruby Sass on GitHub Pages copies it into the CSS untouched); use @import
@@ -18,8 +20,6 @@ index.md.txt: stub must set layout: twin
 $TMP/_site/index.md: twin is not byte-identical to the body of index.md
 $TMP/_site/llms.txt: must start with an H1 (llmstxt.org)
 $TMP/_site/llms-full.txt: does not contain the body of g.md
-md-components check: 20 problem(s)
-warning: $TMP/_site/p/index.html: JSON-LD Organization (@graph.publisher) lacks required name (a warning in a nested object, an error in the next major version)
+md-components check: 22 problem(s)
 warning: $TMP/_site/p/index.html: JSON-LD Organization (@graph.publisher) lacks recommended logo
-warning: $TMP/_site/p/index.html: JSON-LD @graph.publisher.url is not an absolute URL (/o/) (a warning in a nested object, an error in the next major version)
 exit 1

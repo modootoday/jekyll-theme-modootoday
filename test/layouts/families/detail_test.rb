@@ -38,7 +38,10 @@ class DetailLayoutsTest < Minitest::Test
       assert_includes html(s, "ep.md"), "Season 1 · Episode 3"
       assert_match(/<dl class="mt-detail-facts">.*Jekyll/m, html(s, "p.md"))
       out, st = check(src, s)
-      assert st.success?, out
+      refute st.success?, "e.md url-only tickets Offer is an error under v2.0 strict-schema default"
+      assert_includes out, "JSON-LD Offer (@graph.offers) lacks required price/priceSpecification"
+      out_ns, st_ns = check(src, s, "--no-strict-schema")
+      assert st_ns.success?, out_ns
     end
   end
 
@@ -107,7 +110,7 @@ class DetailLayoutsTest < Minitest::Test
       assert_includes html(s, "url.md"), '<a class="mt-detail-btn" href="https://example.com/url">Get tickets'
       refute_includes html(s, "url.md"), "<dt>Price</dt>"
       out, st = check(src, s)
-      assert st.success?, out
+      refute st.success?, "url.md url-only tickets Offer is an error under v2.0 strict-schema default"
       assert_includes out, "url.md: layout event: tickets: give {url, price, currency} so the event offer has a price"
       assert_includes out, "url/index.html: JSON-LD Offer (@graph.offers) lacks required price/priceSpecification"
       refute_match(%r{(free|paid|big|own)(\.md|/index\.html):}, out)

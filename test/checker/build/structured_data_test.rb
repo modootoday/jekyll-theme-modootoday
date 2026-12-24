@@ -49,9 +49,12 @@ class StructuredDataTest < Minitest::Test
 
   def test_an_offer_warning_names_the_front_matter_that_fixes_it
     r = run_on(ld(g(EVENT.merge("offers" => { "@type" => "Offer", "url" => "https://e.org/t/" }, "organizer" => { "@type" => "Organization" }))))
-    offer = r.warns.find { |w| w.include?("Offer (@graph.offers) lacks required price/priceSpecification") }
-    assert_equal "Offer (@graph.offers) lacks required price/priceSpecification#{OFFERS_HINT}#{NESTED_NOTE}", offer[/Offer \(.*/], r.warns.inspect
-    refute(r.warns.any? { |w| w.include?("@graph.organizer") && w.include?("schema: {offers") }, "only offers get the offers hint")
+    offer = r.errs.find { |e| e.include?("Offer (@graph.offers) lacks required price/priceSpecification") }
+    assert_equal "Offer (@graph.offers) lacks required price/priceSpecification#{OFFERS_HINT}", offer[/Offer \(.*/], r.errs.inspect
+    refute(r.errs.any? { |e| e.include?("@graph.organizer") && e.include?("schema: {offers") }, "only offers get the offers hint")
+    rw = run_on(ld(g(EVENT.merge("offers" => { "@type" => "Offer", "url" => "https://e.org/t/" }, "organizer" => { "@type" => "Organization" }))), "--no-strict-schema")
+    ow = rw.warns.find { |w| w.include?("Offer (@graph.offers) lacks required price/priceSpecification") }
+    assert_equal "Offer (@graph.offers) lacks required price/priceSpecification#{OFFERS_HINT}", ow[/Offer \(.*/], rw.warns.inspect
   end
 
   def test_nested_objects_are_checked_as_warnings
@@ -65,8 +68,10 @@ class StructuredDataTest < Minitest::Test
       { "location" => { "@type" => "Place", "event" => [{ "@type" => "Event", "name" => "Q" }] } } => "Event (@graph.location.event[0]) lacks required startDate",
     }.each do |extra, msg|
       r = run_on(ld(g(EVENT.merge(extra))))
-      assert_empty r.errs, "#{msg}: #{r.errs}"
-      assert(r.warns.any? { |w| w.include?(msg) && w.end_with?(NESTED_NOTE) }, "#{msg}: #{r.warns}")
+      assert(r.errs.any? { |e| e.include?(msg) }, "#{msg}: #{r.errs}")
+      rw = run_on(ld(g(EVENT.merge(extra))), "--no-strict-schema")
+      assert_empty rw.errs, "#{msg}: #{rw.errs}"
+      assert(rw.warns.any? { |w| w.include?(msg) }, "#{msg}: #{rw.warns}")
     end
   end
 
