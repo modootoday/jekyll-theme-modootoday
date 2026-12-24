@@ -4,7 +4,7 @@ module Modootoday
   module Stubs
     # Command line: options, modes (preview by default, --write, --check) and exit codes.
     module CLI
-      USAGE = "usage: modootoday-stubs SRC [--twins] [--aliases] [--records[=SET,...]] [--pwa] [--last-modified] [--source-revs] [--openapi=SPEC [--out=DIR]] [--write | --check] [--no-prune] [--json] [--quiet]"
+      USAGE = "usage: modootoday-stubs SRC [--twins] [--aliases] [--records[=SET,...]] [--pwa] [--last-modified] [--source-revs] [--openapi=SPEC [--samples] [--try-it] [--out=DIR]] [--cms=sveltia [--out=DIR]] [--write | --check] [--no-prune] [--json] [--quiet]"
       # Single source for --help and the README "Commands" table (script/readme-commands).
       OPTIONS = [
         ["SRC", "the site source; without `--write` or `--check` nothing is written and the planned creates, updates and deletes are listed"],
@@ -15,7 +15,10 @@ module Modootoday
         ["--last-modified", "set `last_modified_at:` in the front matter of every page, post and document of a collection with `output: true` to the author date of the newest commit that changed the file other than in that line (so committing the stamp does not move it); files git does not track, record pages, `layout: redirect` pages, PWA stubs and `last_modified_at: false` are left alone. Needs the full git history"],
         ["--source-revs", "write `_data/source_revs.yml` mapping each translated default-language page URL to its current `source_rev` hash for opt-in `modootoday.translation_lag: true` notices"],
         ["--openapi=SPEC", "generate deterministic `md-components v1` API reference pages from an OpenAPI 3.x JSON or YAML spec (default output: `SRC/api-reference`)"],
-        ["--out=DIR", "output directory relative to `SRC` for `--openapi=SPEC` (default: `api-reference`)"],
+        ["--samples", "with `--openapi=SPEC`, emit multi-language `c: tabs` request samples (`cURL`, `JavaScript`, `Python`)"],
+        ["--try-it", "with `--openapi=SPEC`, emit `openapi_try:` front matter payloads for the opt-in `openapi-try` click-to-run facade"],
+        ["--cms=sveltia", "generate deterministic Sveltia CMS `config.yml` and `index.html` from site contracts (default output: `SRC/admin`)"],
+        ["--out=DIR", "output directory relative to `SRC` for `--openapi=SPEC` (`api-reference`) or `--cms=sveltia` (`admin`)"],
         ["--write", "write the planned stubs; files whose content is already right are not touched"],
         ["--check", "write nothing; exit 1 when a stub is missing, out of date or orphaned"],
         ["--no-prune", "keep orphan stubs (by default a twin stub whose page is gone, an alias stub no page wants, or a record page whose record is gone, is deleted)"],
@@ -25,7 +28,7 @@ module Modootoday
         ["--version", "print the gem version and the rules version, such as `modootoday-stubs 1.13.0 (rules md-components v1)`"],
       ].freeze
       KINDS = { "--twins" => :twins, "--aliases" => :aliases, "--records" => :records, "--pwa" => :pwa, "--last-modified" => :last_modified, "--source-revs" => :source_revs }.freeze
-      FLAGS = (KINDS.keys + %w[--write --check --no-prune --prune --json --quiet]).freeze
+      FLAGS = (KINDS.keys + %w[--write --check --no-prune --prune --json --quiet --samples --try-it]).freeze
 
       module_function
 
@@ -35,24 +38,46 @@ module Modootoday
         opts, pos = argv.partition { |a| a.start_with?("-") }
         sets = opts.find { |a| a.start_with?("--records=") }&.delete_prefix("--records=")&.split(",")
         openapi = opts.find { |a| a.start_with?("--openapi=") }&.delete_prefix("--openapi=")
-        out_rel = opts.find { |a| a.start_with?("--out=") }&.delete_prefix("--out=") || "api-reference"
-        opts = opts.map { |a| a.start_with?("--records=") ? "--records" : (a.start_with?("--openapi=", "--out=") ? nil : a) }.compact
+        cms = opts.find { |a| a.start_with?("--cms=") }&.delete_prefix("--cms=")
+        out_opt = opts.find { |a| a.start_with?("--out=") }&.delete_prefix("--out=")
+        opts = opts.map { |a| a.start_with?("--records=") ? "--records" : (a.start_with?("--openapi=", "--cms=", "--out=") ? nil : a) }.compact
         bad = opts - FLAGS
         return usage("unknown option #{bad.first}") unless bad.empty?
         return usage("give one SRC") unless pos.size == 1
         return usage("--write and --check exclude each other") if opts.include?("--write") && opts.include?("--check")
         return usage("--records=: name at least one set") if sets && sets.empty?
-        return run_openapi(pos.first, openapi, out_rel, opts) if openapi
+        return run_openapi(pos.first, openapi, out_opt || "api-reference", opts) if openapi
+        return run_cms(pos.first, cms, out_opt || "admin", opts) if cms
 
         kinds = KINDS.select { |flag, _| opts.include?(flag) }.values
-        return usage("choose what to make: --twins, --aliases, --records, --pwa, --last-modified, --source-revs, --openapi=SPEC or a mix") if kinds.empty?
+        return usage("choose what to make: --twins, --aliases, --records, --pwa, --last-modified, --source-revs, --openapi=SPEC, --cms=sveltia or a mix") if kinds.empty?
         execute(pos.first, kinds, opts, { records: { only: sets } })
+      end
+
+      def run_cms(src, cms, out_rel, opts)
+        return usage("unsupported --cms=#{cms.inspect} (expected sveltia)") unless cms == "sveltia"
+
+        changes = CMS::Sveltia.plan(src, out_rel: out_rel)
+        mode = opts.include?("--write") ? "write" : (opts.include?("--check") ? "check" : "preview")
+        CMS::Sveltia.write(src, changes) if mode == "write"
+        if opts.include?("--json")
+          puts JSON.generate({ mode: mode, kinds: ["cms"], changes: changes.map { |c| c.slice(:path, :action, :reason) } })
+        elsif !opts.include?("--quiet") || (mode == "check" && !changes.empty?)
+          changes.each { |c| puts "#{c[:action]} #{c[:path]} (#{c[:reason]})" }
+        end
+        mode == "check" && !changes.empty? ? 1 : 0
+      rescue ConfigError => e
+        warn "modootoday-stubs: #{e.message}"
+        2
+      rescue DataError => e
+        warn "modootoday-stubs: #{e.message}"
+        3
       end
 
       def run_openapi(src, spec_path, out_rel, opts)
         return usage("--openapi=: give a spec file path") if spec_path.empty?
 
-        changes = OpenAPI::Render.plan(src, spec_path, out_rel: out_rel)
+        changes = OpenAPI::Render.plan(src, spec_path, out_rel: out_rel, samples: opts.include?("--samples"), try_it: opts.include?("--try-it"))
         mode = opts.include?("--write") ? "write" : (opts.include?("--check") ? "check" : "preview")
         OpenAPI::Render.write(src, changes) if mode == "write"
         if opts.include?("--json")

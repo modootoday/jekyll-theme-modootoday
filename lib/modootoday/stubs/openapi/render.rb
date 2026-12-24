@@ -11,7 +11,7 @@ module Modootoday
       module Render
         module_function
 
-        def pages(spec, out_rel: "api-reference")
+        def pages(spec, out_rel: "api-reference", samples: false, try_it: false)
           raw = out_rel.to_s
           raise DataError, "unsafe --out path #{out_rel.inspect}" if raw.include?("\0") || raw.include?("\\")
 
@@ -22,14 +22,14 @@ module Modootoday
           files = { "#{base}/index.md" => index_md(spec, groups, base) }
           groups.keys.sort.each do |tag|
             slug = slugify(tag)
-            files["#{base}/#{slug}.md"] = group_md(spec, tag, groups[tag], base, slug)
+            files["#{base}/#{slug}.md"] = group_md(spec, tag, groups[tag], base, slug, samples: samples, try_it: try_it)
           end
           files
         end
 
-        def plan(src, spec_path, out_rel: "api-reference")
+        def plan(src, spec_path, out_rel: "api-reference", samples: false, try_it: false)
           spec = Parser.load(File.expand_path(spec_path, src))
-          desired = pages(spec, out_rel: out_rel)
+          desired = pages(spec, out_rel: out_rel, samples: samples, try_it: try_it)
           desired.keys.sort.filter_map do |rel|
             full = File.join(src, rel)
             if !File.file?(full)
@@ -68,10 +68,13 @@ module Modootoday
           lines.join("\n") + "\n"
         end
 
-        def group_md(spec, tag, ops, base, slug)
+        def group_md(spec, tag, ops, base, slug, samples: false, try_it: false)
           title = "#{tag} API"
           desc = "#{spec[:title]} #{tag} endpoints."
-          lines = [front_matter(title, desc, "/#{base}/#{slug}/"), "# #{title}", ""]
+          extra = {}
+          extra["sections"] = Samples.section_defs(ops, method(:slugify)) if samples
+          extra["openapi_try"] = ops.map { |op| Samples.try_entry(spec, op) } if try_it
+          lines = [front_matter(title, desc, "/#{base}/#{slug}/", extra), "# #{title}", ""]
           ops.each do |op|
             lines << "## #{op[:method]} #{op[:path]}" << ""
             lines << op[:summary] << "" unless op[:summary].empty?
@@ -79,6 +82,7 @@ module Modootoday
             append_params(lines, op[:parameters])
             append_body(lines, op[:request_body])
             append_responses(lines, op[:responses])
+            Samples.append_tabs(lines, spec, op) if samples
           end
           lines.join("\n") + "\n"
         end
@@ -110,8 +114,8 @@ module Modootoday
           lines << ""
         end
 
-        def front_matter(title, desc, permalink)
-          YAML.dump({ "layout" => "doc", "title" => title, "description" => desc, "permalink" => permalink }) + "---\n\n"
+        def front_matter(title, desc, permalink, extra = {})
+          YAML.dump({ "layout" => "doc", "title" => title, "description" => desc, "permalink" => permalink }.merge(extra)) + "---\n\n"
         end
 
         def slugify(text)
