@@ -11,7 +11,7 @@ module Modootoday
       module Render
         module_function
 
-        def pages(spec, out_rel: "api-reference", samples: false, try_it: false)
+        def pages(spec, out_rel: "api-reference", samples: false, try_it: false, raw_doc: nil)
           raw = out_rel.to_s
           raise DataError, "unsafe --out path #{out_rel.inspect}" if raw.include?("\0") || raw.include?("\\")
 
@@ -19,17 +19,18 @@ module Modootoday
           raise DataError, "unsafe --out path #{out_rel.inspect}" if base.empty? || base.split("/").include?("..")
 
           groups = spec[:operations].group_by { |op| op[:tags].first || "general" }
-          files = { "#{base}/index.md" => index_md(spec, groups, base) }
-          groups.keys.sort.each do |tag|
-            slug = slugify(tag)
-            files["#{base}/#{slug}.md"] = group_md(spec, tag, groups[tag], base, slug, samples: samples, try_it: try_it)
-          end
+          hooks = raw_doc ? Schema.webhooks(raw_doc) : []
+          files = { "#{base}/index.md" => index_md(spec, groups, base, hooks: hooks) }
+          groups.keys.sort.each { |tag| files["#{base}/#{slugify(tag)}.md"] = group_md(spec, tag, groups[tag], base, slugify(tag), samples: samples, try_it: try_it, raw_doc: raw_doc) }
+          files["#{base}/webhooks.md"] = webhooks_md(spec, hooks, base) unless hooks.empty?
           files
         end
 
         def plan(src, spec_path, out_rel: "api-reference", samples: false, try_it: false)
-          spec = Parser.load(File.expand_path(spec_path, src))
-          desired = pages(spec, out_rel: out_rel, samples: samples, try_it: try_it)
+          full = File.expand_path(spec_path, src)
+          raw_doc = Schema.load_raw(full)
+          spec = Parser.validate(raw_doc, full)
+          desired = pages(spec, out_rel: out_rel, samples: samples, try_it: try_it, raw_doc: raw_doc)
           desired.keys.sort.filter_map do |rel|
             full = File.join(src, rel)
             if !File.file?(full)
@@ -48,7 +49,7 @@ module Modootoday
           end
         end
 
-        def index_md(spec, groups, base)
+        def index_md(spec, groups, base, hooks: [])
           desc = spec[:description].empty? ? "#{spec[:title]} OpenAPI #{spec[:openapi]} reference." : first_line(spec[:description])
           lines = [front_matter(spec[:title], desc, "/#{base}/"), "# #{spec[:title]}", ""]
           lines << spec[:description] << "" unless spec[:description].empty?
@@ -61,14 +62,16 @@ module Modootoday
           lines << "## Endpoints" << "" << "| Group | Method | Path | Summary |" << "| --- | --- | --- | --- |"
           groups.keys.sort.each do |tag|
             slug = slugify(tag)
-            groups[tag].each do |op|
-              lines << "| [#{cell(tag)}](#{slug}/) | `#{op[:method]}` | `#{cell(op[:path])}` | #{cell(op[:summary])} |"
-            end
+            groups[tag].each { |op| lines << "| [#{cell(tag)}](#{slug}/) | `#{op[:method]}` | `#{cell(op[:path])}` | #{cell(op[:summary])} |" }
+          end
+          unless hooks.empty?
+            lines << "" << "## Webhooks" << "" << "| Name | Method | Summary |" << "| --- | --- | --- |"
+            hooks.each { |h| lines << "| [#{cell(h[:name])}](webhooks/) | `#{h[:method]}` | #{cell(h[:summary])} |" }
           end
           lines.join("\n") + "\n"
         end
 
-        def group_md(spec, tag, ops, base, slug, samples: false, try_it: false)
+        def group_md(spec, tag, ops, base, slug, samples: false, try_it: false, raw_doc: nil)
           title = "#{tag} API"
           desc = "#{spec[:title]} #{tag} endpoints."
           extra = {}
@@ -81,8 +84,21 @@ module Modootoday
             lines << op[:description] << "" if !op[:description].empty? && op[:description] != op[:summary]
             append_params(lines, op[:parameters])
             append_body(lines, op[:request_body])
-            append_responses(lines, op[:responses])
+            examples = raw_doc ? Schema.response_examples(raw_doc, op[:path], op[:method]) : {}
+            append_responses(lines, op[:responses], examples)
             Samples.append_tabs(lines, spec, op) if samples
+          end
+          lines.join("\n") + "\n"
+        end
+
+        def webhooks_md(spec, hooks, base)
+          lines = [front_matter("#{spec[:title]} Webhooks", "OpenAPI webhook definitions.", "/#{base}/webhooks/"), "# #{spec[:title]} Webhooks", ""]
+          hooks.each do |h|
+            lines << "## #{h[:method]} #{h[:name]}" << ""
+            lines << h[:summary] << "" unless h[:summary].empty?
+            lines << h[:description] << "" if !h[:description].empty? && h[:description] != h[:summary]
+            append_body(lines, h[:request_body])
+            append_responses(lines, h[:responses], h[:responses].to_h { |r| [r[:code], r[:examples]] })
           end
           lines.join("\n") + "\n"
         end
@@ -91,10 +107,7 @@ module Modootoday
           return if params.empty?
 
           lines << "### Parameters" << "" << "| Name | In | Type | Required | Description |" << "| --- | --- | --- | --- | --- |"
-          params.each do |p|
-            req = p[:required] ? "yes" : "no"
-            lines << "| `#{cell(p[:name])}` | `#{cell(p[:in])}` | `#{cell(p[:type])}` | #{req} | #{cell(p[:description])} |"
-          end
+          params.each { |p| lines << "| `#{cell(p[:name])}` | `#{cell(p[:in])}` | `#{cell(p[:type])}` | #{p[:required] ? 'yes' : 'no'} | #{cell(p[:description])} |" }
           lines << ""
         end
 
@@ -106,12 +119,15 @@ module Modootoday
           lines << "```json" << JSON.pretty_generate(body[:schema]) << "```" << "" if body[:schema]
         end
 
-        def append_responses(lines, responses)
+        def append_responses(lines, responses, examples = {})
           return if responses.empty?
 
           lines << "### Responses" << "" << "| Status | Description |" << "| --- | --- |"
           responses.each { |r| lines << "| `#{cell(r[:code])}` | #{cell(r[:description])} |" }
           lines << ""
+          responses.each do |r|
+            Array(examples[r[:code]]).each { |ex| lines << "#### Example #{r[:code]} (#{ex[:name]})" << "" << "```json" << JSON.pretty_generate(ex[:value]) << "```" << "" }
+          end
         end
 
         def front_matter(title, desc, permalink, extra = {})
