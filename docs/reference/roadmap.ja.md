@@ -2,11 +2,11 @@
 lang: ja
 permalink: /ja/reference/roadmap/
 translation_of: true
-source_rev: sha256:29b58fe4fcb4
+source_rev: sha256:3c9603612dd5
 nav_order: 50
 title: ロードマップ
 description: テーマがいまサポートしている機能、動作する環境とバージョン、次に計画している作業のテーマをまとめます。進み具合はリポジトリの Issue で追えます。
-last_modified_at: 2026-12-24T00:26:57+00:00
+last_modified_at: 2026-12-24T08:51:46+00:00
 ---
 # ロードマップ
 
@@ -43,6 +43,7 @@ last_modified_at: 2026-12-24T00:26:57+00:00
 - 任意の 2パス・ヘッドレス Chromium PDF ビルド（`script/pdf/build-pdf.mjs`、しおり不一致チェックと `textContent` のみの `[data-mt-pdf-toc]` 目次差し込み）、条件付きスターターワークフロー PDF ステップ（`>= 1.23.0`、`modootoday.print.pdf: true`、条件付き `fonts-noto-cjk`）、front matter 表キャプション（`tables:`、`mt-t` カウンター、`print.table`）、ヘッダー（`modootoday.print.header`）、ワークブック表紙メタデータ（`edition`、`date`、`author`/`authors`）、自己完結型の[印刷と PDF の移行](../recipes/print-migration.ja.md)チェックリストとフィクスチャ。
 - 任意の Search v2（`fuzzy`、`synonyms`、重み付きランキング、`facets`）、標準ライブラリ専用 OpenAPI 3.x ジェネレーター（`modootoday-stubs --openapi`）、任意の `script/media/{images,og-cards}.mjs`、ビルド時 `modootoday.backlinks`、薄い `layout: changelog-feed`、任意の SAM `0.2.0-draft` / Agent Skills Discovery `0.2.0` ヘルパー、`aipref` / `c2pa` サイドカー検証、`QA_TT=1` Trusted Types 強制監査、`docs/recipes/standards/`・`docs/recipes/media/` レシピ。
 - `2.0.0` の整理: 旧 Sass パーシャルパス 37 件を削除（`modootoday-check` エラー）、`strict-schema` 既定 `true`、DTCG `2025.10` 既定、`search.js` 分割（`loader`/`query`/`fuzzy`/`rank`/`facets`）、任意のハッシュ付き ESM マニフェスト（`asset_version: hash`）、コロケーション配置の試験投影（`src/components/content/callout/`）、段階的な CSS Anchor Positioning。
+- `2.1.0` の DX と AI/API: Sveltia CMS スキーマ生成（`modootoday-stubs --cms=sveltia`）、多言語 OpenAPI `c: tabs` サンプルとクリック実行 `openapi-try.js` ファサード、依存ゼロの stdio Docs MCP サーバー（`script/mcp/docs-mcp.mjs`）と Cloudflare Worker `/mcp` レシピ、`docs/guides/tools/` の静的・厳格 CSP テーマカスタマイザー。
 
 ## 互換性
 

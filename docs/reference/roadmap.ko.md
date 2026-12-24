@@ -2,11 +2,11 @@
 lang: ko
 permalink: /ko/reference/roadmap/
 translation_of: true
-source_rev: sha256:29b58fe4fcb4
+source_rev: sha256:3c9603612dd5
 nav_order: 50
 title: 로드맵
 description: 테마가 지금 지원하는 것, 동작하는 환경과 버전, 다음에 계획한 작업의 주제를 정리합니다. 작업 진행은 저장소의 이슈에서 따라갈 수 있습니다.
-last_modified_at: 2026-12-24T00:26:57+00:00
+last_modified_at: 2026-12-24T08:51:46+00:00
 ---
 # 로드맵
 
@@ -43,6 +43,7 @@ last_modified_at: 2026-12-24T00:26:57+00:00
 - 선택형 2패스 헤드리스 Chromium PDF 빌드(`script/pdf/build-pdf.mjs`, 북마크 불일치 검사 및 `textContent` 전용 `[data-mt-pdf-toc]` 목차 채우기), 조건부 스타터 워크플로 PDF 단계(`>= 1.23.0`, `modootoday.print.pdf: true`, 조건부 `fonts-noto-cjk`), front matter 표 캡션(`tables:`, `mt-t` 카운터, `print.table`), 머리글(`modootoday.print.header`), 교재 표지 메타데이터(`edition`, `date`, `author`/`authors`), 자체 완결형 [인쇄 및 PDF 마이그레이션](../recipes/print-migration.ko.md) 체크리스트와 픽스처.
 - 선택형 Search v2(`fuzzy`, `synonyms`, 가중 랭킹, `facets`), 표준 라이브러리 전용 OpenAPI 3.x 생성기(`modootoday-stubs --openapi`), 선택형 `script/media/{images,og-cards}.mjs`, 빌드 시점 `modootoday.backlinks`, 얇은 `layout: changelog-feed`, 선택형 SAM `0.2.0-draft` / Agent Skills Discovery `0.2.0` 도우미, `aipref` / `c2pa` 사이드카 검증, `QA_TT=1` Trusted Types 강제 감사, `docs/recipes/standards/`·`docs/recipes/media/` 레시피.
 - `2.0.0` 정리: 구 Sass 파셜 경로 37개 제거(`modootoday-check` 오류), `strict-schema` 기본 `true`, DTCG `2025.10` 기본, `search.js` 모듈 분리(`loader`/`query`/`fuzzy`/`rank`/`facets`), 선택형 해시 기반 ESM 매니페스트(`asset_version: hash`), 콜로케이션 컴포넌트 투영 시범(`src/components/content/callout/`), 점진적 CSS Anchor Positioning.
+- `2.1.0` DX와 AI/API: Sveltia CMS 스키마 생성기(`modootoday-stubs --cms=sveltia`), 다국어 OpenAPI `c: tabs` 샘플 및 클릭 실행 `openapi-try.js` 파사드, 무의존성 stdio Docs MCP 서버(`script/mcp/docs-mcp.mjs`)와 Cloudflare Worker `/mcp` 레시피, `docs/guides/tools/` 정적 엄격 CSP 테마 커스터마이저.
 
 ## 호환성
 
