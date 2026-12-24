@@ -2,11 +2,11 @@
 lang: ko
 permalink: /ko/reference/roadmap/
 translation_of: true
-source_rev: sha256:3c9603612dd5
+source_rev: sha256:b03a282d7e1a
 nav_order: 50
 title: 로드맵
 description: 테마가 지금 지원하는 것, 동작하는 환경과 버전, 다음에 계획한 작업의 주제를 정리합니다. 작업 진행은 저장소의 이슈에서 따라갈 수 있습니다.
-last_modified_at: 2026-12-24T08:51:46+00:00
+last_modified_at: 2026-12-24T09:37:31+00:00
 ---
 # 로드맵
 
@@ -44,6 +44,7 @@ last_modified_at: 2026-12-24T08:51:46+00:00
 - 선택형 Search v2(`fuzzy`, `synonyms`, 가중 랭킹, `facets`), 표준 라이브러리 전용 OpenAPI 3.x 생성기(`modootoday-stubs --openapi`), 선택형 `script/media/{images,og-cards}.mjs`, 빌드 시점 `modootoday.backlinks`, 얇은 `layout: changelog-feed`, 선택형 SAM `0.2.0-draft` / Agent Skills Discovery `0.2.0` 도우미, `aipref` / `c2pa` 사이드카 검증, `QA_TT=1` Trusted Types 강제 감사, `docs/recipes/standards/`·`docs/recipes/media/` 레시피.
 - `2.0.0` 정리: 구 Sass 파셜 경로 37개 제거(`modootoday-check` 오류), `strict-schema` 기본 `true`, DTCG `2025.10` 기본, `search.js` 모듈 분리(`loader`/`query`/`fuzzy`/`rank`/`facets`), 선택형 해시 기반 ESM 매니페스트(`asset_version: hash`), 콜로케이션 컴포넌트 투영 시범(`src/components/content/callout/`), 점진적 CSS Anchor Positioning.
 - `2.1.0` DX와 AI/API: Sveltia CMS 스키마 생성기(`modootoday-stubs --cms=sveltia`), 다국어 OpenAPI `c: tabs` 샘플 및 클릭 실행 `openapi-try.js` 파사드, 무의존성 stdio Docs MCP 서버(`script/mcp/docs-mcp.mjs`)와 Cloudflare Worker `/mcp` 레시피, `docs/guides/tools/` 정적 엄격 CSP 테마 커스터마이저.
+- `2.2.0` 확장과 마감: Track B 선택형 Pagefind(`modootoday.search.engine: pagefind`), 2차 `src/components/content/` 콜로케이션, CSS 자산 해싱(`script/assets/css-manifest.mjs`), 쿠키 없는 `modootoday.analytics`(`plausible` | `umami` | `cloudflare`), 정적 폼 HTTPS 검증, 샌드박스 클릭 실행 `code-preview.js`.
 
 ## 호환성
 
