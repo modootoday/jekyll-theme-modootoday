@@ -11,7 +11,7 @@ sections:
   - {c: tabs, name: quickstart}
   - journey
   - {c: cta, name: start}
-last_modified_at: 2026-12-24T12:16:09+00:00
+last_modified_at: 2026-12-24T23:25:02+00:00
 ---
 # 文件始終是純 Markdown
 
@@ -31,14 +31,14 @@ jekyll-theme-modootoday 將標準的 GitHub Flavored Markdown 轉成簡潔的文
 ### remote_theme
 
 ```yaml
-remote_theme: modootoday/jekyll-theme-modootoday@v2.2.0
+remote_theme: modootoday/jekyll-theme-modootoday@v2.3.0
 plugins: [jekyll-remote-theme]
 ```
 
 ### Gemfile
 
 ```ruby
-gem "jekyll-theme-modootoday", "~> 2.2"
+gem "jekyll-theme-modootoday", "~> 2.3"
 ```
 
 ### _config.yml

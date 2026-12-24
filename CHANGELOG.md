@@ -6,6 +6,12 @@ The content rules have their own version header (`md-components v1`) in [RULES.m
 
 ## [Unreleased]
 
+## [2.3.0] - 2026-12-24
+
+Visual: install pins update to `2.3.0` across docs home and install guides; docs `reference/changelog` gains the 2.3.0 entry; no unintended visual changes to starter demos.
+
+2.3.0 adds a zero-dependency Cloudflare Worker Streamable HTTP MCP template (`script/mcp/worker-mcp.mjs`, protocol version `2025-03-26`) with `Accept: text/markdown` negotiation and strict origin allowlisting, plus a loopback-only local dev server (`script/dev/serve.rb`) with live reload and optional background checks. It extends `modootoday-stubs` with OpenAPI 3.1 webhooks, bounded local `$ref` resolution, response examples, and stdlib GraphQL and AsyncAPI generators (`--spec=graphql:PATH|asyncapi:PATH`). It also adds stdlib BibTeX/CSL-JSON and Jupyter `.ipynb` Markdown converters (`--academic=bib:FILE|ipynb:PATH`) alongside EN/KO/JA Sveltia local backend and edge MCP recipes.
+
 ### Added
 
 - Add OpenAPI 3.1 webhooks and GraphQL/AsyncAPI generators
@@ -1013,7 +1019,8 @@ Internal development milestones, never released. They are all part of 1.0.0.
 - Example: `sass.silence_deprecations: [import]` for Dart Sass; `llms.txt` per language generated instead of hand-written.
 - Raw `<name>.md` copies in `_site` on GitHub Pages: caused by content files without front matter (rendered by `jekyll-optional-front-matter` and also copied). Front matter is now required and checked.
 
-[Unreleased]: https://github.com/modootoday/jekyll-theme-modootoday/compare/v2.2.0...HEAD
+[Unreleased]: https://github.com/modootoday/jekyll-theme-modootoday/compare/v2.3.0...HEAD
+[2.3.0]: https://github.com/modootoday/jekyll-theme-modootoday/releases/tag/v2.3.0
 [2.2.0]: https://github.com/modootoday/jekyll-theme-modootoday/releases/tag/v2.2.0
 [2.1.0]: https://github.com/modootoday/jekyll-theme-modootoday/releases/tag/v2.1.0
 [2.0.0]: https://github.com/modootoday/jekyll-theme-modootoday/releases/tag/v2.0.0

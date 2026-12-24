@@ -4,13 +4,28 @@ title: Changelog
 description: Every release of the theme, newest first, with a one-line lead for each change and a link to its full notes.
 feed: /changelog.xml
 releases_feed: https://github.com/modootoday/jekyll-theme-modootoday/releases.atom
-last_modified_at: 2026-12-24T12:16:09+00:00
+last_modified_at: 2026-12-24T23:25:02+00:00
 ---
 # Changelog
 
 Every release, newest first, with the opening words of each change. The full entries, with the reasons and the decisions they cite, are in [CHANGELOG.md](https://github.com/modootoday/jekyll-theme-modootoday/blob/main/CHANGELOG.md); each version links its release on GitHub. To move a site to a newer release, read [Migrate and upgrade](../guides/upgrade.md). Feed readers can follow [this list as Atom](../changelog.xml), one entry per release, or [GitHub's releases feed](https://github.com/modootoday/jekyll-theme-modootoday/releases.atom).
 
 <!-- spec:docs-index:begin -->
+## 2.3
+
+### [2.3.0](https://github.com/modootoday/jekyll-theme-modootoday/releases/tag/v2.3.0) – 2026-12-24
+
+2.3.0 adds a zero-dependency Cloudflare Worker Streamable HTTP MCP template (`script/mcp/worker-mcp.mjs`, protocol version `2025-03-26`) with `Accept: text/markdown` negotiation and strict origin allowlisting, plus a…
+
+- **Added (3)**
+  - Add OpenAPI 3.1 webhooks and GraphQL/AsyncAPI generators
+  - Add stdlib BibTeX/CSL-JSON and Jupyter notebook converters
+  - Wire `--academic` CLI, refresh README tables, promote v2.3.0 ADRs
+- **Changed (1)**
+  - Stage v2.3.0 recipes and upgrade, api, roadmap updates
+- **Fixed (1)**
+  - Resolve Stage 1 verifier P1 and P2 hardening notes
+
 ## 2.2
 
 ### [2.2.0](https://github.com/modootoday/jekyll-theme-modootoday/releases/tag/v2.2.0) – 2026-12-24
