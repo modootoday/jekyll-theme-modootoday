@@ -6,24 +6,42 @@ The content rules have their own version header (`md-components v1`) in [RULES.m
 
 ## [Unreleased]
 
+## [2.2.0] - 2026-12-24
+
+Visual: install pins update to `2.2.0` across docs home and install guides; docs `guides/configuration` adds the `analytics` row and `reference/changelog` gains the 2.1.0 and 2.2.0 entries; no unintended visual changes to starter demos.
+
+2.2.0 adds opt-in Track B Pagefind indexing (`modootoday.search.engine: pagefind`, starter workflow gated `>= 2.2.0` on `!remote?`) with a lazy strict-CSP client adapter that keeps built-in Search v2 as the default on Track A. It migrates five more content components (`badge`, `kbd`, `footnotes`, `progress`, and `reveal`) into `src/components/content/` and adds deterministic CSS asset hashing (`script/assets/css-manifest.mjs`, `_data/css_manifest.json`, and `_includes/modootoday/assets/css-hashes.html`) wired into `asset_version: hash`. It also introduces opt-in cookieless analytics (`plausible`, `umami`, and `cloudflare` with required SRI on external scripts), HTTPS validation for static form endpoints (`c: subscribe` and `contact`), and a click-to-load sandboxed `code-preview.js` iframe facade with Trusted Types support (`modootoday-preview`).
+
 ### Added
 
-- Add Sveltia CMS generator and OpenAPI samples/try-it contract
-- Add static strict-CSP theme customizer tool
-- Wire page.openapi_try include and promote v2.1.0 ADRs (adr:modootoday/20261224084501, adr:modootoday/20261224084502, adr:modootoday/20261224084503)
 - Add Track B Pagefind config/workflow and Wave 2 component colocation
 - Add cookieless analytics and HTTPS form endpoint validation
 - Wire pagefind data-engine hook and promote v2.2.0 specs (adr:modootoday/20261224084504, adr:modootoday/20261224084505, plan:modootoday/20261224084500)
 
 ### Changed
 
-- Stage v2.1.0 recipes, mcp standard, and docs updates (adr:modootoday/20261224084501, adr:modootoday/20261224084502, adr:modootoday/20261224084503)
 - Stage v2.2.0 recipes and upgrade, api, roadmap updates (adr:modootoday/20261224084504, adr:modootoday/20261224084505)
 - Document modootoday.analytics and CSS asset hashing (adr:modootoday/20261224084504, adr:modootoday/20261224084505)
 
 ### Security
 
 - Resolve Stage 2 verifier P2 hardening notes
+
+## [2.1.0] - 2026-12-24
+
+Visual: install pins update to `2.1.0` across docs home and install guides; docs `reference/changelog` gains the 2.1.0 release entry; no unintended visual differences across 90 docs shots and 14 starter demos.
+
+2.1.0 adds a deterministic Sveltia CMS schema generator (`modootoday-stubs --cms=sveltia`), multi-language OpenAPI request samples (`c: tabs` for cURL, JavaScript, and Python), and an opt-in click-to-run `openapi-try` facade with HTTPS-only requests, streaming byte caps, and strict CSP compliance. It also ships a zero-dependency stdio JSON-RPC 2.0 MCP server (`script/mcp/docs-mcp.mjs`, protocol version `2025-03-26`) with EN/KO/JA Worker `/mcp` and Sveltia CMS recipes plus a `standards.yml` entry for `mcp`. A pure static strict-CSP Theme Customizer under `docs/guides/tools/` uses CSSOM updates and YAML/SCSS snippet export with zero gem runtime payload.
+
+### Added
+
+- Add Sveltia CMS generator and OpenAPI samples/try-it contract
+- Add static strict-CSP theme customizer tool
+- Wire page.openapi_try include and promote v2.1.0 ADRs (adr:modootoday/20261224084501, adr:modootoday/20261224084502, adr:modootoday/20261224084503)
+
+### Changed
+
+- Stage v2.1.0 recipes, mcp standard, and docs updates (adr:modootoday/20261224084501, adr:modootoday/20261224084502, adr:modootoday/20261224084503)
 
 ## [2.0.0] - 2026-12-24
 
@@ -981,7 +999,9 @@ Internal development milestones, never released. They are all part of 1.0.0.
 - Example: `sass.silence_deprecations: [import]` for Dart Sass; `llms.txt` per language generated instead of hand-written.
 - Raw `<name>.md` copies in `_site` on GitHub Pages: caused by content files without front matter (rendered by `jekyll-optional-front-matter` and also copied). Front matter is now required and checked.
 
-[Unreleased]: https://github.com/modootoday/jekyll-theme-modootoday/compare/v2.0.0...HEAD
+[Unreleased]: https://github.com/modootoday/jekyll-theme-modootoday/compare/v2.2.0...HEAD
+[2.2.0]: https://github.com/modootoday/jekyll-theme-modootoday/releases/tag/v2.2.0
+[2.1.0]: https://github.com/modootoday/jekyll-theme-modootoday/releases/tag/v2.1.0
 [2.0.0]: https://github.com/modootoday/jekyll-theme-modootoday/releases/tag/v2.0.0
 [1.24.0]: https://github.com/modootoday/jekyll-theme-modootoday/releases/tag/v1.24.0
 [1.23.0]: https://github.com/modootoday/jekyll-theme-modootoday/releases/tag/v1.23.0

@@ -4,13 +4,42 @@ title: Changelog
 description: Every release of the theme, newest first, with a one-line lead for each change and a link to its full notes.
 feed: /changelog.xml
 releases_feed: https://github.com/modootoday/jekyll-theme-modootoday/releases.atom
-last_modified_at: 2026-12-24T04:51:11+00:00
+last_modified_at: 2026-12-24T12:16:09+00:00
 ---
 # Changelog
 
 Every release, newest first, with the opening words of each change. The full entries, with the reasons and the decisions they cite, are in [CHANGELOG.md](https://github.com/modootoday/jekyll-theme-modootoday/blob/main/CHANGELOG.md); each version links its release on GitHub. To move a site to a newer release, read [Migrate and upgrade](../guides/upgrade.md). Feed readers can follow [this list as Atom](../changelog.xml), one entry per release, or [GitHub's releases feed](https://github.com/modootoday/jekyll-theme-modootoday/releases.atom).
 
 <!-- spec:docs-index:begin -->
+## 2.2
+
+### [2.2.0](https://github.com/modootoday/jekyll-theme-modootoday/releases/tag/v2.2.0) – 2026-12-24
+
+2.2.0 adds opt-in Track B Pagefind indexing (`modootoday.search.engine: pagefind`, starter workflow gated `>= 2.2.0` on `!remote?`) with a lazy strict-CSP client adapter that keeps built-in Search v2 as the default…
+
+- **Added (3)**
+  - Add Track B Pagefind config/workflow and Wave 2 component colocation
+  - Add cookieless analytics and HTTPS form endpoint validation
+  - Wire pagefind data-engine hook and promote v2.2.0 specs
+- **Changed (2)**
+  - Stage v2.2.0 recipes and upgrade, api, roadmap updates
+  - Document modootoday.analytics and CSS asset hashing
+- **Security (1)**
+  - Resolve Stage 2 verifier P2 hardening notes
+
+## 2.1
+
+### [2.1.0](https://github.com/modootoday/jekyll-theme-modootoday/releases/tag/v2.1.0) – 2026-12-24
+
+2.1.0 adds a deterministic Sveltia CMS schema generator (`modootoday-stubs --cms=sveltia`), multi-language OpenAPI request samples (`c: tabs` for cURL, JavaScript, and Python), and an opt-in click-to-run…
+
+- **Added (3)**
+  - Add Sveltia CMS generator and OpenAPI samples/try-it contract
+  - Add static strict-CSP theme customizer tool
+  - Wire page.openapi_try include and promote v2.1.0 ADRs
+- **Changed (1)**
+  - Stage v2.1.0 recipes, mcp standard, and docs updates
+
 ## 2.0
 
 ### [2.0.0](https://github.com/modootoday/jekyll-theme-modootoday/releases/tag/v2.0.0) – 2026-12-24

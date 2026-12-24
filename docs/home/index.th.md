@@ -11,7 +11,7 @@ sections:
   - {c: tabs, name: quickstart}
   - journey
   - {c: cta, name: start}
-last_modified_at: 2026-12-24T04:51:11+00:00
+last_modified_at: 2026-12-24T12:16:09+00:00
 ---
 # เอกสารที่ยังคงเป็น Markdown ธรรมดา
 
@@ -31,14 +31,14 @@ jekyll-theme-modootoday เปลี่ยน GitHub Flavored Markdown มาต
 ### remote_theme
 
 ```yaml
-remote_theme: modootoday/jekyll-theme-modootoday@v2.0.0
+remote_theme: modootoday/jekyll-theme-modootoday@v2.2.0
 plugins: [jekyll-remote-theme]
 ```
 
 ### Gemfile
 
 ```ruby
-gem "jekyll-theme-modootoday", "~> 2.0"
+gem "jekyll-theme-modootoday", "~> 2.2"
 ```
 
 ### _config.yml
