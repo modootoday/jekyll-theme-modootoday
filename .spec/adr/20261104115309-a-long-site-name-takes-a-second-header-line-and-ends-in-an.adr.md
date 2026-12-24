@@ -5,7 +5,7 @@ status: active
 created: 2026-11-04T11:53:09Z
 updated: 2026-11-04T21:32:17Z
 rel:
-  governs: [_sass/modootoday/components/core/chrome/_header.scss, _layouts/default.html, lib/modootoday/check/config/keys/appearance/chrome.rb]
+  governs: [_sass/modootoday/components/chrome/_header.scss, _layouts/default.html, lib/modootoday/check/config/keys/appearance/chrome.rb]
 ---
 
 # A long site name takes a second header line and ends in an ellipsis

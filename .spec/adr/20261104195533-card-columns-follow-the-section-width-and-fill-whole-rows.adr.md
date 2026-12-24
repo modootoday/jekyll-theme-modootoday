@@ -5,7 +5,7 @@ status: active
 created: 2026-11-04T19:55:33Z
 updated: 2026-11-04T19:55:58Z
 rel:
-  governs: [_sass/modootoday/components/section/showcase/_card.scss]
+  governs: [_sass/modootoday/components/showcase/_card.scss]
 ---
 
 # Card columns follow the section width and fill whole rows

@@ -5,7 +5,7 @@ status: active
 created: 2026-12-22T22:35:01Z
 updated: 2026-12-22T23:35:00Z
 rel:
-  governs: [_includes/modootoday/versions, _includes/modootoday/site/nav.html, _includes/modootoday/doc/sidebar.html, _includes/modootoday/doc/translation-place.html, _includes/modootoday/meta/robots.html, _includes/modootoday/search.json, _layouts/default.html, _layouts/sitemap.html, _sass/modootoday/components/core/chrome/_nav.scss, lib/modootoday/check/config/keys/pages/versions.rb]
+  governs: [_includes/modootoday/versions, _includes/modootoday/site/nav.html, _includes/modootoday/doc/sidebar.html, _includes/modootoday/doc/translation-place.html, _includes/modootoday/meta/robots.html, _includes/modootoday/search.json, _layouts/default.html, _layouts/sitemap.html, _sass/modootoday/components/chrome/_nav.scss, lib/modootoday/check/config/keys/pages/versions.rb]
   depends_on: [adr:modootoday/20261219133600, adr:modootoday/20261219133604, adr:modootoday/20261222021005]
 ---
 

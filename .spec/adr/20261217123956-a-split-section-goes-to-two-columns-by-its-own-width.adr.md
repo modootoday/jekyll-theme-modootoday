@@ -5,7 +5,7 @@ status: active
 created: 2026-12-17T12:39:56Z
 updated: 2026-12-18T12:00:00Z
 rel:
-  governs: [_sass/modootoday/components/section/structure]
+  governs: [_sass/modootoday/components/structure]
 ---
 
 # A split section goes to two columns by its own width
