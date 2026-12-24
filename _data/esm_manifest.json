@@ -1,0 +1,184 @@
+{
+  "schema": 1,
+  "modules": {
+    "/assets/js/modootoday/blog/comments.js": {
+      "hash": "f393194ef06a",
+      "bytes": 2620
+    },
+    "/assets/js/modootoday/blog/share.js": {
+      "hash": "8c9cb5fd64d9",
+      "bytes": 1012
+    },
+    "/assets/js/modootoday/chrome/menu.js": {
+      "hash": "c286a63cd406",
+      "bytes": 1607
+    },
+    "/assets/js/modootoday/chrome/palette.js": {
+      "hash": "65da6ffa8028",
+      "bytes": 4388
+    },
+    "/assets/js/modootoday/chrome/search-keys.js": {
+      "hash": "8d798a9ce643",
+      "bytes": 3299,
+      "deps": [
+        "/assets/js/modootoday/chrome/palette.js",
+        "/assets/js/modootoday/chrome/search.js"
+      ]
+    },
+    "/assets/js/modootoday/chrome/search.js": {
+      "hash": "a634c858665b",
+      "bytes": 4512,
+      "deps": [
+        "/assets/js/modootoday/chrome/search/loader.js",
+        "/assets/js/modootoday/chrome/search/query.js",
+        "/assets/js/modootoday/chrome/webmcp.js",
+        "/assets/js/modootoday/text/normalize.js"
+      ]
+    },
+    "/assets/js/modootoday/chrome/search/facets.js": {
+      "hash": "2c926fa6627a",
+      "bytes": 1460
+    },
+    "/assets/js/modootoday/chrome/search/fuzzy.js": {
+      "hash": "1c07b41aa456",
+      "bytes": 1693
+    },
+    "/assets/js/modootoday/chrome/search/loader.js": {
+      "hash": "3a565ca9c942",
+      "bytes": 1250,
+      "deps": [
+        "/assets/js/modootoday/chrome/search/facets.js",
+        "/assets/js/modootoday/chrome/search/fuzzy.js",
+        "/assets/js/modootoday/chrome/search/rank.js",
+        "/assets/js/modootoday/text/normalize.js"
+      ]
+    },
+    "/assets/js/modootoday/chrome/search/query.js": {
+      "hash": "cee4d7c7e257",
+      "bytes": 2686,
+      "deps": [
+        "/assets/js/modootoday/text/normalize.js"
+      ]
+    },
+    "/assets/js/modootoday/chrome/search/rank.js": {
+      "hash": "0c3496a5bb6b",
+      "bytes": 1446
+    },
+    "/assets/js/modootoday/chrome/showcase.js": {
+      "hash": "ac9666b5ae05",
+      "bytes": 520
+    },
+    "/assets/js/modootoday/chrome/theme-init.js": {
+      "hash": "0be03dde07ad",
+      "bytes": 353
+    },
+    "/assets/js/modootoday/chrome/theme-toggle.js": {
+      "hash": "8046519dec79",
+      "bytes": 1306
+    },
+    "/assets/js/modootoday/chrome/webmcp.js": {
+      "hash": "a0cf613a2499",
+      "bytes": 1348
+    },
+    "/assets/js/modootoday/content/code-copy.js": {
+      "hash": "e399ec9a7ee1",
+      "bytes": 2811
+    },
+    "/assets/js/modootoday/content/embed.js": {
+      "hash": "025963d6706a",
+      "bytes": 578
+    },
+    "/assets/js/modootoday/content/scroll-region.js": {
+      "hash": "eeecfdde7c8f",
+      "bytes": 3565
+    },
+    "/assets/js/modootoday/data/chart-table.js": {
+      "hash": "ba9b58277a7b",
+      "bytes": 726
+    },
+    "/assets/js/modootoday/data/chart.js": {
+      "hash": "68cc9e355614",
+      "bytes": 5679,
+      "deps": [
+        "/assets/js/modootoday/data/chart-table.js",
+        "/assets/js/modootoday/theme/current.js"
+      ]
+    },
+    "/assets/js/modootoday/data/filter-chips.js": {
+      "hash": "7a0d71aacc6d",
+      "bytes": 1516
+    },
+    "/assets/js/modootoday/data/filter.js": {
+      "hash": "231f0c465586",
+      "bytes": 2176,
+      "deps": [
+        "/assets/js/modootoday/data/filter-chips.js",
+        "/assets/js/modootoday/dom/config.js",
+        "/assets/js/modootoday/text/normalize.js"
+      ]
+    },
+    "/assets/js/modootoday/data/table-stack.js": {
+      "hash": "92b4b9c33ce2",
+      "bytes": 2625
+    },
+    "/assets/js/modootoday/dom/config.js": {
+      "hash": "57fb8a12f663",
+      "bytes": 1005
+    },
+    "/assets/js/modootoday/print/print.js": {
+      "hash": "bd98c62db26d",
+      "bytes": 736
+    },
+    "/assets/js/modootoday/pwa/install.js": {
+      "hash": "4cd0c3678006",
+      "bytes": 1834
+    },
+    "/assets/js/modootoday/pwa/offline.js": {
+      "hash": "961dcbce6e59",
+      "bytes": 5611
+    },
+    "/assets/js/modootoday/pwa/push-worker.js": {
+      "hash": "f4acfad5a336",
+      "bytes": 2112
+    },
+    "/assets/js/modootoday/pwa/push.js": {
+      "hash": "e05b942de035",
+      "bytes": 4252
+    },
+    "/assets/js/modootoday/pwa/register.js": {
+      "hash": "454a476dc328",
+      "bytes": 2991,
+      "deps": [
+        "/assets/js/modootoday/pwa/update-toast.js"
+      ]
+    },
+    "/assets/js/modootoday/pwa/update-toast.js": {
+      "hash": "20fac70c7e25",
+      "bytes": 2489
+    },
+    "/assets/js/modootoday/pwa/worker.js": {
+      "hash": "2c00bb645f08",
+      "bytes": 5620
+    },
+    "/assets/js/modootoday/structure/accordion.js": {
+      "hash": "9fd972193146",
+      "bytes": 1582
+    },
+    "/assets/js/modootoday/structure/tabs.js": {
+      "hash": "c1b109bb345a",
+      "bytes": 3645
+    },
+    "/assets/js/modootoday/structure/toc-spy.js": {
+      "hash": "4eaeb53e5053",
+      "bytes": 3883
+    },
+    "/assets/js/modootoday/text/normalize.js": {
+      "hash": "cd7546617156",
+      "bytes": 782
+    },
+    "/assets/js/modootoday/theme/current.js": {
+      "hash": "342259a787ce",
+      "bytes": 1207
+    }
+  }
+}
