@@ -4,6 +4,7 @@ pub(crate) enum Mode {
     Markup,
     Css,
     Yaml,
+    Config,
     Json,
 }
 
@@ -143,6 +144,6 @@ pub(crate) fn find_spec(lang: &str) -> Option<&'static LangSpec> {
         "css" | "scss" => Some(&CSS),
         "go" => Some(&GO),
         "sql" => Some(&SQL),
-        _ => None,
+        _ => super::langs_extra::find_extra_spec(lang),
     }
 }

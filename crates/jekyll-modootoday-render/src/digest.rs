@@ -74,6 +74,7 @@ pub(crate) fn compute_global_digest(cfg: &BuildConfig, works: &[PageWork]) -> St
         cfg.flat_urls as u8,
         cfg.shard_depth.min(2),
         cfg.emit_search as u8,
+        cfg.theme_shell as u8,
     ]);
     for i in order {
         let w = &works[i];

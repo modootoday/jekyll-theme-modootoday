@@ -1,6 +1,8 @@
 use std::fs;
-use std::process::Command;
-use std::time::{SystemTime, UNIX_EPOCH};
+use std::io::{BufRead, BufReader, Read, Write};
+use std::net::TcpStream;
+use std::process::{Command, Stdio};
+use std::time::{Duration, SystemTime, UNIX_EPOCH};
 
 use jekyll_modootoday_audit::{audit_site_with_config, AuditConfig};
 
@@ -116,4 +118,137 @@ fn cli_watch_once_and_no_search_flag_work() {
     assert_eq!(bad.status.code(), Some(2));
 
     let _ = (fs::remove_dir_all(src), fs::remove_dir_all(dst));
+}
+
+#[test]
+fn cli_serve_loopback_headers_traversal_rejection_and_sse() {
+    let src = tmp_dir("srv-src");
+    let dst = tmp_dir("srv-dst");
+    let outside = tmp_dir("srv-out");
+    fs::write(outside.join("secret.txt"), "TOPSECRET").unwrap();
+    fs::write(src.join("index.md"), "---\ntitle: Home\n---\n# Home v1\n").unwrap();
+
+    // Non-loopback hosts must be rejected with exit code 2.
+    let bad = Command::new(bin())
+        .args([
+            "serve",
+            &format!("--source={}", src.display()),
+            &format!("--dest={}", dst.display()),
+            "--host=0.0.0.0",
+            "--once",
+        ])
+        .output()
+        .unwrap();
+    assert_eq!(bad.status.code(), Some(2));
+
+    // --once builds with --theme-shell and exits cleanly.
+    let once = Command::new(bin())
+        .args([
+            "serve",
+            &format!("--source={}", src.display()),
+            &format!("--dest={}", dst.display()),
+            "--port=0",
+            "--theme-shell",
+            "--once",
+        ])
+        .output()
+        .unwrap();
+    assert!(
+        once.status.success(),
+        "stderr: {}",
+        String::from_utf8_lossy(&once.stderr)
+    );
+    let env: serde_json::Value = serde_json::from_slice(&once.stdout).unwrap();
+    assert_eq!(env["ok"], true);
+    assert!(env["data"]["url"]
+        .as_str()
+        .unwrap()
+        .starts_with("http://127.0.0.1:"));
+
+    // Live loopback HTTP + traversal + symlink + SSE reload.
+    let mut child = Command::new(bin())
+        .args([
+            "serve",
+            &format!("--source={}", src.display()),
+            &format!("--dest={}", dst.display()),
+            "--port=0",
+            "--interval-ms=50",
+            "--theme-shell",
+        ])
+        .stdout(Stdio::piped())
+        .stderr(Stdio::null())
+        .spawn()
+        .unwrap();
+
+    let mut line = String::new();
+    BufReader::new(child.stdout.take().unwrap())
+        .read_line(&mut line)
+        .unwrap();
+    let started: serde_json::Value = serde_json::from_str(&line).unwrap();
+    let url = started["data"]["url"].as_str().unwrap();
+    let port: u16 = url
+        .trim_start_matches("http://127.0.0.1:")
+        .trim_end_matches('/')
+        .parse()
+        .unwrap();
+
+    #[cfg(unix)]
+    let _ = std::os::unix::fs::symlink(outside.join("secret.txt"), dst.join("link.txt"));
+
+    let http_get = |path: &str| {
+        let mut s = TcpStream::connect(("127.0.0.1", port)).unwrap();
+        s.set_read_timeout(Some(Duration::from_secs(3))).unwrap();
+        write!(
+            s,
+            "GET {path} HTTP/1.1\r\nHost: 127.0.0.1\r\nConnection: close\r\n\r\n"
+        )
+        .unwrap();
+        let mut resp = String::new();
+        s.read_to_string(&mut resp).unwrap();
+        resp
+    };
+
+    let home = http_get("/");
+    assert!(home.starts_with("HTTP/1.1 200 OK"), "{home}");
+    assert!(home.contains("X-Content-Type-Options: nosniff"), "{home}");
+    assert!(home.contains("Content-Security-Policy:"), "{home}");
+    assert!(home.contains("mt-header"), "{home}");
+
+    for bad_path in ["/../secret.txt", "/%2e%2e/secret.txt", "/link.txt"] {
+        let resp = http_get(bad_path);
+        assert!(resp.starts_with("HTTP/1.1 403"), "{bad_path}: {resp}");
+        assert!(!resp.contains("TOPSECRET"), "{bad_path}: leaked secret");
+    }
+
+    let mut sse = TcpStream::connect(("127.0.0.1", port)).unwrap();
+    sse.set_read_timeout(Some(Duration::from_secs(5))).unwrap();
+    write!(sse, "GET /__mt_reload HTTP/1.1\r\nHost: 127.0.0.1\r\n\r\n").unwrap();
+    let mut sse_buf = [0u8; 512];
+    let n = sse.read(&mut sse_buf).unwrap();
+    let head = String::from_utf8_lossy(&sse_buf[..n]);
+    assert!(head.contains("text/event-stream"), "{head}");
+
+    fs::write(
+        src.join("index.md"),
+        "---\ntitle: Home\n---\n# Home v2 updated\n",
+    )
+    .unwrap();
+    let mut got_reload = head.contains("data: reload");
+    let deadline = std::time::Instant::now() + Duration::from_secs(4);
+    while !got_reload && std::time::Instant::now() < deadline {
+        if let Ok(m) = sse.read(&mut sse_buf) {
+            if m > 0 && String::from_utf8_lossy(&sse_buf[..m]).contains("data: reload") {
+                got_reload = true;
+            }
+        }
+    }
+    let _ = child.kill();
+    let _ = child.wait();
+    assert!(got_reload, "expected SSE data: reload after file change");
+
+    let _ = (
+        fs::remove_dir_all(src),
+        fs::remove_dir_all(dst),
+        fs::remove_dir_all(outside),
+    );
 }

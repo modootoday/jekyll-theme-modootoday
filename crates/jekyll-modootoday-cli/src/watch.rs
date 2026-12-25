@@ -23,6 +23,7 @@ type SnapEntry = (String, u64, u64, u32);
 pub fn cmd_watch(args: &[String]) -> Result<String, (u8, String)> {
     let (flat_urls, args) = strip_bool(args, "--flat-urls");
     let (no_search, args) = strip_bool(&args, "--no-search");
+    let (theme_shell, args) = strip_bool(&args, "--theme-shell");
     let (once, args) = strip_bool(&args, "--once");
     let (src_opt, args) = take_opt(&args, "--source");
     let (dst_opt, args) = take_opt(&args, "--dest");
@@ -60,6 +61,7 @@ pub fn cmd_watch(args: &[String]) -> Result<String, (u8, String)> {
         flat_urls,
         shard_depth,
         emit_search: !no_search,
+        theme_shell,
         cache_dir: None,
         llms_full_max_pages: 2000,
     };
@@ -95,7 +97,7 @@ fn emit_line(line: &str) {
     let _ = std::io::stdout().flush();
 }
 
-fn snapshot(root: &Path) -> Vec<SnapEntry> {
+pub(crate) fn snapshot(root: &Path) -> Vec<SnapEntry> {
     let mut out = Vec::new();
     walk_snap(root, "", &mut out);
     out.sort_by(|a, b| a.0.cmp(&b.0));

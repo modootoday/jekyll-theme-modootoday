@@ -11,6 +11,7 @@ pub mod emit;
 pub mod liquid_detect;
 pub mod pipeline;
 pub mod shell;
+pub mod theme_shell;
 mod worker;
 
 pub use liquid_detect::needs_jekyll_fallback;
