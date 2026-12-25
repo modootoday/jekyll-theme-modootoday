@@ -12,7 +12,7 @@ sections:
   - {c: tabs, name: quickstart}
   - journey
   - {c: cta, name: start}
-last_modified_at: 2026-12-24T23:51:18+00:00
+last_modified_at: 2026-12-25T03:48:34+00:00
 ---
 # ドキュメントはプレーンな Markdown のままで
 
@@ -32,14 +32,14 @@ jekyll-theme-modootoday は標準の GitHub Flavored Markdown をすっきりし
 ### remote_theme
 
 ```yaml
-remote_theme: modootoday/jekyll-theme-modootoday@v2.4.0
+remote_theme: modootoday/jekyll-theme-modootoday@v2.5.0
 plugins: [jekyll-remote-theme]
 ```
 
 ### Gemfile
 
 ```ruby
-gem "jekyll-theme-modootoday", "~> 2.4"
+gem "jekyll-theme-modootoday", "~> 2.5"
 ```
 
 ### _config.yml

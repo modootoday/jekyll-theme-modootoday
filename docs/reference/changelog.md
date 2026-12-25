@@ -4,13 +4,24 @@ title: Changelog
 description: Every release of the theme, newest first, with a one-line lead for each change and a link to its full notes.
 feed: /changelog.xml
 releases_feed: https://github.com/modootoday/jekyll-theme-modootoday/releases.atom
-last_modified_at: 2026-12-24T23:51:18+00:00
+last_modified_at: 2026-12-25T03:48:34+00:00
 ---
 # Changelog
 
 Every release, newest first, with the opening words of each change. The full entries, with the reasons and the decisions they cite, are in [CHANGELOG.md](https://github.com/modootoday/jekyll-theme-modootoday/blob/main/CHANGELOG.md); each version links its release on GitHub. To move a site to a newer release, read [Migrate and upgrade](../guides/upgrade.md). Feed readers can follow [this list as Atom](../changelog.xml), one entry per release, or [GitHub's releases feed](https://github.com/modootoday/jekyll-theme-modootoday/releases.atom).
 
 <!-- spec:docs-index:begin -->
+## 2.5
+
+### [2.5.0](https://github.com/modootoday/jekyll-theme-modootoday/releases/tag/v2.5.0) – 2026-12-25
+
+2.5.0 completes 100% component colocation (`56/56` under `src/components/<ns>/<id>/` with byte-identical projection and full-coverage checks), codifies strict SemVer 2.0.0 and zero-residual release completeness…
+
+- **Added (3)**
+  - Complete 56/56 colocation, harden MCP, and codify SemVer gate
+  - Add Ask-AI facade, API playground v2, JSON schemas, overlay, federation, and snapshots
+  - Complete print, academic, IndieWeb, slides, charts, 30 locales, and O(N) scale
+
 ## 2.4
 
 ### [2.4.0](https://github.com/modootoday/jekyll-theme-modootoday/releases/tag/v2.4.0) – 2026-12-24
