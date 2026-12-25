@@ -46,11 +46,13 @@ export function shQuote(str) {
 }
 
 export function formatCurl(method, url, headers = {}, body = "") {
-  const lines = [`curl -X ${String(method || "GET").toUpperCase()} ${shQuote(url)}`];
+  const raw = String(method || "GET").toUpperCase();
+  const safeMethod = /^[A-Z]+$/.test(raw) ? raw : "GET";
+  const lines = [`curl -X ${safeMethod} ${shQuote(url)}`];
   for (const [k, v] of Object.entries(safeHeaders(headers))) {
     lines.push(`  -H ${shQuote(`${k}: ${v}`)}`);
   }
-  if (body && method !== "GET" && method !== "HEAD") {
+  if (body && safeMethod !== "GET" && safeMethod !== "HEAD") {
     lines.push(`  -d ${shQuote(body)}`);
   }
   return lines.join(" \\\n");
@@ -70,7 +72,7 @@ export async function readCapped(res, max = DEFAULT_BYTES) {
   try {
     for (;;) {
       const { done, value: v } = await r.read();
-      if (done) { return { text: t, truncated: false }; }
+      if (done) { return { text: t + d.decode(), truncated: false }; }
       if (n + v.byteLength > max) {
         t += d.decode(v.subarray(0, max - n));
         await r.cancel();

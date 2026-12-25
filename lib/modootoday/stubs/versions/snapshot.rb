@@ -60,8 +60,8 @@ module Modootoday
         end
 
         def extract_body(text)
-          parts = text.split(/^---\s*$/, 3)
-          parts.size == 3 ? parts[2].sub(/\A\r?\n/, "") : text
+          m = text.match(/\A---\r?\n.*?\r?\n---\r?\n/m)
+          m ? text.byteslice(m.end(0)..).to_s : text
         end
 
         def plan(src, version, out_opt: nil, noindex: false, force: false)
