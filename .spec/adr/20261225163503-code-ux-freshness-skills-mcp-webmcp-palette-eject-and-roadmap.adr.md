@@ -47,6 +47,7 @@ All changes remain `2.x` non-breaking, strict CSP compliant, Trusted Types clean
 
 ## Verified Asset Budgets
 
+- `code.css`: `1,683 / 1,920 B` gzip (`+256 B` cap delta from `1,664 B`, layered `1,683 B`, starter demo `1,668 B`).
 - `code-copy.js`: `1,567 / 1,792 B` gzip (`+512 B` cap delta from `1,280 B`).
 - `palette.js` (lazy-loaded on `Cmd/Ctrl+K` only, zero initial-load cost): `2,353 / 2,688 B` gzip (`+896 B` cap delta from `1,792 B`, `+561 B` actual).
 - `api/playground.js`: `1,937 / 2,048 B` gzip (unchanged cap).

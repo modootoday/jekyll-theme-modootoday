@@ -21,7 +21,7 @@ class FilterTest < Minitest::Test
     self.class.instance_variable_get(:@built) || self.class.instance_variable_set(:@built, begin
       d = Dir.mktmpdir
       Minitest.after_run { FileUtils.rm_rf(d) }
-      build_site(d, PAGES, config: "modootoday: {components: [callout]}\n")[1]
+      build_site(d, PAGES, config: "modootoday: {components: [callout], webmcp: false}\n")[1]
     end)
   end
 
@@ -57,5 +57,14 @@ class FilterTest < Minitest::Test
     refute_includes plain, "filter.css"
     refute_includes plain, "filter.js"
     refute_includes plain, "data-mt-filter"
+  end
+
+  def test_webmcp_opt_in_adds_declarative_tool_attributes
+    Dir.mktmpdir do |d|
+      site = build_site(d, { "f/wmcp.md" => PAGES["f/page.md"] }, config: "modootoday: {components: [callout], webmcp: true}\n")[1]
+      m = html(site, "f/wmcp.md")[%r{<main.*</main>}m]
+      assert_includes m, 'toolname="filter_items"'
+      assert_includes m, 'tooldescription="Filter items on this page by keyword"'
+    end
   end
 end
