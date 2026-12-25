@@ -57,6 +57,10 @@ modootoday-stubs . --twins --write   # write them
 modootoday-stubs . --twins --check   # CI: exit 1 when anything would change
 ```
 
+### Open in AI links
+
+Set `modootoday.page_actions: {open_in: [claude, chatgpt, perplexity]}` to add static, zero-JS links inside the page-actions menu targeting each page's absolute Markdown twin URL (`rel="noopener noreferrer" target="_blank"`). Off by default.
+
 ## URL aliases
 
 Some agents ask for `/guide.md` or `/guide.html` instead of `/guide/`. Declare the aliases you want in `_config.yml`:
@@ -163,3 +167,8 @@ export default {
 ```
 
 For vulnerability disclosure under RFC 9116, add a stub at `.well-known/security.txt` with `layout: security-txt`, `include: [.well-known]`, `contact: https://example.com/security-contact`, and an ISO 8601 `expires:` date. W3C TDMRep (`/.well-known/tdmrep.json`) stays outside theme core.
+
+### RSL and MCP server card
+
+- **RSL 1.0 (`layout: rsl`)**: add `rsl.xml` using `xmlns="https://rslstandard.org/rsl"` with `contents:`, `permits:`/`prohibits:` (`ai-train`, `ai-input`, `ai-index`, `search`, `ai-all`), `payment:`, `copyright:`, and `terms:`. `layout: robots` auto-detects a `layout: rsl` page and emits `License: <https://...>` (override with `license:` or disable with `license: false`).
+- **MCP server card (`layout: mcp-card`)**: publish a static `.well-known/mcp.json` discovery document (`include: [.well-known]`) describing `protocol_version`, `server_name`, `endpoint`, `transport`, `capabilities`, `resources`, `skills_url`, and `documentation_url`.

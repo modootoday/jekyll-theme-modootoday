@@ -134,9 +134,10 @@ last_modified_at: 2026-12-25T16:58:57+00:00
 
 | 명령 | 동작 |
 | --- | --- |
-| `jekyll-modootoday build [--flat-urls] [--shard-depth=0\|1\|2] [--no-search] [--baseurl=PREFIX]` | 전체 네이티브 스트리밍 사이트 빌드(`SafeRoot` 디렉터리 캐시 + 직접 `write_all`, `rayon::join` 청크, `global_digest` 생략 차분 캐시, Rouge 구문 강조, 선택형 플랫 URL 16진 샤딩, Search v2 `search*.json` 샤드, `fallback_paths`, 샤딩 `sitemapindex`) |
-| `jekyll-modootoday watch --source=DIR --dest=DIR [--interval-ms=500] [--flat-urls] [--shard-depth=N] [--baseurl=PREFIX] [--once]` | 변경 시 증분 `build_site`를 실행하는 무의존성 폴링 감시 루프 |
-| `jekyll-modootoday batch` | `pulldown-cmark` + Rouge 하이라이터 + Kramdown 호환 계층으로 Markdown 일괄 변환 |
+| `jekyll-modootoday build [--flat-urls] [--shard-depth=0\|1\|2] [--no-search] [--baseurl=PREFIX] [--theme-shell]` | 전체 네이티브 스트리밍 사이트 빌드(`SafeRoot` 디렉터리 캐시 + 직접 `write_all`, `rayon::join` 청크, `global_digest` 생략 차분 캐시, 25개 언어 Rouge 구문 강조, 선택형 플랫 URL 16진 샤딩, Search v2 `search*.json` 샤드, 선택형 엄격 CSP `--theme-shell`, `fallback_paths`, 샤딩 `sitemapindex`) |
+| `jekyll-modootoday serve --source=DIR --dest=DIR [--port=4000] [--interval-ms=500] [--flat-urls] [--shard-depth=N] [--baseurl=PREFIX] [--theme-shell] [--once]` | 경로 탈출·심볼릭 링크 차단, 엄격 CSP 헤더, `/__mt_reload` SSE 라이브 리로드를 갖춘 루프백 전용(`127.0.0.1`) HTTP 미리보기 서버 |
+| `jekyll-modootoday watch --source=DIR --dest=DIR [--interval-ms=500] [--flat-urls] [--shard-depth=N] [--baseurl=PREFIX] [--theme-shell] [--once]` | 변경 시 증분 `build_site`를 실행하는 무의존성 폴링 감시 루프 |
+| `jekyll-modootoday batch` | `pulldown-cmark` + 25개 언어 Rouge 하이라이터 + Kramdown 호환 계층으로 Markdown 일괄 변환 |
 | `jekyll-modootoday precompute` | `u32` 인터닝 그래프와 병렬 `scan.rs` 기반 `_data/build_index.json` 스키마 v1 생성 |
 | `jekyll-modootoday transform` | `jekyll-modootoday-transform`으로 HTML 알림·배지·kbd·그림 변환(`jekyll_modootoday_transform_html` 대응) |
 | `jekyll-modootoday audit [--baseurl=PREFIX]` | 제한된 RSS 스트리밍 병렬 구조·링크(선택형 `baseurl` 접두사 제거)·JSON-LD·사본 감사(샤딩 플랫 URL 지원) |

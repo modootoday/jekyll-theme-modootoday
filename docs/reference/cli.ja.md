@@ -134,9 +134,10 @@ last_modified_at: 2026-12-25T16:58:57+00:00
 
 | コマンド | 動作 |
 | --- | --- |
-| `jekyll-modootoday build [--flat-urls] [--shard-depth=0\|1\|2] [--no-search] [--baseurl=PREFIX]` | 全ネイティブストリーミングビルド（`SafeRoot` ディレクトリーキャッシュ + 直接 `write_all`、`rayon::join` チャンク、`global_digest` スキップ差分キャッシュ、Rouge 構文ハイライト、任意フラット URL 16 進分割、Search v2 `search*.json` シャード、`fallback_paths`、分割 `sitemapindex`） |
-| `jekyll-modootoday watch --source=DIR --dest=DIR [--interval-ms=500] [--flat-urls] [--shard-depth=N] [--baseurl=PREFIX] [--once]` | 変更時に増分 `build_site` を実行する依存ゼロのポーリング監視ループ |
-| `jekyll-modootoday batch` | `pulldown-cmark` + Rouge ハイライター + Kramdown 互換層による Markdown 一括変換 |
+| `jekyll-modootoday build [--flat-urls] [--shard-depth=0\|1\|2] [--no-search] [--baseurl=PREFIX] [--theme-shell]` | 全ネイティブストリーミングビルド（`SafeRoot` ディレクトリーキャッシュ + 直接 `write_all`、`rayon::join` チャンク、`global_digest` スキップ差分キャッシュ、25 言語 Rouge 構文ハイライト、任意フラット URL 16 進分割、Search v2 `search*.json` シャード、任意厳格 CSP `--theme-shell`、`fallback_paths`、分割 `sitemapindex`） |
+| `jekyll-modootoday serve --source=DIR --dest=DIR [--port=4000] [--interval-ms=500] [--flat-urls] [--shard-depth=N] [--baseurl=PREFIX] [--theme-shell] [--once]` | パストラバーサル・シンボリックリンク拒否、厳格 CSP ヘッダー、`/__mt_reload` SSE ライブリロード付きのループバック専用（`127.0.0.1`）HTTP プレビューサーバー |
+| `jekyll-modootoday watch --source=DIR --dest=DIR [--interval-ms=500] [--flat-urls] [--shard-depth=N] [--baseurl=PREFIX] [--theme-shell] [--once]` | 変更時に増分 `build_site` を実行する依存ゼロのポーリング監視ループ |
+| `jekyll-modootoday batch` | `pulldown-cmark` + 25 言語 Rouge ハイライター + Kramdown 互換層による Markdown 一括変換 |
 | `jekyll-modootoday precompute` | `u32` インターン化グラフと並列 `scan.rs` による `_data/build_index.json` スキーマ v1 生成 |
 | `jekyll-modootoday transform` | `jekyll-modootoday-transform` による HTML アラート・バッジ・kbd・図変換（`jekyll_modootoday_transform_html` 対応） |
 | `jekyll-modootoday audit [--baseurl=PREFIX]` | 制限 RSS のストリーミング並列構造・リンク（任意 `baseurl` 接頭辞除去）・JSON-LD・Markdown 版監査（分割フラット URL 対応） |

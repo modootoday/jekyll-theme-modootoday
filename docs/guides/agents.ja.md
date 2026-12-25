@@ -61,6 +61,10 @@ modootoday-stubs . --twins --write   # write them
 modootoday-stubs . --twins --check   # CI: exit 1 when anything would change
 ```
 
+### AI で開くリンク
+
+`modootoday.page_actions: {open_in: [claude, chatgpt, perplexity]}` を設定すると、ページ操作メニューに各ページの絶対 Markdown 版 URL を指す静的・JS なしのリンク（`rel="noopener noreferrer" target="_blank"`）が追加されます。既定値はオフです。
+
 ## URL エイリアス
 
 エージェントによっては `/guide/` ではなく `/guide.md` や `/guide.html` を求めます。使うエイリアスを `_config.yml` で宣言します。
@@ -167,3 +171,8 @@ export default {
 ```
 
 RFC 9116 の脆弱性報告メタデータは、`include: [.well-known]` のうえで `.well-known/security.txt` スタブ（`layout: security-txt`、`contact: https://example.com/security-contact`、ISO 8601 の `expires:`）を追加してください。W3C TDMRep（`/.well-known/tdmrep.json`）はテーマコアに含めません。
+
+### RSL と MCP サーバーカード
+
+- **RSL 1.0（`layout: rsl`）**: `xmlns="https://rslstandard.org/rsl"` 準拠の `rsl.xml` を出力し、`contents:`、`permits:`/`prohibits:`（`ai-train`、`ai-input`、`ai-index`、`search`、`ai-all`）、`payment:`、`copyright:`、`terms:` に対応します。`layout: robots` は `layout: rsl` ページを自動検出し、`License: <https://...>` を出力します（`license:` で上書き、`false` で省略）。
+- **MCP サーバーカード（`layout: mcp-card`）**: `include: [.well-known]` のもとで、`protocol_version`、`server_name`、`endpoint`、`transport`、`capabilities`、`resources`、`skills_url`、`documentation_url` を含む静的 `.well-known/mcp.json` を公開します。

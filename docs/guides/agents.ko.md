@@ -61,6 +61,10 @@ modootoday-stubs . --twins --write   # write them
 modootoday-stubs . --twins --check   # CI: exit 1 when anything would change
 ```
 
+### AI에서 열기 링크
+
+`modootoday.page_actions: {open_in: [claude, chatgpt, perplexity]}`를 설정하면 페이지 도구 메뉴에 각 페이지의 절대 Markdown 버전 URL을 가리키는 정적 무스크립트 링크(`rel="noopener noreferrer" target="_blank"`)가 추가됩니다. 기본값은 꺼짐입니다.
+
 ## URL 별칭
 
 어떤 에이전트는 `/guide/` 대신 `/guide.md`나 `/guide.html`을 요청합니다. 원하는 별칭을 `_config.yml`에 적으세요.
@@ -167,3 +171,8 @@ export default {
 ```
 
 RFC 9116 취약점 제보 메타데이터는 `include: [.well-known]`과 함께 `.well-known/security.txt` 스텁(`layout: security-txt`, `contact: https://example.com/security-contact`, ISO 8601 `expires:`)을 추가하면 됩니다. W3C TDMRep(`/.well-known/tdmrep.json`)은 테마 코어에 포함하지 않습니다.
+
+### RSL과 MCP 서버 카드
+
+- **RSL 1.0(`layout: rsl`)**: `xmlns="https://rslstandard.org/rsl"` 기반 `rsl.xml`을 생성하며 `contents:`, `permits:`/`prohibits:`(`ai-train`, `ai-input`, `ai-index`, `search`, `ai-all`), `payment:`, `copyright:`, `terms:`를 지원합니다. `layout: robots`는 `layout: rsl` 페이지를 자동 감지해 `License: <https://...>`를 출력합니다(`license:`로 재정의하거나 `false`로 비활성화).
+- **MCP 서버 카드(`layout: mcp-card`)**: `include: [.well-known]`과 함께 정적 `.well-known/mcp.json` 검색 문서(`protocol_version`, `server_name`, `endpoint`, `transport`, `capabilities`, `resources`, `skills_url`, `documentation_url`)를 발행합니다.
