@@ -135,7 +135,9 @@ Starters per layout. "+" lists further starters that also show it.
 | schemamap, schema-feed | docs (opt-in Liquid-only NLWeb Schema Feeds; documented in the Structured data guide) |
 | indexnow | docs (a key file works only at a host root, so no starter under a `baseurl` ships one; the Configuration guide shows the stub) |
 | security-txt | docs (opt-in RFC 9116 `/.well-known/security.txt`; works only at a host root, documented in the Agents and API guides) |
-| mcp-card | docs (opt-in static `/.well-known/mcp.json` discovery card, `adr:modootoday/20261225185501`; starter adoption PR in WP4) |
+| mcp-card | docs (opt-in static `/.well-known/mcp.json` and `/.well-known/mcp/server-card.json` discovery card, `adr:modootoday/20261225185501`, `adr:modootoday/20261225233501`) |
+| api-catalog | docs (opt-in RFC 9727 `/.well-known/api-catalog` linkset, `adr:modootoday/20261225233501`; documented in the Agents and API guides) |
+| agent-card | docs (opt-in A2A `/.well-known/agent-card.json` descriptor, `adr:modootoday/20261225233501`; documented in the Agents and API guides) |
 | speculation-rules | docs (opt-in WICG JSON edge header recipe; documented in the CSP and API guides) |
 | search-chunks | docs (opt-in JSON chunk index for BYO Ask-AI; documented in the AI search and playground recipe) |
 | slides | docs (opt-in Markdown presentation layout splitting on `---`; documented in the IndieWeb, slides, and charts recipe) |
