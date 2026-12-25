@@ -1,9 +1,11 @@
 #![forbid(unsafe_code)]
 
-//! Thin CLI adapter exposing `build`, `batch`, `precompute`, `audit`, `--version`,
-//! and `--abi-version` (adr:modootoday/20261225052002).
+//! Thin CLI adapter exposing `build`, `watch`, `batch`, `precompute`, `audit`, `transform`,
+//! `--version`, and `--abi-version` (adr:modootoday/20261225052002).
 
+mod args;
 mod cmd;
+mod watch;
 
 use std::io::Write;
 use std::process::ExitCode;

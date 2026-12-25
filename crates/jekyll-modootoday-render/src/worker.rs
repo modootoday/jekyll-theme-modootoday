@@ -1,17 +1,14 @@
-use std::fs;
-use std::io::Write;
-
 use jekyll_modootoday_core::hash::keyed_sha256;
-use jekyll_modootoday_core::{BuildConfig, Result, SafeRoot, ENGINE_VERSION};
+use jekyll_modootoday_core::{BuildConfig, SafeRoot, ENGINE_VERSION};
 use jekyll_modootoday_index::{parse_front_matter, ScannedFile};
 use jekyll_modootoday_markdown::render_with_meta;
 
 use crate::cache::{CachedPageMeta, DiskCache};
-use crate::emit::maybe_transform;
+use crate::digest::{output_present, search_fields};
+use crate::emit::{maybe_transform, write_buffered};
 use crate::liquid_detect::needs_jekyll_fallback;
 use crate::shell::{
-    norm_baseurl, rel_to_url, render_html_shell_with_baseurl, url_to_out_paths_with_mode,
-    work_from_meta,
+    norm_baseurl, render_html_shell_with_baseurl, resolve_page_paths, work_from_meta,
 };
 
 pub(crate) const MAX_MD_BYTES: u64 = 4 * 1024 * 1024;
@@ -23,7 +20,11 @@ pub(crate) struct PageWork {
     pub description: String,
     pub lastmod: String,
     pub section: String,
+    pub lang: String,
     pub sitemap: bool,
+    pub search: bool,
+    pub search_text: String,
+    pub headings: Vec<String>,
     pub links: Vec<String>,
     pub cached: bool,
     pub fallback: bool,
@@ -32,11 +33,6 @@ pub(crate) struct PageWork {
 pub(crate) struct PageOutcome {
     pub work: PageWork,
     pub cache_meta: Option<CachedPageMeta>,
-}
-
-fn output_present(dst: &SafeRoot, url: &str, emit_twins: bool, flat_urls: bool) -> bool {
-    let (html_rel, twin_rel) = url_to_out_paths_with_mode(url, flat_urls);
-    dst.path().join(html_rel).is_file() && (!emit_twins || dst.path().join(twin_rel).is_file())
 }
 
 pub(crate) fn process_page(
@@ -75,17 +71,21 @@ pub(crate) fn process_page(
     }
 
     let (meta, body) = parse_front_matter(&raw);
-    let url = rel_to_url(&f.rel_path, &meta.permalink);
-    let section = url
-        .trim_start_matches('/')
-        .split('/')
-        .next()
-        .unwrap_or("docs")
-        .to_owned();
-    let lang = if meta.lang.is_empty() {
-        cfg.lang.as_str()
+    let (url, html_rel, twin_rel) =
+        resolve_page_paths(&f.rel_path, &meta.permalink, cfg.flat_urls, cfg.shard_depth);
+    let section = if cfg.flat_urls && cfg.shard_depth > 0 {
+        f.rel_path.split('/').next().unwrap_or("docs").to_owned()
     } else {
-        meta.lang.as_str()
+        url.trim_start_matches('/')
+            .split('/')
+            .next()
+            .unwrap_or("docs")
+            .to_owned()
+    };
+    let lang = if meta.lang.is_empty() {
+        cfg.lang.clone()
+    } else {
+        meta.lang.clone()
     };
     let title = if meta.title.is_empty() {
         url.clone()
@@ -93,17 +93,16 @@ pub(crate) fn process_page(
         meta.title.clone()
     };
     let fallback = needs_jekyll_fallback(&meta.layout, body);
-    let links = if fallback {
-        Vec::new()
+    let (links, search_text, headings) = if fallback {
+        (Vec::new(), String::new(), Vec::new())
     } else {
         let r = render_with_meta(&f.rel_path, body);
         let body_html = maybe_transform(r.html);
-        let (html_rel, twin_rel) = url_to_out_paths_with_mode(&url, cfg.flat_urls);
         let twin_ref = cfg.emit_twins.then_some(twin_rel.as_str());
         let html = render_html_shell_with_baseurl(
             &title,
             &meta.description,
-            lang,
+            &lang,
             &body_html,
             twin_ref,
             &base,
@@ -112,7 +111,8 @@ pub(crate) fn process_page(
         if cfg.emit_twins {
             write_buffered(dst, &twin_rel, raw_bytes).ok()?;
         }
-        r.links
+        let (st, hs) = search_fields(cfg.emit_search && meta.search, &body_html, r.headings);
+        (r.links, st, hs)
     };
     let entry = CachedPageMeta {
         engine_version: ENGINE_VERSION.to_owned(),
@@ -125,26 +125,21 @@ pub(crate) fn process_page(
         description: meta.description,
         lastmod: meta.lastmod,
         section,
+        lang,
         sitemap: meta.sitemap,
+        search: meta.search,
+        search_text,
+        headings,
         links,
         fallback,
         emit_twins: cfg.emit_twins,
         flat_urls: cfg.flat_urls,
+        shard_depth: cfg.shard_depth.min(2),
+        emit_search: cfg.emit_search,
         baseurl: base,
     };
     Some(PageOutcome {
         work: work_from_meta(&f.rel_path, &entry, false),
         cache_meta: Some(entry),
     })
-}
-
-pub(crate) fn write_buffered(dst: &SafeRoot, rel: &str, bytes: &[u8]) -> Result<()> {
-    let target = dst.prepare_output(rel)?;
-    if let Some(parent) = target.parent() {
-        if !parent.is_dir() {
-            fs::create_dir_all(parent)?;
-        }
-    }
-    fs::File::create(target)?.write_all(bytes)?;
-    Ok(())
 }

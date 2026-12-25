@@ -1,7 +1,7 @@
-use jekyll_modootoday_core::escape_html;
+use crate::highlight::highlight_code;
 
-/// Wraps a fenced code block in Kramdown/Rouge-compatible HTML markup without
-/// requiring a heavyweight syntax highlighter in Wave 1.
+/// Wraps a fenced code block in Kramdown/Rouge-compatible HTML markup with pure-safe
+/// token highlighting and full HTML escaping.
 pub fn render_code_block(info: &str, body: &str) -> String {
     let lang = info
         .split_whitespace()
@@ -14,10 +14,10 @@ pub fn render_code_block(info: &str, body: &str) -> String {
     } else {
         format!("language-{}", sanitize_class(&lang))
     };
-    let escaped = escape_html(body);
+    let highlighted = highlight_code(&lang, body);
     format!(
         "<div class=\"{lang_class} highlighter-rouge\"><div class=\"highlight\">\
-         <pre class=\"highlight\"><code>{escaped}</code></pre></div></div>\n"
+         <pre class=\"highlight\"><code>{highlighted}</code></pre></div></div>\n"
     )
 }
 

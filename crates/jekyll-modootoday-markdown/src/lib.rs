@@ -8,6 +8,7 @@ pub mod batch;
 pub mod code;
 pub mod extract;
 pub mod footnotes;
+pub mod highlight;
 pub mod math;
 pub mod render;
 mod render_helpers;

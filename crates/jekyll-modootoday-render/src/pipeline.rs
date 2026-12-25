@@ -2,17 +2,16 @@ use std::fs;
 use std::path::Path;
 use std::time::Instant;
 
-use jekyll_modootoday_core::{
-    sha256_hex, BuildConfig, BuildIndex, BuildReport, BuildStats, Result, SafeRoot,
-};
+use jekyll_modootoday_core::{BuildConfig, BuildIndex, BuildReport, BuildStats, Result, SafeRoot};
 use jekyll_modootoday_index::{build_index, parse_front_matter, scan_markdown_files, GraphPage};
 use jekyll_modootoday_markdown::render_with_meta;
 use rayon::prelude::*;
 
 use crate::assets::copy_assets;
 use crate::cache::DiskCache;
-use crate::emit::{write_index, write_llms, write_sitemaps};
-use crate::shell::{norm_baseurl, rel_to_url, resolve_cache_dir};
+use crate::digest::compute_global_digest;
+use crate::emit::{write_index, write_llms, write_search, write_sitemaps};
+use crate::shell::{rel_to_url, resolve_cache_dir};
 use crate::worker::{process_page, PageOutcome, PageWork, MAX_MD_BYTES};
 
 /// Precomputes `_data/build_index.json` schema v1 directly from a site source directory.
@@ -80,6 +79,7 @@ pub fn build_site(cfg: &BuildConfig) -> Result<BuildReport> {
     let globals_ok = ["build_index.json", "sitemap.xml", "llms.txt"]
         .into_iter()
         .all(|n| dst.path().join(n).is_file())
+        && (!cfg.emit_search || dst.path().join("search.json").is_file())
         && shards_ok;
     let [sitemap_shards, llms_shards] = if cfg.diff_cache && globals_ok && prev_digest == digest {
         prev_shards
@@ -107,34 +107,20 @@ pub fn build_site(cfg: &BuildConfig) -> Result<BuildReport> {
     })
 }
 
-fn compute_global_digest(cfg: &BuildConfig, works: &[PageWork]) -> String {
-    let mut order: Vec<usize> = (0..works.len()).collect();
-    order.sort_by(|&a, &b| (&works[a].url, &works[a].rel).cmp(&(&works[b].url, &works[b].rel)));
-    let mut buf = Vec::with_capacity(works.len().saturating_mul(64));
-    let push_s = |b: &mut Vec<u8>, s: &str| {
-        b.extend_from_slice(&(s.len() as u32).to_le_bytes());
-        b.extend_from_slice(s.as_bytes());
-    };
-    push_s(&mut buf, &cfg.site_url);
-    push_s(&mut buf, &norm_baseurl(&cfg.baseurl));
-    push_s(&mut buf, &cfg.title);
-    buf.extend_from_slice(&cfg.llms_full_max_pages.to_le_bytes());
-    buf.extend_from_slice(&[cfg.emit_twins as u8, cfg.flat_urls as u8]);
-    for i in order {
-        let w = &works[i];
-        for s in [&w.url, &w.title, &w.description, &w.lastmod, &w.section] {
-            push_s(&mut buf, s);
-        }
-        buf.extend_from_slice(&[w.sitemap as u8, w.fallback as u8]);
-        buf.extend_from_slice(&(w.links.len() as u32).to_le_bytes());
-        w.links.iter().for_each(|l| push_s(&mut buf, l));
-    }
-    sha256_hex(&buf)
-}
-
 fn emit_outputs(dst: &SafeRoot, cfg: &BuildConfig, works: &[PageWork]) -> Result<(usize, usize)> {
-    let (idx_res, (sm_res, llms_res)) = rayon::join(
-        || write_index(dst, cfg, works),
+    let ((idx_res, srch_res), (sm_res, llms_res)) = rayon::join(
+        || {
+            rayon::join(
+                || write_index(dst, cfg, works),
+                || {
+                    if cfg.emit_search {
+                        write_search(dst, cfg, works)
+                    } else {
+                        Ok(())
+                    }
+                },
+            )
+        },
         || {
             rayon::join(
                 || write_sitemaps(dst, cfg, works),
@@ -143,5 +129,6 @@ fn emit_outputs(dst: &SafeRoot, cfg: &BuildConfig, works: &[PageWork]) -> Result
         },
     );
     idx_res?;
+    srch_res?;
     Ok((sm_res?, llms_res?))
 }

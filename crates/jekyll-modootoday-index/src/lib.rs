@@ -10,6 +10,7 @@ pub mod frontmatter;
 pub mod graph;
 pub mod llms;
 pub mod scan;
+pub mod search;
 pub mod sitemap;
 
 pub use diff_key::{diff_digest, DiffKey};
@@ -17,4 +18,5 @@ pub use frontmatter::{parse_front_matter, PageMeta};
 pub use graph::{build_index, GraphPage};
 pub use llms::{emit_llms_shards, LlmsEntry, LlmsOutput};
 pub use scan::{scan_markdown_files, ScannedFile};
+pub use search::{emit_search_shards, html_to_search_text, SearchEntry, SearchOutput};
 pub use sitemap::{emit_sitemaps, SitemapEntry, SitemapOutput, SITEMAP_MAX_URLS};
