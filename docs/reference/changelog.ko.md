@@ -8,7 +8,7 @@ title: 변경 이력
 description: 테마의 모든 릴리스를 최신순으로 담은 영어 변경 이력 페이지와, 이유와 결정까지 담은 전체 기록, 릴리스를 구독하는 Atom 피드로 가는 길을 안내합니다.
 feed: /changelog.xml
 releases_feed: https://github.com/modootoday/jekyll-theme-modootoday/releases.atom
-last_modified_at: 2026-12-25T03:48:34+00:00
+last_modified_at: 2026-12-25T11:32:12+00:00
 ---
 # 변경 이력
 
