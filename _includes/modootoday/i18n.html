@@ -9,8 +9,8 @@
 {%- assign _tx = nil -%}{%- assign _tdir = nil -%}{%- assign _tf = nil -%}
 {%- assign _tb = _tl | split: "-" | first -%}
 {%- assign _tk = " " | append: _tl | append: " " -%}{%- assign _tbk = " " | append: _tb | append: " " -%}
-{%- if " zh-CN zh-TW ja ko tr ru vi th de es fr uk pl pt-BR ar fa id it el ml ur-Latn ro " contains _tk -%}{%- assign _tf = _tl -%}
-{%- else -%}{%- case _tb -%}{%- when "zh" -%}{%- assign _tf = "zh-CN" -%}{%- when "pt" -%}{%- assign _tf = "pt-BR" -%}{%- else -%}{%- if " zh-CN zh-TW ja ko tr ru vi th de es fr uk pl pt-BR ar fa id it el ml ro " contains _tbk -%}{%- assign _tf = _tb -%}{%- endif -%}{%- endcase -%}{%- endif -%}
+{%- if " zh-CN zh-TW ja ko tr ru vi th de es fr uk pl pt-BR ar fa id it el ml ur-Latn ro nl sv cs hu he bn hi " contains _tk -%}{%- assign _tf = _tl -%}
+{%- else -%}{%- case _tb -%}{%- when "zh" -%}{%- assign _tf = "zh-CN" -%}{%- when "pt" -%}{%- assign _tf = "pt-BR" -%}{%- else -%}{%- if " zh-CN zh-TW ja ko tr ru vi th de es fr uk pl pt-BR ar fa id it el ml ro nl sv cs hu he bn hi " contains _tbk -%}{%- assign _tf = _tb -%}{%- endif -%}{%- endcase -%}{%- endif -%}
 {%- if _tf -%}{%- include modootoday/i18n/{{ _tf }}.html -%}{%- endif -%}
 {%- assign _ts = site.data.i18n[_tl] -%}
 {%- assign mt_t_skip = _ts.skip | default: _tx[0] | default: _te[0] -%}

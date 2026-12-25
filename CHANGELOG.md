@@ -10,6 +10,7 @@ The content rules have their own version header (`md-components v1`) in [RULES.m
 
 - Complete 56/56 colocation, harden MCP, and codify SemVer gate
 - Add Ask-AI facade, API playground v2, JSON schemas, overlay, federation, and snapshots
+- Complete print, academic, IndieWeb, slides, charts, 30 locales, and O(N) scale
 
 ## [2.4.0] - 2026-12-24
 

@@ -1,0 +1,7 @@
+---
+layout: twin
+twin_of: print-academic-and-scale.ko.md
+lang: ko
+path: recipes/standards/print-academic-and-scale.ko.md.txt
+permalink: /ko/recipes/standards/print-academic-and-scale/index.md
+---

@@ -1,0 +1,222 @@
+# Hungarian interface strings for the modoo.today theme. Matches i18n/en.yml keys and placeholders.
+language: Magyar
+direction: ltr
+skip: Ugrás a tartalomhoz
+new_window: {hint: "új ablakban nyílik meg", open: "Megnyitás új ablakban"}
+callout: {note: Megjegyzés, tip: Tipp, important: Fontos, warning: Figyelmeztetés, caution: Vigyázat}
+status: {available: Elérhető, partial: Részleges, planned: Tervezett}
+task: {done: Kész, open: Nyitott}
+tabs: {label: Lehetőségek}
+toc: {label: Ezen az oldalon}
+anchor: {label: "Hivatkozás a szakaszra: [name]"}
+theme: {toggle: Sötét mód}
+sidebar: {label: "Dokumentáció"}
+page_actions: {label: "Oldalműveletek", copy: "Oldal másolása", copy_ai: "Másolás AI-hoz", view: "Megtekintés Markdownként", source: "Forrás", offline_save: "Elérhetővé tétel offline", offline_saved: "Mentve offline olvasáshoz", offline_remove: "Offline másolat törlése", offline_removed: "Offline másolat törölve", print: "Nyomtatás / Mentés PDF-ként"}
+breadcrumb: {label: Morzsamorzsák}
+nav: {label: Főmenü, back_to_top: Vissza a tetejére, menu: Menü}
+pagination: {label: Oldalak, prev: Előző, next: Következő}
+code: {copy: Másolás, copied: Másolva, label: Kód, file: Fájl}
+table: {label: Táblázat}
+diagram: {label: Diagram, source: Diagram forrása}
+math: {label: "[n]. képlet"}
+search: {label: Keresés}
+filter: {label: "Szűrő", count: "[n] megjelenítve"}
+page: {edit: Oldal szerkesztése, updated: Utoljára frissítve, built: "Forrás: [commit]", issue: "Hiba jelentése", helpful: "Hasznos volt ez az oldal?", helpful_yes: "Igen", helpful_no: "Nem", discuss: "Megbeszélés"}
+languages: {label: Nyelvek}
+post: {date_format: "%Y-%m-%d", author: A szerzőről, related: Kapcsolódó bejegyzések, share: Megosztás}
+fallback: {notice: "Ez az oldal még nincs lefordítva, ezért angolul jelenik meg."}
+archive:
+  years: "Évek"
+  tags: "Címkék"
+  categories: "Kategóriák"
+  posts: "bejegyzés"
+  empty: "Még nincsenek bejegyzések."
+blog:
+  featured: "Kiemelt"
+  read_more: "Tovább olvasom"
+  reading_time: "[n] perc olvasás"
+  by: "Írta"
+  updated: "Frissítve"
+  newer: "Újabb bejegyzések"
+  older: "Régebbi bejegyzések"
+  related: "Kapcsolódó bejegyzések"
+  series: "Sorozat"
+  series_part: "[n] / [total]. rész"
+  share: "Hivatkozás másolása"
+  copied: "Hivatkozás másolva"
+  feed: "Hírcsatorna"
+  subscribe: "Feliratkozás (Atom)"
+  latest: "Legújabb"
+  breaking: "Rendkívüli"
+  live: "Élő"
+  correction: "Helyesbítés"
+  sources: "Források"
+  more: "Továbbiak itt: [section]"
+  authors: "Szerzők"
+filetree: {label: Fájlfa}
+gallery: {close: Bezárás}
+zoom: {open: "[name], nagyobb nézet"}
+embed: {title: Beágyazott tartalom, notice: "Csak kiválasztáskor töltődik be. Forrás:"}
+pricing: {recommended: Ajánlott}
+banner: {label: Közlemény, release: "Megjelent: [version].", release_link: "Újdonságok"}
+footnote: {back: Vissza a hivatkozáshoz}
+progress: {label: Folyamat}
+subscribe: {email: E-mail cím, submit: Feliratkozás}
+params: {required: Kötelező}
+chart: {data: Diagram adatai}
+widget: {fallback: "Ez az interaktív tartalom JavaScriptet igényel."}
+region: {named: "[label], [name]", nth: "[name] [n]"}
+loading: {label: Betöltés…}
+answer: {summary: "Összefoglaló"}
+a11y:
+  standard: "Szabvány"
+  status: "Megfelelőségi állapot"
+  full: "Teljesen megfelelő"
+  partial: "Részben megfelelő"
+  non: "Nem megfelelő"
+  not_assessed: "Nincs értékelve"
+  assessment: "Értékelési módszer"
+  self: "Önértékelés"
+  external: "Külső értékelés"
+  technologies: "Felhasznált technológiák"
+  report: "Értékelési jelentés"
+  date: "Nyilatkozat dátuma"
+  limitations: "Ismert korlátozások"
+  reason: "Ok"
+  pair: "[label]: [text]"
+  alternative: "Alternatíva"
+  feedback: "Visszajelzés"
+  phone: "Telefon"
+  response: "Válaszidő"
+  complaints: "Hivatalos panaszok"
+  organization: "Szervezet"
+  plan: "Mit teszünk ez ügyben"
+  compatible: "Kompatibilis ezzel"
+  incompatible: "Nem kompatibilis ezzel"
+pages:
+  not_found: "Az oldal nem található"
+  not_found_text: "A kért oldal nem létezik vagy áthelyezték."
+  gone: "Az oldal eltávolítva"
+  gone_text: "Ezt az oldalt szándékosan eltávolították és nem tér vissza."
+  error: "Hiba történt"
+  error_text: "A szerver nem tudta megjeleníteni ezt az oldalt. Kérjük, próbálja újra később."
+  home: "Vissza a főoldalra"
+  moved: "Ez az oldal áthelyezésre került."
+  moved_link: "Tovább az új oldalra"
+  search_hint: "Írjon be legalább két betűt a kereséshez."
+layouts:
+  all: "Mind"
+  filter: "Szűrés alapja"
+  role: "Szerepkör"
+  client: "Ügyfél"
+  year: "Év"
+  stack: "Eszközök"
+  links: "Hivatkozások"
+  location: "Helyszín"
+  employment: "Foglalkoztatás típusa"
+  employment_full_time: "Teljes munkaidős"
+  employment_part_time: "Részmunkaidős"
+  employment_contractor: "Szerződéses"
+  employment_temporary: "Ideiglenes"
+  employment_intern: "Gyakornok"
+  employment_volunteer: "Önkéntes"
+  employment_per_diem: "Napidíjas"
+  employment_other: "Egyéb"
+  salary: "Fizetés"
+  salary_from: "[n]-tól"
+  salary_up_to: "[n]-ig"
+  posted: "Közzétéve"
+  deadline: "Jelentkezési határidő"
+  apply: "Jelentkezés"
+  starts: "Kezdés"
+  ends: "Befejezés"
+  venue: "Helyszín"
+  online: "Online"
+  agenda: "Program"
+  tickets: "Jegyvásárlás"
+  price: "Ár"
+  free: "Ingyenes"
+  releases_feed: "GitHub-kiadások (Atom)"
+  calendar: "Hozzáadás a naptárhoz"
+  episode: "[n]. epizód"
+  season: "[n]. évad"
+  duration: "Időtartam"
+  listen: "Meghallgatás"
+  transcript: "Átirat"
+  monthly: "Havonta"
+  yearly: "Évente"
+  billing: "Számlázási időszak"
+  popular: "Legnépszerűbb"
+  download: "Letöltés"
+  version: "Verzió"
+  colors: "Színek"
+  assets: "Erőforrások"
+  send: "Küldés"
+  name: "Név"
+  email: "E-mail"
+  message: "Üzenet"
+  contact: "Kapcsolat"
+  added: "Hozzáadva"
+  changed: "Módosítva"
+  fixed: "Javítva"
+  removed: "Eltávolítva"
+  security: "Biztonság"
+  now: "Most"
+  next: "Következő"
+  later: "Később"
+  letters: "Ugrás betűhöz"
+  lessons: "Leckék"
+  start: "Tanfolyam indítása"
+  minutes: "[n] perc"
+  module: "[n]. modul"
+  chapter: "[n]. fejezet"
+  effective: "Hatályos"
+  experience: "Tapasztalat"
+  education: "Tanulmányok"
+  skills: "Készségek"
+  present: "Jelenleg"
+  loading: "Betöltés…"
+  contents: "Tartalom"
+showcase:
+  region: "Téma bemutató"
+  theme: "modoo.today téma"
+  demo: "élő demó"
+  docs: "Dokumentáció"
+  docs_short: "Docs"
+  use: "Kezdősablon használata"
+  dismiss: "Elrejtés erre a látogatásra"
+  starters: {docs: "Dokumentáció sablon", blog: "Blog sablon", landing: "Nyitóoldal sablon", saas: "SaaS sablon", help-center: "Súgóközpont sablon", portfolio: "Portfólió sablon", company: "Céges sablon", oss: "Nyílt forrású sablon", course: "Tanfolyam sablon", newsroom: "Hírszerkesztőség sablon", conference: "Konferencia sablon", podcast: "Podcast sablon", marketplace: "Piactér sablon", print: "Nyomtatási sablon"}
+pwa:
+  offline_title: "Offline állapotban vagy"
+  offline_text: "Ez az oldal nincs mentve az eszközön. Ellenőrizd a kapcsolatot, és próbáld újra."
+  offline_pages: "Offline olvasható oldalak"
+  retry: "Újra"
+  update: "Elérhető az oldal új verziója."
+  reload: "Újratöltés"
+  later: "Később"
+  offline_notice: "Offline vagy. A korábban megnyitott oldalak továbbra is elérhetők."
+  close: "Bezárás"
+  install: "Telepítés"
+  install_hint: "A böngésződ menüjéből vagy a megosztás gombbal is telepítheted az oldalt."
+  push_enable: "Értesítések engedélyezése"
+  push_disable: "Értesítések letiltása"
+  push_enabled: "Az értesítések engedélyezve vannak."
+  push_disabled: "Az értesítések le vannak tiltva."
+  push_denied: "Az értesítések blokkolva vannak a böngésző beállításaiban."
+  push_unsupported: "Ebben a böngészőben nem érhetők el a leküldéses értesítések."
+  push_error: "Nem sikerült frissíteni az értesítési beállításokat. Próbáld újra."
+translation:
+  note: "Ez az oldal a következő fordítása: [original]; eltérés esetén az eredeti az irányadó."
+  original: "eredeti oldal"
+  outdated: "Ez a fordítás elavult lehet; a legfrissebb verzióhoz nézd meg: [original]."
+repo: {stars: "Csillagok", forks: "Forkok", license: "Licenc", release: "Kiadás", contributors: "Közreműködők"}
+comments: {label: "Hozzászólások", load: "Hozzászólások betöltése", notice: "A hozzászólások a giscus.app oldalról töltődnek be. Kattintásig nem történik külső kérés."}
+versions:
+  label: "Verzió"
+  older: "A következő verzió dokumentációját látod: [version]. A jelenlegi kiadáshoz lásd: [latest]."
+  preview: "A következő előzetes verzió dokumentációját látod: [version]. A jelenlegi kiadáshoz lásd: [latest]."
+  latest: "legújabb verzió"
+print:
+  figure: "Ábra"
+  keywords: "Kulcsszavak"
+  table: "Táblázat"

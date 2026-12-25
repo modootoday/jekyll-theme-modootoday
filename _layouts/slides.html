@@ -1,0 +1,24 @@
+---
+layout: default
+mt_main: mt-shell-wide mt-slides-page
+---
+{%- comment -%}slides: Markdown presentation layout splitting on horizontal rules (---) with strict-CSP keyboard
+  navigation (assets/js/modootoday/doc/slides.js) and print-all handout fallback (adr:modootoday/20261225014506).{%- endcomment -%}
+{% include modootoday/pages/title.html html=content %}
+{%- assign _sl_raw = content | replace: "<hr />", "<hr>" | replace: "<hr/>", "<hr>" -%}
+{%- assign _sl_parts = _sl_raw | split: "<hr>" -%}
+<div class="mt-slides" data-mt-slides>
+  <nav class="mt-slides-nav" aria-label="Slides">
+    <button type="button" data-mt-slides-prev aria-label="{% include modootoday/t.html key='pagination.prev' %}">{% include modootoday/t.html key="pagination.prev" %}</button>
+    <span class="mt-slides-status" data-mt-slides-status role="status" aria-live="polite">1 / {{ _sl_parts.size }}</span>
+    <button type="button" data-mt-slides-next aria-label="{% include modootoday/t.html key='pagination.next' %}">{% include modootoday/t.html key="pagination.next" %}</button>
+    <button type="button" data-mt-slides-overview aria-pressed="false">Overview</button>
+  </nav>
+  <div class="mt-slides-deck">
+  {%- for _sl in _sl_parts -%}
+    <section class="mt-slide" data-mt-slide role="region" aria-label="Slide {{ forloop.index }} of {{ _sl_parts.size }}">
+      {{ _sl }}
+    </section>
+  {%- endfor -%}
+  </div>
+</div>

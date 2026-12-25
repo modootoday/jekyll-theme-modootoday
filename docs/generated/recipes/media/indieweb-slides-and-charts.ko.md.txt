@@ -1,0 +1,7 @@
+---
+layout: twin
+twin_of: indieweb-slides-and-charts.ko.md
+lang: ko
+path: recipes/media/indieweb-slides-and-charts.ko.md.txt
+permalink: /ko/recipes/media/indieweb-slides-and-charts/index.md
+---

@@ -1,7 +1,7 @@
 ---
 id: adr:modootoday/20261225014506
 title: Print/academic polish, IndieWeb, slides, charts, i18n, and scale benchmarks
-status: draft
+status: active
 created: 2026-12-25T01:45:06Z
 updated: 2026-12-25T01:45:06Z
 rel:
@@ -31,6 +31,13 @@ Completing the `v2.5.0` milestone closes remaining opt-in platform items across 
    - Verify all 23 locale catalogs (`ruby script/i18n-build --check`) stay complete for any new chrome labels added in `v2.5.0`.
    - Record reproducible large-site build and Search v2 / Pagefind payload benchmarks (`test/system/bench/`), ensuring classic GitHub Pages stays well below build-time limits.
 6. **Non-breaking invariants**: zero changes to `md-components v1` body grammar, zero required Ruby plugins, and all caps (`code <= 150L`, `test <= 300L`, `dir <= 12` files) respected.
+
+## Verification Results
+
+Measured with `script/bench/scale.rb` (`github-pages`, Jekyll 3.9, Ruby 3.3.4):
+- `100` pages (baseline, no backlinks/llms-nav): `26.433s`, `3.8 pages/s`, `62.9 MiB` RSS, `llms=7001 B`, `search=58033 B`.
+- `150` pages (`--backlinks --llms-nav`) before Liquid optimization: `83.431s`, `1.8 pages/s`, `66.5 MiB` RSS, `llms=10601 B`, `search=87133 B`.
+- `150` pages (`--backlinks --llms-nav`) after `llms-pages.html` `|url|` index & `backlinks.html` pre-filter: `79.308s`, `1.9 pages/s`, `66.6 MiB` RSS, `llms=10601 B`, `search=87133 B` (`-4.12s`, `~4.9%` faster, byte-identical output).
 
 ## Consequences
 

@@ -95,11 +95,12 @@ module Modootoday
         return unless meta.key?("print")
 
         v = meta["print"]
-        unless STYLES.include?(v)
-          ctx.errs << "#{r}: print: must be workbook or paper (got #{v.inspect})"
-          return
+        style = v.is_a?(Hash) ? v["style"] : v
+        map_ok = !v.is_a?(Hash) || ((v.keys - %w[style columns]).empty? && STYLES.include?(style) && (!v.key?("columns") || [1, 2].include?(v["columns"])))
+        unless STYLES.include?(style) && map_ok
+          return ctx.errs << "#{r}: print: must be workbook, paper, or {style: workbook|paper, columns: 1|2} (got #{v.inspect})"
         end
-        ctx.warns << "#{r}: print: #{v} has no effect while modootoday.print is off" unless enabled
+        ctx.warns << "#{r}: print: #{style} has no effect while modootoday.print is off" unless enabled
       end
 
       def check_meta_list(ctx, r, meta, key)

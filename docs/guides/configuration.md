@@ -8,7 +8,7 @@ sections:
   - head
   - i18n
   - registry
-last_modified_at: 2026-12-25T02:19:16+00:00
+last_modified_at: 2026-12-25T03:15:00+00:00
 ---
 # Configuration
 
@@ -24,7 +24,7 @@ modootoday:
   nav: main
 ```
 
-A description that starts with a release number in bold marks a key, or the newest form of an older one (such as `edit_url: auto`), that is new in the release that added it; a site pinned to an older gem does not have it yet. The key marked **1.8** is `llms`. The keys marked **1.7** are `heading_anchors`, `og_image`, `pwa`, `edit_url`, `feedback`, `build_link`, `banner` and `print`; the keys marked **1.11** are `color`, `view_transitions`, `embed_consent` and `preset`; the keys marked **1.13** are `feed`, `tabs_sync`, `zoom`, `reading_progress` and `content_visibility`; the keys marked **1.14** are `robots`, `translation_lag`, `webmcp` and `marketplace`; the key marked **1.16** is `comments`; the key marked **1.20** is `versions`; the **1.21**, **1.22**, and **1.23** forms extend `print`; the key marked **1.24** is `backlinks` (plus opt-in extensions to `search` and `marketplace`); the key marked **2.2** is `analytics` (plus `asset_version: hash` CSS hashing and `search.engine: pagefind`); the key marked **2.5** is `ai_search`. [Migrate and upgrade](upgrade.md#upgrading) lists what each release added.
+A description that starts with a release number in bold marks a key, or the newest form of an older one (such as `edit_url: auto`), that is new in the release that added it; a site pinned to an older gem does not have it yet. The key marked **1.8** is `llms`. The keys marked **1.7** are `heading_anchors`, `og_image`, `pwa`, `edit_url`, `feedback`, `build_link`, `banner` and `print`; the keys marked **1.11** are `color`, `view_transitions`, `embed_consent` and `preset`; the keys marked **1.13** are `feed`, `tabs_sync`, `zoom`, `reading_progress` and `content_visibility`; the keys marked **1.14** are `robots`, `translation_lag`, `webmcp` and `marketplace`; the key marked **1.16** is `comments`; the key marked **1.20** is `versions`; the **1.21**, **1.22**, and **1.23** forms extend `print`; the key marked **1.24** is `backlinks` (plus opt-in extensions to `search` and `marketplace`); the key marked **2.2** is `analytics` (plus `asset_version: hash` CSS hashing and `search.engine: pagefind`); the keys marked **2.5** are `ai_search` and `indieweb`. [Migrate and upgrade](upgrade.md#upgrading) lists what each release added.
 
 | Key | Default | What it does |
 |---|---|---|
@@ -79,6 +79,7 @@ A description that starts with a release number in bold marks a key, or the newe
 | `edit_url` | none | **1.7** Start of the "Edit this page" link URL, ending in `/`; or `auto`: the repository, branch and folder GitHub Pages builds from (below). |
 | `feedback` | off | **1.7** A row under the page, a map (example under Head and SEO): `issues` is `auto`, a repository's issues URL such as `https://github.com/OWNER/REPO/issues`, or `false`, and adds a link to report an issue; `helpful` is `true` or `false`, and `true` adds a question with two answers on whether the page helped, which needs `issues`; `discuss` is an http(s) URL, such as the repository's Discussions page, and adds a link to it; `labels` is a list of label names given to the prefilled issues. Front matter `feedback: false` hides the row on one page. |
 | `analytics` | off | **2.2** Opt-in cookieless analytics (`provider: plausible\|umami\|cloudflare`, optional `src` and `integrity`; `domain` for Plausible, `website_id` and `src` for Umami, `token` for Cloudflare). External `https://` scripts emit `crossorigin="anonymous"` and require SRI `integrity`; self-hosted `/...` paths use `relative_url` without `crossorigin`. See [Analytics, forms, and previews](../recipes/standards/analytics-forms-preview.md). |
+| `indieweb` | off | **2.5** Opt-in IndieWeb and Fediverse metadata (`fediverse_creator` `@user@host`, HTTPS-only `webmention` endpoint, optional `h_card: true`). Zero output when unset; emits `<meta name="fediverse:creator">` and `<link rel="webmention">` when configured. See [IndieWeb, slides, and charts](../recipes/media/indieweb-slides-and-charts.md). |
 | `comments` | off | **1.16** Opt-in click-to-load comment facade (`provider: giscus`, `repo: OWNER/REPO`, `repo_id`, `category`, `category_id`; optional `mapping`, `strict`, `reactions_enabled`, `emit_metadata`, `input_position`, `lang`, `theme`, `discussion_url`). Sends zero third-party requests until the reader clicks the button; shown on `post` and `news-article` unless `comments: false`, or on any `doc` with `comments: true`. Requires explicit CSP exceptions (`script-src https://giscus.app`, `frame-src https://giscus.app`); see [CSP](../recipes/csp.md#comments). |
 | `build_link` | `false` | **1.7** `true` adds "Built from" and the commit the site was built from, linked to it on GitHub. |
 | `archive` | none | Tag and category page URLs, such as `{tags: /tags/, categories: /categories/}`. Post footers link there; see [Posts and archives](../reference/api.md#posts-and-archives). |

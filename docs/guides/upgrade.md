@@ -2,7 +2,7 @@
 nav_order: 30
 title: Migrate and upgrade
 description: Move a site from another Jekyll theme, adopt the theme in an existing project, and upgrade between versions.
-last_modified_at: 2026-12-24T14:50:18+00:00
+last_modified_at: 2026-12-25T03:15:00+00:00
 ---
 # Migrate and upgrade
 
@@ -77,6 +77,7 @@ Read `CHANGELOG.md` for every version you skip. The [Public API](../reference/ap
 | 2.1 | 2.2 | Pin `~> 2.2` (with `remote_theme`, `@v2.2.0`). No page edits required. |
 | 2.2 | 2.3 | Pin `~> 2.3` (with `remote_theme`, `@v2.3.0`). No page edits required. |
 | 2.3 | 2.4 | Pin `~> 2.4` (with `remote_theme`, `@v2.4.0`). No page edits required. |
+| 2.4 | 2.5 | Pin `~> 2.5` (with `remote_theme`, `@v2.5.0`). No page edits required. |
 
 None of these upgrades needs page edits. What each one adds:
 
@@ -112,6 +113,7 @@ None of these upgrades needs page edits. What each one adds:
 - 2.2: adds opt-in Track B Pagefind indexing (`modootoday.search.engine: pagefind`, starter workflow gated `>= 2.2.0` on `!remote?`, lazy strict-CSP client adapter keeping Search v2 default on Track A), Wave 2 `src/components/content/` colocation expansion, CSS asset hashing (`script/assets/css-manifest.mjs`, `_data/css_manifest.json`, `_includes/modootoday/assets/css-hashes.html`, [Pagefind and asset hashing](../recipes/standards/pagefind-and-hashing.md)), opt-in cookieless analytics (`modootoday.analytics`: `plausible` | `umami` | `cloudflare`), HTTPS form endpoint validation (`c: subscribe` / `contact`), and sandboxed click-to-load `code-preview.js` ([Analytics, forms, and previews](../recipes/standards/analytics-forms-preview.md)). Existing defaults stay unchanged.
 - 2.3: adds deployable zero-dependency Cloudflare Worker `/mcp` template (`script/mcp/worker-mcp.mjs`, `wrangler.toml.example`, Streamable HTTP MCP `2025-03-26`, `Accept: text/markdown` negotiation, RFC 8288 `Link` headers, [Docs MCP bridge](../recipes/standards/mcp-bridge.md)), OpenAPI 3.1 `webhooks`/bounded `$ref`/response examples plus GraphQL SDL and AsyncAPI generators (`modootoday-stubs --spec=graphql:PATH|asyncapi:PATH`, [Multi-protocol API specs](../recipes/standards/api-specs.md)), stdlib BibTeX/CSL-JSON and `.ipynb` converters (`modootoday-stubs --academic=bib:FILE|ipynb:PATH`, [Academic publishing](../recipes/media/academic-publishing.md)), and stdlib local authoring wrapper (`script/dev/serve.rb`, [Sveltia CMS setup](../recipes/standards/sveltia-cms.md)). Existing defaults stay unchanged.
 - 2.4: completes colocation Waves 3–4 (`26/56` components under `src/components/` projected by `components-build`), adds progressive `commandfor` invoker fallback (`assets/js/modootoday/chrome/invoker.js`) and CSS `::scroll-marker` markers (no `@supports selector(...)`, Ruby Sass 3.7 safe), unified deterministic audit reports (`modootoday-check --report=json|md`), opt-in SSRF-guarded external HTTP link checking (`--links --external`), and machine-readable translation-lag tracking (`modootoday-stubs --translation-lag [--json]`, [Audit reports and localization](../recipes/standards/audit-and-localization.md)). Existing defaults stay unchanged.
+- 2.5: cohesive milestone release under strict SemVer 2.0.0 and zero-residual completeness (`adr:modootoday/20261225014501`): finishes **56/56** component colocation (`components-build --check` enforces 100% coverage), hardens edge MCP (`utf8.mjs` byte-boundary truncation, `resources/*`, `prompts/*`, `get_outline`/`search_by_tag`/`get_api_endpoint`, Deno/Vercel adapters, [Docs MCP bridge](../recipes/standards/mcp-bridge.md)), adds opt-in BYO `modootoday.ai_search` (`_layouts/search-chunks.html`, `ask.js`) and API playground v2 (DOM JSON tree, session-only auth, Go/Ruby/HTTPie samples, `graphql-try.js`, [AI search and API playground](../recipes/standards/ai-search-and-playground.md)), ships JSON Schema `2020-12` (`script/schema/generate.rb`), loopback dev overlay (`serve.rb --overlay`), `--federate`, and `--snapshot-version` ([Schemas, dev overlay, and federation](../recipes/standards/authoring-dx-and-federation.md)), completes print binding/2-column papers, SVG QR, Marimo `.py`, APA/IEEE CSL, and `script/bench/scale.rb` ([Print, academic, and scale](../recipes/standards/print-academic-and-scale.md)), and adds opt-in `modootoday.indieweb`, `layout: slides`, click-to-load interactive charts, and 30 built-in theme locales ([IndieWeb, slides, and charts](../recipes/media/indieweb-slides-and-charts.md)). Existing defaults stay unchanged.
 
 If your pages come from a pre-1.0 draft that allowed fewer `sections:` items than `##` headings, add a plain name (such as `notes`) for each remaining heading: the count must now match, and `modootoday-check` reports the page and both numbers.
 

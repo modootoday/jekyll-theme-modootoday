@@ -1,0 +1,7 @@
+---
+layout: twin
+twin_of: print-academic-and-scale.ja.md
+lang: ja
+path: recipes/standards/print-academic-and-scale.ja.md.txt
+permalink: /ja/recipes/standards/print-academic-and-scale/index.md
+---

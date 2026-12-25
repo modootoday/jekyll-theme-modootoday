@@ -31,7 +31,7 @@ layout: default
 <div class="mt-doc-bar">{{ _crumb }}{{ _acts }}</div>
 {%- else %}{{ _crumb }}{% endif -%}
 {%- if _toc != "" %}{{ _toc | replace: '<nav class="mt-toc" aria-labelledby="mt-toc-title">', '<details class="mt-toc-mobile"><summary>' | replace: '<p class="mt-toc-title" id="mt-toc-title">', '' | replace: '</p><ol>', '</summary><ol>' | replace: '</nav>', '</details>' }}{% endif %}
-<article class="mt-doc{% if page.print == 'workbook' %} mt-print-styled mt-print-workbook{% elsif page.print == 'paper' %} mt-print-styled mt-print-paper{% endif %}">
+<article class="mt-doc{% if page.print == 'workbook' %} mt-print-styled mt-print-workbook{% elsif page.print == 'paper' %} mt-print-styled mt-print-paper{% elsif page.print.style == 'paper' %} mt-print-styled mt-print-paper{% if page.print.columns == 2 %} mt-print-paper-2col{% endif %}{% endif %}{% if site.modootoday.print.binding == true %} mt-print-binding{% endif %}">
 {% include modootoday/markdown/sections.html content=html sections=page.sections hero=page.hero lang=page.lang filter=page.filter %}
 {%- unless html contains mt_mark_sources or html contains mt_mark_news_sources %}{% include modootoday/doc/sources.html %}{% endunless %}
 {%- if site.modootoday.backlinks == true %}{% include modootoday/doc/backlinks.html %}{% endif %}

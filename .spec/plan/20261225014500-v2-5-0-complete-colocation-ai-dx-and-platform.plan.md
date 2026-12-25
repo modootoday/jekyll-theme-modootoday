@@ -1,7 +1,7 @@
 ---
 id: plan:modootoday/20261225014500
 title: v2.5.0 complete colocation, AI/API DX, governance, and platform milestone
-status: draft
+status: archived
 created: 2026-12-25T01:45:00Z
 updated: 2026-12-25T01:45:00Z
 rel:

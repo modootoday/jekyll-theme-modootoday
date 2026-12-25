@@ -103,6 +103,7 @@
         "search-chunks",
         "security-txt",
         "sitemap",
+        "slides",
         "speculation-rules",
         "sponsors",
         "team",
@@ -136,10 +137,34 @@
       "pattern": "^/"
     },
     "print": {
-      "enum": [
-        "paper",
-        "workbook",
-        "slides"
+      "oneOf": [
+        {
+          "enum": [
+            "paper",
+            "workbook"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "style": {
+              "enum": [
+                "paper",
+                "workbook"
+              ]
+            },
+            "columns": {
+              "enum": [
+                1,
+                2
+              ]
+            }
+          },
+          "required": [
+            "style"
+          ],
+          "additionalProperties": false
+        }
       ]
     },
     "redirect_to": {

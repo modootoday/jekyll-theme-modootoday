@@ -17,3 +17,9 @@
 .mt-paper-meta { margin: 2mm 0 4mm; font-size: 9.5pt; }
 .mt-paper-meta p { margin: 1mm 0; text-align: start; }
 .mt-paper-keywords { font-size: 9pt; }
+// Opt-in 2-column paper style (page.print: {style: paper, columns: 2}); single-column default is unchanged.
+.mt-print-paper-2col .mt-section { column-count: 2; column-gap: 7mm; column-fill: balance; }
+.mt-print-paper-2col .mt-hero, .mt-print-paper-2col .mt-paper-meta,
+.mt-print-paper-2col .mt-section > h2, .mt-print-paper-2col figure,
+.mt-print-paper-2col pre, .mt-print-paper-2col table { column-span: all; break-inside: avoid; }
+.mt-print-paper-2col .mt-section > h2 { break-after: avoid; }

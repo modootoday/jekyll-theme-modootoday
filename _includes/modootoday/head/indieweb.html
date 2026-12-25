@@ -1,0 +1,12 @@
+{%- comment -%}Opt-in IndieWeb / Fediverse head tags (modootoday.indieweb, adr:modootoday/20261225014506).
+  Emits nothing unless enabled and configured. Zero scripts or third-party requests.{%- endcomment -%}
+{%- assign _iw = site.modootoday.indieweb -%}
+{%- if _iw and _iw != false and _iw.enabled != false -%}
+  {%- if _iw.fediverse_creator and _iw.fediverse_creator != "" %}
+  <meta name="fediverse:creator" content="{{ _iw.fediverse_creator | escape }}">
+  {%- endif -%}
+  {%- assign _iw_wm = _iw.webmention | append: "" | slice: 0, 8 -%}
+  {%- if _iw_wm == "https://" %}
+  <link rel="webmention" href="{{ _iw.webmention | escape }}">
+  {%- endif -%}
+{%- endif -%}

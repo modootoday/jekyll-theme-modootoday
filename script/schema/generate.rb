@@ -103,7 +103,7 @@ module Modootoday
           "nav_order" => { "type" => %w[integer number] },
           "noindex" => { "type" => "boolean" },
           "openapi_try" => { "type" => "array", "items" => { "type" => "object" } },
-          "permalink" => { "type" => "string", "pattern" => "^/" }, "print" => { "enum" => %w[paper workbook slides] },
+          "permalink" => { "type" => "string", "pattern" => "^/" }, "print" => { "oneOf" => [{ "enum" => %w[paper workbook] }, { "type" => "object", "properties" => { "style" => { "enum" => %w[paper workbook] }, "columns" => { "enum" => [1, 2] } }, "required" => ["style"], "additionalProperties" => false }] },
           "redirect_to" => { "type" => "string" }, "sections" => { "type" => %w[array boolean] },
           "source_rev" => { "type" => "string", "minLength" => 1 }, "tags" => { "type" => %w[string array] },
           "title" => { "type" => "string" }, "toc" => { "type" => "boolean" }, "version" => { "type" => "string", "minLength" => 1 }

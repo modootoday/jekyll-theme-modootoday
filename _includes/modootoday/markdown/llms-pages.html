@@ -34,12 +34,17 @@ in the root _posts with lang: ko is listed in /ko/llms.txt (llms-full.txt can ho
     {%- assign _llms_nav = mt_nav -%}
     {%- assign _llms_ord = "" | split: "" -%}
     {%- assign _llms_seen = "|" -%}
+    {%- assign _llms_urls = _llms_pages | map: "url" | join: "|" | prepend: "|" | append: "|" -%}
     {%- for _it in _llms_nav -%}
       {%- if _it.url -%}
         {%- assign _uk = "|" | append: _it.url | append: "|" -%}
         {%- unless _llms_seen contains _uk -%}
-          {%- assign _mp = _llms_pages | where: "url", _it.url | first -%}
-          {%- if _mp -%}{%- assign _llms_ord = _llms_ord | push: _mp -%}{%- assign _llms_seen = _llms_seen | append: _it.url | append: "|" -%}{%- endif -%}
+          {%- if _llms_urls contains _uk -%}
+            {%- assign _li = _llms_urls | split: _uk | first | prepend: "x" | split: "|" | size | minus: 1 -%}
+            {%- assign _mp = _llms_pages[_li] -%}
+            {%- if _mp.url != _it.url -%}{%- assign _mp = _llms_pages | where: "url", _it.url | first -%}{%- endif -%}
+            {%- if _mp -%}{%- assign _llms_ord = _llms_ord | push: _mp -%}{%- assign _llms_seen = _llms_seen | append: _it.url | append: "|" -%}{%- endif -%}
+          {%- endif -%}
         {%- endunless -%}
       {%- endif -%}
       {%- if _it.items -%}
@@ -47,8 +52,12 @@ in the root _posts with lang: ko is listed in /ko/llms.txt (llms-full.txt can ho
           {%- if _sub.url -%}
             {%- assign _uk = "|" | append: _sub.url | append: "|" -%}
             {%- unless _llms_seen contains _uk -%}
-              {%- assign _mp = _llms_pages | where: "url", _sub.url | first -%}
-              {%- if _mp -%}{%- assign _llms_ord = _llms_ord | push: _mp -%}{%- assign _llms_seen = _llms_seen | append: _sub.url | append: "|" -%}{%- endif -%}
+              {%- if _llms_urls contains _uk -%}
+                {%- assign _li = _llms_urls | split: _uk | first | prepend: "x" | split: "|" | size | minus: 1 -%}
+                {%- assign _mp = _llms_pages[_li] -%}
+                {%- if _mp.url != _sub.url -%}{%- assign _mp = _llms_pages | where: "url", _sub.url | first -%}{%- endif -%}
+                {%- if _mp -%}{%- assign _llms_ord = _llms_ord | push: _mp -%}{%- assign _llms_seen = _llms_seen | append: _sub.url | append: "|" -%}{%- endif -%}
+              {%- endif -%}
             {%- endunless -%}
           {%- endif -%}
           {%- if _sub.items -%}
@@ -56,8 +65,12 @@ in the root _posts with lang: ko is listed in /ko/llms.txt (llms-full.txt can ho
               {%- if _lf.url -%}
                 {%- assign _uk = "|" | append: _lf.url | append: "|" -%}
                 {%- unless _llms_seen contains _uk -%}
-                  {%- assign _mp = _llms_pages | where: "url", _lf.url | first -%}
-                  {%- if _mp -%}{%- assign _llms_ord = _llms_ord | push: _mp -%}{%- assign _llms_seen = _llms_seen | append: _lf.url | append: "|" -%}{%- endif -%}
+                  {%- if _llms_urls contains _uk -%}
+                    {%- assign _li = _llms_urls | split: _uk | first | prepend: "x" | split: "|" | size | minus: 1 -%}
+                    {%- assign _mp = _llms_pages[_li] -%}
+                    {%- if _mp.url != _lf.url -%}{%- assign _mp = _llms_pages | where: "url", _lf.url | first -%}{%- endif -%}
+                    {%- if _mp -%}{%- assign _llms_ord = _llms_ord | push: _mp -%}{%- assign _llms_seen = _llms_seen | append: _lf.url | append: "|" -%}{%- endif -%}
+                  {%- endif -%}
                 {%- endunless -%}
               {%- endif -%}
             {%- endfor -%}

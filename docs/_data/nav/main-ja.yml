@@ -107,12 +107,14 @@
         - {title: 監査レポートと翻訳ラグ追跡, url: /ja/recipes/standards/audit-and-localization/}
         - {title: AI 検索と API プレイグラウンド, url: /ja/recipes/standards/ai-search-and-playground/}
         - {title: スキーマ、開発オーバーレイ、フェデレーション, url: /ja/recipes/standards/authoring-dx-and-federation/}
+        - {title: 印刷・学術変換・規模ベンチマーク, url: /ja/recipes/standards/print-academic-and-scale/}
     - title: メディアと OpenAPI ワークフロー
       url: /ja/recipes/media/
       items:
         - {title: レスポンシブ画像と OG カード, url: /ja/recipes/media/media-og/}
         - {title: 複数リポジトリの静的文書公開, url: /ja/recipes/media/multi-repo/}
         - {title: 学術出版とノートブック, url: /ja/recipes/media/academic-publishing/}
+        - {title: IndieWeb・スライド・対話型チャート, url: /ja/recipes/media/indieweb-slides-and-charts/}
 - title: リファレンス
   url: /ja/reference/
   items:
