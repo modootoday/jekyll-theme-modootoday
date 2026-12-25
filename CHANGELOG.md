@@ -6,6 +6,12 @@ The content rules have their own version header (`md-components v1`) in [RULES.m
 
 ## [Unreleased]
 
+## [2.6.0] - 2026-12-25
+
+Visual: install pins update to `2.6.0` across docs home and install guides; docs `reference/changelog` gains the 2.6.0 entry; docs `configuration` grows for the new `modootoday.build` table rows; no unintended visual changes to starter demos.
+
+2.6.0 adds a dual-track `100k+`-page build engine: opt-in Ruby acceleration (`modootoday.build`) with `O(1)` lookup indices, localized `NavCache`, `OutputCache` for pages and writable collections with neighbor invalidation, HTML-chunk-sharded `modootoday-check --jobs=N`, and an optional 8-crate Rust native workspace (`core`, `markdown`, `index`, `transform`, `audit`, `render`, `ffi`, `cli`) with zero-dependency C-ABI (`Fiddle`) and CLI transports plus transparent Kramdown/Liquid fallbacks. Native releases now ship deterministic tarballs for `linux-x86_64`, `linux-arm64`, and `macos-arm64` alongside the CLI tarball with unified `SHA256SUMS` and Sigstore provenance attestations. The native engine builds `100,000` flat-URL pages in `31.2s` cold (`2.8s` warm) and audits real docs sites in under `0.5s` while keeping classic GitHub Pages compatibility unchanged.
+
 ### Added
 
 - Add Ruby build engine, O(1) lookups, caches, and parallel check
@@ -1066,7 +1072,8 @@ Internal development milestones, never released. They are all part of 1.0.0.
 - Example: `sass.silence_deprecations: [import]` for Dart Sass; `llms.txt` per language generated instead of hand-written.
 - Raw `<name>.md` copies in `_site` on GitHub Pages: caused by content files without front matter (rendered by `jekyll-optional-front-matter` and also copied). Front matter is now required and checked.
 
-[Unreleased]: https://github.com/modootoday/jekyll-theme-modootoday/compare/v2.5.0...HEAD
+[Unreleased]: https://github.com/modootoday/jekyll-theme-modootoday/compare/v2.6.0...HEAD
+[2.6.0]: https://github.com/modootoday/jekyll-theme-modootoday/releases/tag/v2.6.0
 [2.5.0]: https://github.com/modootoday/jekyll-theme-modootoday/releases/tag/v2.5.0
 [2.4.0]: https://github.com/modootoday/jekyll-theme-modootoday/releases/tag/v2.4.0
 [2.3.0]: https://github.com/modootoday/jekyll-theme-modootoday/releases/tag/v2.3.0
