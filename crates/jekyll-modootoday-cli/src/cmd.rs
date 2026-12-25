@@ -1,7 +1,7 @@
 use std::fs;
 use std::io::Read;
 
-use jekyll_modootoday_audit::audit_site;
+use jekyll_modootoday_audit::{audit_site_with_config, AuditConfig};
 use jekyll_modootoday_core::{BuildConfig, Envelope, ABI_VERSION, ENGINE_VERSION};
 use jekyll_modootoday_markdown::render_batch_json;
 use jekyll_modootoday_render::{build_site, precompute_site_index};
@@ -67,19 +67,24 @@ fn cmd_precompute(args: &[String]) -> Result<String, (u8, String)> {
 }
 
 fn cmd_audit(args: &[String]) -> Result<String, (u8, String)> {
-    let mut site = "_site".to_owned();
+    let mut cfg = AuditConfig {
+        site_dir: "_site".to_owned(),
+        baseurl: String::new(),
+    };
     let mut i = 0;
     while i < args.len() {
-        if args[i].starts_with("--baseurl=") {
-            // Accepted for Wave-2 CLI compatibility; wired when audit_site_with_config merges.
+        if let Some(v) = args[i].strip_prefix("--baseurl=") {
+            cfg.baseurl = v.to_owned();
         } else if args[i] == "--baseurl" && i + 1 < args.len() {
             i += 1;
+            cfg.baseurl = args[i].clone();
         } else {
-            site = args[i].clone();
+            cfg.site_dir = args[i].clone();
         }
         i += 1;
     }
-    let report = audit_site(&site).map_err(|e| (1, err_json(e.code(), &e.to_string())))?;
+    let report =
+        audit_site_with_config(&cfg).map_err(|e| (1, err_json(e.code(), &e.to_string())))?;
     let json = serde_json::to_string(&Envelope::ok(&report)).map_err(|e| (1, e.to_string()))?;
     if report.errors > 0 {
         Err((1, json))
@@ -95,14 +100,16 @@ fn cmd_transform() -> Result<String, (u8, String)> {
 }
 
 fn cmd_build(args: &[String]) -> Result<String, (u8, String)> {
-    let cfg_json = if args.first().map(String::as_str) == Some("--config") && args.len() > 1 {
-        fs::read_to_string(&args[1]).map_err(|e| (1, e.to_string()))?
-    } else if let Some(p) = args.first().and_then(|s| s.strip_prefix("--config=")) {
+    let flat_urls = args.iter().any(|a| a == "--flat-urls");
+    let pos: Vec<&String> = args.iter().filter(|a| *a != "--flat-urls").collect();
+    let cfg_json = if pos.first().map(|s| s.as_str()) == Some("--config") && pos.len() > 1 {
+        fs::read_to_string(pos[1]).map_err(|e| (1, e.to_string()))?
+    } else if let Some(p) = pos.first().and_then(|s| s.strip_prefix("--config=")) {
         fs::read_to_string(p).map_err(|e| (1, e.to_string()))?
-    } else if args.len() >= 2 {
+    } else if pos.len() >= 2 {
         serde_json::to_string(&BuildConfig {
-            source: args[0].clone(),
-            destination: args[1].clone(),
+            source: pos[0].clone(),
+            destination: pos[1].clone(),
             site_url: "https://example.com".to_owned(),
             title: "Documentation".to_owned(),
             lang: "en".to_owned(),
@@ -111,13 +118,15 @@ fn cmd_build(args: &[String]) -> Result<String, (u8, String)> {
             emit_twins: true,
             cache_dir: None,
             llms_full_max_pages: 2000,
+            flat_urls,
         })
         .map_err(|e| (1, e.to_string()))?
     } else {
         read_stdin()?
     };
-    let cfg: BuildConfig = serde_json::from_str(&cfg_json)
+    let mut cfg: BuildConfig = serde_json::from_str(&cfg_json)
         .map_err(|e| (2, err_json("invalid_input", &e.to_string())))?;
+    cfg.flat_urls |= flat_urls;
     let report = build_site(&cfg).map_err(|e| (1, err_json(e.code(), &e.to_string())))?;
     serde_json::to_string(&Envelope::ok(report)).map_err(|e| (1, e.to_string()))
 }

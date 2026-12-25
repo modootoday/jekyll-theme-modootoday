@@ -116,6 +116,9 @@ fn collect_dir(root: &Path, dir: &Path) -> Result<Collected> {
             local.known_urls.insert("/".to_owned());
         } else if let Some(dir_rel) = rel.strip_suffix("/index.html") {
             local.known_urls.insert(format!("/{dir_rel}/"));
+        } else if let Some(stem) = rel.strip_suffix(".html") {
+            local.known_urls.insert(format!("/{stem}/"));
+            local.known_urls.insert(format!("/{stem}"));
         }
         if rel.ends_with(".html") {
             local.html_files.push(rel);

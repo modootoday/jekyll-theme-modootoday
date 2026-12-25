@@ -7,6 +7,7 @@ use std::sync::{Arc, RwLock};
 use crate::error::{EngineError, Result};
 
 pub const DEFAULT_MAX_FILE_BYTES: u64 = 16 * 1024 * 1024;
+const MAX_CACHED_DIRS: usize = 4096;
 
 /// Validates a relative path string against NUL, backslashes, drive/absolute prefixes, and `..`.
 pub fn validate_rel_path(rel: &str) -> Result<&str> {
@@ -18,21 +19,7 @@ pub fn validate_rel_path(rel: &str) -> Result<&str> {
     Ok(clean)
 }
 
-/// Escapes HTML special characters for text and quoted attribute contexts.
-pub fn escape_html(input: &str) -> String {
-    let mut out = String::with_capacity(input.len());
-    for ch in input.chars() {
-        match ch {
-            '&' => out.push_str("&amp;"),
-            '<' => out.push_str("&lt;"),
-            '>' => out.push_str("&gt;"),
-            '"' => out.push_str("&quot;"),
-            '\'' => out.push_str("&#39;"),
-            _ => out.push(ch),
-        }
-    }
-    out
-}
+pub use crate::text::escape_html;
 
 fn lstat_ok(p: &Path, must_exist: bool) -> Result<Option<fs::Metadata>> {
     match fs::symlink_metadata(p) {
@@ -44,14 +31,12 @@ fn lstat_ok(p: &Path, must_exist: bool) -> Result<Option<fs::Metadata>> {
         Err(e) => Err(e.into()),
     }
 }
-
 /// Canonical filesystem root that rejects symlinks, caches verified parent dirs, and caps reads.
 #[derive(Debug, Clone)]
 pub struct SafeRoot {
     root: PathBuf,
     verified_dirs: Arc<RwLock<HashSet<PathBuf>>>,
 }
-
 impl SafeRoot {
     pub fn open(dir: impl AsRef<Path>) -> Result<Self> {
         lstat_ok(dir.as_ref(), true)?;
@@ -62,12 +47,12 @@ impl SafeRoot {
                 root.display()
             )));
         }
+        let verified_dirs = Arc::new(RwLock::new(HashSet::from([root.clone()])));
         Ok(Self {
-            root: root.clone(),
-            verified_dirs: Arc::new(RwLock::new(HashSet::from([root]))),
+            root,
+            verified_dirs,
         })
     }
-
     pub fn path(&self) -> &Path {
         &self.root
     }
@@ -80,48 +65,53 @@ impl SafeRoot {
     pub fn prepare_output(&self, rel: &str) -> Result<PathBuf> {
         self.check_target(rel, false)
     }
-
-    fn check_target(&self, rel: &str, must_exist: bool) -> Result<PathBuf> {
-        let rel_path = Path::new(validate_rel_path(rel)?);
-        let parent_rel = rel_path.parent().unwrap_or_else(|| Path::new(""));
-        let leaf = rel_path
-            .file_name()
-            .ok_or_else(|| EngineError::UnsafePath(rel.to_owned()))?;
-        let parent_abs = self.root.join(parent_rel);
-        if !self
-            .verified_dirs
-            .read()
-            .is_ok_and(|g| g.contains(&parent_abs))
-        {
-            let (mut cur, mut dirs) = (self.root.clone(), Vec::new());
-            for comp in parent_rel.components() {
-                let Component::Normal(seg) = comp else {
-                    return Err(EngineError::UnsafePath(rel.to_owned()));
-                };
-                cur.push(seg);
-                match lstat_ok(&cur, must_exist)? {
-                    Some(m) if m.is_dir() => dirs.push(cur.clone()),
-                    Some(_) => return Err(EngineError::UnsafePath(rel.to_owned())),
-                    None => break,
-                }
+    fn is_cached(&self, p: &Path) -> bool {
+        self.verified_dirs.read().is_ok_and(|g| g.contains(p))
+    }
+    fn verify_parents(&self, parent_rel: &Path, rel: &str, must_exist: bool) -> Result<()> {
+        let (mut cur, mut dirs) = (self.root.clone(), Vec::new());
+        for comp in parent_rel.components() {
+            let Component::Normal(seg) = comp else {
+                return Err(EngineError::UnsafePath(rel.to_owned()));
+            };
+            cur.push(seg);
+            if self.is_cached(&cur) {
+                continue;
             }
-            if let Some(last) = dirs.last() {
-                if !fs::canonicalize(last)?.starts_with(&self.root) {
-                    return Err(EngineError::UnsafePath(rel.to_owned()));
-                }
-                if let Ok(mut g) = self.verified_dirs.write() {
+            match lstat_ok(&cur, must_exist)? {
+                Some(m) if m.is_dir() => dirs.push(cur.clone()),
+                Some(_) => return Err(EngineError::UnsafePath(rel.to_owned())),
+                None => break,
+            }
+        }
+        if let Some(last) = dirs.last() {
+            if !fs::canonicalize(last)?.starts_with(&self.root) {
+                return Err(EngineError::UnsafePath(rel.to_owned()));
+            }
+            if let Ok(mut g) = self.verified_dirs.write() {
+                if g.len() < MAX_CACHED_DIRS {
                     g.extend(dirs);
                 }
             }
         }
+        Ok(())
+    }
+    fn check_target(&self, rel: &str, must_exist: bool) -> Result<PathBuf> {
+        let bad = || EngineError::UnsafePath(rel.to_owned());
+        let rel_path = Path::new(validate_rel_path(rel)?);
+        let parent_rel = rel_path.parent().unwrap_or_else(|| Path::new(""));
+        let leaf = rel_path.file_name().ok_or_else(bad)?;
+        let parent_abs = self.root.join(parent_rel);
+        if !self.is_cached(&parent_abs) {
+            self.verify_parents(parent_rel, rel, must_exist)?;
+        }
         let target = parent_abs.join(leaf);
         lstat_ok(&target, must_exist)?;
         if !target.starts_with(&self.root) {
-            return Err(EngineError::UnsafePath(rel.to_owned()));
+            return Err(bad());
         }
         Ok(target)
     }
-
     pub fn read_utf8(&self, rel: &str, max_bytes: u64) -> Result<String> {
         let target = self.resolve_existing(rel)?;
         if fs::metadata(&target)?.len() > max_bytes {
@@ -132,7 +122,6 @@ impl SafeRoot {
         }
         Ok(fs::read_to_string(target)?)
     }
-
     pub fn write_atomic(&self, rel: &str, bytes: &[u8]) -> Result<PathBuf> {
         let dest = self.prepare_output(rel)?;
         let parent = dest

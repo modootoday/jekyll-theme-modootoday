@@ -9,6 +9,7 @@ pub mod hash;
 pub mod intern;
 pub mod schema;
 pub mod security;
+pub mod text;
 
 pub const ABI_VERSION: u32 = 1;
 pub const ENGINE_VERSION: &str = env!("CARGO_PKG_VERSION");
