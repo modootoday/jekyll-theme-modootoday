@@ -37,6 +37,7 @@ module Modootoday
         ctx.errs << "robots.txt: ai must be #{AI.join(', ')} (got #{fm['ai'].inspect})" unless fm["ai"].nil? || AI.include?(fm["ai"])
         ctx.errs << "robots.txt: disallow must be a list of site paths such as /drafts/" unless fm["disallow"].nil? || (fm["disallow"].is_a?(Array) && fm["disallow"].all? { |d| d.to_s.start_with?("/") })
         ctx.errs << "robots.txt: sitemaps must be a path, a URL, a list of them or false" unless [nil, false].include?(fm["sitemaps"]) || Array(fm["sitemaps"]).all?(String)
+        license(ctx, fm["license"]) if fm.key?("license")
         RobotsPolicies.robots_txt(ctx, fm)
         sitemap(ctx, fm)
         base = ctx.site_cfg["baseurl"].to_s.chomp("/")
@@ -128,6 +129,13 @@ module Modootoday
 
         m = x.to_s.match(DATE)
         m && Date.valid_date?(m[1].to_i, m[2].to_i, m[3].to_i)
+      end
+
+      def license(ctx, val)
+        return if val.nil? || val == false
+        return if val.is_a?(String) && !val.match?(/[\r\n\x00-\x1f\x7f]/) && (val.start_with?("/") || val.start_with?("https://"))
+
+        ctx.errs << "robots.txt: license must be false, a site path starting with /, or an https:// URL (got #{val.inspect})"
       end
     end
   end

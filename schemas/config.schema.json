@@ -188,6 +188,9 @@
         "diagrams": {
           "type": "object"
         },
+        "doc_reading_time": {
+          "type": "boolean"
+        },
         "edit_url": {},
         "embed_consent": {
           "type": "boolean"
@@ -210,7 +213,9 @@
         "feedback": {
           "type": "object",
           "properties": {
+            "comment": {},
             "discuss": {},
+            "endpoint": {},
             "helpful": {},
             "issues": {},
             "labels": {}
@@ -296,9 +301,7 @@
         },
         "news": {},
         "og_image": {},
-        "page_actions": {
-          "type": "boolean"
-        },
+        "page_actions": {},
         "preload": {
           "type": "array",
           "items": {
