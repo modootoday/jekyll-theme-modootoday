@@ -5,6 +5,7 @@ require "json"
 require_relative "config"
 require_relative "diff_cache"
 require_relative "native_loader"
+require_relative "output_cache"
 
 module JekyllThemeModootoday
   module Build
@@ -66,15 +67,43 @@ module JekyllThemeModootoday
         Thread.current[:mt_build_state] = state
       end
 
+      def prepare_output_cache(site)
+        cfg = Config.new(site.config)
+        return unless cfg.output_cache?
+
+        cache = OutputCache.new(site)
+        (@out_caches ||= {})[site.object_id] = cache
+        Thread.current[:mt_output_cache] = cache
+      end
+
       def finish(site)
         st = (@states ||= {}).delete(site.object_id)
         Thread.current[:mt_build_state] = nil if Thread.current[:mt_build_state].equal?(st)
         st&.dig(:cache)&.flush
+        oc = (@out_caches ||= {}).delete(site.object_id)
+        Thread.current[:mt_output_cache] = nil if Thread.current[:mt_output_cache].equal?(oc)
       end
 
       def markdown_doc?(doc)
         ext = doc.respond_to?(:ext) ? doc.ext : doc.extname
         ext.to_s.downcase == ".md"
+      end
+
+      module RendererHook
+        def run
+          cache = Thread.current[:mt_output_cache]
+          return super unless cache && cache.cacheable?(document)
+
+          key = cache.key_for(document)
+          hit = cache.read(key)
+          if hit
+            document.output = hit
+            return hit
+          end
+          out = super
+          cache.write(key, document.output || out)
+          out
+        end
       end
 
       module ConverterHook
@@ -102,9 +131,13 @@ module JekyllThemeModootoday
       @hooks_installed = true
       Jekyll::Hooks.register(:site, :after_reset) { |site| MarkdownBridge.finish(site) }
       Jekyll::Hooks.register(:site, :post_read) { |site| MarkdownBridge.prepare(site) }
-      Jekyll::Hooks.register(:site, :pre_render) { |site| IndexGenerator.new.populate(site) }
+      Jekyll::Hooks.register(:site, :pre_render) do |site|
+        IndexGenerator.new.populate(site)
+        MarkdownBridge.prepare_output_cache(site)
+      end
       Jekyll::Hooks.register(:site, :post_write) { |site| MarkdownBridge.finish(site) }
       Jekyll::Converters::Markdown.prepend(MarkdownBridge::ConverterHook) unless Jekyll::Converters::Markdown < MarkdownBridge::ConverterHook
+      Jekyll::Renderer.prepend(MarkdownBridge::RendererHook) unless Jekyll::Renderer < MarkdownBridge::RendererHook
     end
   end
 end

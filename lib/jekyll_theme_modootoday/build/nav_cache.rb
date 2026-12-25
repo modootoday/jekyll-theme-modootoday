@@ -12,7 +12,9 @@ module JekyllThemeModootoday
       module_function
 
       def build(site)
-        return {} unless site.config["baseurl"].to_s.empty?
+        raw_base = site.config["baseurl"].to_s.chomp("/")
+        return {} if raw_base.match?(UNSAFE_HTML)
+        return {} unless raw_base.empty? || raw_base.start_with?("/")
 
         def_lang = site.config["lang"].to_s
         def_lang = "en" if def_lang.empty?
@@ -39,12 +41,12 @@ module JekyllThemeModootoday
             if it["items"].is_a?(Array)
               open = it["url"] == url || any_url?(it["items"], url)
               cur = it["title"].to_s if open && cur.nil?
-              list << %(<li class="mt-sidebar-group"><details#{open ? ' open' : ''}><summary class="mt-sidebar-title">#{it['title']}</summary><ul>)
-              list << render_li(it, url) if it["url"]
-              it["items"].each { |sub| list << "<li>#{render_item(sub, url)}</li>" }
+              list << %(<li class="mt-sidebar-group"><details#{open ? ' open' : ''}><summary class="mt-sidebar-title">#{CGI.escapeHTML(it['title'].to_s)}</summary><ul>)
+              list << render_li(it, url, raw_base) if it["url"]
+              it["items"].each { |sub| list << "<li>#{render_item(sub, url, raw_base)}</li>" }
               list << "</ul></details></li>"
             else
-              list << render_li(it, url)
+              list << render_li(it, url, raw_base)
             end
           end
           list << "</ul>"
@@ -71,8 +73,10 @@ module JekyllThemeModootoday
           next false unless it.is_a?(Hash)
           next false if it["new_window"] || it["target"]
           next false if it["title"].to_s.match?(UNSAFE_HTML)
+
           u = it["url"]
           next false if u && (!u.to_s.start_with?("/") || u.to_s.match?(UNSAFE_HTML))
+
           sub = it["items"]
           sub.nil? || (sub.is_a?(Array) && simple_items?(sub))
         end
@@ -82,23 +86,24 @@ module JekyllThemeModootoday
         items.any? { |it| it["url"] == target || (it["items"].is_a?(Array) && any_url?(it["items"], target)) }
       end
 
-      def render_li(it, url)
-        "<li>#{render_link(it, url)}</li>"
+      def render_li(it, url, baseurl = "")
+        "<li>#{render_link(it, url, baseurl)}</li>"
       end
 
-      def render_item(it, url)
-        return render_link(it, url) unless it["items"].is_a?(Array)
+      def render_item(it, url, baseurl = "")
+        return render_link(it, url, baseurl) unless it["items"].is_a?(Array)
 
         open = it["url"] == url || any_url?(it["items"], url)
-        html = +%(<details#{open ? ' open' : ''}><summary>#{it['title']}</summary><ul>)
-        html << render_li(it, url) if it["url"]
-        it["items"].each { |ss| html << render_li(ss, url) }
+        html = +%(<details#{open ? ' open' : ''}><summary>#{CGI.escapeHTML(it['title'].to_s)}</summary><ul>)
+        html << render_li(it, url, baseurl) if it["url"]
+        it["items"].each { |ss| html << render_li(ss, url, baseurl) }
         html << "</ul></details>"
       end
 
-      def render_link(it, url)
+      def render_link(it, url, baseurl = "")
         cur = it["url"] == url ? ' aria-current="page"' : ""
-        %(<a href="#{CGI.escapeHTML(it['url'].to_s)}"#{cur}>#{CGI.escapeHTML(it['title'].to_s)}</a>)
+        href = "#{baseurl}#{it['url']}"
+        %(<a href="#{CGI.escapeHTML(href)}"#{cur}>#{CGI.escapeHTML(it['title'].to_s)}</a>)
       end
     end
   end

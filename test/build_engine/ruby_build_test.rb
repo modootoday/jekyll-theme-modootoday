@@ -64,6 +64,8 @@ class RubyBuildEngineTest < Minitest::Test
     loader = JekyllThemeModootoday::Build::NativeLoader.new(cfg)
     assert_equal false, loader.available?
     assert_nil loader.render_markdown("# Hi")
+    assert_nil loader.transform_html({ "html" => "<p>Hi</p>" })
+    assert_nil loader.audit_site("/nonexistent", baseurl: "/sub")
 
     strict_cfg = JekyllThemeModootoday::Build::Config.new(
       { "modootoday" => { "build" => { "markdown" => "native", "library" => "/nonexistent/lib.so", "binary" => "/nonexistent/bin", "strict" => true } } }
@@ -78,6 +80,48 @@ class RubyBuildEngineTest < Minitest::Test
     refute JekyllThemeModootoday::Build::NavCache.simple_items?([{ "title" => "Safe", "url" => '/a"onclick="x' }])
     assert JekyllThemeModootoday::Build::NavCache.simple_items?([{ "title" => "Guide", "url" => "/guide/" }])
     assert_includes JekyllThemeModootoday::Build::NavCache.render_link({ "title" => "A&B", "url" => '/a"b' }, "/"), "&amp;"
+    assert_includes JekyllThemeModootoday::Build::NavCache.render_link({ "title" => "Guide", "url" => "/guide/" }, "/guide/", "/sub"), 'href="/sub/guide/"'
+    assert_includes JekyllThemeModootoday::Build::NavCache.render_link({ "title" => "A&B", "url" => '/a"b' }, "/", "/sub"), 'href="/sub/a&quot;b"'
+  end
+
+  def test_nav_cache_baseurl_and_output_cache_invalidation
+    Jekyll.logger.log_level = :error
+    Dir.mktmpdir do |dir|
+      src = File.join(dir, "src")
+      make_site(src)
+
+      # baseurl: "/sub" byte-for-byte parity between build: false and build: true.
+      base_sub = build_site(src, File.join(dir, "sub_base"), build: false, baseurl: "/sub")
+      ruby_sub = build_site(src, File.join(dir, "sub_ruby"), build: true, baseurl: "/sub")
+      assert_equal base_sub, ruby_sub, "NavCache + OutputCache with baseurl must be byte-identical"
+      assert_includes ruby_sub["docs/alpha/index.html"], 'href="/sub/docs/alpha/"'
+
+      # Warm rebuild hits OutputCache.
+      cache_dir = File.join(src, JekyllThemeModootoday::Build::OutputCache::PAGES_SUBDIR)
+      assert Dir.exist?(cache_dir)
+      assert_operator Dir.glob(File.join(cache_dir, "**/*.html")).size, :>=, 4
+
+      # Changing _data/nav.yml invalidates templates_digest & re-renders cleanly.
+      File.write(File.join(src, "_data/nav.yml"), YAML.dump([{ "title" => "Start", "url" => "/" }]))
+      nav_base = build_site(src, File.join(dir, "sub_nav_base"), build: false, baseurl: "/sub")
+      nav_ruby = build_site(src, File.join(dir, "sub_nav_ruby"), build: true, baseurl: "/sub")
+      assert_equal nav_base, nav_ruby, "OutputCache must invalidate on _data/nav.yml change"
+      assert_includes nav_ruby["docs/alpha/index.html"], ">Start<"
+
+      # Changing _layouts/doc.html invalidates templates_digest & re-renders cleanly.
+      layout_file = File.join(src, "_layouts/doc.html")
+      File.write(layout_file, "#{File.read(layout_file)}\n<!-- layout-bump -->\n")
+      lay_base = build_site(src, File.join(dir, "sub_lay_base"), build: false, baseurl: "/sub")
+      lay_ruby = build_site(src, File.join(dir, "sub_lay_ruby"), build: true, baseurl: "/sub")
+      assert_equal lay_base, lay_ruby, "OutputCache must invalidate on _layouts/doc.html change"
+      assert_includes lay_ruby["docs/alpha/index.html"], "<!-- layout-bump -->"
+
+      # Unsafe baseurl falls back cleanly without injecting HTML.
+      File.write(File.join(src, "_data/nav.yml"), YAML.dump([{ "title" => "Bad", "url" => '/x"onclick="y' }]))
+      bad_base = build_site(src, File.join(dir, "bad_base"), build: false, baseurl: "/sub")
+      bad_ruby = build_site(src, File.join(dir, "bad_ruby"), build: true, baseurl: "/sub")
+      assert_equal bad_base, bad_ruby
+    end
   end
 
   def test_byte_identical_output_across_baseline_build_true_precompute_and_warm_edit
@@ -151,10 +195,10 @@ class RubyBuildEngineTest < Minitest::Test
     Dir.glob("**/*.{html,json,xml}", base: dest).sort.to_h { |rel| [rel, File.binread(File.join(dest, rel))] }
   end
 
-  def build_site(src, dest, build:, remove_index: false, plugins: ["jekyll-theme-modootoday"])
+  def build_site(src, dest, build:, remove_index: false, plugins: ["jekyll-theme-modootoday"], baseurl: "")
     FileUtils.rm_f(File.join(src, "_data/build_index.json")) if remove_index
     cfg = {
-      "title" => "Build Engine Test", "lang" => "en", "permalink" => "pretty",
+      "title" => "Build Engine Test", "lang" => "en", "permalink" => "pretty", "baseurl" => baseurl,
       "markdown" => "kramdown", "kramdown" => { "input" => "GFM", "syntax_highlighter" => "rouge" },
       "plugins" => plugins,
       "modootoday" => { "backlinks" => true, "nav" => "nav", "build" => build }
