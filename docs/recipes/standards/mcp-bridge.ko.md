@@ -6,7 +6,7 @@ translation_of: true
 nav_order: 30
 title: Docs MCP 브리지
 description: 정적 llms.txt와 검색 샤드를 재사용해 로컬 stdio JSON-RPC 또는 무상태 Cloudflare Worker 엔드포인트로 코딩 에이전트에 문서를 제공합니다.
-last_modified_at: 2026-12-25T01:49:09+00:00
+last_modified_at: 2026-12-25T16:38:50+00:00
 ---
 # Docs MCP 브리지
 

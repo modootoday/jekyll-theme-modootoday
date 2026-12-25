@@ -6,7 +6,7 @@ translation_of: true
 nav_order: 30
 title: Docs MCP ブリッジ
 description: 静的 llms.txt と検索シャードを使い、ローカル stdio JSON-RPC やステートレス Cloudflare Worker からコーディングエージェントへ文書を配信します。
-last_modified_at: 2026-12-25T01:49:09+00:00
+last_modified_at: 2026-12-25T16:38:50+00:00
 ---
 # Docs MCP ブリッジ
 

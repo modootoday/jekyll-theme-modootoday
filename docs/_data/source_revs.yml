@@ -11,7 +11,7 @@
 "/guides/": sha256:757c59e09039
 "/guides/accessibility/": sha256:629abd66ec01
 "/guides/agents/": sha256:fa0e59a01073
-"/guides/configuration/": sha256:8a358a05a0e7
+"/guides/configuration/": sha256:4b54e3cc2305
 "/guides/customize/": sha256:e9f5ed667a10
 "/guides/first-page/": sha256:7b5c5644d682
 "/guides/install/": sha256:022590420470
@@ -21,7 +21,7 @@
 "/guides/tools/theme-customizer/": sha256:f747622182f0
 "/guides/translate-site/": sha256:44b297db3891
 "/guides/translation/": sha256:b9e722e19688
-"/guides/upgrade/": sha256:80edf230fbcb
+"/guides/upgrade/": sha256:31811b745f6e
 "/layouts/": sha256:fa8836cac047
 "/layouts/blog-news/": sha256:50a072721d9f
 "/layouts/blog-news/archive/": sha256:0dd9a86de101
@@ -109,9 +109,9 @@
 "/recipes/standards/authoring-dx-and-federation/": sha256:a998be278c03
 "/recipes/standards/c2pa/": sha256:7b4b52e3f985
 "/recipes/standards/edge-headers/": sha256:ac09c4f89180
-"/recipes/standards/mcp-bridge/": sha256:8b4f60aaf438
+"/recipes/standards/mcp-bridge/": sha256:36e7676c9197
 "/recipes/standards/pagefind-and-hashing/": sha256:ec4193d352d6
-"/recipes/standards/print-academic-and-scale/": sha256:47ca2ddd4e58
+"/recipes/standards/print-academic-and-scale/": sha256:d94ead2d1f8b
 "/recipes/standards/sveltia-cms/": sha256:1db09c217325
 "/recipes/system/": sha256:a4092b351184
 "/recipes/updates/": sha256:c7843d387e8f
@@ -119,8 +119,8 @@
 "/reference/": sha256:76c84548b8d9
 "/reference/api/": sha256:8ec714ef475b
 "/reference/changelog/": sha256:a6ae06fb7d25
-"/reference/cli/": sha256:d3368edf4018
-"/reference/roadmap/": sha256:96ddd1717d79
+"/reference/cli/": sha256:b33052a69341
+"/reference/roadmap/": sha256:a8d365c0f4a9
 "/reference/rules/": sha256:141e47eea414
 "/reference/showcase/": sha256:fd1e8c876d6c
 "/tags/": sha256:abbfd196c0da
