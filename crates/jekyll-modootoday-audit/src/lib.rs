@@ -8,4 +8,4 @@ pub mod links;
 pub mod runner;
 pub mod twins;
 
-pub use runner::audit_site;
+pub use runner::{audit_site, audit_site_with_config, AuditConfig};
