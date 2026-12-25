@@ -3,7 +3,7 @@ id: adr:modootoday/20261225052002
 title: Modular Rust native workspace, Fiddle FFI ABI, CLI transport, and release bundles
 status: draft
 created: 2026-12-25T05:20:02Z
-updated: 2026-12-25T05:20:02Z
+updated: 2026-12-25T05:25:00Z
 rel:
   governs: [.spec, .github/workflows, test/project, lib]
   depends_on: [adr:modootoday/20261219133600, adr:modootoday/20261221165343, adr:modootoday/20261225052001, sot:modootoday/governance-and-conventions]
@@ -20,20 +20,25 @@ Pure-Ruby Markdown parsing, cross-page indexing, and site auditing scale linearl
 1. **Virtual Cargo workspace (`crates/Cargo.toml`)**:
    - `[workspace.package] version` stays synchronized with `jekyll-theme-modootoday.gemspec` (enforced by `VersionTest`).
    - `publish = false` on all workspace crates; `crates/` is excluded from gem `spec.files` so RubyGems installs remain pure Ruby.
-2. **Wave-1 6-crate, 3-layer acyclic DAG** (L1 depends only on L0; zero cycles; Wave-2 `crates/jekyll-modootoday-transform/` deferred):
-   - **L0**: `crates/jekyll-modootoday-core/` (`jekyll_modootoday_core`, `rlib`, `#![forbid(unsafe_code)]`) — shared types, errors, UTF-8 JSON envelope, deterministic sorting/hashing.
-   - **L1**: `crates/jekyll-modootoday-markdown/` (`jekyll_modootoday_markdown`, `rlib`, `#![forbid(unsafe_code)]`) — `comrak` GFM parser, Kramdown compatibility adapter, lightweight Rouge wrapper for Wave 1, and optional `highlight` Cargo feature.
-   - **L1**: `crates/jekyll-modootoday-index/` (`jekyll_modootoday_index`, `rlib`, `#![forbid(unsafe_code)]`) — precomputed `_data/build_index.json` schema v1 builder.
-   - **L1**: `crates/jekyll-modootoday-audit/` (`jekyll_modootoday_audit`, `rlib`, `#![forbid(unsafe_code)]`) — fast structural/link/hygiene audit primitives.
-   - **L2**: `crates/jekyll-modootoday-ffi/` (`jekyll_modootoday_ffi`, `cdylib` name `jekyll_modootoday` -> `lib/libjekyll_modootoday.{so,dylib}`): `unsafe` permitted **only** inside `src/abi.rs`, every exported boundary wrapped in `std::panic::catch_unwind`, `ABI_VERSION = 1`, UTF-8 JSON envelope, exporting:
-     - `jekyll_modootoday_abi_version`
-     - `jekyll_modootoday_version`
-     - `jekyll_modootoday_free`
-     - `jekyll_modootoday_render_markdown`
-     - `jekyll_modootoday_render_batch`
-     - `jekyll_modootoday_precompute_index`
-     - `jekyll_modootoday_audit_site`
-   - **L2**: `crates/jekyll-modootoday-cli/` (`jekyll_modootoday_cli`, `[[bin]]` name `jekyll-modootoday` -> `bin/jekyll-modootoday`) — subcommands/flags: `batch`, `precompute`, `audit`, `--version`, and `--abi-version`.
+2. **Wave-1 7-crate, 4-layer acyclic DAG** (strict layer direction; Wave-2 `crates/jekyll-modootoday-transform/` deferred):
+   - **L0**: `crates/jekyll-modootoday-core/` (`jekyll_modootoday_core`, `rlib`, `#![forbid(unsafe_code)]`) — shared types, errors, UTF-8 JSON envelope, deterministic sorting/hashing, and `u32` string/URL interner.
+   - **L1** (depend only on L0):
+     - `crates/jekyll-modootoday-markdown/` (`jekyll_modootoday_markdown`, `rlib`, `#![forbid(unsafe_code)]`) — `comrak` GFM parser, Kramdown compatibility adapter, lightweight Rouge wrapper for Wave 1, and optional `highlight` Cargo feature.
+     - `crates/jekyll-modootoday-index/` (`jekyll_modootoday_index`, `rlib`, `#![forbid(unsafe_code)]`) — interned `u32` URL/string arena (~100 MiB for 100k graph) and precomputed `_data/build_index.json` schema v1 builder.
+     - `crates/jekyll-modootoday-audit/` (`jekyll_modootoday_audit`, `rlib`, `#![forbid(unsafe_code)]`) — streaming bounded-RSS parallel structural/link/hygiene audit over 100,000+ built HTML files.
+   - **L2** (depends on L0 + L1):
+     - `crates/jekyll-modootoday-render/` (`jekyll_modootoday_render`, `rlib`, `#![forbid(unsafe_code)]`) — chunked parallel streaming pipeline (`rayon`, default 2,048 pages/chunk; target `< 1 GiB` peak RSS, ceiling `4 GiB` / `120s` cold) emitting `md-components v1` HTML shells and `.md` twins with buffered I/O, static asset copy, content-addressed disk diff cache (`mtime+size` fast-path + SHA-256 verification), automatic hybrid escape-hatch (`fallback_paths` for custom Liquid `{% ... %}` / `{{ ... }}` or non-theme layouts), Sitemaps 0.9 auto-sharded `<sitemapindex>` (`<= 50,000` URLs/file), section-sharded `llms-<section>.txt` (skipping monolithic `llms-full.txt` above threshold), and sharded search manifest / Pagefind-ready output.
+   - **L3** (thin adapters, depend on L0–L2):
+     - `crates/jekyll-modootoday-ffi/` (`jekyll_modootoday_ffi`, `cdylib` name `jekyll_modootoday` -> `lib/libjekyll_modootoday.{so,dylib}`): `unsafe` permitted **only** inside `src/abi.rs`, every exported boundary wrapped in `std::panic::catch_unwind`, `ABI_VERSION = 1`, UTF-8 JSON envelope, exporting 8 symbols:
+       - `jekyll_modootoday_abi_version`
+       - `jekyll_modootoday_version`
+       - `jekyll_modootoday_free`
+       - `jekyll_modootoday_render_markdown`
+       - `jekyll_modootoday_render_batch`
+       - `jekyll_modootoday_precompute_index`
+       - `jekyll_modootoday_audit_site`
+       - `jekyll_modootoday_build_site`
+     - `crates/jekyll-modootoday-cli/` (`jekyll_modootoday_cli`, `[[bin]]` name `jekyll-modootoday` -> `bin/jekyll-modootoday`) — subcommands/flags: `build`, `batch`, `precompute`, `audit`, `--version`, and `--abi-version`.
 3. **Transport selection and environment overrides**:
    - Loaded via stdlib Ruby `Fiddle` (`ffi`) or subprocess (`cli`) with `transport: auto` preferring FFI when available and falling back to CLI, then pure Ruby (unless strict mode is requested).
    - Environment variables: `JEKYLL_MODOOTODAY_LIB`, `JEKYLL_MODOOTODAY_BIN`, `JEKYLL_MODOOTODAY_TRANSPORT`, and `JEKYLL_MODOOTODAY_REQUIRE_NATIVE`.
