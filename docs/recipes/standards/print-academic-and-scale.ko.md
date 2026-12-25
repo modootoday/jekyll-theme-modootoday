@@ -1,12 +1,12 @@
 ---
 lang: ko
 permalink: /ko/recipes/standards/print-academic-and-scale/
-source_rev: sha256:000000000000
+source_rev: sha256:20ab43efc57b
 translation_of: true
 nav_order: 110
 title: 인쇄, 학술 변환, 대규모 벤치마크
 description: 제본 여백과 2단 논문 인쇄, 표준 라이브러리 SVG QR 코드, Marimo 노트북, APA/IEEE 인용, 1,000페이지 규모 벤치마크 사용 방법입니다.
-last_modified_at: 2026-12-25T03:15:00+00:00
+last_modified_at: 2026-12-25T05:23:18+00:00
 ---
 # 인쇄, 학술 변환, 대규모 벤치마크
 
@@ -42,5 +42,26 @@ ruby script/bench/scale.rb --pages=1000
 ```
 
 `_includes/modootoday/`의 선형 `O(N)` Liquid 패스로 1,000페이지 규모의 Track A·B 빌드를 GitHub Pages 시간 제한 안에서 빠르게 유지합니다.
+
+## 4. 이중 트랙 빌드 엔진과 네이티브 워크스페이스
+
+기본값 `false`인 `modootoday.build`를 켜면 Track A 기본 GitHub Pages와 순수 Ruby gem 설치를 그대로 유지한 채 3단계 아키텍처로 확장할 수 있습니다.
+
+| 단계 | 대상 규모 | 실행 경로 |
+| --- | --- | --- |
+| Tier 1 (Track A) | 1–500페이지 | 순수 Liquid + Kramdown + Ruby Sass 3.7(`modootoday-stubs --precompute`로 `_data/build_index.json` 선택 사용) |
+| Tier 2 (Track B 하이브리드) | 500–5,000페이지 | `JekyllThemeModootoday::Build::*`(`IndexGenerator`, `NavCache`, `DiffCache`, `MarkdownBridge`, `modootoday-check --jobs=N`) |
+| Tier 3 (네이티브 스트리밍) | 5,000–100,000+페이지 | `jekyll-modootoday build` CLI 또는 `jekyll_modootoday_build_site`(`Fiddle` `.so`), `rayon` 2,048페이지 청크, 샤딩 `sitemapindex`(`<= 50,000` URL/파일), `fallback_paths` 하이브리드 폴백 |
+
+선택형 7-크레이트 4계층 비순환 Rust 워크스페이스(`crates/Cargo.toml`, `publish = false`, gem 제외):
+
+- **L0**: `jekyll-modootoday-core`(`u32` 문자열 인터너, JSON 봉투, 경로 격리, SHA-256).
+- **L1**: `jekyll-modootoday-markdown`(`comrak` GFM + Kramdown 호환), `jekyll-modootoday-index`(`u32` 아레나 + `_data/build_index.json` v1), `jekyll-modootoday-audit`(스트리밍 병렬 감사).
+- **L2**: `jekyll-modootoday-render`(청크 스트리밍 HTML/사본 작성기, 차분 캐시, 샤딩 `sitemapindex`/`llms-<section>.txt`).
+- **L3**: `jekyll-modootoday-ffi`(`libjekyll_modootoday.{so,dylib}`, `ABI_VERSION = 1`, `unsafe`는 `src/abi.rs` 전용) 및 `jekyll-modootoday-cli`(`jekyll-modootoday` 바이너리).
+
+전송 선택(`transport: auto | ffi | cli`)은 인프로세스 `Fiddle` FFI를 우선 사용하고 CLI, 순수 Ruby 순으로 폴백합니다(`strict: true` 제외). 환경 변수 재정의: `JEKYLL_MODOOTODAY_LIB`, `JEKYLL_MODOOTODAY_BIN`, `JEKYLL_MODOOTODAY_TRANSPORT`, `JEKYLL_MODOOTODAY_REQUIRE_NATIVE`.
+
+페이지 단위 차분 캐시(`.jekyll-cache/jekyll-theme-modootoday/v1/`)는 `mtime+size` 빠른 경로와 SHA-256 검증을 사용하며 전역 집계 레이아웃(`llms`, `llms-full`, `sitemap`, `search`, `search-chunks`, `feed`, `podcast-feed`, `changelog-feed`, `schemamap`, `schema-feed`, `directory`, `blog`, `news`)은 항상 건너뜁니다. 벤치마크(`150p`, `1,000p`, `5,000p`, 실제 `docs/` `345p`, `10k`/`50k`/`100k`)는 `script/bench/scale.rb`로 콜드/웜 시간과 최대 RSS를 측정합니다.
 
 자세한 내용은 [학술 출판과 노트북](../media/academic-publishing.ko.md)과 [인쇄 및 PDF 마이그레이션](../print-migration.ko.md)을 참고하세요.

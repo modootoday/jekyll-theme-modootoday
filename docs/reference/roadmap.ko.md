@@ -2,11 +2,11 @@
 lang: ko
 permalink: /ko/reference/roadmap/
 translation_of: true
-source_rev: sha256:53f3208dd2a6
+source_rev: sha256:2bab33af016d
 nav_order: 50
 title: 로드맵
 description: 테마가 지금 지원하는 것, 동작하는 환경과 버전, 다음에 계획한 작업의 주제를 정리합니다. 작업 진행은 저장소의 이슈에서 따라갈 수 있습니다.
-last_modified_at: 2026-12-24T14:50:18+00:00
+last_modified_at: 2026-12-25T05:23:18+00:00
 ---
 # 로드맵
 
@@ -56,5 +56,7 @@ last_modified_at: 2026-12-24T14:50:18+00:00
 ## 다음
 
 다음에 계획한 작업이며 순서는 약속하지 않습니다. 새 컴포넌트와 옵션은 기존 사이트를 깨뜨리지 않고 추가됩니다.
+
+- **이중 트랙 빌드 엔진과 7-크레이트 네이티브 워크스페이스**([계획](https://github.com/modootoday/jekyll-theme-modootoday/blob/main/.spec/plan/20261225052000-dual-track-build-engine-and-native-workspace.plan.md)): 선택형 `modootoday.build`(`_data/build_index.json` 스키마 v1, 내비/차분 캐시, `modootoday-stubs --precompute`, `modootoday-check --jobs=N`)와 순수 Ruby gem 설치를 유지하는 선택형 7-크레이트 Rust 워크스페이스(`crates/jekyll-modootoday-*`, `Fiddle` FFI 및 `jekyll-modootoday` CLI)로 100,000+ 페이지 스트리밍 빌드를 지원합니다.
 
 `2.0.0` 재검토 결과([결정 기록](https://github.com/modootoday/jekyll-theme-modootoday/blob/main/.spec/adr/20261216141824-code-line-marks-and-script-free-tabs-stay-out-of-1-x.adr.md)): 기본 GitHub Pages가 코드 줄 표시 속성을 지원하고 스크립트 없는 탭이 WAI-ARIA 키보드 동작을 만족하기 전까지 ```` ```diff ```` 블록과 점진적 `tabs.js`를 유지합니다.

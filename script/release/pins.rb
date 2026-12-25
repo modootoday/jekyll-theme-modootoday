@@ -6,6 +6,7 @@ module Release
   module Pins
     ROOT = File.expand_path("../..", __dir__)
     GEMSPEC = "jekyll-theme-modootoday.gemspec"
+    CARGO = "crates/Cargo.toml"
     # The localized homes are globbed so a new language joins the bump and the check without an edit here.
     FILES = (%w[README.md README.ko.md README.ja.md docs/guides/install.md docs/guides/install.ko.md docs/guides/install.ja.md
                 docs/index.md docs/index.ko.md docs/index.ja.md] + Dir.glob("docs/home/index.*.md", base: ROOT).sort).freeze
@@ -35,9 +36,12 @@ module Release
       PATTERNS.values.reduce(text) { |t, (re, kind)| t.gsub(re) { "#{$1}#{want(kind, version)}#{$3}" } }
     end
 
-    # Writes version into the gemspec and every pin; returns the files it changed.
+    # Writes version into the gemspec, optional Cargo workspace, and every pin; returns the files it changed.
     def bump(version)
       files = { GEMSPEC => ->(t) { t.sub(/(spec\.version\s*=\s*")[^"]+(")/) { "#{$1}#{version}#{$2}" } } }
+      if File.file?(File.join(ROOT, CARGO))
+        files[CARGO] = ->(t) { t.sub(/(\[workspace\.package\][^\[]*?version\s*=\s*")[^"]+(")/m) { "#{$1}#{version}#{$2}" } }
+      end
       FILES.each { |f| files[f] = ->(t) { rewrite(t, version) } }
       files.filter_map do |f, change|
         path = File.join(ROOT, f)
