@@ -1,9 +1,9 @@
 ---
 id: adr:modootoday/20261225052002
 title: Modular Rust native workspace, Fiddle FFI ABI, CLI transport, and release bundles
-status: draft
+status: active
 created: 2026-12-25T05:20:02Z
-updated: 2026-12-25T05:25:00Z
+updated: 2026-12-25T06:03:00Z
 rel:
   governs: [.spec, .github/workflows, test/project, lib]
   depends_on: [adr:modootoday/20261219133600, adr:modootoday/20261221165343, adr:modootoday/20261225052001, sot:modootoday/governance-and-conventions]
@@ -23,7 +23,7 @@ Pure-Ruby Markdown parsing, cross-page indexing, and site auditing scale linearl
 2. **Wave-1 7-crate, 4-layer acyclic DAG** (strict layer direction; Wave-2 `crates/jekyll-modootoday-transform/` deferred):
    - **L0**: `crates/jekyll-modootoday-core/` (`jekyll_modootoday_core`, `rlib`, `#![forbid(unsafe_code)]`) — shared types, errors, UTF-8 JSON envelope, deterministic sorting/hashing, and `u32` string/URL interner.
    - **L1** (depend only on L0):
-     - `crates/jekyll-modootoday-markdown/` (`jekyll_modootoday_markdown`, `rlib`, `#![forbid(unsafe_code)]`) — `comrak` GFM parser, Kramdown compatibility adapter, lightweight Rouge wrapper for Wave 1, and optional `highlight` Cargo feature.
+     - `crates/jekyll-modootoday-markdown/` (`jekyll_modootoday_markdown`, `rlib`, `#![forbid(unsafe_code)]`) — `pulldown-cmark` GFM parser (`0.13.4`, offline-reproducible and smaller/faster than `comrak`), Kramdown compatibility adapter, lightweight Rouge wrapper for Wave 1, and optional `highlight` Cargo feature.
      - `crates/jekyll-modootoday-index/` (`jekyll_modootoday_index`, `rlib`, `#![forbid(unsafe_code)]`) — interned `u32` URL/string arena (~100 MiB for 100k graph) and precomputed `_data/build_index.json` schema v1 builder.
      - `crates/jekyll-modootoday-audit/` (`jekyll_modootoday_audit`, `rlib`, `#![forbid(unsafe_code)]`) — streaming bounded-RSS parallel structural/link/hygiene audit over 100,000+ built HTML files.
    - **L2** (depends on L0 + L1):
@@ -53,3 +53,20 @@ Pure-Ruby Markdown parsing, cross-page indexing, and site auditing scale linearl
 ## Consequences
 
 Delivers an auditable, memory-safe, cleanly decoupled native workspace with verifiable release provenance while keeping gem installs pure Ruby and Track A classic GitHub Pages unaffected.
+
+## Measured Results (8 cores, release stripped `lto = "thin"`, `1.4 MiB` binary & `.so`)
+
+Manifest-only `DiskCache` (`manifest.json` with `mtime_secs`, `mtime_nanos`, `size`, `sha256`, and page metadata/links — zero per-page cache JSON files; warm hits skip `.md` read, Markdown parse, and HTML rewrite) reduced `10k` warm from `8.022s` to `0.336s` (`23.9x`) and `50k` warm from `100.296s` to `2.583s` (`38.8x`).
+
+| Pages | Transport | Cold time | Cold p/s | Warm (5p edit) | Warm p/s | Peak RSS | Sitemap shards |
+| ---: | :--- | ---: | ---: | ---: | ---: | ---: | ---: |
+| `1,000` | `native-stream:ffi` (`Fiddle .so`) | `0.169s` | `5,915.0` | `0.218s` | `4,589.6` | `37.8 MiB` | `1` |
+| `10,000` | `native-stream:ffi` (`Fiddle .so`) | `4.072s` | `2,455.7` | `0.336s` | `29,755.4` | `76.6 MiB` | `1` |
+| `10,000` | `native-stream:cli` (`jekyll-modootoday build`) | `10.058s` | `994.2` | `0.899s` | `11,125.9` | `32.1 MiB` (CLI) | `1` |
+| `50,000` | `native-stream:ffi` (`Fiddle .so`) | `54.951s` | `909.9` | `2.583s` | `19,353.6` | `254.1 MiB` | `2` |
+| `100,000` | `native-stream:ffi` (`Fiddle .so`) | `108.170s` | `924.5` | `3.383s` | `29,558.6` | `476.3 MiB` | `3` |
+
+- `10,000`-page streaming `jekyll-modootoday audit`: **`8.27s`**, **`8.0 MiB`** peak RSS, `rc=0` (`files_scanned=10001`, `errors=0`, `warnings=0`).
+- Real `docs/` (`405` pages) `jekyll-modootoday audit`: **`0.390s`** (`16.7x` faster than `modootoday-check --jobs=4`). Known Wave-1 gap: `jekyll-modootoday-audit` does not yet strip `baseurl` path prefixes or match full `modootoday-check` fragment rules.
+- All `100,000`-page Tier-3 targets passed: cold `108.170s < 120s`, peak RSS `476.3 MiB < 1 GiB` target (`8.6x` under `4 GiB` ceiling), `fallback_count=0`, `3` valid Sitemaps 0.9 shards (`<= 50,000` URLs each).
+- Zero `libruby` linkage (`ldd libjekyll_modootoday.so`: only `libgcc_s.so.1` and `libc.so.6`).

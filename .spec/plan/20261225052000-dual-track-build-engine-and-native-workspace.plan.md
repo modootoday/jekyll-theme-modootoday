@@ -1,9 +1,9 @@
 ---
 id: plan:modootoday/20261225052000
 title: Dual-track build engine and modular native Rust workspace
-status: draft
+status: archived
 created: 2026-12-25T05:20:00Z
-updated: 2026-12-25T05:25:00Z
+updated: 2026-12-25T06:03:00Z
 rel:
   governs: [.spec, lib, _includes/modootoday/lookup, lib/modootoday/stubs, lib/modootoday/check/report, .github/workflows, test/project]
   depends_on: [adr:modootoday/20261219133600, sot:modootoday/governance-and-conventions, sot:modootoday/modularity-and-extensibility, adr:modootoday/20261221163516, adr:modootoday/20261221165343]

@@ -135,4 +135,40 @@ class NativeParityTest < Minitest::Test
       assert_equal "symlink_rejected", res.dig("error", "code")
     end
   end
+
+  def test_native_loader_strict_contract_for_ffi_and_cli
+    ensure_native!
+    require_relative "../../lib/jekyll_theme_modootoday/build/config"
+    require_relative "../../lib/jekyll_theme_modootoday/build/native_loader"
+
+    %w[ffi cli].each do |transport|
+      cfg = JekyllThemeModootoday::Build::Config.new(
+        { "modootoday" => { "build" => { "markdown" => "native", "transport" => transport,
+                                         "library" => LIB_PATH, "binary" => BIN_PATH, "strict" => true } } }
+      )
+      loader = JekyllThemeModootoday::Build::NativeLoader.new(cfg)
+      assert_equal transport.to_sym, loader.transport, "expected transport #{transport}"
+
+      if transport == "ffi"
+        md = loader.render_markdown("# Title\n\nSee [x](/x/).")
+        assert_includes md["html"], "id=\"title\""
+      end
+
+      batch = loader.render_batch([{ "id" => "a.md", "source" => "# Alpha\n\nBody." }])
+      assert_equal 1, batch.size
+      assert_includes batch.first["html"], "id=\"alpha\""
+
+      Dir.mktmpdir do |d|
+        src, dst = File.join(d, "src"), File.join(d, "dst")
+        FileUtils.mkdir_p(src)
+        File.write(File.join(src, "index.md"), "---\ntitle: Home\nlayout: doc\n---\n# Home\n")
+        idx = loader.precompute_index(src)
+        assert_equal "|/|", idx["page_urls_bar"]
+        bld = loader.build_site({ "source" => src, "destination" => dst, "site_url" => "https://docs.example", "diff_cache" => false })
+        assert_equal 1, bld.dig("stats", "rendered_pages")
+        aud = loader.audit_site(dst)
+        assert_equal 0, aud["errors"]
+      end
+    end
+  end
 end

@@ -45,7 +45,7 @@ module JekyllThemeModootoday
         end
 
         if loader&.available? && !misses.empty?
-          batch = misses.map { |_, rel, raw, _| { "path" => rel, "markdown" => raw } }
+          batch = misses.map { |_, rel, raw, _| { "id" => rel, "source" => raw } }
           res = loader.render_batch(batch)
           if res.is_a?(Array) && res.size == misses.size
             misses.each_with_index do |(d, rel, raw, full), idx|
@@ -55,6 +55,8 @@ module JekyllThemeModootoday
               rendered[Digest::SHA256.hexdigest(raw)] = html
               cache.store(rel, raw, html, full_path: full) if cache && cache.cacheable?(d.data["layout"])
             end
+          elsif cfg.strict?
+            raise NativeError, "render_batch returned unexpected payload (#{res.class}, expected #{misses.size} items)"
           end
         end
 

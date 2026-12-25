@@ -56,7 +56,7 @@ ruby script/bench/scale.rb --pages=1000
 任意の 7 クレート 4 層非循環 Rust ワークスペース（`crates/Cargo.toml`、`publish = false`、gem 除外）:
 
 - **L0**: `jekyll-modootoday-core`（`u32` 文字列インターナー、JSON エンベロープ、パス隔離、SHA-256）。
-- **L1**: `jekyll-modootoday-markdown`（`comrak` GFM + Kramdown 互換）、`jekyll-modootoday-index`（`u32` アリーナ + `_data/build_index.json` v1）、`jekyll-modootoday-audit`（ストリーミング並列監査）。
+- **L1**: `jekyll-modootoday-markdown`（`pulldown-cmark` GFM + Kramdown 互換）、`jekyll-modootoday-index`（`u32` アリーナ + `_data/build_index.json` v1）、`jekyll-modootoday-audit`（ストリーミング並列監査）。
 - **L2**: `jekyll-modootoday-render`（チャンクストリーミング HTML・Markdown 版出力、差分キャッシュ、分割 `sitemapindex`/`llms-<section>.txt`）。
 - **L3**: `jekyll-modootoday-ffi`（`libjekyll_modootoday.{so,dylib}`、`ABI_VERSION = 1`、`unsafe` は `src/abi.rs` のみ）および `jekyll-modootoday-cli`（`jekyll-modootoday` バイナリ）。
 

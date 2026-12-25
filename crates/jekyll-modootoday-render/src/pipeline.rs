@@ -72,14 +72,8 @@ pub fn build_site(cfg: &BuildConfig) -> Result<BuildReport> {
             } else {
                 rendered_pages += 1;
             }
-            if let Some(cw) = item.cache_write {
-                cache.store(
-                    &item.work.rel,
-                    cw.mtime_secs,
-                    &cw.bytes,
-                    &cw.html,
-                    &cw.links,
-                )?;
+            if let Some(cm) = item.cache_meta {
+                cache.insert(item.work.rel.clone(), cm);
             }
             works.push(item.work);
         }

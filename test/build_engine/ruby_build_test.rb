@@ -57,6 +57,7 @@ class RubyBuildEngineTest < Minitest::Test
   end
 
   def test_native_loader_falls_back_gracefully_and_respects_strict
+    prev = ENV.delete("JEKYLL_MODOOTODAY_REQUIRE_NATIVE")
     cfg = JekyllThemeModootoday::Build::Config.new(
       { "modootoday" => { "build" => { "markdown" => "native", "library" => "/nonexistent/lib.so", "binary" => "/nonexistent/bin" } } }
     )
@@ -68,6 +69,8 @@ class RubyBuildEngineTest < Minitest::Test
       { "modootoday" => { "build" => { "markdown" => "native", "library" => "/nonexistent/lib.so", "binary" => "/nonexistent/bin", "strict" => true } } }
     )
     assert_raises(JekyllThemeModootoday::Build::NativeError) { JekyllThemeModootoday::Build::NativeLoader.new(strict_cfg) }
+  ensure
+    ENV["JEKYLL_MODOOTODAY_REQUIRE_NATIVE"] = prev if prev
   end
 
   def test_byte_identical_output_across_baseline_build_true_precompute_and_warm_edit

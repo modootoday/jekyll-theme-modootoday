@@ -6,6 +6,11 @@ The content rules have their own version header (`md-components v1`) in [RULES.m
 
 ## [Unreleased]
 
+### Added
+
+- Add Ruby build engine, O(1) lookups, caches, and parallel check
+- Add 7-crate Rust workspace, Fiddle FFI, CLI, and parity tests
+
 ## [2.5.0] - 2026-12-25
 
 Visual: install pins update to `2.5.0` across docs home and install guides; docs `reference/changelog` gains the 2.5.0 entry; no unintended visual changes to starter demos.

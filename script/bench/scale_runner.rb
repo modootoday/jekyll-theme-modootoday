@@ -7,7 +7,7 @@ require_relative "../../lib/jekyll_theme_modootoday/build/config"
 require_relative "../../lib/jekyll_theme_modootoday/build/native_loader"
 
 module Bench
-  # Shared execution helpers for script/bench/scale.rb (adr:modootoday/20261225052000).
+  # Shared execution helpers for script/bench/scale.rb (plan:modootoday/20261225052000).
   module ScaleRunner
     module_function
 
@@ -29,7 +29,8 @@ module Bench
                   "markdown" => opts[:markdown_native] ? "native" : "kramdown",
                   "transport" => opts[:transport] || "auto",
                   "library" => opts[:native_lib],
-                  "binary" => opts[:native_bin]
+                  "binary" => opts[:native_bin],
+                  "strict" => opts[:markdown_native] ? true : false
                 }.compact
               else
                 false
@@ -42,6 +43,7 @@ module Bench
         "kramdown" => { "input" => "GFM", "syntax_highlighter" => "rouge" },
         "plugins" => (build ? ["jekyll-theme-modootoday"] : []),
         "modootoday" => {
+          "twins" => false,
           "backlinks" => opts[:backlinks],
           "build" => build,
           "llms" => opts[:llms_nav] ? { "group_by" => "nav" } : {},
@@ -57,8 +59,10 @@ module Bench
       )
       loader = JekyllThemeModootoday::Build::NativeLoader.new(cfg)
       t0 = Process.clock_gettime(Process::CLOCK_MONOTONIC)
-      data = loader.build_site({ "source" => src, "destination" => dest, "diff_cache" => opts[:diff_cache] })
+      data = loader.build_site({ "source" => src, "destination" => dest, "site_url" => "https://example.com",
+                                 "diff_cache" => opts[:diff_cache], "emit_twins" => false })
       elapsed = Process.clock_gettime(Process::CLOCK_MONOTONIC) - t0
+      stats = data.is_a?(Hash) ? (data["stats"] || {}) : {}
       {
         "mode" => "native-stream:#{loader.transport}",
         "pages" => opts[:pages],
@@ -66,7 +70,10 @@ module Bench
         "pages_per_sec" => (opts[:pages] / [elapsed, 0.001].max).round(1),
         "peak_rss_mib" => peak_rss_mib,
         "html_files" => Dir.glob(File.join(dest, "**", "*.html")).size,
-        "data" => data
+        "rendered_pages" => stats["rendered_pages"],
+        "cached_pages" => stats["cached_pages"],
+        "fallback_count" => Array(data.is_a?(Hash) ? data["fallback_paths"] : nil).size,
+        "sitemap_shards" => stats["sitemap_shards"]
       }
     end
 

@@ -1,9 +1,9 @@
 ---
 id: adr:modootoday/20261225052001
 title: Ruby build engine, precomputed index, nav/diff caches, and parallel check
-status: draft
+status: active
 created: 2026-12-25T05:20:01Z
-updated: 2026-12-25T05:25:00Z
+updated: 2026-12-25T06:03:00Z
 rel:
   governs: [lib, lib/jekyll-theme-modootoday.rb, _includes/modootoday/lookup, lib/modootoday/stubs, lib/modootoday/check/report]
   depends_on: [adr:modootoday/20261219133600, adr:modootoday/20261221163516, sot:modootoday/modularity-and-extensibility]
@@ -46,3 +46,19 @@ On large sites (1,000+ pages), repeated Liquid scans across `site.pages` / `site
 ## Consequences
 
 Provides immediate Track A and Track B O(1) lookup speedups, safe page-level caching without stale cross-page aggregates, parallel stdlib checking, and zero changes when `modootoday.build` is disabled.
+
+## Measured Results (`jekyll4`, Ruby 3.3.4, `RUBY_YJIT_ENABLE=1`, 8 cores)
+
+| Workload | Mode | Wall time | Notes / Parity |
+| --- | --- | ---: | --- |
+| Synthetic `150p` (`--backlinks --llms-nav`, `twins: false`) | Baseline (`build: false`) | `15.532s` | `html_files=151`, `llms_bytes=10601`, `search_bytes=87133`, `73.2 MiB` |
+| Synthetic `150p` | `build-ruby` (`index` + `nav_cache`) | `14.072s` | `-9.4%`, exact byte/size parity (`76.5 MiB`) |
+| Synthetic `150p` | `diff-cache` (edit 3) | `14.492s` cold / `14.051s` warm | exact parity (`75.9 MiB`) |
+| Synthetic `150p` | `hybrid-ffi` (`strict: true`, edit 3) | `14.169s` cold / `13.896s` warm | `-10.5%` warm, exact parity (`77.0 MiB`) |
+| Synthetic `150p` | `hybrid-cli` (`strict: true`) | `14.197s` | exact parity (`75.5 MiB`) |
+| Synthetic `1,000p` (`--backlinks --llms-nav`) | Baseline (`build: false`) | `> 870s` | canceled at `14m30s` (`166 MiB`, O(N^2) Liquid) |
+| Real `docs/` (`405` pages) | Baseline (`build: false`) | `67.996s` | `modootoday-check` OK (`405` pages) |
+| Real `docs/` (`405` pages) | `build-ruby` (`modootoday.build: true`) | `53.937s` | `-20.7%`; `diff -rq` differs only in `sw.js` build hash |
+| Real `docs/` (`405` pages) | `hybrid-ffi` (`markdown: native`, `strict: true`) | `54.549s` | `-19.8%`; `modootoday-check --twins --rich-results` OK (`405` pages) |
+| `modootoday-check docs _site --twins --rich-results` | `--jobs=1` | `10.410s` | `rc=0` |
+| `modootoday-check docs _site --twins --rich-results` | `--jobs=4` | `6.513s` | `1.6x` faster, byte-identical stdout & stderr |
