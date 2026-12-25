@@ -1,14 +1,14 @@
 use std::fs;
-use std::io::{BufWriter, Write};
+use std::io::Write;
 
 use jekyll_modootoday_core::hash::keyed_sha256;
 use jekyll_modootoday_core::{BuildConfig, Result, SafeRoot, ENGINE_VERSION};
 use jekyll_modootoday_index::{parse_front_matter, ScannedFile};
 use jekyll_modootoday_markdown::render_with_meta;
 
-use crate::cache::{work_from_meta, CachedPageMeta, DiskCache};
+use crate::cache::{CachedPageMeta, DiskCache};
 use crate::liquid_detect::needs_jekyll_fallback;
-use crate::shell::{rel_to_url, render_html_shell, url_to_out_paths};
+use crate::shell::{rel_to_url, render_html_shell, url_to_out_paths_with_mode, work_from_meta};
 
 pub(crate) const MAX_MD_BYTES: u64 = 4 * 1024 * 1024;
 
@@ -30,8 +30,8 @@ pub(crate) struct PageOutcome {
     pub cache_meta: Option<CachedPageMeta>,
 }
 
-fn output_present(dst: &SafeRoot, url: &str, emit_twins: bool) -> bool {
-    let (html_rel, twin_rel) = url_to_out_paths(url);
+fn output_present(dst: &SafeRoot, url: &str, emit_twins: bool, flat_urls: bool) -> bool {
+    let (html_rel, twin_rel) = url_to_out_paths_with_mode(url, flat_urls);
     dst.path().join(html_rel).is_file() && (!emit_twins || dst.path().join(twin_rel).is_file())
 }
 
@@ -43,8 +43,13 @@ pub(crate) fn process_page(
     cfg: &BuildConfig,
 ) -> Option<PageOutcome> {
     if let Some(prev) = cache.get(&f.rel_path) {
-        if prev.fast_matches(f.mtime_secs, f.mtime_nanos, f.size, cfg.emit_twins)
-            && (prev.fallback || output_present(dst, &prev.url, cfg.emit_twins))
+        if prev.fast_matches(
+            f.mtime_secs,
+            f.mtime_nanos,
+            f.size,
+            cfg.emit_twins,
+            cfg.flat_urls,
+        ) && (prev.fallback || output_present(dst, &prev.url, cfg.emit_twins, cfg.flat_urls))
         {
             return Some(PageOutcome {
                 work: work_from_meta(&f.rel_path, prev, true),
@@ -56,8 +61,8 @@ pub(crate) fn process_page(
     let raw = src.read_utf8(&f.rel_path, MAX_MD_BYTES).ok()?;
     let raw_bytes = raw.as_bytes();
     if let Some(prev) = cache.get(&f.rel_path) {
-        if prev.content_matches(raw_bytes, cfg.emit_twins)
-            && (prev.fallback || output_present(dst, &prev.url, cfg.emit_twins))
+        if prev.content_matches(raw_bytes, cfg.emit_twins, cfg.flat_urls)
+            && (prev.fallback || output_present(dst, &prev.url, cfg.emit_twins, cfg.flat_urls))
         {
             let mut updated = prev.clone();
             updated.mtime_secs = f.mtime_secs;
@@ -92,7 +97,7 @@ pub(crate) fn process_page(
         Vec::new()
     } else {
         let r = render_with_meta(&f.rel_path, body);
-        let (html_rel, twin_rel) = url_to_out_paths(&url);
+        let (html_rel, twin_rel) = url_to_out_paths_with_mode(&url, cfg.flat_urls);
         let twin_ref = cfg.emit_twins.then_some(twin_rel.as_str());
         let full_html = render_html_shell(&title, &meta.description, lang, &r.html, twin_ref);
         if write_buffered(dst, &html_rel, full_html.as_bytes()).is_err() {
@@ -118,6 +123,7 @@ pub(crate) fn process_page(
         links,
         fallback,
         emit_twins: cfg.emit_twins,
+        flat_urls: cfg.flat_urls,
     };
     Some(PageOutcome {
         work: work_from_meta(&f.rel_path, &entry, false),
@@ -132,9 +138,7 @@ pub(crate) fn write_buffered(dst: &SafeRoot, rel: &str, bytes: &[u8]) -> Result<
             fs::create_dir_all(parent)?;
         }
     }
-    let file = fs::File::create(target)?;
-    let mut writer = BufWriter::with_capacity(64 * 1024, file);
-    writer.write_all(bytes)?;
-    writer.flush()?;
+    let mut file = fs::File::create(target)?;
+    file.write_all(bytes)?;
     Ok(())
 }

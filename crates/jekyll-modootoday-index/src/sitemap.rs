@@ -9,6 +9,13 @@ pub struct SitemapEntry {
     pub lastmod: String,
 }
 
+/// Borrowed sitemap entry avoiding string clones on large sites.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub struct SitemapEntryRef<'a> {
+    pub url: &'a str,
+    pub lastmod: &'a str,
+}
+
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct SitemapOutput {
     pub files: Vec<(String, String)>,
@@ -18,9 +25,21 @@ pub struct SitemapOutput {
 /// Emits Sitemaps 0.9 XML. When `entries.len() > SITEMAP_MAX_URLS`, writes a
 /// `<sitemapindex>` at `sitemap.xml` pointing to `sitemap-1.xml`, `sitemap-2.xml`, ...
 pub fn emit_sitemaps(site_url: &str, entries: &[SitemapEntry]) -> SitemapOutput {
+    let refs: Vec<SitemapEntryRef<'_>> = entries
+        .iter()
+        .map(|e| SitemapEntryRef {
+            url: &e.url,
+            lastmod: &e.lastmod,
+        })
+        .collect();
+    emit_sitemaps_from_refs(site_url, &refs)
+}
+
+/// Zero-clone variant of [`emit_sitemaps`] accepting borrowed entry slices.
+pub fn emit_sitemaps_from_refs(site_url: &str, entries: &[SitemapEntryRef<'_>]) -> SitemapOutput {
     let base = site_url.trim_end_matches('/');
-    let mut sorted: Vec<&SitemapEntry> = entries.iter().collect();
-    sorted.sort_by(|a, b| a.url.cmp(&b.url));
+    let mut sorted: Vec<SitemapEntryRef<'_>> = entries.to_vec();
+    sorted.sort_by(|a, b| a.url.cmp(b.url));
 
     if sorted.len() <= SITEMAP_MAX_URLS {
         return SitemapOutput {
@@ -50,8 +69,9 @@ pub fn emit_sitemaps(site_url: &str, entries: &[SitemapEntry]) -> SitemapOutput 
     }
 }
 
-fn build_urlset(base: &str, entries: &[&SitemapEntry]) -> String {
-    let mut xml = String::from(
+fn build_urlset(base: &str, entries: &[SitemapEntryRef<'_>]) -> String {
+    let mut xml = String::with_capacity(entries.len().saturating_mul(72).saturating_add(128));
+    xml.push_str(
         "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n\
          <urlset xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\">\n",
     );
@@ -60,7 +80,7 @@ fn build_urlset(base: &str, entries: &[&SitemapEntry]) -> String {
         if e.lastmod.is_empty() {
             xml.push_str(&format!("  <url><loc>{loc}</loc></url>\n"));
         } else {
-            let lm = escape_html(&e.lastmod);
+            let lm = escape_html(e.lastmod);
             xml.push_str(&format!(
                 "  <url><loc>{loc}</loc><lastmod>{lm}</lastmod></url>\n"
             ));

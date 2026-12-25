@@ -77,3 +77,50 @@ fn safe_root_rejects_traversal_symlinks_and_oversized_files() {
     let _ = fs::remove_dir_all(dir);
     let _ = fs::remove_dir_all(outside);
 }
+
+#[test]
+fn safe_root_caches_dirs_and_rejects_symlink_leaf_in_cached_dir() {
+    let dir = tmp_dir("cache");
+    let outside = tmp_dir("cache-out");
+    fs::create_dir_all(dir.join("docs/sub")).unwrap();
+    fs::write(dir.join("docs/sub/a.md"), "alpha").unwrap();
+    fs::write(dir.join("docs/sub/b.md"), "beta").unwrap();
+    fs::write(outside.join("secret.md"), "nope").unwrap();
+
+    let safe = SafeRoot::open(&dir).unwrap();
+    assert_eq!(safe.cached_dir_count(), 1);
+    assert_eq!(safe.read_utf8("docs/sub/a.md", 64).unwrap(), "alpha");
+    let after_first = safe.cached_dir_count();
+    assert!(after_first >= 3, "expected root + docs + docs/sub cached");
+    assert_eq!(safe.read_utf8("docs/sub/b.md", 64).unwrap(), "beta");
+    assert_eq!(safe.cached_dir_count(), after_first);
+
+    // Symlinked leaf added inside an already-cached dir must still be rejected.
+    symlink(outside.join("secret.md"), dir.join("docs/sub/evil.md")).unwrap();
+    assert!(matches!(
+        safe.read_utf8("docs/sub/evil.md", 64),
+        Err(EngineError::SymlinkRejected(_))
+    ));
+    assert!(matches!(
+        safe.prepare_output("docs/sub/evil.md"),
+        Err(EngineError::SymlinkRejected(_))
+    ));
+
+    // Atomic write succeeds for nested paths inside verified root.
+    safe.write_atomic("docs/sub/out.html", b"<p>ok</p>")
+        .unwrap();
+    assert_eq!(
+        safe.read_utf8("docs/sub/out.html", 64).unwrap(),
+        "<p>ok</p>"
+    );
+
+    // Symlinked directory must be rejected.
+    symlink(&outside, dir.join("escape")).unwrap();
+    assert!(matches!(
+        safe.read_utf8("escape/secret.md", 64),
+        Err(EngineError::SymlinkRejected(_))
+    ));
+
+    let _ = fs::remove_dir_all(dir);
+    let _ = fs::remove_dir_all(outside);
+}
