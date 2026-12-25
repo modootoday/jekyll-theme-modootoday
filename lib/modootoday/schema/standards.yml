@@ -35,6 +35,9 @@ domains:
     - { id: sam, name: Static Agent Marketplace, version: "0.1.0-draft+0.2.0-draft", status: active, spec: "adr:modootoday/20261223091504", url: "https://static-agent-marketplace.org/spec/draft/" }
     - { id: agent-skills-discovery, name: Agent Skills Discovery, version: "0.2.0", status: experimental, spec: "adr:modootoday/20261223091504", url: "https://github.com/agentskills/agentskills" }
     - { id: mcp, name: Model Context Protocol, version: "2025-03-26", status: experimental, spec: "adr:modootoday/20261224084502", url: "https://modelcontextprotocol.io/specification/" }
+    - { id: json-schema, name: JSON Schema, version: "2020-12", status: experimental, spec: "adr:modootoday/20261225014505", url: "https://json-schema.org/specification" }
+    - { id: microformats2, name: Microformats2, version: living, status: experimental, spec: "adr:modootoday/20261225014506", url: "https://microformats.org/wiki/microformats2" }
+    - { id: webmention, name: Webmention, version: rec, status: experimental, spec: "adr:modootoday/20261225014506", url: "https://www.w3.org/TR/webmention/" }
   engineering_and_portability:
     - { id: semver, name: Semantic Versioning, version: "2.0.0", status: active, url: "https://semver.org/" }
     - { id: keep-a-changelog, name: Keep a Changelog, version: "1.1.0", status: active, url: "https://keepachangelog.com/" }
