@@ -1,0 +1,52 @@
+// Search box (header) and results list; needs a site /search.json (include modootoday/search.json).
+// The box is always positioned, so the icon and the results stay anchored to the field at every width.
+@include mt-layer(components) {
+  .mt-search { position: relative; margin-inline-start: auto; flex: none; }
+  // Reserve the box from the first paint when scripting is on (chrome/search-keys.js only shows it), so the header does not jump.
+  @media (scripting: enabled) { .mt-search[hidden] { display: block; } }
+  .mt-search > .mt-icon { position: absolute; inset-inline-start: .75rem; top: 50%; translate: 0 -50%; color: mt(muted-foreground); pointer-events: none; }
+  .mt-search input { display: block; font: inherit; font-size: .875rem; height: 2.5rem; padding: 0 .75rem; padding-inline-start: 2.25rem; border: 1px solid mt(border); border-radius: mt(radius);
+    background: mt(muted); color: mt(foreground); width: 2.5rem; transition: border-color .15s, background-color .15s; }
+  .mt-search input::placeholder { color: mt(muted-foreground); }
+  .mt-search input:hover { border-color: mt(muted-foreground); }
+  .mt-search input:focus-visible { --mt-focus-offset: 1px; background: mt(background); }
+  .mt-search-results { position: absolute; inset-inline-end: 0; top: 100%; z-index: 30; list-style: none; margin: .4rem 0 0; padding: .35rem; width: 22rem; max-width: calc(100vw - 2rem);
+    background: mt(card); color: mt(card-foreground); border: 1px solid mt(border); border-radius: mt(radius-lg); box-shadow: mt(shadow); }
+  .mt-search-results:empty { display: none; }
+  .mt-search-results a { display: block; padding: .4rem .6rem; border-radius: var(--mt-p-radius-sm); text-decoration: none; font-size: .9rem; color: mt(foreground); }
+  .mt-search-title { display: block; font-weight: 600; }
+  // The accent fill was 1.1:1 on the popover; an underline carries the match, a light tint helps, and the word takes the
+  // text colour (muted snippet text is 4.3:1 on the tint).
+  .mt-search-results mark { background: color-mix(in srgb, #{mt(primary)} 14%, transparent); color: mt(foreground); font-weight: 600;
+    text-decoration: underline 1px; text-underline-offset: .2em; border-radius: 2px; }
+  .mt-search-snippet { display: block; margin-top: .1rem; font-size: .8rem; line-height: 1.45; color: mt(muted-foreground);
+    overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  // The ellipsis hides text but not an inline background, so a cut match would leave a tint chip past it.
+  .mt-search-snippet mark { background: none; }
+  .mt-search-results a:hover, .mt-search-results a:focus { background: mt(accent); color: mt(accent-foreground); }
+  // Below 48rem a 2.5rem icon field; while it has focus it covers the header row, and the results hang from it.
+  @media (max-width: 47.99rem) {
+    .mt-search:not(:focus-within) input { padding: 0; cursor: pointer; }
+    // Physical left: translate is physical too, so a logical start would push the icon out of the box in RTL.
+    .mt-search:not(:focus-within) > .mt-icon { inset-inline: auto; left: 50%; translate: -50% -50%; }
+    .mt-search:not(:focus-within) ::placeholder { color: transparent; }
+    .mt-search:focus-within { position: absolute; z-index: 1; inset-inline: calc(var(--mt-gutter) + var(--mt-safe-left)); top: calc(var(--mt-safe-top) + (#{mt(header-height)} - 2.5rem) / 2); }
+    .mt-search:focus-within input { width: 100%; }
+    .mt-search-results { inset-inline: 0; width: auto; max-width: none; }
+  }
+  @media (min-width: 48rem) { .mt-search input { height: 2rem; width: 15rem; } }
+  // The "/" shortcut hint (chrome/search-keys.js): only for a pointer that implies a keyboard, while the box is empty and unfocused.
+  // It inherits the direction base/_bidi gives every kbd as LTR, so its inline end stays the field's end in RTL.
+  .mt-search-kbd { display: none; position: absolute; direction: inherit; inset-inline-end: .5rem; top: 50%; translate: 0 -50%; padding: 0 .375rem; border: 1px solid mt(border);
+    border-radius: var(--mt-p-radius-sm); font: .75rem/1.125rem mt(font-mono); color: mt(muted-foreground); pointer-events: none; }
+  @media (min-width: 48rem) and (pointer: fine) {
+    .mt-search:not(:focus-within) input:placeholder-shown + .mt-search-kbd { display: block; }
+    .mt-search input { padding-inline-end: 2rem; }
+  }
+  // From 64rem the nav shares the row: let search shrink so it never overlaps the nav (WCAG 2.2 target-size), and before
+  // the site title does, so the title keeps one line.
+  @media (min-width: 64rem) { .mt-search { flex: 0 8 15rem; min-width: 5rem; } .mt-search input { width: 100%; } }
+  // Coarse pointers and forced colors (here, not in core _access, because this sheet loads after core).
+  @media (pointer: coarse) { .mt-search input { height: 2.75rem; min-width: 2.75rem; font-size: 1rem; } }
+  @media (forced-colors: active) { .mt-search input { border-color: ButtonText; } }
+}

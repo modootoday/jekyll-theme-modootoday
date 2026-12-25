@@ -1,0 +1,64 @@
+{%- comment -%}c: contributors — build-time repository figures and contributor list from _data/<data> (default contributors)
+  or site.github (zero JS, zero runtime network calls). URLs allow only http(s):// or single-slash site paths.{%- endcomment -%}
+{{ include.html }}
+{%- assign _cname = include.s.data | default: "contributors" -%}
+{%- assign _raw = site.data[_cname] -%}
+{%- assign _fig = nil -%}{%- assign _items = nil -%}
+{%- if _raw -%}
+  {%- assign _raw_json = _raw | jsonify | slice: 0, 1 -%}
+  {%- if _raw_json == "{" -%}
+    {%- assign _fig = _raw.figures -%}
+    {%- assign _items = _raw.contributors -%}
+  {%- elsif _raw_json == "[" -%}
+    {%- assign _items = _raw -%}
+  {%- endif -%}
+{%- endif -%}
+{%- unless _items -%}{%- assign _items = site.github.contributors -%}{%- endunless -%}
+{%- assign _lim = include.s.limit | default: 0 | plus: 0 -%}
+{%- unless include.s.figures == false -%}
+  {%- assign _st = _fig.stars | default: site.github.stargazers_count -%}
+  {%- assign _fk = _fig.forks | default: site.github.forks_count -%}
+  {%- assign _li = _fig.license | default: site.github.license.spdx_id -%}
+  {%- assign _rl = _fig.release | default: site.github.latest_release.tag_name -%}
+  {%- assign _ct = _fig.contributors -%}{%- if _ct == nil and _items and _items.size > 0 -%}{%- assign _ct = _items.size -%}{%- endif -%}
+  {%- assign _has_fig = false -%}
+  {%- if _st != nil or _fk != nil or _ct != nil -%}{%- assign _has_fig = true -%}{%- endif -%}
+  {%- if _li and _li != "" -%}{%- assign _has_fig = true -%}{%- endif -%}
+  {%- if _rl and _rl != "" -%}{%- assign _has_fig = true -%}{%- endif -%}
+  {%- if _has_fig %}
+<dl class="mt-repo-figures">
+{%- if _st != nil %}<div><dt>{{ mt_t_repo_stars }}</dt><dd>{{ _st | escape }}</dd></div>{% endif -%}
+{%- if _fk != nil %}<div><dt>{{ mt_t_repo_forks }}</dt><dd>{{ _fk | escape }}</dd></div>{% endif -%}
+{%- if _li and _li != "" %}<div><dt>{{ mt_t_repo_license }}</dt><dd>{{ _li | escape }}</dd></div>{% endif -%}
+{%- if _rl and _rl != "" %}<div><dt>{{ mt_t_repo_release }}</dt><dd>{{ _rl | escape }}</dd></div>{% endif -%}
+{%- if _ct != nil %}<div><dt>{{ mt_t_repo_contributors }}</dt><dd>{{ _ct | escape }}</dd></div>{% endif %}
+</dl>
+  {%- endif -%}
+{%- endunless -%}
+{%- capture _bs -%}\{%- endcapture -%}
+{%- if _items and _items.size > 0 %}
+<ul class="mt-contributors">
+{%- for _c in _items -%}
+  {%- if _lim > 0 and forloop.index > _lim -%}{%- break -%}{%- endif -%}
+  {%- assign _name = _c.name | default: _c.login | append: "" | strip -%}
+  {%- if _name == "" -%}{%- continue -%}{%- endif -%}
+  {%- assign _u = _c.url | default: _c.html_url | append: "" | strip -%}
+  {%- assign _u_ok = false -%}
+  {%- if _u != "" -%}
+    {%- assign _u8 = _u | slice: 0, 8 -%}{%- assign _u7 = _u | slice: 0, 7 -%}{%- assign _u2 = _u | slice: 0, 2 -%}{%- assign _u1 = _u | slice: 0, 1 -%}
+    {%- if _u8 == "https://" or _u7 == "http://" -%}{%- assign _u_ok = true -%}
+    {%- elsif _u1 == "/" and _u2 != "//" -%}{%- unless _u contains _bs -%}{%- assign _u_ok = true -%}{%- assign _u = _u | relative_url -%}{%- endunless -%}{%- endif -%}
+  {%- endif -%}
+  {%- assign _av = _c.avatar | default: _c.avatar_url | append: "" | strip -%}
+  {%- assign _av_ok = false -%}
+  {%- if _av != "" -%}
+    {%- assign _a8 = _av | slice: 0, 8 -%}{%- assign _a7 = _av | slice: 0, 7 -%}{%- assign _a2 = _av | slice: 0, 2 -%}{%- assign _a1 = _av | slice: 0, 1 -%}
+    {%- if _a8 == "https://" or _a7 == "http://" -%}{%- assign _av_ok = true -%}
+    {%- elsif _a1 == "/" and _a2 != "//" -%}{%- unless _av contains _bs -%}{%- assign _av_ok = true -%}{%- assign _av = _av | relative_url -%}{%- endunless -%}{%- endif -%}
+  {%- endif -%}
+  {%- assign _role = _c.role | append: "" | strip -%}
+  {%- assign _cnt = _c.contributions -%}
+<li class="mt-contributor">{% if _av_ok %}<img class="mt-contributor-avatar" src="{{ _av | escape }}" alt="" width="40" height="40" loading="lazy" decoding="async">{% endif %}<span class="mt-contributor-body">{% if _u_ok %}<a href="{{ _u | escape }}">{{ _name | escape }}</a>{% else %}<span class="mt-contributor-name">{{ _name | escape }}</span>{% endif %}{% if _role != "" %}<span class="mt-contributor-meta">{{ _role | escape }}</span>{% elsif _cnt != nil %}<span class="mt-contributor-meta">{{ _cnt | escape }}<span class="mt-sr-only"> {{ mt_t_repo_contributors }}</span></span>{% endif %}</span></li>
+{%- endfor %}
+</ul>
+{%- endif -%}

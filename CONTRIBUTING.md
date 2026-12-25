@@ -256,5 +256,5 @@ Where things live:
 
 - This project follows the [Code of Conduct](CODE_OF_CONDUCT.md).
 - Report vulnerabilities privately as described in [SECURITY.md](SECURITY.md), not in public issues.
-- Releases follow [RELEASING.md](RELEASING.md).
+- Releases follow [RELEASING.md](RELEASING.md) and the strict SemVer 2.0.0 / zero-residual release completeness policy (`adr:modootoday/20261225014501`): `PATCH` for fixes/security only, `MINOR` for one cohesive non-breaking milestone, `MAJOR` for breaking changes with migration bridges, and 100% completion plus independent verifier PASS (zero open P0/P1/P2 residuals) before tagging.
 - Dependabot pull requests are squash-merged by a workflow once every run on their head commit has succeeded; no repository setting is needed (RELEASING.md, "Dependency updates").

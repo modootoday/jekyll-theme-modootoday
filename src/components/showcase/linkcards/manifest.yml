@@ -1,0 +1,5 @@
+ns: showcase
+id: linkcards
+outputs:
+  sass: _sass/modootoday/components/showcase/_linkcards.scss
+  include: _includes/modootoday/markdown/c/linkcards.html

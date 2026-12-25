@@ -1,0 +1,5 @@
+ns: showcase
+id: quote
+outputs:
+  sass: _sass/modootoday/components/showcase/_quote.scss
+  include: _includes/modootoday/markdown/c/quote.html

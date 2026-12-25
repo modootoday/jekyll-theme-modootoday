@@ -1,0 +1,5 @@
+ns: showcase
+id: pricing
+outputs:
+  sass: _sass/modootoday/components/showcase/_pricing.scss
+  include: _includes/modootoday/markdown/c/pricing.html

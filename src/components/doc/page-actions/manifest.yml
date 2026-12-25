@@ -1,0 +1,5 @@
+ns: doc
+id: page-actions
+outputs:
+  sass: _sass/modootoday/components/doc/_page-actions.scss
+  include: _includes/modootoday/doc/page-actions.html

@@ -1,0 +1,4 @@
+ns: terminal
+id: terminal
+outputs:
+  sass: _sass/modootoday/components/terminal/_terminal.scss

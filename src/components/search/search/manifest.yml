@@ -1,0 +1,4 @@
+ns: search
+id: search
+outputs:
+  sass: _sass/modootoday/components/search/_search.scss

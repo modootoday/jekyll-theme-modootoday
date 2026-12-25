@@ -1,0 +1,4 @@
+ns: table
+id: table
+outputs:
+  sass: _sass/modootoday/components/table/_table.scss

@@ -1,0 +1,4 @@
+ns: showcase
+id: card
+outputs:
+  sass: _sass/modootoday/components/showcase/_card.scss

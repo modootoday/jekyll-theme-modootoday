@@ -1,0 +1,5 @@
+ns: footer
+id: footer
+outputs:
+  sass: _sass/modootoday/components/footer/_footer.scss
+  include: _includes/modootoday/chrome/footer.html

@@ -1,0 +1,4 @@
+ns: marketing
+id: cta
+outputs:
+  sass: _sass/modootoday/components/marketing/_cta.scss

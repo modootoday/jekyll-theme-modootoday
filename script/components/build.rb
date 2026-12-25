@@ -8,6 +8,7 @@ module Components
   # (adr:modootoday/20261221165344). Stdlib-only, safe path checks, 12-file dir cap enforced.
   module Build
     SRC_DIR = "src/components"
+    SASS_COMP_GLOB = "_sass/modootoday/components/*/_*.scss"
     MAX_FILES_PER_DIR = 12
     SLUG = /\A[a-z][a-z0-9-]*\z/
     REQUIRED = %w[ns id outputs].freeze
@@ -17,23 +18,28 @@ module Components
 
     def run(root, mode: :write, io: $stdout, err: $stderr)
       drift = []
-      manifests(root).each do |mpath|
+      covered = {}
+      list = manifests(root)
+      list.each do |mpath|
         spec = load_manifest(mpath)
         comp_dir = File.dirname(mpath)
+        check_ns_id_dir!(spec, comp_dir, mpath)
         check_dir_cap(comp_dir, root)
         OUTPUT_MAP.each do |kind, src_name|
           rel_out = spec["outputs"][kind]
           next unless rel_out
 
           validate_rel!(rel_out, mpath)
+          raise "#{mpath}: duplicate output target #{rel_out}" if covered.key?(rel_out)
+
+          covered[rel_out] = mpath
           src_file = File.join(comp_dir, src_name)
           raise "#{mpath}: output '#{kind}' requires #{src_name}" unless File.file?(src_file)
 
           bytes = File.binread(src_file)
           dst_file = File.join(root, rel_out)
-          if File.file?(dst_file) && File.binread(dst_file) == bytes
-            next
-          end
+          reject_symlinks!(root, rel_out, mpath)
+          next if File.file?(dst_file) && File.binread(dst_file) == bytes
 
           drift << rel_out
           if mode == :write
@@ -43,15 +49,29 @@ module Components
         end
       end
 
-      if mode == :check && !drift.empty?
-        err.puts "components-build: drift detected:\n  #{drift.join("\n  ")}"
+      uncovered = uncovered_sass(root, covered)
+      if mode == :check && (!drift.empty? || !uncovered.empty?)
+        err.puts "components-build: drift detected:\n  #{drift.join("\n  ")}" unless drift.empty?
+        err.puts "components-build: missing manifest(s) for:\n  #{uncovered.join("\n  ")}" unless uncovered.empty?
         return 1
       end
-      io.puts(drift.empty? ? "components-build: ok (#{manifests(root).size} component(s))" : "components-build: wrote #{drift.size} file(s)")
+      io.puts(drift.empty? ? "components-build: ok (#{list.size} component(s))" : "components-build: wrote #{drift.size} file(s)")
       0
     rescue StandardError => e
       err.puts "components-build: #{e.message}"
       1
+    end
+
+    def uncovered_sass(root, covered)
+      Dir.glob(File.join(root, SASS_COMP_GLOB)).map { |p| p.delete_prefix("#{root}/") }.sort - covered.keys
+    end
+
+    def check_ns_id_dir!(spec, comp_dir, mpath)
+      dir_id = File.basename(comp_dir)
+      dir_ns = File.basename(File.dirname(comp_dir))
+      return if spec["ns"] == dir_ns && spec["id"] == dir_id
+
+      raise "#{mpath}: ns/id #{spec['ns']}/#{spec['id']} does not match directory #{dir_ns}/#{dir_id}"
     end
 
     def manifests(root)
@@ -79,8 +99,17 @@ module Components
 
     def validate_rel!(rel, mpath)
       s = rel.to_s
-      if s.empty? || s.start_with?("/") || s.include?("\\") || s.include?("\0") || s.split("/").include?("..")
+      parts = s.split("/")
+      if s.empty? || s.start_with?("/") || s.include?("\\") || s.include?("\0") || parts.include?("..") || parts.include?(".")
         raise "#{mpath}: unsafe output path #{rel.inspect}"
+      end
+    end
+
+    def reject_symlinks!(root, rel, mpath)
+      cur = root
+      rel.split("/").each do |seg|
+        cur = File.join(cur, seg)
+        raise "#{mpath}: refusing symlink at #{rel}" if File.symlink?(cur)
       end
     end
 

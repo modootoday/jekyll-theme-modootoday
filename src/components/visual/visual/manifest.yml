@@ -1,0 +1,5 @@
+ns: visual
+id: visual
+outputs:
+  sass: _sass/modootoday/components/visual/_visual.scss
+  include: _includes/modootoday/markdown/visual.html

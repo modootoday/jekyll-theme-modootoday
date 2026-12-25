@@ -1,0 +1,4 @@
+ns: media
+id: figure
+outputs:
+  sass: _sass/modootoday/components/media/_figure.scss

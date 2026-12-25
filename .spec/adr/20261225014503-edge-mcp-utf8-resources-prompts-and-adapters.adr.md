@@ -1,7 +1,7 @@
 ---
 id: adr:modootoday/20261225014503
 title: Edge MCP UTF-8 hardening, resources, prompts, and multi-runtime adapters
-status: draft
+status: active
 created: 2026-12-25T01:45:03Z
 updated: 2026-12-25T01:45:03Z
 rel:

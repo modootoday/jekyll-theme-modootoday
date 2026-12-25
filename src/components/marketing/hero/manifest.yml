@@ -1,0 +1,5 @@
+ns: marketing
+id: hero
+outputs:
+  sass: _sass/modootoday/components/marketing/_hero.scss
+  include: _includes/modootoday/pages/hero.html

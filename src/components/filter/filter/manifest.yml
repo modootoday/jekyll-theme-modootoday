@@ -1,0 +1,5 @@
+ns: filter
+id: filter
+outputs:
+  sass: _sass/modootoday/components/filter/_filter.scss
+  include: _includes/modootoday/filter/controls.html

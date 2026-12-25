@@ -1,0 +1,4 @@
+ns: showcase
+id: cta
+outputs:
+  sass: _sass/modootoday/components/showcase/_cta.scss

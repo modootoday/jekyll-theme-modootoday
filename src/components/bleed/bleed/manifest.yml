@@ -1,0 +1,4 @@
+ns: bleed
+id: bleed
+outputs:
+  sass: _sass/modootoday/components/bleed/_bleed.scss
