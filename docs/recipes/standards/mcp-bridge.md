@@ -19,7 +19,7 @@ node script/mcp/docs-mcp.mjs --site _site
 The server speaks JSON-RPC 2.0 over stdio (`initialize`, `tools/list`, `tools/call`, `resources/list`, `resources/read`, `prompts/list`, `prompts/get`) with zero extra `package.json` dependencies, UTF-8 byte-boundary truncation, and strict path containment inside `--site`:
 
 - Tools: `search_docs` (keyword lookup over `/search.json` and `/<lang>/search.json`), `list_pages` (indexed pages with optional language or prefix filter), `get_page` (Markdown twin or bounded excerpt), `get_outline` (heading outline), `search_by_tag` (tag-filtered lookup), and `get_api_endpoint` (API reference lookup).
-- Resources and prompts: read-only `resources/*` (`llms.txt`, `llms-full.txt`, and Markdown twins with same-origin containment and byte caps) and deterministic `prompts/*` templates with validated string arguments.
+- Resources and prompts: read-only `resources/*` (`llms.txt`, `llms-full.txt`, and Markdown twins with same-origin containment and byte caps), Skills over MCP (`skills/list` and `skill://<name>` via `script/mcp/lib/skills.mjs`, reading `.well-known/agent-skills/index.json` and optional `SKILL.md` with strict path containment and UTF-8 byte caps), and deterministic `prompts/*` templates with validated string arguments.
 
 ## 2. Deployable edge `/mcp` bridge and adapters
 
@@ -36,13 +36,23 @@ Thin adapters reusing the same Streamable HTTP handler and request guards are al
 
 What the shared edge handler provides out of the box:
 
-- **Streamable HTTP MCP (`2025-03-26`) on `POST /mcp`**: JSON-RPC 2.0 `initialize`, `notifications/initialized`, `tools/list`, `tools/call` (`search_docs`, `list_pages`, `get_page`, `get_outline`, `search_by_tag`, `get_api_endpoint`), `resources/list`, `resources/read`, `prompts/list`, and `prompts/get` over published `llms.txt`, Search v2 JSON shards, and Markdown twins.
+- **Streamable HTTP MCP (`2025-03-26`) on `POST /mcp`**: JSON-RPC 2.0 `initialize`, `notifications/initialized`, `tools/list`, `tools/call` (`search_docs`, `list_pages`, `get_page`, `get_outline`, `search_by_tag`, `get_api_endpoint`), `resources/list`, `resources/read` (including `skill://<name>`), `skills/list`, `prompts/list`, and `prompts/get` over published `llms.txt`, Search v2 JSON shards, Markdown twins, and `.well-known/agent-skills/index.json`.
 - **UTF-8 safe truncation**: decodes payloads with UTF-8 `TextDecoder` and truncates strictly on UTF-8 byte boundaries (`<= MAX_PAGE_BYTES`) without splitting multi-byte CJK, Hangul, or emoji characters.
 - **Request guards**: strict HTTP method filtering (`POST`/`OPTIONS` -> `405`), optional `ALLOWED_ORIGINS` allowlist on `POST` (`403`, never reflecting disallowed origins), `Content-Type: application/json` (`415`), `16 KiB` body cap (`413`), and same-origin path containment rejecting `..`, `%2e%2e`, `\`, `\0`, and `//`.
 - **Markdown negotiation**: for non-`/mcp` `GET`/`HEAD` requests sending `Accept: text/markdown`, serves the matching `.md` twin with `Content-Type: text/markdown; charset=utf-8`, `Vary: Accept`, and RFC 8288 `Link` discovery headers (`rel="alternate"` and `rel="describedby"` to `/llms.txt`).
 - **Fail-closed errors**: returns sanitized errors without leaking stack traces or upstream origin details.
 
-## 3. Compatibility
+## 3. Declarative WebMCP forms
+
+When `modootoday.webmcp: true` is set, the theme adds opt-in declarative `toolname` and `tooldescription` attributes beyond header search (`search_site`):
+
+- List filter (`src/components/data/filter/template.html`): `filter_items`.
+- Subscribe form (`src/components/showcase/subscribe/template.html`): `subscribe_updates`.
+- API playground form: `api_request`.
+
+When `modootoday.webmcp` is unset or `false`, none of these attributes are emitted.
+
+## 4. Compatibility
 
 - Works unchanged with both classic GitHub Pages (`remote_theme`) and Jekyll 4 (`actions`).
 - Keeps strict CSP and zero runtime dependencies on the documentation site itself.

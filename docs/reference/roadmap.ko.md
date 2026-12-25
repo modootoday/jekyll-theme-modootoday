@@ -47,6 +47,8 @@ last_modified_at: 2026-12-25T10:25:48+00:00
 - `2.2.0` 확장과 마감: Track B 선택형 Pagefind(`modootoday.search.engine: pagefind`), 2차 `src/components/content/` 콜로케이션, CSS 자산 해싱(`script/assets/css-manifest.mjs`), 쿠키 없는 `modootoday.analytics`(`plausible` | `umami` | `cloudflare`), 정적 폼 HTTPS 검증, 샌드박스 클릭 실행 `code-preview.js`.
 - `2.3.0` 에지 MCP, 다중 프로토콜 명세, 학술 출판, 로컬 DX: 배포 가능한 Cloudflare Worker `/mcp`(`script/mcp/worker-mcp.mjs`), OpenAPI 3.1 `webhooks`·상한 있는 로컬 `$ref`·예시와 GraphQL SDL·AsyncAPI(`--spec`), 표준 라이브러리 BibTeX/CSL-JSON·`.ipynb` 변환(`--academic`), 로컬 개발 래퍼(`script/dev/serve.rb`).
 - `2.4.0` 콜로케이션, Baseline UI, 감사, 현지화: 3·4차 `src/components/`(`26/56`), 점진적 `commandfor`(`invoker.js`)·`::scroll-marker`(`@supports selector(...)` 미사용), `modootoday-check --report=json|md`, SSRF 방어 선택형 `--links --external`, `modootoday-stubs --translation-lag [--json]`.
+- `2.6.0` 이중 트랙 빌드 엔진과 8-크레이트 네이티브 워크스페이스([가이드](../recipes/standards/print-academic-and-scale.ko.md#4-이중-트랙-빌드-엔진과-네이티브-워크스페이스)): 선택형 `modootoday.build`(`_data/build_index.json` 스키마 v1, `baseurl` 지원 `NavCache`, `DiffCache`, 페이지·포스트/컬렉션 문서 `OutputCache`, `TransformBridge`, `modootoday-stubs --precompute`, 파일 샤딩 `modootoday-check --jobs=N`)와 순수 Ruby gem 설치를 유지하는 선택형 8-크레이트 Rust 워크스페이스(`crates/jekyll-modootoday-*`, `transform` 및 9번째 C-ABI 심볼 `jekyll_modootoday_transform_html`, `SafeRoot` 디렉터리 캐시 + 직접 `write_all`, `rayon::join` + `global_digest` 생략, 병렬 `scan.rs`, `build --baseurl --flat-urls`, `audit --baseurl=PREFIX`) 및 3타깃(`linux-x86_64`, `linux-arm64`, `macos-arm64`) Sigstore 증명 릴리스 아카이브.
+- `2.7.0` 네이티브 DX, 구문 강조, 규모 샤딩, 저작 UX: 순수 안전 Rouge 호환 Rust 하이라이터, `flat_urls` 디렉터리 샤딩(`--shard-depth=1|2`), 언어별 Search v2 샤드(`search*.json`), `jekyll-modootoday watch`, `jekyll-modootoday-native` CLI(`install`/`doctor`/`path`), 병렬 `push` 테스트를 포함한 4타깃 릴리스 매트릭스(`+ windows-x86_64`), `serve.rb --native`, 셸 프롬프트 제거 복사·줄 바꿈 전환·`.mt-code-terminal`·구문 대비 테스트, `modootoday-check --freshness[=DAYS]`, `modootoday-stubs --eject=<ns>/<id>|list`, MCP Skills(`skills/list`, `skill://`), 확장된 선언형 WebMCP 폼, 명령 팔레트 `<mark>` 스니펫 및 빠른 동작.
 
 ## 호환성
 
@@ -57,6 +59,6 @@ last_modified_at: 2026-12-25T10:25:48+00:00
 
 다음에 계획한 작업이며 순서는 약속하지 않습니다. 새 컴포넌트와 옵션은 기존 사이트를 깨뜨리지 않고 추가됩니다.
 
-- **이중 트랙 빌드 엔진과 8-크레이트 네이티브 워크스페이스**([가이드](../recipes/standards/print-academic-and-scale.ko.md#4-이중-트랙-빌드-엔진과-네이티브-워크스페이스)): 선택형 `modootoday.build`(`_data/build_index.json` 스키마 v1, `baseurl` 지원 `NavCache`, `DiffCache`, 페이지·포스트/컬렉션 문서 `OutputCache`, `TransformBridge`, `modootoday-stubs --precompute`, 파일 샤딩 `modootoday-check --jobs=N`)와 순수 Ruby gem 설치를 유지하는 선택형 8-크레이트 Rust 워크스페이스(`crates/jekyll-modootoday-*`, Wave-2 `transform` 및 9번째 C-ABI 심볼 `jekyll_modootoday_transform_html`, `SafeRoot` 디렉터리 캐시 + 직접 `write_all`, `rayon::join` + `global_digest` 생략, 병렬 `scan.rs`, `build --baseurl --flat-urls`, `audit --baseurl=PREFIX`) 및 3타깃(`linux-x86_64`, `linux-arm64`, `macos-arm64`) Sigstore 증명 릴리스 아카이브를 지원합니다.
+- 이후 마이너 릴리스에서는 커뮤니티 피드백, 네이티브 패리티 개선, 추가 스타터·레시피 가이드에 집중합니다.
 
 `2.0.0` 재검토 결과([결정 기록](https://github.com/modootoday/jekyll-theme-modootoday/blob/main/.spec/adr/20261216141824-code-line-marks-and-script-free-tabs-stay-out-of-1-x.adr.md)): 기본 GitHub Pages가 코드 줄 표시 속성을 지원하고 스크립트 없는 탭이 WAI-ARIA 키보드 동작을 만족하기 전까지 ```` ```diff ```` 블록과 점진적 `tabs.js`를 유지합니다.
