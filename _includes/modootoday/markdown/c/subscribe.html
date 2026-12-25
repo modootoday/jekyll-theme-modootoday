@@ -3,4 +3,4 @@
   (modootoday-check warns). Labels: subscribe.email, subscribe.submit.{%- endcomment -%}
 {%- assign _sb = site.modootoday.subscribe -%}
 {{ include.html }}{% if _sb.action %}{% assign _fid = "mt-subscribe-" | append: include.i %}
-<form class="mt-subscribe" action="{{ _sb.action }}" method="{{ _sb.method | default: 'post' }}"><label for="{{ _fid }}">{{ mt_t_subscribe_email }}</label><input id="{{ _fid }}" type="email" name="{{ _sb.field | default: 'email' }}" autocomplete="email" required><button type="submit">{{ mt_t_subscribe_submit }}</button></form>{% endif %}
+<form class="mt-subscribe" action="{{ _sb.action }}" method="{{ _sb.method | default: 'post' }}"{% if site.modootoday.webmcp == true %} toolname="subscribe_updates" tooldescription="Subscribe an email address for site updates"{% endif %}><label for="{{ _fid }}">{{ mt_t_subscribe_email }}</label><input id="{{ _fid }}" type="email" name="{{ _sb.field | default: 'email' }}" autocomplete="email" required><button type="submit">{{ mt_t_subscribe_submit }}</button></form>{% endif %}

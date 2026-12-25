@@ -45,6 +45,11 @@ export function init(root) {
   root.querySelectorAll("[data-api-playground]").forEach((box, idx) => {
     if (box.dataset.apiReady) { return; }
     box.dataset.apiReady = "1";
+    if (box.hasAttribute("data-webmcp") || doc.querySelector("[data-webmcp]")) {
+      const target = box.querySelector("form") || box;
+      target.setAttribute("toolname", "api_request");
+      target.setAttribute("tooldescription", "Run HTTPS API request");
+    }
     const auth = createSessionAuth(win, box.dataset.authScope || `mt-api-auth-${idx}`);
     bindAuthControls(box, auth);
     const runBtn = box.querySelector("[data-api-run]") || box.appendChild(Object.assign(doc.createElement("button"), { type: "button", textContent: "Send" }));

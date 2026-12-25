@@ -94,7 +94,7 @@ export function createEdgeHandler({ serverName = "modootoday-edge-mcp", version 
     }
     if (msg.method === "notifications/initialized" || msg.id === undefined) { return new Response(null, { status: 202, headers: ch }); }
     const origin = baseOrigin(req, env);
-    const needsUpstream = msg.method === "tools/call" || msg.method === "resources/list" || msg.method === "resources/read";
+    const needsUpstream = msg.method === "tools/call" || msg.method === "resources/list" || msg.method === "resources/read" || msg.method === "skills/list";
     if (needsUpstream && !origin) {
       return jsonResp({ jsonrpc: "2.0", id: msg.id, error: { code: -32603, message: "Upstream unavailable" } }, 502, ch);
     }
