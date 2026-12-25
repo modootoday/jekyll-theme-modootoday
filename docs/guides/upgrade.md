@@ -2,7 +2,7 @@
 nav_order: 30
 title: Migrate and upgrade
 description: Move a site from another Jekyll theme, adopt the theme in an existing project, and upgrade between versions.
-last_modified_at: 2026-12-25T19:25:56+00:00
+last_modified_at: 2026-12-25T23:47:11+00:00
 ---
 # Migrate and upgrade
 
