@@ -1,0 +1,6 @@
+#!/usr/bin/env ruby
+# frozen_string_literal: true
+
+require_relative "../lib/jekyll_theme_modootoday/native/manager"
+
+exit JekyllThemeModootoday::Native::Manager.run(ARGV)

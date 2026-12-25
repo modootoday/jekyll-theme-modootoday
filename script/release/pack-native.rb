@@ -7,14 +7,15 @@ require "json"
 require "rubygems/package"
 require "zlib"
 
-# Deterministic packer for native FFI/CLI release archives (adr:modootoday/20261225093500).
+# Deterministic packer for native FFI/CLI release archives (adr:modootoday/20261225093500, adr:modootoday/20261225163502).
 # Usage: ruby script/release/pack-native.rb --version=X.Y.Z --target=TARGET --bin=BIN --lib=LIB --out=TARBALL
 module Release
   module PackNative
     ALLOWED_TARGETS = {
-      "linux-x86_64" => "so",
-      "linux-arm64" => "so",
-      "macos-arm64" => "dylib"
+      "linux-x86_64" => { lib: "libjekyll_modootoday.so", bin: "jekyll-modootoday" },
+      "linux-arm64" => { lib: "libjekyll_modootoday.so", bin: "jekyll-modootoday" },
+      "macos-arm64" => { lib: "libjekyll_modootoday.dylib", bin: "jekyll-modootoday" },
+      "windows-x86_64" => { lib: "jekyll_modootoday.dll", bin: "jekyll-modootoday.exe" }
     }.freeze
 
     module_function
@@ -43,9 +44,9 @@ module Release
     end
 
     def pack(opts)
-      ext = ALLOWED_TARGETS.fetch(opts[:target])
-      bin_name = "bin/jekyll-modootoday"
-      lib_name = "lib/libjekyll_modootoday.#{ext}"
+      spec = ALLOWED_TARGETS.fetch(opts[:target])
+      bin_name = "bin/#{spec[:bin]}"
+      lib_name = "lib/#{spec[:lib]}"
       bin_bytes = File.binread(opts[:bin])
       lib_bytes = File.binread(opts[:lib])
       manifest = {
