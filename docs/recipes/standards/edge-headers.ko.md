@@ -54,4 +54,18 @@ add_header Vary "Accept" always;
 2. 콘텐츠 협상으로 Markdown 사본을 함께 제공할 때는 `Vary: Accept`를 유지합니다.
 3. `Speculation-Rules: "/speculation-rules.json"`은 해당 경로에 스텁이 실제 배포된 경우에만 붙입니다.
 
+## 4. 배포 가능한 Markdown 콘텐츠 협상
+
+무의존성 모듈 `script/edge/markdown-negotiate.mjs`(`estimateMarkdownTokens`, `parseAccept`, `prefersMarkdown`, `mapMarkdownCandidates`, `negotiateMarkdown`)와 런타임별 얇은 어댑터를 그대로 배포할 수 있습니다.
+
+- Cloudflare Workers: `script/edge/worker-markdown.mjs`
+- Vercel Edge: `script/edge/vercel-markdown.mjs`
+- Deno Deploy: `script/edge/deno-markdown.mjs`
+
+동작:
+
+- `Accept` q-값을 파싱해 `text/markdown`이 명시적으로 `q > 0`으로 요청되고 `text/html`보다 우선할 때만 협상합니다.
+- URL 정규화 전에 경로 탈출(`..`, `.`, `\`, `\0`, `//`)을 차단하고 `GET`/`HEAD` 외 요청은 그대로 통과시킵니다.
+- 일치하는 사전 빌드 Markdown 버전(`/path/index.md` 또는 `/path.md`)을 `Content-Type: text/markdown; charset=utf-8`, `Vary: Accept`, `x-markdown-tokens`, 선택형 `Content-Usage`, RFC 8288 `Link: <path>; rel="alternate"; type="text/html"`과 함께 반환합니다.
+
 자세한 내용은 [AI 에이전트](../../guides/agents.ko.md#에지-콘텐츠-협상)와 [CSP](../csp.ko.md)를 참고하세요.

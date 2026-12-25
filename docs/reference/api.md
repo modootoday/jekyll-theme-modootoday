@@ -66,7 +66,7 @@ Every layout the theme ships, by the page that documents its front matter. The n
 | [AI agents](../guides/agents.md) | `twin`, `llms`, `llms-full`, `search-chunks` |
 | [Configuration: robots.txt](../guides/configuration.md#robotstxt-and-ai-crawlers) | `robots`, `sitemap`, `schemamap`, `schema-feed`, `rsl` |
 | [Configuration: IndexNow](../guides/configuration.md#indexnow) | `indexnow` |
-| [AI agents](../guides/agents.md#edge-content-negotiation) | `security-txt`, `speculation-rules`, `mcp-card` |
+| [AI agents](../guides/agents.md#edge-content-negotiation) | `security-txt`, `speculation-rules`, `mcp-card`, `api-catalog`, `agent-card` |
 | Internal | `detail`, the base the detail pages extend; use one of them instead |
 
 ## Markdown rules
@@ -83,9 +83,9 @@ This is the markup you can target from your own CSS today. Classes and attribute
 | Doc page | `article.mt-doc` | `.mt-doc-layout` > `.mt-doc-main` and `.mt-doc-aside` (holds `nav.mt-toc`), `nav.mt-toc-mobile`, `div.mt-doc-bar` (holds `nav.mt-breadcrumb` and the page actions), `.mt-page-meta`, `.mt-page-feedback`, `nav.mt-pagination` | `a[aria-current=location]` in `.mt-toc` and `.mt-toc-mobile`; opt-in `series:` / `series_order:` (`_includes/modootoday/doc/series.html`) and `modootoday.doc_reading_time` |
 | Doc sidebar | `aside.mt-doc-nav` > `nav.mt-sidebar`; `details.mt-sidebar-mobile` | `.mt-sidebar-group`, `.mt-sidebar-title`, the `ul` of links | `.mt-doc-layout.mt-has-sidebar`; `[open]` on the mobile menu |
 | Page actions | `details.mt-menu.mt-page-actions` | `summary`, `button[data-mt-act=copy\|ai]`, `button[data-mt-print-act]` (`page_actions.print`, when `modootoday.print` is enabled), `a[type="text/markdown"]`, opt-in `page_actions.open_in` links (`claude`/`chatgpt`/`perplexity`) | `[open]` |
-| Agent & feed standards | `layout: rsl`, `layout: json-feed`, `layout: mcp-card` | RSL 1.0 `rsl.xml` (`xmlns="https://rslstandard.org/rsl"`), JSON Feed 1.1, `.well-known/mcp.json` | `robots.html` `license:` (auto-detects `layout: rsl`, `false` to omit) |
+| Agent & feed standards | `layout: rsl`, `layout: json-feed`, `layout: mcp-card`, `layout: api-catalog`, `layout: agent-card` | RSL 1.0 `rsl.xml` (`xmlns="https://rslstandard.org/rsl"`), JSON Feed 1.1, `.well-known/mcp.json` / `.well-known/mcp/server-card.json`, RFC 9727 `/.well-known/api-catalog`, A2A `/.well-known/agent-card.json` | `robots.html` `license:` (auto-detects `layout: rsl`, `false` to omit) |
 | Print extensions | `caption[data-table-label]`, `[data-mt-pdf-toc]` | `[data-mt-toc-target="<id>"] .mt-toc-page`, `.mt-workbook-meta` (`print: workbook`) | `tables:` (`print.table`), `edition:`, `modootoday.print.{header,pdf}` |
-| Search v2 & backlinks | `search.mt-search`, `.mt-backlinks` | `assets/js/modootoday/chrome/search/{loader,query,fuzzy,rank,facets}.js` | `[data-fuzzy]`, `[data-synonyms]`, `[data-facets]`, `modootoday.backlinks`, `layout: changelog-feed`, `asset_version: hash` |
+| Search v2 & backlinks | `search.mt-search`, `.mt-backlinks`, `.mt-bl-graph`, `.mt-link-preview` | `assets/js/modootoday/chrome/search/{loader,query,fuzzy,rank,facets}.js`, `assets/js/modootoday/doc/{link-preview,backlinks-graph}.js` | `[data-fuzzy]`, `[data-synonyms]`, `[data-facets]`, `modootoday.backlinks`, `modootoday.backlinks_graph`, `modootoday.link_preview`, `layout: changelog-feed`, `asset_version: hash` |
 | OpenAPI & MCP | `c: tabs` (OpenAPI samples), `script/mcp/docs-mcp.mjs` | `assets/js/modootoday/content/openapi-try.js` | `modootoday-stubs --cms=sveltia`, `search_docs`, `list_pages`, `get_page` |
 | Pagefind, analytics & preview | `modootoday.analytics`, `code-preview` | `assets/js/modootoday/content/code-preview.js` | `modootoday.search.engine`, `script/assets/css-manifest.mjs`, `css-hashes.html` |
 | Edge MCP, specs & academic | `script/mcp/worker-mcp.mjs`, `script/dev/serve.rb` | `wrangler.toml.example`, `_data/publications.yml` | `--spec=graphql\|asyncapi`, `--academic=bib\|ipynb`, `Accept: text/markdown` |

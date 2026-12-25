@@ -70,7 +70,7 @@ last_modified_at: 2026-12-25T19:25:56+00:00
 | [AI 에이전트](../guides/agents.ko.md) | `twin`, `llms`, `llms-full`, `search-chunks` |
 | [설정: robots.txt](../guides/configuration.ko.md#robotstxt와-ai-크롤러) | `robots`, `sitemap`, `schemamap`, `schema-feed`, `rsl` |
 | [설정: IndexNow](../guides/configuration.ko.md#indexnow) | `indexnow` |
-| [AI 에이전트](../guides/agents.ko.md#에지-콘텐츠-협상) | `security-txt`, `speculation-rules`, `mcp-card` |
+| [AI 에이전트](../guides/agents.ko.md#에지-콘텐츠-협상) | `security-txt`, `speculation-rules`, `mcp-card`, `api-catalog`, `agent-card` |
 | 내부용 | `detail`. 상세 페이지 레이아웃들의 바탕이니 그중 하나를 쓰세요 |
 
 ## Markdown 규칙
@@ -87,9 +87,9 @@ last_modified_at: 2026-12-25T19:25:56+00:00
 | 문서 페이지 | `article.mt-doc` | `.mt-doc-layout` > `.mt-doc-main`, `.mt-doc-aside`(`nav.mt-toc` 포함), `nav.mt-toc-mobile`, `div.mt-doc-bar`(`nav.mt-breadcrumb`와 페이지 도구를 담음), `.mt-page-meta`, `.mt-page-feedback`, `nav.mt-pagination` | `.mt-toc`·`.mt-toc-mobile` 안의 `a[aria-current=location]`, 선택형 `series:`/`series_order:`(`_includes/modootoday/doc/series.html`) 및 `modootoday.doc_reading_time` |
 | 문서 사이드바 | `aside.mt-doc-nav` > `nav.mt-sidebar`, `details.mt-sidebar-mobile` | `.mt-sidebar-group`, `.mt-sidebar-title`, 링크 `ul` | `.mt-doc-layout.mt-has-sidebar`, 모바일 메뉴의 `[open]` |
 | 페이지 도구 | `details.mt-menu.mt-page-actions` | `summary`, `button[data-mt-act=copy\|ai]`, `button[data-mt-print-act]`(`page_actions.print`, `modootoday.print` 활성 시), `a[type="text/markdown"]`, 선택형 `page_actions.open_in` 링크(`claude`/`chatgpt`/`perplexity`) | `[open]` |
-| 에이전트·피드 표준 | `layout: rsl`, `layout: json-feed`, `layout: mcp-card` | RSL 1.0 `rsl.xml`(`xmlns="https://rslstandard.org/rsl"`), JSON Feed 1.1, `.well-known/mcp.json` | `robots.html` `license:`(`layout: rsl` 자동 감지, `false`로 비활성화) |
+| 에이전트·피드 표준 | `layout: rsl`, `layout: json-feed`, `layout: mcp-card`, `layout: api-catalog`, `layout: agent-card` | RSL 1.0 `rsl.xml`(`xmlns="https://rslstandard.org/rsl"`), JSON Feed 1.1, `.well-known/mcp.json` / `.well-known/mcp/server-card.json`, RFC 9727 `/.well-known/api-catalog`, A2A `/.well-known/agent-card.json` | `robots.html` `license:`(`layout: rsl` 자동 감지, `false`로 비활성화) |
 | 인쇄 확장 | `caption[data-table-label]`, `[data-mt-pdf-toc]` | `[data-mt-toc-target="<id>"] .mt-toc-page`, `.mt-workbook-meta`(`print: workbook`) | `tables:`(`print.table`), `edition:`, `modootoday.print.{header,pdf}` |
-| Search v2와 역링크 | `search.mt-search`, `.mt-backlinks` | `assets/js/modootoday/chrome/search/{loader,query,fuzzy,rank,facets}.js` | `[data-fuzzy]`, `[data-synonyms]`, `[data-facets]`, `modootoday.backlinks`, `layout: changelog-feed`, `asset_version: hash` |
+| Search v2와 역링크 | `search.mt-search`, `.mt-backlinks`, `.mt-bl-graph`, `.mt-link-preview` | `assets/js/modootoday/chrome/search/{loader,query,fuzzy,rank,facets}.js`, `assets/js/modootoday/doc/{link-preview,backlinks-graph}.js` | `[data-fuzzy]`, `[data-synonyms]`, `[data-facets]`, `modootoday.backlinks`, `modootoday.backlinks_graph`, `modootoday.link_preview`, `layout: changelog-feed`, `asset_version: hash` |
 | OpenAPI와 MCP | `c: tabs`(OpenAPI 샘플), `script/mcp/docs-mcp.mjs` | `assets/js/modootoday/content/openapi-try.js` | `modootoday-stubs --cms=sveltia`, `search_docs`, `list_pages`, `get_page` |
 | Pagefind, 분석, 미리보기 | `modootoday.analytics`, `code-preview` | `assets/js/modootoday/content/code-preview.js` | `modootoday.search.engine`, `script/assets/css-manifest.mjs`, `css-hashes.html` |
 | 에지 MCP, 명세, 학술 출판 | `script/mcp/worker-mcp.mjs`, `script/dev/serve.rb` | `wrangler.toml.example`, `_data/publications.yml` | `--spec=graphql\|asyncapi`, `--academic=bib\|ipynb`, `Accept: text/markdown` |
