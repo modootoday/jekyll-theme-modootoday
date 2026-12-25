@@ -130,17 +130,19 @@ Starters per layout. "+" lists further starters that also show it.
 | search | docs + blog, help-center, marketplace |
 | redirect | docs |
 | robots | docs (its `robots.txt` stub lands with the WP6 starter update) |
+| rsl | newsroom (opt-in RSL 1.0 `rsl.xml`, `adr:modootoday/20261225185501`; starter adoption PR in WP4) |
 | sitemap | docs (opt-in Liquid-only `sitemap.xml` alternative to `jekyll-sitemap`; documented in the Configuration guide) |
 | schemamap, schema-feed | docs (opt-in Liquid-only NLWeb Schema Feeds; documented in the Structured data guide) |
 | indexnow | docs (a key file works only at a host root, so no starter under a `baseurl` ships one; the Configuration guide shows the stub) |
 | security-txt | docs (opt-in RFC 9116 `/.well-known/security.txt`; works only at a host root, documented in the Agents and API guides) |
+| mcp-card | docs (opt-in static `/.well-known/mcp.json` discovery card, `adr:modootoday/20261225185501`; starter adoption PR in WP4) |
 | speculation-rules | docs (opt-in WICG JSON edge header recipe; documented in the CSP and API guides) |
 | search-chunks | docs (opt-in JSON chunk index for BYO Ask-AI; documented in the AI search and playground recipe) |
 | slides | docs (opt-in Markdown presentation layout splitting on `---`; documented in the IndieWeb, slides, and charts recipe) |
 | blog, post | blog + saas, company |
 | archive | blog + conference, newsroom |
 | author | blog + course, newsroom |
-| feed, changelog-feed | blog + newsroom (opt-in `changelog-feed` wraps `feed` with `feed_source: data`; documented in the API guide) |
+| feed, changelog-feed, json-feed | blog + newsroom (opt-in `changelog-feed` wraps `feed` with `feed_source: data`; opt-in JSON Feed 1.1 `json-feed` per `adr:modootoday/20261225185501`) |
 | news, news-article | newsroom |
 | directory | saas (customers) |
 | portfolio | portfolio |

@@ -1,9 +1,18 @@
 use std::io::Write;
 use std::net::TcpListener;
 use std::path::Path;
-use std::sync::atomic::{AtomicU64, Ordering};
+use std::sync::atomic::{AtomicU64, AtomicUsize, Ordering};
 use std::sync::Arc;
 use std::time::Duration;
+
+const MAX_CONNS: usize = 64;
+
+struct ConnGuard(Arc<AtomicUsize>);
+impl Drop for ConnGuard {
+    fn drop(&mut self) {
+        self.0.fetch_sub(1, Ordering::Release);
+    }
+}
 
 use jekyll_modootoday_core::{BuildConfig, Envelope, SafeRoot};
 use jekyll_modootoday_render::build_site;
@@ -24,6 +33,7 @@ pub fn cmd_serve(args: &[String]) -> Result<String, (u8, String)> {
     let (base_opt, args) = take_opt(&args, "--baseurl");
     let (host_opt, args) = take_opt(&args, "--host");
     let (port_opt, args) = take_opt(&args, "--port");
+    let (url_opt, args) = take_opt(&args, "--site-url");
     let (int_opt, args) = take_opt(&args, "--interval-ms");
     let (depth_opt, pos) = take_opt(&args, "--shard-depth");
 
@@ -66,7 +76,7 @@ pub fn cmd_serve(args: &[String]) -> Result<String, (u8, String)> {
     let cfg = BuildConfig {
         source: source.clone(),
         destination: destination.clone(),
-        site_url: format!("http://{bind_ip}:{port}"),
+        site_url: url_opt.unwrap_or_else(|| "https://example.com".to_owned()),
         baseurl: baseurl.clone(),
         title: "Documentation".to_owned(),
         lang: "en".to_owned(),
@@ -111,11 +121,20 @@ pub fn cmd_serve(args: &[String]) -> Result<String, (u8, String)> {
     });
 
     let root = SafeRoot::open(&destination).map_err(|e| (1, err_json(e.code(), &e.to_string())))?;
+    let active = Arc::new(AtomicUsize::new(0));
     for conn in listener.incoming().flatten() {
+        if active.fetch_add(1, Ordering::AcqRel) >= MAX_CONNS {
+            active.fetch_sub(1, Ordering::Release);
+            continue;
+        }
+        let guard = ConnGuard(Arc::clone(&active));
         let root_c = root.clone();
         let base_c = baseurl.clone();
         let gen_c = Arc::clone(&gen);
-        std::thread::spawn(move || handle_connection(conn, &root_c, &base_c, &gen_c));
+        std::thread::spawn(move || {
+            let _g = guard;
+            handle_connection(conn, &root_c, &base_c, &gen_c);
+        });
     }
     Ok(json)
 }

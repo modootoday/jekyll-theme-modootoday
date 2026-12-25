@@ -1,6 +1,7 @@
 # frozen_string_literal: true
 
 require "rexml/document"
+require "uri"
 require_relative "robots/policies"
 
 module Modootoday
@@ -133,8 +134,11 @@ module Modootoday
 
       def license(ctx, val)
         return if val.nil? || val == false
-        return if val.is_a?(String) && !val.match?(/[\r\n\x00-\x1f\x7f]/) && (val.start_with?("/") || val.start_with?("https://"))
-
+        if val.is_a?(String) && !val.match?(/[\s\x00-\x1f\x7f]/)
+          return if val.start_with?("/") && !val.start_with?("//")
+          u = URI.parse(val) rescue nil
+          return if u.is_a?(URI::HTTPS) && !u.host.to_s.empty? && u.userinfo.nil?
+        end
         ctx.errs << "robots.txt: license must be false, a site path starting with /, or an https:// URL (got #{val.inspect})"
       end
     end

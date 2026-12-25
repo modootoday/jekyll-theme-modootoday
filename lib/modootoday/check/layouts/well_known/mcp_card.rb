@@ -47,8 +47,9 @@ module Modootoday
           nil
         end
 
-        def valid_https?(raw)
+        def valid_endpoint?(raw)
           return false unless raw.is_a?(String) && !raw.match?(/[\s\x00-\x1f\x7f]/)
+          return true if raw.start_with?("/") && !raw.start_with?("//")
 
           u = URI.parse(raw)
           u.is_a?(URI::HTTPS) && !u.host.to_s.empty? && u.userinfo.nil?
@@ -61,7 +62,7 @@ module Modootoday
           URL_KEYS.each do |k|
             next unless fm.key?(k) && !fm[k].nil?
 
-            ctx.errs << "#{where}: #{k} must be an https:// URL without userinfo or control characters (got #{fm[k].inspect})" unless valid_https?(fm[k])
+            ctx.errs << "#{where}: #{k} must be a site path starting with / or an https:// URL without userinfo or control characters (got #{fm[k].inspect})" unless valid_endpoint?(fm[k])
           end
         end
 

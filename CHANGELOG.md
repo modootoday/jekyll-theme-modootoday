@@ -6,6 +6,12 @@ The content rules have their own version header (`md-components v1`) in [RULES.m
 
 ## [Unreleased]
 
+### Added
+
+- Add 25-lang highlighter, theme shell, and loopback serve with SSE
+- Add RSL, JSON Feed, MCP card, open-in AI, feedback widget, and doc series
+- Add RSL, JSON Feed, MCP card, open_in, feedback endpoint, and doc_reading_time checks
+
 ## [2.7.0] - 2026-12-25
 
 Visual: install pins update to `2.7.0` across docs home and install guides; docs `reference/changelog` gains the 2.7.0 entry; docs `configuration` grows for the `2.7` WebMCP and build notes; no unintended visual changes to starter demos.

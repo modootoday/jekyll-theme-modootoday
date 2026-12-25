@@ -42,23 +42,36 @@ module Modootoday
           nil
         end
 
+        def validate_policy(errs, where, hash)
+          %w[permits prohibits].each do |k|
+            next unless hash.key?(k)
+
+            list = hash[k].is_a?(Array) ? hash[k] : [hash[k]]
+            ok = !list.empty? && list.all? { |v| v.is_a?(String) && USAGES.include?(v) }
+            errs << "#{where}: #{k} entries must be one of #{USAGES.join(', ')} (got #{hash[k].inspect})" unless ok
+          end
+          return unless hash.key?("payment")
+
+          pay = hash["payment"].is_a?(Hash) ? hash["payment"]["type"] : hash["payment"]
+          errs << "#{where}: payment must be one of #{PAYMENTS.join(', ')} (got #{hash['payment'].inspect})" unless PAYMENTS.include?(pay.to_s)
+        end
+
         def validate_stub(ctx, rel, fm)
           where = "#{rel}: layout rsl"
-          %w[permits prohibits].each do |k|
-            next unless fm.key?(k)
-
-            list = fm[k].is_a?(Array) ? fm[k] : [fm[k]]
-            ok = !list.empty? && list.all? { |v| v.is_a?(String) && USAGES.include?(v) }
-            ctx.errs << "#{where}: #{k} entries must be one of #{USAGES.join(', ')} (got #{fm[k].inspect})" unless ok
-          end
-          if fm.key?("payment")
-            pay = fm["payment"].is_a?(Hash) ? fm["payment"]["type"] : fm["payment"]
-            ctx.errs << "#{where}: payment must be one of #{PAYMENTS.join(', ')} (got #{fm['payment'].inspect})" unless PAYMENTS.include?(pay.to_s)
-          end
+          validate_policy(ctx.errs, where, fm)
           if fm.key?("contents")
             list = fm["contents"].is_a?(Array) ? fm["contents"] : [fm["contents"]]
-            ok = !list.empty? && list.all? { |p| p.is_a?(String) && p.start_with?("/") && !p.match?(/[\r\n]/) }
-            ctx.errs << "#{where}: contents must be a site path or list of paths starting with / (got #{fm['contents'].inspect})" unless ok
+            ok = !list.empty? && list.all? do |p|
+              if p.is_a?(Hash)
+                u = p["url"]
+                next false unless u.is_a?(String) && u.start_with?("/") && !u.match?(/[\r\n]/)
+                validate_policy(ctx.errs, "#{where}: contents[#{u}]", p)
+                true
+              else
+                p.is_a?(String) && p.start_with?("/") && !p.match?(/[\r\n]/)
+              end
+            end
+            ctx.errs << "#{where}: contents entries must be a site path or map with url starting with / (got #{fm['contents'].inspect})" unless ok
           end
           return unless fm.key?("terms")
 
