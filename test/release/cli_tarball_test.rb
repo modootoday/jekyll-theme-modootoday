@@ -27,14 +27,26 @@ class CliTarballTest < Minitest::Test
     run = build["run"]
     %w[--sort=name --mtime=@0 --owner=0 --group=0 --numeric-owner].each { |flag| assert_includes run, flag }
     assert_includes run, "gzip -n"
-    assert_includes run, "sha256sum"
     REQUIRED_PATHS.each { |p| assert_includes run, p, "tarball missing #{p}" }
 
     attest = steps.find { |s| s["id"] == "attest" }
     assert_equal "actions/attest-build-provenance@v4", attest["uses"]
-    upload = steps.find { |s| s["name"].to_s.include?("upload CLI assets") }
-    assert_includes upload["run"], "gh release upload"
-    assert_includes upload["run"], "--clobber"
+    cli_up = steps.find { |s| s["name"].to_s.include?("Upload CLI release artifacts") }
+    assert_equal "release-cli", cli_up.dig("with", "name")
+
+    assert_equal "write", release_wf.dig("jobs", "native", "permissions", "attestations")
+    targets = release_wf.dig("jobs", "native", "strategy", "matrix", "include").map { |t| t["target"] }
+    assert_equal %w[linux-x86_64 linux-arm64 macos-arm64], targets
+    nsteps = release_wf.dig("jobs", "native", "steps")
+    assert_includes nsteps.find { |s| s["id"] == "pack" }["run"], "pack-native.rb"
+    assert_equal "actions/attest-build-provenance@v4", nsteps.find { |s| s["id"] == "attest_native" }["uses"]
+
+    pub = release_wf.dig("jobs", "publish-release", "steps").find { |s| s["name"].to_s.include?("SHA256SUMS") }
+    refute_nil pub
+    assert_includes pub["run"], "sha256sum"
+    assert_includes pub["run"], "LC_ALL=C sort -k2 > SHA256SUMS"
+    assert_includes pub["run"], "gh release upload"
+    assert_includes pub["run"], "--clobber"
   end
 
   def test_tarball_is_deterministic_and_runs_without_bundler

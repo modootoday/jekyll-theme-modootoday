@@ -19,7 +19,7 @@ class CheckAliasesTest < CheckerCase
     o = aliases_errors
     assert_match(%r{g\.md: md alias missing at .*/g\.md: run modootoday-stubs SRC --aliases --write}, o)
     assert_match(%r{g\.md: html alias missing at .*/g\.html}, o)
-    refute_match(/index\.md:|404/, o)
+    refute_match(/index\.md:|404\.md:/, o)
   end
 
   def test_md_alias_must_match_the_twin_byte_for_byte

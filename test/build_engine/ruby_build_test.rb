@@ -4,9 +4,12 @@ require "fileutils"
 require "jekyll"
 require "json"
 require "minitest/autorun"
+require "open3"
 require "tmpdir"
 require "yaml"
-require_relative "../../lib/jekyll-theme-modootoday"
+%w[config diff_cache native_loader nav_cache output_cache].each do |mod|
+  require_relative "../../lib/jekyll_theme_modootoday/build/#{mod}"
+end
 require_relative "../../lib/modootoday/check/config/keys"
 require_relative "../../lib/modootoday/stubs"
 
@@ -222,8 +225,10 @@ class RubyBuildEngineTest < Minitest::Test
       "modootoday" => { "backlinks" => true, "nav" => "nav", "build" => build }
     }
     File.write(File.join(src, "_config.yml"), YAML.dump(cfg))
-    jcfg = Dir.chdir(src) { Jekyll.configuration({ "source" => src, "destination" => dest, "quiet" => true }) }
-    Dir.chdir(src) { Jekyll::Site.new(jcfg).process }
+    plugin = File.join(ROOT, "lib/jekyll-theme-modootoday.rb")
+    script = %(require #{plugin.inspect}; Jekyll.logger.log_level = :error; Dir.chdir(#{src.inspect}) { Jekyll::Site.new(Jekyll.configuration({"source"=>#{src.inspect},"destination"=>#{dest.inspect},"quiet"=>true})).process })
+    _out, err, st = Open3.capture3(RbConfig.ruby, "-e", script)
+    assert st.success?, "build_site subprocess failed: #{err}"
     Dir.glob("**/*.{html,json,xml}", base: dest).sort.to_h do |rel|
       [rel, File.binread(File.join(dest, rel))]
     end
