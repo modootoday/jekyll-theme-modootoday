@@ -11,7 +11,7 @@ toc: {label: Di halaman ini}
 anchor: {label: "Tautan ke bagian: [name]"}
 theme: {toggle: Mode gelap}
 sidebar: {label: "Dokumentasi"}
-page_actions: {label: "Tindakan halaman", copy: "Salin halaman", copy_ai: "Salin untuk AI", view: "Lihat sebagai Markdown", source: "Sumber", offline_save: "Sediakan offline", offline_saved: "Disimpan untuk dibaca offline", offline_remove: "Hapus salinan offline", offline_removed: "Salinan offline dihapus", print: "Cetak / Simpan sebagai PDF"}
+page_actions: {label: "Tindakan halaman", copy: "Salin halaman", copy_ai: "Salin untuk AI", view: "Lihat sebagai Markdown", source: "Sumber", offline_save: "Sediakan offline", offline_saved: "Disimpan untuk dibaca offline", offline_remove: "Hapus salinan offline", offline_removed: "Salinan offline dihapus", print: "Cetak / Simpan sebagai PDF", open_claude: "Buka di Claude", open_chatgpt: "Buka di ChatGPT", open_perplexity: "Buka di Perplexity"}
 breadcrumb: {label: Jejak navigasi}
 nav: {label: Menu utama, back_to_top: Kembali ke atas, menu: Menu}
 pagination: {label: Halaman, prev: Sebelumnya, next: Berikutnya}
@@ -21,7 +21,7 @@ diagram: {label: Diagram, source: Sumber diagram}
 math: {label: "Rumus [n]"}
 search: {label: Cari}
 filter: {label: "Saring", count: "[n] ditampilkan"}
-page: {edit: Sunting halaman ini, updated: Terakhir diperbarui, built: "Dibangun dari [commit]", issue: "Laporkan masalah", helpful: "Apakah halaman ini membantu?", helpful_yes: "Ya", helpful_no: "Tidak", discuss: "Diskusikan"}
+page: {edit: Sunting halaman ini, updated: Terakhir diperbarui, built: "Dibangun dari [commit]", issue: "Laporkan masalah", helpful: "Apakah halaman ini membantu?", helpful_yes: "Ya", helpful_no: "Tidak", discuss: "Diskusikan", feedback_thanks: "Terima kasih atas masukan Anda.", feedback_error: "Tidak dapat mengirim masukan.", feedback_comment_placeholder: "Komentar opsional", feedback_send: "Kirim"}
 languages: {label: Bahasa}
 post: {date_format: "%d/%m/%Y", author: Tentang penulis, related: Tulisan terkait, share: Bagikan}
 fallback: {notice: "Halaman ini belum diterjemahkan, jadi ditampilkan dalam bahasa Inggris."}

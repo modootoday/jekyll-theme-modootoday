@@ -11,7 +11,7 @@ toc: {label: På denna sida}
 anchor: {label: "Länk till avsnitt: [name]"}
 theme: {toggle: Mörkt läge}
 sidebar: {label: "Dokumentation"}
-page_actions: {label: "Sidåtgärder", copy: "Kopiera sida", copy_ai: "Kopiera för AI", view: "Visa som Markdown", source: "Källa", offline_save: "Gör tillgänglig offline", offline_saved: "Sparad för offlineläsning", offline_remove: "Ta bort offlinekopia", offline_removed: "Offlinekopia borttagen", print: "Skriv ut / Spara som PDF"}
+page_actions: {label: "Sidåtgärder", copy: "Kopiera sida", copy_ai: "Kopiera för AI", view: "Visa som Markdown", source: "Källa", offline_save: "Gör tillgänglig offline", offline_saved: "Sparad för offlineläsning", offline_remove: "Ta bort offlinekopia", offline_removed: "Offlinekopia borttagen", print: "Skriv ut / Spara som PDF", open_claude: "Öppna i Claude", open_chatgpt: "Öppna i ChatGPT", open_perplexity: "Öppna i Perplexity"}
 breadcrumb: {label: Brödsmulor}
 nav: {label: Huvudmeny, back_to_top: Till toppen, menu: Meny}
 pagination: {label: Sidor, prev: Föregående, next: Nästa}
@@ -21,7 +21,7 @@ diagram: {label: Diagram, source: Diagramkälla}
 math: {label: "Formel [n]"}
 search: {label: Sök}
 filter: {label: "Filter", count: "[n] visas"}
-page: {edit: Redigera sidan, updated: Senast uppdaterad, built: "Byggd från [commit]", issue: "Rapportera ett fel", helpful: "Var den här sidan hjälpsam?", helpful_yes: "Ja", helpful_no: "Nej", discuss: "Diskutera"}
+page: {edit: Redigera sidan, updated: Senast uppdaterad, built: "Byggd från [commit]", issue: "Rapportera ett fel", helpful: "Var den här sidan hjälpsam?", helpful_yes: "Ja", helpful_no: "Nej", discuss: "Diskutera", feedback_thanks: "Tack för din feedback.", feedback_error: "Det gick inte att skicka feedback.", feedback_comment_placeholder: "Valfri kommentar", feedback_send: "Skicka"}
 languages: {label: Språk}
 post: {date_format: "%Y-%m-%d", author: Om författaren, related: Relaterade inlägg, share: Dela}
 fallback: {notice: "Den här sidan är inte översatt ännu och visas på engelska."}

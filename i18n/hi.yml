@@ -11,7 +11,7 @@ toc: {label: इस पृष्ठ पर}
 anchor: {label: "अनुभाग लिंक: [name]"}
 theme: {toggle: डार्क मोड}
 sidebar: {label: "दस्तावेज़"}
-page_actions: {label: "पृष्ठ क्रियाएं", copy: "पृष्ठ कॉपी करें", copy_ai: "AI के लिए कॉपी करें", view: "Markdown के रूप में देखें", source: "स्रोत", offline_save: "ऑफ़लाइन उपलब्ध कराएं", offline_saved: "ऑफ़लाइन पढ़ने के लिए सहेजा गया", offline_remove: "ऑफ़लाइन प्रति हटाएं", offline_removed: "ऑफ़लाइन प्रति हटाई गई", print: "प्रिंट / PDF सहेजें"}
+page_actions: {label: "पृष्ठ क्रियाएं", copy: "पृष्ठ कॉपी करें", copy_ai: "AI के लिए कॉपी करें", view: "Markdown के रूप में देखें", source: "स्रोत", offline_save: "ऑफ़लाइन उपलब्ध कराएं", offline_saved: "ऑफ़लाइन पढ़ने के लिए सहेजा गया", offline_remove: "ऑफ़लाइन प्रति हटाएं", offline_removed: "ऑफ़लाइन प्रति हटाई गई", print: "प्रिंट / PDF सहेजें", open_claude: "Claude में खोलें", open_chatgpt: "ChatGPT में खोलें", open_perplexity: "Perplexity में खोलें"}
 breadcrumb: {label: ब्रेडक्रंब}
 nav: {label: मुख्य, back_to_top: ऊपर वापस जाएं, menu: मेनू}
 pagination: {label: पृष्ठ, prev: पिछला, next: अगला}
@@ -21,7 +21,7 @@ diagram: {label: आरेख, source: आरेख स्रोत}
 math: {label: "सूत्र [n]"}
 search: {label: खोज}
 filter: {label: "फ़िल्टर", count: "[n] दिखाए गए"}
-page: {edit: यह पृष्ठ संपादित करें, updated: अंतिम अपडेट, built: "[commit] से निर्मित", issue: "समस्या रिपोर्ट करें", helpful: "क्या यह पृष्ठ उपयोगी था?", helpful_yes: "हाँ", helpful_no: "नहीं", discuss: "चर्चा करें"}
+page: {edit: यह पृष्ठ संपादित करें, updated: अंतिम अपडेट, built: "[commit] से निर्मित", issue: "समस्या रिपोर्ट करें", helpful: "क्या यह पृष्ठ उपयोगी था?", helpful_yes: "हाँ", helpful_no: "नहीं", discuss: "चर्चा करें", feedback_thanks: "आपकी प्रतिक्रिया के लिए धन्यवाद।", feedback_error: "प्रतिक्रिया भेजी नहीं जा सकी।", feedback_comment_placeholder: "वैकल्पिक टिप्पणी", feedback_send: "भेजें"}
 languages: {label: भाषाएं}
 post: {date_format: "%Y-%m-%d", author: लेखक के बारे में, related: संबंधित पोस्ट, share: साझा करें}
 fallback: {notice: "यह पृष्ठ अभी अनुवादित नहीं है, इसलिए अंग्रेज़ी में दिखाया जा रहा है।"}

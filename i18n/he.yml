@@ -11,7 +11,7 @@ toc: {label: בעמוד זה}
 anchor: {label: "קישור למקטע: [name]"}
 theme: {toggle: מצב כהה}
 sidebar: {label: "תיעוד"}
-page_actions: {label: "פעולות עמוד", copy: "העתק עמוד", copy_ai: "העתק ל-AI", view: "הצג כ-Markdown", source: "מקור", offline_save: "שמור לקריאה לא מקוונת", offline_saved: "נשמר לקריאה לא מקוונת", offline_remove: "הסר עותק לא מקוון", offline_removed: "העותק הלא מקוון הוסר", print: "הדפסה / שמירה כ-PDF"}
+page_actions: {label: "פעולות עמוד", copy: "העתק עמוד", copy_ai: "העתק ל-AI", view: "הצג כ-Markdown", source: "מקור", offline_save: "שמור לקריאה לא מקוונת", offline_saved: "נשמר לקריאה לא מקוונת", offline_remove: "הסר עותק לא מקוון", offline_removed: "העותק הלא מקוון הוסר", print: "הדפסה / שמירה כ-PDF", open_claude: "פתח ב-Claude", open_chatgpt: "פתח ב-ChatGPT", open_perplexity: "פתח ב-Perplexity"}
 breadcrumb: {label: פירורי לחם}
 nav: {label: ראשי, back_to_top: חזרה למעלה, menu: תפריט}
 pagination: {label: עמודים, prev: הקודם, next: הבא}
@@ -21,7 +21,7 @@ diagram: {label: תרשים, source: מקור התרשים}
 math: {label: "נוסחה [n]"}
 search: {label: חיפוש}
 filter: {label: "סינון", count: "[n] מוצגים"}
-page: {edit: ערוך עמוד זה, updated: עודכן לאחרונה, built: "נבנה מתוך [commit]", issue: "דווח על תקלה", helpful: "האם עמוד זה עזר?", helpful_yes: "כן", helpful_no: "לא", discuss: "דיון"}
+page: {edit: ערוך עמוד זה, updated: עודכן לאחרונה, built: "נבנה מתוך [commit]", issue: "דווח על תקלה", helpful: "האם עמוד זה עזר?", helpful_yes: "כן", helpful_no: "לא", discuss: "דיון", feedback_thanks: "תודה על המשוב.", feedback_error: "לא ניתן לשלוח את המשוב.", feedback_comment_placeholder: "הערה אופציונלית", feedback_send: "שלח"}
 languages: {label: שפות}
 post: {date_format: "%Y-%m-%d", author: על המחבר, related: פוסטים קשורים, share: שיתוף}
 fallback: {notice: "עמוד זה טרם תורגם, ולכן הוא מוצג באנגלית."}

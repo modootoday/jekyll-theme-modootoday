@@ -11,7 +11,7 @@ toc: {label: Na tej stronie}
 anchor: {label: "Link do sekcji: [name]"}
 theme: {toggle: Tryb ciemny}
 sidebar: {label: "Dokumentacja"}
-page_actions: {label: "Działania na stronie", copy: "Kopiuj stronę", copy_ai: "Kopiuj dla AI", view: "Pokaż jako Markdown", source: "Źródło", offline_save: "Udostępnij offline", offline_saved: "Zapisano do czytania offline", offline_remove: "Usuń kopię offline", offline_removed: "Usunięto kopię offline", print: "Drukuj / Zapisz jako PDF"}
+page_actions: {label: "Działania na stronie", copy: "Kopiuj stronę", copy_ai: "Kopiuj dla AI", view: "Pokaż jako Markdown", source: "Źródło", offline_save: "Udostępnij offline", offline_saved: "Zapisano do czytania offline", offline_remove: "Usuń kopię offline", offline_removed: "Usunięto kopię offline", print: "Drukuj / Zapisz jako PDF", open_claude: "Otwórz w Claude", open_chatgpt: "Otwórz w ChatGPT", open_perplexity: "Otwórz w Perplexity"}
 breadcrumb: {label: Ścieżka nawigacji}
 nav: {label: Menu główne, back_to_top: Do góry, menu: Menu}
 pagination: {label: Strony, prev: Poprzednia, next: Następna}
@@ -21,7 +21,7 @@ diagram: {label: Diagram, source: Źródło diagramu}
 math: {label: "Wzór [n]"}
 search: {label: Szukaj}
 filter: {label: "Filtruj", count: "Widoczne: [n]"}
-page: {edit: Edytuj tę stronę, updated: Ostatnia aktualizacja, built: "Zbudowano z [commit]", issue: "Zgłoś problem", helpful: "Czy ta strona była pomocna?", helpful_yes: "Tak", helpful_no: "Nie", discuss: "Dyskusja"}
+page: {edit: Edytuj tę stronę, updated: Ostatnia aktualizacja, built: "Zbudowano z [commit]", issue: "Zgłoś problem", helpful: "Czy ta strona była pomocna?", helpful_yes: "Tak", helpful_no: "Nie", discuss: "Dyskusja", feedback_thanks: "Dziękujemy za opinię.", feedback_error: "Nie udało się wysłać opinii.", feedback_comment_placeholder: "Opcjonalny komentarz", feedback_send: "Wyślij"}
 languages: {label: Języki}
 post: {date_format: "%d.%m.%Y", author: O autorze, related: Powiązane wpisy, share: Udostępnij}
 fallback: {notice: "Ta strona nie została jeszcze przetłumaczona, dlatego wyświetlamy ją po angielsku."}

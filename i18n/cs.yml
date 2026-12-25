@@ -11,7 +11,7 @@ toc: {label: Na této stránce}
 anchor: {label: "Odkaz na sekci: [name]"}
 theme: {toggle: Tmavý režim}
 sidebar: {label: "Dokumentace"}
-page_actions: {label: "Akce stránky", copy: "Kopírovat stránku", copy_ai: "Kopírovat pro AI", view: "Zobrazit jako Markdown", source: "Zdroj", offline_save: "Zpřístupnit offline", offline_saved: "Uloženo pro offline čtení", offline_remove: "Odebrat offline kopii", offline_removed: "Offline kopie odebrána", print: "Tisk / Uložit jako PDF"}
+page_actions: {label: "Akce stránky", copy: "Kopírovat stránku", copy_ai: "Kopírovat pro AI", view: "Zobrazit jako Markdown", source: "Zdroj", offline_save: "Zpřístupnit offline", offline_saved: "Uloženo pro offline čtení", offline_remove: "Odebrat offline kopii", offline_removed: "Offline kopie odebrána", print: "Tisk / Uložit jako PDF", open_claude: "Otevřít v Claude", open_chatgpt: "Otevřít v ChatGPT", open_perplexity: "Otevřít v Perplexity"}
 breadcrumb: {label: Drobečková navigace}
 nav: {label: Hlavní navigace, back_to_top: Nahoru, menu: Menu}
 pagination: {label: Stránky, prev: Předchozí, next: Další}
@@ -21,7 +21,7 @@ diagram: {label: Diagram, source: Zdroj diagramu}
 math: {label: "Vzorec [n]"}
 search: {label: Hledat}
 filter: {label: "Filtr", count: "Zobrazeno: [n]"}
-page: {edit: Upravit tuto stránku, updated: Naposledy aktualizováno, built: "Sestaveno z [commit]", issue: "Nahlásit problém", helpful: "Byla tato stránka užitečná?", helpful_yes: "Ano", helpful_no: "Ne", discuss: "Diskutovat"}
+page: {edit: Upravit tuto stránku, updated: Naposledy aktualizováno, built: "Sestaveno z [commit]", issue: "Nahlásit problém", helpful: "Byla tato stránka užitečná?", helpful_yes: "Ano", helpful_no: "Ne", discuss: "Diskutovat", feedback_thanks: "Děkujeme za zpětnou vazbu.", feedback_error: "Zpětnou vazbu se nepodařilo odeslat.", feedback_comment_placeholder: "Volitelný komentář", feedback_send: "Odeslat"}
 languages: {label: Jazyky}
 post: {date_format: "%Y-%m-%d", author: O autorovi, related: Související příspěvky, share: Sdílet}
 fallback: {notice: "Tato stránka ještě není přeložena, proto se zobrazuje anglicky."}

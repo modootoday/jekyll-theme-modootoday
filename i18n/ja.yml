@@ -11,7 +11,7 @@ toc: {label: このページの内容}
 anchor: {label: "セクション「[name]」へのリンク"}
 theme: {toggle: ダークモード}
 sidebar: {label: "ドキュメント"}
-page_actions: {label: "ページの操作", copy: "ページをコピー", copy_ai: "AI 向けにコピー", view: "Markdown で表示", source: "出典", offline_save: "オフラインで読めるようにする", offline_saved: "オフライン用に保存しました", offline_remove: "オフライン保存を削除", offline_removed: "オフライン保存を削除しました", print: "印刷 / PDF として保存"}
+page_actions: {label: "ページの操作", copy: "ページをコピー", copy_ai: "AI 向けにコピー", view: "Markdown で表示", source: "出典", offline_save: "オフラインで読めるようにする", offline_saved: "オフライン用に保存しました", offline_remove: "オフライン保存を削除", offline_removed: "オフライン保存を削除しました", print: "印刷 / PDF として保存", open_claude: "Claude で開く", open_chatgpt: "ChatGPT で開く", open_perplexity: "Perplexity で開く"}
 breadcrumb: {label: パンくずリスト}
 nav: {label: メインメニュー, back_to_top: ページの先頭へ, menu: メニュー}
 pagination: {label: ページ送り, prev: 前へ, next: 次へ}
@@ -21,7 +21,7 @@ diagram: {label: 図, source: 図のソース}
 math: {label: "数式 [n]"}
 search: {label: 検索}
 filter: {label: "絞り込み", count: "[n]件を表示"}
-page: {edit: このページを編集, updated: 最終更新, built: "[commit] からビルド", issue: "問題を報告", helpful: "このページは役に立ちましたか？", helpful_yes: "はい", helpful_no: "いいえ", discuss: "ディスカッション"}
+page: {edit: このページを編集, updated: 最終更新, built: "[commit] からビルド", issue: "問題を報告", helpful: "このページは役に立ちましたか？", helpful_yes: "はい", helpful_no: "いいえ", discuss: "ディスカッション", feedback_thanks: "ご意見ありがとうございます。", feedback_error: "フィードバックを送信できませんでした。", feedback_comment_placeholder: "任意のコメント", feedback_send: "送信"}
 languages: {label: 言語}
 post: {date_format: "%Y年%-m月%-d日", author: 著者について, related: 関連記事, share: 共有}
 fallback: {notice: このページはまだ翻訳されていないため、英語で表示しています。}

@@ -11,7 +11,7 @@ toc: {label: এই পৃষ্ঠায়}
 anchor: {label: "অংশের লিঙ্ক: [name]"}
 theme: {toggle: ডার্ক মোড}
 sidebar: {label: "ডক্স"}
-page_actions: {label: "পৃষ্ঠার কাজ", copy: "পৃষ্ঠা কপি করুন", copy_ai: "AI-এর জন্য কপি করুন", view: "Markdown হিসেবে দেখুন", source: "উৎস", offline_save: "অফলাইনে সংরক্ষণ করুন", offline_saved: "অফলাইন পড়ার জন্য সংরক্ষিত", offline_remove: "অফলাইন কপি সরান", offline_removed: "অফলাইন কপি সরানো হয়েছে", print: "প্রিন্ট / PDF সংরক্ষণ"}
+page_actions: {label: "পৃষ্ঠার কাজ", copy: "পৃষ্ঠা কপি করুন", copy_ai: "AI-এর জন্য কপি করুন", view: "Markdown হিসেবে দেখুন", source: "উৎস", offline_save: "অফলাইনে সংরক্ষণ করুন", offline_saved: "অফলাইন পড়ার জন্য সংরক্ষিত", offline_remove: "অফলাইন কপি সরান", offline_removed: "অফলাইন কপি সরানো হয়েছে", print: "প্রিন্ট / PDF সংরক্ষণ", open_claude: "Claude-এ খুলুন", open_chatgpt: "ChatGPT-এ খুলুন", open_perplexity: "Perplexity-এ খুলুন"}
 breadcrumb: {label: ব্রেডক্রাম্ব}
 nav: {label: প্রধান, back_to_top: উপরে ফিরুন, menu: মেনু}
 pagination: {label: পৃষ্ঠা, prev: পূর্ববর্তী, next: পরবর্তী}
@@ -21,7 +21,7 @@ diagram: {label: ডায়াগ্রাম, source: ডায়াগ্�
 math: {label: "সূত্র [n]"}
 search: {label: অনুসন্ধান}
 filter: {label: "ফিল্টার", count: "[n]টি প্রদর্শিত"}
-page: {edit: পৃষ্ঠা সম্পাদনা করুন, updated: সর্বশেষ আপডেট, built: "[commit] থেকে নির্মিত", issue: "সমস্যা জানান", helpful: "এই পৃষ্ঠাটি কি সহায়ক ছিল?", helpful_yes: "হ্যাঁ", helpful_no: "না", discuss: "আলোচনা"}
+page: {edit: পৃষ্ঠা সম্পাদনা করুন, updated: সর্বশেষ আপডেট, built: "[commit] থেকে নির্মিত", issue: "সমস্যা জানান", helpful: "এই পৃষ্ঠাটি কি সহায়ক ছিল?", helpful_yes: "হ্যাঁ", helpful_no: "না", discuss: "আলোচনা", feedback_thanks: "আপনার মতামতের জন্য ধন্যবাদ।", feedback_error: "মতামত পাঠানো যায়নি।", feedback_comment_placeholder: "ঐচ্ছিক মন্তব্য", feedback_send: "পাঠান"}
 languages: {label: ভাষা}
 post: {date_format: "%Y-%m-%d", author: লেখক সম্পর্কে, related: সম্পর্কিত পোস্ট, share: শেয়ার}
 fallback: {notice: "এই পৃষ্ঠাটি এখনো অনূদিত হয়নি, তাই ইংরেজিতে দেখানো হচ্ছে।"}

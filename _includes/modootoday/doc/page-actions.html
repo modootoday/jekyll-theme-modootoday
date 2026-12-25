@@ -22,6 +22,18 @@ page_actions: false. Labels: i18n keys page_actions.*.{%- endcomment -%}
 {%- endif -%}
 {%- if _mt_print_on %}
 <li hidden><button type="button" data-mt-print-act><span data-nosnippet>{{ mt_t_page_actions_print }}</span></button></li>
+{%- endif -%}
+{%- assign _pa_open = site.modootoday.page_actions.open_in -%}
+{%- if mt_twin and _pa_open and _pa_open.size > 0 -%}
+{%- assign _pa_tw_abs = mt_twin | absolute_url -%}
+{%- assign _pa_prompt = "Read and summarize " | append: _pa_tw_abs | url_encode -%}
+{%- for _ai_dst in _pa_open -%}
+{%- case _ai_dst -%}
+{%- when "claude" -%}<li><a href="https://claude.ai/new?q={{ _pa_prompt }}" rel="noopener noreferrer" target="_blank"><span data-nosnippet>{{ mt_t_page_actions_open_claude }}</span></a></li>
+{%- when "chatgpt" -%}<li><a href="https://chatgpt.com/?q={{ _pa_prompt }}" rel="noopener noreferrer" target="_blank"><span data-nosnippet>{{ mt_t_page_actions_open_chatgpt }}</span></a></li>
+{%- when "perplexity" -%}<li><a href="https://www.perplexity.ai/search?q={{ _pa_prompt }}" rel="noopener noreferrer" target="_blank"><span data-nosnippet>{{ mt_t_page_actions_open_perplexity }}</span></a></li>
+{%- endcase -%}
+{%- endfor -%}
 {%- endif %}
 </ul></details>
 {%- endif -%}

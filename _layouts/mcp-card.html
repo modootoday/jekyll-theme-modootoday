@@ -1,0 +1,20 @@
+{%- comment -%}Static MCP Server Card (.well-known/mcp.json, adr:modootoday/20261225185501).
+  Stub .well-known/mcp.json with layout: mcp-card. Requires include: [.well-known] in _config.yml.
+  Front matter: server_name:, protocol_version:, endpoint:, transport:, capabilities:, resources:,
+  skills_url:, documentation_url:. All values escaped via jsonify.{%- endcomment -%}
+{%- assign _mc_name = page.server_name | default: site.title | default: "modootoday-docs-mcp" -%}
+{%- assign _mc_proto = page.protocol_version | default: "2025-03-26" -%}
+{%- assign _mc_ep = page.endpoint | default: "/mcp" -%}
+{%- assign _mc_tr = page.transport | default: "streamable-http" -%}
+{%- assign _mc_doc = page.documentation_url | default: "/" | absolute_url -%}
+{%- assign _mc_skills = page.skills_url | default: "/.well-known/agent-skills/index.json" -%}
+{
+  "server_name": {{ _mc_name | jsonify }},
+  "protocol_version": {{ _mc_proto | jsonify }},
+  "endpoint": {{ _mc_ep | jsonify }},
+  "transport": {{ _mc_tr | jsonify }},
+  "capabilities": {% if page.capabilities.first %}{{ page.capabilities | jsonify }}{% else %}{{ page.capabilities | default: "tools,resources,prompts,skills" | split: "," | jsonify }}{% endif %},
+  "resources": {% if page.resources.first %}{{ page.resources | jsonify }}{% else %}{{ page.resources | default: "/llms.txt,/llms-full.txt" | split: "," | jsonify }}{% endif %},
+  "skills_url": {{ _mc_skills | jsonify }},
+  "documentation_url": {{ _mc_doc | jsonify }}
+}

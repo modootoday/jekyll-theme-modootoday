@@ -11,7 +11,7 @@ toc: {label: En esta página}
 anchor: {label: "Enlace a la sección: [name]"}
 theme: {toggle: Modo oscuro}
 sidebar: {label: "Documentación"}
-page_actions: {label: "Acciones de la página", copy: "Copiar página", copy_ai: "Copiar para IA", view: "Ver como Markdown", source: "Fuente", offline_save: "Disponible sin conexión", offline_saved: "Guardada para leer sin conexión", offline_remove: "Quitar copia sin conexión", offline_removed: "Copia sin conexión quitada", print: "Imprimir / Guardar como PDF"}
+page_actions: {label: "Acciones de la página", copy: "Copiar página", copy_ai: "Copiar para IA", view: "Ver como Markdown", source: "Fuente", offline_save: "Disponible sin conexión", offline_saved: "Guardada para leer sin conexión", offline_remove: "Quitar copia sin conexión", offline_removed: "Copia sin conexión quitada", print: "Imprimir / Guardar como PDF", open_claude: "Abrir en Claude", open_chatgpt: "Abrir en ChatGPT", open_perplexity: "Abrir en Perplexity"}
 breadcrumb: {label: Ruta de navegación}
 nav: {label: Menú principal, back_to_top: Volver arriba, menu: Menú}
 pagination: {label: Páginas, prev: Anterior, next: Siguiente}
@@ -21,7 +21,7 @@ diagram: {label: Diagrama, source: Código del diagrama}
 math: {label: "Fórmula [n]"}
 search: {label: Buscar}
 filter: {label: "Filtrar", count: "[n] visibles"}
-page: {edit: Editar esta página, updated: Última actualización, built: "Generado desde [commit]", issue: "Informar de un problema", helpful: "¿Te resultó útil esta página?", helpful_yes: "Sí", helpful_no: "No", discuss: "Comentar"}
+page: {edit: Editar esta página, updated: Última actualización, built: "Generado desde [commit]", issue: "Informar de un problema", helpful: "¿Te resultó útil esta página?", helpful_yes: "Sí", helpful_no: "No", discuss: "Comentar", feedback_thanks: "Gracias por tus comentarios.", feedback_error: "No se pudo enviar tu comentario.", feedback_comment_placeholder: "Comentario opcional", feedback_send: "Enviar"}
 languages: {label: Idiomas}
 post: {date_format: "%d/%m/%Y", author: Sobre el autor, related: Artículos relacionados, share: Compartir}
 fallback: {notice: "Esta página aún no está traducida, así que se muestra en inglés."}

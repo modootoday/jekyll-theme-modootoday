@@ -11,7 +11,7 @@ toc: {label: Op deze pagina}
 anchor: {label: "Link naar sectie: [name]"}
 theme: {toggle: Donkere modus}
 sidebar: {label: "Docs"}
-page_actions: {label: "Pagina-acties", copy: "Pagina kopiëren", copy_ai: "Kopiëren voor AI", view: "Bekijken als Markdown", source: "Bron", offline_save: "Offline beschikbaar maken", offline_saved: "Opgeslagen voor offline lezen", offline_remove: "Offline kopie verwijderen", offline_removed: "Offline kopie verwijderd", print: "Afdrukken / Opslaan als PDF"}
+page_actions: {label: "Pagina-acties", copy: "Pagina kopiëren", copy_ai: "Kopiëren voor AI", view: "Bekijken als Markdown", source: "Bron", offline_save: "Offline beschikbaar maken", offline_saved: "Opgeslagen voor offline lezen", offline_remove: "Offline kopie verwijderen", offline_removed: "Offline kopie verwijderd", print: "Afdrukken / Opslaan als PDF", open_claude: "Openen in Claude", open_chatgpt: "Openen in ChatGPT", open_perplexity: "Openen in Perplexity"}
 breadcrumb: {label: Broodkruimelpad}
 nav: {label: Hoofdmenu, back_to_top: Naar boven, menu: Menu}
 pagination: {label: Pagina's, prev: Vorige, next: Volgende}
@@ -21,7 +21,7 @@ diagram: {label: Diagram, source: Diagrambron}
 math: {label: "Formule [n]"}
 search: {label: Zoeken}
 filter: {label: "Filter", count: "[n] getoond"}
-page: {edit: Deze pagina bewerken, updated: Laatst bijgewerkt, built: "Gebouwd van [commit]", issue: "Probleem melden", helpful: "Was deze pagina nuttig?", helpful_yes: "Ja", helpful_no: "Nee", discuss: "Bespreken"}
+page: {edit: Deze pagina bewerken, updated: Laatst bijgewerkt, built: "Gebouwd van [commit]", issue: "Probleem melden", helpful: "Was deze pagina nuttig?", helpful_yes: "Ja", helpful_no: "Nee", discuss: "Bespreken", feedback_thanks: "Bedankt voor je feedback.", feedback_error: "Kan feedback niet verzenden.", feedback_comment_placeholder: "Optionele opmerking", feedback_send: "Verzenden"}
 languages: {label: Talen}
 post: {date_format: "%Y-%m-%d", author: Over de auteur, related: Gerelateerde berichten, share: Delen}
 fallback: {notice: "Deze pagina is nog niet vertaald en wordt in het Engels getoond."}

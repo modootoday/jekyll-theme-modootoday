@@ -11,7 +11,7 @@ toc: {label: Is safhe par}
 anchor: {label: "Hisse ka link: [name]"}
 theme: {toggle: Dark mode}
 sidebar: {label: "Dastavezat"}
-page_actions: {label: "Safhe ke iqdamat", copy: "Safha copy karein", copy_ai: "AI ke liye copy karein", view: "Markdown mein dekhein", source: "Maakhaz", offline_save: "Offline dastiyab karein", offline_saved: "Offline parhne ke liye mehfooz ho gaya", offline_remove: "Offline copy hatayein", offline_removed: "Offline copy hata di gayi", print: "Print / PDF ke tor par mehfooz karein"}
+page_actions: {label: "Safhe ke iqdamat", copy: "Safha copy karein", copy_ai: "AI ke liye copy karein", view: "Markdown mein dekhein", source: "Maakhaz", offline_save: "Offline dastiyab karein", offline_saved: "Offline parhne ke liye mehfooz ho gaya", offline_remove: "Offline copy hatayein", offline_removed: "Offline copy hata di gayi", print: "Print / PDF ke tor par mehfooz karein", open_claude: "Claude mein kholein", open_chatgpt: "ChatGPT mein kholein", open_perplexity: "Perplexity mein kholein"}
 breadcrumb: {label: Raasta}
 nav: {label: Main menu, back_to_top: Upar jaayein, menu: Menu}
 pagination: {label: Safhaat, prev: Pichla, next: Agla}
@@ -21,7 +21,7 @@ diagram: {label: Khaka, source: Khake ka maakhaz}
 math: {label: "Formula [n]"}
 search: {label: Talaash}
 filter: {label: "Filter karen", count: "[n] dikhaye gaye"}
-page: {edit: Yeh safha edit karein, updated: Aakhri update, built: "[commit] se banaya gaya", issue: "Masla report karein", helpful: "Kya yeh safha madadgar tha?", helpful_yes: "Haan", helpful_no: "Nahin", discuss: "Guftagu karein"}
+page: {edit: Yeh safha edit karein, updated: Aakhri update, built: "[commit] se banaya gaya", issue: "Masla report karein", helpful: "Kya yeh safha madadgar tha?", helpful_yes: "Haan", helpful_no: "Nahin", discuss: "Guftagu karein", feedback_thanks: "Apki raay ka shukriya.", feedback_error: "Feedback bhejne mein masla hua.", feedback_comment_placeholder: "Ikhtiyari tabsira", feedback_send: "Bhejein"}
 languages: {label: Zabanein}
 post: {date_format: "%d-%m-%Y", author: Musannif ke baare mein, related: Mutaalliqa posts, share: Share karein}
 fallback: {notice: "Yeh safha abhi tarjuma nahin hua, is liye English mein dikhaya ja raha hai."}
