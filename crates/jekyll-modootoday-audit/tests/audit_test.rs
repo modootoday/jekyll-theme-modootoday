@@ -185,3 +185,25 @@ fn audit_config_defaults_baseurl_and_collects_nested_subdirs_deterministically()
     );
     let _ = fs::remove_dir_all(site);
 }
+
+#[test]
+fn audit_accepts_flat_html_files_for_trailing_slash_links() {
+    let site = tmp_dir("flat-urls");
+    fs::create_dir_all(site.join("docs")).unwrap();
+    fs::write(site.join("docs/guide.html"), "<html><body>ok</body></html>").unwrap();
+    fs::write(
+        site.join("index.html"),
+        "<!doctype html><html><body>\
+         <a href=\"/docs/guide/\">slash</a>\
+         <a href=\"/docs/guide\">stem</a>\
+         <a href=\"/docs/guide.html\">exact</a>\
+         </body></html>",
+    )
+    .unwrap();
+
+    let report = audit_site(&site).unwrap();
+    assert_eq!(report.files_scanned, 2);
+    assert_eq!(report.errors, 0, "findings: {:?}", report.findings);
+    assert_eq!(report.warnings, 0, "findings: {:?}", report.findings);
+    let _ = fs::remove_dir_all(site);
+}

@@ -105,6 +105,7 @@ version = "2.5.0"
 dependencies = [
  "jekyll-modootoday-core",
  "rayon",
+ "serde",
  "serde_json",
 ]
 
@@ -147,6 +148,7 @@ name = "jekyll-modootoday-index"
 version = "2.5.0"
 dependencies = [
  "jekyll-modootoday-core",
+ "rayon",
  "serde",
  "serde_json",
 ]
