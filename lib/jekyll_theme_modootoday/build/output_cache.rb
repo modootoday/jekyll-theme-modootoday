@@ -12,6 +12,7 @@ module JekyllThemeModootoday
     class OutputCache
       PAGES_SUBDIR = ".jekyll-cache/jekyll-theme-modootoday/v1/pages"
       SKIP_EXTRA = %w[twin redirect error null none].freeze
+      VOLATILE_CFG = %w[time source destination cache_dir quiet verbose serving watch livereload incremental profile host port open_url].freeze
 
       attr_reader :dir, :templates_digest, :hits, :misses
 
@@ -124,7 +125,8 @@ module JekyllThemeModootoday
         digest.update("\0")
         digest.update(site.config["baseurl"].to_s)
         digest.update("\0")
-        digest.update(canonical_json(site.config))
+        stable_cfg = site.config.reject { |k, _| VOLATILE_CFG.include?(k.to_s) }
+        digest.update(canonical_json(stable_cfg))
         files.sort.each do |f|
           digest.update("\0")
           digest.update(f.delete_prefix("#{src}/"))

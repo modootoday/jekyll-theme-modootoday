@@ -82,6 +82,23 @@ class RubyBuildEngineTest < Minitest::Test
     assert_includes JekyllThemeModootoday::Build::NavCache.render_link({ "title" => "A&B", "url" => '/a"b' }, "/"), "&amp;"
     assert_includes JekyllThemeModootoday::Build::NavCache.render_link({ "title" => "Guide", "url" => "/guide/" }, "/guide/", "/sub"), 'href="/sub/guide/"'
     assert_includes JekyllThemeModootoday::Build::NavCache.render_link({ "title" => "A&B", "url" => '/a"b' }, "/", "/sub"), 'href="/sub/a&quot;b"'
+
+    nav = { "main" => [{ "title" => "EN", "url" => "/" }], "main-ko" => [{ "title" => "KO", "url" => "/ko/" }] }
+    assert_equal "KO", JekyllThemeModootoday::Build::NavCache.resolve_nav(Struct.new(:config).new({ "modootoday" => { "nav" => "main" } }), nav, nil, "ko", "en").first["title"]
+    assert_equal "EN", JekyllThemeModootoday::Build::NavCache.resolve_nav(Struct.new(:config).new({ "modootoday" => { "nav" => "main" } }), nav, nil, "fr", "en").first["title"]
+
+    ver_site = Struct.new(:config, :data).new({ "modootoday" => { "versions" => { "list" => [{ "id" => "v1" }] } } }, { "nav" => nav })
+    assert_equal({}, JekyllThemeModootoday::Build::NavCache.build(ver_site))
+  end
+
+  def test_output_cache_ignores_volatile_config_keys
+    Dir.mktmpdir do |dir|
+      s1 = Struct.new(:source, :config).new(dir, { "title" => "T", "time" => Time.at(100), "destination" => "/tmp/a", "modootoday" => { "version" => "2.5.0" } })
+      s2 = Struct.new(:source, :config).new(dir, { "title" => "T", "time" => Time.at(999), "destination" => "/tmp/b", "modootoday" => { "version" => "2.5.0" } })
+      oc1 = JekyllThemeModootoday::Build::OutputCache.new(s1)
+      oc2 = JekyllThemeModootoday::Build::OutputCache.new(s2)
+      assert_equal oc1.templates_digest, oc2.templates_digest
+    end
   end
 
   def test_nav_cache_baseurl_and_output_cache_invalidation
