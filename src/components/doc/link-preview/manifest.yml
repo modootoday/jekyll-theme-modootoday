@@ -1,0 +1,5 @@
+ns: doc
+id: link-preview
+outputs:
+  sass: _sass/modootoday/doc/_link-preview-popover.scss
+  script: assets/js/modootoday/doc/link-preview.js

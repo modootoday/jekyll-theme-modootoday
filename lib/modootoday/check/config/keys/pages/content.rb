@@ -20,6 +20,13 @@ module Modootoday
       end
       Schema.register(Key.new(name: "zoom", type: :bool, check: zoom_on))
       Schema.register(Key.new(name: "backlinks", type: :bool, message: "must be true or false"))
+      Schema.register(Key.new(name: "link_preview", type: :bool, message: "must be true or false"))
+      backlinks_graph_on = lambda do |ctx, path, v|
+        next unless v == true && ctx.mtc["backlinks"] != true
+
+        ctx.warns << "_config.yml: #{path}: true has no effect while modootoday.backlinks is not true"
+      end
+      Schema.register(Key.new(name: "backlinks_graph", type: :bool, check: backlinks_graph_on, message: "must be true or false"))
       Schema.register(Key.new(name: "doc_reading_time", type: :bool, message: "must be true or false"))
       # print: true links chrome/print.css; a map {size, header, footer, pdf} also links the paged print extensions.
       print_text = lambda do |ctx, path, key, val|

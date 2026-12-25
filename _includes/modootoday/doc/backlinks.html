@@ -33,6 +33,9 @@ Enabled with modootoday.backlinks: true; disabled per page with backlinks: false
 {%- if _bl_items.size > 0 -%}
 <nav class="mt-backlinks" aria-labelledby="mt-backlinks-title">
 <h2 id="mt-backlinks-title" class="mt-backlinks-title">Backlinks</h2>
+{%- if site.modootoday.backlinks_graph == true %}
+<div class="mt-bl-graph" data-mt-bl-graph data-mt-bl-title="{{ page.title | default: page.url | escape }}"></div>
+{%- endif %}
 <ul class="mt-backlinks-list">
 {%- for _b in _bl_items %}
 <li><a href="{{ _b.url | relative_url | escape }}">{{ _b.title | default: _b.url | escape }}</a></li>

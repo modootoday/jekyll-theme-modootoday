@@ -420,6 +420,32 @@
         "_sass/modootoday/tools/_mixins.scss"
       ]
     },
+    "/assets/css/modootoday/doc/backlinks-graph.css": {
+      "hash": "213dedaeb3f5",
+      "bytes": 314,
+      "deps": [
+        "_sass/modootoday/_settings.scss",
+        "_sass/modootoday/_sheet.scss",
+        "_sass/modootoday/_site.scss",
+        "_sass/modootoday/registry/_hooks.scss",
+        "_sass/modootoday/tokens/_scale.scss",
+        "_sass/modootoday/tools/_functions.scss",
+        "_sass/modootoday/tools/_mixins.scss"
+      ]
+    },
+    "/assets/css/modootoday/doc/link-preview.css": {
+      "hash": "08d4a3ad4d37",
+      "bytes": 306,
+      "deps": [
+        "_sass/modootoday/_settings.scss",
+        "_sass/modootoday/_sheet.scss",
+        "_sass/modootoday/_site.scss",
+        "_sass/modootoday/registry/_hooks.scss",
+        "_sass/modootoday/tokens/_scale.scss",
+        "_sass/modootoday/tools/_functions.scss",
+        "_sass/modootoday/tools/_mixins.scss"
+      ]
+    },
     "/assets/css/modootoday/docs/doc.css": {
       "hash": "947279dc44fd",
       "bytes": 295,

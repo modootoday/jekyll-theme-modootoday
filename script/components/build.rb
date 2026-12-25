@@ -12,7 +12,7 @@ module Components
     MAX_FILES_PER_DIR = 12
     SLUG = /\A[a-z][a-z0-9-]*\z/
     REQUIRED = %w[ns id outputs].freeze
-    OUTPUT_MAP = { "sass" => "style.scss", "include" => "template.html" }.freeze
+    OUTPUT_MAP = { "sass" => "style.scss", "include" => "template.html", "script" => "script.js" }.freeze
 
     module_function
 
