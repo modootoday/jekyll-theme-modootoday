@@ -6,6 +6,12 @@ The content rules have their own version header (`md-components v1`) in [RULES.m
 
 ## [Unreleased]
 
+## [2.5.0] - 2026-12-25
+
+Visual: install pins update to `2.5.0` across docs home and install guides; docs `reference/changelog` gains the 2.5.0 entry; no unintended visual changes to starter demos.
+
+2.5.0 completes 100% component colocation (`56/56` under `src/components/<ns>/<id>/` with byte-identical projection and full-coverage checks), codifies strict SemVer 2.0.0 and zero-residual release completeness rules, and hardens MCP with UTF-8 byte-boundary truncation, `resources/*`, `prompts/*`, new tools, and Deno Deploy and Vercel Edge adapters. It adds an opt-in BYO Ask-AI facade (`modootoday.ai_search`, `layout: search-chunks`, `ask.js`), API Playground v2 (DOM-only JSON tree, session-only auth, Go/Ruby/HTTPie samples, GraphQL try-it), deterministic JSON Schema `2020-12` contracts, a loopback dev check overlay (`serve.rb --overlay`), local multi-repo docs federation (`--federate`), and version snapshots (`--snapshot-version`). It finishes opt-in print and academic publishing (binding margins, 2-column paper style, inline static MathML helper, stdlib SVG QR generator, Marimo `.py` converter, APA/IEEE CSL presets), IndieWeb/Fediverse tags, `layout: slides`, click-to-load interactive SVG charts, 30 theme UI locales (adding `nl`, `sv`, `cs`, `hu`, `he`, `bn`, `hi`), and a synthetic scale benchmark with Liquid `O(N)` optimizations.
+
 ### Added
 
 - Complete 56/56 colocation, harden MCP, and codify SemVer gate
@@ -1040,7 +1046,8 @@ Internal development milestones, never released. They are all part of 1.0.0.
 - Example: `sass.silence_deprecations: [import]` for Dart Sass; `llms.txt` per language generated instead of hand-written.
 - Raw `<name>.md` copies in `_site` on GitHub Pages: caused by content files without front matter (rendered by `jekyll-optional-front-matter` and also copied). Front matter is now required and checked.
 
-[Unreleased]: https://github.com/modootoday/jekyll-theme-modootoday/compare/v2.4.0...HEAD
+[Unreleased]: https://github.com/modootoday/jekyll-theme-modootoday/compare/v2.5.0...HEAD
+[2.5.0]: https://github.com/modootoday/jekyll-theme-modootoday/releases/tag/v2.5.0
 [2.4.0]: https://github.com/modootoday/jekyll-theme-modootoday/releases/tag/v2.4.0
 [2.3.0]: https://github.com/modootoday/jekyll-theme-modootoday/releases/tag/v2.3.0
 [2.2.0]: https://github.com/modootoday/jekyll-theme-modootoday/releases/tag/v2.2.0
