@@ -2,7 +2,7 @@
 nav_order: 10
 title: Edge headers and AIPREF
 description: Configure HTTP Content-Usage headers at your CDN or reverse proxy to mirror layout robots AIPREF preferences on static GitHub Pages sites.
-last_modified_at: 2026-12-23T22:27:27+00:00
+last_modified_at: 2026-12-25T23:47:11+00:00
 ---
 # Edge headers and AIPREF
 

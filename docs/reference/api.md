@@ -2,7 +2,7 @@
 nav_order: 10
 title: Public API
 description: The names, classes, includes and files this theme documents for your site, which stay stable within a major version, and how they may change.
-last_modified_at: 2026-12-25T19:25:56+00:00
+last_modified_at: 2026-12-25T23:47:11+00:00
 ---
 # Public API
 
