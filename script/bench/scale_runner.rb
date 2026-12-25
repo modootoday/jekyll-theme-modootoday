@@ -52,18 +52,37 @@ module Bench
       }
     end
 
-    def run_native_stream(src, dest, opts)
+    def make_loader(opts)
       cfg = JekyllThemeModootoday::Build::Config.new(
         { "modootoday" => { "build" => { "markdown" => "native", "transport" => opts[:transport] || "auto",
                                          "library" => opts[:native_lib], "binary" => opts[:native_bin], "strict" => true } } }
       )
-      loader = JekyllThemeModootoday::Build::NativeLoader.new(cfg)
+      JekyllThemeModootoday::Build::NativeLoader.new(cfg)
+    end
+
+    def audit_stats(loader, dest)
       t0 = Process.clock_gettime(Process::CLOCK_MONOTONIC)
-      data = loader.build_site({ "source" => src, "destination" => dest, "site_url" => "https://example.com",
-                                 "diff_cache" => opts[:diff_cache], "emit_twins" => false })
+      report = loader.audit_site(dest)
+      elapsed = Process.clock_gettime(Process::CLOCK_MONOTONIC) - t0
+      h = report.is_a?(Hash) ? report : {}
+      {
+        "audit_seconds" => elapsed.round(3),
+        "audit_errors" => h["errors"],
+        "audit_warnings" => h["warnings"],
+        "audit_files_scanned" => h["files_scanned"]
+      }
+    end
+
+    def run_native_stream(src, dest, opts)
+      loader = make_loader(opts)
+      payload = { "source" => src, "destination" => dest, "site_url" => "https://example.com",
+                  "diff_cache" => opts[:diff_cache], "emit_twins" => false }
+      payload["flat_urls"] = true if opts[:flat_urls]
+      t0 = Process.clock_gettime(Process::CLOCK_MONOTONIC)
+      data = loader.build_site(payload)
       elapsed = Process.clock_gettime(Process::CLOCK_MONOTONIC) - t0
       stats = data.is_a?(Hash) ? (data["stats"] || {}) : {}
-      {
+      res = {
         "mode" => "native-stream:#{loader.transport}",
         "pages" => opts[:pages],
         "seconds" => elapsed.round(3),
@@ -75,6 +94,8 @@ module Bench
         "fallback_count" => Array(data.is_a?(Hash) ? data["fallback_paths"] : nil).size,
         "sitemap_shards" => stats["sitemap_shards"]
       }
+      res.merge!(audit_stats(loader, dest)) if opts[:audit]
+      res
     end
 
     def edit_pages(src, count)

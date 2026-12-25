@@ -3,7 +3,7 @@
 
 # Synthetic large-site build benchmark for Liquid O(N) & RSS verification (adr:modootoday/20261225014506).
 # Generates N pages inside Dir.mktmpdir (zero files left in repo), runs Jekyll, reports wall time and peak RSS.
-# Usage: ruby script/bench/scale.rb [--pages=N] [--backlinks] [--llms-nav] [--build-ruby] [--diff-cache] [--edit-pages=K] [--markdown-native] [--native-stream] [--transport=ffi|cli] [--native-lib=PATH] [--native-bin=PATH] [--json]
+# Usage: ruby script/bench/scale.rb [--pages=N] [--backlinks] [--llms-nav] [--build-ruby] [--diff-cache] [--edit-pages=K] [--markdown-native] [--native-stream] [--flat-urls] [--audit] [--transport=ffi|cli] [--native-lib=PATH] [--native-bin=PATH] [--json]
 require "fileutils"
 require "json"
 require "optparse"
@@ -63,6 +63,7 @@ def run_bench(opts)
     FileUtils.mkdir_p(src)
     generate_site(src, opts)
     res = opts[:native_stream] ? Bench::ScaleRunner.run_native_stream(src, dest, opts) : run_jekyll(src, dest, opts)
+    res.merge!(Bench::ScaleRunner.audit_stats(Bench::ScaleRunner.make_loader(opts), dest)) if opts[:audit] && !opts[:native_stream]
     if opts[:edit_pages].positive?
       Bench::ScaleRunner.edit_pages(src, opts[:edit_pages])
       warm = opts[:native_stream] ? Bench::ScaleRunner.run_native_stream(src, dest, opts) : run_jekyll(src, dest, opts)
@@ -75,8 +76,8 @@ end
 
 if $PROGRAM_NAME == __FILE__
   opts = { pages: 1000, backlinks: false, llms_nav: false, build_ruby: false, diff_cache: false,
-           edit_pages: 0, markdown_native: false, native_stream: false, transport: nil,
-           native_lib: nil, native_bin: nil, json: false }
+           edit_pages: 0, markdown_native: false, native_stream: false, flat_urls: false, audit: false,
+           transport: nil, native_lib: nil, native_bin: nil, json: false }
   OptionParser.new do |o|
     o.on("--pages=N", Integer) { |v| opts[:pages] = v }
     o.on("--backlinks") { opts[:backlinks] = true }
@@ -86,6 +87,8 @@ if $PROGRAM_NAME == __FILE__
     o.on("--edit-pages=K", Integer) { |v| opts[:edit_pages] = v }
     o.on("--markdown-native") { opts[:markdown_native] = true }
     o.on("--native-stream") { opts[:native_stream] = true }
+    o.on("--flat-urls") { opts[:flat_urls] = true }
+    o.on("--audit") { opts[:audit] = true }
     o.on("--transport=T") { |v| opts[:transport] = v }
     o.on("--native-lib=PATH") { |v| opts[:native_lib] = v }
     o.on("--native-bin=PATH") { |v| opts[:native_bin] = v }

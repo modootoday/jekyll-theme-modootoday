@@ -110,14 +110,15 @@ The tables come from each command's `--help=markdown`.
 Upcoming build-engine flags and the optional native `jekyll-modootoday` CLI (see [Print, academic, and scale](../recipes/standards/print-academic-and-scale.md#4-dual-track-build-engine-and-native-workspace)):
 
 - `modootoday-stubs SRC --precompute [--write | --check]`: deterministically writes `_data/build_index.json` (schema v1) for O(1) Liquid lookups on both Track A and Track B.
-- `modootoday-check SRC SITE --jobs=N`: runs checks in parallel using stdlib `Process.fork` + `IO.pipe` (default `1`, automatic sequential fallback, deterministic sorted output).
+- `modootoday-check SRC SITE --jobs=N`: runs checks in parallel using stdlib `Process.fork` + `IO.pipe` with HTML-file-chunk sharding (default `1`, automatic sequential fallback, deterministic output identical to `--jobs=1`).
 - `jekyll-modootoday` (optional native binary from the `jekyll-theme-modootoday-native` release archive):
 
 | Command | Does |
 | --- | --- |
-| `jekyll-modootoday build` | full native streaming site pipeline (`rayon` chunks, diff cache, `fallback_paths` escape hatch, sharded `sitemapindex`) |
+| `jekyll-modootoday build [--flat-urls]` | full native streaming site pipeline (`SafeRoot` dir cache + direct `write_all`, `rayon::join` chunks, diff cache with `global_digest` skip, optional `--flat-urls`, `fallback_paths` escape hatch, sharded `sitemapindex`) |
 | `jekyll-modootoday batch` | convert a batch of Markdown files via `pulldown-cmark` + Kramdown compatibility layer |
-| `jekyll-modootoday precompute` | build `_data/build_index.json` schema v1 using a `u32`-interned graph |
-| `jekyll-modootoday audit` | streaming bounded-RSS parallel structural, link, JSON-LD, and twin audit |
+| `jekyll-modootoday precompute` | build `_data/build_index.json` schema v1 using a `u32`-interned graph and parallel `scan.rs` |
+| `jekyll-modootoday transform` | transform rendered HTML alerts, badges, kbd, and figures via `jekyll-modootoday-transform` (matching `jekyll_modootoday_transform_html`) |
+| `jekyll-modootoday audit [--baseurl=PREFIX]` | streaming bounded-RSS parallel structural, link (optional `baseurl` prefix strip), JSON-LD, and twin audit |
 | `jekyll-modootoday --version` | print the native CLI version |
 | `jekyll-modootoday --abi-version` | print the C-ABI version (`1`) |
