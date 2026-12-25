@@ -31,7 +31,7 @@ jekyll-theme-modootoday transforme du GitHub Flavored Markdown standard en un si
 ### remote_theme
 
 ```yaml
-remote_theme: modootoday/jekyll-theme-modootoday@v2.8.0
+remote_theme: modootoday/jekyll-theme-modootoday@v2.8.1
 plugins: [jekyll-remote-theme]
 ```
 

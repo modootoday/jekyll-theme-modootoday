@@ -6,6 +6,12 @@ The content rules have their own version header (`md-components v1`) in [RULES.m
 
 ## [Unreleased]
 
+## [2.8.1] - 2026-12-25
+
+Visual: install pins update to `2.8.1` across docs home and install guides; docs `reference/changelog` gains the 2.8.1 entry; no unintended visual changes to starter demos.
+
+2.8.1 fixes GitHub Pages artifact packaging for non-marketplace starters that declare dot-prefixed entries (such as `.well-known`) in `_config.yml` `include:`. Generated `pages.yml` workflows now pass `include-hidden-files: true` to `actions/upload-pages-artifact@v5` for those starters, gated to `>= 2.8.1` so pinned `2.8.0` starters stay drift-free, allowing endpoints such as `/.well-known/mcp.json` to publish reliably.
+
 ### Fixed
 
 - Upload hidden dot-prefixed includes on Pages
@@ -1104,7 +1110,8 @@ Internal development milestones, never released. They are all part of 1.0.0.
 - Example: `sass.silence_deprecations: [import]` for Dart Sass; `llms.txt` per language generated instead of hand-written.
 - Raw `<name>.md` copies in `_site` on GitHub Pages: caused by content files without front matter (rendered by `jekyll-optional-front-matter` and also copied). Front matter is now required and checked.
 
-[Unreleased]: https://github.com/modootoday/jekyll-theme-modootoday/compare/v2.8.0...HEAD
+[Unreleased]: https://github.com/modootoday/jekyll-theme-modootoday/compare/v2.8.1...HEAD
+[2.8.1]: https://github.com/modootoday/jekyll-theme-modootoday/releases/tag/v2.8.1
 [2.8.0]: https://github.com/modootoday/jekyll-theme-modootoday/releases/tag/v2.8.0
 [2.7.0]: https://github.com/modootoday/jekyll-theme-modootoday/releases/tag/v2.7.0
 [2.6.0]: https://github.com/modootoday/jekyll-theme-modootoday/releases/tag/v2.6.0

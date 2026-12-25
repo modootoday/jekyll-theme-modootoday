@@ -13,6 +13,11 @@ Every release, newest first, with the opening words of each change. The full ent
 <!-- spec:docs-index:begin -->
 ## 2.8
 
+### [2.8.1](https://github.com/modootoday/jekyll-theme-modootoday/releases/tag/v2.8.1) – 2026-12-25
+
+- **Fixed (1)**
+  - Upload hidden dot-prefixed includes on Pages
+
 ### [2.8.0](https://github.com/modootoday/jekyll-theme-modootoday/releases/tag/v2.8.0) – 2026-12-25
 
 2.8.0 brings modern AI licensing, discovery, and reader workflows alongside a practical Tier-3 native authoring loop: new opt-in layouts add RSL 1.0 (`layout: rsl` plus `robots.html` `license:`), JSON Feed 1.1…
