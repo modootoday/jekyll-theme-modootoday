@@ -23,7 +23,11 @@ module Modootoday
 
         def extract_title(text, stem)
           text.each_line do |line|
-            if line =~ /marimo\.App\([^)]*\btitle\s*=\s*["']([^"']+)["']/
+            start = line.index("marimo.App(")
+            next unless start
+            finish = line.index(")", start + 11)
+            next unless finish
+            if line[(start + 11)...finish] =~ /\btitle\s*=\s*["']([^"']+)["']/
               t = Regexp.last_match(1).gsub(/[\r\n]/, " ").strip
               return t unless t.empty?
             end

@@ -50,7 +50,7 @@ class I18nRegistryTest < Minitest::Test
 
   def test_every_catalog_has_the_registry_keys
     langs = YAML.safe_load(File.read("#{ROOT}/i18n/languages.yml")).map { |l| l["code"] }
-    assert_equal 23, langs.size
+    assert_equal 30, langs.size
     langs.each do |l|
       assert_equal reg.keys.sort, leaves(YAML.safe_load(File.read("#{ROOT}/i18n/#{l}.yml"))).to_h.keys.sort, l
     end
