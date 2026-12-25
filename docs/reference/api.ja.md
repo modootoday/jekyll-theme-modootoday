@@ -70,7 +70,7 @@ last_modified_at: 2026-12-25T19:25:56+00:00
 | [AI エージェント](../guides/agents.ja.md) | `twin`, `llms`, `llms-full`, `search-chunks` |
 | [設定: robots.txt](../guides/configuration.ja.md#robotstxt-と-ai-クローラー) | `robots`, `sitemap`, `schemamap`, `schema-feed`, `rsl` |
 | [設定: IndexNow](../guides/configuration.ja.md#indexnow) | `indexnow` |
-| [AI エージェント](../guides/agents.ja.md#エッジのコンテンツネゴシエーション) | `security-txt`, `speculation-rules`, `mcp-card` |
+| [AI エージェント](../guides/agents.ja.md#エッジのコンテンツネゴシエーション) | `security-txt`, `speculation-rules`, `mcp-card`, `api-catalog`, `agent-card` |
 | 内部用 | `detail`。詳細ページのレイアウトの土台なので、そのどれかを使ってください |
 
 ## Markdown のルール
@@ -87,9 +87,9 @@ last_modified_at: 2026-12-25T19:25:56+00:00
 | ドキュメントページ | `article.mt-doc` | `.mt-doc-layout` > `.mt-doc-main` と `.mt-doc-aside` (`nav.mt-toc` を含む), `nav.mt-toc-mobile`, `div.mt-doc-bar` (`nav.mt-breadcrumb` とページツールを含む), `.mt-page-meta`, `.mt-page-feedback`, `nav.mt-pagination` | `.mt-toc`・`.mt-toc-mobile` 内の `a[aria-current=location]`、任意の `series:`/`series_order:`（`_includes/modootoday/doc/series.html`）および `modootoday.doc_reading_time` |
 | ドキュメントのサイドバー | `aside.mt-doc-nav` > `nav.mt-sidebar`、`details.mt-sidebar-mobile` | `.mt-sidebar-group`、`.mt-sidebar-title`、リンクの `ul` | `.mt-doc-layout.mt-has-sidebar`、モバイルメニューの `[open]` |
 | ページの操作 | `details.mt-menu.mt-page-actions` | `summary`、`button[data-mt-act=copy\|ai]`、`button[data-mt-print-act]`（`page_actions.print`、`modootoday.print` 有効時）、`a[type="text/markdown"]`、任意の `page_actions.open_in` リンク（`claude`/`chatgpt`/`perplexity`） | `[open]` |
-| エージェント・フィード標準 | `layout: rsl`、`layout: json-feed`、`layout: mcp-card` | RSL 1.0 `rsl.xml`（`xmlns="https://rslstandard.org/rsl"`）、JSON Feed 1.1、`.well-known/mcp.json` | `robots.html` `license:`（`layout: rsl` 自動検出、`false` で無効化） |
+| エージェント・フィード標準 | `layout: rsl`、`layout: json-feed`、`layout: mcp-card`、`layout: api-catalog`、`layout: agent-card` | RSL 1.0 `rsl.xml`（`xmlns="https://rslstandard.org/rsl"`）、JSON Feed 1.1、`.well-known/mcp.json` / `.well-known/mcp/server-card.json`、RFC 9727 `/.well-known/api-catalog`、A2A `/.well-known/agent-card.json` | `robots.html` `license:`（`layout: rsl` 自動検出、`false` で無効化） |
 | 印刷拡張 | `caption[data-table-label]`、`[data-mt-pdf-toc]` | `[data-mt-toc-target="<id>"] .mt-toc-page`、`.mt-workbook-meta`（`print: workbook`） | `tables:`（`print.table`）、`edition:`、`modootoday.print.{header,pdf}` |
-| Search v2 とバックリンク | `search.mt-search`、`.mt-backlinks` | `assets/js/modootoday/chrome/search/{loader,query,fuzzy,rank,facets}.js` | `[data-fuzzy]`、`[data-synonyms]`、`[data-facets]`、`modootoday.backlinks`、`layout: changelog-feed`、`asset_version: hash` |
+| Search v2 とバックリンク | `search.mt-search`、`.mt-backlinks`、`.mt-bl-graph`、`.mt-link-preview` | `assets/js/modootoday/chrome/search/{loader,query,fuzzy,rank,facets}.js`、`assets/js/modootoday/doc/{link-preview,backlinks-graph}.js` | `[data-fuzzy]`、`[data-synonyms]`、`[data-facets]`、`modootoday.backlinks`、`modootoday.backlinks_graph`、`modootoday.link_preview`、`layout: changelog-feed`、`asset_version: hash` |
 | OpenAPI と MCP | `c: tabs`（OpenAPI サンプル）、`script/mcp/docs-mcp.mjs` | `assets/js/modootoday/content/openapi-try.js` | `modootoday-stubs --cms=sveltia`、`search_docs`、`list_pages`、`get_page` |
 | Pagefind・解析・プレビュー | `modootoday.analytics`、`code-preview` | `assets/js/modootoday/content/code-preview.js` | `modootoday.search.engine`、`script/assets/css-manifest.mjs`、`css-hashes.html` |
 | エッジ MCP・仕様・学術出版 | `script/mcp/worker-mcp.mjs`、`script/dev/serve.rb` | `wrangler.toml.example`、`_data/publications.yml` | `--spec=graphql\|asyncapi`、`--academic=bib\|ipynb`、`Accept: text/markdown` |

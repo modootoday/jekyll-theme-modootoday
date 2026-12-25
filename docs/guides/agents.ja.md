@@ -175,4 +175,7 @@ RFC 9116 の脆弱性報告メタデータは、`include: [.well-known]` のう�
 ### RSL と MCP サーバーカード
 
 - **RSL 1.0（`layout: rsl`）**: `xmlns="https://rslstandard.org/rsl"` 準拠の `rsl.xml` を出力し、`contents:`、`permits:`/`prohibits:`（`ai-train`、`ai-input`、`ai-index`、`search`、`ai-all`）、`payment:`、`copyright:`、`terms:` に対応します。`layout: robots` は `layout: rsl` ページを自動検出し、`License: <https://...>` を出力します（`license:` で上書き、`false` で省略）。
-- **MCP サーバーカード（`layout: mcp-card`）**: `include: [.well-known]` のもとで、`protocol_version`、`server_name`、`endpoint`、`transport`、`capabilities`、`resources`、`skills_url`、`documentation_url` を含む静的 `.well-known/mcp.json` を公開します。
+- **MCP サーバーカード（`layout: mcp-card`）**: `include: [.well-known]` のもとで、`protocol_version`、`server_name`、`endpoint`、`transport`、`capabilities`、`resources`、`skills_url`、`documentation_url` を含む静的 `.well-known/mcp.json` または SEP-1649 `.well-known/mcp/server-card.json` を公開します。
+- **API カタログ（`layout: api-catalog`、RFC 9727）**: front matter の `anchor:` と `apis:` から `/.well-known/api-catalog`（`application/linkset+json`）を公開します（`include: [.well-known]`）。
+- **A2A エージェントカード（`layout: agent-card`）**: `agent_name:`（または `title:`。Jekyll が `page.name` をファイル名で上書きするため）、`description:`、`url:`、`version:`、任意の `skills:` で `/.well-known/agent-card.json` を公開します（`include: [.well-known]`）。
+- **Pages 隠しファイル警告とトークン予算**: `modootoday-check` は `.well-known/` スタブが `include-hidden-files: true` のない `actions/upload-pages-artifact@` と併用されている場合に警告し、`--llms-budget[=TOKENS]`（既定 `100000`）でビルド済み `llms*.txt` のトークン見積もり（`ceil(ascii/4 + non_ascii/1.5)`）を検証します。

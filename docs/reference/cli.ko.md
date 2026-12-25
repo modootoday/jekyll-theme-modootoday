@@ -122,6 +122,7 @@ last_modified_at: 2026-12-25T19:25:56+00:00
 - `modootoday-stubs SRC --eject=<ns>/<id>|list [--force] [--write | --check] [--json]`: 단일 컴포넌트의 투영된 `_includes/`, `_sass/`, `assets/` 파일을 `SRC`로 복사합니다(`--force` 없이는 덮어쓰지 않으며 경로 탈출·심볼릭 링크 차단).
 - `modootoday-check SRC SITE --jobs=N`: 표준 라이브러리 `Process.fork` + `IO.pipe`와 HTML 파일 청크 샤딩으로 검사를 병렬 실행합니다(기본 `1`, 미지원 환경 순차 폴백, `--jobs=1`과 동일한 결정론적 출력).
 - `modootoday-check SRC SITE --freshness[=DAYS]`: 오래된 `last_modified_at` 문서와 깨진 백틱 저장소 경로(`lib/`, `script/`, `_includes/`, `assets/`, `crates/`)를 찾는 결정론적 감사입니다(기본 `180`일, 네트워크/LLM 없음, 경고·`--strict` 오류, `--report=json|md` 포함).
+- `modootoday-check SRC SITE --llms-budget[=TOKENS]`: 빌드된 `llms*.txt`의 결정론적 UTF-8 토큰 추정기(`ceil(ascii/4.0 + non_ascii/1.5)`, 기본 `100000`)입니다. 초과 시 경고하며 `--report=json|md`에 `llms_budget` 지표를 포함합니다.
 - `jekyll-modootoday-native`(gem에 포함된 네이티브 번들 설치·점검용 표준 라이브러리 CLI):
 
 | 명령 | 동작 |
@@ -134,9 +135,9 @@ last_modified_at: 2026-12-25T19:25:56+00:00
 
 | 명령 | 동작 |
 | --- | --- |
-| `jekyll-modootoday build [--flat-urls] [--shard-depth=0\|1\|2] [--no-search] [--baseurl=PREFIX] [--theme-shell]` | 전체 네이티브 스트리밍 사이트 빌드(`SafeRoot` 디렉터리 캐시 + 직접 `write_all`, `rayon::join` 청크, `global_digest` 생략 차분 캐시, 25개 언어 Rouge 구문 강조, 선택형 플랫 URL 16진 샤딩, Search v2 `search*.json` 샤드, 선택형 엄격 CSP `--theme-shell`, `fallback_paths`, 샤딩 `sitemapindex`) |
-| `jekyll-modootoday serve --source=DIR --dest=DIR [--port=4000] [--interval-ms=500] [--flat-urls] [--shard-depth=N] [--baseurl=PREFIX] [--theme-shell] [--once]` | 경로 탈출·심볼릭 링크 차단, 엄격 CSP 헤더, `/__mt_reload` SSE 라이브 리로드를 갖춘 루프백 전용(`127.0.0.1`) HTTP 미리보기 서버 |
-| `jekyll-modootoday watch --source=DIR --dest=DIR [--interval-ms=500] [--flat-urls] [--shard-depth=N] [--baseurl=PREFIX] [--theme-shell] [--once]` | 변경 시 증분 `build_site`를 실행하는 무의존성 폴링 감시 루프 |
+| `jekyll-modootoday build [--flat-urls] [--shard-depth=0\|1\|2] [--no-search] [--baseurl=PREFIX] [--title=T] [--lang=L] [--preset=P] [--theme-shell]` | `_config.yml` 기본값(`title`, `lang`, `baseurl`, `modootoday.preset`)을 읽는 전체 네이티브 스트리밍 사이트 빌드(`SafeRoot` 디렉터리 캐시 + 직접 `write_all`, `rayon::join` 청크, `global_digest` 생략 차분 캐시, 25개 언어 Rouge 구문 강조, 선택형 플랫 URL 16진 샤딩, Search v2 `search*.json` 샤드, 선택형 엄격 CSP `--theme-shell`(사이드바·목차·이동 경로·이전/다음·푸터·프리셋 CSS·다크 모드 전환), `fallback_paths`, 샤딩 `sitemapindex`) |
+| `jekyll-modootoday serve --source=DIR --dest=DIR [--port=4000] [--interval-ms=500] [--flat-urls] [--shard-depth=N] [--baseurl=PREFIX] [--title=T] [--lang=L] [--preset=P] [--theme-shell] [--once]` | `_config.yml` 기본값, 경로 탈출·심볼릭 링크 차단, 엄격 CSP 헤더, `/__mt_reload` SSE, 루프백 HTML 응답 전용 `/__mt_reload.js` 자동 리로드를 갖춘 루프백 전용(`127.0.0.1`) HTTP 미리보기 서버 |
+| `jekyll-modootoday watch --source=DIR --dest=DIR [--interval-ms=500] [--flat-urls] [--shard-depth=N] [--baseurl=PREFIX] [--title=T] [--lang=L] [--preset=P] [--theme-shell] [--once]` | `_config.yml` 기본값을 읽고 변경 시 증분 `build_site`를 실행하는 무의존성 폴링 감시 루프 |
 | `jekyll-modootoday batch` | `pulldown-cmark` + 25개 언어 Rouge 하이라이터 + Kramdown 호환 계층으로 Markdown 일괄 변환 |
 | `jekyll-modootoday precompute` | `u32` 인터닝 그래프와 병렬 `scan.rs` 기반 `_data/build_index.json` 스키마 v1 생성 |
 | `jekyll-modootoday transform` | `jekyll-modootoday-transform`으로 HTML 알림·배지·kbd·그림 변환(`jekyll_modootoday_transform_html` 대응) |

@@ -54,4 +54,18 @@ add_header Vary "Accept" always;
 2. コンテンツネゴシエーションで Markdown 版も返す場合は `Vary: Accept` を維持します。
 3. `Speculation-Rules: "/speculation-rules.json"` はそのパスにスタブが配置されている場合のみ付与します。
 
+## 4. デプロイ可能な Markdown ネゴシエーション
+
+依存ゼロのモジュール `script/edge/markdown-negotiate.mjs`（`estimateMarkdownTokens`、`parseAccept`、`prefersMarkdown`、`mapMarkdownCandidates`、`negotiateMarkdown`）と各ランタイム向けアダプターを利用できます。
+
+- Cloudflare Workers: `script/edge/worker-markdown.mjs`
+- Vercel Edge: `script/edge/vercel-markdown.mjs`
+- Deno Deploy: `script/edge/deno-markdown.mjs`
+
+動作:
+
+- `Accept` の q 値を解析し、`text/markdown` が明示的に `q > 0` で指定され `text/html` より優先される場合のみ応答します。
+- URL 正規化前にパストラバーサル（`..`、`.`、`\`、`\0`、`//`）を拒否し、`GET`/`HEAD` 以外は素通しします。
+- 事前ビルド済みの Markdown 版（`/path/index.md` または `/path.md`）を `Content-Type: text/markdown; charset=utf-8`、`Vary: Accept`、`x-markdown-tokens`、任意の `Content-Usage`、RFC 8288 `Link: <path>; rel="alternate"; type="text/html"` 付きで返します。
+
 詳細は [AI エージェント](../../guides/agents.ja.md#エッジのコンテンツネゴシエーション)と [CSP](../csp.ja.md) を参照してください。

@@ -50,4 +50,18 @@ add_header Vary "Accept" always;
 2. Keep `Vary: Accept` enabled if you also serve Markdown twins via content negotiation.
 3. Combine with `Speculation-Rules: "/speculation-rules.json"` only when `docs/speculation-rules.json` (or your site's stub) is deployed at that exact path.
 
+## 4. Deployable Markdown negotiation
+
+Use the zero-dependency module `script/edge/markdown-negotiate.mjs` (`estimateMarkdownTokens`, `parseAccept`, `prefersMarkdown`, `mapMarkdownCandidates`, `negotiateMarkdown`) with thin adapters for each edge runtime:
+
+- Cloudflare Workers: `script/edge/worker-markdown.mjs`
+- Vercel Edge: `script/edge/vercel-markdown.mjs`
+- Deno Deploy: `script/edge/deno-markdown.mjs`
+
+Behavior:
+
+- Parses `Accept` q-values to prefer `text/markdown` over `text/html` only when `text/markdown` is explicitly requested with `q > 0`.
+- Rejects traversal paths (`..`, `.`, `\`, `\0`, `//`) before URL normalization and passes through non-`GET`/`HEAD` requests.
+- Serves matching pre-built Markdown twins (`/path/index.md` or `/path.md`) with `Content-Type: text/markdown; charset=utf-8`, `Vary: Accept`, `x-markdown-tokens`, optional `Content-Usage`, and RFC 8288 `Link: <path>; rel="alternate"; type="text/html"`.
+
 See [AI agents](../../guides/agents.md#edge-content-negotiation) and [CSP](../csp.md).
