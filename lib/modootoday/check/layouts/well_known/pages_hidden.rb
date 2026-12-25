@@ -1,5 +1,6 @@
 # frozen_string_literal: true
 
+require "find"
 require "yaml"
 
 module Modootoday
@@ -9,9 +10,9 @@ module Modootoday
       # while .github/workflows/pages.yml uploads pages without include-hidden-files: true
       # (adr:modootoday/20261225233501).
       module PagesHidden
-        SKIP = %r{(^|/)(_site|_includes|_layouts|_data|vendor|node_modules)/}
+        SKIP_DIRS = %w[_site _includes _layouts _data vendor node_modules .git].freeze
         WK_LAYOUTS = %w[mcp-card api-catalog agent-card security-txt speculation-rules].freeze
-        GLOBS = [".well-known/**/*", ".well-known/*", "**/*.{json,md,txt,xml}"].freeze
+        EXTS = %w[.json .md .txt .xml].freeze
 
         module_function
 
@@ -30,16 +31,24 @@ module Modootoday
           inc = Array(ctx.site_cfg["include"]).map(&:to_s)
           return true if inc.any? { |e| e.start_with?(".") }
 
-          cands = GLOBS.flat_map { |g| Dir.glob(g, base: ctx.src) }.uniq
-          cands.reject { |r| r =~ SKIP }.any? do |rel|
-            path = File.join(ctx.src, rel)
-            next false unless File.file?(path)
+          root = File.expand_path(ctx.src)
+          Find.find(root) do |path|
+            next if path == root
+
+            base = File.basename(path)
+            if File.directory?(path)
+              Find.prune if SKIP_DIRS.include?(base)
+              next
+            end
+            rel = path.delete_prefix("#{root}/")
+            next unless rel.start_with?(".well-known/") || EXTS.include?(File.extname(base))
 
             fm = read_fm(path)
-            next false unless fm.is_a?(Hash) && WK_LAYOUTS.include?(fm["layout"])
+            next unless fm.is_a?(Hash) && WK_LAYOUTS.include?(fm["layout"])
 
-            rel.start_with?(".well-known/") || fm["permalink"].to_s.start_with?("/.well-known/")
+            return true if rel.start_with?(".well-known/") || fm["permalink"].to_s.start_with?("/.well-known/")
           end
+          false
         end
 
         def read_fm(path)

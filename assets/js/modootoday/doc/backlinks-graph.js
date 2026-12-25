@@ -38,7 +38,7 @@ export function init(root) {
     const nav = mount.closest(".mt-backlinks") || mount.parentElement;
     const links = nav ? [...nav.querySelectorAll(".mt-backlinks-list a[href]")] : [];
     const items = links.map((a) => ({ href: a.getAttribute("href") || "", label: (a.textContent || "").trim() || a.getAttribute("href") || "" }))
-      .filter((i) => i.href);
+      .filter((i) => i.href && !/^\s*(?:javascript|data|vbscript):/i.test(i.href));
     if (items.length === 0) { return; }
 
     const cx = 240, cy = 150, radius = 104;

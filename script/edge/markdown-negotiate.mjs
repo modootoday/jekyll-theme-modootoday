@@ -107,14 +107,19 @@ export async function negotiateMarkdown(request, fetchAsset, options = {}) {
   for (const cand of cands) {
     const res = await fetchAsset(cand);
     if (!res || !res.ok) { continue; }
-    const body = await res.text();
     const headers = new Headers();
     headers.set("Content-Type", "text/markdown; charset=utf-8");
     headers.set("Vary", mergeVary(res.headers?.get("vary")));
-    headers.set("x-markdown-tokens", String(estimateMarkdownTokens(body)));
     headers.set("Link", `<${url.pathname}>; rel="alternate"; type="text/html"`);
-    if (options.contentUsage) { headers.set("Content-Usage", String(options.contentUsage)); }
-    return new Response(method === "HEAD" ? null : body, { status: 200, headers });
+    if (options.contentUsage) {
+      headers.set("Content-Usage", String(options.contentUsage).replace(/[\r\n]+/g, " ").trim());
+    }
+    if (method === "HEAD") {
+      return new Response(null, { status: 200, headers });
+    }
+    const body = await res.text();
+    headers.set("x-markdown-tokens", String(estimateMarkdownTokens(body)));
+    return new Response(body, { status: 200, headers });
   }
   return null;
 }
