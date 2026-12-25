@@ -28,7 +28,7 @@ module Modootoday
         end
 
         def find_stubs(ctx)
-          cands = ([".well-known/mcp.json"] + Dir.glob("**/*.json", base: ctx.src)).uniq.sort
+          cands = ([".well-known/mcp.json", ".well-known/mcp/server-card.json"] + Dir.glob("**/*.json", base: ctx.src)).uniq.sort
           cands.reject { |r| r =~ SKIP }.filter_map do |rel|
             path = File.join(ctx.src, rel)
             next unless File.file?(path)

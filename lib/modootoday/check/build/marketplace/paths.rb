@@ -15,7 +15,7 @@ module Modootoday
           humans.txt matrix mta-sts.txt nodeinfo nostr.json
           oauth-authorization-server oauth-protected-resource openid-configuration
           passkey-endpoints privacy-sandbox-attestations.json related-website-set.json
-          mcp.json security.txt traffic-advice webauthn webfinger
+          api-catalog agent-card.json mcp mcp.json security.txt traffic-advice webauthn webfinger
         ].freeze
 
         module_function

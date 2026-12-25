@@ -18,6 +18,9 @@ require_relative "layouts/well_known/speculation_rules"
 require_relative "layouts/well_known/rsl"
 require_relative "layouts/well_known/json_feed"
 require_relative "layouts/well_known/mcp_card"
+require_relative "layouts/well_known/api_catalog"
+require_relative "layouts/well_known/agent_card"
+require_relative "layouts/well_known/pages_hidden"
 
 module Modootoday
   module Check
