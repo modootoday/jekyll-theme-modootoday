@@ -6,7 +6,7 @@ translation_of: true
 nav_order: 110
 title: 인쇄, 학술 변환, 대규모 벤치마크
 description: 제본 여백과 2단 논문 인쇄, 표준 라이브러리 SVG QR 코드, Marimo 노트북, APA/IEEE 인용, 1,000페이지 규모 벤치마크 사용 방법입니다.
-last_modified_at: 2026-12-25T06:34:53+00:00
+last_modified_at: 2026-12-25T06:51:23+00:00
 ---
 # 인쇄, 학술 변환, 대규모 벤치마크
 
@@ -62,6 +62,6 @@ ruby script/bench/scale.rb --pages=1000
 
 전송 선택(`transport: auto | ffi | cli`)은 인프로세스 `Fiddle` FFI를 우선 사용하고 CLI, 순수 Ruby 순으로 폴백합니다(`strict: true` 제외). 환경 변수 재정의: `JEKYLL_MODOOTODAY_LIB`, `JEKYLL_MODOOTODAY_BIN`, `JEKYLL_MODOOTODAY_TRANSPORT`, `JEKYLL_MODOOTODAY_REQUIRE_NATIVE`.
 
-페이지 단위 차분 캐시(`.jekyll-cache/jekyll-theme-modootoday/v1/`)와 Track B 전체 `page.output` `OutputCache`(`.jekyll-cache/jekyll-theme-modootoday/v1/pages/`)는 `mtime+size` 빠른 경로와 SHA-256 검증을 사용하며 전역 집계 레이아웃(`llms`, `llms-full`, `sitemap`, `search`, `search-chunks`, `feed`, `podcast-feed`, `changelog-feed`, `schemamap`, `schema-feed`, `directory`, `blog`, `news`)은 항상 건너뜁니다. 벤치마크(`150p`, `1,000p`, `5,000p`, 실제 `docs/` `345p`, `10k`/`50k`/`100k`)는 `script/bench/scale.rb`(선택형 `--flat-urls`, `--audit`)로 콜드/웜 시간과 최대 RSS를 측정합니다. 측정된 `100,000p` Tier-3 기준치: 콜드 `108.170s`, 5페이지 웜 `3.383s`, 최대 RSS `476.3 MiB`(Wave-2 재측정 후 갱신 예정).
+페이지 단위 차분 캐시(`.jekyll-cache/jekyll-theme-modootoday/v1/`)와 Track B 전체 `page.output` `OutputCache`(`.jekyll-cache/jekyll-theme-modootoday/v1/pages/`)는 `mtime+size` 빠른 경로와 SHA-256 검증을 사용하며 전역 집계 레이아웃(`llms`, `llms-full`, `sitemap`, `search`, `search-chunks`, `feed`, `podcast-feed`, `changelog-feed`, `schemamap`, `schema-feed`, `directory`, `blog`, `news`)은 항상 건너뜁니다. 벤치마크(`150p`, `1,000p`, `5,000p`, 실제 `docs/` `405p`, `10k`/`50k`/`100k`)는 `script/bench/scale.rb`(선택형 `--flat-urls`, `--audit`)로 콜드/웜 시간과 최대 RSS를 측정합니다. Wave-2 `100,000p` Tier-3(`Fiddle .so`) 실측치는 pretty URL 기준 콜드 `112.599s`, 5페이지 웜 `3.041s`, 최대 RSS `442.5 MiB`이며 `--flat-urls` 기준 콜드 `31.226s`(`3,202.4 p/s`), 웜 `2.778s`, 최대 RSS `443.9 MiB`입니다(`10k --flat-urls`는 콜드 `0.955s`, `audit` `0.224s`, 오류/경고 0). 실제 `docs/`(`405p`)에서는 3페이지 수정 시 `OutputCache`가 `321/324`(`99.1%`) 적중해 `27.079s`(기준 `66.473s`)에 끝나며, `build-ruby`는 `51.000s`, `modootoday-check --jobs=4`는 `6.331s`(`1.52x`), 네이티브 `audit --baseurl`은 `0.438s`(오류 0, 경고 0)를 기록했습니다. 단일 `docs/` 디렉터리에 플랫 파일 `200,000`개를 두면 ext4 디렉터리 조회 때문에 `audit`이 `105.62s` 걸리므로 초대규모 플랫 사이트는 하위 디렉터리 샤딩을 권장합니다.
 
 자세한 내용은 [학술 출판과 노트북](../media/academic-publishing.ko.md)과 [인쇄 및 PDF 마이그레이션](../print-migration.ko.md)을 참고하세요.

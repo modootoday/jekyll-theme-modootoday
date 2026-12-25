@@ -2,7 +2,7 @@
 nav_order: 110
 title: Print, academic, and scale
 description: Use binding margins, 2-column papers, stdlib SVG QR codes, Marimo notebooks, APA/IEEE CSL citations, and the 1,000-page scale benchmark.
-last_modified_at: 2026-12-25T06:34:53+00:00
+last_modified_at: 2026-12-25T06:51:23+00:00
 ---
 # Print, academic, and scale
 
@@ -58,6 +58,6 @@ The optional 8-crate, 4-layer acyclic Rust workspace (`crates/Cargo.toml`, `publ
 
 Transport selection (`transport: auto | ffi | cli`) prefers in-process `Fiddle` FFI, falls back to the CLI binary, then pure Ruby (unless `strict: true`). Environment overrides: `JEKYLL_MODOOTODAY_LIB`, `JEKYLL_MODOOTODAY_BIN`, `JEKYLL_MODOOTODAY_TRANSPORT`, `JEKYLL_MODOOTODAY_REQUIRE_NATIVE`.
 
-The page-level differential cache (`.jekyll-cache/jekyll-theme-modootoday/v1/`) and Track B full `page.output` `OutputCache` (`.jekyll-cache/jekyll-theme-modootoday/v1/pages/`) use an `mtime+size` fast-path verified by SHA-256 and always skip global aggregate layouts (`llms`, `llms-full`, `sitemap`, `search`, `search-chunks`, `feed`, `podcast-feed`, `changelog-feed`, `schemamap`, `schema-feed`, `directory`, `blog`, `news`). Benchmark tiers (`150p`, `1,000p`, `5,000p`, real `docs/` `345p`, plus `10k`/`50k`/`100k`) run via `script/bench/scale.rb` (with optional `--flat-urls` and `--audit`) tracking cold wall time, warm edit time, and peak RSS. Measured `100,000p` Tier-3 baseline: `108.170s` cold, `3.383s` warm 5-page edit, `476.3 MiB` peak RSS (Wave-2 numbers pending re-benchmark).
+The page-level differential cache (`.jekyll-cache/jekyll-theme-modootoday/v1/`) and Track B full `page.output` `OutputCache` (`.jekyll-cache/jekyll-theme-modootoday/v1/pages/`) use an `mtime+size` fast-path verified by SHA-256 and always skip global aggregate layouts (`llms`, `llms-full`, `sitemap`, `search`, `search-chunks`, `feed`, `podcast-feed`, `changelog-feed`, `schemamap`, `schema-feed`, `directory`, `blog`, `news`). Benchmark tiers (`150p`, `1,000p`, `5,000p`, real `docs/` `405p`, plus `10k`/`50k`/`100k`) run via `script/bench/scale.rb` (with optional `--flat-urls` and `--audit`) tracking cold wall time, warm edit time, and peak RSS. Measured Wave-2 `100,000p` Tier-3 (`Fiddle .so`): `112.599s` cold / `3.041s` warm / `442.5 MiB` RSS (pretty URLs), and `31.226s` cold (`3,202.4 p/s`) / `2.778s` warm / `443.9 MiB` RSS (`--flat-urls`; `10k --flat-urls` hits `0.955s` cold and `0.224s` audit at 0 errors/warnings). On real `docs/` (`405p`), `OutputCache` hits `321/324` (`99.1%`) on a 3-page edit (`27.079s` vs `66.473s` baseline), `build-ruby` runs in `51.000s`, `modootoday-check --jobs=4` runs in `6.331s` (`1.52x`), and native `audit --baseurl` runs in `0.438s` (0 errors, 0 warnings). Note that placing `200,000` flat files in a single `docs/` directory slows single-dir ext4 `audit` lookups (`105.62s`); shard output subdirectories for ultra-scale flat sites.
 
 See [Academic publishing](../media/academic-publishing.md) and [Print and PDF migration](../print-migration.md).

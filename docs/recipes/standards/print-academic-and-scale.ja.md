@@ -6,7 +6,7 @@ translation_of: true
 nav_order: 110
 title: 印刷・学術変換・規模ベンチマーク
 description: 製本余白と 2 段組み論文、標準ライブラリ SVG QR コード、Marimo ノートブック、APA/IEEE 引用、1,000 ページ規模計測の手順です。
-last_modified_at: 2026-12-25T06:34:53+00:00
+last_modified_at: 2026-12-25T06:51:23+00:00
 ---
 # 印刷・学術変換・規模ベンチマーク
 
@@ -62,6 +62,6 @@ ruby script/bench/scale.rb --pages=1000
 
 トランスポート選択（`transport: auto | ffi | cli`）はインプロセス `Fiddle` FFI を優先し、CLI、純粋 Ruby の順にフォールバックします（`strict: true` を除く）。環境変数上書き: `JEKYLL_MODOOTODAY_LIB`、`JEKYLL_MODOOTODAY_BIN`、`JEKYLL_MODOOTODAY_TRANSPORT`、`JEKYLL_MODOOTODAY_REQUIRE_NATIVE`。
 
-ページ単位の差分キャッシュ（`.jekyll-cache/jekyll-theme-modootoday/v1/`）と Track B の全 `page.output` `OutputCache`（`.jekyll-cache/jekyll-theme-modootoday/v1/pages/`）は `mtime+size` 高速判定と SHA-256 検証を使い、全体集計レイアウト（`llms`、`llms-full`、`sitemap`、`search`、`search-chunks`、`feed`、`podcast-feed`、`changelog-feed`、`schemamap`、`schema-feed`、`directory`、`blog`、`news`）は常にスキップします。ベンチマーク（`150p`、`1,000p`、`5,000p`、実 `docs/` `345p`、`10k`/`50k`/`100k`）は `script/bench/scale.rb`（任意 `--flat-urls`、`--audit`）でコールド・ウォーム時間と最大 RSS を計測します。実測 `100,000p` Tier-3 基準値: コールド `108.170s`、5 ページウォーム `3.383s`、最大 RSS `476.3 MiB`（Wave-2 再計測後に更新予定）。
+ページ単位の差分キャッシュ（`.jekyll-cache/jekyll-theme-modootoday/v1/`）と Track B の全 `page.output` `OutputCache`（`.jekyll-cache/jekyll-theme-modootoday/v1/pages/`）は `mtime+size` 高速判定と SHA-256 検証を使い、全体集計レイアウト（`llms`、`llms-full`、`sitemap`、`search`、`search-chunks`、`feed`、`podcast-feed`、`changelog-feed`、`schemamap`、`schema-feed`、`directory`、`blog`、`news`）は常にスキップします。ベンチマーク（`150p`、`1,000p`、`5,000p`、実 `docs/` `405p`、`10k`/`50k`/`100k`）は `script/bench/scale.rb`（任意 `--flat-urls`、`--audit`）でコールド・ウォーム時間と最大 RSS を計測します。Wave-2 の `100,000p` Tier-3（`Fiddle .so`）実測値は、pretty URL でコールド `112.599s`・5 ページウォーム `3.041s`・最大 RSS `442.5 MiB`、`--flat-urls` でコールド `31.226s`（`3,202.4 p/s`）・ウォーム `2.778s`・最大 RSS `443.9 MiB` です（`10k --flat-urls` はコールド `0.955s`、`audit` `0.224s`、エラー・警告 0）。実 `docs/`（`405p`）では 3 ページ編集時に `OutputCache` が `321/324`（`99.1%`）ヒットし `27.079s`（基準 `66.473s`）、`build-ruby` は `51.000s`、`modootoday-check --jobs=4` は `6.331s`（`1.52x`）、ネイティブ `audit --baseurl` は `0.438s`（エラー 0・警告 0）でした。単一の `docs/` にフラットファイル `200,000` 個を置くと ext4 ディレクトリー走査で `audit` が `105.62s` かかるため、超大規模フラット構成ではサブディレクトリー分割を推奨します。
 
 詳細は [学術出版とノートブック](../media/academic-publishing.ja.md)と [印刷と PDF の移行](../print-migration.ja.md) を参照してください。
