@@ -31,7 +31,7 @@ last_modified_at: 2026-12-25T20:28:49+00:00
 ### remote_theme
 
 ```yaml
-remote_theme: modootoday/jekyll-theme-modootoday@v2.8.0
+remote_theme: modootoday/jekyll-theme-modootoday@v2.8.1
 plugins: [jekyll-remote-theme]
 ```
 
