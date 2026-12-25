@@ -11,7 +11,7 @@ toc: {label: في هذه الصفحة}
 anchor: {label: "رابط إلى القسم: [name]"}
 theme: {toggle: الوضع الداكن}
 sidebar: {label: "المستندات"}
-page_actions: {label: "إجراءات الصفحة", copy: "نسخ الصفحة", copy_ai: "نسخ للذكاء الاصطناعي", view: "عرض بصيغة Markdown", source: "المصدر", offline_save: "إتاحة دون اتصال", offline_saved: "حُفظت للقراءة دون اتصال", offline_remove: "إزالة النسخة المحفوظة", offline_removed: "أُزيلت النسخة المحفوظة", print: "طباعة / حفظ بصيغة PDF"}
+page_actions: {label: "إجراءات الصفحة", copy: "نسخ الصفحة", copy_ai: "نسخ للذكاء الاصطناعي", view: "عرض بصيغة Markdown", source: "المصدر", offline_save: "إتاحة دون اتصال", offline_saved: "حُفظت للقراءة دون اتصال", offline_remove: "إزالة النسخة المحفوظة", offline_removed: "أُزيلت النسخة المحفوظة", print: "طباعة / حفظ بصيغة PDF", open_claude: "افتح في Claude", open_chatgpt: "افتح في ChatGPT", open_perplexity: "افتح في Perplexity"}
 breadcrumb: {label: مسار التنقل}
 nav: {label: القائمة الرئيسية, back_to_top: العودة إلى الأعلى, menu: القائمة}
 pagination: {label: الصفحات, prev: السابق, next: التالي}
@@ -21,7 +21,7 @@ diagram: {label: مخطط, source: مصدر المخطط}
 math: {label: "الصيغة [n]"}
 search: {label: بحث}
 filter: {label: "تصفية", count: "المعروض: [n]"}
-page: {edit: تعديل هذه الصفحة, updated: آخر تحديث, built: "مبني من [commit]", issue: "الإبلاغ عن مشكلة", helpful: "هل كانت هذه الصفحة مفيدة؟", helpful_yes: "نعم", helpful_no: "لا", discuss: "ناقش"}
+page: {edit: تعديل هذه الصفحة, updated: آخر تحديث, built: "مبني من [commit]", issue: "الإبلاغ عن مشكلة", helpful: "هل كانت هذه الصفحة مفيدة؟", helpful_yes: "نعم", helpful_no: "لا", discuss: "ناقش", feedback_thanks: "شكرًا لملاحظاتك.", feedback_error: "تعذر إرسال الملاحظات.", feedback_comment_placeholder: "تعليق اختياري", feedback_send: "إرسال"}
 languages: {label: اللغات}
 post: {date_format: "%Y-%m-%d", author: عن الكاتب, related: مقالات ذات صلة, share: مشاركة}
 fallback: {notice: لم تُترجم هذه الصفحة بعد، لذا تُعرض باللغة الإنجليزية.}

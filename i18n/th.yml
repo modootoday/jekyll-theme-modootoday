@@ -11,7 +11,7 @@ toc: {label: ในหน้านี้}
 anchor: {label: "ลิงก์ไปยังหัวข้อ: [name]"}
 theme: {toggle: โหมดมืด}
 sidebar: {label: "เอกสาร"}
-page_actions: {label: "การทำงานกับหน้า", copy: "คัดลอกหน้า", copy_ai: "คัดลอกสำหรับ AI", view: "ดูเป็น Markdown", source: "ที่มา", offline_save: "ทำให้ใช้งานแบบออฟไลน์ได้", offline_saved: "บันทึกไว้อ่านแบบออฟไลน์แล้ว", offline_remove: "ลบสำเนาออฟไลน์", offline_removed: "ลบสำเนาออฟไลน์แล้ว", print: "พิมพ์ / บันทึกเป็น PDF"}
+page_actions: {label: "การทำงานกับหน้า", copy: "คัดลอกหน้า", copy_ai: "คัดลอกสำหรับ AI", view: "ดูเป็น Markdown", source: "ที่มา", offline_save: "ทำให้ใช้งานแบบออฟไลน์ได้", offline_saved: "บันทึกไว้อ่านแบบออฟไลน์แล้ว", offline_remove: "ลบสำเนาออฟไลน์", offline_removed: "ลบสำเนาออฟไลน์แล้ว", print: "พิมพ์ / บันทึกเป็น PDF", open_claude: "เปิดใน Claude", open_chatgpt: "เปิดใน ChatGPT", open_perplexity: "เปิดใน Perplexity"}
 breadcrumb: {label: เส้นทางนำทาง}
 nav: {label: เมนูหลัก, back_to_top: กลับขึ้นด้านบน, menu: เมนู}
 pagination: {label: หน้า, prev: ก่อนหน้า, next: ถัดไป}
@@ -21,7 +21,7 @@ diagram: {label: แผนภาพ, source: ซอร์สของแผน�
 math: {label: "สูตร [n]"}
 search: {label: ค้นหา}
 filter: {label: "กรอง", count: "แสดง [n] รายการ"}
-page: {edit: แก้ไขหน้านี้, updated: อัปเดตล่าสุด, built: "สร้างจาก [commit]", issue: "รายงานปัญหา", helpful: "หน้านี้มีประโยชน์ไหม", helpful_yes: "ใช่", helpful_no: "ไม่", discuss: "พูดคุย"}
+page: {edit: แก้ไขหน้านี้, updated: อัปเดตล่าสุด, built: "สร้างจาก [commit]", issue: "รายงานปัญหา", helpful: "หน้านี้มีประโยชน์ไหม", helpful_yes: "ใช่", helpful_no: "ไม่", discuss: "พูดคุย", feedback_thanks: "ขอบคุณสำหรับความคิดเห็น", feedback_error: "ไม่สามารถส่งความคิดเห็นได้", feedback_comment_placeholder: "ความคิดเห็นเพิ่มเติม", feedback_send: "ส่ง"}
 languages: {label: ภาษา}
 post: {date_format: "%d/%m/%Y", author: เกี่ยวกับผู้เขียน, related: บทความที่เกี่ยวข้อง, share: แชร์}
 fallback: {notice: หน้านี้ยังไม่ได้แปล จึงแสดงเป็นภาษาอังกฤษ}

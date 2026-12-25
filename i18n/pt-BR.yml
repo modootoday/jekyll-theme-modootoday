@@ -11,7 +11,7 @@ toc: {label: Nesta página}
 anchor: {label: "Link para a seção: [name]"}
 theme: {toggle: Modo escuro}
 sidebar: {label: "Documentação"}
-page_actions: {label: "Ações da página", copy: "Copiar página", copy_ai: "Copiar para IA", view: "Ver como Markdown", source: "Fonte", offline_save: "Disponibilizar offline", offline_saved: "Salvo para leitura offline", offline_remove: "Remover cópia offline", offline_removed: "Cópia offline removida", print: "Imprimir / Salvar como PDF"}
+page_actions: {label: "Ações da página", copy: "Copiar página", copy_ai: "Copiar para IA", view: "Ver como Markdown", source: "Fonte", offline_save: "Disponibilizar offline", offline_saved: "Salvo para leitura offline", offline_remove: "Remover cópia offline", offline_removed: "Cópia offline removida", print: "Imprimir / Salvar como PDF", open_claude: "Abrir no Claude", open_chatgpt: "Abrir no ChatGPT", open_perplexity: "Abrir no Perplexity"}
 breadcrumb: {label: Trilha de navegação}
 nav: {label: Menu principal, back_to_top: Voltar ao topo, menu: Menu}
 pagination: {label: Páginas, prev: Anterior, next: Próxima}
@@ -21,7 +21,7 @@ diagram: {label: Diagrama, source: Código do diagrama}
 math: {label: "Fórmula [n]"}
 search: {label: Pesquisar}
 filter: {label: "Filtrar", count: "[n] exibidos"}
-page: {edit: Editar esta página, updated: Última atualização, built: "Gerado a partir de [commit]", issue: "Relatar um problema", helpful: "Esta página foi útil?", helpful_yes: "Sim", helpful_no: "Não", discuss: "Discutir"}
+page: {edit: Editar esta página, updated: Última atualização, built: "Gerado a partir de [commit]", issue: "Relatar um problema", helpful: "Esta página foi útil?", helpful_yes: "Sim", helpful_no: "Não", discuss: "Discutir", feedback_thanks: "Obrigado pelo seu feedback.", feedback_error: "Não foi possível enviar o feedback.", feedback_comment_placeholder: "Comentário opcional", feedback_send: "Enviar"}
 languages: {label: Idiomas}
 post: {date_format: "%d/%m/%Y", author: Sobre o autor, related: Posts relacionados, share: Compartilhar}
 fallback: {notice: "Esta página ainda não foi traduzida, por isso aparece em inglês."}

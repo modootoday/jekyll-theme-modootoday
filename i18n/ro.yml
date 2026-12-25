@@ -11,7 +11,7 @@ toc: {label: Pe această pagină}
 anchor: {label: "Link către secțiune: [name]"}
 theme: {toggle: Mod întunecat}
 sidebar: {label: "Documentație"}
-page_actions: {label: "Acțiuni pentru pagină", copy: "Copiază pagina", copy_ai: "Copiază pentru AI", view: "Vezi ca Markdown", source: "Sursă", offline_save: "Disponibil offline", offline_saved: "Salvată pentru citire offline", offline_remove: "Elimină copia offline", offline_removed: "Copia offline a fost eliminată", print: "Tipărește / Salvează ca PDF"}
+page_actions: {label: "Acțiuni pentru pagină", copy: "Copiază pagina", copy_ai: "Copiază pentru AI", view: "Vezi ca Markdown", source: "Sursă", offline_save: "Disponibil offline", offline_saved: "Salvată pentru citire offline", offline_remove: "Elimină copia offline", offline_removed: "Copia offline a fost eliminată", print: "Tipărește / Salvează ca PDF", open_claude: "Deschide în Claude", open_chatgpt: "Deschide în ChatGPT", open_perplexity: "Deschide în Perplexity"}
 breadcrumb: {label: Traseu de navigare}
 nav: {label: Meniu principal, back_to_top: Înapoi sus, menu: Meniu}
 pagination: {label: Pagini, prev: Anterioara, next: Următoarea}
@@ -21,7 +21,7 @@ diagram: {label: Diagramă, source: Sursa diagramei}
 math: {label: "Formula [n]"}
 search: {label: Caută}
 filter: {label: "Filtrează", count: "[n] afișate"}
-page: {edit: Editează pagina, updated: Ultima actualizare, built: "Construit din [commit]", issue: "Raportează o problemă", helpful: "Ți-a fost utilă această pagină?", helpful_yes: "Da", helpful_no: "Nu", discuss: "Discută"}
+page: {edit: Editează pagina, updated: Ultima actualizare, built: "Construit din [commit]", issue: "Raportează o problemă", helpful: "Ți-a fost utilă această pagină?", helpful_yes: "Da", helpful_no: "Nu", discuss: "Discută", feedback_thanks: "Mulțumim pentru feedback.", feedback_error: "Nu s-a putut trimite feedbackul.", feedback_comment_placeholder: "Comentariu opțional", feedback_send: "Trimite"}
 languages: {label: Limbi}
 post: {date_format: "%d.%m.%Y", author: Despre autor, related: Articole similare, share: Distribuie}
 fallback: {notice: "Această pagină nu a fost încă tradusă, așa că este afișată în engleză."}

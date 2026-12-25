@@ -11,7 +11,7 @@ toc: {label: ഈ പേജിൽ}
 anchor: {label: "വിഭാഗത്തിലേക്കുള്ള ലിങ്ക്: [name]"}
 theme: {toggle: ഡാർക്ക് മോഡ്}
 sidebar: {label: "ഡോക്യുമെന്റേഷൻ"}
-page_actions: {label: "പേജ് പ്രവർത്തനങ്ങൾ", copy: "പേജ് പകർത്തുക", copy_ai: "AI-ക്കായി പകർത്തുക", view: "Markdown ആയി കാണുക", source: "ഉറവിടം", offline_save: "ഓഫ്‌ലൈനായി ലഭ്യമാക്കുക", offline_saved: "ഓഫ്‌ലൈൻ വായനയ്ക്കായി സംരക്ഷിച്ചു", offline_remove: "ഓഫ്‌ലൈൻ പകർപ്പ് നീക്കുക", offline_removed: "ഓഫ്‌ലൈൻ പകർപ്പ് നീക്കി", print: "പ്രിന്റ് ചെയ്യുക / PDF ആയി സംരക്ഷിക്കുക"}
+page_actions: {label: "പേജ് പ്രവർത്തനങ്ങൾ", copy: "പേജ് പകർത്തുക", copy_ai: "AI-ക്കായി പകർത്തുക", view: "Markdown ആയി കാണുക", source: "ഉറവിടം", offline_save: "ഓഫ്‌ലൈനായി ലഭ്യമാക്കുക", offline_saved: "ഓഫ്‌ലൈൻ വായനയ്ക്കായി സംരക്ഷിച്ചു", offline_remove: "ഓഫ്‌ലൈൻ പകർപ്പ് നീക്കുക", offline_removed: "ഓഫ്‌ലൈൻ പകർപ്പ് നീക്കി", print: "പ്രിന്റ് ചെയ്യുക / PDF ആയി സംരക്ഷിക്കുക", open_claude: "Claude-ൽ തുറക്കുക", open_chatgpt: "ChatGPT-ൽ തുറക്കുക", open_perplexity: "Perplexity-ൽ തുറക്കുക"}
 breadcrumb: {label: നാവിഗേഷൻ പാത}
 nav: {label: പ്രധാന മെനു, back_to_top: മുകളിലേക്ക്, menu: മെനു}
 pagination: {label: പേജുകൾ, prev: മുമ്പത്തേത്, next: അടുത്തത്}
@@ -21,7 +21,7 @@ diagram: {label: ഡയഗ്രം, source: ഡയഗ്രം ഉറവിട�
 math: {label: "സൂത്രവാക്യം [n]"}
 search: {label: തിരയുക}
 filter: {label: "ഫിൽട്ടർ", count: "[n] എണ്ണം കാണിക്കുന്നു"}
-page: {edit: ഈ പേജ് എഡിറ്റ് ചെയ്യുക, updated: അവസാനം പുതുക്കിയത്, built: "[commit] ൽ നിന്ന് നിർമ്മിച്ചത്", issue: "പ്രശ്നം റിപ്പോർട്ട് ചെയ്യുക", helpful: "ഈ പേജ് സഹായകമായോ?", helpful_yes: "അതെ", helpful_no: "ഇല്ല", discuss: "ചർച്ച ചെയ്യുക"}
+page: {edit: ഈ പേജ് എഡിറ്റ് ചെയ്യുക, updated: അവസാനം പുതുക്കിയത്, built: "[commit] ൽ നിന്ന് നിർമ്മിച്ചത്", issue: "പ്രശ്നം റിപ്പോർട്ട് ചെയ്യുക", helpful: "ഈ പേജ് സഹായകമായോ?", helpful_yes: "അതെ", helpful_no: "ഇല്ല", discuss: "ചർച്ച ചെയ്യുക", feedback_thanks: "നിങ്ങളുടെ അഭിപ്രായത്തിന് നന്ദി.", feedback_error: "അഭിപ്രായം അയയ്ക്കാനായില്ല.", feedback_comment_placeholder: "ഓപ്ഷണൽ അഭിപ്രായം", feedback_send: "അയയ്ക്കുക"}
 languages: {label: ഭാഷകൾ}
 post: {date_format: "%d-%m-%Y", author: ലേഖകനെക്കുറിച്ച്, related: ബന്ധപ്പെട്ട പോസ്റ്റുകൾ, share: പങ്കിടുക}
 fallback: {notice: "ഈ പേജ് ഇതുവരെ വിവർത്തനം ചെയ്തിട്ടില്ല, അതിനാൽ ഇംഗ്ലീഷിൽ കാണിക്കുന്നു."}

@@ -11,7 +11,7 @@ toc: {label: Σε αυτή τη σελίδα}
 anchor: {label: "Σύνδεσμος στην ενότητα: [name]"}
 theme: {toggle: Σκούρο θέμα}
 sidebar: {label: "Τεκμηρίωση"}
-page_actions: {label: "Ενέργειες σελίδας", copy: "Αντιγραφή σελίδας", copy_ai: "Αντιγραφή για ΤΝ", view: "Προβολή ως Markdown", source: "Πηγή", offline_save: "Διαθεσιμότητα εκτός σύνδεσης", offline_saved: "Αποθηκεύτηκε εκτός σύνδεσης", offline_remove: "Αφαίρεση αντιγράφου", offline_removed: "Το αντίγραφο αφαιρέθηκε", print: "Εκτύπωση / Αποθήκευση ως PDF"}
+page_actions: {label: "Ενέργειες σελίδας", copy: "Αντιγραφή σελίδας", copy_ai: "Αντιγραφή για ΤΝ", view: "Προβολή ως Markdown", source: "Πηγή", offline_save: "Διαθεσιμότητα εκτός σύνδεσης", offline_saved: "Αποθηκεύτηκε εκτός σύνδεσης", offline_remove: "Αφαίρεση αντιγράφου", offline_removed: "Το αντίγραφο αφαιρέθηκε", print: "Εκτύπωση / Αποθήκευση ως PDF", open_claude: "Άνοιγμα στο Claude", open_chatgpt: "Άνοιγμα στο ChatGPT", open_perplexity: "Άνοιγμα στο Perplexity"}
 breadcrumb: {label: Διαδρομή πλοήγησης}
 nav: {label: Κύριο μενού, back_to_top: Επιστροφή στην κορυφή, menu: Μενού}
 pagination: {label: Σελίδες, prev: Προηγούμενη, next: Επόμενη}
@@ -21,7 +21,7 @@ diagram: {label: Διάγραμμα, source: Πηγή διαγράμματος}
 math: {label: "Τύπος [n]"}
 search: {label: Αναζήτηση}
 filter: {label: "Φιλτράρισμα", count: "Εμφανίζονται: [n]"}
-page: {edit: Επεξεργασία σελίδας, updated: Τελευταία ενημέρωση, built: "Δημιουργήθηκε από [commit]", issue: "Αναφορά προβλήματος", helpful: "Σας βοήθησε αυτή η σελίδα;", helpful_yes: "Ναι", helpful_no: "Όχι", discuss: "Συζήτηση"}
+page: {edit: Επεξεργασία σελίδας, updated: Τελευταία ενημέρωση, built: "Δημιουργήθηκε από [commit]", issue: "Αναφορά προβλήματος", helpful: "Σας βοήθησε αυτή η σελίδα;", helpful_yes: "Ναι", helpful_no: "Όχι", discuss: "Συζήτηση", feedback_thanks: "Ευχαριστούμε για τα σχόλιά σας.", feedback_error: "Αποτυχία αποστολής σχολίων.", feedback_comment_placeholder: "Προαιρετικό σχόλιο", feedback_send: "Αποστολή"}
 languages: {label: Γλώσσες}
 post: {date_format: "%d/%m/%Y", author: Σχετικά με τον συγγραφέα, related: Σχετικά άρθρα, share: Κοινοποίηση}
 fallback: {notice: "Αυτή η σελίδα δεν έχει μεταφραστεί ακόμη, γι’ αυτό εμφανίζεται στα αγγλικά."}

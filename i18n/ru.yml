@@ -11,7 +11,7 @@ toc: {label: На этой странице}
 anchor: {label: "Ссылка на раздел: [name]"}
 theme: {toggle: Тёмная тема}
 sidebar: {label: "Документация"}
-page_actions: {label: "Действия со страницей", copy: "Копировать страницу", copy_ai: "Копировать для ИИ", view: "Открыть как Markdown", source: "Источник", offline_save: "Сделать доступной офлайн", offline_saved: "Сохранено для чтения офлайн", offline_remove: "Удалить офлайн-копию", offline_removed: "Офлайн-копия удалена", print: "Печать / Сохранить как PDF"}
+page_actions: {label: "Действия со страницей", copy: "Копировать страницу", copy_ai: "Копировать для ИИ", view: "Открыть как Markdown", source: "Источник", offline_save: "Сделать доступной офлайн", offline_saved: "Сохранено для чтения офлайн", offline_remove: "Удалить офлайн-копию", offline_removed: "Офлайн-копия удалена", print: "Печать / Сохранить как PDF", open_claude: "Открыть в Claude", open_chatgpt: "Открыть в ChatGPT", open_perplexity: "Открыть в Perplexity"}
 breadcrumb: {label: Навигационная цепочка}
 nav: {label: Главное меню, back_to_top: Наверх, menu: Меню}
 pagination: {label: Страницы, prev: Назад, next: Далее}
@@ -21,7 +21,7 @@ diagram: {label: Диаграмма, source: Исходный код диагр�
 math: {label: "Формула [n]"}
 search: {label: Поиск}
 filter: {label: "Фильтр", count: "Показано: [n]"}
-page: {edit: Редактировать страницу, updated: Обновлено, built: "Собрано из [commit]", issue: "Сообщить о проблеме", helpful: "Была ли эта страница полезной?", helpful_yes: "Да", helpful_no: "Нет", discuss: "Обсудить"}
+page: {edit: Редактировать страницу, updated: Обновлено, built: "Собрано из [commit]", issue: "Сообщить о проблеме", helpful: "Была ли эта страница полезной?", helpful_yes: "Да", helpful_no: "Нет", discuss: "Обсудить", feedback_thanks: "Спасибо за отзыв.", feedback_error: "Не удалось отправить отзыв.", feedback_comment_placeholder: "Необязательный комментарий", feedback_send: "Отправить"}
 languages: {label: Языки}
 post: {date_format: "%d.%m.%Y", author: Об авторе, related: Похожие записи, share: Поделиться}
 fallback: {notice: "Эта страница ещё не переведена, поэтому показана на английском."}

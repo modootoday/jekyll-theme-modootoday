@@ -11,7 +11,7 @@ toc: {label: Auf dieser Seite}
 anchor: {label: "Link zum Abschnitt: [name]"}
 theme: {toggle: Dunkelmodus}
 sidebar: {label: "Dokumentation"}
-page_actions: {label: "Seitenaktionen", copy: "Seite kopieren", copy_ai: "Für KI kopieren", view: "Als Markdown anzeigen", source: "Quelle", offline_save: "Offline verfügbar machen", offline_saved: "Für offline gespeichert", offline_remove: "Offline-Kopie entfernen", offline_removed: "Offline-Kopie entfernt", print: "Drucken / Als PDF speichern"}
+page_actions: {label: "Seitenaktionen", copy: "Seite kopieren", copy_ai: "Für KI kopieren", view: "Als Markdown anzeigen", source: "Quelle", offline_save: "Offline verfügbar machen", offline_saved: "Für offline gespeichert", offline_remove: "Offline-Kopie entfernen", offline_removed: "Offline-Kopie entfernt", print: "Drucken / Als PDF speichern", open_claude: "In Claude öffnen", open_chatgpt: "In ChatGPT öffnen", open_perplexity: "In Perplexity öffnen"}
 breadcrumb: {label: Brotkrümelnavigation}
 nav: {label: Hauptmenü, back_to_top: Nach oben, menu: Menü}
 pagination: {label: Seiten, prev: Zurück, next: Weiter}
@@ -21,7 +21,7 @@ diagram: {label: Diagramm, source: Diagrammquelle}
 math: {label: "Formel [n]"}
 search: {label: Suche}
 filter: {label: "Filtern", count: "[n] angezeigt"}
-page: {edit: Diese Seite bearbeiten, updated: Zuletzt aktualisiert, built: "Gebaut aus [commit]", issue: "Problem melden", helpful: "War diese Seite hilfreich?", helpful_yes: "Ja", helpful_no: "Nein", discuss: "Diskutieren"}
+page: {edit: Diese Seite bearbeiten, updated: Zuletzt aktualisiert, built: "Gebaut aus [commit]", issue: "Problem melden", helpful: "War diese Seite hilfreich?", helpful_yes: "Ja", helpful_no: "Nein", discuss: "Diskutieren", feedback_thanks: "Vielen Dank für dein Feedback.", feedback_error: "Feedback konnte nicht gesendet werden.", feedback_comment_placeholder: "Optionaler Kommentar", feedback_send: "Senden"}
 languages: {label: Sprachen}
 post: {date_format: "%d.%m.%Y", author: Über den Autor, related: Ähnliche Beiträge, share: Teilen}
 fallback: {notice: Diese Seite ist noch nicht übersetzt und wird daher auf Englisch angezeigt.}

@@ -67,6 +67,15 @@ Schemamap: " | append: _scmc -%}{%- endif -%}
   {%- elsif site.url and site.url != "" -%}{%- assign _scu = _scmc | absolute_url -%}{%- assign _sm = _sm | append: "
 Schemamap: " | append: _scu -%}{%- endif -%}
 {%- endif -%}
+{%- assign _lic = page.license -%}
+{%- if _lic == nil -%}{%- assign _rsl_pg = site.pages | where: "layout", "rsl" | first -%}{%- if _rsl_pg -%}{%- assign _lic = _rsl_pg.url -%}{%- endif -%}{%- endif -%}
+{%- if _lic and _lic != false -%}
+  {%- assign _licc = _lic | strip_newlines | remove: _cr | strip -%}
+  {%- if _licc contains "://" -%}{%- assign _lp = _licc | slice: 0, 8 | downcase -%}{%- if _lp == "https://" -%}{%- assign _sm = _sm | append: "
+License: " | append: _licc -%}{%- endif -%}
+  {%- elsif site.url and site.url != "" -%}{%- assign _lu = _licc | absolute_url -%}{%- assign _sm = _sm | append: "
+License: " | append: _lu -%}{%- endif -%}
+{%- endif -%}
 {%- if _sm != "" %}
 {{ _sm }}
 {%- endif -%}

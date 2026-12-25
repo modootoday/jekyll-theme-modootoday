@@ -11,7 +11,7 @@ toc: {label: In questa pagina}
 anchor: {label: "Link alla sezione: [name]"}
 theme: {toggle: Modalità scura}
 sidebar: {label: "Documentazione"}
-page_actions: {label: "Azioni della pagina", copy: "Copia pagina", copy_ai: "Copia per l’IA", view: "Visualizza come Markdown", source: "Fonte", offline_save: "Rendi disponibile offline", offline_saved: "Salvata per la lettura offline", offline_remove: "Rimuovi copia offline", offline_removed: "Copia offline rimossa", print: "Stampa / Salva come PDF"}
+page_actions: {label: "Azioni della pagina", copy: "Copia pagina", copy_ai: "Copia per l’IA", view: "Visualizza come Markdown", source: "Fonte", offline_save: "Rendi disponibile offline", offline_saved: "Salvata per la lettura offline", offline_remove: "Rimuovi copia offline", offline_removed: "Copia offline rimossa", print: "Stampa / Salva come PDF", open_claude: "Apri in Claude", open_chatgpt: "Apri in ChatGPT", open_perplexity: "Apri in Perplexity"}
 breadcrumb: {label: Percorso di navigazione}
 nav: {label: Menu principale, back_to_top: Torna su, menu: Menu}
 pagination: {label: Pagine, prev: Precedente, next: Successiva}
@@ -21,7 +21,7 @@ diagram: {label: Diagramma, source: Sorgente del diagramma}
 math: {label: "Formula [n]"}
 search: {label: Cerca}
 filter: {label: "Filtra", count: "[n] visibili"}
-page: {edit: Modifica questa pagina, updated: Ultimo aggiornamento, built: "Generato da [commit]", issue: "Segnala un problema", helpful: "Questa pagina ti è stata utile?", helpful_yes: "Sì", helpful_no: "No", discuss: "Discuti"}
+page: {edit: Modifica questa pagina, updated: Ultimo aggiornamento, built: "Generato da [commit]", issue: "Segnala un problema", helpful: "Questa pagina ti è stata utile?", helpful_yes: "Sì", helpful_no: "No", discuss: "Discuti", feedback_thanks: "Grazie per il tuo feedback.", feedback_error: "Impossibile inviare il feedback.", feedback_comment_placeholder: "Commento facoltativo", feedback_send: "Invia"}
 languages: {label: Lingue}
 post: {date_format: "%d/%m/%Y", author: L’autore, related: Articoli correlati, share: Condividi}
 fallback: {notice: "Questa pagina non è ancora tradotta, quindi è mostrata in inglese."}

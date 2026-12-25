@@ -1,0 +1,22 @@
+{%- comment -%}Opt-in documentation series box for layout: doc pages matching page.series and same lang
+  (adr:modootoday/20261225185501). Sorted by series_order, then nav_order, then url.{%- endcomment -%}
+{%- if page.series and page.series != "" -%}
+{%- assign _ds_lang = page.lang | default: site.lang | default: "en" | downcase -%}
+{%- assign _ds_raw = site.pages | where: "series", page.series -%}
+{%- assign _ds_all = "" | split: "" -%}
+{%- for _dp in _ds_raw -%}
+  {%- assign _dpl = _dp.lang | default: site.lang | default: "en" | downcase -%}
+  {%- if _dpl == _ds_lang -%}{%- assign _ds_all = _ds_all | push: _dp -%}{%- endif -%}
+{%- endfor -%}
+{%- assign _ds_sorted = _ds_all | sort: "url" | sort: "nav_order" | sort: "series_order" -%}
+{%- if _ds_sorted.size > 1 -%}
+<nav class="mt-doc-series" aria-label="{{ mt_t_blog_series }}: {{ page.series | escape }}">
+  <p class="mt-doc-series-title">{{ mt_t_blog_series }}: {{ page.series | escape }}</p>
+  <ol>
+    {%- for _dp in _ds_sorted %}
+    <li>{% if _dp.url == page.url %}<span aria-current="page">{{ _dp.title | default: _dp.url | escape }}</span>{% else %}<a href="{{ _dp.url | relative_url }}">{{ _dp.title | default: _dp.url | escape }}</a>{% endif %}</li>
+    {%- endfor %}
+  </ol>
+</nav>
+{%- endif -%}
+{%- endif -%}

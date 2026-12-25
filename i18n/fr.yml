@@ -11,7 +11,7 @@ toc: {label: Sur cette page}
 anchor: {label: "Lien vers la section : [name]"}
 theme: {toggle: Mode sombre}
 sidebar: {label: "Documentation"}
-page_actions: {label: "Actions de la page", copy: "Copier la page", copy_ai: "Copier pour l’IA", view: "Afficher en Markdown", source: "Source", offline_save: "Rendre disponible hors ligne", offline_saved: "Enregistrée hors ligne", offline_remove: "Supprimer la copie hors ligne", offline_removed: "Copie hors ligne supprimée", print: "Imprimer / Enregistrer en PDF"}
+page_actions: {label: "Actions de la page", copy: "Copier la page", copy_ai: "Copier pour l’IA", view: "Afficher en Markdown", source: "Source", offline_save: "Rendre disponible hors ligne", offline_saved: "Enregistrée hors ligne", offline_remove: "Supprimer la copie hors ligne", offline_removed: "Copie hors ligne supprimée", print: "Imprimer / Enregistrer en PDF", open_claude: "Ouvrir dans Claude", open_chatgpt: "Ouvrir dans ChatGPT", open_perplexity: "Ouvrir dans Perplexity"}
 breadcrumb: {label: Fil d’Ariane}
 nav: {label: Menu principal, back_to_top: Haut de page, menu: Menu}
 pagination: {label: Pages, prev: Précédent, next: Suivant}
@@ -21,7 +21,7 @@ diagram: {label: Diagramme, source: Source du diagramme}
 math: {label: "Formule [n]"}
 search: {label: Rechercher}
 filter: {label: "Filtrer", count: "[n] affichés"}
-page: {edit: Modifier cette page, updated: Dernière mise à jour, built: "Généré depuis [commit]", issue: "Signaler un problème", helpful: "Cette page vous a-t-elle aidé ?", helpful_yes: "Oui", helpful_no: "Non", discuss: "Discuter"}
+page: {edit: Modifier cette page, updated: Dernière mise à jour, built: "Généré depuis [commit]", issue: "Signaler un problème", helpful: "Cette page vous a-t-elle aidé ?", helpful_yes: "Oui", helpful_no: "Non", discuss: "Discuter", feedback_thanks: "Merci pour votre retour.", feedback_error: "Impossible d’envoyer le retour.", feedback_comment_placeholder: "Commentaire facultatif", feedback_send: "Envoyer"}
 languages: {label: Langues}
 post: {date_format: "%d/%m/%Y", author: À propos de l’auteur, related: Articles liés, share: Partager}
 fallback: {notice: Cette page n’est pas encore traduite ; elle s’affiche donc en anglais.}

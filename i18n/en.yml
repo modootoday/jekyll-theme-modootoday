@@ -12,7 +12,7 @@ toc: {label: On this page}
 anchor: {label: "Link to section: [name]"}
 theme: {toggle: Dark mode}
 sidebar: {label: "Docs"}
-page_actions: {label: "Page actions", copy: "Copy page", copy_ai: "Copy for AI", view: "View as Markdown", source: "Source", offline_save: "Make available offline", offline_saved: "Saved for offline reading", offline_remove: "Remove offline copy", offline_removed: "Removed offline copy", print: "Print / Save as PDF"}
+page_actions: {label: "Page actions", copy: "Copy page", copy_ai: "Copy for AI", view: "View as Markdown", source: "Source", offline_save: "Make available offline", offline_saved: "Saved for offline reading", offline_remove: "Remove offline copy", offline_removed: "Removed offline copy", print: "Print / Save as PDF", open_claude: "Open in Claude", open_chatgpt: "Open in ChatGPT", open_perplexity: "Open in Perplexity"}
 breadcrumb: {label: Breadcrumb}
 nav: {label: Main, back_to_top: Back to top, menu: Menu}
 pagination: {label: Pages, prev: Previous, next: Next}
@@ -22,7 +22,7 @@ diagram: {label: Diagram, source: Diagram source}
 math: {label: "Formula [n]"}
 search: {label: Search}
 filter: {label: "Filter", count: "[n] shown"}
-page: {edit: Edit this page, updated: Last updated, built: "Built from [commit]", issue: "Report an issue", helpful: "Was this page helpful?", helpful_yes: "Yes", helpful_no: "No", discuss: "Discuss"}
+page: {edit: Edit this page, updated: Last updated, built: "Built from [commit]", issue: "Report an issue", helpful: "Was this page helpful?", helpful_yes: "Yes", helpful_no: "No", discuss: "Discuss", feedback_thanks: "Thanks for your feedback.", feedback_error: "Could not send feedback.", feedback_comment_placeholder: "Optional comment", feedback_send: "Send"}
 languages: {label: Languages}
 post: {date_format: "%Y-%m-%d", author: About the author, related: Related posts, share: Share}
 fallback: {notice: "This page is not translated yet, so it is shown in English."}

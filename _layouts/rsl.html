@@ -1,0 +1,45 @@
+{%- comment -%}RSL 1.0 machine-readable content license (https://rslstandard.org/rsl, adr:modootoday/20261225185501).
+  Stub rsl.xml with front matter layout: rsl, contents: (paths, default ["/"]), permits: / prohibits:,
+  payment: {type, standard, custom}, copyright:, terms:. All values XML-escaped.{%- endcomment -%}
+<?xml version="1.0" encoding="UTF-8"?>
+<rsl xmlns="https://rslstandard.org/rsl">
+{%- assign _rsl_items = page.contents -%}
+{%- unless _rsl_items and _rsl_items.size > 0 -%}
+  {%- assign _rsl_items = "/" | split: "," -%}
+{%- endunless -%}
+{%- for _item in _rsl_items -%}
+  {%- if _item.url -%}
+    {%- assign _ru = _item.url -%}{%- assign _perm = _item.permits | default: page.permits -%}{%- assign _proh = _item.prohibits | default: page.prohibits -%}{%- assign _pay = _item.payment | default: page.payment -%}
+  {%- else -%}
+    {%- assign _ru = _item -%}{%- assign _perm = page.permits -%}{%- assign _proh = page.prohibits -%}{%- assign _pay = page.payment -%}
+  {%- endif -%}
+  {%- assign _has_lic = false -%}
+  {%- if _perm and _perm.size > 0 -%}{%- assign _has_lic = true -%}{%- endif -%}
+  {%- if _proh and _proh.size > 0 -%}{%- assign _has_lic = true -%}{%- endif -%}
+  {%- if _pay -%}{%- assign _has_lic = true -%}{%- endif %}
+  <content url="{{ _ru | xml_escape }}">
+    {%- if _has_lic %}
+    <license>
+      {%- if _perm and _perm.size > 0 -%}{%- for _p in _perm %}
+      <permits type="usage">{{ _p | xml_escape }}</permits>
+      {%- endfor -%}{%- endif -%}
+      {%- if _proh and _proh.size > 0 -%}{%- for _x in _proh %}
+      <prohibits type="usage">{{ _x | xml_escape }}</prohibits>
+      {%- endfor -%}{%- endif -%}
+      {%- if _pay %}
+      <payment type="{{ _pay.type | default: 'free' | xml_escape }}">
+        {%- if _pay.standard %}<standard>{{ _pay.standard | xml_escape }}</standard>{% endif -%}
+        {%- if _pay.custom %}<custom>{{ _pay.custom | xml_escape }}</custom>{% endif -%}
+      </payment>
+      {%- endif %}
+    </license>
+    {%- endif -%}
+    {%- if page.copyright %}
+    <copyright>{{ page.copyright | xml_escape }}</copyright>
+    {%- endif -%}
+    {%- if page.terms %}
+    <terms>{{ page.terms | xml_escape }}</terms>
+    {%- endif %}
+  </content>
+{%- endfor %}
+</rsl>

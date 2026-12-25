@@ -11,7 +11,7 @@ toc: {label: 이 페이지의 내용}
 anchor: {label: "섹션 링크: [name]"}
 theme: {toggle: 다크 모드}
 sidebar: {label: "문서"}
-page_actions: {label: "페이지 도구", copy: "페이지 복사", copy_ai: "AI용으로 복사", view: "Markdown으로 보기", source: "출처", offline_save: "오프라인에서 보기", offline_saved: "오프라인 읽기로 저장했어요", offline_remove: "오프라인 저장 삭제", offline_removed: "오프라인 저장을 삭제했어요", print: "인쇄 / PDF로 저장"}
+page_actions: {label: "페이지 도구", copy: "페이지 복사", copy_ai: "AI용으로 복사", view: "Markdown으로 보기", source: "출처", offline_save: "오프라인에서 보기", offline_saved: "오프라인 읽기로 저장했어요", offline_remove: "오프라인 저장 삭제", offline_removed: "오프라인 저장을 삭제했어요", print: "인쇄 / PDF로 저장", open_claude: "Claude에서 열기", open_chatgpt: "ChatGPT에서 열기", open_perplexity: "Perplexity에서 열기"}
 breadcrumb: {label: 이동 경로}
 nav: {label: 메인 메뉴, back_to_top: 맨 위로, menu: 메뉴}
 pagination: {label: 페이지 이동, prev: 이전, next: 다음}
@@ -21,7 +21,7 @@ diagram: {label: 다이어그램, source: 다이어그램 원본}
 math: {label: "수식 [n]"}
 search: {label: 검색}
 filter: {label: "필터", count: "[n]개 표시"}
-page: {edit: 이 페이지 편집, updated: 최종 수정, built: "[commit]에서 빌드", issue: "문제 신고", helpful: "이 페이지가 도움이 되었나요?", helpful_yes: "예", helpful_no: "아니요", discuss: "토론"}
+page: {edit: 이 페이지 편집, updated: 최종 수정, built: "[commit]에서 빌드", issue: "문제 신고", helpful: "이 페이지가 도움이 되었나요?", helpful_yes: "예", helpful_no: "아니요", discuss: "토론", feedback_thanks: "의견을 보내 주셔서 감사해요.", feedback_error: "의견을 보내지 못했어요.", feedback_comment_placeholder: "선택 의견", feedback_send: "보내기"}
 languages: {label: 언어}
 post: {date_format: "%Y년 %-m월 %-d일", author: 글쓴이 소개, related: 관련 글, share: 공유}
 fallback: {notice: 이 페이지는 아직 번역되지 않아 영어로 보여 드려요.}

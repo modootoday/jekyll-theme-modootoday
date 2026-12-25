@@ -32,6 +32,7 @@
 {%- if _mta_hit contains "|graphql-try|" or page.graphql_try -%}{%- assign _mta_on = _mta_on | append: "graphql-try|" -%}{%- endif -%}
 {%- if _mta_hit contains "|slides|" -%}{%- assign _mta_on = _mta_on | append: "slides|" -%}{%- endif -%}
 {%- if _mta_hit contains "|chart-interactive|" -%}{%- assign _mta_on = _mta_on | append: "chart-interactive|" -%}{%- endif -%}
+{%- if _mta_hit contains "|feedback|" -%}{%- assign _mta_on = _mta_on | append: "feedback|" -%}{%- endif -%}
 {%- comment -%}The chart library tag comes before the module tags: deferred scripts run in document order.{%- endcomment -%}
 {%- if _mta_hit contains "|chart|" -%}{%- include modootoday/render/chart.html -%}{%- if mt_chart_on -%}{%- assign _mta_on = _mta_on | append: "chart|" -%}{%- endif -%}{%- endif -%}
 {%- assign _mta_done = "|" -%}{%- assign _mta_pre = "|" -%}

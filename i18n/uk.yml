@@ -11,7 +11,7 @@ toc: {label: На цій сторінці}
 anchor: {label: "Посилання на розділ: [name]"}
 theme: {toggle: Темний режим}
 sidebar: {label: "Документація"}
-page_actions: {label: "Дії зі сторінкою", copy: "Копіювати сторінку", copy_ai: "Копіювати для ШІ", view: "Переглянути як Markdown", source: "Джерело", offline_save: "Зробити доступною офлайн", offline_saved: "Збережено для читання офлайн", offline_remove: "Видалити офлайн-копію", offline_removed: "Офлайн-копію видалено", print: "Друк / Зберегти як PDF"}
+page_actions: {label: "Дії зі сторінкою", copy: "Копіювати сторінку", copy_ai: "Копіювати для ШІ", view: "Переглянути як Markdown", source: "Джерело", offline_save: "Зробити доступною офлайн", offline_saved: "Збережено для читання офлайн", offline_remove: "Видалити офлайн-копію", offline_removed: "Офлайн-копію видалено", print: "Друк / Зберегти як PDF", open_claude: "Відкрити в Claude", open_chatgpt: "Відкрити в ChatGPT", open_perplexity: "Відкрити в Perplexity"}
 breadcrumb: {label: Навігаційний ланцюжок}
 nav: {label: Головне меню, back_to_top: Угору, menu: Меню}
 pagination: {label: Сторінки, prev: Назад, next: Далі}
@@ -21,7 +21,7 @@ diagram: {label: Діаграма, source: Вихідний код діагра�
 math: {label: "Формула [n]"}
 search: {label: Пошук}
 filter: {label: "Фільтр", count: "Показано: [n]"}
-page: {edit: Редагувати сторінку, updated: Оновлено, built: "Зібрано з [commit]", issue: "Повідомити про проблему", helpful: "Чи була ця сторінка корисною?", helpful_yes: "Так", helpful_no: "Ні", discuss: "Обговорити"}
+page: {edit: Редагувати сторінку, updated: Оновлено, built: "Зібрано з [commit]", issue: "Повідомити про проблему", helpful: "Чи була ця сторінка корисною?", helpful_yes: "Так", helpful_no: "Ні", discuss: "Обговорити", feedback_thanks: "Дякуємо за відгук.", feedback_error: "Не вдалося надіслати відгук.", feedback_comment_placeholder: "Необовʼязковий коментар", feedback_send: "Надіслати"}
 languages: {label: Мови}
 post: {date_format: "%d.%m.%Y", author: Про автора, related: Схожі дописи, share: Поділитися}
 fallback: {notice: "Цю сторінку ще не перекладено, тому вона показана англійською."}

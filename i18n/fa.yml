@@ -11,7 +11,7 @@ toc: {label: در این صفحه}
 anchor: {label: "پیوند به بخش: [name]"}
 theme: {toggle: حالت تاریک}
 sidebar: {label: "مستندات"}
-page_actions: {label: "کارهای صفحه", copy: "کپی صفحه", copy_ai: "کپی برای هوش مصنوعی", view: "نمایش به‌صورت Markdown", source: "منبع", offline_save: "در دسترس بدون اینترنت", offline_saved: "برای خواندن آفلاین ذخیره شد", offline_remove: "حذف نسخه آفلاین", offline_removed: "نسخه آفلاین حذف شد", print: "چاپ / ذخیره به‌صورت PDF"}
+page_actions: {label: "کارهای صفحه", copy: "کپی صفحه", copy_ai: "کپی برای هوش مصنوعی", view: "نمایش به‌صورت Markdown", source: "منبع", offline_save: "در دسترس بدون اینترنت", offline_saved: "برای خواندن آفلاین ذخیره شد", offline_remove: "حذف نسخه آفلاین", offline_removed: "نسخه آفلاین حذف شد", print: "چاپ / ذخیره به‌صورت PDF", open_claude: "باز کردن در Claude", open_chatgpt: "باز کردن در ChatGPT", open_perplexity: "باز کردن در Perplexity"}
 breadcrumb: {label: مسیر راهنما}
 nav: {label: منوی اصلی, back_to_top: بازگشت به بالا, menu: منو}
 pagination: {label: صفحه‌ها, prev: قبلی, next: بعدی}
@@ -21,7 +21,7 @@ diagram: {label: نمودار, source: منبع نمودار}
 math: {label: "فرمول [n]"}
 search: {label: جستجو}
 filter: {label: "فیلتر", count: "نمایش [n] مورد"}
-page: {edit: ویرایش این صفحه, updated: آخرین به‌روزرسانی, built: "ساخته‌شده از [commit]", issue: "گزارش مشکل", helpful: "آیا این صفحه مفید بود؟", helpful_yes: "بله", helpful_no: "خیر", discuss: "گفت‌وگو"}
+page: {edit: ویرایش این صفحه, updated: آخرین به‌روزرسانی, built: "ساخته‌شده از [commit]", issue: "گزارش مشکل", helpful: "آیا این صفحه مفید بود؟", helpful_yes: "بله", helpful_no: "خیر", discuss: "گفت‌وگو", feedback_thanks: "از بازخورد شما سپاسگزاریم.", feedback_error: "ارسال بازخورد انجام نشد.", feedback_comment_placeholder: "دیدگاه اختیاری", feedback_send: "ارسال"}
 languages: {label: زبان‌ها}
 post: {date_format: "%Y-%m-%d", author: درباره نویسنده, related: نوشته‌های مرتبط, share: هم‌رسانی}
 fallback: {notice: این صفحه هنوز ترجمه نشده و به انگلیسی نمایش داده می‌شود.}

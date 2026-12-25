@@ -11,7 +11,7 @@ toc: {label: Ezen az oldalon}
 anchor: {label: "Hivatkozás a szakaszra: [name]"}
 theme: {toggle: Sötét mód}
 sidebar: {label: "Dokumentáció"}
-page_actions: {label: "Oldalműveletek", copy: "Oldal másolása", copy_ai: "Másolás AI-hoz", view: "Megtekintés Markdownként", source: "Forrás", offline_save: "Elérhetővé tétel offline", offline_saved: "Mentve offline olvasáshoz", offline_remove: "Offline másolat törlése", offline_removed: "Offline másolat törölve", print: "Nyomtatás / Mentés PDF-ként"}
+page_actions: {label: "Oldalműveletek", copy: "Oldal másolása", copy_ai: "Másolás AI-hoz", view: "Megtekintés Markdownként", source: "Forrás", offline_save: "Elérhetővé tétel offline", offline_saved: "Mentve offline olvasáshoz", offline_remove: "Offline másolat törlése", offline_removed: "Offline másolat törölve", print: "Nyomtatás / Mentés PDF-ként", open_claude: "Megnyitás itt: Claude", open_chatgpt: "Megnyitás itt: ChatGPT", open_perplexity: "Megnyitás itt: Perplexity"}
 breadcrumb: {label: Morzsamorzsák}
 nav: {label: Főmenü, back_to_top: Vissza a tetejére, menu: Menü}
 pagination: {label: Oldalak, prev: Előző, next: Következő}
@@ -21,7 +21,7 @@ diagram: {label: Diagram, source: Diagram forrása}
 math: {label: "[n]. képlet"}
 search: {label: Keresés}
 filter: {label: "Szűrő", count: "[n] megjelenítve"}
-page: {edit: Oldal szerkesztése, updated: Utoljára frissítve, built: "Forrás: [commit]", issue: "Hiba jelentése", helpful: "Hasznos volt ez az oldal?", helpful_yes: "Igen", helpful_no: "Nem", discuss: "Megbeszélés"}
+page: {edit: Oldal szerkesztése, updated: Utoljára frissítve, built: "Forrás: [commit]", issue: "Hiba jelentése", helpful: "Hasznos volt ez az oldal?", helpful_yes: "Igen", helpful_no: "Nem", discuss: "Megbeszélés", feedback_thanks: "Köszönjük a visszajelzést.", feedback_error: "Nem sikerült elküldeni a visszajelzést.", feedback_comment_placeholder: "Opcionális megjegyzés", feedback_send: "Küldés"}
 languages: {label: Nyelvek}
 post: {date_format: "%Y-%m-%d", author: A szerzőről, related: Kapcsolódó bejegyzések, share: Megosztás}
 fallback: {notice: "Ez az oldal még nincs lefordítva, ezért angolul jelenik meg."}
