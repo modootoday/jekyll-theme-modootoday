@@ -107,8 +107,11 @@ module JekyllThemeModootoday
         build_cfg = File.file?(cfg_file) ? (YAML.safe_load(File.read(cfg_file), aliases: false).dig("modootoday", "build") rescue nil) : nil
         out.puts "ruby: #{RUBY_VERSION} (yjit: #{yjit ? 'on' : 'off'})", "target: #{target}", "modootoday.build: #{build_cfg.inspect}"
         info = resolve_paths(opts, root: src) rescue nil
-        if info && File.file?(info[:lib])
-          out.puts "lib: #{info[:lib]} (present)", "bin: #{info[:bin]} (#{File.file?(info[:bin]) ? 'present' : 'missing'})"
+        spec = info && TARGETS[info[:target]]
+        lib = [ENV["JEKYLL_MODOOTODAY_LIB"], info&.dig(:lib), spec && File.join(src, "crates/target/release", spec[:lib])].compact.find { |p| File.file?(p) }
+        bin = [ENV["JEKYLL_MODOOTODAY_BIN"], info&.dig(:bin), spec && File.join(src, "crates/target/release", spec[:bin])].compact.find { |p| File.file?(p) }
+        if lib
+          out.puts "lib: #{lib} (present)", "bin: #{bin ? "#{bin} (present)" : 'missing'}"
         else
           out.puts "lib: missing"
         end

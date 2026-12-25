@@ -1,7 +1,7 @@
 ---
 id: adr:modootoday/20261225163503
 title: Code UX, freshness audit, Skills over MCP, declarative WebMCP, palette actions, eject CLI, and roadmap sync
-status: draft
+status: active
 created: 2026-12-25T16:35:00Z
 updated: 2026-12-25T16:35:00Z
 rel:
@@ -44,6 +44,12 @@ All changes remain `2.x` non-breaking, strict CSP compliant, Trusted Types clean
    - Extract CLI option parsing into `lib/modootoday/stubs/cli_args.rb` (keeping `cli.rb <= 150L`) and add `lib/modootoday/stubs/eject.rb` copying projected `_includes/`, `_sass/`, and `assets/` files for a validated `<ns>/<id>` component into `SRC` (never overwriting without `--force`, symlink/traversal rejected, supporting preview/`--write`/`--check`/`--json`).
 6. **Roadmap and standards sync**:
    - Move `2.6.0` dual-track build engine from `## Next` to `## Supported now` in `docs/reference/roadmap.{md,ko.md,ja.md}`, add `2.7.0` documentation across EN/KO/JA, and update `lib/modootoday/schema/standards.yml` and `sot:modootoday/technical-standards` notes if needed.
+
+## Verified Asset Budgets
+
+- `code-copy.js`: `1,567 / 1,792 B` gzip (`+512 B` cap delta from `1,280 B`).
+- `palette.js` (lazy-loaded on `Cmd/Ctrl+K` only, zero initial-load cost): `2,353 / 2,688 B` gzip (`+896 B` cap delta from `1,792 B`, `+561 B` actual).
+- `api/playground.js`: `1,937 / 2,048 B` gzip (unchanged cap).
 
 ## Consequences
 
