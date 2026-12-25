@@ -184,7 +184,7 @@ test("docs-mcp supports resources/*, prompts/*, get_outline, search_by_tag, and 
     assert.ok(uris.includes("modootoday:///llms.txt"));
     assert.ok(uris.includes("modootoday:///llms-full.txt"));
     assert.ok(uris.includes("modootoday:///guide/index.md"));
-    assert.ok(!uris.some((u) => u.includes("example.org")));
+    assert.ok(uris.every((u) => u.startsWith("modootoday:///")));
 
     const rRead = handle({ jsonrpc: "2.0", id: 3, method: "resources/read", params: { uri: "modootoday:///llms-full.txt" } });
     assert.match(rRead.result.contents[0].text, /All content here/);

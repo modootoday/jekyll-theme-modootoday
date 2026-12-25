@@ -6,6 +6,10 @@ The content rules have their own version header (`md-components v1`) in [RULES.m
 
 ## [Unreleased]
 
+### Added
+
+- Complete 56/56 colocation, harden MCP, and codify SemVer gate
+
 ## [2.4.0] - 2026-12-24
 
 Visual: install pins update to `2.4.0` across docs home and install guides; docs `reference/changelog` gains the 2.3.0 and 2.4.0 entries; no unintended visual changes to starter demos.
