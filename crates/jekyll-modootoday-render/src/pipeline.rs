@@ -1,19 +1,18 @@
 use std::fs;
-use std::path::{Path, PathBuf};
+use std::path::Path;
 use std::time::Instant;
 
-use jekyll_modootoday_core::{BuildConfig, BuildIndex, BuildReport, BuildStats, Result, SafeRoot};
-use jekyll_modootoday_index::{
-    build_index, emit_llms_shards, emit_sitemaps, parse_front_matter, scan_markdown_files,
-    GraphPage, LlmsEntry, SitemapEntry,
+use jekyll_modootoday_core::{
+    sha256_hex, BuildConfig, BuildIndex, BuildReport, BuildStats, Result, SafeRoot,
 };
+use jekyll_modootoday_index::{build_index, parse_front_matter, scan_markdown_files, GraphPage};
 use jekyll_modootoday_markdown::render_with_meta;
 use rayon::prelude::*;
 
 use crate::assets::copy_assets;
 use crate::cache::DiskCache;
-use crate::shell::rel_to_url;
-use crate::worker::{process_page, write_buffered, PageOutcome, PageWork, MAX_MD_BYTES};
+use crate::shell::{rel_to_url, resolve_cache_dir, write_index, write_llms, write_sitemaps};
+use crate::worker::{process_page, PageOutcome, PageWork, MAX_MD_BYTES};
 
 /// Precomputes `_data/build_index.json` schema v1 directly from a site source directory.
 pub fn precompute_site_index(site_dir: impl AsRef<Path>) -> Result<BuildIndex> {
@@ -25,17 +24,17 @@ pub fn precompute_site_index(site_dir: impl AsRef<Path>) -> Result<BuildIndex> {
             let raw = safe.read_utf8(&f.rel_path, MAX_MD_BYTES).ok()?;
             let (meta, body) = parse_front_matter(&raw);
             let url = rel_to_url(&f.rel_path, &meta.permalink);
-            let rendered = render_with_meta(&f.rel_path, body);
             let title = if meta.title.is_empty() {
                 f.rel_path.clone()
             } else {
                 meta.title
             };
+            let links = render_with_meta(&f.rel_path, body).links;
             Some(GraphPage {
                 url,
                 title,
                 has_twin: true,
-                links: rendered.links,
+                links,
             })
         })
         .collect();
@@ -48,25 +47,10 @@ pub fn build_site(cfg: &BuildConfig) -> Result<BuildReport> {
     let src = SafeRoot::open(&cfg.source)?;
     fs::create_dir_all(&cfg.destination)?;
     let dst = SafeRoot::open(&cfg.destination)?;
-    let cache_dir = cfg
-        .cache_dir
-        .as_deref()
-        .map(PathBuf::from)
-        .unwrap_or_else(|| src.path().join(".jekyll-cache/jekyll-theme-modootoday/v1"));
-    if cfg.diff_cache {
-        if let Ok(m) = fs::symlink_metadata(&cache_dir) {
-            if m.file_type().is_symlink() {
-                return Err(jekyll_modootoday_core::EngineError::SymlinkRejected(
-                    cache_dir.display().to_string(),
-                ));
-            }
-        }
-    }
-    let mut cache = DiskCache::open(cache_dir, cfg.diff_cache);
+    let mut cache = DiskCache::open(resolve_cache_dir(&src, cfg)?, cfg.diff_cache);
     let files = scan_markdown_files(src.path())?;
     let mut works: Vec<PageWork> = Vec::with_capacity(files.len());
-    let mut fallback_paths = Vec::new();
-    let (mut rendered_pages, mut cached_pages) = (0usize, 0usize);
+    let (mut fallback_paths, mut rendered_pages, mut cached_pages) = (Vec::new(), 0, 0);
 
     for chunk in files.chunks(cfg.chunk_size.max(1)) {
         let processed: Vec<PageOutcome> = chunk
@@ -87,64 +71,72 @@ pub fn build_site(cfg: &BuildConfig) -> Result<BuildReport> {
             works.push(item.work);
         }
     }
-    cache.flush()?;
     let _ = copy_assets(src.path(), dst.path())?;
-    let (sm_shards, llms_shards) = emit_outputs(&dst, cfg, &works)?;
+    let digest = compute_global_digest(cfg, &works);
+    let globals_ok = ["build_index.json", "sitemap.xml", "llms.txt"]
+        .into_iter()
+        .all(|n| dst.path().join(n).is_file());
+    let (prev_digest, prev_shards) = cache.global_meta();
+    let [sitemap_shards, llms_shards] = if cfg.diff_cache && globals_ok && prev_digest == digest {
+        prev_shards
+    } else {
+        let (sm, llms) = emit_outputs(&dst, cfg, &works)?;
+        cache.set_global_meta(digest, [sm, llms]);
+        [sm, llms]
+    };
+    cache.flush()?;
     fallback_paths.sort();
+    let index_path = dst.path().join("build_index.json").display().to_string();
+    let stats = BuildStats {
+        total_pages: works.len(),
+        rendered_pages,
+        cached_pages,
+        fallback_pages: fallback_paths.len(),
+        sitemap_shards,
+        llms_shards,
+        elapsed_ms: start.elapsed().as_millis() as u64,
+    };
     Ok(BuildReport {
-        stats: BuildStats {
-            total_pages: works.len(),
-            rendered_pages,
-            cached_pages,
-            fallback_pages: fallback_paths.len(),
-            sitemap_shards: sm_shards,
-            llms_shards,
-            elapsed_ms: start.elapsed().as_millis() as u64,
-        },
+        stats,
         fallback_paths,
-        index_path: dst.path().join("build_index.json").display().to_string(),
+        index_path,
     })
 }
 
+fn compute_global_digest(cfg: &BuildConfig, works: &[PageWork]) -> String {
+    let mut order: Vec<usize> = (0..works.len()).collect();
+    order.sort_by(|&a, &b| (&works[a].url, &works[a].rel).cmp(&(&works[b].url, &works[b].rel)));
+    let mut buf = Vec::with_capacity(works.len().saturating_mul(64));
+    let push_s = |b: &mut Vec<u8>, s: &str| {
+        b.extend_from_slice(&(s.len() as u32).to_le_bytes());
+        b.extend_from_slice(s.as_bytes());
+    };
+    push_s(&mut buf, &cfg.site_url);
+    push_s(&mut buf, &cfg.title);
+    buf.extend_from_slice(&cfg.llms_full_max_pages.to_le_bytes());
+    buf.extend_from_slice(&[cfg.emit_twins as u8, cfg.flat_urls as u8]);
+    for i in order {
+        let w = &works[i];
+        for s in [&w.url, &w.title, &w.description, &w.lastmod, &w.section] {
+            push_s(&mut buf, s);
+        }
+        buf.extend_from_slice(&[w.sitemap as u8, w.fallback as u8]);
+        buf.extend_from_slice(&(w.links.len() as u32).to_le_bytes());
+        w.links.iter().for_each(|l| push_s(&mut buf, l));
+    }
+    sha256_hex(&buf)
+}
+
 fn emit_outputs(dst: &SafeRoot, cfg: &BuildConfig, works: &[PageWork]) -> Result<(usize, usize)> {
-    let graph: Vec<GraphPage> = works
-        .iter()
-        .map(|w| GraphPage {
-            url: w.url.clone(),
-            title: w.title.clone(),
-            has_twin: cfg.emit_twins && !w.fallback,
-            links: w.links.clone(),
-        })
-        .collect();
-    let index = build_index(&graph);
-    dst.write_atomic("build_index.json", &serde_json::to_vec(&index)?)?;
-
-    let sm_entries: Vec<SitemapEntry> = works
-        .iter()
-        .filter(|w| w.sitemap && !w.fallback)
-        .map(|w| SitemapEntry {
-            url: w.url.clone(),
-            lastmod: w.lastmod.clone(),
-        })
-        .collect();
-    let sm = emit_sitemaps(&cfg.site_url, &sm_entries);
-    for (name, xml) in &sm.files {
-        write_buffered(dst, name, xml.as_bytes())?;
-    }
-
-    let llms_entries: Vec<LlmsEntry> = works
-        .iter()
-        .filter(|w| !w.fallback)
-        .map(|w| LlmsEntry {
-            title: w.title.clone(),
-            url: w.url.clone(),
-            description: w.description.clone(),
-            section: w.section.clone(),
-        })
-        .collect();
-    let llms = emit_llms_shards(&cfg.title, &llms_entries, cfg.llms_full_max_pages);
-    for (name, txt) in &llms.files {
-        write_buffered(dst, name, txt.as_bytes())?;
-    }
-    Ok((sm.shard_count, llms.shard_count))
+    let (idx_res, (sm_res, llms_res)) = rayon::join(
+        || write_index(dst, cfg, works),
+        || {
+            rayon::join(
+                || write_sitemaps(dst, cfg, works),
+                || write_llms(dst, cfg, works),
+            )
+        },
+    );
+    idx_res?;
+    Ok((sm_res?, llms_res?))
 }

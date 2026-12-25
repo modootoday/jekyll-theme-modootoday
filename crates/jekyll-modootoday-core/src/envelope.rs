@@ -17,6 +17,8 @@ pub struct BuildConfig {
     #[serde(default = "default_true")]
     pub emit_twins: bool,
     #[serde(default)]
+    pub flat_urls: bool,
+    #[serde(default)]
     pub cache_dir: Option<String>,
     #[serde(default = "default_llms_full_limit")]
     pub llms_full_max_pages: usize,

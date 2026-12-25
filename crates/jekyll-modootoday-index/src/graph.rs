@@ -13,9 +13,32 @@ pub struct GraphPage {
     pub links: Vec<String>,
 }
 
+/// Borrowed page input avoiding string and link-vector clones on large graphs.
+#[derive(Debug, Clone, Copy)]
+pub struct GraphPageRef<'a> {
+    pub url: &'a str,
+    pub title: &'a str,
+    pub has_twin: bool,
+    pub links: &'a [String],
+}
+
 /// Builds a deterministic `_data/build_index.json` schema v1 using a `u32` string arena
 /// to keep memory bounded on 100,000+ page graphs.
 pub fn build_index(pages: &[GraphPage]) -> BuildIndex {
+    let refs: Vec<GraphPageRef<'_>> = pages
+        .iter()
+        .map(|p| GraphPageRef {
+            url: &p.url,
+            title: &p.title,
+            has_twin: p.has_twin,
+            links: &p.links,
+        })
+        .collect();
+    build_index_from_refs(&refs)
+}
+
+/// Zero-clone variant of [`build_index`] accepting borrowed page metadata slices.
+pub fn build_index_from_refs(pages: &[GraphPageRef<'_>]) -> BuildIndex {
     let mut arena = StringInterner::with_capacity(pages.len().saturating_mul(2));
     let mut sorted_urls: Vec<u32> = Vec::with_capacity(pages.len());
     let mut titles: HashMap<u32, String> = HashMap::with_capacity(pages.len());
@@ -26,20 +49,20 @@ pub fn build_index(pages: &[GraphPage]) -> BuildIndex {
         if p.url.is_empty() {
             continue;
         }
-        let id = arena.intern(&p.url);
-        if titles.insert(id, p.title.clone()).is_none() {
+        let id = arena.intern(p.url);
+        if titles.insert(id, p.title.to_owned()).is_none() {
             sorted_urls.push(id);
         }
         if p.has_twin {
-            twin_ids.push((id, twin_url_for(&p.url)));
+            twin_ids.push((id, twin_url_for(p.url)));
         }
     }
     for p in pages {
-        let Some(src_id) = arena.lookup(&p.url) else {
+        let Some(src_id) = arena.lookup(p.url) else {
             continue;
         };
-        for raw_link in &p.links {
-            if let Some(dst_id) = arena.lookup(&normalize_target(raw_link)) {
+        for raw_link in p.links {
+            if let Some(dst_id) = arena.lookup(normalize_target(raw_link).as_ref()) {
                 if dst_id != src_id {
                     edges.entry(dst_id).or_default().insert(src_id);
                 }
@@ -71,14 +94,10 @@ pub fn build_index(pages: &[GraphPage]) -> BuildIndex {
             .into_iter()
             .filter_map(|sid| {
                 let u = arena.get(sid)?;
-                let title = titles.get(&sid).cloned().unwrap_or_default();
+                let t = titles.get(&sid).map(String::as_str).unwrap_or("");
                 Some(BacklinkEntry {
                     url: u.to_owned(),
-                    title: if title.is_empty() {
-                        u.to_owned()
-                    } else {
-                        title
-                    },
+                    title: if t.is_empty() { u } else { t }.to_owned(),
                 })
             })
             .collect();
@@ -118,12 +137,12 @@ pub fn twin_url_for(url: &str) -> String {
     }
 }
 
-fn normalize_target(raw: &str) -> String {
+fn normalize_target(raw: &str) -> std::borrow::Cow<'_, str> {
     let base = raw.split('#').next().unwrap_or(raw);
     let no_q = base.split('?').next().unwrap_or(base);
     if no_q.starts_with('/') {
-        no_q.to_owned()
+        std::borrow::Cow::Borrowed(no_q)
     } else {
-        format!("/{no_q}")
+        std::borrow::Cow::Owned(format!("/{no_q}"))
     }
 }

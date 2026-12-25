@@ -9,6 +9,15 @@ pub struct LlmsEntry {
     pub section: String,
 }
 
+/// Borrowed `llms.txt` entry avoiding string clones on large sites.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub struct LlmsEntryRef<'a> {
+    pub title: &'a str,
+    pub url: &'a str,
+    pub description: &'a str,
+    pub section: &'a str,
+}
+
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct LlmsOutput {
     pub files: Vec<(String, String)>,
@@ -23,9 +32,27 @@ pub fn emit_llms_shards(
     entries: &[LlmsEntry],
     full_max_pages: usize,
 ) -> LlmsOutput {
-    let mut by_section: BTreeMap<String, Vec<&LlmsEntry>> = BTreeMap::new();
-    for e in entries {
-        let key = sanitize_section(&e.section);
+    let refs: Vec<LlmsEntryRef<'_>> = entries
+        .iter()
+        .map(|e| LlmsEntryRef {
+            title: &e.title,
+            url: &e.url,
+            description: &e.description,
+            section: &e.section,
+        })
+        .collect();
+    emit_llms_shards_from_refs(site_title, &refs, full_max_pages)
+}
+
+/// Zero-clone variant of [`emit_llms_shards`] accepting borrowed entry slices.
+pub fn emit_llms_shards_from_refs(
+    site_title: &str,
+    entries: &[LlmsEntryRef<'_>],
+    full_max_pages: usize,
+) -> LlmsOutput {
+    let mut by_section: BTreeMap<String, Vec<LlmsEntryRef<'_>>> = BTreeMap::new();
+    for &e in entries {
+        let key = sanitize_section(e.section);
         by_section.entry(key).or_default().push(e);
     }
     let mut files = Vec::new();
@@ -33,22 +60,13 @@ pub fn emit_llms_shards(
     let shard_mode = entries.len() > full_max_pages && !by_section.is_empty();
     if shard_mode {
         root.push_str("## Sections\n\n");
-        for (sec, items) in &by_section {
+        for (sec, mut items) in by_section {
             let fname = format!("llms-{sec}.txt");
             root.push_str(&format!("- [{sec}](/{fname}): {} pages\n", items.len()));
-            let mut body = format!("# {site_title} - {sec}\n\n");
-            let mut sorted: Vec<&&LlmsEntry> = items.iter().collect();
-            sorted.sort_by(|a, b| a.url.cmp(&b.url));
-            for it in sorted {
-                if it.description.is_empty() {
-                    body.push_str(&format!("- [{}]({})\n", it.title, it.url));
-                } else {
-                    body.push_str(&format!(
-                        "- [{}]({}): {}\n",
-                        it.title, it.url, it.description
-                    ));
-                }
-            }
+            let mut body = String::with_capacity(items.len().saturating_mul(64).saturating_add(64));
+            body.push_str(&format!("# {site_title} - {sec}\n\n"));
+            items.sort_by(|a, b| a.url.cmp(b.url));
+            write_entries(&mut body, &items);
             files.push((fname, body));
         }
         let shard_count = files.len();
@@ -59,23 +77,27 @@ pub fn emit_llms_shards(
             included_full: false,
         }
     } else {
-        let mut sorted: Vec<&LlmsEntry> = entries.iter().collect();
-        sorted.sort_by(|a, b| a.url.cmp(&b.url));
-        for it in sorted {
-            if it.description.is_empty() {
-                root.push_str(&format!("- [{}]({})\n", it.title, it.url));
-            } else {
-                root.push_str(&format!(
-                    "- [{}]({}): {}\n",
-                    it.title, it.url, it.description
-                ));
-            }
-        }
+        let mut sorted: Vec<LlmsEntryRef<'_>> = entries.to_vec();
+        sorted.sort_by(|a, b| a.url.cmp(b.url));
+        write_entries(&mut root, &sorted);
         files.push(("llms.txt".to_owned(), root));
         LlmsOutput {
             files,
             shard_count: 0,
             included_full: entries.len() <= full_max_pages,
+        }
+    }
+}
+
+fn write_entries(out: &mut String, items: &[LlmsEntryRef<'_>]) {
+    for it in items {
+        if it.description.is_empty() {
+            out.push_str(&format!("- [{}]({})\n", it.title, it.url));
+        } else {
+            out.push_str(&format!(
+                "- [{}]({}): {}\n",
+                it.title, it.url, it.description
+            ));
         }
     }
 }
