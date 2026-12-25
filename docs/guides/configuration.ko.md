@@ -12,7 +12,7 @@ sections:
   - head
   - i18n
   - registry
-last_modified_at: 2026-12-25T05:23:18+00:00
+last_modified_at: 2026-12-25T06:51:23+00:00
 ---
 # 설정
 

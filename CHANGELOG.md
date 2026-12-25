@@ -10,14 +10,20 @@ The content rules have their own version header (`md-components v1`) in [RULES.m
 
 - Add Ruby build engine, O(1) lookups, caches, and parallel check
 - Add 7-crate Rust workspace, Fiddle FFI, CLI, and parity tests
+- Add NavCache baseurl, OutputCache, HTML-sharded parallel check, and transform bridge
+- Add jekyll-modootoday-transform crate and 9th C-ABI symbol
+- Add baseurl AuditConfig, anchor/scheme checks, and parallel walk
 
 ### Changed
 
 - Optimize manifest disk cache, align FFI ABI, and record 100k benchmarks
+- Cache SafeRoot dirs, add flat_urls, parallelize scan and emit_outputs
+- Bound SafeRoot dir cache and add flat-URL audit aliases
 
 ### Fixed
 
 - Harden NavCache escaping, atomic writes, and symlink checks
+- Localize NavCache, ignore volatile config in OutputCache, accept JSON-LD @graph
 
 ## [2.5.0] - 2026-12-25
 
