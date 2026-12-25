@@ -130,7 +130,7 @@ jobs:
 <% end -%><%= pdf_steps -%><%= pagefind_steps -%>
       - uses: actions/upload-pages-artifact@v5
         if: github.event_name != 'pull_request'
-<% if mt["marketplace"] -%>
+<% if include_hidden_files? -%>
         with:
           include-hidden-files: true
 <% end -%>

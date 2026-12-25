@@ -1,9 +1,9 @@
 ---
 id: plan:modootoday/20261225185500
 title: v2.8.0 AI standards, reader UX, Rust engine usability, and starter dogfooding
-status: active
+status: archived
 created: 2026-12-25T18:55:00Z
-updated: 2026-12-25T18:55:00Z
+updated: 2026-12-25T21:24:15Z
 rel:
   governs: [_layouts, _includes, assets/js/modootoday, lib/modootoday/check, crates, example]
   depends_on: [adr:modootoday/20261219133600, sot:modootoday/technical-standards, sot:modootoday/governance-and-conventions, sot:modootoday/md-components]
