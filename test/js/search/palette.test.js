@@ -82,3 +82,55 @@ test("opt-in palette opens dialog on Ctrl+K, supports ARIA combobox/listbox, sha
   assert.strictEqual(dlg.hasAttribute("open"), false);
   assert.strictEqual(w.document.activeElement, prev);
 });
+
+test("palette highlights snippets with DOM-only <mark> and shows quick actions for empty or '>' queries", async () => {
+  const html = '<!doctype html><html lang="en"><body>' +
+    '<button type="button" class="mt-theme-toggle" aria-label="Toggle theme"></button>' +
+    '<button type="button" data-mt-print-act>Print PDF</button>' +
+    '<nav class="mt-lang-menu"><a href="/ko/" hreflang="ko">Korean</a></nav>' +
+    '<search class="mt-search" data-index="/search.json" data-palette hidden>' +
+    '<input type="search" aria-label="Search"><ul class="mt-search-results"></ul></search></body></html>';
+  const w = new JSDOM(html, { url: "https://x.test/" }).window;
+  let toggled = 0;
+  w.document.querySelector(".mt-theme-toggle").addEventListener("click", () => { toggled++; });
+  w.fetch = async () => ({
+    ok: true,
+    status: 200,
+    json: async () => [{ title: "Guide", url: "/guide/", lang: "en", text: "Safe <script>alpha</script> alpha guide." }],
+  });
+  await run("chrome/search-keys.js", w);
+  const settle = () => new Promise((r) => setTimeout(r, 30));
+
+  w.document.body.dispatchEvent(new w.KeyboardEvent("keydown", { key: "k", ctrlKey: true, bubbles: true, cancelable: true }));
+  await settle();
+  const dlg = w.document.querySelector("dialog.mt-palette");
+  const input = dlg.querySelector('input[role="combobox"]');
+  const list = dlg.querySelector('ul[role="listbox"]');
+
+  // Empty query lists quick actions from live DOM.
+  let actionLabels = [...list.querySelectorAll(".mt-palette-title")].map((el) => el.textContent);
+  assert.ok(actionLabels.includes("Toggle theme"));
+  assert.ok(actionLabels.includes("Print PDF"));
+  assert.ok(actionLabels.some((l) => l.includes("Korean")));
+
+  // '>' filters actions and Enter triggers click.
+  input.value = ">toggle";
+  input.dispatchEvent(new w.Event("input"));
+  await settle();
+  assert.strictEqual(list.querySelectorAll('[role="option"]').length, 1);
+  input.dispatchEvent(new w.KeyboardEvent("keydown", { key: "Enter", bubbles: true, cancelable: true }));
+  assert.strictEqual(toggled, 1);
+  assert.strictEqual(dlg.hasAttribute("open"), false);
+
+  // Regular query highlights matches with <mark> without parsing HTML tags.
+  w.document.body.dispatchEvent(new w.KeyboardEvent("keydown", { key: "k", ctrlKey: true, bubbles: true, cancelable: true }));
+  await settle();
+  input.value = "alpha";
+  input.dispatchEvent(new w.Event("input"));
+  await settle();
+  const snip = list.querySelector(".mt-palette-snippet");
+  assert.ok(snip);
+  assert.strictEqual(snip.querySelector("script"), null);
+  assert.ok(snip.querySelectorAll("mark").length >= 1);
+  assert.strictEqual(snip.querySelector("mark").textContent.toLowerCase(), "alpha");
+});

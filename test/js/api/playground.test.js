@@ -151,3 +151,16 @@ test("graphql-try posts HTTPS JSON query+variables with streaming cap and DOM-on
   assert.ok(w.document.querySelector("[data-graphql-out] .mt-json-tree"));
   assert.match(w.document.querySelector("[data-graphql-out]").textContent, /widgets/);
 });
+
+test("api-playground sets declarative WebMCP attributes only when data-webmcp is present", async () => {
+  const on = new JSDOM('<!doctype html><html><body><div data-api-playground data-webmcp><form></form></div></body></html>', { url: "https://docs.example/" }).window;
+  on.fetch = async () => ({ status: 200, statusText: "OK", headers: { get: () => "", forEach: () => {} }, text: async () => "{}" });
+  await run("api/playground.js", on);
+  assert.strictEqual(on.document.querySelector("form").getAttribute("toolname"), "api_request");
+  assert.ok(on.document.querySelector("form").getAttribute("tooldescription"));
+
+  const off = new JSDOM('<!doctype html><html><body><div data-api-playground><form></form></div></body></html>', { url: "https://docs.example/" }).window;
+  off.fetch = on.fetch;
+  await run("api/playground.js", off);
+  assert.strictEqual(off.document.querySelector("form").getAttribute("toolname"), null);
+});

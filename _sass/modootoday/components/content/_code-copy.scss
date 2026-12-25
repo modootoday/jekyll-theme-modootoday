@@ -5,7 +5,10 @@
   .mt-code-copy { position: absolute; top: .25rem; inset-inline-end: .25rem; display: grid; place-items: center; width: 2rem; height: 2rem; padding: 0;
     border: 0; border-radius: mt(radius); background: mt(code-background); color: mt(muted-foreground); cursor: pointer; transition: .15s; }
   .mt-code-copy:hover, .mt-code-copy:focus-visible { color: mt(foreground); background: mt(accent); }
-  .mt-code-title + .mt-code .mt-code-copy { top: -2.25rem; }
+  .mt-code-wrap { position: absolute; top: .25rem; inset-inline-end: 2.5rem; display: grid; place-items: center; width: 2rem; height: 2rem; padding: 0;
+    border: 0; border-radius: mt(radius); background: mt(code-background); color: mt(muted-foreground); cursor: pointer; transition: .15s; }
+  .mt-code-wrap:hover, .mt-code-wrap:focus-visible, .mt-code-wrap[aria-pressed="true"] { color: mt(foreground); background: mt(accent); }
+  .mt-code-title + .mt-code .mt-code-copy, .mt-code-title + .mt-code .mt-code-wrap { top: -2.25rem; }
   // Reserved from the first paint while scripting is on, so nothing moves after load: end padding keeps lines clear of
   // the button once scrolled, and a first line wider than the block minus the button (data-mt-line, 8ch steps from
   // markdown/code.html) gets a 40px strip above it, so the button never covers code.
@@ -29,12 +32,12 @@
 // Touch target and forced colors last, so they win at equal specificity (the shell's part is _access.scss).
 @include mt-layer(components) {
   @media (pointer: coarse) {
-    .mt-code-copy { min-height: 2.75rem; }
-    .mt-code-copy { width: 2.75rem; height: 2.75rem; }
+    .mt-code-copy, .mt-code-wrap { min-height: 2.75rem; width: 2.75rem; height: 2.75rem; }
+    .mt-code-wrap { inset-inline-end: 3.25rem; }
     .mt-code pre, pre.mt-code { padding-top: 3.25rem; }
     .mt-code-title + div pre { padding-top: 1rem; }
   }
   @media (forced-colors: active) {
-    .mt-code-copy { border: 1px solid ButtonText; }
+    .mt-code-copy, .mt-code-wrap { border: 1px solid ButtonText; }
   }
 }

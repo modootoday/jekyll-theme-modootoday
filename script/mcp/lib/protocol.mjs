@@ -1,6 +1,7 @@
 // Shared JSON-RPC 2.0 dispatcher for sync (stdio) and async (edge) MCP servers (adr:modootoday/20261225014503).
 import { PROMPTS, PROTOCOL_VERSION, TOOLS, fromResourceUri, mimeForPath, parseLlms, renderPrompt, textResult } from "./capabilities.mjs";
 import { API_SPEC_CANDIDATES, buildResourceList, pageCandidates, runGetApiEndpoint, runGetOutline, runListPages, runSearchByTag, runSearchDocs, shardCandidates } from "./tools.mjs";
+import { buildSkillResources, readSkillAsync, readSkillSync, readSkillsFromAsync, readSkillsFromSync, SKILL_PREFIX } from "./skills.mjs";
 import { decodeUtf8, formatCappedBytes, MAX_INDEX_BYTES, MAX_PAGE_BYTES } from "./utf8.mjs";
 
 const errResp = (id, code, message) => ({ jsonrpc: "2.0", id, error: { code, message } });
@@ -70,13 +71,16 @@ export function createSyncHandler({ serverName, version = "1.0.0", readBytes }) 
     if (msg.method === "notifications/initialized" || msg.id === undefined) { return null; }
     const stat = handleStatic(msg, serverName, version);
     if (stat !== undefined) { return stat; }
+    if (msg.method === "skills/list") { return okResp(msg.id, { skills: readSkillsFromSync(readBytes) }); }
     if (msg.method === "resources/list") {
-      const llms = readLlmsRaw();
-      const full = readBytes("/llms-full.txt", 1);
-      return okResp(msg.id, { resources: buildResourceList(llms ? parseLlms(decodeUtf8(llms.bytes)) : [], Boolean(llms), Boolean(full)) });
+      const llms = readLlmsRaw(), full = readBytes("/llms-full.txt", 1), skills = readSkillsFromSync(readBytes);
+      const base = buildResourceList(llms ? parseLlms(decodeUtf8(llms.bytes)) : [], Boolean(llms), Boolean(full));
+      return okResp(msg.id, { resources: [...base, ...buildSkillResources(skills)] });
     }
     if (msg.method === "resources/read") {
-      const uri = msg.params?.uri, rel = fromResourceUri(uri);
+      const uri = msg.params?.uri;
+      if (typeof uri === "string" && uri.startsWith(SKILL_PREFIX)) { const s = readSkillSync(readBytes, uri); return s.result ? okResp(msg.id, s.result) : errResp(msg.id, s.code, s.message); }
+      const rel = fromResourceUri(uri);
       return rel ? resourceReadResult(msg.id, uri, rel, readCapped(rel)) : errResp(msg.id, -32602, "Invalid resource URI");
     }
     if (msg.method === "tools/call") {
@@ -119,12 +123,16 @@ export function createAsyncHandler({ serverName, version = "1.0.0", readBytes })
     if (msg.method === "notifications/initialized" || msg.id === undefined) { return null; }
     const stat = handleStatic(msg, serverName, version);
     if (stat !== undefined) { return stat; }
+    if (msg.method === "skills/list") { return okResp(msg.id, { skills: await readSkillsFromAsync(readBytes) }); }
     if (msg.method === "resources/list") {
-      const [llms, full] = await Promise.all([readLlmsRaw(), readBytes("/llms-full.txt", 1)]);
-      return okResp(msg.id, { resources: buildResourceList(llms ? parseLlms(decodeUtf8(llms.bytes)) : [], Boolean(llms), Boolean(full)) });
+      const [llms, full, skills] = await Promise.all([readLlmsRaw(), readBytes("/llms-full.txt", 1), readSkillsFromAsync(readBytes)]);
+      const base = buildResourceList(llms ? parseLlms(decodeUtf8(llms.bytes)) : [], Boolean(llms), Boolean(full));
+      return okResp(msg.id, { resources: [...base, ...buildSkillResources(skills)] });
     }
     if (msg.method === "resources/read") {
-      const uri = msg.params?.uri, rel = fromResourceUri(uri);
+      const uri = msg.params?.uri;
+      if (typeof uri === "string" && uri.startsWith(SKILL_PREFIX)) { const s = await readSkillAsync(readBytes, uri); return s.result ? okResp(msg.id, s.result) : errResp(msg.id, s.code, s.message); }
+      const rel = fromResourceUri(uri);
       return rel ? resourceReadResult(msg.id, uri, rel, await readCapped(rel)) : errResp(msg.id, -32602, "Invalid resource URI");
     }
     if (msg.method === "tools/call") {
