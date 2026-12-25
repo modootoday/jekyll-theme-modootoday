@@ -15,6 +15,9 @@ require_relative "layouts/indexnow"
 require_relative "layouts/accessibility"
 require_relative "layouts/well_known/security_txt"
 require_relative "layouts/well_known/speculation_rules"
+require_relative "layouts/well_known/rsl"
+require_relative "layouts/well_known/json_feed"
+require_relative "layouts/well_known/mcp_card"
 
 module Modootoday
   module Check
