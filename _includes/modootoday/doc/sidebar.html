@@ -7,6 +7,11 @@ whose summary is the current group, else the page's breadcrumb section (its firs
 {%- include modootoday/i18n.html lang=_lang -%}{%- assign _sb_label = mt_t_sidebar_label -%}
 {%- assign _sb_key = page.url | append: "|" | append: _lang -%}
 {%- unless _sb_cache_key == _sb_key -%}
+{%- assign _sb_hit = site.data.build_nav_cache[_sb_key] -%}
+{%- if _sb_hit -%}
+{%- assign _sb_list = _sb_hit.list -%}
+{%- assign _sb_cur = _sb_hit.cur -%}
+{%- else -%}
 {%- assign _sb_cur = nil -%}
 {%- capture _sb_list -%}<ul>
 {%- for it in mt_nav -%}
@@ -23,6 +28,7 @@ whose summary is the current group, else the page's breadcrumb section (its firs
 {%- endif -%}
 {%- endfor -%}
 </ul>{%- endcapture -%}
+{%- endif -%}
 {%- assign _sb_cache_key = _sb_key -%}
 {%- endunless -%}
 {%- if include.part == "aside" %}

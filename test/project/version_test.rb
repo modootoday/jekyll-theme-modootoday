@@ -58,4 +58,16 @@ class VersionTest < Minitest::Test
       refute_match(/v0\.\d\.\d|~> 0\.\d/, t, "#{f}: unreleased 0.x version")
     end
   end
+
+  def test_cargo_workspace_version_matches_gemspec_and_is_excluded_from_gem
+    cargo = File.join(ROOT, "crates/Cargo.toml")
+    if File.file?(cargo)
+      text = File.read(cargo, encoding: "UTF-8")
+      ws_ver = text[/\[workspace\.package\][^\[]*?^\s*version\s*=\s*"([^"]+)"/m, 1]
+      assert_equal version, ws_ver, "crates/Cargo.toml [workspace.package] version must match gemspec (#{version})"
+    end
+    spec = Gem::Specification.load(File.join(ROOT, "jekyll-theme-modootoday.gemspec"))
+    leaked = spec.files.select { |f| f.start_with?("crates/") }
+    assert_empty leaked, "crates/ must stay excluded from gem spec.files"
+  end
 end
