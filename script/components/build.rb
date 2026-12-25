@@ -63,7 +63,8 @@ module Components
     end
 
     def uncovered_sass(root, covered)
-      Dir.glob(File.join(root, SASS_COMP_GLOB)).map { |p| p.delete_prefix("#{root}/") }.sort - covered.keys
+      base = File.expand_path(root)
+      Dir.glob(File.join(base, SASS_COMP_GLOB)).map { |p| p.delete_prefix("#{base}/") }.sort - covered.keys
     end
 
     def check_ns_id_dir!(spec, comp_dir, mpath)
@@ -99,8 +100,8 @@ module Components
 
     def validate_rel!(rel, mpath)
       s = rel.to_s
-      parts = s.split("/")
-      if s.empty? || s.start_with?("/") || s.include?("\\") || s.include?("\0") || parts.include?("..") || parts.include?(".")
+      parts = s.split("/", -1)
+      if s.empty? || s.start_with?("/") || s.include?("\\") || s.include?("\0") || parts.include?("..") || parts.include?(".") || parts.include?("")
         raise "#{mpath}: unsafe output path #{rel.inspect}"
       end
     end

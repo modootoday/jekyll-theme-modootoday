@@ -49,7 +49,7 @@ export function createSyncHandler({ serverName, version = "1.0.0", readBytes }) 
   const findPage = (raw) => {
     const cands = pageCandidates(raw);
     if (!cands) { return { error: "invalid path" }; }
-    for (const rel of cands) { const body = readCapped(rel); if (body !== null) { return { body }; } }
+    for (const rel of cands) { const r = readBytes(rel, MAX_PAGE_BYTES); if (r) { return { body: formatCappedBytes(r.bytes, MAX_PAGE_BYTES, r.truncated), raw: decodeUtf8(r.bytes) }; } }
     return { error: `page not found: ${raw}` };
   };
   const callTool = (name, args = {}) => {
@@ -57,7 +57,7 @@ export function createSyncHandler({ serverName, version = "1.0.0", readBytes }) 
     if (name === "list_pages") { const l = readLlmsRaw(); return runListPages(l ? parseLlms(decodeUtf8(l.bytes)) : [], readShard(args.lang), args); }
     if (name === "search_by_tag") { return runSearchByTag(readShard(args.lang), args); }
     if (name === "get_page") { const p = findPage(args.path); return p.error ? textResult(p.error, true) : textResult(p.body); }
-    if (name === "get_outline") { const p = findPage(args.path); return p.error ? textResult(p.error, true) : runGetOutline(p.body, args); }
+    if (name === "get_outline") { const p = findPage(args.path); return p.error ? textResult(p.error, true) : runGetOutline(p.raw, args); }
     if (name === "get_api_endpoint") {
       for (const rel of API_SPEC_CANDIDATES) { const d = readJson(rel); if (d) { return runGetApiEndpoint(d, args); } }
       return runGetApiEndpoint(null, args);
@@ -98,7 +98,7 @@ export function createAsyncHandler({ serverName, version = "1.0.0", readBytes })
   const findPage = async (raw) => {
     const cands = pageCandidates(raw);
     if (!cands) { return { error: "invalid path" }; }
-    for (const rel of cands) { const body = await readCapped(rel); if (body !== null) { return { body }; } }
+    for (const rel of cands) { const r = await readBytes(rel, MAX_PAGE_BYTES); if (r) { return { body: formatCappedBytes(r.bytes, MAX_PAGE_BYTES, r.truncated), raw: decodeUtf8(r.bytes) }; } }
     return { error: `page not found: ${raw}` };
   };
   const callTool = async (name, args = {}) => {
@@ -106,7 +106,7 @@ export function createAsyncHandler({ serverName, version = "1.0.0", readBytes })
     if (name === "list_pages") { const l = await readLlmsRaw(); return runListPages(l ? parseLlms(decodeUtf8(l.bytes)) : [], await readShard(args.lang), args); }
     if (name === "search_by_tag") { return runSearchByTag(await readShard(args.lang), args); }
     if (name === "get_page") { const p = await findPage(args.path); return p.error ? textResult(p.error, true) : textResult(p.body); }
-    if (name === "get_outline") { const p = await findPage(args.path); return p.error ? textResult(p.error, true) : runGetOutline(p.body, args); }
+    if (name === "get_outline") { const p = await findPage(args.path); return p.error ? textResult(p.error, true) : runGetOutline(p.raw, args); }
     if (name === "get_api_endpoint") {
       for (const rel of API_SPEC_CANDIDATES) { const d = await readJson(rel); if (d) { return runGetApiEndpoint(d, args); } }
       return runGetApiEndpoint(null, args);
