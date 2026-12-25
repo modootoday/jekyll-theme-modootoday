@@ -1,7 +1,7 @@
 use jekyll_modootoday_core::{escape_html, sha256_hex, BuildConfig, EngineError, Result, SafeRoot};
 
 use crate::cache::CachedPageMeta;
-use crate::worker::PageWork;
+use crate::digest::PageWork;
 
 /// Converts a source relative Markdown path and optional front matter permalink into a site URL.
 pub fn rel_to_url(rel_path: &str, permalink: &str) -> String {

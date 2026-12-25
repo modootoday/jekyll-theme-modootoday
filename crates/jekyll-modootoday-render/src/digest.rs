@@ -3,9 +3,38 @@ use std::path::Path;
 
 use jekyll_modootoday_core::{sha256_hex, BuildConfig, EngineError, Result, SafeRoot};
 
-use crate::cache::CacheManifest;
+use crate::cache::{CacheManifest, CachedPageMeta};
 use crate::shell::{norm_baseurl, url_to_out_paths_with_mode};
-use crate::worker::PageWork;
+
+pub(crate) struct PageWork {
+    pub rel: String,
+    pub url: String,
+    pub title: String,
+    pub description: String,
+    pub lastmod: String,
+    pub section: String,
+    pub lang: String,
+    pub sitemap: bool,
+    pub search: bool,
+    pub search_text: String,
+    pub headings: Vec<String>,
+    pub links: Vec<String>,
+    pub cached: bool,
+    pub fallback: bool,
+}
+
+pub(crate) struct PendingThemePage {
+    pub html_rel: String,
+    pub twin_rel: String,
+    pub body_html: String,
+    pub headings: Vec<(u8, String, String)>,
+}
+
+pub(crate) struct PageOutcome {
+    pub work: PageWork,
+    pub cache_meta: Option<CachedPageMeta>,
+    pub pending: Option<PendingThemePage>,
+}
 
 pub(crate) fn write_manifest(dir: &Path, manifest: &CacheManifest) -> Result<()> {
     let target = dir.join("manifest.json");
@@ -68,6 +97,7 @@ pub(crate) fn compute_global_digest(cfg: &BuildConfig, works: &[PageWork]) -> St
     push_s(&mut buf, &cfg.site_url);
     push_s(&mut buf, &norm_baseurl(&cfg.baseurl));
     push_s(&mut buf, &cfg.title);
+    push_s(&mut buf, &cfg.preset);
     buf.extend_from_slice(&cfg.llms_full_max_pages.to_le_bytes());
     buf.extend_from_slice(&[
         cfg.emit_twins as u8,

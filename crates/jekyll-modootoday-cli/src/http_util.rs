@@ -1,3 +1,49 @@
+use std::io::Write;
+use std::net::TcpStream;
+use std::sync::atomic::{AtomicU64, Ordering};
+use std::time::Duration;
+
+pub(crate) const RELOAD_JS: &str = "(function(){var e=new EventSource('/__mt_reload');e.onmessage=function(m){if(m.data==='reload'){location.reload();}};})();\n";
+const RELOAD_TAG: &str = "<script src=\"/__mt_reload.js\" defer></script>";
+
+pub(crate) fn serve_sse(mut stream: TcpStream, gen: &AtomicU64) {
+    let hdr = "HTTP/1.1 200 OK\r\nContent-Type: text/event-stream\r\n\
+               Cache-Control: no-cache\r\nConnection: keep-alive\r\n\
+               X-Content-Type-Options: nosniff\r\n\r\n: ok\n\n";
+    if stream.write_all(hdr.as_bytes()).is_err() || stream.flush().is_err() {
+        return;
+    }
+    let mut seen = gen.load(Ordering::Acquire);
+    loop {
+        std::thread::sleep(Duration::from_millis(50));
+        let cur = gen.load(Ordering::Acquire);
+        if cur != seen {
+            seen = cur;
+            if stream.write_all(b"data: reload\n\n").is_err() || stream.flush().is_err() {
+                break;
+            }
+        }
+    }
+}
+
+pub(crate) fn inject_reload_script(body: Vec<u8>) -> Vec<u8> {
+    let html = match String::from_utf8(body) {
+        Ok(s) => s,
+        Err(e) => return e.into_bytes(),
+    };
+    let lower = html.to_ascii_lowercase();
+    let mut out = String::with_capacity(html.len() + RELOAD_TAG.len());
+    if let Some(pos) = lower.rfind("</body>") {
+        out.push_str(&html[..pos]);
+        out.push_str(RELOAD_TAG);
+        out.push_str(&html[pos..]);
+    } else {
+        out.push_str(&html);
+        out.push_str(RELOAD_TAG);
+    }
+    out.into_bytes()
+}
+
 pub(crate) fn resolve_rel(decoded: &str) -> String {
     let trimmed = decoded.trim_start_matches('/');
     if trimmed.is_empty() {

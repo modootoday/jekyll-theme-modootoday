@@ -9,10 +9,10 @@ use rayon::prelude::*;
 
 use crate::assets::copy_assets;
 use crate::cache::DiskCache;
-use crate::digest::compute_global_digest;
+use crate::digest::{compute_global_digest, PageOutcome, PageWork};
 use crate::emit::{write_index, write_llms, write_search, write_sitemaps};
 use crate::shell::{rel_to_url, resolve_cache_dir};
-use crate::worker::{process_page, PageOutcome, PageWork, MAX_MD_BYTES};
+use crate::worker::{process_page, MAX_MD_BYTES};
 
 /// Precomputes `_data/build_index.json` schema v1 directly from a site source directory.
 pub fn precompute_site_index(site_dir: impl AsRef<Path>) -> Result<BuildIndex> {
@@ -50,6 +50,7 @@ pub fn build_site(cfg: &BuildConfig) -> Result<BuildReport> {
     let mut cache = DiskCache::open(resolve_cache_dir(&src, cfg)?, cfg.diff_cache);
     let files = scan_markdown_files(src.path())?;
     let mut works: Vec<PageWork> = Vec::with_capacity(files.len());
+    let mut pending = Vec::new();
     let (mut fallback_paths, mut rendered_pages, mut cached_pages) = (Vec::new(), 0, 0);
 
     for chunk in files.chunks(cfg.chunk_size.max(1)) {
@@ -68,8 +69,15 @@ pub fn build_site(cfg: &BuildConfig) -> Result<BuildReport> {
             if let Some(cm) = item.cache_meta {
                 cache.insert(item.work.rel.clone(), cm);
             }
+            let idx = works.len();
+            if let Some(p) = item.pending {
+                pending.push((idx, p));
+            }
             works.push(item.work);
         }
+    }
+    if cfg.theme_shell {
+        crate::theme_shell::flush_theme_pages(&dst, cfg, &works, &pending)?;
     }
     let _ = copy_assets(src.path(), dst.path())?;
     let digest = compute_global_digest(cfg, &works);

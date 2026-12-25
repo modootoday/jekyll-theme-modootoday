@@ -14,12 +14,36 @@ fn tmp_dir(label: &str) -> std::path::PathBuf {
     dir
 }
 
+fn no_inline_scripts(html: &str) -> bool {
+    let mut rest = html;
+    while let Some(pos) = rest.find("<script") {
+        let after = &rest[pos..];
+        let end = after.find('>').unwrap_or(after.len());
+        if !after[..end].contains("src=") {
+            return false;
+        }
+        rest = &after[end..];
+    }
+    true
+}
+
 #[test]
-fn theme_shell_emits_strict_csp_chrome_and_invalidates_cache_on_toggle() {
+fn theme_shell_emits_full_strict_csp_chrome_and_invalidates_preset() {
     let (src, dst, cache) = (tmp_dir("src"), tmp_dir("dst"), tmp_dir("cache"));
+    fs::create_dir_all(src.join("guide")).unwrap();
     fs::write(
         src.join("index.md"),
-        "---\ntitle: \"Guide <1>\"\ndescription: \"Desc\"\n---\n# Hello\n",
+        "---\ntitle: \"Home <1>\"\ndescription: \"Desc\"\n---\n# Home\n\n## OnlyOne\n",
+    )
+    .unwrap();
+    fs::write(
+        src.join("guide/index.md"),
+        "---\ntitle: \"Guide\"\n---\n# Guide\n\n## First\n\n### Second\n",
+    )
+    .unwrap();
+    fs::write(
+        src.join("guide/setup.md"),
+        "---\ntitle: \"Setup\"\n---\n# Setup\n\n## Step One\n\n## Step Two\n",
     )
     .unwrap();
 
@@ -37,41 +61,67 @@ fn theme_shell_emits_strict_csp_chrome_and_invalidates_cache_on_toggle() {
         shard_depth: 0,
         emit_search: true,
         theme_shell: false,
+        preset: String::new(),
         cache_dir: Some(cache.display().to_string()),
         llms_full_max_pages: 100,
     };
 
     // Bare shell remains default.
-    assert_eq!(build_site(&cfg).unwrap().stats.rendered_pages, 1);
+    assert_eq!(build_site(&cfg).unwrap().stats.rendered_pages, 3);
     let bare = fs::read_to_string(dst.join("index.html")).unwrap();
-    assert!(bare.contains("<main class=\"mt-prose\">"));
-    assert!(!bare.contains("mt-header"));
+    assert!(bare.contains("<main class=\"mt-prose\">") && !bare.contains("mt-header"));
 
-    // Enabling theme_shell invalidates cache and emits strict-CSP chrome.
+    // Full theme_shell with allowlisted preset.
     cfg.theme_shell = true;
-    let themed_build = build_site(&cfg).unwrap();
-    assert_eq!(themed_build.stats.rendered_pages, 1);
-    assert_eq!(themed_build.stats.cached_pages, 0);
-    let html = fs::read_to_string(dst.join("index.html")).unwrap();
-    assert!(html.contains("data-theme=\"light\""), "{html}");
-    assert!(html.contains("/docs/assets/css/modootoday.css"), "{html}");
-    assert!(
-        html.contains("/docs/assets/css/modootoday/content/code.css"),
-        "{html}"
+    cfg.preset = "editorial".into();
+    let themed = build_site(&cfg).unwrap();
+    assert_eq!(
+        (themed.stats.rendered_pages, themed.stats.cached_pages),
+        (3, 0)
     );
-    assert!(html.contains("<header class=\"mt-header\">"), "{html}");
-    assert!(html.contains("class=\"mt-search\""), "{html}");
-    assert!(
-        html.contains("<main id=\"mt-content\" class=\"mt-doc-main\"><article class=\"mt-doc"),
-        "{html}"
-    );
-    assert!(html.contains("href=\"/docs/index.md\""), "{html}");
-    assert!(html.contains("Guide &lt;1&gt;"), "{html}");
-    assert!(!html.contains("<script"), "{html}");
-    assert!(!html.contains("style="), "{html}");
 
-    // Warm run reuses cache when theme_shell is unchanged.
-    assert_eq!(build_site(&cfg).unwrap().stats.cached_pages, 1);
+    let root = fs::read_to_string(dst.join("index.html")).unwrap();
+    assert!(root.contains("data-theme=\"light\"") && root.contains("data-preset=\"editorial\""));
+    assert!(root.contains("/docs/assets/css/modootoday/presets/editorial.css"));
+    assert!(root.contains("/docs/assets/js/modootoday/chrome/theme-init.js"));
+    assert!(root.contains("/docs/assets/js/modootoday/chrome/theme-toggle.js"));
+    assert!(root.contains("/docs/assets/js/modootoday/chrome/search-keys.js"));
+    assert!(root.contains("class=\"mt-theme-toggle\""));
+    assert!(
+        root.contains("<aside class=\"mt-sidebar\">") && root.contains("aria-current=\"page\"")
+    );
+    assert!(
+        !root.contains("<aside class=\"mt-toc\""),
+        "single h2 must omit TOC"
+    );
+    assert!(
+        !root.contains("<nav class=\"mt-breadcrumb\""),
+        "root must omit breadcrumb"
+    );
+    assert!(root.contains("<nav class=\"mt-pagination\"") && root.contains("rel=\"next\""));
+    assert!(root.contains("<footer class=\"mt-footer\"") && root.contains("/docs/llms.txt"));
+    assert!(root.contains("Home &lt;1&gt;"));
+    assert!(no_inline_scripts(&root) && !root.contains("style="));
+
+    let setup = fs::read_to_string(dst.join("guide/setup/index.html")).unwrap();
+    assert!(
+        setup.contains("<aside class=\"mt-toc\""),
+        "2 headings must emit TOC"
+    );
+    assert!(setup.contains("href=\"#step-one\"") && setup.contains("href=\"#step-two\""));
+    assert!(setup.contains("<nav class=\"mt-breadcrumb\""));
+    assert!(setup.contains("rel=\"prev\"") && setup.contains("href=\"/docs/guide/\""));
+    assert!(no_inline_scripts(&setup) && !setup.contains("style="));
+
+    // Unknown preset invalidates cache and omits data-preset / preset CSS link.
+    cfg.preset = "not-a-preset".into();
+    let r2 = build_site(&cfg).unwrap();
+    assert_eq!((r2.stats.rendered_pages, r2.stats.cached_pages), (3, 0));
+    let unknown = fs::read_to_string(dst.join("index.html")).unwrap();
+    assert!(!unknown.contains("data-preset=") && !unknown.contains("/presets/"));
+
+    // Warm run reuses cache cleanly.
+    assert_eq!(build_site(&cfg).unwrap().stats.cached_pages, 3);
 
     let _ = (
         fs::remove_dir_all(src),

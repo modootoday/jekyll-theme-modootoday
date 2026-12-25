@@ -8,8 +8,8 @@ use jekyll_modootoday_index::search::{emit_search_shards_from_refs, SearchEntryR
 use jekyll_modootoday_index::sitemap::{emit_sitemaps_from_refs, SitemapEntryRef};
 use jekyll_modootoday_transform::{transform_html, TransformRequest};
 
+use crate::digest::PageWork;
 use crate::shell::norm_baseurl;
-use crate::worker::PageWork;
 
 pub(crate) fn write_buffered(dst: &SafeRoot, rel: &str, bytes: &[u8]) -> Result<()> {
     let target = dst.prepare_output(rel)?;
