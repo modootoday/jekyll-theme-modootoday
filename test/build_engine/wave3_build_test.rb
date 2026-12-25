@@ -6,9 +6,10 @@ require "fileutils"
 require "jekyll"
 require "json"
 require "minitest/autorun"
+require "open3"
 require "tmpdir"
 require "yaml"
-require_relative "../../lib/jekyll-theme-modootoday"
+require_relative "../../lib/jekyll_theme_modootoday/build/transform_bridge"
 require_relative "../../script/release/pack-native"
 require_relative "../../script/starters/render"
 
@@ -187,8 +188,10 @@ class Wave3BuildTest < Minitest::Test
       "modootoday" => { "build" => build }
     }
     File.write(File.join(src, "_config.yml"), YAML.dump(cfg))
-    jcfg = Dir.chdir(src) { Jekyll.configuration({ "source" => src, "destination" => dest, "quiet" => true }) }
-    Dir.chdir(src) { Jekyll::Site.new(jcfg).process }
+    plugin = File.join(ROOT, "lib/jekyll-theme-modootoday.rb")
+    script = %(require #{plugin.inspect}; Jekyll.logger.log_level = :error; Dir.chdir(#{src.inspect}) { Jekyll::Site.new(Jekyll.configuration({"source"=>#{src.inspect},"destination"=>#{dest.inspect},"quiet"=>true})).process })
+    _out, err, st = Open3.capture3(RbConfig.ruby, "-e", script)
+    assert st.success?, "build_site subprocess failed: #{err}"
     read_tree(dest)
   end
 
@@ -200,14 +203,18 @@ class Wave3BuildTest < Minitest::Test
       "modootoday" => { "build" => { "index" => true, "nav_cache" => true, "diff_cache" => true } }
     }
     File.write(File.join(src, "_config.yml"), YAML.dump(cfg))
-    oc = nil
-    hook = proc { |s| oc = Thread.current[:mt_output_cache] if s.source == File.expand_path(src) }
-    Jekyll::Hooks.register(:site, :post_render, &hook)
-    jcfg = Dir.chdir(src) { Jekyll.configuration({ "source" => src, "destination" => dest, "quiet" => true }) }
-    Dir.chdir(src) { Jekyll::Site.new(jcfg).process }
-    [oc&.hits.to_i, oc&.misses.to_i]
-  ensure
-    Jekyll::Hooks.instance_variable_get(:@registry)[:site][:post_render].delete(hook) if hook
+    plugin = File.join(ROOT, "lib/jekyll-theme-modootoday.rb")
+    script = <<~RUBY
+      require #{plugin.inspect}; require "json"
+      Jekyll.logger.log_level = :error
+      oc = nil
+      Jekyll::Hooks.register(:site, :post_render) { |s| oc = Thread.current[:mt_output_cache] if s.source == File.expand_path(#{src.inspect}) }
+      Dir.chdir(#{src.inspect}) { Jekyll::Site.new(Jekyll.configuration({"source"=>#{src.inspect},"destination"=>#{dest.inspect},"quiet"=>true})).process }
+      puts JSON.generate([oc&.hits.to_i, oc&.misses.to_i])
+    RUBY
+    out, err, st = Open3.capture3(RbConfig.ruby, "-e", script)
+    assert st.success?, "build_site_with_oc subprocess failed: #{err}"
+    JSON.parse(out.lines.last)
   end
 
   def read_tree(dest)
