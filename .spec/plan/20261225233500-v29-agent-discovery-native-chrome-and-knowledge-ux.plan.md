@@ -1,9 +1,9 @@
 ---
 id: plan:modootoday/20261225233500
 title: v2.9.0 agent discovery triangle, Rust full theme shell, knowledge UX, and edge markdown negotiation
-status: active
+status: archived
 created: 2026-12-25T23:36:41Z
-updated: 2026-12-25T23:36:41Z
+updated: 2026-12-25T23:50:00Z
 rel:
   governs: [_layouts, _includes, assets/js/modootoday, src/components, lib/modootoday/check, script/edge, crates]
   depends_on: [adr:modootoday/20261219133600, sot:modootoday/technical-standards, sot:modootoday/governance-and-conventions, sot:modootoday/md-components]

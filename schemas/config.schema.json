@@ -107,6 +107,9 @@
         "backlinks": {
           "type": "boolean"
         },
+        "backlinks_graph": {
+          "type": "boolean"
+        },
         "badges": {
           "type": "boolean"
         },
@@ -268,6 +271,9 @@
           "items": {
             "type": "string"
           }
+        },
+        "link_preview": {
+          "type": "boolean"
         },
         "lists": {
           "type": "object",

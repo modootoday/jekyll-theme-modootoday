@@ -1,9 +1,9 @@
 ---
 id: adr:modootoday/20261225233502
 title: Rust native full theme-shell chrome, _config.yml metadata reader, and strict-CSP loopback auto-reload
-status: draft
+status: active
 created: 2026-12-25T23:36:41Z
-updated: 2026-12-25T23:36:41Z
+updated: 2026-12-25T23:50:00Z
 rel:
   governs: [crates/jekyll-modootoday-core, crates/jekyll-modootoday-render, crates/jekyll-modootoday-cli]
   depends_on: [adr:modootoday/20261219133600, adr:modootoday/20261225052002, adr:modootoday/20261225185502]

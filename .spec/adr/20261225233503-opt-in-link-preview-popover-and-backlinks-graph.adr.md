@@ -1,9 +1,9 @@
 ---
 id: adr:modootoday/20261225233503
 title: Opt-in internal link preview popover and backlinks knowledge graph
-status: draft
+status: active
 created: 2026-12-25T23:36:41Z
-updated: 2026-12-25T23:36:41Z
+updated: 2026-12-25T23:50:00Z
 rel:
   governs: [src/components/doc, _includes/modootoday/doc, _includes/modootoday/assets/registry.html, lib/modootoday/check/config]
   depends_on: [adr:modootoday/20261219133600, sot:modootoday/technical-standards, sot:modootoday/modularity-and-extensibility]
