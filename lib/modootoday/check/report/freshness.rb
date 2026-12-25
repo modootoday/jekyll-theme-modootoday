@@ -85,14 +85,15 @@ module Modootoday
 
         def check_repo_paths(ctx, rel, file, repo_root)
           text = File.read(file, encoding: "UTF-8")
-          in_fence = false
+          fence = nil
           seen = {}
           text.each_line do |line|
-            if line.match?(/\A\s*```/)
-              in_fence = !in_fence
+            if (m = line.match(/\A\s*(`{3,}|~{3,})/))
+              mark = m[1][0]
+              fence = fence.nil? ? mark : (fence == mark ? nil : fence)
               next
             end
-            next if in_fence
+            next if fence
 
             line.scan(/`([^`\n]+)`/).flatten.each do |tok|
               t = tok.strip

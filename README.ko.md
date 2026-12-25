@@ -17,7 +17,7 @@
 - **GitHub Pages·마크업 없는 컴포넌트.** Liquid만으로 `remote_theme`과 Jekyll 4(선택형 `modootoday.build`·`jekyll-modootoday-native`·8-크레이트 `jekyll-modootoday`)를 지원하며, 알림·배지·카드·탭·버튼·아코디언·단계·타임라인을 평범한 Markdown 패턴에서 만듭니다.
 - **페이지 계열.** 문서 외에도 레이아웃이 많습니다([전체 목록](https://modootoday.github.io/jekyll-theme-modootoday/ko/reference/api/#레이아웃)). 홈, 블로그와 뉴스, 디렉터리(팀, 채용, 행사, 후원사, 포트폴리오), 상세 페이지, 마케팅(요금, 기능, 문의, 링크 모음), 문서(법적 고지, 이력서), 문서 부가 페이지(레퍼런스, 변경 이력, 로드맵, 용어집, 강좌, 책)가 있습니다. 프리셋 다섯 가지(studio, editorial, product, terminal, stage)가 키 하나로 사이트의 모습을 바꾸고([커스터마이즈 > 프리셋](https://modootoday.github.io/jekyll-theme-modootoday/ko/guides/customize/#프리셋)), 스타터 열네 개는 라이브 데모가 딸린 템플릿 저장소입니다([설치 > 스타터 사이트](https://modootoday.github.io/jekyll-theme-modootoday/ko/guides/install/#스타터-사이트)).
 - **디자인된 듯한 섹션.** `sections:` 항목에 `visual:` include나 코드와 함께 쓰는 `c: split`, 전체 너비 `bleed:` 띠, `reveal:` 페이드인, 4열 카드 같은 옵션을 줄 수 있고, 분할 히어로도 같은 방식으로 씁니다.
-- **23개 언어·에이전트·검사기.** 23개 언어(LTR/RTL·`hreflang`)와 페이지별 Markdown 트윈·`llms.txt`·`llms-full.txt`를 지원하고 `modootoday-check`가 원문과 빌드 결과를 검사합니다.
+- **23개 언어·에이전트·검사기.** 23개 언어(LTR/RTL·`hreflang`)와 페이지별 Markdown 버전·`llms.txt`·`llms-full.txt`를 지원하고 `modootoday-check`가 원문과 빌드 결과를 검사합니다.
 - **접근성과 선택 기능.** 키보드 단축키, 보이는 포커스, 휴대폰 안전 영역, 44 px 터치 대상, 고대비·동작 줄이기가 기본이며 검색, 라이트/다크 전환, Mermaid 다이어그램·KaTeX 수식(쓰는 페이지에서만 로드), 정적 SVG·MathML, schema.org JSON-LD를 제공합니다.
 
 ## 설치

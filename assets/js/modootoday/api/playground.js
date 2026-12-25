@@ -45,7 +45,7 @@ export function init(root) {
   root.querySelectorAll("[data-api-playground]").forEach((box, idx) => {
     if (box.dataset.apiReady) { return; }
     box.dataset.apiReady = "1";
-    if (box.hasAttribute("data-webmcp") || doc.querySelector("[data-webmcp]")) {
+    if (box.hasAttribute("data-webmcp") || box.closest?.("[data-webmcp]")) {
       const target = box.querySelector("form") || box;
       target.setAttribute("toolname", "api_request");
       target.setAttribute("tooldescription", "Run HTTPS API request");

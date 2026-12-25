@@ -23,8 +23,8 @@
       "bytes": 2786
     },
     "/assets/js/modootoday/api/playground.js": {
-      "hash": "e80b9fe837a4",
-      "bytes": 5535,
+      "hash": "4c60bcd7aaa6",
+      "bytes": 5531,
       "deps": [
         "/assets/js/modootoday/api/http-client.js",
         "/assets/js/modootoday/api/json-tree.js",

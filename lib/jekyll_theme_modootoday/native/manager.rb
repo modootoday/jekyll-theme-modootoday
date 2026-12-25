@@ -63,6 +63,7 @@ module JekyllThemeModootoday
         raise "unsupported target: #{target.inspect}" unless TARGETS.key?(target)
         raise "invalid version: #{ver.inspect}" unless ver.to_s.match?(VERSION_RE)
         dest = opts[:dest] || default_dest(ver, target, root: root)
+        raise "invalid dest: #{dest.inspect}" if dest.empty? || dest.match?(/[\x00-\x1f\x7f]/)
         spec = TARGETS.fetch(target)
         { version: ver, target: target, dest: dest, bin: File.join(dest, "bin", spec[:bin]), lib: File.join(dest, "lib", spec[:lib]) }
       end
@@ -73,21 +74,24 @@ module JekyllThemeModootoday
         base_url = "https://github.com/#{REPO}/releases/download/v#{info[:version]}"
         name = "jekyll-theme-modootoday-native-v#{info[:version]}-#{info[:target]}.tar.gz"
         bundle_name = "jekyll-theme-modootoday-native-v#{info[:version]}-#{info[:target]}.sigstore.json"
-        FileUtils.mkdir_p(info[:dest])
         tgz = File.join(info[:dest], name)
+        bp = File.join(info[:dest], bundle_name)
+        Archive.reject_symlinks!(info[:dest])
+        raise "refusing symlink: #{tgz}" if File.symlink?(tgz)
+        raise "refusing symlink: #{bp}" if File.symlink?(bp)
+        FileUtils.mkdir_p(info[:dest])
         sums = Archive.fetch_https("#{base_url}/SHA256SUMS")
         File.binwrite(tgz, Archive.fetch_https("#{base_url}/#{name}"))
         Archive.verify_sha256!(tgz, name, sums)
         unless opts[:no_attest]
-          bp = File.join(info[:dest], bundle_name)
           File.binwrite(bp, Archive.fetch_https("#{base_url}/#{bundle_name}"))
           Archive.verify_attestation!(tgz, bp, info[:version])
-          FileUtils.rm_f(bp)
         end
         Archive.extract_safe(tgz, info[:dest])
-        FileUtils.rm_f(tgz)
         out.puts "installed #{info[:version]} (#{info[:target]}) -> #{info[:dest]}"
         0
+      ensure
+        FileUtils.rm_f([tgz, bp].compact) if defined?(tgz)
       end
 
       def cmd_path(argv, out: $stdout)

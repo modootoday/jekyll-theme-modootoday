@@ -26,7 +26,7 @@ Comparing `v2.6.0` against modern documentation builders (Expressive Code, Fumad
 All changes remain `2.x` non-breaking, strict CSP compliant, Trusted Types clean (zero `innerHTML` sinks), and keep all colocated component edits sourced under `src/components/`:
 
 1. **Code block UX & WCAG contrast test**:
-   - In `src/components/content/code-copy/script.js`, strip leading `$ ` prompts conservatively when copying shell blocks (`language-sh`, `language-bash`, `language-zsh`, `language-shell`, `language-console`) that contain prompt-prefixed lines, and add a `.mt-code-wrap` toggle button applying `.mt-code-wrapped` (no inline styles).
+   - In `assets/js/modootoday/content/code-copy.js`, strip leading `$ ` prompts conservatively when copying shell blocks (`language-sh`, `language-bash`, `language-zsh`, `language-shell`, `language-console`) that contain prompt-prefixed lines, and add a `.mt-code-wrap` toggle button applying `.mt-code-wrapped` (no inline styles).
    - Add opt-in `.mt-code-terminal` styling in `src/components/content/code/style.scss`.
    - Add `test/theme/tokens/syntax_contrast_test.rb` checking Rouge syntax token colors against light and dark code backgrounds (WCAG AA `>= 4.5:1`).
    - Adjust gzip caps in `_includes/modootoday/assets/registry.html` only by the minimal verified amount (`<= 512 B` delta) if needed.
@@ -36,12 +36,12 @@ All changes remain `2.x` non-breaking, strict CSP compliant, Trusted Types clean
 3. **Skills over MCP + expanded declarative WebMCP**:
    - Add `script/mcp/lib/skills.mjs` reading `.well-known/agent-skills/index.json` (and optional `SKILL.md` with strict path containment and UTF-8 byte caps).
    - Wire `skills/list` and `skill://<name>` into `resources/list` and `resources/read` across `script/mcp/lib/{protocol,capabilities,http}.mjs` and `docs-mcp.mjs`.
-   - Add opt-in `toolname`/`tooldescription` (when `site.modootoday.webmcp == true`) to `src/components/data/filter/template.html` (`filter_items`), `src/components/showcase/subscribe/template.html` (`subscribe_updates`), and API playground forms (`api_request`).
+   - Add opt-in `toolname`/`tooldescription` (when `site.modootoday.webmcp == true`) to `src/components/filter/filter/template.html` (`filter_items`), `src/components/showcase/subscribe/template.html` (`subscribe_updates`), and API playground forms (`api_request`).
 4. **Command palette `<mark>` snippets & quick actions**:
    - Highlight query matches in `assets/js/modootoday/chrome/palette.js` using DOM-only `createElement("mark")` + text nodes (zero HTML sinks).
    - Display keyboard-navigable quick actions (toggle theme, copy Markdown, print/save PDF, language switch) discovered from existing page DOM when the query is empty or prefixed with `>`.
 5. **Component eject CLI (`modootoday-stubs --eject=<ns>/<id>|list`)**:
-   - Extract CLI option parsing into `lib/modootoday/stubs/cli_args.rb` (keeping `cli.rb <= 150L`) and add `lib/modootoday/stubs/eject.rb` copying projected `_includes/`, `_sass/`, and `assets/` files for a validated `<ns>/<id>` component into `SRC` (never overwriting without `--force`, symlink/traversal rejected, supporting preview/`--write`/`--check`/`--json`).
+   - Extract CLI option parsing into `lib/modootoday/stubs/cli/args.rb` (keeping `cli.rb <= 150L`) and add `lib/modootoday/stubs/eject/runner.rb` copying projected `_includes/`, `_sass/`, and `assets/` files for a validated `<ns>/<id>` component into `SRC` (never overwriting without `--force`, symlink/traversal rejected, supporting preview/`--write`/`--check`/`--json`).
 6. **Roadmap and standards sync**:
    - Move `2.6.0` dual-track build engine from `## Next` to `## Supported now` in `docs/reference/roadmap.{md,ko.md,ja.md}`, add `2.7.0` documentation across EN/KO/JA, and update `lib/modootoday/schema/standards.yml` and `sot:modootoday/technical-standards` notes if needed.
 
