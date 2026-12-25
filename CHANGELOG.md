@@ -6,6 +6,12 @@ The content rules have their own version header (`md-components v1`) in [RULES.m
 
 ## [Unreleased]
 
+## [2.7.0] - 2026-12-25
+
+Visual: install pins update to `2.7.0` across docs home and install guides; docs `reference/changelog` gains the 2.7.0 entry; docs `configuration` grows for the `2.7` WebMCP and build notes; no unintended visual changes to starter demos.
+
+2.7.0 completes the native build engine and modern developer experience: the optional Rust workspace adds a pure-safe Rouge-compatible syntax highlighter for 12+ languages, opt-in flat-URL hex-prefix sharding (`--shard-depth=0..2`), per-language `search.json`/`search-<lang>.json` shard emission, and a zero-dependency `jekyll-modootoday watch` loop. A new stdlib `jekyll-modootoday-native` CLI installs, verifies (`SHA256SUMS` + Sigstore), inspects (`doctor`), and exports native bundles across a 4-target release matrix adding `windows-x86_64`, paired with parallel release `push` tests and `script/dev/serve.rb --native`. Authoring and agent workflows gain shell prompt-stripping copy, code wrap toggle, terminal frame styling, WCAG AA syntax contrast checks, deterministic `modootoday-check --freshness[=DAYS]`, Skills over MCP (`skills/list`, `skill://`), expanded declarative WebMCP forms (`filter_items`, `subscribe_updates`, `api_request`), command-palette `<mark>` snippets and quick actions, and `modootoday-stubs --eject=<ns>/<id>|list`.
+
 ### Added
 
 - Add Rouge highlighter, flat-URL sharding, search shards, and watch CLI
@@ -1078,7 +1084,8 @@ Internal development milestones, never released. They are all part of 1.0.0.
 - Example: `sass.silence_deprecations: [import]` for Dart Sass; `llms.txt` per language generated instead of hand-written.
 - Raw `<name>.md` copies in `_site` on GitHub Pages: caused by content files without front matter (rendered by `jekyll-optional-front-matter` and also copied). Front matter is now required and checked.
 
-[Unreleased]: https://github.com/modootoday/jekyll-theme-modootoday/compare/v2.6.0...HEAD
+[Unreleased]: https://github.com/modootoday/jekyll-theme-modootoday/compare/v2.7.0...HEAD
+[2.7.0]: https://github.com/modootoday/jekyll-theme-modootoday/releases/tag/v2.7.0
 [2.6.0]: https://github.com/modootoday/jekyll-theme-modootoday/releases/tag/v2.6.0
 [2.5.0]: https://github.com/modootoday/jekyll-theme-modootoday/releases/tag/v2.5.0
 [2.4.0]: https://github.com/modootoday/jekyll-theme-modootoday/releases/tag/v2.4.0

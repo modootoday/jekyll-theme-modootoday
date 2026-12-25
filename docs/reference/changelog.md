@@ -11,6 +11,17 @@ last_modified_at: 2026-12-25T11:32:12+00:00
 Every release, newest first, with the opening words of each change. The full entries, with the reasons and the decisions they cite, are in [CHANGELOG.md](https://github.com/modootoday/jekyll-theme-modootoday/blob/main/CHANGELOG.md); each version links its release on GitHub. To move a site to a newer release, read [Migrate and upgrade](../guides/upgrade.md). Feed readers can follow [this list as Atom](../changelog.xml), one entry per release, or [GitHub's releases feed](https://github.com/modootoday/jekyll-theme-modootoday/releases.atom).
 
 <!-- spec:docs-index:begin -->
+## 2.7
+
+### [2.7.0](https://github.com/modootoday/jekyll-theme-modootoday/releases/tag/v2.7.0) – 2026-12-25
+
+2.7.0 completes the native build engine and modern developer experience: the optional Rust workspace adds a pure-safe Rouge-compatible syntax highlighter for 12+ languages, opt-in flat-URL hex-prefix sharding…
+
+- **Added (3)**
+  - Add Rouge highlighter, flat-URL sharding, search shards, and watch CLI
+  - Add native manager CLI, 4-target release matrix, freshness, and eject
+  - Add code UX, Skills over MCP, WebMCP forms, and palette actions
+
 ## 2.6
 
 ### [2.6.0](https://github.com/modootoday/jekyll-theme-modootoday/releases/tag/v2.6.0) – 2026-12-25

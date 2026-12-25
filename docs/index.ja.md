@@ -32,14 +32,14 @@ jekyll-theme-modootoday は標準の GitHub Flavored Markdown をすっきりし
 ### remote_theme
 
 ```yaml
-remote_theme: modootoday/jekyll-theme-modootoday@v2.6.0
+remote_theme: modootoday/jekyll-theme-modootoday@v2.7.0
 plugins: [jekyll-remote-theme]
 ```
 
 ### Gemfile
 
 ```ruby
-gem "jekyll-theme-modootoday", "~> 2.6"
+gem "jekyll-theme-modootoday", "~> 2.7"
 ```
 
 ### _config.yml
