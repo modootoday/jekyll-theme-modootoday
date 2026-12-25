@@ -61,7 +61,8 @@ test("negotiateMarkdown serves markdown with RFC headers, handles HEAD, and reje
   const headRes = await negotiateMarkdown(headReq, fetchAsset);
   assert.equal(headRes.status, 200);
   assert.equal(await headRes.text(), "");
-  assert.equal(headRes.headers.get("x-markdown-tokens"), "6");
+  assert.equal(headRes.headers.get("content-type"), "text/markdown; charset=utf-8");
+  assert.equal(headRes.headers.get("x-markdown-tokens"), null);
 
   const postReq = new Request("https://example.org/guide/", { method: "POST", headers: { Accept: "text/markdown" } });
   assert.equal(await negotiateMarkdown(postReq, fetchAsset), null);
