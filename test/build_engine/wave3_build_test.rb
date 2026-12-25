@@ -118,6 +118,9 @@ class Wave3BuildTest < Minitest::Test
       assert_equal "2.6.0", m1["version"]
       assert_equal Digest::SHA256.hexdigest("BIN-PAYLOAD"), m1.dig("sha256", "bin/jekyll-modootoday")
       assert_equal Digest::SHA256.file(out1).hexdigest, Digest::SHA256.file(out2).hexdigest
+      Zlib::GzipReader.open(out1) do |gz|
+        Gem::Package::TarReader.new(gz) { |tar| tar.each { |e| assert_equal 0, e.header.mtime, "#{e.full_name} mtime must be 0" } }
+      end
     end
   end
 
