@@ -12,7 +12,7 @@ sections:
   - {c: tabs, name: quickstart}
   - journey
   - {c: cta, name: start}
-last_modified_at: 2026-12-25T20:28:49+00:00
+last_modified_at: 2026-12-25T21:49:33+00:00
 ---
 # 문서는 평범한 Markdown으로
 
