@@ -39,6 +39,12 @@ module Starters
     # Opt-in Track B native build bundle step (adr:modootoday/20261225052002), gated to !remote? and >= 2.6.0.
     def native_enabled? = !remote? && Gem::Version.new(theme.version) >= Gem::Version.new("2.6.0") && mt["build"].is_a?(Hash) && mt["build"]["markdown"] == "native"
     def native_steps = native_enabled? ? ERB.new(File.read(File.join(Render::TEMPLATES, "pages-native.yml.erb")), trim_mode: "-").result(binding) : ""
+    # Upload dot-prefixed entries (e.g. .well-known/) to GitHub Pages; non-marketplace include: gated to >= 2.8.1.
+    def include_hidden_files?
+      return true if mt["marketplace"]
+      Gem::Version.new(theme.version) >= Gem::Version.new("2.8.1") &&
+        Array(@cfg["include"]).any? { |p| p.to_s.sub(%r{\A/+}, "").start_with?(".") }
+    end
 
     # The classic stack loads the theme with remote_theme, pinned to this release's tag.
     def config
