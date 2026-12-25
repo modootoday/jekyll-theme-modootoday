@@ -1,0 +1,18 @@
+[package]
+name = "jekyll-modootoday-ffi"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lib]
+name = "jekyll_modootoday"
+crate-type = ["cdylib"]
+
+[dependencies]
+jekyll-modootoday-core = { workspace = true }
+jekyll-modootoday-markdown = { workspace = true }
+jekyll-modootoday-audit = { workspace = true }
+jekyll-modootoday-render = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
