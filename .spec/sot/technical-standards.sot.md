@@ -35,8 +35,8 @@ Master authority pinning every external technical standard adopted by `jekyll-th
 - **Schema.org v30.1 & JSON-LD 1.1**: single `@graph` per page, `Quantity` subclasses, ISO 8601 calendar dates, Google active/retired rich-result notices (`--rich-results`, `--strict-schema`).
 - **Open Graph & hreflang**: `og:locale` territory form + alternates, reciprocal BCP 47 `hreflang` links.
 - **Sitemaps 0.9**: Liquid-only `layout: sitemap` with `lastmod`, reciprocal `xhtml:link`, `noindex`/`404` exclusion.
-- **Atom (RFC 4287) & RSS 2.0 / Apple Podcasts**: `layout: feed`, `layout: podcast-feed`.
-- **Robots Exclusion Protocol (RFC 9309), IETF `aipref` / `Content-Usage`, Bing AI meta, IndexNow**: `layout: robots`, `modootoday.robots` (`image_preview`, `bing_grounding`, `bing_training`), `layout: indexnow`.
+- **Atom (RFC 4287), RSS 2.0 / Apple Podcasts, & JSON Feed 1.1**: `layout: feed`, `layout: podcast-feed`, `layout: json-feed` (`adr:modootoday/20261225185501`).
+- **Robots Exclusion Protocol (RFC 9309), RSL 1.0, IETF `aipref` / `Content-Usage`, Bing AI meta, IndexNow**: `layout: robots` (with `license:`), `layout: rsl` (`https://rslstandard.org/rsl`, `adr:modootoday/20261225185501`), `modootoday.robots` (`image_preview`, `bing_grounding`, `bing_training`), `layout: indexnow`.
 - **RFC 8615 (`.well-known`)**: allowlist-governed well-known paths (no ad-hoc `llms.txt` or `agent.json` under `/.well-known/`).
 - **RFC 9116 (`security.txt`)**: opt-in `layout: security-txt` with `contact:` and `expires:` validation (`adr:modootoday/20261222021003`).
 - **WICG Speculation Rules** (experimental): opt-in `layout: speculation-rules` JSON stub (no inline `<script type="speculationrules">`) with same-origin `href_matches` checks (`adr:modootoday/20261222021003`).
