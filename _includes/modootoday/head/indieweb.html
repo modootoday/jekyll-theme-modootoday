@@ -5,8 +5,9 @@
   {%- if _iw.fediverse_creator and _iw.fediverse_creator != "" %}
   <meta name="fediverse:creator" content="{{ _iw.fediverse_creator | escape }}">
   {%- endif -%}
-  {%- assign _iw_wm = _iw.webmention | append: "" | slice: 0, 8 -%}
-  {%- if _iw_wm == "https://" %}
-  <link rel="webmention" href="{{ _iw.webmention | escape }}">
-  {%- endif -%}
+  {%- assign _iw_wm = _iw.webmention | append: "" -%}
+  {%- assign _iw_wp = _iw_wm | slice: 0, 8 -%}
+  {%- if _iw_wp == "https://" -%}{%- unless _iw_wm contains "@" or _iw_wm contains " " %}
+  <link rel="webmention" href="{{ _iw_wm | escape }}">
+  {%- endunless -%}{%- endif -%}
 {%- endif -%}

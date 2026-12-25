@@ -19,7 +19,7 @@ def peak_rss_mib
     kb = File.read("/proc/self/status")[/VmHWM:\s+(\d+)/, 1]
     return (kb.to_f / 1024.0).round(1) if kb
   end
-  out = `ps -o rss= -p #{Process.pid}`.to_s.strip
+  out = IO.popen(["ps", "-o", "rss=", "-p", Process.pid.to_s], &:read).to_s.strip
   out.empty? ? nil : (out.to_f / 1024.0).round(1)
 end
 

@@ -67,9 +67,13 @@ module Modootoday
           return nil unless m
           quote, rest = m[2], m[3]
           if quote.length == 1
-            close = rest.index(quote)
-            return nil unless close
-            return nil unless rest[(close + 1)..].to_s.strip.start_with?(")")
+            i = 0; close = nil
+            while i < rest.length
+              if rest[i] == "\\" then i += 2; next end
+              if rest[i] == quote then close = i; break end
+              i += 1
+            end
+            return nil unless close && rest[(close + 1)..].to_s.strip.start_with?(")")
             return rest[0...close]
           end
           if (close = rest.index(quote))
