@@ -1,6 +1,40 @@
 {
   "schema": 1,
   "modules": {
+    "/assets/js/modootoday/ai/ask.js": {
+      "hash": "6d78f95a2c1a",
+      "bytes": 7827
+    },
+    "/assets/js/modootoday/api/graphql-try.js": {
+      "hash": "22882f1276f0",
+      "bytes": 4052,
+      "deps": [
+        "/assets/js/modootoday/api/http-client.js",
+        "/assets/js/modootoday/api/json-tree.js",
+        "/assets/js/modootoday/api/session-auth.js"
+      ]
+    },
+    "/assets/js/modootoday/api/http-client.js": {
+      "hash": "2e60e4e32c61",
+      "bytes": 4420
+    },
+    "/assets/js/modootoday/api/json-tree.js": {
+      "hash": "33e7312102a0",
+      "bytes": 2786
+    },
+    "/assets/js/modootoday/api/playground.js": {
+      "hash": "5c6dae1aa0b7",
+      "bytes": 5268,
+      "deps": [
+        "/assets/js/modootoday/api/http-client.js",
+        "/assets/js/modootoday/api/json-tree.js",
+        "/assets/js/modootoday/api/session-auth.js"
+      ]
+    },
+    "/assets/js/modootoday/api/session-auth.js": {
+      "hash": "c9d5876cff65",
+      "bytes": 2893
+    },
     "/assets/js/modootoday/blog/comments.js": {
       "hash": "f393194ef06a",
       "bytes": 2620

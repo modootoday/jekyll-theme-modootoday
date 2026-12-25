@@ -1,0 +1,381 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://modootoday.com/schemas/config.schema.json",
+  "title": "modootoday _config.yml schema",
+  "type": "object",
+  "properties": {
+    "lang": {
+      "type": "string",
+      "minLength": 2
+    },
+    "url": {
+      "type": "string",
+      "format": "uri"
+    },
+    "baseurl": {
+      "type": "string"
+    },
+    "collections": {
+      "type": "object"
+    },
+    "exclude": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "modootoday": {
+      "type": "object",
+      "properties": {
+        "ai_search": {},
+        "aliases": {
+          "type": "object",
+          "properties": {
+            "html": {},
+            "md": {}
+          },
+          "additionalProperties": false
+        },
+        "analytics": {
+          "oneOf": [
+            {
+              "const": false
+            },
+            {
+              "type": "object"
+            }
+          ]
+        },
+        "archive": {
+          "type": "object",
+          "properties": {
+            "categories": {},
+            "tags": {}
+          },
+          "additionalProperties": false
+        },
+        "asset_version": {
+          "enum": [
+            "theme",
+            "build",
+            "hash",
+            false
+          ]
+        },
+        "authors": {
+          "type": "boolean"
+        },
+        "back_to_top": {
+          "type": "boolean"
+        },
+        "backlinks": {
+          "type": "boolean"
+        },
+        "badges": {
+          "type": "boolean"
+        },
+        "banner": {
+          "type": "object"
+        },
+        "blog": {},
+        "build_link": {
+          "type": "boolean"
+        },
+        "chart": {
+          "type": "object"
+        },
+        "code_theme": {
+          "enum": [
+            "theme",
+            "github"
+          ]
+        },
+        "color": {},
+        "color_scheme": {
+          "enum": [
+            "auto",
+            "auto-dark",
+            "auto-light",
+            "light",
+            "dark"
+          ]
+        },
+        "comments": {
+          "type": "object",
+          "properties": {
+            "category": {},
+            "category_id": {},
+            "discussion_url": {},
+            "emit_metadata": {},
+            "input_position": {},
+            "lang": {},
+            "mapping": {},
+            "provider": {},
+            "reactions_enabled": {},
+            "repo": {},
+            "repo_id": {},
+            "strict": {},
+            "theme": {}
+          },
+          "additionalProperties": false
+        },
+        "components": {
+          "type": "array",
+          "items": {
+            "type": [
+              "string",
+              "number",
+              "boolean",
+              "object"
+            ]
+          }
+        },
+        "content_visibility": {
+          "type": "boolean"
+        },
+        "csp": {
+          "enum": [
+            "strict",
+            false
+          ]
+        },
+        "css": {
+          "enum": [
+            "split",
+            "bundle"
+          ]
+        },
+        "css_layers": {
+          "type": "boolean"
+        },
+        "diagrams": {
+          "type": "object"
+        },
+        "edit_url": {},
+        "embed_consent": {
+          "type": "boolean"
+        },
+        "external_links": {
+          "type": "object",
+          "properties": {
+            "icon": {},
+            "new_window": {}
+          },
+          "additionalProperties": false
+        },
+        "favicon": {
+          "type": "string",
+          "minLength": 1
+        },
+        "feed": {
+          "type": "boolean"
+        },
+        "feedback": {
+          "type": "object",
+          "properties": {
+            "discuss": {},
+            "helpful": {},
+            "issues": {},
+            "labels": {}
+          },
+          "additionalProperties": false
+        },
+        "full_languages": {
+          "type": "array",
+          "items": {
+            "type": [
+              "string",
+              "number",
+              "boolean",
+              "object"
+            ]
+          }
+        },
+        "header": {
+          "type": "object",
+          "properties": {
+            "compact_title": {}
+          },
+          "additionalProperties": false
+        },
+        "heading_anchors": {
+          "type": "boolean"
+        },
+        "hreflang": {
+          "type": "boolean"
+        },
+        "language_switcher": {
+          "enum": [
+            "header",
+            "footer",
+            false
+          ]
+        },
+        "languages": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "lists": {
+          "type": "object",
+          "properties": {
+            "link_chips": {},
+            "titled_items": {}
+          },
+          "additionalProperties": false
+        },
+        "llms": {},
+        "loading": {
+          "type": "boolean"
+        },
+        "logo": {
+          "type": "string",
+          "minLength": 1
+        },
+        "marketplace": {},
+        "math": {},
+        "mermaid": {},
+        "nav": {
+          "oneOf": [
+            {
+              "const": false
+            },
+            {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9_-]+$"
+            }
+          ]
+        },
+        "news": {},
+        "og_image": {},
+        "page_actions": {
+          "type": "boolean"
+        },
+        "preload": {
+          "type": "array",
+          "items": {
+            "type": [
+              "string",
+              "number",
+              "boolean",
+              "object"
+            ]
+          }
+        },
+        "preset": {
+          "enum": [
+            "editorial",
+            "product",
+            "stage",
+            "studio",
+            "terminal"
+          ]
+        },
+        "print": {},
+        "pwa": {
+          "type": "object"
+        },
+        "reading_progress": {
+          "type": "boolean"
+        },
+        "records": {
+          "type": "object"
+        },
+        "robots": {
+          "type": "object",
+          "properties": {
+            "bing_grounding": {},
+            "bing_training": {},
+            "image_preview": {}
+          },
+          "additionalProperties": false
+        },
+        "schema": {
+          "oneOf": [
+            {
+              "const": false
+            },
+            {
+              "type": "object"
+            }
+          ]
+        },
+        "scripts": {
+          "type": "object"
+        },
+        "search": {
+          "type": "object"
+        },
+        "seo": {
+          "type": "boolean"
+        },
+        "showcase": {
+          "type": "object"
+        },
+        "sidebar": {
+          "enum": [
+            true,
+            false,
+            "auto"
+          ]
+        },
+        "site_css": {
+          "type": "array",
+          "items": {
+            "type": [
+              "string",
+              "number",
+              "boolean",
+              "object"
+            ]
+          }
+        },
+        "subscribe": {},
+        "tabs_sync": {
+          "enum": [
+            true,
+            false,
+            "page"
+          ]
+        },
+        "theme_color": {},
+        "tokens": {
+          "type": "object"
+        },
+        "tokens_dark": {
+          "type": "object"
+        },
+        "translation_lag": {
+          "type": "boolean"
+        },
+        "twins": {
+          "enum": [
+            true,
+            false,
+            "source"
+          ]
+        },
+        "versions": {
+          "type": "object"
+        },
+        "view_transitions": {
+          "type": "boolean"
+        },
+        "viewport_fit": {
+          "enum": [
+            "cover",
+            "auto"
+          ]
+        },
+        "webmcp": {
+          "type": "boolean"
+        },
+        "zoom": {
+          "type": "boolean"
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}

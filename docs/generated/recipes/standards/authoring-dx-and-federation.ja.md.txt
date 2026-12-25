@@ -1,0 +1,7 @@
+---
+layout: twin
+twin_of: authoring-dx-and-federation.ja.md
+lang: ja
+path: recipes/standards/authoring-dx-and-federation.ja.md.txt
+permalink: /ja/recipes/standards/authoring-dx-and-federation/index.md
+---

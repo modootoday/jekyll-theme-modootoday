@@ -1,0 +1,6 @@
+---
+layout: twin
+twin_of: ai-search-and-playground.md
+path: recipes/standards/ai-search-and-playground.md.txt
+permalink: /recipes/standards/ai-search-and-playground/index.md
+---

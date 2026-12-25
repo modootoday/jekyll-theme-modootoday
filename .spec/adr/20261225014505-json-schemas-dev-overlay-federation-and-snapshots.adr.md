@@ -1,7 +1,7 @@
 ---
 id: adr:modootoday/20261225014505
 title: JSON Schema 2020-12 contracts, local dev overlay, docs federation, and snapshots
-status: draft
+status: active
 created: 2026-12-25T01:45:05Z
 updated: 2026-12-25T01:45:05Z
 rel:

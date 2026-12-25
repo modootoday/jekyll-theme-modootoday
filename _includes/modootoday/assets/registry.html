@@ -73,6 +73,9 @@ print|module|/assets/js/modootoday/print/print.js|type="button" data-mt-print-ac
 openapi-try|module|/assets/js/modootoday/content/openapi-try.js|data-openapi-try||2048
 code-preview|module|/assets/js/modootoday/content/code-preview.js|data-code-preview||1152
 invoker|module|/assets/js/modootoday/chrome/invoker.js|commandfor=||1024
+ask|module|/assets/js/modootoday/ai/ask.js|data-mt-ask||3200
+api-playground|module|/assets/js/modootoday/api/playground.js|data-api-playground||2048|/assets/js/modootoday/api/http-client.js /assets/js/modootoday/api/json-tree.js /assets/js/modootoday/api/session-auth.js
+graphql-try|module|/assets/js/modootoday/api/graphql-try.js|data-graphql-try||1792|/assets/js/modootoday/api/http-client.js /assets/js/modootoday/api/json-tree.js /assets/js/modootoday/api/session-auth.js
 {%- endcapture -%}
 {%- capture _mta_fixed -%}
 core|sheet|/assets/css/modootoday.css|||5760
@@ -115,6 +118,9 @@ current|import|/assets/js/modootoday/theme/current.js|||640
 chips|import|/assets/js/modootoday/data/filter-chips.js|||768
 chart-table|import|/assets/js/modootoday/data/chart-table.js|||512
 update-toast|import|/assets/js/modootoday/pwa/update-toast.js|||1280
+json-tree|import|/assets/js/modootoday/api/json-tree.js|||1152
+session-auth|import|/assets/js/modootoday/api/session-auth.js|||1280
+http-client|import|/assets/js/modootoday/api/http-client.js|||2048
 {%- endcapture -%}
 {%- assign mt_asset_rows = _mta_rows | newline_to_br | strip_newlines | split: "<br />" -%}
 {%- assign _mta_cs = "" -%}{%- assign _mta_ss = "" -%}

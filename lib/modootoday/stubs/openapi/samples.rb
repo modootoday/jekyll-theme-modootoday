@@ -55,6 +55,37 @@ module Modootoday
           "import requests\n\nres = requests.#{method.downcase}(#{args.join(', ')})\nprint(res.json())"
         end
 
+        def go(method, url, body, ctype)
+          payload = body ? "bytes.NewBufferString(#{JSON.generate(JSON.generate(body))})" : "nil"
+          imports = body ? ["\t\"bytes\"", "\t\"net/http\""] : ["\t\"net/http\""]
+          lines = ["package main", "", "import (", *imports, ")", "", "func main() {"]
+          lines << "\treq, _ := http.NewRequest(#{JSON.generate(method)}, #{JSON.generate(url)}, #{payload})"
+          lines << "\treq.Header.Set(\"Content-Type\", #{JSON.generate(ctype)})" if body
+          lines << "\tresp, _ := http.DefaultClient.Do(req)" << "\tif resp != nil { defer resp.Body.Close() }" << "}"
+          lines.join("\n")
+        end
+
+        def ruby(method, url, body, ctype)
+          cls = method.capitalize
+          lines = ["require \"net/http\"", "require \"uri\"", "", "uri = URI(#{JSON.generate(url)})", "req = Net::HTTP::#{cls}.new(uri)"]
+          if body
+            lines << "req[\"Content-Type\"] = #{JSON.generate(ctype)}"
+            lines << "req.body = #{JSON.generate(JSON.generate(body))}"
+          end
+          lines << "res = Net::HTTP.start(uri.hostname, uri.port, use_ssl: uri.scheme == \"https\") { |h| h.request(req) }"
+          lines << "puts res.body"
+          lines.join("\n")
+        end
+
+        def httpie(method, url, body, ctype)
+          parts = ["http #{method} #{sh_quote(url)}"]
+          if body
+            parts << "  #{sh_quote("Content-Type:#{ctype}")}"
+            parts << "  --raw #{sh_quote(JSON.generate(body))}"
+          end
+          parts.join(" \\\n")
+        end
+
         def append_tabs(lines, spec, op)
           url = endpoint_url(spec, op)
           rb = op[:request_body]
@@ -63,6 +94,9 @@ module Modootoday
           lines << "### cURL" << "" << "```sh" << curl(op[:method], url, body, ctype) << "```" << ""
           lines << "### JavaScript" << "" << "```js" << javascript(op[:method], url, body, ctype) << "```" << ""
           lines << "### Python" << "" << "```python" << python(op[:method], url, body, ctype) << "```" << ""
+          lines << "### Go" << "" << "```go" << go(op[:method], url, body, ctype) << "```" << ""
+          lines << "### Ruby" << "" << "```ruby" << ruby(op[:method], url, body, ctype) << "```" << ""
+          lines << "### HTTPie" << "" << "```sh" << httpie(op[:method], url, body, ctype) << "```" << ""
         end
 
         def try_entry(spec, op)

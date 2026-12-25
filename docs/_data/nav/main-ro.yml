@@ -105,6 +105,8 @@
         - {title: "Analytics, forms, and previews", url: /recipes/standards/analytics-forms-preview/}
         - {title: Multi-protocol API specs, url: /recipes/standards/api-specs/}
         - {title: Audit reports and localization, url: /recipes/standards/audit-and-localization/}
+        - {title: AI search and API playground, url: /recipes/standards/ai-search-and-playground/}
+        - {title: "Schemas, dev overlay, and federation", url: /recipes/standards/authoring-dx-and-federation/}
     - title: Media and OpenAPI workflows
       url: /recipes/media/
       items:

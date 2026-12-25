@@ -108,13 +108,15 @@ bundle exec modootoday-check . _site
 | `--last-modified` | set `last_modified_at:` in the front matter of every page, post and document of a collection with `output: true` to the author date of the newest commit that changed the file other than in that line (so committing the stamp does not move it); files git does not track, record pages, `layout: redirect` pages, PWA stubs and `last_modified_at: false` are left alone. Needs the full git history |
 | `--source-revs` | write `_data/source_revs.yml` mapping each translated default-language page URL to its current `source_rev` hash for opt-in `modootoday.translation_lag: true` notices |
 | `--translation-lag` | report missing translations, missing `source_rev`, and stale `source_rev` entries per configured language (pair with `--json`) |
+| `--federate` | sync local multi-repo docs listed in `_data/federation.yml` with link rewrites and `source_rev` manifest tracking |
+| `--snapshot-version=VER` | snapshot current Markdown docs under a version prefix (`--noindex`, `--force`, `--out=DIR`) |
 | `--openapi=SPEC` | generate deterministic `md-components v1` API reference pages from an OpenAPI 3.x JSON or YAML spec (default output: `SRC/api-reference`) |
 | `--samples` | with `--openapi=SPEC`, emit multi-language `c: tabs` request samples (`cURL`, `JavaScript`, `Python`) |
 | `--try-it` | with `--openapi=SPEC`, emit `openapi_try:` front matter payloads for the opt-in `openapi-try` click-to-run facade |
 | `--spec=KIND:PATH` | generate deterministic `md-components v1` reference pages from `graphql:PATH` (SDL) or `asyncapi:PATH` (2.x/3.x JSON/YAML) |
 | `--academic=KIND:PATH` | convert `bib:FILE` (BibTeX/CSL-JSON) or `ipynb:PATH` (nbformat v4) into static `md-components v1` files |
 | `--cms=sveltia` | generate deterministic Sveltia CMS `config.yml` and `index.html` from site contracts (default output: `SRC/admin`) |
-| `--out=DIR` | output directory relative to `SRC` for `--openapi`, `--spec`, `--academic`, or `--cms` |
+| `--out=DIR` | output directory relative to `SRC` for `--openapi`, `--spec`, `--academic`, `--snapshot-version`, or `--cms` |
 | `--write` | write the planned stubs; files whose content is already right are not touched |
 | `--check` | write nothing; exit 1 when a stub is missing, out of date or orphaned |
 | `--no-prune` | keep orphan stubs (by default a twin stub whose page is gone, an alias stub no page wants, or a record page whose record is gone, is deleted) |
@@ -125,10 +127,7 @@ bundle exec modootoday-check . _site
 
 <!-- stubs:end -->
 ## AI エージェント
-
-- 各 `guide.md` の Markdown 版は `/guide/index.md` にあり（`rel="alternate" type="text/markdown"`、ソースリンクはサイト URL へ変換）、`llms.txt`・`llms-full.txt` は `/` と各 `/<lang>/` の下にあります。
-- Jekyll 4（`plugins: [jekyll-theme-modootoday]`）が自動生成し、従来の GitHub Pages は `modootoday-stubs SRC --twins --write`（`--aliases --write`）を使います。詳細: [AI エージェント](https://modootoday.github.io/jekyll-theme-modootoday/ja/guides/agents/)、[RULES.md §5a](RULES.md#5a-markdown-twins)、`modootoday-marketplace`（`0.1.0-draft`）、[llms.txt](https://modootoday.github.io/jekyll-theme-modootoday/llms.txt)。
-
+各 `guide.md` の Markdown 版は `/guide/index.md`(`rel="alternate" type="text/markdown"`)に、`llms.txt`・`llms-full.txt` は `/` と `/<lang>/` の下にあり、Jekyll 4（`plugins: [jekyll-theme-modootoday]`）または GitHub Pages 用の `modootoday-stubs SRC --twins --write`（`--aliases --write`）で生成します。[AI エージェント](https://modootoday.github.io/jekyll-theme-modootoday/ja/guides/agents/)、[RULES.md §5a](RULES.md#5a-markdown-twins)、`modootoday-marketplace`（`0.1.0-draft`）、[llms.txt](https://modootoday.github.io/jekyll-theme-modootoday/llms.txt) を参照。
 ## ガイド
 
 - **はじめる:** [ドキュメント](https://modootoday.github.io/jekyll-theme-modootoday/ja/)（[`docs/`](docs/)） · [インストール](https://modootoday.github.io/jekyll-theme-modootoday/ja/guides/install/) · [最初のページ](https://modootoday.github.io/jekyll-theme-modootoday/ja/guides/first-page/) · [設定](https://modootoday.github.io/jekyll-theme-modootoday/ja/guides/configuration/) · [カスタマイズ](https://modootoday.github.io/jekyll-theme-modootoday/ja/guides/customize/) · [移行とアップグレード](https://modootoday.github.io/jekyll-theme-modootoday/ja/guides/upgrade/)

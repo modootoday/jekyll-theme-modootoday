@@ -1,12 +1,14 @@
 # frozen_string_literal: true
 
 require_relative "i18n/lag"
+require_relative "federation/runner"
+require_relative "versions/snapshot"
 
 module Modootoday
   module Stubs
     # Command line: options, modes (preview by default, --write, --check) and exit codes.
     module CLI
-      USAGE = "usage: modootoday-stubs SRC [--twins] [--aliases] [--records[=SET,...]] [--pwa] [--last-modified] [--source-revs] [--translation-lag] [--openapi=SPEC [--samples] [--try-it] [--out=DIR]] [--spec=KIND:PATH [--out=DIR]] [--academic=KIND:PATH [--out=DIR]] [--cms=sveltia [--out=DIR]] [--write | --check] [--no-prune] [--json] [--quiet]"
+      USAGE = "usage: modootoday-stubs SRC [--twins] [--aliases] [--records[=SET,...]] [--pwa] [--last-modified] [--source-revs] [--translation-lag] [--federate] [--snapshot-version=VER [--noindex] [--force]] [--openapi=SPEC [--samples] [--try-it] [--out=DIR]] [--spec=KIND:PATH [--out=DIR]] [--academic=KIND:PATH [--out=DIR]] [--cms=sveltia [--out=DIR]] [--write | --check] [--no-prune] [--json] [--quiet]"
       # Single source for --help and the README "Commands" table (script/readme-commands).
       OPTIONS = [
         ["SRC", "the site source; without `--write` or `--check` nothing is written and the planned creates, updates and deletes are listed"],
@@ -17,13 +19,15 @@ module Modootoday
         ["--last-modified", "set `last_modified_at:` in the front matter of every page, post and document of a collection with `output: true` to the author date of the newest commit that changed the file other than in that line (so committing the stamp does not move it); files git does not track, record pages, `layout: redirect` pages, PWA stubs and `last_modified_at: false` are left alone. Needs the full git history"],
         ["--source-revs", "write `_data/source_revs.yml` mapping each translated default-language page URL to its current `source_rev` hash for opt-in `modootoday.translation_lag: true` notices"],
         ["--translation-lag", "report missing translations, missing `source_rev`, and stale `source_rev` entries per configured language (pair with `--json`)"],
+        ["--federate", "sync local multi-repo docs listed in `_data/federation.yml` with link rewrites and `source_rev` manifest tracking"],
+        ["--snapshot-version=VER", "snapshot current Markdown docs under a version prefix (`--noindex`, `--force`, `--out=DIR`)"],
         ["--openapi=SPEC", "generate deterministic `md-components v1` API reference pages from an OpenAPI 3.x JSON or YAML spec (default output: `SRC/api-reference`)"],
         ["--samples", "with `--openapi=SPEC`, emit multi-language `c: tabs` request samples (`cURL`, `JavaScript`, `Python`)"],
         ["--try-it", "with `--openapi=SPEC`, emit `openapi_try:` front matter payloads for the opt-in `openapi-try` click-to-run facade"],
         ["--spec=KIND:PATH", "generate deterministic `md-components v1` reference pages from `graphql:PATH` (SDL) or `asyncapi:PATH` (2.x/3.x JSON/YAML)"],
         ["--academic=KIND:PATH", "convert `bib:FILE` (BibTeX/CSL-JSON) or `ipynb:PATH` (nbformat v4) into static `md-components v1` files"],
         ["--cms=sveltia", "generate deterministic Sveltia CMS `config.yml` and `index.html` from site contracts (default output: `SRC/admin`)"],
-        ["--out=DIR", "output directory relative to `SRC` for `--openapi`, `--spec`, `--academic`, or `--cms`"],
+        ["--out=DIR", "output directory relative to `SRC` for `--openapi`, `--spec`, `--academic`, `--snapshot-version`, or `--cms`"],
         ["--write", "write the planned stubs; files whose content is already right are not touched"],
         ["--check", "write nothing; exit 1 when a stub is missing, out of date or orphaned"],
         ["--no-prune", "keep orphan stubs (by default a twin stub whose page is gone, an alias stub no page wants, or a record page whose record is gone, is deleted)"],
@@ -33,13 +37,14 @@ module Modootoday
         ["--version", "print the gem version and the rules version, such as `modootoday-stubs 1.13.0 (rules md-components v1)`"],
       ].freeze
       KINDS = { "--twins" => :twins, "--aliases" => :aliases, "--records" => :records, "--pwa" => :pwa, "--last-modified" => :last_modified, "--source-revs" => :source_revs }.freeze
-      FLAGS = (KINDS.keys + %w[--write --check --no-prune --prune --json --quiet --samples --try-it --translation-lag]).freeze
+      FLAGS = (KINDS.keys + %w[--write --check --no-prune --prune --json --quiet --samples --try-it --translation-lag --federate --noindex --force]).freeze
 
       module_function
 
       def run(argv)
         return help(argv.find { |a| a == "-h" || a.start_with?("--help") }) if argv.any? { |a| a == "-h" || a.start_with?("--help") }
         return (puts Modootoday.version_line("modootoday-stubs"); 0) if argv.include?("--version")
+        snap, argv = extract_snapshot_arg(argv)
         opts, pos = argv.partition { |a| a.start_with?("-") }
         sets = opts.find { |a| a.start_with?("--records=") }&.delete_prefix("--records=")&.split(",")
         openapi = opts.find { |a| a.start_with?("--openapi=") }&.delete_prefix("--openapi=")
@@ -54,51 +59,54 @@ module Modootoday
         return usage("--write and --check exclude each other") if opts.include?("--write") && opts.include?("--check")
         return usage("--records=: name at least one set") if sets && sets.empty?
         return I18nLag.run(pos.first, json: opts.include?("--json")) if opts.include?("--translation-lag")
+        return Federation::Runner.run(pos.first, opts) if opts.include?("--federate")
+        return Versions::Snapshot.run(pos.first, snap, out_opt, opts) if snap
         return run_openapi(pos.first, openapi, out_opt || "api-reference", opts) if openapi
         return Specs::Runner.run(pos.first, spec_arg, out_opt, opts) if spec_arg
         return Academic::Runner.run(pos.first, acad_arg, out_opt, opts) if acad_arg
         return run_cms(pos.first, cms, out_opt || "admin", opts) if cms
 
         kinds = KINDS.select { |flag, _| opts.include?(flag) }.values
-        return usage("choose what to make: --twins, --aliases, --records, --pwa, --last-modified, --source-revs, --openapi=SPEC, --spec=KIND:PATH, --academic=KIND:PATH, --cms=sveltia or a mix") if kinds.empty?
+        return usage("choose what to make: --twins, --aliases, --records, --pwa, --last-modified, --source-revs, --federate, --snapshot-version=VER, --openapi=SPEC, --spec=KIND:PATH, --academic=KIND:PATH, --cms=sveltia or a mix") if kinds.empty?
         execute(pos.first, kinds, opts, { records: { only: sets } })
       end
 
-      def run_cms(src, cms, out_rel, opts)
-        return usage("unsupported --cms=#{cms.inspect} (expected sveltia)") unless cms == "sveltia"
+      def extract_snapshot_arg(argv)
+        rest, ver, i = [], nil, 0
+        while i < argv.size
+          if argv[i].start_with?("--snapshot-version=") then ver = argv[i].delete_prefix("--snapshot-version=")
+          elsif argv[i] == "--snapshot-version" then ver = argv[i += 1].to_s
+          else rest << argv[i]
+          end
+          i += 1
+        end
+        [ver, rest]
+      end
 
-        changes = CMS::Sveltia.plan(src, out_rel: out_rel)
+      def run_plan(src, kind, out_rel, opts, &block)
+        changes = block.call
         mode = opts.include?("--write") ? "write" : (opts.include?("--check") ? "check" : "preview")
-        CMS::Sveltia.write(src, changes) if mode == "write"
+        yield(:write, changes) if mode == "write"
         if opts.include?("--json")
-          puts JSON.generate({ mode: mode, kinds: ["cms"], changes: changes.map { |c| c.slice(:path, :action, :reason) } })
+          puts JSON.generate({ mode: mode, kinds: [kind], changes: changes.map { |c| c.slice(:path, :action, :reason) } })
         elsif !opts.include?("--quiet") || (mode == "check" && !changes.empty?)
           changes.each { |c| puts "#{c[:action]} #{c[:path]} (#{c[:reason]})" }
         end
         mode == "check" && !changes.empty? ? 1 : 0
       rescue ConfigError => e
-        warn "modootoday-stubs: #{e.message}"
-        2
+        warn("modootoday-stubs: #{e.message}"); 2
       rescue DataError => e
-        warn "modootoday-stubs: #{e.message}"
-        3
+        warn("modootoday-stubs: #{e.message}"); 3
+      end
+
+      def run_cms(src, cms, out_rel, opts)
+        return usage("unsupported --cms=#{cms.inspect} (expected sveltia)") unless cms == "sveltia"
+        run_plan(src, "cms", out_rel, opts) { |m, c| m == :write ? CMS::Sveltia.write(src, c) : CMS::Sveltia.plan(src, out_rel: out_rel) }
       end
 
       def run_openapi(src, spec_path, out_rel, opts)
         return usage("--openapi=: give a spec file path") if spec_path.empty?
-
-        changes = OpenAPI::Render.plan(src, spec_path, out_rel: out_rel, samples: opts.include?("--samples"), try_it: opts.include?("--try-it"))
-        mode = opts.include?("--write") ? "write" : (opts.include?("--check") ? "check" : "preview")
-        OpenAPI::Render.write(src, changes) if mode == "write"
-        if opts.include?("--json")
-          puts JSON.generate({ mode: mode, kinds: ["openapi"], changes: changes.map { |c| c.slice(:path, :action, :reason) } })
-        elsif !opts.include?("--quiet") || (mode == "check" && !changes.empty?)
-          changes.each { |c| puts "#{c[:action]} #{c[:path]} (#{c[:reason]})" }
-        end
-        mode == "check" && !changes.empty? ? 1 : 0
-      rescue DataError => e
-        warn "modootoday-stubs: #{e.message}"
-        3
+        run_plan(src, "openapi", out_rel, opts) { |m, c| m == :write ? OpenAPI::Render.write(src, c) : OpenAPI::Render.plan(src, spec_path, out_rel: out_rel, samples: opts.include?("--samples"), try_it: opts.include?("--try-it")) }
       end
 
       def execute(src, kinds, opts, args = {})

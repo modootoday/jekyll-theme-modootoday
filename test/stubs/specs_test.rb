@@ -157,4 +157,28 @@ class ProtocolSpecsStubsTest < Minitest::Test
       assert_includes out_sym, "symlink"
     end
   end
+
+  def test_openapi_samples_include_go_ruby_and_httpie_tabs
+    spec = { servers: [{ url: "https://api.example.com/v1" }] }
+    get_op = { method: "GET", path: "/items", request_body: nil }
+    post_op = { method: "POST", path: "/items'1", request_body: { content_type: "application/json", schema: { "name" => "widget" } } }
+
+    get_lines = []
+    Modootoday::Stubs::OpenAPI::Samples.append_tabs(get_lines, spec, get_op)
+    get_md = get_lines.join("\n")
+    %w[cURL JavaScript Python Go Ruby HTTPie].each { |tab| assert_includes get_md, "### #{tab}" }
+    refute_includes get_md, '"bytes"'
+    assert_includes get_md, "Net::HTTP::Get.new(uri)"
+    assert_includes get_md, "http GET 'https://api.example.com/v1/items'"
+
+    post_lines = []
+    Modootoday::Stubs::OpenAPI::Samples.append_tabs(post_lines, spec, post_op)
+    post_md = post_lines.join("\n")
+    assert_includes post_md, '"bytes"'
+    assert_includes post_md, 'http.NewRequest("POST", "https://api.example.com/v1/items\'1"'
+    assert_includes post_md, "Net::HTTP::Post.new(uri)"
+    assert_includes post_md, "http POST 'https://api.example.com/v1/items'\"'\"'1'"
+    assert_includes post_md, "--raw '{\"name\":\"widget\"}'"
+    refute_match(/<\/?[a-z]+/i, get_md + post_md)
+  end
 end

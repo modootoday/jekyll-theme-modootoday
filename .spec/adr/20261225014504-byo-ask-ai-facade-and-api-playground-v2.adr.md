@@ -1,7 +1,7 @@
 ---
 id: adr:modootoday/20261225014504
 title: Opt-in BYO Ask-AI facade and API playground v2
-status: draft
+status: active
 created: 2026-12-25T01:45:04Z
 updated: 2026-12-25T01:45:04Z
 rel:

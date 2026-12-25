@@ -105,6 +105,8 @@
         - {title: 解析、フォーム、コードプレビュー, url: /ja/recipes/standards/analytics-forms-preview/}
         - {title: マルチプロトコル API 仕様, url: /ja/recipes/standards/api-specs/}
         - {title: 監査レポートと翻訳ラグ追跡, url: /ja/recipes/standards/audit-and-localization/}
+        - {title: AI 検索と API プレイグラウンド, url: /ja/recipes/standards/ai-search-and-playground/}
+        - {title: スキーマ、開発オーバーレイ、フェデレーション, url: /ja/recipes/standards/authoring-dx-and-federation/}
     - title: メディアと OpenAPI ワークフロー
       url: /ja/recipes/media/
       items:
