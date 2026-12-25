@@ -1,9 +1,9 @@
 ---
 id: adr:modootoday/20261225233501
 title: RFC 9727 api-catalog, A2A agent-card, MCP server-card, llms budget, Pages hidden-files guard, and edge markdown negotiation
-status: draft
+status: active
 created: 2026-12-25T23:36:41Z
-updated: 2026-12-25T23:36:41Z
+updated: 2026-12-25T23:50:00Z
 rel:
   governs: [_layouts/api-catalog.html, _layouts/agent-card.html, lib/modootoday/check, script/edge]
   depends_on: [adr:modootoday/20261219133600, sot:modootoday/technical-standards, adr:modootoday/20261225185501]
