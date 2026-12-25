@@ -6,6 +6,7 @@ members = [
     "jekyll-modootoday-index",
     "jekyll-modootoday-audit",
     "jekyll-modootoday-render",
+    "jekyll-modootoday-transform",
     "jekyll-modootoday-ffi",
     "jekyll-modootoday-cli",
 ]
@@ -27,6 +28,7 @@ jekyll-modootoday-markdown = { path = "jekyll-modootoday-markdown" }
 jekyll-modootoday-index = { path = "jekyll-modootoday-index" }
 jekyll-modootoday-audit = { path = "jekyll-modootoday-audit" }
 jekyll-modootoday-render = { path = "jekyll-modootoday-render" }
+jekyll-modootoday-transform = { path = "jekyll-modootoday-transform" }
 
 [profile.release]
 lto = "thin"

@@ -21,6 +21,7 @@ Titles/labels: modootoday/i18n.html (site _data/i18n, theme catalog, English).
 {%- assign _c = include.content -%}
 {%- assign _lang = include.lang | default: site.lang | default: "en" -%}
 {%- include modootoday/i18n.html lang=_lang -%}
+{%- unless include.native_transformed == true or page.mt_native_transformed == true -%}
 {%- assign _types = "note,tip,important,warning,caution" | split: "," -%}
 {%- assign _sep = "<blockquote>
   <p>[!" -%}
@@ -119,6 +120,7 @@ Titles/labels: modootoday/i18n.html (site _data/i18n, theme catalog, English).
     {%- else -%}<p><img {{ _b }}{%- endif -%}
   {%- endfor -%}{%- endcapture -%}
 {%- endif -%}
+{%- endunless -%}
 {%- capture _c %}{% include modootoday/markdown/inline.html html=_c %}{% endcapture -%}
 {%- comment -%}3) Accessibility fix-ups of kramdown output (found by test/system/audit.mjs + axe): focusable scrolling code
    blocks, labelled task-list checkboxes, and no deprecated role="doc-endnote" on footnote items.{%- endcomment -%}
