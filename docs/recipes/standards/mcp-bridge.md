@@ -2,7 +2,7 @@
 nav_order: 30
 title: Docs MCP bridge
 description: Serve theme documentation to coding agents over local stdio JSON-RPC or a stateless Cloudflare Worker MCP endpoint using static llms.txt and search shards.
-last_modified_at: 2026-12-25T01:49:09+00:00
+last_modified_at: 2026-12-25T16:38:50+00:00
 ---
 # Docs MCP bridge
 
