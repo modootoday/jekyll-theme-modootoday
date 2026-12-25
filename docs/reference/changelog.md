@@ -11,6 +11,27 @@ last_modified_at: 2026-12-25T03:48:34+00:00
 Every release, newest first, with the opening words of each change. The full entries, with the reasons and the decisions they cite, are in [CHANGELOG.md](https://github.com/modootoday/jekyll-theme-modootoday/blob/main/CHANGELOG.md); each version links its release on GitHub. To move a site to a newer release, read [Migrate and upgrade](../guides/upgrade.md). Feed readers can follow [this list as Atom](../changelog.xml), one entry per release, or [GitHub's releases feed](https://github.com/modootoday/jekyll-theme-modootoday/releases.atom).
 
 <!-- spec:docs-index:begin -->
+## 2.6
+
+### [2.6.0](https://github.com/modootoday/jekyll-theme-modootoday/releases/tag/v2.6.0) – 2026-12-25
+
+2.6.0 adds a dual-track `100k+`-page build engine: opt-in Ruby acceleration (`modootoday.build`) with `O(1)` lookup indices, localized `NavCache`, `OutputCache` for pages and writable collections with neighbor…
+
+- **Added (6)**
+  - Add Ruby build engine, O(1) lookups, caches, and parallel check
+  - Add 7-crate Rust workspace, Fiddle FFI, CLI, and parity tests
+  - Add NavCache baseurl, OutputCache, HTML-sharded parallel check, and transform bridge
+  - Add jekyll-modootoday-transform crate and 9th C-ABI symbol
+  - Add baseurl AuditConfig, anchor/scheme checks, and parallel walk
+  - Complete Wave-3 v2.6.0 zero-residual finish
+- **Changed (3)**
+  - Optimize manifest disk cache, align FFI ABI, and record 100k benchmarks
+  - Cache SafeRoot dirs, add flat_urls, parallelize scan and emit_outputs
+  - Bound SafeRoot dir cache and add flat-URL audit aliases
+- **Fixed (2)**
+  - Harden NavCache escaping, atomic writes, and symlink checks
+  - Localize NavCache, ignore volatile config in OutputCache, accept JSON-LD @graph
+
 ## 2.5
 
 ### [2.5.0](https://github.com/modootoday/jekyll-theme-modootoday/releases/tag/v2.5.0) – 2026-12-25
