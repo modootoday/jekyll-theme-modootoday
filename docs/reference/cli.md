@@ -127,9 +127,10 @@ Build-engine flags, the stdlib `jekyll-modootoday-native` manager, and the optio
 
 | Command | Does |
 | --- | --- |
-| `jekyll-modootoday build [--flat-urls] [--shard-depth=0\|1\|2] [--no-search] [--baseurl=PREFIX]` | full native streaming site pipeline (`SafeRoot` dir cache + direct `write_all`, `rayon::join` chunks, diff cache with `global_digest` skip, Rouge syntax highlighting, optional flat-URL hex sharding, Search v2 `search*.json` shards, `fallback_paths` escape hatch, sharded `sitemapindex`) |
-| `jekyll-modootoday watch --source=DIR --dest=DIR [--interval-ms=500] [--flat-urls] [--shard-depth=N] [--baseurl=PREFIX] [--once]` | zero-dependency polling watch loop running incremental `build_site` on changes |
-| `jekyll-modootoday batch` | convert a batch of Markdown files via `pulldown-cmark` + Rouge highlighter + Kramdown compatibility layer |
+| `jekyll-modootoday build [--flat-urls] [--shard-depth=0\|1\|2] [--no-search] [--baseurl=PREFIX] [--theme-shell]` | full native streaming site pipeline (`SafeRoot` dir cache + direct `write_all`, `rayon::join` chunks, diff cache with `global_digest` skip, 25-language Rouge syntax highlighting, optional flat-URL hex sharding, Search v2 `search*.json` shards, opt-in strict-CSP `--theme-shell`, `fallback_paths` escape hatch, sharded `sitemapindex`) |
+| `jekyll-modootoday serve --source=DIR --dest=DIR [--port=4000] [--interval-ms=500] [--flat-urls] [--shard-depth=N] [--baseurl=PREFIX] [--theme-shell] [--once]` | loopback-only (`127.0.0.1`) HTTP preview server with traversal/symlink guards, strict CSP headers, and `/__mt_reload` SSE live reload |
+| `jekyll-modootoday watch --source=DIR --dest=DIR [--interval-ms=500] [--flat-urls] [--shard-depth=N] [--baseurl=PREFIX] [--theme-shell] [--once]` | zero-dependency polling watch loop running incremental `build_site` on changes |
+| `jekyll-modootoday batch` | convert a batch of Markdown files via `pulldown-cmark` + 25-language Rouge highlighter + Kramdown compatibility layer |
 | `jekyll-modootoday precompute` | build `_data/build_index.json` schema v1 using a `u32`-interned graph and parallel `scan.rs` |
 | `jekyll-modootoday transform` | transform rendered HTML alerts, badges, kbd, and figures via `jekyll-modootoday-transform` (matching `jekyll_modootoday_transform_html`) |
 | `jekyll-modootoday audit [--baseurl=PREFIX]` | streaming bounded-RSS parallel structural, link (optional `baseurl` prefix strip), JSON-LD, and twin audit (supports sharded flat URLs) |

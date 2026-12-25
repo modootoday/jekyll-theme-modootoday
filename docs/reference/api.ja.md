@@ -64,13 +64,13 @@ last_modified_at: 2026-12-25T03:15:00+00:00
 | [ディレクトリレイアウト](../layouts/directory/index.ja.md) | `directory`, `team`, `jobs`, `events`, `sponsors`, `portfolio`, `integrations` |
 | [詳細ページ](../layouts/detail/index.ja.md) | `project`, `case-study`, `job`, `event`, `episode`, `podcast-feed` |
 | [マーケティングページ](../layouts/marketing/index.ja.md) | `feature`, `pricing`, `download`, `brand`, `links`, `contact` |
-| [ブログとニュース](../layouts/blog-news/index.ja.md) | `blog`, `news`, `news-article`, `author`, `feed`, `changelog-feed` |
+| [ブログとニュース](../layouts/blog-news/index.ja.md) | `blog`, `news`, `news-article`, `author`, `feed`, `changelog-feed`, `json-feed` |
 | [ドキュメント拡張](../layouts/docs-extra/index.ja.md) | `reference`, `changelog`, `roadmap`, `glossary`, `hub`, `course`, `book`, `slides` |
 | [文書](../layouts/documents/index.ja.md) | `legal`, `accessibility`, `resume` |
 | [AI エージェント](../guides/agents.ja.md) | `twin`, `llms`, `llms-full`, `search-chunks` |
-| [設定: robots.txt](../guides/configuration.ja.md#robotstxt-と-ai-クローラー) | `robots`, `sitemap`, `schemamap`, `schema-feed` |
+| [設定: robots.txt](../guides/configuration.ja.md#robotstxt-と-ai-クローラー) | `robots`, `sitemap`, `schemamap`, `schema-feed`, `rsl` |
 | [設定: IndexNow](../guides/configuration.ja.md#indexnow) | `indexnow` |
-| [AI エージェント](../guides/agents.ja.md#エッジのコンテンツネゴシエーション) | `security-txt`, `speculation-rules` |
+| [AI エージェント](../guides/agents.ja.md#エッジのコンテンツネゴシエーション) | `security-txt`, `speculation-rules`, `mcp-card` |
 | 内部用 | `detail`。詳細ページのレイアウトの土台なので、そのどれかを使ってください |
 
 ## Markdown のルール
@@ -84,9 +84,10 @@ last_modified_at: 2026-12-25T03:15:00+00:00
 | コンポーネント | ルート | 部分 | 状態 |
 |---|---|---|---|
 | ページの枠 | `body.mt-body` | `a.mt-skip`, `header.mt-header`, `main.mt-main`, `footer.mt-footer` > `.mt-footer-inner` | `html[data-theme=light\|dark]`、サイドバーのあるドキュメントページの `body.mt-body-sidebar`(ヘッダー、本文、フッターがドキュメントの幅になります) |
-| ドキュメントページ | `article.mt-doc` | `.mt-doc-layout` > `.mt-doc-main` と `.mt-doc-aside` (`nav.mt-toc` を含む), `nav.mt-toc-mobile`, `div.mt-doc-bar` (`nav.mt-breadcrumb` とページツールを含む), `.mt-page-meta`, `.mt-page-feedback`, `nav.mt-pagination` | `.mt-toc`・`.mt-toc-mobile` 内の `a[aria-current=location]` |
+| ドキュメントページ | `article.mt-doc` | `.mt-doc-layout` > `.mt-doc-main` と `.mt-doc-aside` (`nav.mt-toc` を含む), `nav.mt-toc-mobile`, `div.mt-doc-bar` (`nav.mt-breadcrumb` とページツールを含む), `.mt-page-meta`, `.mt-page-feedback`, `nav.mt-pagination` | `.mt-toc`・`.mt-toc-mobile` 内の `a[aria-current=location]`、任意の `series:`/`series_order:`（`_includes/modootoday/doc/series.html`）および `modootoday.doc_reading_time` |
 | ドキュメントのサイドバー | `aside.mt-doc-nav` > `nav.mt-sidebar`、`details.mt-sidebar-mobile` | `.mt-sidebar-group`、`.mt-sidebar-title`、リンクの `ul` | `.mt-doc-layout.mt-has-sidebar`、モバイルメニューの `[open]` |
-| ページの操作 | `details.mt-menu.mt-page-actions` | `summary`、`button[data-mt-act=copy\|ai]`、`button[data-mt-print-act]`（`page_actions.print`、`modootoday.print` 有効時）、`a[type="text/markdown"]` | `[open]` |
+| ページの操作 | `details.mt-menu.mt-page-actions` | `summary`、`button[data-mt-act=copy\|ai]`、`button[data-mt-print-act]`（`page_actions.print`、`modootoday.print` 有効時）、`a[type="text/markdown"]`、任意の `page_actions.open_in` リンク（`claude`/`chatgpt`/`perplexity`） | `[open]` |
+| エージェント・フィード標準 | `layout: rsl`、`layout: json-feed`、`layout: mcp-card` | RSL 1.0 `rsl.xml`（`xmlns="https://rslstandard.org/rsl"`）、JSON Feed 1.1、`.well-known/mcp.json` | `robots.html` `license:`（`layout: rsl` 自動検出、`false` で無効化） |
 | 印刷拡張 | `caption[data-table-label]`、`[data-mt-pdf-toc]` | `[data-mt-toc-target="<id>"] .mt-toc-page`、`.mt-workbook-meta`（`print: workbook`） | `tables:`（`print.table`）、`edition:`、`modootoday.print.{header,pdf}` |
 | Search v2 とバックリンク | `search.mt-search`、`.mt-backlinks` | `assets/js/modootoday/chrome/search/{loader,query,fuzzy,rank,facets}.js` | `[data-fuzzy]`、`[data-synonyms]`、`[data-facets]`、`modootoday.backlinks`、`layout: changelog-feed`、`asset_version: hash` |
 | OpenAPI と MCP | `c: tabs`（OpenAPI サンプル）、`script/mcp/docs-mcp.mjs` | `assets/js/modootoday/content/openapi-try.js` | `modootoday-stubs --cms=sveltia`、`search_docs`、`list_pages`、`get_page` |
