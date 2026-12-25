@@ -6,6 +6,12 @@ The content rules have their own version header (`md-components v1`) in [RULES.m
 
 ## [Unreleased]
 
+### Added
+
+- Add opt-in link preview popover and backlinks knowledge graph
+- Add api-catalog, agent-card, SEP-1649, pages guard, llms budget, and edge markdown
+- Add full theme-shell chrome, _config.yml reader, and loopback auto-reload
+
 ## [2.8.1] - 2026-12-25
 
 Visual: install pins update to `2.8.1` across docs home and install guides; docs `reference/changelog` gains the 2.8.1 entry; no unintended visual changes to starter demos.
