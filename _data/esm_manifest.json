@@ -2,8 +2,8 @@
   "schema": 1,
   "modules": {
     "/assets/js/modootoday/ai/ask.js": {
-      "hash": "6d78f95a2c1a",
-      "bytes": 7827
+      "hash": "17b26a6621d2",
+      "bytes": 7944
     },
     "/assets/js/modootoday/api/graphql-try.js": {
       "hash": "22882f1276f0",
@@ -15,8 +15,8 @@
       ]
     },
     "/assets/js/modootoday/api/http-client.js": {
-      "hash": "2e60e4e32c61",
-      "bytes": 4420
+      "hash": "54ff6d7e7a5c",
+      "bytes": 4524
     },
     "/assets/js/modootoday/api/json-tree.js": {
       "hash": "33e7312102a0",

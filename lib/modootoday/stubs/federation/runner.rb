@@ -44,6 +44,7 @@ module Modootoday
           raise DataError, "federation source rejects '..': #{p.inspect}" if p.split("/").include?("..")
 
           full = p.start_with?("/") ? p : File.expand_path(p, src)
+          reject_symlinks!(src, p) unless p.start_with?("/")
           raise DataError, "refusing symlink source directory: #{p}" if File.symlink?(full)
           raise DataError, "federation source directory not found: #{p}" unless File.directory?(full)
 

@@ -25,8 +25,16 @@ module Modootoday
       when :map then map_schema(key)
       when :off_or_map then { "oneOf" => [{ "const" => false }, map_schema(key)] }
       when :off_or_name then { "oneOf" => [{ "const" => false }, { "type" => "string", "pattern" => "^[A-Za-z0-9_-]+$" }] }
-      else {}
+      else key.name == "ai_search" ? ai_search_schema : {}
       end
+    end
+
+    def ai_search_schema
+      { "oneOf" => [{ "const" => false }, { "type" => "object", "additionalProperties" => false, "properties" => {
+        "enabled" => { "type" => "boolean" }, "endpoint" => { "type" => "string", "format" => "uri" },
+        "model" => { "type" => "string" }, "max_chunks" => { "type" => "integer", "minimum" => 1, "maximum" => 20 },
+        "placeholder" => { "type" => "string" }, "label" => { "type" => "string" }, "same_origin" => { "type" => "boolean" }
+      } }] }
     end
 
     def list_schema(key)
@@ -94,25 +102,17 @@ module Modootoday
           "mermaid" => { "type" => "boolean" },
           "nav_order" => { "type" => %w[integer number] },
           "noindex" => { "type" => "boolean" },
-          "openapi_try" => { "type" => "object" },
-          "permalink" => { "type" => "string", "pattern" => "^/" },
-          "print" => { "enum" => %w[paper workbook slides] },
-          "redirect_to" => { "type" => "string" },
-          "sections" => { "type" => "boolean" },
-          "source_rev" => { "type" => "string", "minLength" => 1 },
-          "tags" => { "type" => %w[string array] },
-          "title" => { "type" => "string" },
-          "toc" => { "type" => "boolean" },
-          "version" => { "type" => "string", "minLength" => 1 }
+          "openapi_try" => { "type" => "array", "items" => { "type" => "object" } },
+          "permalink" => { "type" => "string", "pattern" => "^/" }, "print" => { "enum" => %w[paper workbook slides] },
+          "redirect_to" => { "type" => "string" }, "sections" => { "type" => %w[array boolean] },
+          "source_rev" => { "type" => "string", "minLength" => 1 }, "tags" => { "type" => %w[string array] },
+          "title" => { "type" => "string" }, "toc" => { "type" => "boolean" }, "version" => { "type" => "string", "minLength" => 1 }
         }
       }
     end
 
     def generate(root)
-      {
-        "config.schema.json" => "#{JSON.pretty_generate(config_schema)}\n",
-        "frontmatter.schema.json" => "#{JSON.pretty_generate(frontmatter_schema(root))}\n"
-      }
+      { "config.schema.json" => "#{JSON.pretty_generate(config_schema)}\n", "frontmatter.schema.json" => "#{JSON.pretty_generate(frontmatter_schema(root))}\n" }
     end
 
     def run(argv, root: File.expand_path("../..", __dir__), out: $stdout, err: $stderr)

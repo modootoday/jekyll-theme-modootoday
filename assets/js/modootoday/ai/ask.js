@@ -67,7 +67,7 @@ async function readCap(res, max) {
   try {
     for (;;) {
       const { done, value: v } = await r.read();
-      if (done) { return { text: t, overflow: false }; }
+      if (done) { return { text: t + d.decode(), overflow: false }; }
       if (n + v.byteLength > max) { t += d.decode(v.subarray(0, max - n)); await r.cancel(); return { text: t, overflow: true }; }
       t += d.decode(v, { stream: true });
       n += v.byteLength;
@@ -120,8 +120,9 @@ export function init(root) {
       answer.textContent = "";
       renderCitations(doc, cites, [], pageOrigin);
       try {
-        if (!cachedChunks && box.dataset.chunksUrl?.startsWith("/") && !box.dataset.chunksUrl.startsWith("//")) {
-          const cr = await win.fetch(box.dataset.chunksUrl, { credentials: "omit", signal: ctrl?.signal });
+        const cu = box.dataset.chunksUrl || "";
+        if (!cachedChunks && cu.startsWith("/") && !cu.startsWith("//") && !cu.includes("\\") && !/[\x00-\x1f\x7f]/.test(cu) && !cu.split("?")[0].split("#")[0].split("/").includes("..")) {
+          const cr = await win.fetch(cu, { credentials: "omit", signal: ctrl?.signal });
           if (cr.ok) { const p = JSON.parse((await readCap(cr, MAX_BYTES)).text || "[]"); if (Array.isArray(p)) { cachedChunks = p; } }
         }
         const payload = buildAskPayload(query, cachedChunks || [], { model: box.dataset.model || "", maxChunks: box.dataset.maxChunks });
