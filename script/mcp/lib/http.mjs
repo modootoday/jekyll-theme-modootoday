@@ -1,6 +1,6 @@
 // Shared Web Fetch Streamable HTTP MCP handler for edge runtimes (adr:modootoday/20261225014503).
 import { createAsyncHandler } from "./protocol.mjs";
-import { MAX_PAGE_BYTES, MAX_REQ_BYTES, byteLen, safeLink, safePath } from "./utf8.mjs";
+import { MAX_PAGE_BYTES, MAX_REQ_BYTES, decodeUtf8, safeLink, safePath } from "./utf8.mjs";
 
 const ASSET_EXT = /\.(?:css|m?js|json|xml|svg|png|jpe?g|webp|avif|gif|ico|woff2?|ttf|pdf|zip|txt|webmanifest)$/i;
 const jsonResp = (body, status = 200, extra = {}) => new Response(JSON.stringify(body), { status, headers: { "content-type": "application/json; charset=utf-8", ...extra } });
@@ -84,8 +84,9 @@ export function createEdgeHandler({ serverName = "modootoday-edge-mcp", version 
     }
     const cl = Number(req.headers.get("content-length") || "0");
     if (Number.isFinite(cl) && cl > MAX_REQ_BYTES) { return jsonResp({ error: "Payload too large" }, 413, ch); }
-    const raw = await req.text();
-    if (byteLen(raw) > MAX_REQ_BYTES) { return jsonResp({ error: "Payload too large" }, 413, ch); }
+    const body = await readBoundedBytes(req, MAX_REQ_BYTES);
+    if (body.truncated) { return jsonResp({ error: "Payload too large" }, 413, ch); }
+    const raw = decodeUtf8(body.bytes);
     let msg;
     try { msg = JSON.parse(raw); } catch { return jsonResp({ jsonrpc: "2.0", id: null, error: { code: -32700, message: "Parse error" } }, 400, ch); }
     if (!msg || typeof msg !== "object" || msg.jsonrpc !== "2.0" || typeof msg.method !== "string") {
