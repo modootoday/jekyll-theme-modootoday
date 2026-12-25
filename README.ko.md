@@ -14,7 +14,7 @@
 ## 왜
 
 - **페이지에는 표준 Markdown만.** GFM과 GitHub 알림만 쓰므로 같은 파일이 github.com에서도 잘 읽힙니다.
-- **GitHub Pages에서 동작.** 레이아웃과 include가 Liquid만 쓰므로 기본 빌드의 `remote_theme`도 되고, Jekyll 4도 됩니다.
+- **GitHub Pages에서 동작.** 레이아웃과 include가 Liquid만 쓰므로 기본 빌드의 `remote_theme`도 되고, Jekyll 4도 됩니다(대규모 사이트용 선택형 `modootoday.build`·네이티브 `jekyll-modootoday` 워크스페이스 포함).
 - **마크업 없는 컴포넌트.** 알림, 상태 배지, 카드, 탭, 버튼, 아코디언, 단계, 타임라인 등이 평범한 Markdown 패턴에서 나옵니다.
 - **페이지 계열.** 문서 외에도 레이아웃이 많습니다([전체 목록](https://modootoday.github.io/jekyll-theme-modootoday/ko/reference/api/#레이아웃)). 홈, 블로그와 뉴스, 디렉터리(팀, 채용, 행사, 후원사, 포트폴리오), 상세 페이지, 마케팅(요금, 기능, 문의, 링크 모음), 문서(법적 고지, 이력서), 문서 부가 페이지(레퍼런스, 변경 이력, 로드맵, 용어집, 강좌, 책)가 있습니다. 프리셋 다섯 가지(studio, editorial, product, terminal, stage)가 키 하나로 사이트의 모습을 바꾸고([커스터마이즈 > 프리셋](https://modootoday.github.io/jekyll-theme-modootoday/ko/guides/customize/#프리셋)), 스타터 열네 개는 라이브 데모가 딸린 템플릿 저장소입니다([설치 > 스타터 사이트](https://modootoday.github.io/jekyll-theme-modootoday/ko/guides/install/#스타터-사이트)).
 - **디자인된 듯한 섹션.** `sections:` 항목에 `visual:` include나 코드와 함께 쓰는 `c: split`, 전체 너비 `bleed:` 띠, `reveal:` 페이드인, 4열 카드 같은 옵션을 줄 수 있고, 분할 히어로도 같은 방식으로 씁니다.

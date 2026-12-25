@@ -36,6 +36,9 @@ module Starters
     # Opt-in Track B Pagefind index step (adr:modootoday/20261224084504), gated to !remote? and >= 2.2.0.
     def pagefind_enabled? = !remote? && Gem::Version.new(theme.version) >= Gem::Version.new("2.2.0") && mt["search"].is_a?(Hash) && mt["search"]["engine"] == "pagefind"
     def pagefind_steps = pagefind_enabled? ? ERB.new(File.read(File.join(Render::TEMPLATES, "pages-pagefind.yml.erb")), trim_mode: "-").result(binding) : ""
+    # Opt-in Track B native build bundle step (adr:modootoday/20261225052002), gated to !remote? and >= 2.6.0.
+    def native_enabled? = !remote? && Gem::Version.new(theme.version) >= Gem::Version.new("2.6.0") && mt["build"].is_a?(Hash) && mt["build"]["markdown"] == "native"
+    def native_steps = native_enabled? ? ERB.new(File.read(File.join(Render::TEMPLATES, "pages-native.yml.erb")), trim_mode: "-").result(binding) : ""
 
     # The classic stack loads the theme with remote_theme, pinned to this release's tag.
     def config

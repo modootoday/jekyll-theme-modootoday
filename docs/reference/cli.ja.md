@@ -2,11 +2,11 @@
 lang: ja
 permalink: /ja/reference/cli/
 translation_of: true
-source_rev: sha256:d0b5b61e5436
+source_rev: sha256:f3ce513ec408
 nav_order: 20
 title: コマンドライン
 description: modootoday-check、modootoday-stubs、modootoday-marketplace のすべてのオプションと各終了コードの意味をまとめます。
-last_modified_at: 2026-12-25T03:15:00+00:00
+last_modified_at: 2026-12-25T05:23:18+00:00
 ---
 # コマンドライン
 
@@ -109,3 +109,20 @@ last_modified_at: 2026-12-25T03:15:00+00:00
 | 1 | 問題あり(stderr に出力)、または使い方の誤り | `--check` が差分を見つけた | 検証エラーまたは `--check` の差分 |
 | 2 | — | 使い方の誤り、または `_config.yml` のエラー | 使い方の誤り、または `_config.yml` のエラー |
 | 3 | — | データのエラー: front matter、安全でない permalink、エイリアスの衝突、キーがないか重複するレコード | — |
+
+## ネイティブビルドエンジンと CLI
+
+追加されるビルドエンジンフラグと任意のネイティブ `jekyll-modootoday` CLI です（[印刷・学術変換・規模ベンチマーク](../recipes/standards/print-academic-and-scale.ja.md#4-デュアルトラックビルドエンジンとネイティブワークスペース)を参照）。
+
+- `modootoday-stubs SRC --precompute [--write | --check]`: Track A・B の両方で O(1) Liquid 参照に使える `_data/build_index.json`（スキーマ v1）を決定論的に生成します。
+- `modootoday-check SRC SITE --jobs=N`: 標準ライブラリ `Process.fork` + `IO.pipe` で検査を並列実行します（既定 `1`、非対応環境は順次フォールバック、決定論的ソート出力）。
+- `jekyll-modootoday`（`jekyll-theme-modootoday-native` リリースアーカイブの任意ネイティブバイナリ）:
+
+| コマンド | 動作 |
+| --- | --- |
+| `jekyll-modootoday build` | 全ネイティブストリーミングビルド（`rayon` チャンク、差分キャッシュ、`fallback_paths`、分割 `sitemapindex`） |
+| `jekyll-modootoday batch` | `comrak` + Kramdown 互換層による Markdown 一括変換 |
+| `jekyll-modootoday precompute` | `u32` インターン化グラフによる `_data/build_index.json` スキーマ v1 生成 |
+| `jekyll-modootoday audit` | 制限 RSS のストリーミング並列構造・リンク・JSON-LD・Markdown 版監査 |
+| `jekyll-modootoday --version` | ネイティブ CLI バージョン出力 |
+| `jekyll-modootoday --abi-version` | C-ABI バージョン（`1`）出力 |

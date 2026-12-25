@@ -84,7 +84,7 @@ jobs:
         with:
           source: .
           destination: ./_site
-<% else -%>
+<% else -%><%= native_steps -%>
       - name: Build
         run: bundle exec jekyll build --baseurl "${{ steps.pages.outputs.base_path }}"
         env:

@@ -2,11 +2,11 @@
 lang: ja
 permalink: /ja/reference/roadmap/
 translation_of: true
-source_rev: sha256:53f3208dd2a6
+source_rev: sha256:2bab33af016d
 nav_order: 50
 title: ロードマップ
 description: テーマがいまサポートしている機能、動作する環境とバージョン、次に計画している作業のテーマをまとめます。進み具合はリポジトリの Issue で追えます。
-last_modified_at: 2026-12-24T14:50:18+00:00
+last_modified_at: 2026-12-25T05:23:18+00:00
 ---
 # ロードマップ
 
@@ -56,5 +56,7 @@ last_modified_at: 2026-12-24T14:50:18+00:00
 ## 今後
 
 次に予定している作業で、順序は約束しません。新しいコンポーネントとオプションは、既存のサイトを壊さずに追加します。
+
+- **デュアルトラックビルドエンジンと 7 クレートのネイティブワークスペース**（[計画](https://github.com/modootoday/jekyll-theme-modootoday/blob/main/.spec/plan/20261225052000-dual-track-build-engine-and-native-workspace.plan.md)）: 任意の `modootoday.build`（`_data/build_index.json` スキーマ v1、ナビ・差分キャッシュ、`modootoday-stubs --precompute`、`modootoday-check --jobs=N`）と、純粋 Ruby gem を保った任意の 7 クレート Rust ワークスペース（`crates/jekyll-modootoday-*`、`Fiddle` FFI および `jekyll-modootoday` CLI）による 100,000+ ページストリーミングビルドを計画しています。
 
 `2.0.0` で再評価済み（[決定の記録](https://github.com/modootoday/jekyll-theme-modootoday/blob/main/.spec/adr/20261216141824-code-line-marks-and-script-free-tabs-stay-out-of-1-x.adr.md)）: クラシックな GitHub Pages が行マーク属性に対応し、スクリプトなしのタブが WAI-ARIA キーボード操作を満たすまで、```` ```diff ```` ブロックと段階的な `tabs.js` を維持します。

@@ -11,7 +11,7 @@ A Jekyll theme that keeps page bodies in plain GitHub Markdown and styles them w
 ## Why
 
 - **Only standard Markdown in your pages.** GFM plus GitHub alerts; the same file reads well on github.com.
-- **Works on GitHub Pages.** Layouts and includes are Liquid only, so `remote_theme` works on the classic build; Jekyll 4 works too.
+- **Works on GitHub Pages.** Layouts and includes are Liquid only, so `remote_theme` works on the classic build; Jekyll 4 works too (with an optional dual-track `modootoday.build` engine and native `jekyll-modootoday` workspace for large sites).
 - **Components without markup.** Alerts, status badges, card grids, tabs, buttons, accordion, steps, timeline and more come from plain Markdown patterns.
 - **Page families.** Layouts beyond docs ([the full list](https://modootoday.github.io/jekyll-theme-modootoday/reference/api/#layouts)): home, blog and news, directory (team, jobs, events, sponsors, portfolio), detail pages, marketing (pricing, feature, contact, links), documents (legal, resume) and docs extras (reference, changelog, roadmap, glossary, course, book). Five presets (studio, editorial, product, terminal, stage) restyle a site from one key ([Customize > Presets](https://modootoday.github.io/jekyll-theme-modootoday/guides/customize/#presets)), and fourteen starter sites are template repositories with live demos ([Install > Starter sites](https://modootoday.github.io/jekyll-theme-modootoday/guides/install/#starter-sites)).
 - **Sections that look designed.** `sections:` items take options such as `c: split` with a `visual:` include or code, full-width `bleed:` bands, `reveal:` fade-ins and four-column cards; a split hero works the same way.

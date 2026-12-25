@@ -1,12 +1,12 @@
 ---
 lang: ja
 permalink: /ja/recipes/standards/print-academic-and-scale/
-source_rev: sha256:000000000000
+source_rev: sha256:20ab43efc57b
 translation_of: true
 nav_order: 110
 title: 印刷・学術変換・規模ベンチマーク
 description: 製本余白と 2 段組み論文、標準ライブラリ SVG QR コード、Marimo ノートブック、APA/IEEE 引用、1,000 ページ規模計測の手順です。
-last_modified_at: 2026-12-25T03:15:00+00:00
+last_modified_at: 2026-12-25T05:23:18+00:00
 ---
 # 印刷・学術変換・規模ベンチマーク
 
@@ -42,5 +42,26 @@ ruby script/bench/scale.rb --pages=1000
 ```
 
 `_includes/modootoday/` の線形 `O(N)` Liquid 処理により、1,000 ページ規模の Track A・B ビルドも GitHub Pages の時間制限内に収まります。
+
+## 4. デュアルトラックビルドエンジンとネイティブワークスペース
+
+既定 `false` の `modootoday.build` を有効化すると、Track A のクラシックな GitHub Pages と純粋 Ruby gem を維持したまま 3 階層でスケールできます。
+
+| 階層 | 対象規模 | 実行パス |
+| --- | --- | --- |
+| Tier 1 (Track A) | 1–500 ページ | 純粋 Liquid + Kramdown + Ruby Sass 3.7（`modootoday-stubs --precompute` で `_data/build_index.json` を任意利用） |
+| Tier 2 (Track B ハイブリッド) | 500–5,000 ページ | `JekyllThemeModootoday::Build::*`（`IndexGenerator`、`NavCache`、`DiffCache`、`MarkdownBridge`、`modootoday-check --jobs=N`） |
+| Tier 3 (ネイティブストリーミング) | 5,000–100,000+ ページ | `jekyll-modootoday build` CLI または `jekyll_modootoday_build_site`（`Fiddle` `.so`）、`rayon` 2,048 ページチャンク、分割 `sitemapindex`（`<= 50,000` URL/ファイル）、`fallback_paths` ハイブリッド退避 |
+
+任意の 7 クレート 4 層非循環 Rust ワークスペース（`crates/Cargo.toml`、`publish = false`、gem 除外）:
+
+- **L0**: `jekyll-modootoday-core`（`u32` 文字列インターナー、JSON エンベロープ、パス隔離、SHA-256）。
+- **L1**: `jekyll-modootoday-markdown`（`comrak` GFM + Kramdown 互換）、`jekyll-modootoday-index`（`u32` アリーナ + `_data/build_index.json` v1）、`jekyll-modootoday-audit`（ストリーミング並列監査）。
+- **L2**: `jekyll-modootoday-render`（チャンクストリーミング HTML・Markdown 版出力、差分キャッシュ、分割 `sitemapindex`/`llms-<section>.txt`）。
+- **L3**: `jekyll-modootoday-ffi`（`libjekyll_modootoday.{so,dylib}`、`ABI_VERSION = 1`、`unsafe` は `src/abi.rs` のみ）および `jekyll-modootoday-cli`（`jekyll-modootoday` バイナリ）。
+
+トランスポート選択（`transport: auto | ffi | cli`）はインプロセス `Fiddle` FFI を優先し、CLI、純粋 Ruby の順にフォールバックします（`strict: true` を除く）。環境変数上書き: `JEKYLL_MODOOTODAY_LIB`、`JEKYLL_MODOOTODAY_BIN`、`JEKYLL_MODOOTODAY_TRANSPORT`、`JEKYLL_MODOOTODAY_REQUIRE_NATIVE`。
+
+ページ単位の差分キャッシュ（`.jekyll-cache/jekyll-theme-modootoday/v1/`）は `mtime+size` 高速判定と SHA-256 検証を使い、全体集計レイアウト（`llms`、`llms-full`、`sitemap`、`search`、`search-chunks`、`feed`、`podcast-feed`、`changelog-feed`、`schemamap`、`schema-feed`、`directory`、`blog`、`news`）は常にスキップします。ベンチマーク（`150p`、`1,000p`、`5,000p`、実 `docs/` `345p`、`10k`/`50k`/`100k`）は `script/bench/scale.rb` でコールド・ウォーム時間と最大 RSS を計測します。
 
 詳細は [学術出版とノートブック](../media/academic-publishing.ja.md)と [印刷と PDF の移行](../print-migration.ja.md) を参照してください。

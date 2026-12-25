@@ -1,0 +1,16 @@
+      - name: Fetch and verify native build bundle
+        shell: bash
+        run: |
+          set -euo pipefail
+          tag="v<%= theme.version %>"
+          tarball="jekyll-theme-modootoday-native-${tag}-linux-x86_64.tar.gz"
+          bundle="jekyll-theme-modootoday-native-${tag}-linux-x86_64.sigstore.json"
+          base="https://github.com/<%= theme.repo %>/releases/download/${tag}"
+          dl="$RUNNER_TEMP/mt-native-dl" dst="$RUNNER_TEMP/mt-native"
+          rm -rf "$dl" "$dst" && mkdir -p "$dl" "$dst"
+          for f in "$tarball" SHA256SUMS "$bundle"; do curl -fsSL --retry 3 "$base/$f" -o "$dl/$f"; done
+          (cd "$dl" && test "$(grep -Ec "^[0-9a-f]{64}  ${tarball//./\\.}$" SHA256SUMS)" -eq 1 && grep -E "^[0-9a-f]{64}  ${tarball//./\\.}$" SHA256SUMS | sha256sum -c -)
+          gh attestation verify "$dl/$tarball" --bundle "$dl/$bundle" --repo <%= theme.repo %> --signer-workflow <%= theme.repo %>/.github/workflows/release.yml --source-ref "refs/tags/${tag}"
+          tar -xzf "$dl/$tarball" -C "$dst"
+          echo "JEKYLL_MODOOTODAY_LIB=$dst/lib/libjekyll_modootoday.so" >> "$GITHUB_ENV"
+          echo "JEKYLL_MODOOTODAY_BIN=$dst/bin/jekyll-modootoday" >> "$GITHUB_ENV"

@@ -93,6 +93,50 @@ jobs:
           BUNDLE_SRC: ${{ steps.attest.outputs.bundle-path }}
           BUNDLE_DST: ${{ steps.cli.outputs.bundle }}
         run: cp "$BUNDLE_SRC" "$BUNDLE_DST"
+      - name: Setup Rust toolchain for native bundle
+        if: hashFiles('crates/Cargo.toml') != ''
+        uses: dtolnay/rust-toolchain@stable
+      - name: Cache Rust build artifacts
+        if: hashFiles('crates/Cargo.toml') != ''
+        uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: crates
+      # Deterministic native FFI/CLI release archive (adr:modootoday/20261225052002).
+      - name: Build native tarball and merge SHA256SUMS
+        id: native
+        if: hashFiles('crates/Cargo.toml') != ''
+        run: |
+          set -euo pipefail
+          ver="${GITHUB_REF_NAME#v}"
+          cargo build --manifest-path crates/Cargo.toml --release --locked
+          stage="$RUNNER_TEMP/mt-native-stage"
+          tarball="jekyll-theme-modootoday-native-$GITHUB_REF_NAME-linux-x86_64.tar.gz"
+          bundle="jekyll-theme-modootoday-native-$GITHUB_REF_NAME-linux-x86_64.sigstore.json"
+          rm -rf "$stage" && mkdir -p "$stage/bin" "$stage/lib"
+          cp crates/target/release/jekyll-modootoday "$stage/bin/jekyll-modootoday"
+          cp crates/target/release/libjekyll_modootoday.so "$stage/lib/libjekyll_modootoday.so"
+          abi="$("$stage/bin/jekyll-modootoday" --abi-version)"
+          bin_sha="$(sha256sum "$stage/bin/jekyll-modootoday" | awk '{print $1}')"
+          lib_sha="$(sha256sum "$stage/lib/libjekyll_modootoday.so" | awk '{print $1}')"
+          printf '{"version":"%s","abi_version":%s,"target":"linux-x86_64","sha256":{"bin/jekyll-modootoday":"%s","lib/libjekyll_modootoday.so":"%s"}}\n' \
+            "$ver" "$abi" "$bin_sha" "$lib_sha" > "$stage/manifest.json"
+          tar -C "$stage" --sort=name --mtime=@0 --owner=0 --group=0 --numeric-owner -cf - \
+            bin/jekyll-modootoday lib/libjekyll_modootoday.so manifest.json | gzip -n > "$RUNNER_TEMP/$tarball"
+          (cd "$RUNNER_TEMP" && sha256sum "$tarball" >> SHA256SUMS && LC_ALL=C sort -k2 -o SHA256SUMS SHA256SUMS)
+          echo "tarball=$RUNNER_TEMP/$tarball" >> "$GITHUB_OUTPUT"
+          echo "bundle=$RUNNER_TEMP/$bundle" >> "$GITHUB_OUTPUT"
+      - name: Attest native tarball provenance (Sigstore)
+        id: attest_native
+        if: hashFiles('crates/Cargo.toml') != ''
+        uses: actions/attest-build-provenance@v4
+        with:
+          subject-path: ${{ steps.native.outputs.tarball }}
+      - name: Stage native Sigstore attestation bundle
+        if: hashFiles('crates/Cargo.toml') != ''
+        env:
+          BUNDLE_SRC: ${{ steps.attest_native.outputs.bundle-path }}
+          BUNDLE_DST: ${{ steps.native.outputs.bundle }}
+        run: cp "$BUNDLE_SRC" "$BUNDLE_DST"
       # After the gem is on RubyGems: a GitHub Release for the tag, with its CHANGELOG entry as the notes and verified CLI assets.
       - name: Create the GitHub Release from CHANGELOG.md and upload CLI assets
         env:
@@ -100,10 +144,16 @@ jobs:
           TARBALL: ${{ steps.cli.outputs.tarball }}
           SUMS: ${{ steps.cli.outputs.sums }}
           BUNDLE: ${{ steps.cli.outputs.bundle }}
+          NATIVE_TARBALL: ${{ steps.native.outputs.tarball }}
+          NATIVE_BUNDLE: ${{ steps.native.outputs.bundle }}
         run: |
           if ! gh release view "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
             ruby script/release-notes "$GITHUB_REF_NAME" > "$RUNNER_TEMP/notes.md"
             gh release create "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" --title "$GITHUB_REF_NAME" \
               --notes-file "$RUNNER_TEMP/notes.md" --verify-tag
           fi
-          gh release upload "$GITHUB_REF_NAME" "$TARBALL" "$SUMS" "$BUNDLE" --repo "$GITHUB_REPOSITORY" --clobber
+          assets=("$TARBALL" "$SUMS" "$BUNDLE")
+          if [ -n "${NATIVE_TARBALL:-}" ] && [ -f "$NATIVE_TARBALL" ]; then
+            assets+=("$NATIVE_TARBALL" "$NATIVE_BUNDLE")
+          fi
+          gh release upload "$GITHUB_REF_NAME" "${assets[@]}" --repo "$GITHUB_REPOSITORY" --clobber

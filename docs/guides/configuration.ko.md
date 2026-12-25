@@ -2,7 +2,7 @@
 lang: ko
 permalink: /ko/guides/configuration/
 translation_of: true
-source_rev: sha256:8d66ea40728e
+source_rev: sha256:41036b69374a
 nav_order: 20
 title: 설정
 description: _config.yml의 modootoday 키 아래에 두는 사이트 전체 설정을 모두 정리하고, 각 설정의 기본값, 바뀌는 점, 자세히 설명하는 페이지를 알려 줍니다.
@@ -12,7 +12,7 @@ sections:
   - head
   - i18n
   - registry
-last_modified_at: 2026-12-25T03:15:00+00:00
+last_modified_at: 2026-12-25T05:23:18+00:00
 ---
 # 설정
 
@@ -86,6 +86,7 @@ modootoday:
 | `indieweb` | 꺼짐 | **2.5** 선택형 IndieWeb·Fediverse 메타데이터입니다(`fediverse_creator` `@user@host`, HTTPS 전용 `webmention` URL, 선택 `h_card: true`). 미설정 시 아무것도 출력하지 않으며 설정 시 `<meta name="fediverse:creator">`와 `<link rel="webmention">`을 출력합니다. [IndieWeb, 슬라이드, 대화형 차트](../recipes/media/indieweb-slides-and-charts.ko.md) 참고. |
 | `comments` | 꺼짐 | **1.16** 선택형 클릭-투-로드 댓글 파사드입니다(`provider: giscus`, `repo: OWNER/REPO`, `repo_id`, `category`, `category_id`, 선택 `mapping`, `strict`, `reactions_enabled`, `emit_metadata`, `input_position`, `lang`, `theme`, `discussion_url`). 버튼을 누르기 전에는 서드파티 요청을 보내지 않습니다. `post`와 `news-article`에서는 `comments: false`가 아니면 표시되고, 일반 `doc`에서는 `comments: true`일 때만 표시됩니다. 엄격한 CSP에서는 `script-src https://giscus.app`, `frame-src https://giscus.app` 예외가 필요하며 [CSP](../recipes/csp.ko.md#댓글)를 참고하세요. |
 | `build_link` | `false` | **1.7** `true`이면 사이트를 빌드한 커밋을 "[commit]에서 빌드"로 보여 주고 GitHub의 그 커밋으로 연결합니다. |
+| `build` | `false` | 선택형 이중 트랙 빌드 엔진입니다(`true` 또는 `{index, nav_cache, diff_cache, markdown: kramdown\|native, transport: auto\|ffi\|cli, library, binary, strict}`). 사전 계산 `_data/build_index.json`, 안전한 페이지 단위 차분 캐시, 선택형 네이티브 `Fiddle` FFI 또는 `jekyll-modootoday` CLI를 지원합니다. [인쇄, 학술 변환, 대규모 벤치마크](../recipes/standards/print-academic-and-scale.ko.md#4-이중-트랙-빌드-엔진과-네이티브-워크스페이스) 참고. |
 | `archive` | 없음 | `{tags: /tags/, categories: /categories/}`처럼 태그·카테고리 페이지 URL입니다. 글 하단 링크가 여기로 갑니다. [글과 아카이브](../reference/api.ko.md#글과-아카이브) 참고. |
 | `mermaid` | 꺼짐 | ```` ```mermaid ```` 블록을 다이어그램으로 그립니다. [다이어그램과 수식 로더](../recipes/figures/loaders.ko.md#내장-로더) 참고. |
 | `diagrams` | `{dir: /assets/diagrams/, dark: true, source: details}` | [정적 다이어그램](../recipes/figures/math-diagrams.ko.md#정적-다이어그램)의 SVG가 있는 곳, 다크 모드용 SVG가 따로 있는지, Mermaid 원본을 페이지에 남길지 정합니다. |

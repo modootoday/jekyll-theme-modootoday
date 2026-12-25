@@ -199,6 +199,42 @@ jobs:
           path: tokens.json
           if-no-files-found: error
 
+  native-rust:
+    name: native Rust workspace & parity
+    runs-on: ubuntu-24.04
+    env:
+      BUNDLE_GEMFILE: ${{ github.workspace }}/gemfiles/github-pages.gemfile
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: "3.3.4"
+          bundler-cache: true
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: rustfmt, clippy
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: crates
+      - name: Check formatting
+        run: cargo fmt --manifest-path crates/Cargo.toml --check
+      - name: Clippy (-D warnings)
+        run: cargo clippy --manifest-path crates/Cargo.toml --workspace --all-targets -- -D warnings
+      - name: Fetch locked crates and run workspace tests offline
+        run: |
+          cargo fetch --locked --manifest-path crates/Cargo.toml
+          cargo test --manifest-path crates/Cargo.toml --workspace --offline
+      - name: Build release native artifacts
+        run: cargo build --manifest-path crates/Cargo.toml --release --locked
+      - name: Ruby/Rust parity tests
+        env:
+          JEKYLL_MODOOTODAY_REQUIRE_NATIVE: "1"
+          JEKYLL_MODOOTODAY_LIB: ${{ github.workspace }}/crates/target/release/libjekyll_modootoday.so
+          JEKYLL_MODOOTODAY_BIN: ${{ github.workspace }}/crates/target/release/jekyll-modootoday
+        run: bundle exec ruby -Itest test/build_engine/native_parity_test.rb
+
   docs-build:
     name: docs build & static checks
     # Pull requests and the manual release check only.

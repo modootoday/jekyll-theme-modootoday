@@ -2,7 +2,7 @@
 nav_order: 50
 title: Roadmap
 description: What the theme supports today, which stacks it runs on, and the themes of the work planned next.
-last_modified_at: 2026-12-25T03:15:00+00:00
+last_modified_at: 2026-12-25T05:23:18+00:00
 ---
 # Roadmap
 
@@ -53,5 +53,7 @@ last_modified_at: 2026-12-25T03:15:00+00:00
 ## Next
 
 The work planned next, in no promised order. New components and options are added without breaking existing sites.
+
+- **Dual-track build engine & 7-crate native workspace** ([plan](https://github.com/modootoday/jekyll-theme-modootoday/blob/main/.spec/plan/20261225052000-dual-track-build-engine-and-native-workspace.plan.md)): opt-in `modootoday.build` (`_data/build_index.json` schema v1, nav/diff caches, `modootoday-stubs --precompute`, `modootoday-check --jobs=N`) paired with an optional, pure-Ruby-gem-safe 7-crate Rust workspace (`crates/jekyll-modootoday-*`) exposing `Fiddle` FFI and the `jekyll-modootoday` CLI for 100,000+ page streaming builds.
 
 Re-evaluated in `2.0.0` ([decision](https://github.com/modootoday/jekyll-theme-modootoday/blob/main/.spec/adr/20261216141824-code-line-marks-and-script-free-tabs-stay-out-of-1-x.adr.md)): ```` ```diff ```` blocks and progressive `tabs.js` remain the supported contracts until classic GitHub Pages supports fenced line-mark attributes and script-free tabs match WAI-ARIA keyboard behavior.
