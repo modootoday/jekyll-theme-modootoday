@@ -8,25 +8,21 @@ const SEP_COMPACT: &str = "<blockquote>\n<p>[!";
 
 /// Converts GitHub-style alert blockquotes (`[!NOTE|TIP|IMPORTANT|WARNING|CAUTION]`,
 /// case-insensitive) to `blockquote.mt-callout` matching `components.html`.
+/// `icons` values are trusted theme-supplied SVG/HTML markup inserted verbatim.
 pub fn transform_alerts(
     html: &str,
     labels: &BTreeMap<String, String>,
     icons: &BTreeMap<String, String>,
 ) -> String {
-    let sep = if html.contains(SEP_INDENTED) {
-        SEP_INDENTED
-    } else if html.contains(SEP_COMPACT) {
-        SEP_COMPACT
-    } else {
+    if !html.contains(SEP_INDENTED) && !html.contains(SEP_COMPACT) {
         return html.to_owned();
-    };
+    }
     let mut out = html.to_owned();
     for marker_sep in [SEP_INDENTED, SEP_COMPACT] {
         if out.contains(marker_sep) {
             out = apply_sep(&out, marker_sep, labels, icons);
         }
     }
-    let _ = sep;
     out
 }
 

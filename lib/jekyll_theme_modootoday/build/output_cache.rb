@@ -64,7 +64,7 @@ module JekyllThemeModootoday
 
         path = blob_path(key)
         sub = File.dirname(path)
-        return html if symlink_any?(@dir, sub, path)
+        return html if symlink_any?(*ancestor_dirs, @dir, sub, path)
 
         FileUtils.mkdir_p(sub)
         tmp = "#{path}.tmp.#{Process.pid}.#{Thread.current.object_id}"
@@ -92,6 +92,15 @@ module JekyllThemeModootoday
         lang = @site.config["lang"].to_s if lang.empty? || lang == "all"
         lang = "en" if lang.empty?
         nc["#{url}|#{lang}"]
+      end
+
+      def ancestor_dirs
+        src = @site.source
+        [
+          File.join(src, ".jekyll-cache"),
+          File.join(src, ".jekyll-cache/jekyll-theme-modootoday"),
+          File.join(src, ".jekyll-cache/jekyll-theme-modootoday/v1")
+        ]
       end
 
       def symlink_any?(*paths)

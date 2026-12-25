@@ -73,10 +73,13 @@ pub fn build_site(cfg: &BuildConfig) -> Result<BuildReport> {
     }
     let _ = copy_assets(src.path(), dst.path())?;
     let digest = compute_global_digest(cfg, &works);
+    let (prev_digest, prev_shards) = cache.global_meta();
+    let shards_ok =
+        (2..=prev_shards[0]).all(|i| dst.path().join(format!("sitemap-{i}.xml")).is_file());
     let globals_ok = ["build_index.json", "sitemap.xml", "llms.txt"]
         .into_iter()
-        .all(|n| dst.path().join(n).is_file());
-    let (prev_digest, prev_shards) = cache.global_meta();
+        .all(|n| dst.path().join(n).is_file())
+        && shards_ok;
     let [sitemap_shards, llms_shards] = if cfg.diff_cache && globals_ok && prev_digest == digest {
         prev_shards
     } else {
