@@ -14,9 +14,9 @@ module Modootoday
         ALIGN = [nil, [], [6, 18], [6, 22], [6, 26]].freeze
         FORMAT_BITS = 0b111011111000100 # EC=L (01), mask=0 (000), BCH + XOR 0x5412
 
-          EXP = Array.new(512); LOG = Array.new(256, 0); x = 1
-          255.times { |i| EXP[i] = x; EXP[i + 255] = x; LOG[x] = i; x <<= 1; x ^= 0x11d if x & 0x100 != 0 }
-          EXP.freeze; LOG.freeze
+        EXP = Array.new(512); LOG = Array.new(256, 0); x = 1
+        255.times { |i| EXP[i] = x; EXP[i + 255] = x; LOG[x] = i; x <<= 1; x ^= 0x11d if x & 0x100 != 0 }
+        EXP.freeze; LOG.freeze
 
         module_function
 
