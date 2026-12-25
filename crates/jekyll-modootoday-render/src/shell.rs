@@ -1,10 +1,7 @@
 use jekyll_modootoday_core::{escape_html, BuildConfig, EngineError, Result, SafeRoot};
-use jekyll_modootoday_index::graph::{build_index_from_refs, GraphPageRef};
-use jekyll_modootoday_index::llms::{emit_llms_shards_from_refs, LlmsEntryRef};
-use jekyll_modootoday_index::sitemap::{emit_sitemaps_from_refs, SitemapEntryRef};
 
 use crate::cache::CachedPageMeta;
-use crate::worker::{write_buffered, PageWork};
+use crate::worker::PageWork;
 
 /// Converts a source relative Markdown path and optional front matter permalink into a site URL.
 pub fn rel_to_url(rel_path: &str, permalink: &str) -> String {
@@ -41,6 +38,16 @@ pub fn url_to_out_paths_with_mode(url: &str, flat_urls: bool) -> (String, String
     (format!("{dir}{ext}.html"), format!("{dir}{ext}.md"))
 }
 
+/// Normalizes `baseurl` (`"/sub/"` -> `"/sub"`, `"/"` -> `""`).
+pub fn norm_baseurl(raw: &str) -> String {
+    let t = raw.trim().trim_matches('/');
+    if t.is_empty() {
+        String::new()
+    } else {
+        format!("/{t}")
+    }
+}
+
 /// Emits a clean, CSP-safe `md-components v1`-compatible HTML shell for streaming builds.
 pub fn render_html_shell(
     title: &str,
@@ -49,11 +56,24 @@ pub fn render_html_shell(
     body_html: &str,
     twin_rel: Option<&str>,
 ) -> String {
+    render_html_shell_with_baseurl(title, description, lang, body_html, twin_rel, "")
+}
+
+/// Emits an HTML shell prefixing the markdown twin `<link>` with normalized `baseurl`.
+pub fn render_html_shell_with_baseurl(
+    title: &str,
+    description: &str,
+    lang: &str,
+    body_html: &str,
+    twin_rel: Option<&str>,
+    baseurl: &str,
+) -> String {
     let (t, d) = (escape_html(title), escape_html(description));
     let l = escape_html(if lang.is_empty() { "en" } else { lang });
+    let b = escape_html(&norm_baseurl(baseurl));
     let alt = twin_rel.map_or_else(String::new, |r| {
         format!(
-            "<link rel=\"alternate\" type=\"text/markdown\" href=\"/{}\">",
+            "<link rel=\"alternate\" type=\"text/markdown\" href=\"{b}/{}\">",
             escape_html(r.trim_start_matches('/'))
         )
     });
@@ -89,59 +109,4 @@ pub(crate) fn work_from_meta(rel: &str, m: &CachedPageMeta, cached: bool) -> Pag
         cached,
         fallback: m.fallback,
     }
-}
-
-pub(crate) fn write_index(dst: &SafeRoot, cfg: &BuildConfig, works: &[PageWork]) -> Result<()> {
-    let refs: Vec<_> = works
-        .iter()
-        .map(|w| GraphPageRef {
-            url: &w.url,
-            title: &w.title,
-            has_twin: cfg.emit_twins && !w.fallback,
-            links: &w.links,
-        })
-        .collect();
-    dst.write_atomic(
-        "build_index.json",
-        &serde_json::to_vec(&build_index_from_refs(&refs))?,
-    )?;
-    Ok(())
-}
-
-pub(crate) fn write_sitemaps(
-    dst: &SafeRoot,
-    cfg: &BuildConfig,
-    works: &[PageWork],
-) -> Result<usize> {
-    let refs: Vec<_> = works
-        .iter()
-        .filter(|w| w.sitemap && !w.fallback)
-        .map(|w| SitemapEntryRef {
-            url: &w.url,
-            lastmod: &w.lastmod,
-        })
-        .collect();
-    let sm = emit_sitemaps_from_refs(&cfg.site_url, &refs);
-    sm.files
-        .iter()
-        .try_for_each(|(n, x)| write_buffered(dst, n, x.as_bytes()))?;
-    Ok(sm.shard_count)
-}
-
-pub(crate) fn write_llms(dst: &SafeRoot, cfg: &BuildConfig, works: &[PageWork]) -> Result<usize> {
-    let refs: Vec<_> = works
-        .iter()
-        .filter(|w| !w.fallback)
-        .map(|w| LlmsEntryRef {
-            title: &w.title,
-            url: &w.url,
-            description: &w.description,
-            section: &w.section,
-        })
-        .collect();
-    let llms = emit_llms_shards_from_refs(&cfg.title, &refs, cfg.llms_full_max_pages);
-    llms.files
-        .iter()
-        .try_for_each(|(n, t)| write_buffered(dst, n, t.as_bytes()))?;
-    Ok(llms.shard_count)
 }

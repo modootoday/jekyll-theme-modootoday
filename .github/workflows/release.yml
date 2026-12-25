@@ -14,7 +14,7 @@ jobs:
     runs-on: ubuntu-24.04
     environment: rubygems
     permissions:
-      contents: write     # release-gem pushes the tag; the last step creates the GitHub Release
+      contents: read
       id-token: write     # OIDC token for RubyGems trusted publishing and Sigstore signing
       attestations: write # artifact provenance attestation for the CLI tarball
       actions: read       # the release check runs on the tagged commit
@@ -29,8 +29,7 @@ jobs:
         with:
           ruby-version: "3.3"
           bundler-cache: true
-      # RELEASING.md step 3: the manual ci, lighthouse and visual runs on this commit all succeeded. The repository
-      # variable RELEASE_CHECKS_OVERRIDE set to this tag skips it once (RELEASING.md, "Overriding the release check").
+      # RELEASING.md step 3: the manual ci, lighthouse and visual runs on this commit all succeeded.
       - name: Release check succeeded on the tagged commit
         env:
           GH_TOKEN: ${{ github.token }}
@@ -48,9 +47,6 @@ jobs:
         run: |
           v=$(ruby -e 'puts Gem::Specification.load("jekyll-theme-modootoday.gemspec").version')
           test "v$v" = "$GITHUB_REF_NAME" || { echo "tag $GITHUB_REF_NAME != gem version $v"; exit 1; }
-      # A first push that creates the gem must name the RubyGems account that owns the
-      # pending trusted publisher. release-gem has no `owner` input, so exchange the
-      # OIDC token here and let release-gem skip its own exchange.
       # 255203 is the account's immutable ID, shown on its Pending Trusted Publishers page.
       - name: Exchange OIDC token for a RubyGems API key
         env:
@@ -69,91 +65,127 @@ jobs:
       - uses: rubygems/release-gem@v1
         with:
           setup-trusted-publisher: "false"
-      # Deterministic zero-dependency CLI tarball (adr:modootoday/20261221165343): includes every path lib/modootoday reads via __dir__.
-      - name: Build deterministic CLI tarball and checksum
+      # Deterministic zero-dependency CLI tarball (adr:modootoday/20261221165343).
+      - name: Build deterministic CLI tarball
         id: cli
         run: |
+          mkdir -p "$RUNNER_TEMP/release-cli"
           tarball="modootoday-cli-$GITHUB_REF_NAME.tar.gz"
-          bundle="modootoday-cli-$GITHUB_REF_NAME.sigstore.json"
           tar --sort=name --mtime=@0 --owner=0 --group=0 --numeric-owner -cf - \
             exe/modootoday-check exe/modootoday-stubs exe/modootoday-marketplace \
             lib/modootoday i18n _includes/modootoday/version.html _includes/sections _layouts \
-            _sass/modootoday/tokens/_semantic.scss | gzip -n > "$RUNNER_TEMP/$tarball"
-          (cd "$RUNNER_TEMP" && sha256sum "$tarball" > SHA256SUMS)
-          echo "tarball=$RUNNER_TEMP/$tarball" >> "$GITHUB_OUTPUT"
-          echo "sums=$RUNNER_TEMP/SHA256SUMS" >> "$GITHUB_OUTPUT"
-          echo "bundle=$RUNNER_TEMP/$bundle" >> "$GITHUB_OUTPUT"
+            _sass/modootoday/tokens/_semantic.scss | gzip -n > "$RUNNER_TEMP/release-cli/$tarball"
+          echo "tarball=$RUNNER_TEMP/release-cli/$tarball" >> "$GITHUB_OUTPUT"
+          echo "bundle=$RUNNER_TEMP/release-cli/modootoday-cli-$GITHUB_REF_NAME.sigstore.json" >> "$GITHUB_OUTPUT"
       - name: Attest CLI tarball provenance (Sigstore)
         id: attest
         uses: actions/attest-build-provenance@v4
         with:
           subject-path: ${{ steps.cli.outputs.tarball }}
-      - name: Stage Sigstore attestation bundle
+      - name: Stage CLI Sigstore bundle
         env:
           BUNDLE_SRC: ${{ steps.attest.outputs.bundle-path }}
           BUNDLE_DST: ${{ steps.cli.outputs.bundle }}
         run: cp "$BUNDLE_SRC" "$BUNDLE_DST"
-      - name: Setup Rust toolchain for native bundle
-        if: hashFiles('crates/Cargo.toml') != ''
-        uses: dtolnay/rust-toolchain@stable
-      - name: Cache Rust build artifacts
-        if: hashFiles('crates/Cargo.toml') != ''
-        uses: Swatinem/rust-cache@v2
+      - name: Upload CLI release artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: release-cli
+          path: ${{ runner.temp }}/release-cli/*
+          if-no-files-found: error
+
+  # 3-target native FFI/CLI release matrix (adr:modootoday/20261225093500).
+  native:
+    name: Build native (${{ matrix.target }})
+    needs: push
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { target: linux-x86_64, os: ubuntu-24.04, lib_ext: so }
+          - { target: linux-arm64, os: ubuntu-24.04-arm, lib_ext: so }
+          - { target: macos-arm64, os: macos-15, lib_ext: dylib }
+    permissions:
+      contents: read
+      id-token: write
+      attestations: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: "3.3"
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
         with:
           workspaces: crates
-      # Deterministic native FFI/CLI release archive (adr:modootoday/20261225052002).
-      - name: Build native tarball and merge SHA256SUMS
-        id: native
-        if: hashFiles('crates/Cargo.toml') != ''
+      - name: Build and pack deterministic native tarball
+        id: pack
+        env:
+          TARGET: ${{ matrix.target }}
+          LIB_EXT: ${{ matrix.lib_ext }}
         run: |
           set -euo pipefail
           ver="${GITHUB_REF_NAME#v}"
+          out_dir="$RUNNER_TEMP/release-native"
+          mkdir -p "$out_dir"
           cargo build --manifest-path crates/Cargo.toml --release --locked
-          stage="$RUNNER_TEMP/mt-native-stage"
-          tarball="jekyll-theme-modootoday-native-$GITHUB_REF_NAME-linux-x86_64.tar.gz"
-          bundle="jekyll-theme-modootoday-native-$GITHUB_REF_NAME-linux-x86_64.sigstore.json"
-          rm -rf "$stage" && mkdir -p "$stage/bin" "$stage/lib"
-          cp crates/target/release/jekyll-modootoday "$stage/bin/jekyll-modootoday"
-          cp crates/target/release/libjekyll_modootoday.so "$stage/lib/libjekyll_modootoday.so"
-          abi="$("$stage/bin/jekyll-modootoday" --abi-version)"
-          bin_sha="$(sha256sum "$stage/bin/jekyll-modootoday" | awk '{print $1}')"
-          lib_sha="$(sha256sum "$stage/lib/libjekyll_modootoday.so" | awk '{print $1}')"
-          printf '{"version":"%s","abi_version":%s,"target":"linux-x86_64","sha256":{"bin/jekyll-modootoday":"%s","lib/libjekyll_modootoday.so":"%s"}}\n' \
-            "$ver" "$abi" "$bin_sha" "$lib_sha" > "$stage/manifest.json"
-          tar -C "$stage" --sort=name --mtime=@0 --owner=0 --group=0 --numeric-owner -cf - \
-            bin/jekyll-modootoday lib/libjekyll_modootoday.so manifest.json | gzip -n > "$RUNNER_TEMP/$tarball"
-          (cd "$RUNNER_TEMP" && sha256sum "$tarball" >> SHA256SUMS && LC_ALL=C sort -k2 -o SHA256SUMS SHA256SUMS)
-          echo "tarball=$RUNNER_TEMP/$tarball" >> "$GITHUB_OUTPUT"
-          echo "bundle=$RUNNER_TEMP/$bundle" >> "$GITHUB_OUTPUT"
+          tarball="jekyll-theme-modootoday-native-$GITHUB_REF_NAME-${TARGET}.tar.gz"
+          bundle="jekyll-theme-modootoday-native-$GITHUB_REF_NAME-${TARGET}.sigstore.json"
+          ruby script/release/pack-native.rb \
+            --version="$ver" --target="$TARGET" \
+            --bin=crates/target/release/jekyll-modootoday \
+            --lib="crates/target/release/libjekyll_modootoday.${LIB_EXT}" \
+            --out="$out_dir/$tarball"
+          echo "tarball=$out_dir/$tarball" >> "$GITHUB_OUTPUT"
+          echo "bundle=$out_dir/$bundle" >> "$GITHUB_OUTPUT"
       - name: Attest native tarball provenance (Sigstore)
         id: attest_native
-        if: hashFiles('crates/Cargo.toml') != ''
         uses: actions/attest-build-provenance@v4
         with:
-          subject-path: ${{ steps.native.outputs.tarball }}
-      - name: Stage native Sigstore attestation bundle
-        if: hashFiles('crates/Cargo.toml') != ''
+          subject-path: ${{ steps.pack.outputs.tarball }}
+      - name: Stage native Sigstore bundle
         env:
           BUNDLE_SRC: ${{ steps.attest_native.outputs.bundle-path }}
-          BUNDLE_DST: ${{ steps.native.outputs.bundle }}
+          BUNDLE_DST: ${{ steps.pack.outputs.bundle }}
         run: cp "$BUNDLE_SRC" "$BUNDLE_DST"
-      # After the gem is on RubyGems: a GitHub Release for the tag, with its CHANGELOG entry as the notes and verified CLI assets.
-      - name: Create the GitHub Release from CHANGELOG.md and upload CLI assets
+      - name: Upload native release artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: release-native-${{ matrix.target }}
+          path: ${{ runner.temp }}/release-native/*
+          if-no-files-found: error
+
+  publish-release:
+    name: Create GitHub Release and upload verified assets
+    needs: [push, native]
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: "3.3"
+      - name: Download release artifacts
+        uses: actions/download-artifact@v4
+        with:
+          path: ${{ runner.temp }}/release-assets
+          merge-multiple: true
+      - name: Generate unified SHA256SUMS and upload GitHub Release
         env:
           GH_TOKEN: ${{ github.token }}
-          TARBALL: ${{ steps.cli.outputs.tarball }}
-          SUMS: ${{ steps.cli.outputs.sums }}
-          BUNDLE: ${{ steps.cli.outputs.bundle }}
-          NATIVE_TARBALL: ${{ steps.native.outputs.tarball }}
-          NATIVE_BUNDLE: ${{ steps.native.outputs.bundle }}
         run: |
+          set -euo pipefail
+          dir="$RUNNER_TEMP/release-assets"
+          (cd "$dir" && sha256sum *.tar.gz | LC_ALL=C sort -k2 > SHA256SUMS)
           if ! gh release view "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
             ruby script/release-notes "$GITHUB_REF_NAME" > "$RUNNER_TEMP/notes.md"
             gh release create "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" --title "$GITHUB_REF_NAME" \
               --notes-file "$RUNNER_TEMP/notes.md" --verify-tag
           fi
-          assets=("$TARBALL" "$SUMS" "$BUNDLE")
-          if [ -n "${NATIVE_TARBALL:-}" ] && [ -f "$NATIVE_TARBALL" ]; then
-            assets+=("$NATIVE_TARBALL" "$NATIVE_BUNDLE")
-          fi
-          gh release upload "$GITHUB_REF_NAME" "${assets[@]}" --repo "$GITHUB_REPOSITORY" --clobber
+          gh release upload "$GITHUB_REF_NAME" "$dir"/* --repo "$GITHUB_REPOSITORY" --clobber

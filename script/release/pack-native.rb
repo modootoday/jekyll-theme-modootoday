@@ -1,0 +1,84 @@
+#!/usr/bin/env ruby
+# frozen_string_literal: true
+
+require "digest"
+require "fileutils"
+require "json"
+require "rubygems/package"
+require "zlib"
+
+# Deterministic packer for native FFI/CLI release archives (adr:modootoday/20261225093500).
+# Usage: ruby script/release/pack-native.rb --version=X.Y.Z --target=TARGET --bin=BIN --lib=LIB --out=TARBALL
+module Release
+  module PackNative
+    ALLOWED_TARGETS = {
+      "linux-x86_64" => "so",
+      "linux-arm64" => "so",
+      "macos-arm64" => "dylib"
+    }.freeze
+
+    module_function
+
+    def parse_args(argv)
+      opts = {}
+      argv.each do |arg|
+        raise ArgumentError, "unexpected arg: #{arg}" unless arg.start_with?("--") && arg.include?("=")
+
+        k, v = arg.delete_prefix("--").split("=", 2)
+        opts[k.to_sym] = v
+      end
+      %i[version target bin lib out].each do |req|
+        raise ArgumentError, "missing --#{req}=" if opts[req].to_s.empty?
+      end
+      raise ArgumentError, "unsupported target: #{opts[:target]}" unless ALLOWED_TARGETS.key?(opts[:target])
+
+      opts
+    end
+
+    def abi_version(bin_path, explicit = nil)
+      return Integer(explicit) if explicit && !explicit.empty?
+
+      out = IO.popen([bin_path, "--abi-version"], &:read).to_s.strip
+      Integer(out)
+    end
+
+    def pack(opts)
+      ext = ALLOWED_TARGETS.fetch(opts[:target])
+      bin_name = "bin/jekyll-modootoday"
+      lib_name = "lib/libjekyll_modootoday.#{ext}"
+      bin_bytes = File.binread(opts[:bin])
+      lib_bytes = File.binread(opts[:lib])
+      manifest = {
+        "version" => opts[:version],
+        "abi_version" => abi_version(opts[:bin], opts[:abi]),
+        "target" => opts[:target],
+        "sha256" => {
+          bin_name => Digest::SHA256.hexdigest(bin_bytes),
+          lib_name => Digest::SHA256.hexdigest(lib_bytes)
+        }
+      }
+      entries = {
+        bin_name => [bin_bytes, 0o755],
+        lib_name => [lib_bytes, 0o755],
+        "manifest.json" => ["#{JSON.generate(manifest)}\n".b, 0o644]
+      }
+      FileUtils.mkdir_p(File.dirname(opts[:out]))
+      File.open(opts[:out], "wb") do |io|
+        gz = Zlib::GzipWriter.new(io)
+        gz.mtime = 0
+        Gem::Package::TarWriter.new(gz) do |tar|
+          entries.keys.sort.each do |name|
+            bytes, mode = entries[name]
+            tar.add_file_simple(name, mode, bytes.bytesize) { |f| f.write(bytes) }
+          end
+        end
+        gz.close
+      end
+      manifest
+    end
+  end
+end
+
+if $PROGRAM_NAME == __FILE__
+  Release::PackNative.pack(Release::PackNative.parse_args(ARGV))
+end

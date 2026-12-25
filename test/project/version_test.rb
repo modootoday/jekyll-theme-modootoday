@@ -66,6 +66,11 @@ class VersionTest < Minitest::Test
       ws_ver = text[/\[workspace\.package\][^\[]*?^\s*version\s*=\s*"([^"]+)"/m, 1]
       assert_equal version, ws_ver, "crates/Cargo.toml [workspace.package] version must match gemspec (#{version})"
     end
+    lock = File.join(ROOT, "crates/Cargo.lock")
+    if File.file?(lock)
+      mismatches = File.read(lock, encoding: "UTF-8").scan(/\[\[package\]\]\nname = "(jekyll-modootoday[^"]*)"\nversion = "([^"]+)"/).reject { |_, v| v == version }
+      assert_empty mismatches, "crates/Cargo.lock jekyll-modootoday* versions must match gemspec (#{version}): #{mismatches.inspect}"
+    end
     spec = Gem::Specification.load(File.join(ROOT, "jekyll-theme-modootoday.gemspec"))
     leaked = spec.files.select { |f| f.start_with?("crates/") }
     assert_empty leaked, "crates/ must stay excluded from gem spec.files"

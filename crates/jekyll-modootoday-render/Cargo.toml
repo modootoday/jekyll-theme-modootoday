@@ -13,6 +13,7 @@ crate-type = ["rlib"]
 jekyll-modootoday-core = { workspace = true }
 jekyll-modootoday-index = { workspace = true }
 jekyll-modootoday-markdown = { workspace = true }
+jekyll-modootoday-transform = { path = "../jekyll-modootoday-transform" }
 rayon = { workspace = true }
 serde = { workspace = true }
 serde_json = { workspace = true }

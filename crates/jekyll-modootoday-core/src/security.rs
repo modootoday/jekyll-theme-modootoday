@@ -60,10 +60,10 @@ impl SafeRoot {
         self.verified_dirs.read().map(|g| g.len()).unwrap_or(0)
     }
     pub fn resolve_existing(&self, rel: &str) -> Result<PathBuf> {
-        self.check_target(rel, true)
+        Ok(self.check_target(rel, true)?.0)
     }
     pub fn prepare_output(&self, rel: &str) -> Result<PathBuf> {
-        self.check_target(rel, false)
+        Ok(self.check_target(rel, false)?.0)
     }
     fn is_cached(&self, p: &Path) -> bool {
         self.verified_dirs.read().is_ok_and(|g| g.contains(p))
@@ -96,7 +96,7 @@ impl SafeRoot {
         }
         Ok(())
     }
-    fn check_target(&self, rel: &str, must_exist: bool) -> Result<PathBuf> {
+    fn check_target(&self, rel: &str, must_exist: bool) -> Result<(PathBuf, Option<fs::Metadata>)> {
         let bad = || EngineError::UnsafePath(rel.to_owned());
         let rel_path = Path::new(validate_rel_path(rel)?);
         let parent_rel = rel_path.parent().unwrap_or_else(|| Path::new(""));
@@ -106,15 +106,16 @@ impl SafeRoot {
             self.verify_parents(parent_rel, rel, must_exist)?;
         }
         let target = parent_abs.join(leaf);
-        lstat_ok(&target, must_exist)?;
+        let meta = lstat_ok(&target, must_exist)?;
         if !target.starts_with(&self.root) {
             return Err(bad());
         }
-        Ok(target)
+        Ok((target, meta))
     }
     pub fn read_utf8(&self, rel: &str, max_bytes: u64) -> Result<String> {
-        let target = self.resolve_existing(rel)?;
-        if fs::metadata(&target)?.len() > max_bytes {
+        let (target, meta) = self.check_target(rel, true)?;
+        let len = meta.map_or_else(|| fs::metadata(&target).map(|m| m.len()), |m| Ok(m.len()))?;
+        if len > max_bytes {
             return Err(EngineError::TooLarge {
                 path: rel.to_owned(),
                 max_bytes,

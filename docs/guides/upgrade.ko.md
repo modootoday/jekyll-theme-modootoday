@@ -82,6 +82,7 @@ Markdown 버전은 스텁 파일, 플러그인, 소스 모드 중 하나로 만�
 | 2.2 | 2.3 | `~> 2.3`으로 고정합니다(`remote_theme`은 `@v2.3.0`). 페이지 수정은 필요 없습니다. |
 | 2.3 | 2.4 | `~> 2.4`로 고정합니다(`remote_theme`은 `@v2.4.0`). 페이지 수정은 필요 없습니다. |
 | 2.4 | 2.5 | `~> 2.5`로 고정합니다(`remote_theme`은 `@v2.5.0`). 페이지 수정은 필요 없습니다. |
+| 2.5 | 2.6 | `~> 2.6`으로 고정합니다(`remote_theme`은 `@v2.6.0`). 페이지 수정은 필요 없습니다. |
 
 어느 업그레이드도 페이지를 고칠 필요가 없습니다. 버전마다 더해진 것:
 
@@ -118,6 +119,7 @@ Markdown 버전은 스텁 파일, 플러그인, 소스 모드 중 하나로 만�
 - 2.3: 배포 가능한 무의존성 Cloudflare Worker `/mcp` 템플릿(`script/mcp/worker-mcp.mjs`, `wrangler.toml.example`, Streamable HTTP MCP `2025-03-26`, `Accept: text/markdown` 협상, RFC 8288 `Link` 헤더, [Docs MCP 브리지](../recipes/standards/mcp-bridge.ko.md)), OpenAPI 3.1 `webhooks`·상한 있는 로컬 `$ref`·응답 예시와 GraphQL SDL·AsyncAPI 생성기(`modootoday-stubs --spec=graphql:PATH|asyncapi:PATH`, [다중 프로토콜 API 명세](../recipes/standards/api-specs.ko.md)), 표준 라이브러리 BibTeX/CSL-JSON·`.ipynb` 변환기(`modootoday-stubs --academic=bib:FILE|ipynb:PATH`, [학술 출판과 노트북](../recipes/media/academic-publishing.ko.md)), 로컬 개발 래퍼(`script/dev/serve.rb`, [Sveltia CMS 설정](../recipes/standards/sveltia-cms.ko.md))를 추가합니다. 기존 기본값은 바뀌지 않습니다.
 - 2.4: 3·4차 콜로케이션(`src/components/` 총 `26/56` 컴포넌트, `components-build` 투영), 점진적 `commandfor` 폴백(`assets/js/modootoday/chrome/invoker.js`)과 Ruby Sass 3.7 호환 CSS `::scroll-marker`(`@supports selector(...)` 미사용), 결정론적 통합 감사 리포트(`modootoday-check --report=json|md`), SSRF 방어 선택형 외부 HTTP 링크 검사(`--links --external`), 번역 지연 추적 CLI(`modootoday-stubs --translation-lag [--json]`, [감사 리포트와 번역 지연 추적](../recipes/standards/audit-and-localization.ko.md))를 추가합니다. 기존 기본값은 바뀌지 않습니다.
 - 2.5: 엄격한 SemVer 2.0.0 및 무잔여 완성 정책(`adr:modootoday/20261225014501`)에 따른 통합 마일스톤 릴리스입니다. **56/56** 컴포넌트 콜로케이션(`components-build --check` 100% 강제), 에지 MCP UTF-8 안전 잘라내기·`resources/*`·`prompts/*`·추가 도구·Deno/Vercel 어댑터([Docs MCP 브리지](../recipes/standards/mcp-bridge.ko.md)), 선택형 BYO `modootoday.ai_search`(`search-chunks`, `ask.js`)와 API 플레이그라운드 v2(DOM JSON 트리, 세션 전용 인증, Go/Ruby/HTTPie 샘플, `graphql-try.js`, [AI 검색과 API 플레이그라운드](../recipes/standards/ai-search-and-playground.ko.md)), JSON Schema `2020-12`·루프백 개발 오버레이·`--federate`·`--snapshot-version`([스키마, 개발 오버레이, 다중 저장소 연합](../recipes/standards/authoring-dx-and-federation.ko.md)), 제본 여백·2단 논문·SVG QR·Marimo `.py`·APA/IEEE CSL·`scale.rb`([인쇄, 학술 변환, 대규모 벤치마크](../recipes/standards/print-academic-and-scale.ko.md)), 선택형 `modootoday.indieweb`·`layout: slides`·대화형 차트·30개 테마 로캘([IndieWeb, 슬라이드, 대화형 차트](../recipes/media/indieweb-slides-and-charts.ko.md))을 추가합니다. 기존 기본값은 바뀌지 않습니다.
+- 2.6: 선택형 `modootoday.build` 이중 트랙 빌드 엔진(`modootoday-stubs --precompute` 기반 `_data/build_index.json`, `baseurl` 지원 `NavCache`, `DiffCache`, 페이지·포스트/컬렉션 문서 `OutputCache`, `TransformBridge` 네이티브 컴포넌트 변환, 파일 샤딩 `modootoday-check --jobs=N`)과 3타깃(`linux-x86_64`, `linux-arm64`, `macos-arm64`) Sigstore 증명 네이티브 FFI/CLI 번들(`baseurl`·`--flat-urls` 지원). `modootoday.build`를 켜지 않은 기존 사이트의 Track A 출력은 그대로 유지됩니다.
 
 `sections:` 항목이 `##` 제목보다 적어도 되던 1.0 이전 초안을 쓰고 있었다면, 남은 제목마다 `notes` 같은 이름만 추가하세요. 이제 개수가 같아야 하고, `modootoday-check`가 페이지와 두 개수를 알려 줍니다.
 

@@ -6,6 +6,8 @@ pub struct BuildConfig {
     pub destination: String,
     #[serde(default = "default_site_url")]
     pub site_url: String,
+    #[serde(default)]
+    pub baseurl: String,
     #[serde(default = "default_title")]
     pub title: String,
     #[serde(default = "default_lang")]

@@ -7,6 +7,7 @@ module Release
     ROOT = File.expand_path("../..", __dir__)
     GEMSPEC = "jekyll-theme-modootoday.gemspec"
     CARGO = "crates/Cargo.toml"
+    CARGO_LOCK = "crates/Cargo.lock"
     # The localized homes are globbed so a new language joins the bump and the check without an edit here.
     FILES = (%w[README.md README.ko.md README.ja.md docs/guides/install.md docs/guides/install.ko.md docs/guides/install.ja.md
                 docs/index.md docs/index.ko.md docs/index.ja.md] + Dir.glob("docs/home/index.*.md", base: ROOT).sort).freeze
@@ -41,6 +42,11 @@ module Release
       files = { GEMSPEC => ->(t) { t.sub(/(spec\.version\s*=\s*")[^"]+(")/) { "#{$1}#{version}#{$2}" } } }
       if File.file?(File.join(ROOT, CARGO))
         files[CARGO] = ->(t) { t.sub(/(\[workspace\.package\][^\[]*?version\s*=\s*")[^"]+(")/m) { "#{$1}#{version}#{$2}" } }
+      end
+      if File.file?(File.join(ROOT, CARGO_LOCK))
+        files[CARGO_LOCK] = lambda do |t|
+          t.gsub(/(\[\[package\]\]\nname = "jekyll-modootoday[^"]*"\nversion = ")[^"]+(")/) { "#{$1}#{version}#{$2}" }
+        end
       end
       FILES.each { |f| files[f] = ->(t) { rewrite(t, version) } }
       files.filter_map do |f, change|
