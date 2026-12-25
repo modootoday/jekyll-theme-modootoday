@@ -207,3 +207,21 @@ fn audit_accepts_flat_html_files_for_trailing_slash_links() {
     assert_eq!(report.warnings, 0, "findings: {:?}", report.findings);
     let _ = fs::remove_dir_all(site);
 }
+
+#[test]
+fn audit_accepts_jsonld_graph_documents() {
+    let site = tmp_dir("jsonld-graph");
+    fs::write(
+        site.join("index.html"),
+        "<!doctype html><html><head>\
+         <script type=\"application/ld+json\">\
+         {\"@context\":\"https://schema.org\",\"@graph\":[{\"@type\":\"WebSite\",\"name\":\"Ex\"}]}\
+         </script></head><body>ok</body></html>",
+    )
+    .unwrap();
+
+    let report = audit_site(&site).unwrap();
+    assert_eq!(report.errors, 0, "findings: {:?}", report.findings);
+    assert_eq!(report.warnings, 0, "findings: {:?}", report.findings);
+    let _ = fs::remove_dir_all(site);
+}

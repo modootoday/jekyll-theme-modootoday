@@ -15,6 +15,7 @@ module JekyllThemeModootoday
         raw_base = site.config["baseurl"].to_s.chomp("/")
         return {} if raw_base.match?(UNSAFE_HTML)
         return {} unless raw_base.empty? || raw_base.start_with?("/")
+        return {} if site.config.dig("modootoday", "versions", "list").is_a?(Array) && !site.config.dig("modootoday", "versions", "list").empty?
 
         def_lang = site.config["lang"].to_s
         def_lang = "en" if def_lang.empty?
@@ -27,9 +28,9 @@ module JekyllThemeModootoday
           url = p.url.to_s
           next if url.empty?
 
-          lang = p.data["lang"].to_s
-          lang = def_lang if lang.empty? || lang == "all"
-          items = resolve_nav(site, nav_data, p.data["nav"], lang, def_lang)
+          raw_lang = p.data["lang"].to_s
+          lang = raw_lang.empty? || raw_lang == "all" ? def_lang : raw_lang
+          items = resolve_nav(site, nav_data, p.data["nav"], raw_lang, def_lang)
           next unless items.is_a?(Array) && simple_items?(items)
 
           key = "#{url}|#{lang}"
@@ -55,12 +56,13 @@ module JekyllThemeModootoday
         cache
       end
 
-      def resolve_nav(site, nav_data, page_nav, lang, def_lang)
+      def resolve_nav(site, nav_data, page_nav, page_lang, def_lang)
         cfg_nav = page_nav || site.config.dig("modootoday", "nav")
+        base = cfg_nav.nil? || cfg_nav.to_s.empty? ? "main" : cfg_nav.to_s
         if nav_data.is_a?(Hash)
-          return nav_data[cfg_nav.to_s] if cfg_nav && nav_data[cfg_nav.to_s].is_a?(Array)
-          return nav_data["main-#{lang}"] if nav_data["main-#{lang}"].is_a?(Array)
-          return nav_data["main-#{def_lang}"] if nav_data["main-#{def_lang}"].is_a?(Array)
+          return nav_data["#{base}-#{page_lang}"] if !page_lang.to_s.empty? && nav_data["#{base}-#{page_lang}"].is_a?(Array)
+          return nav_data[base] if nav_data[base].is_a?(Array)
+          return nav_data["#{base}-#{def_lang}"] if nav_data["#{base}-#{def_lang}"].is_a?(Array)
 
           nil
         elsif nav_data.is_a?(Array)
