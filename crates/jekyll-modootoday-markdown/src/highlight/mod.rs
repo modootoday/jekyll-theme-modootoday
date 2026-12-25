@@ -2,6 +2,7 @@
 
 mod diff;
 mod langs;
+mod langs_extra;
 mod rules;
 
 use jekyll_modootoday_core::escape_html;

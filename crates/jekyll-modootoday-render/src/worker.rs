@@ -7,9 +7,8 @@ use crate::cache::{CachedPageMeta, DiskCache};
 use crate::digest::{output_present, search_fields};
 use crate::emit::{maybe_transform, write_buffered};
 use crate::liquid_detect::needs_jekyll_fallback;
-use crate::shell::{
-    norm_baseurl, render_html_shell_with_baseurl, resolve_page_paths, work_from_meta,
-};
+use crate::shell::{norm_baseurl, resolve_page_paths, work_from_meta};
+use crate::theme_shell::render_configured_shell;
 
 pub(crate) const MAX_MD_BYTES: u64 = 4 * 1024 * 1024;
 
@@ -99,7 +98,8 @@ pub(crate) fn process_page(
         let r = render_with_meta(&f.rel_path, body);
         let body_html = maybe_transform(r.html);
         let twin_ref = cfg.emit_twins.then_some(twin_rel.as_str());
-        let html = render_html_shell_with_baseurl(
+        let html = render_configured_shell(
+            cfg,
             &title,
             &meta.description,
             &lang,
@@ -136,6 +136,7 @@ pub(crate) fn process_page(
         flat_urls: cfg.flat_urls,
         shard_depth: cfg.shard_depth.min(2),
         emit_search: cfg.emit_search,
+        theme_shell: cfg.theme_shell,
         baseurl: base,
     };
     Some(PageOutcome {

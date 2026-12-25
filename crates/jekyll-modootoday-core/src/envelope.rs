@@ -25,6 +25,8 @@ pub struct BuildConfig {
     #[serde(default = "default_true")]
     pub emit_search: bool,
     #[serde(default)]
+    pub theme_shell: bool,
+    #[serde(default)]
     pub cache_dir: Option<String>,
     #[serde(default = "default_llms_full_limit")]
     pub llms_full_max_pages: usize,

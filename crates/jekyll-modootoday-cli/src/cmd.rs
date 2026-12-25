@@ -8,6 +8,7 @@ use jekyll_modootoday_render::{build_site, precompute_site_index};
 use jekyll_modootoday_transform::transform_html_json;
 
 use crate::args::{err_json, parse_depth, strip_bool, take_opt};
+use crate::serve::cmd_serve;
 use crate::watch::cmd_watch;
 
 pub fn run(args: &[String]) -> Result<String, (u8, String)> {
@@ -23,13 +24,14 @@ pub fn run(args: &[String]) -> Result<String, (u8, String)> {
         "audit" => cmd_audit(&args[1..]),
         "build" => cmd_build(&args[1..]),
         "watch" => cmd_watch(&args[1..]),
+        "serve" => cmd_serve(&args[1..]),
         "transform" => cmd_transform(),
         other => Err((2, format!("unknown command: {other}\n{}", usage()))),
     }
 }
 
 fn usage() -> String {
-    "usage: jekyll-modootoday <build|watch|batch|precompute|audit|transform|--version|--abi-version>"
+    "usage: jekyll-modootoday <build|watch|serve|batch|precompute|audit|transform|--version|--abi-version>"
         .to_owned()
 }
 
@@ -87,6 +89,7 @@ fn cmd_transform() -> Result<String, (u8, String)> {
 fn cmd_build(args: &[String]) -> Result<String, (u8, String)> {
     let (flat_urls, rest) = strip_bool(args, "--flat-urls");
     let (no_search, rest) = strip_bool(&rest, "--no-search");
+    let (theme_shell, rest) = strip_bool(&rest, "--theme-shell");
     let (baseurl_opt, rest) = take_opt(&rest, "--baseurl");
     let (depth_opt, rest) = take_opt(&rest, "--shard-depth");
     let shard_depth_opt = match depth_opt {
@@ -110,6 +113,7 @@ fn cmd_build(args: &[String]) -> Result<String, (u8, String)> {
             flat_urls,
             shard_depth: shard_depth_opt.unwrap_or(0),
             emit_search: !no_search,
+            theme_shell,
             cache_dir: None,
             llms_full_max_pages: 2000,
         })
@@ -120,6 +124,7 @@ fn cmd_build(args: &[String]) -> Result<String, (u8, String)> {
     let mut cfg: BuildConfig = serde_json::from_str(&cfg_json)
         .map_err(|e| (2, err_json("invalid_input", &e.to_string())))?;
     cfg.flat_urls |= flat_urls;
+    cfg.theme_shell |= theme_shell;
     if no_search {
         cfg.emit_search = false;
     }

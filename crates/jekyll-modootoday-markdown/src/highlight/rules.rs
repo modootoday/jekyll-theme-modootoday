@@ -39,7 +39,7 @@ pub(crate) fn highlight_with_spec(body: &str, spec: &LangSpec) -> String {
             || b == b'_'
             || (matches!(spec.mode, Mode::Css) && b == b'@')
         {
-            let dash = matches!(spec.mode, Mode::Css | Mode::Yaml);
+            let dash = matches!(spec.mode, Mode::Css | Mode::Yaml | Mode::Config);
             let end = scan_while(bytes, i, |c| {
                 c.is_ascii_alphanumeric() || c == b'_' || (dash && c == b'-')
             });
@@ -94,6 +94,9 @@ fn classify_ident(word: &str, bytes: &[u8], end: usize, spec: &LangSpec) -> Opti
     let after_colon = bytes.get(end) == Some(&b':')
         && matches!(bytes.get(end + 1), None | Some(b' ' | b'\n' | b'\r'));
     if matches!(spec.mode, Mode::Yaml) && after_colon {
+        return Some("na");
+    }
+    if matches!(spec.mode, Mode::Config) && next_non_ws(bytes, end) == Some(b'=') {
         return Some("na");
     }
     if matches!(spec.mode, Mode::Css) && next_non_ws(bytes, end) == Some(b':') {

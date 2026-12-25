@@ -43,6 +43,8 @@ pub struct CachedPageMeta {
     #[serde(default = "default_true")]
     pub emit_search: bool,
     #[serde(default)]
+    pub theme_shell: bool,
+    #[serde(default)]
     pub baseurl: String,
 }
 
@@ -50,7 +52,8 @@ impl CachedPageMeta {
     fn cfg_ok(&self, cfg: &BuildConfig, base: &str) -> bool {
         self.engine_version == ENGINE_VERSION
             && (self.emit_twins, self.flat_urls) == (cfg.emit_twins, cfg.flat_urls)
-            && (self.shard_depth, self.emit_search) == (cfg.shard_depth.min(2), cfg.emit_search)
+            && (self.shard_depth, self.emit_search, self.theme_shell)
+                == (cfg.shard_depth.min(2), cfg.emit_search, cfg.theme_shell)
             && self.baseurl == base
     }
     pub fn fast_matches(&self, stat: (u64, u32, u64), cfg: &BuildConfig, base: &str) -> bool {
