@@ -114,18 +114,29 @@ last_modified_at: 2026-12-25T06:51:23+00:00
 
 ## ネイティブビルドエンジンと CLI
 
-追加されるビルドエンジンフラグと任意のネイティブ `jekyll-modootoday` CLI です（[印刷・学術変換・規模ベンチマーク](../recipes/standards/print-academic-and-scale.ja.md#4-デュアルトラックビルドエンジンとネイティブワークスペース)を参照）。
+ビルドエンジンフラグ、標準ライブラリ `jekyll-modootoday-native` マネージャー、任意のネイティブ `jekyll-modootoday` CLI です（[印刷・学術変換・規模ベンチマーク](../recipes/standards/print-academic-and-scale.ja.md#4-デュアルトラックビルドエンジンとネイティブワークスペース)を参照）。
 
 - `modootoday-stubs SRC --precompute [--write | --check]`: Track A・B の両方で O(1) Liquid 参照に使える `_data/build_index.json`（スキーマ v1）を決定論的に生成します。
+- `modootoday-stubs SRC --eject=<ns>/<id>|list [--force] [--write | --check] [--json]`: 単一コンポーネントの投影済み `_includes/`・`_sass/`・`assets/` ファイルを `SRC` にコピーします（`--force` なしで上書きせず、パストラバーサル・シンボリックリンクを拒否）。
 - `modootoday-check SRC SITE --jobs=N`: 標準ライブラリ `Process.fork` + `IO.pipe` と HTML ファイルチャンク分割で検査を並列実行します（既定 `1`、非対応環境は順次フォールバック、`--jobs=1` と同一の決定論的出力）。
-- `jekyll-modootoday`（`jekyll-theme-modootoday-native` リリースアーカイブの任意ネイティブバイナリ）:
+- `modootoday-check SRC SITE --freshness[=DAYS]`: 古い `last_modified_at` ページと切れたバッククォート付きリポジトリーパス（`lib/`、`script/`、`_includes/`、`assets/`、`crates/`）を検出する決定論的監査です（既定 `180` 日、ネットワーク/LLM なし、警告・`--strict` でエラー、`--report=json|md` 対応）。
+- `jekyll-modootoday-native`（gem に同梱されたネイティブバンドル導入・診断用標準ライブラリ CLI）:
 
 | コマンド | 動作 |
 | --- | --- |
-| `jekyll-modootoday build [--flat-urls]` | 全ネイティブストリーミングビルド（`SafeRoot` ディレクトリーキャッシュ + 直接 `write_all`、`rayon::join` チャンク、`global_digest` スキップ差分キャッシュ、任意 `--flat-urls`、`fallback_paths`、分割 `sitemapindex`） |
-| `jekyll-modootoday batch` | `pulldown-cmark` + Kramdown 互換層による Markdown 一括変換 |
+| `jekyll-modootoday-native install [--version=X.Y.Z] [--target=T] [--dest=DIR] [--no-attest]` | フェイルクローズの `SHA256SUMS` + Sigstore 検証後、`.jekyll-cache/jekyll-theme-modootoday/native/vX.Y.Z/<target>/` へ安全に展開 |
+| `jekyll-modootoday-native doctor [--src=DIR]` | Ruby、YJIT、ターゲット、解決されたライブラリ・バイナリ、FFI `ABI_VERSION`、`modootoday.build` 状態を表示 |
+| `jekyll-modootoday-native path [--version=X.Y.Z] [--dest=DIR]` | 解決されたネイティブライブラリ・バイナリのパスを表示 |
+
+- `jekyll-modootoday`（4 ターゲット `jekyll-theme-modootoday-native` リリースアーカイブの任意ネイティブバイナリ）:
+
+| コマンド | 動作 |
+| --- | --- |
+| `jekyll-modootoday build [--flat-urls] [--shard-depth=0\|1\|2] [--no-search] [--baseurl=PREFIX]` | 全ネイティブストリーミングビルド（`SafeRoot` ディレクトリーキャッシュ + 直接 `write_all`、`rayon::join` チャンク、`global_digest` スキップ差分キャッシュ、Rouge 構文ハイライト、任意フラット URL 16 進分割、Search v2 `search*.json` シャード、`fallback_paths`、分割 `sitemapindex`） |
+| `jekyll-modootoday watch --source=DIR --dest=DIR [--interval-ms=500] [--flat-urls] [--shard-depth=N] [--baseurl=PREFIX] [--once]` | 変更時に増分 `build_site` を実行する依存ゼロのポーリング監視ループ |
+| `jekyll-modootoday batch` | `pulldown-cmark` + Rouge ハイライター + Kramdown 互換層による Markdown 一括変換 |
 | `jekyll-modootoday precompute` | `u32` インターン化グラフと並列 `scan.rs` による `_data/build_index.json` スキーマ v1 生成 |
 | `jekyll-modootoday transform` | `jekyll-modootoday-transform` による HTML アラート・バッジ・kbd・図変換（`jekyll_modootoday_transform_html` 対応） |
-| `jekyll-modootoday audit [--baseurl=PREFIX]` | 制限 RSS のストリーミング並列構造・リンク（任意 `baseurl` 接頭辞除去）・JSON-LD・Markdown 版監査 |
+| `jekyll-modootoday audit [--baseurl=PREFIX]` | 制限 RSS のストリーミング並列構造・リンク（任意 `baseurl` 接頭辞除去）・JSON-LD・Markdown 版監査（分割フラット URL 対応） |
 | `jekyll-modootoday --version` | ネイティブ CLI バージョン出力 |
 | `jekyll-modootoday --abi-version` | C-ABI バージョン（`1`）出力 |

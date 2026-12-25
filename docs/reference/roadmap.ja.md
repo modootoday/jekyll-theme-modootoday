@@ -47,6 +47,8 @@ last_modified_at: 2026-12-25T10:25:48+00:00
 - `2.2.0` のスケールと仕上げ: Track B 任意の Pagefind（`modootoday.search.engine: pagefind`）、第 2 波 `src/components/content/` コロケーション、CSS アセットハッシュ化（`script/assets/css-manifest.mjs`）、Cookie レス `modootoday.analytics`（`plausible` | `umami` | `cloudflare`）、静的フォーム HTTPS 検証、サンドボックスクリック実行 `code-preview.js`。
 - `2.3.0` のエッジ MCP、マルチプロトコル仕様、学術出版、ローカル DX: デプロイ可能な Cloudflare Worker `/mcp`（`script/mcp/worker-mcp.mjs`）、OpenAPI 3.1 の `webhooks`・上限付きローカル `$ref`・例と GraphQL SDL・AsyncAPI（`--spec`）、標準ライブラリ BibTeX/CSL-JSON・`.ipynb` 変換（`--academic`）、ローカル開発ラッパー（`script/dev/serve.rb`）。
 - `2.4.0` のコロケーション、Baseline UI、監査、ローカライズ: 第 3・4 波 `src/components/`（`26/56`）、段階的 `commandfor`（`invoker.js`）・`::scroll-marker`（`@supports selector(...)` 不使用）、`modootoday-check --report=json|md`、SSRF 保護付き任意 `--links --external`、`modootoday-stubs --translation-lag [--json]`。
+- `2.6.0` デュアルトラックビルドエンジンと 8 クレートのネイティブワークスペース（[ガイド](../recipes/standards/print-academic-and-scale.ja.md#4-デュアルトラックビルドエンジンとネイティブワークスペース)）: 任意の `modootoday.build`（`_data/build_index.json` スキーマ v1、`baseurl` 対応 `NavCache`、`DiffCache`、ページ・投稿/コレクション文書対応 `OutputCache`、`TransformBridge`、`modootoday-stubs --precompute`、ファイル分割 `modootoday-check --jobs=N`）と、純粋 Ruby gem を保った任意の 8 クレート Rust ワークスペース（`crates/jekyll-modootoday-*`、`transform` および 9 個目の C-ABI シンボル `jekyll_modootoday_transform_html`、`SafeRoot` ディレクトリーキャッシュ + 直接 `write_all`、`rayon::join` + `global_digest` スキップ、並列 `scan.rs`、`build --baseurl --flat-urls`、`audit --baseurl=PREFIX`）、3 ターゲット（`linux-x86_64`、`linux-arm64`、`macos-arm64`）の Sigstore 証明付きリリースアーカイブ。
+- `2.7.0` ネイティブ DX、構文ハイライト、規模分割、執筆 UX: 純粋安全 Rouge 互換 Rust ハイライター、`flat_urls` ディレクトリー分割（`--shard-depth=1|2`）、言語別 Search v2 シャード（`search*.json`）、`jekyll-modootoday watch`、`jekyll-modootoday-native` CLI（`install`/`doctor`/`path`）、並列 `push` テスト付き 4 ターゲットリリースマトリクス（`+ windows-x86_64`）、`serve.rb --native`、シェルプロンプト除去コピー・折り返し切替・`.mt-code-terminal`・構文コントラスト検証、`modootoday-check --freshness[=DAYS]`、`modootoday-stubs --eject=<ns>/<id>|list`、MCP Skills（`skills/list`、`skill://`）、拡張された宣言型 WebMCP フォーム、コマンドパレット `<mark>` スニペットおよびクイックアクション。
 
 ## 互換性
 
@@ -57,6 +59,6 @@ last_modified_at: 2026-12-25T10:25:48+00:00
 
 次に予定している作業で、順序は約束しません。新しいコンポーネントとオプションは、既存のサイトを壊さずに追加します。
 
-- **デュアルトラックビルドエンジンと 8 クレートのネイティブワークスペース**（[ガイド](../recipes/standards/print-academic-and-scale.ja.md#4-デュアルトラックビルドエンジンとネイティブワークスペース)）: 任意の `modootoday.build`（`_data/build_index.json` スキーマ v1、`baseurl` 対応 `NavCache`、`DiffCache`、ページ・投稿/コレクション文書対応 `OutputCache`、`TransformBridge`、`modootoday-stubs --precompute`、ファイル分割 `modootoday-check --jobs=N`）と、純粋 Ruby gem を保った任意の 8 クレート Rust ワークスペース（`crates/jekyll-modootoday-*`、Wave-2 `transform` および 9 個目の C-ABI シンボル `jekyll_modootoday_transform_html`、`SafeRoot` ディレクトリーキャッシュ + 直接 `write_all`、`rayon::join` + `global_digest` スキップ、並列 `scan.rs`、`build --baseurl --flat-urls`、`audit --baseurl=PREFIX`）、3 ターゲット（`linux-x86_64`、`linux-arm64`、`macos-arm64`）の Sigstore 証明付きリリースアーカイブを提供します。
+- 今後のマイナーリリースでは、コミュニティからのフィードバック、ネイティブパリティの強化、追加のスターター・レシピガイドに取り組みます。
 
 `2.0.0` で再評価済み（[決定の記録](https://github.com/modootoday/jekyll-theme-modootoday/blob/main/.spec/adr/20261216141824-code-line-marks-and-script-free-tabs-stay-out-of-1-x.adr.md)）: クラシックな GitHub Pages が行マーク属性に対応し、スクリプトなしのタブが WAI-ARIA キーボード操作を満たすまで、```` ```diff ```` ブロックと段階的な `tabs.js` を維持します。

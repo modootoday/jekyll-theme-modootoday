@@ -2,7 +2,7 @@
 
 The short entry point for coding agents (and contributors). [CONTRIBUTING.md](CONTRIBUTING.md) is the long form and wins where they differ. `CLAUDE.md` imports this file.
 
-`jekyll-theme-modootoday` is a Jekyll theme gem: plain GitHub Flavored Markdown bodies, design from layouts, includes, Sass and small scripts. It builds unchanged on GitHub Pages (`github-pages` 232, `remote_theme`, no custom plugins) and on Jekyll 4. It also ships `modootoday-check`, `modootoday-stubs`, and `modootoday-marketplace`, the docs site in `docs/`, and the starter sites in `example/` (git submodules).
+`jekyll-theme-modootoday` is a Jekyll theme gem: plain GitHub Flavored Markdown bodies, design from layouts, includes, Sass and small scripts. It builds unchanged on GitHub Pages (`github-pages` 232, `remote_theme`, no custom plugins) and on Jekyll 4. It also ships `modootoday-check`, `modootoday-stubs`, `modootoday-marketplace`, and `jekyll-modootoday-native`, the docs site in `docs/`, and the starter sites in `example/` (git submodules).
 
 ## Read order
 
@@ -50,7 +50,8 @@ script/hooks/pre-push
 | Path | What |
 | --- | --- |
 | `_layouts/`, `_includes/modootoday/`, `_sass/modootoday/`, `assets/`, `i18n/` | theme shipped in the gem |
-| `lib/modootoday/`, `exe/` | `modootoday-check`, `modootoday-stubs`, `modootoday-marketplace` |
+| `lib/modootoday/`, `exe/` | `modootoday-check`, `modootoday-stubs`, `modootoday-marketplace`, `jekyll-modootoday-native` |
+| `crates/` | optional 8-crate Rust workspace (`jekyll-modootoday-*`, excluded from gem) |
 | `script/` | generators and CI tools (including `script/ci/test-parallel`), not shipped |
 | `test/` | minitest, `test/js/` and `test/system/` audits |
 | `docs/` | docs site; `docs/generated/` is tool output |

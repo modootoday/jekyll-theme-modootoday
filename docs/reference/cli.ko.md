@@ -114,18 +114,29 @@ last_modified_at: 2026-12-25T06:51:23+00:00
 
 ## 네이티브 빌드 엔진과 CLI
 
-추가되는 빌드 엔진 플래그와 선택형 네이티브 `jekyll-modootoday` CLI입니다([인쇄, 학술 변환, 대규모 벤치마크](../recipes/standards/print-academic-and-scale.ko.md#4-이중-트랙-빌드-엔진과-네이티브-워크스페이스) 참고).
+빌드 엔진 플래그, 표준 라이브러리 `jekyll-modootoday-native` 관리자, 선택형 네이티브 `jekyll-modootoday` CLI입니다([인쇄, 학술 변환, 대규모 벤치마크](../recipes/standards/print-academic-and-scale.ko.md#4-이중-트랙-빌드-엔진과-네이티브-워크스페이스) 참고).
 
 - `modootoday-stubs SRC --precompute [--write | --check]`: Track A·B 모두에서 O(1) Liquid 조회를 쓰기 위한 `_data/build_index.json`(스키마 v1)을 결정론적으로 생성합니다.
+- `modootoday-stubs SRC --eject=<ns>/<id>|list [--force] [--write | --check] [--json]`: 단일 컴포넌트의 투영된 `_includes/`, `_sass/`, `assets/` 파일을 `SRC`로 복사합니다(`--force` 없이는 덮어쓰지 않으며 경로 탈출·심볼릭 링크 차단).
 - `modootoday-check SRC SITE --jobs=N`: 표준 라이브러리 `Process.fork` + `IO.pipe`와 HTML 파일 청크 샤딩으로 검사를 병렬 실행합니다(기본 `1`, 미지원 환경 순차 폴백, `--jobs=1`과 동일한 결정론적 출력).
-- `jekyll-modootoday`(`jekyll-theme-modootoday-native` 릴리스 아카이브의 선택형 네이티브 바이너리):
+- `modootoday-check SRC SITE --freshness[=DAYS]`: 오래된 `last_modified_at` 문서와 깨진 백틱 저장소 경로(`lib/`, `script/`, `_includes/`, `assets/`, `crates/`)를 찾는 결정론적 감사입니다(기본 `180`일, 네트워크/LLM 없음, 경고·`--strict` 오류, `--report=json|md` 포함).
+- `jekyll-modootoday-native`(gem에 포함된 네이티브 번들 설치·점검용 표준 라이브러리 CLI):
 
 | 명령 | 동작 |
 | --- | --- |
-| `jekyll-modootoday build [--flat-urls]` | 전체 네이티브 스트리밍 사이트 빌드(`SafeRoot` 디렉터리 캐시 + 직접 `write_all`, `rayon::join` 청크, `global_digest` 생략 차분 캐시, 선택형 `--flat-urls`, `fallback_paths`, 샤딩 `sitemapindex`) |
-| `jekyll-modootoday batch` | `pulldown-cmark` + Kramdown 호환 계층으로 Markdown 일괄 변환 |
+| `jekyll-modootoday-native install [--version=X.Y.Z] [--target=T] [--dest=DIR] [--no-attest]` | 실패 차단 `SHA256SUMS` + Sigstore 검증 후 `.jekyll-cache/jekyll-theme-modootoday/native/vX.Y.Z/<target>/`에 안전하게 설치 |
+| `jekyll-modootoday-native doctor [--src=DIR]` | Ruby, YJIT, 타깃, 해석된 라이브러리·바이너리, FFI `ABI_VERSION`, `modootoday.build` 상태 출력 |
+| `jekyll-modootoday-native path [--version=X.Y.Z] [--dest=DIR]` | 해석된 네이티브 라이브러리·바이너리 경로 출력 |
+
+- `jekyll-modootoday`(4타깃 `jekyll-theme-modootoday-native` 릴리스 아카이브의 선택형 네이티브 바이너리):
+
+| 명령 | 동작 |
+| --- | --- |
+| `jekyll-modootoday build [--flat-urls] [--shard-depth=0\|1\|2] [--no-search] [--baseurl=PREFIX]` | 전체 네이티브 스트리밍 사이트 빌드(`SafeRoot` 디렉터리 캐시 + 직접 `write_all`, `rayon::join` 청크, `global_digest` 생략 차분 캐시, Rouge 구문 강조, 선택형 플랫 URL 16진 샤딩, Search v2 `search*.json` 샤드, `fallback_paths`, 샤딩 `sitemapindex`) |
+| `jekyll-modootoday watch --source=DIR --dest=DIR [--interval-ms=500] [--flat-urls] [--shard-depth=N] [--baseurl=PREFIX] [--once]` | 변경 시 증분 `build_site`를 실행하는 무의존성 폴링 감시 루프 |
+| `jekyll-modootoday batch` | `pulldown-cmark` + Rouge 하이라이터 + Kramdown 호환 계층으로 Markdown 일괄 변환 |
 | `jekyll-modootoday precompute` | `u32` 인터닝 그래프와 병렬 `scan.rs` 기반 `_data/build_index.json` 스키마 v1 생성 |
 | `jekyll-modootoday transform` | `jekyll-modootoday-transform`으로 HTML 알림·배지·kbd·그림 변환(`jekyll_modootoday_transform_html` 대응) |
-| `jekyll-modootoday audit [--baseurl=PREFIX]` | 제한된 RSS 스트리밍 병렬 구조·링크(선택형 `baseurl` 접두사 제거)·JSON-LD·사본 감사 |
+| `jekyll-modootoday audit [--baseurl=PREFIX]` | 제한된 RSS 스트리밍 병렬 구조·링크(선택형 `baseurl` 접두사 제거)·JSON-LD·사본 감사(샤딩 플랫 URL 지원) |
 | `jekyll-modootoday --version` | 네이티브 CLI 버전 출력 |
 | `jekyll-modootoday --abi-version` | C-ABI 버전(`1`) 출력 |
