@@ -21,6 +21,10 @@ pub struct BuildConfig {
     #[serde(default)]
     pub flat_urls: bool,
     #[serde(default)]
+    pub shard_depth: u8,
+    #[serde(default = "default_true")]
+    pub emit_search: bool,
+    #[serde(default)]
     pub cache_dir: Option<String>,
     #[serde(default = "default_llms_full_limit")]
     pub llms_full_max_pages: usize,

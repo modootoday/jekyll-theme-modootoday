@@ -1,4 +1,4 @@
-use jekyll_modootoday_core::{escape_html, BuildConfig, EngineError, Result, SafeRoot};
+use jekyll_modootoday_core::{escape_html, sha256_hex, BuildConfig, EngineError, Result, SafeRoot};
 
 use crate::cache::CachedPageMeta;
 use crate::worker::PageWork;
@@ -36,6 +36,39 @@ pub fn url_to_out_paths_with_mode(url: &str, flat_urls: bool) -> (String, String
     let dir = clean.trim_end_matches('/');
     let ext = if flat_urls { "" } else { "/index" };
     (format!("{dir}{ext}.html"), format!("{dir}{ext}.md"))
+}
+
+/// Deterministic SHA-256 hex-prefix directory for flat-URL sharding (`0..=2`).
+pub fn shard_prefix(rel_path: &str, depth: u8) -> String {
+    let d = depth.min(2);
+    if d == 0 {
+        return String::new();
+    }
+    let h = sha256_hex(rel_path.as_bytes());
+    if d == 1 {
+        format!("{}/", &h[..2])
+    } else {
+        format!("{}/{}/", &h[..2], &h[2..4])
+    }
+}
+
+/// Resolves `(url, html_rel, twin_rel)`, applying hex-prefix sharding when `flat_urls && shard_depth > 0`.
+pub fn resolve_page_paths(
+    rel_path: &str,
+    permalink: &str,
+    flat_urls: bool,
+    shard_depth: u8,
+) -> (String, String, String) {
+    let base_url = rel_to_url(rel_path, permalink);
+    if flat_urls && shard_depth > 0 && base_url != "/" {
+        let (h_base, t_base) = url_to_out_paths_with_mode(&base_url, true);
+        let pfx = shard_prefix(rel_path, shard_depth);
+        let (html_rel, twin_rel) = (format!("{pfx}{h_base}"), format!("{pfx}{t_base}"));
+        (format!("/{html_rel}"), html_rel, twin_rel)
+    } else {
+        let (html_rel, twin_rel) = url_to_out_paths_with_mode(&base_url, flat_urls);
+        (base_url, html_rel, twin_rel)
+    }
 }
 
 /// Normalizes `baseurl` (`"/sub/"` -> `"/sub"`, `"/"` -> `""`).
@@ -104,7 +137,11 @@ pub(crate) fn work_from_meta(rel: &str, m: &CachedPageMeta, cached: bool) -> Pag
         description: m.description.clone(),
         lastmod: m.lastmod.clone(),
         section: m.section.clone(),
+        lang: m.lang.clone(),
         sitemap: m.sitemap,
+        search: m.search,
+        search_text: m.search_text.clone(),
+        headings: m.headings.clone(),
         links: m.links.clone(),
         cached,
         fallback: m.fallback,

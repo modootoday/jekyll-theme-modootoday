@@ -1,11 +1,26 @@
+use std::fs;
+use std::io::Write;
+
 use jekyll_modootoday_core::{BuildConfig, Result, SafeRoot};
 use jekyll_modootoday_index::graph::{build_index_from_refs, GraphPageRef};
 use jekyll_modootoday_index::llms::{emit_llms_shards_with_baseurl, LlmsEntryRef};
+use jekyll_modootoday_index::search::{emit_search_shards_from_refs, SearchEntryRef};
 use jekyll_modootoday_index::sitemap::{emit_sitemaps_from_refs, SitemapEntryRef};
 use jekyll_modootoday_transform::{transform_html, TransformRequest};
 
 use crate::shell::norm_baseurl;
-use crate::worker::{write_buffered, PageWork};
+use crate::worker::PageWork;
+
+pub(crate) fn write_buffered(dst: &SafeRoot, rel: &str, bytes: &[u8]) -> Result<()> {
+    let target = dst.prepare_output(rel)?;
+    if let Some(parent) = target.parent() {
+        if !parent.is_dir() {
+            fs::create_dir_all(parent)?;
+        }
+    }
+    fs::File::create(target)?.write_all(bytes)?;
+    Ok(())
+}
 
 pub(crate) fn maybe_transform(html: String) -> String {
     const MARKERS: [&str; 5] = ["[!", "status:", "tag:", "kbd:", "<p><img "];
@@ -83,4 +98,22 @@ pub(crate) fn write_llms(dst: &SafeRoot, cfg: &BuildConfig, works: &[PageWork]) 
         .iter()
         .try_for_each(|(n, t)| write_buffered(dst, n, t.as_bytes()))?;
     Ok(llms.shard_count)
+}
+
+pub(crate) fn write_search(dst: &SafeRoot, cfg: &BuildConfig, works: &[PageWork]) -> Result<()> {
+    let refs: Vec<_> = works
+        .iter()
+        .filter(|w| w.search && !w.fallback && !w.title.is_empty())
+        .map(|w| SearchEntryRef {
+            title: &w.title,
+            url: &w.url,
+            text: &w.search_text,
+            headings: &w.headings,
+            lang: &w.lang,
+        })
+        .collect();
+    let out = emit_search_shards_from_refs(&cfg.lang, &cfg.baseurl, &refs);
+    out.files
+        .iter()
+        .try_for_each(|(n, body)| write_buffered(dst, n, body.as_bytes()))
 }

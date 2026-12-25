@@ -134,6 +134,10 @@ impl SafeRoot {
         let name = dest.file_name().and_then(|n| n.to_str()).unwrap_or("out");
         let tmp = parent.join(format!(".{name}.tmp.{}", std::process::id()));
         fs::write(&tmp, bytes)?;
+        #[cfg(windows)]
+        if dest.exists() {
+            let _ = fs::remove_file(&dest);
+        }
         fs::rename(&tmp, &dest)?;
         Ok(dest)
     }

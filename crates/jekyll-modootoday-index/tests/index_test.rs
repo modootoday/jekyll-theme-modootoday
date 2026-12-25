@@ -4,8 +4,9 @@ use std::time::{SystemTime, UNIX_EPOCH};
 
 use jekyll_modootoday_index::graph::{build_index_from_refs, GraphPageRef};
 use jekyll_modootoday_index::{
-    build_index, emit_llms_shards, emit_sitemaps, parse_front_matter, scan_markdown_files, DiffKey,
-    GraphPage, LlmsEntry, SitemapEntry, SITEMAP_MAX_URLS,
+    build_index, emit_llms_shards, emit_search_shards, emit_sitemaps, html_to_search_text,
+    parse_front_matter, scan_markdown_files, DiffKey, GraphPage, LlmsEntry, SearchEntry,
+    SitemapEntry, SITEMAP_MAX_URLS,
 };
 
 fn tmp_dir(label: &str) -> std::path::PathBuf {
@@ -172,4 +173,54 @@ fn parallel_scan_is_deterministic_and_skips_symlinks_and_ignored_dirs() {
 
     let _ = fs::remove_dir_all(root);
     let _ = fs::remove_dir_all(outside);
+}
+
+#[test]
+fn search_shards_group_by_language_sort_deterministically_and_strip_html() {
+    let text = html_to_search_text(
+        "<p>Hello <b>world</b> &amp; friends &lt;3</p> extra words",
+        4,
+    );
+    assert_eq!(text, "Hello world & friends");
+
+    let entries = vec![
+        SearchEntry {
+            title: "Zed".into(),
+            url: "/z/".into(),
+            text: "last".into(),
+            headings: vec!["H1".into()],
+            lang: "en".into(),
+        },
+        SearchEntry {
+            title: "Alpha".into(),
+            url: "/a/".into(),
+            text: "first".into(),
+            headings: vec![],
+            lang: "".into(),
+        },
+        SearchEntry {
+            title: "가이드".into(),
+            url: "/ko/guide/".into(),
+            text: "설명".into(),
+            headings: vec!["시작".into()],
+            lang: "KO".into(),
+        },
+    ];
+    let out = emit_search_shards("en", "/sub/", &entries);
+    assert_eq!(out.shard_count, 2);
+    let names: Vec<&str> = out.files.iter().map(|(n, _)| n.as_str()).collect();
+    assert_eq!(
+        names,
+        vec!["search.json", "search-en.json", "search-ko.json"]
+    );
+
+    let def: serde_json::Value = serde_json::from_str(&out.files[0].1).unwrap();
+    let en: serde_json::Value = serde_json::from_str(&out.files[1].1).unwrap();
+    let ko: serde_json::Value = serde_json::from_str(&out.files[2].1).unwrap();
+    assert_eq!(def, en);
+    assert_eq!(def[0]["url"], "/sub/a/");
+    assert_eq!(def[1]["url"], "/sub/z/");
+    assert_eq!(def[1]["headings"][0], "H1");
+    assert_eq!(ko[0]["url"], "/sub/ko/guide/");
+    assert_eq!(ko[0]["title"], "가이드");
 }

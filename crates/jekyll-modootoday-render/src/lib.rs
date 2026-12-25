@@ -6,6 +6,7 @@
 
 pub mod assets;
 pub mod cache;
+mod digest;
 pub mod emit;
 pub mod liquid_detect;
 pub mod pipeline;
