@@ -7,6 +7,7 @@ use jekyll_modootoday_core::{BuildConfig, Envelope};
 use jekyll_modootoday_render::build_site;
 
 use crate::args::{err_json, parse_depth, strip_bool, take_opt};
+use crate::config_read::read_site_defaults;
 
 const SKIP: &[&str] = &[
     ".git",
@@ -28,6 +29,9 @@ pub fn cmd_watch(args: &[String]) -> Result<String, (u8, String)> {
     let (src_opt, args) = take_opt(&args, "--source");
     let (dst_opt, args) = take_opt(&args, "--dest");
     let (base_opt, args) = take_opt(&args, "--baseurl");
+    let (title_opt, args) = take_opt(&args, "--title");
+    let (lang_opt, args) = take_opt(&args, "--lang");
+    let (preset_opt, args) = take_opt(&args, "--preset");
     let (int_opt, args) = take_opt(&args, "--interval-ms");
     let (depth_opt, pos) = take_opt(&args, "--shard-depth");
 
@@ -48,13 +52,16 @@ pub fn cmd_watch(args: &[String]) -> Result<String, (u8, String)> {
         Some(s) => parse_depth(&s)?,
         None => 0,
     };
+    let defs = read_site_defaults(Path::new(&source));
     let cfg = BuildConfig {
         source: source.clone(),
         destination,
         site_url: "https://example.com".to_owned(),
-        baseurl: base_opt.unwrap_or_default(),
-        title: "Documentation".to_owned(),
-        lang: "en".to_owned(),
+        baseurl: base_opt.or(defs.baseurl).unwrap_or_default(),
+        title: title_opt
+            .or(defs.title)
+            .unwrap_or_else(|| "Documentation".to_owned()),
+        lang: lang_opt.or(defs.lang).unwrap_or_else(|| "en".to_owned()),
         chunk_size: 2048,
         diff_cache: true,
         emit_twins: true,
@@ -62,6 +69,7 @@ pub fn cmd_watch(args: &[String]) -> Result<String, (u8, String)> {
         shard_depth,
         emit_search: !no_search,
         theme_shell,
+        preset: preset_opt.or(defs.preset).unwrap_or_default(),
         cache_dir: None,
         llms_full_max_pages: 2000,
     };

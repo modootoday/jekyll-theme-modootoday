@@ -7,7 +7,8 @@ use jekyll_modootoday_markdown::render_batch_json;
 use jekyll_modootoday_render::{build_site, precompute_site_index};
 use jekyll_modootoday_transform::transform_html_json;
 
-use crate::args::{err_json, parse_depth, strip_bool, take_opt};
+use crate::args::{apply_meta, err_json, parse_depth, strip_bool, take_meta_flags, take_opt};
+use crate::config_read::read_site_defaults;
 use crate::serve::cmd_serve;
 use crate::watch::cmd_watch;
 
@@ -90,7 +91,7 @@ fn cmd_build(args: &[String]) -> Result<String, (u8, String)> {
     let (flat_urls, rest) = strip_bool(args, "--flat-urls");
     let (no_search, rest) = strip_bool(&rest, "--no-search");
     let (theme_shell, rest) = strip_bool(&rest, "--theme-shell");
-    let (baseurl_opt, rest) = take_opt(&rest, "--baseurl");
+    let (meta, rest) = take_meta_flags(&rest);
     let (depth_opt, rest) = take_opt(&rest, "--shard-depth");
     let shard_depth_opt = match depth_opt {
         Some(s) => Some(parse_depth(&s)?),
@@ -100,13 +101,14 @@ fn cmd_build(args: &[String]) -> Result<String, (u8, String)> {
     let cfg_json = if let Some(p) = cfg_path {
         fs::read_to_string(p).map_err(|e| (1, e.to_string()))?
     } else if pos.len() >= 2 {
+        let defs = read_site_defaults(std::path::Path::new(&pos[0]));
         serde_json::to_string(&BuildConfig {
             source: pos[0].clone(),
             destination: pos[1].clone(),
             site_url: "https://example.com".to_owned(),
-            baseurl: baseurl_opt.clone().unwrap_or_default(),
-            title: "Documentation".to_owned(),
-            lang: "en".to_owned(),
+            baseurl: defs.baseurl.unwrap_or_default(),
+            title: defs.title.unwrap_or_else(|| "Documentation".to_owned()),
+            lang: defs.lang.unwrap_or_else(|| "en".to_owned()),
             chunk_size: 2048,
             diff_cache: true,
             emit_twins: true,
@@ -114,6 +116,7 @@ fn cmd_build(args: &[String]) -> Result<String, (u8, String)> {
             shard_depth: shard_depth_opt.unwrap_or(0),
             emit_search: !no_search,
             theme_shell,
+            preset: defs.preset.unwrap_or_default(),
             cache_dir: None,
             llms_full_max_pages: 2000,
         })
@@ -131,9 +134,7 @@ fn cmd_build(args: &[String]) -> Result<String, (u8, String)> {
     if let Some(d) = shard_depth_opt {
         cfg.shard_depth = d;
     }
-    if let Some(b) = baseurl_opt {
-        cfg.baseurl = b;
-    }
+    apply_meta(&mut cfg, meta);
     let report = build_site(&cfg).map_err(|e| (1, err_json(e.code(), &e.to_string())))?;
     serde_json::to_string(&Envelope::ok(report)).map_err(|e| (1, e.to_string()))
 }

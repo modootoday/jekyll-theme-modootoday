@@ -1,12 +1,15 @@
 use std::fs;
 use std::io::{BufRead, BufReader, Read, Write};
 use std::net::TcpStream;
-use std::sync::atomic::{AtomicU64, Ordering};
+use std::sync::atomic::AtomicU64;
 use std::time::Duration;
 
 use jekyll_modootoday_core::{EngineError, SafeRoot};
 
-use crate::http_util::{mime_type, percent_decode, resolve_rel, strip_baseurl};
+use crate::http_util::{
+    inject_reload_script, mime_type, percent_decode, resolve_rel, serve_sse, strip_baseurl,
+    RELOAD_JS,
+};
 
 const CSP: &str = "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'self'";
 const MAX_SERVE_BYTES: u64 = 16 * 1024 * 1024;
@@ -41,6 +44,15 @@ pub(crate) fn handle_connection(
     let stripped = strip_baseurl(path_only, baseurl);
     if stripped == "/__mt_reload" {
         serve_sse(stream, gen);
+        return;
+    }
+    if stripped == "/__mt_reload.js" {
+        send_bytes(
+            &mut stream,
+            method,
+            "application/javascript; charset=utf-8",
+            RELOAD_JS.as_bytes(),
+        );
         return;
     }
     let Some(decoded) = percent_decode(stripped) else {
@@ -83,6 +95,15 @@ fn send_file(stream: &mut TcpStream, method: &str, path: &std::path::Path) {
         return;
     };
     let ct = mime_type(&path.to_string_lossy());
+    let body = if ct.starts_with("text/html") {
+        inject_reload_script(body)
+    } else {
+        body
+    };
+    send_bytes(stream, method, ct, &body);
+}
+
+fn send_bytes(stream: &mut TcpStream, method: &str, ct: &str, body: &[u8]) {
     let hdr = format!(
         "HTTP/1.1 200 OK\r\nContent-Type: {ct}\r\nContent-Length: {}\r\n\
          X-Content-Type-Options: nosniff\r\nContent-Security-Policy: {CSP}\r\n\
@@ -91,7 +112,7 @@ fn send_file(stream: &mut TcpStream, method: &str, path: &std::path::Path) {
     );
     let _ = stream.write_all(hdr.as_bytes());
     if method == "GET" {
-        let _ = stream.write_all(&body);
+        let _ = stream.write_all(body);
     }
 }
 
@@ -111,26 +132,6 @@ fn fallback_html(
         return root.resolve_existing(&format!("{stem}.html"));
     }
     Err(orig)
-}
-
-fn serve_sse(mut stream: TcpStream, gen: &AtomicU64) {
-    let hdr = "HTTP/1.1 200 OK\r\nContent-Type: text/event-stream\r\n\
-               Cache-Control: no-cache\r\nConnection: keep-alive\r\n\
-               X-Content-Type-Options: nosniff\r\n\r\n: ok\n\n";
-    if stream.write_all(hdr.as_bytes()).is_err() || stream.flush().is_err() {
-        return;
-    }
-    let mut seen = gen.load(Ordering::Acquire);
-    loop {
-        std::thread::sleep(Duration::from_millis(50));
-        let cur = gen.load(Ordering::Acquire);
-        if cur != seen {
-            seen = cur;
-            if stream.write_all(b"data: reload\n\n").is_err() || stream.flush().is_err() {
-                break;
-            }
-        }
-    }
 }
 
 fn write_err(stream: &mut TcpStream, status: &str, msg: &str) {

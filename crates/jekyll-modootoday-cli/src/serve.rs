@@ -19,6 +19,7 @@ use jekyll_modootoday_render::build_site;
 use jekyll_modootoday_render::shell::norm_baseurl;
 
 use crate::args::{err_json, parse_depth, strip_bool, take_opt};
+use crate::config_read::read_site_defaults;
 use crate::http::handle_connection;
 use crate::watch::snapshot;
 
@@ -31,6 +32,9 @@ pub fn cmd_serve(args: &[String]) -> Result<String, (u8, String)> {
     let (src_opt, args) = take_opt(&args, "--source");
     let (dst_opt, args) = take_opt(&args, "--dest");
     let (base_opt, args) = take_opt(&args, "--baseurl");
+    let (title_opt, args) = take_opt(&args, "--title");
+    let (lang_opt, args) = take_opt(&args, "--lang");
+    let (preset_opt, args) = take_opt(&args, "--preset");
     let (host_opt, args) = take_opt(&args, "--host");
     let (port_opt, args) = take_opt(&args, "--port");
     let (url_opt, args) = take_opt(&args, "--site-url");
@@ -72,14 +76,17 @@ pub fn cmd_serve(args: &[String]) -> Result<String, (u8, String)> {
         .or_else(|| pos.get(1).cloned())
         .ok_or_else(|| (2, err_json("invalid_input", "serve requires --dest=DIR")))?;
 
-    let baseurl = norm_baseurl(&base_opt.unwrap_or_default());
+    let defs = read_site_defaults(Path::new(&source));
+    let baseurl = norm_baseurl(&base_opt.or(defs.baseurl).unwrap_or_default());
     let cfg = BuildConfig {
         source: source.clone(),
         destination: destination.clone(),
         site_url: url_opt.unwrap_or_else(|| "https://example.com".to_owned()),
         baseurl: baseurl.clone(),
-        title: "Documentation".to_owned(),
-        lang: "en".to_owned(),
+        title: title_opt
+            .or(defs.title)
+            .unwrap_or_else(|| "Documentation".to_owned()),
+        lang: lang_opt.or(defs.lang).unwrap_or_else(|| "en".to_owned()),
         chunk_size: 2048,
         diff_cache: true,
         emit_twins: true,
@@ -87,6 +94,7 @@ pub fn cmd_serve(args: &[String]) -> Result<String, (u8, String)> {
         shard_depth,
         emit_search: !no_search,
         theme_shell,
+        preset: preset_opt.or(defs.preset).unwrap_or_default(),
         cache_dir: None,
         llms_full_max_pages: 2000,
     };
