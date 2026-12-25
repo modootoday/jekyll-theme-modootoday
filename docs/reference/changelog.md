@@ -15,6 +15,8 @@ Every release, newest first, with the opening words of each change. The full ent
 
 ### [2.8.1](https://github.com/modootoday/jekyll-theme-modootoday/releases/tag/v2.8.1) – 2026-12-25
 
+2.8.1 fixes GitHub Pages artifact packaging for non-marketplace starters that declare dot-prefixed entries (such as `.well-known`) in `_config.yml` `include:`.
+
 - **Fixed (1)**
   - Upload hidden dot-prefixed includes on Pages
 

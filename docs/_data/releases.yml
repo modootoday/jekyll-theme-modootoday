@@ -2,6 +2,8 @@
 - version: 2.8.1
   date: '2026-12-25'
   url: https://github.com/modootoday/jekyll-theme-modootoday/releases/tag/v2.8.1
+  summary: 2.8.1 fixes GitHub Pages artifact packaging for non-marketplace starters
+    that declare dot-prefixed entries (such as `.well-known`) in `_config.yml` `include:`.
   sections:
   - name: Fixed
     count: 1
