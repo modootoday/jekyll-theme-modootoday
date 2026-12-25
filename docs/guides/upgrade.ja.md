@@ -82,6 +82,7 @@ Markdown 版はスタブファイル、プラグイン、ソースモードの�
 | 2.2 | 2.3 | `~> 2.3` に固定する（`remote_theme` では `@v2.3.0`）。ページの修正は不要です。 |
 | 2.3 | 2.4 | `~> 2.4` に固定する（`remote_theme` では `@v2.4.0`）。ページの修正は不要です。 |
 | 2.4 | 2.5 | `~> 2.5` に固定する（`remote_theme` では `@v2.5.0`）。ページの修正は不要です。 |
+| 2.5 | 2.6 | `~> 2.6` に固定する（`remote_theme` では `@v2.6.0`）。ページの修正は不要です。 |
 
 どのアップグレードでもページの修正は不要です。各バージョンで加わったもの:
 
@@ -118,6 +119,7 @@ Markdown 版はスタブファイル、プラグイン、ソースモードの�
 - 2.3: デプロイ可能な依存ゼロ Cloudflare Worker `/mcp` テンプレート（`script/mcp/worker-mcp.mjs`、`wrangler.toml.example`、Streamable HTTP MCP `2025-03-26`、`Accept: text/markdown` ネゴシエーション、RFC 8288 `Link` ヘッダー、[Docs MCP ブリッジ](../recipes/standards/mcp-bridge.ja.md)）、OpenAPI 3.1 の `webhooks`・上限付きローカル `$ref`・レスポンス例と GraphQL SDL・AsyncAPI ジェネレーター（`modootoday-stubs --spec=graphql:PATH|asyncapi:PATH`、[マルチプロトコル API 仕様](../recipes/standards/api-specs.ja.md)）、標準ライブラリ BibTeX/CSL-JSON・`.ipynb` 変換（`modootoday-stubs --academic=bib:FILE|ipynb:PATH`、[学術出版とノートブック](../recipes/media/academic-publishing.ja.md)）、ローカル開発ラッパー（`script/dev/serve.rb`、[Sveltia CMS セットアップ](../recipes/standards/sveltia-cms.ja.md)）を追加します。既存の既定値は変わりません。
 - 2.4: 第 3・4 波コロケーション（`src/components/` 計 `26/56` コンポーネント、`components-build` 投影）、段階的 `commandfor` フォールバック（`assets/js/modootoday/chrome/invoker.js`）と Ruby Sass 3.7 互換 CSS `::scroll-marker`（`@supports selector(...)` 不使用）、決定論的統合監査レポート（`modootoday-check --report=json|md`）、SSRF 保護付きの任意の外部 HTTP リンク検査（`--links --external`）、翻訳ラグ追跡 CLI（`modootoday-stubs --translation-lag [--json]`、[監査レポートと翻訳ラグ追跡](../recipes/standards/audit-and-localization.ja.md)）を追加します。既存の既定値は変わりません。
 - 2.5: 厳格な SemVer 2.0.0 と残余ゼロ完成方針（`adr:modootoday/20261225014501`）に基づく統合マイルストーンです。**56/56** コンポーネントのコロケーション（`components-build --check` で 100% 検証）、エッジ MCP の UTF-8 安全切り詰め・`resources/*`・`prompts/*`・追加ツール・Deno/Vercel アダプター（[Docs MCP ブリッジ](../recipes/standards/mcp-bridge.ja.md)）、任意の BYO `modootoday.ai_search`（`search-chunks`、`ask.js`）と API プレイグラウンド v2（DOM JSON ツリー、セッション限定認証、Go/Ruby/HTTPie サンプル、`graphql-try.js`、[AI 検索と API プレイグラウンド](../recipes/standards/ai-search-and-playground.ja.md)）、JSON Schema `2020-12`・ループバック開発オーバーレイ・`--federate`・`--snapshot-version`（[スキーマ、開発オーバーレイ、フェデレーション](../recipes/standards/authoring-dx-and-federation.ja.md)）、製本余白・2 段組み論文・SVG QR・Marimo `.py`・APA/IEEE CSL・`scale.rb`（[印刷・学術変換・規模ベンチマーク](../recipes/standards/print-academic-and-scale.ja.md)）、任意の `modootoday.indieweb`・`layout: slides`・対話型チャート・30 テーマロケール（[IndieWeb・スライド・対話型チャート](../recipes/media/indieweb-slides-and-charts.ja.md)）を追加します。既存の既定値は変わりません。
+- 2.6: 任意の `modootoday.build` デュアルトラックビルドエンジン（`modootoday-stubs --precompute` による `_data/build_index.json`、`baseurl` 対応 `NavCache`、`DiffCache`、ページ・投稿/コレクション文書対応 `OutputCache`、`TransformBridge` ネイティブコンポーネント変換、ファイル分割 `modootoday-check --jobs=N`）と 3 ターゲット（`linux-x86_64`、`linux-arm64`、`macos-arm64`）の Sigstore 証明付きネイティブ FFI/CLI バンドル（`baseurl`・`--flat-urls` 対応）。`modootoday.build` 未設定の既存サイトの Track A 出力は変わりません。
 
 `##` 見出しより少ない `sections:` 項目を許していた 1.0 以前の草案を使っていたなら、残りの見出しごとに `notes` のような名前だけを足してください。今は数が一致する必要があり、`modootoday-check` がページと両方の数を報告します。
 

@@ -43,22 +43,27 @@ fn cmd_batch() -> Result<String, (u8, String)> {
     serde_json::to_string(&Envelope::ok(res)).map_err(|e| (1, e.to_string()))
 }
 
-fn cmd_precompute(args: &[String]) -> Result<String, (u8, String)> {
-    let mut site = ".".to_owned();
-    let mut out_path: Option<String> = None;
-    let mut i = 0;
+fn parse_flag<'a>(args: &'a [String], name: &str) -> (Option<String>, Vec<&'a String>) {
+    let prefix = format!("{name}=");
+    let (mut val, mut rest, mut i) = (None, Vec::new(), 0);
     while i < args.len() {
-        if let Some(v) = args[i].strip_prefix("--out=") {
-            out_path = Some(v.to_owned());
-        } else if args[i] == "--out" && i + 1 < args.len() {
+        if let Some(v) = args[i].strip_prefix(&prefix) {
+            val = Some(v.to_owned());
+        } else if args[i] == name && i + 1 < args.len() {
             i += 1;
-            out_path = Some(args[i].clone());
+            val = Some(args[i].clone());
         } else {
-            site = args[i].clone();
+            rest.push(&args[i]);
         }
         i += 1;
     }
-    let idx = precompute_site_index(&site).map_err(|e| (1, err_json(e.code(), &e.to_string())))?;
+    (val, rest)
+}
+
+fn cmd_precompute(args: &[String]) -> Result<String, (u8, String)> {
+    let (out_path, pos) = parse_flag(args, "--out");
+    let site = pos.first().map(|s| s.as_str()).unwrap_or(".");
+    let idx = precompute_site_index(site).map_err(|e| (1, err_json(e.code(), &e.to_string())))?;
     if let Some(dest) = out_path {
         let bytes = serde_json::to_vec(&idx).map_err(|e| (1, e.to_string()))?;
         fs::write(&dest, bytes).map_err(|e| (1, e.to_string()))?;
@@ -67,22 +72,15 @@ fn cmd_precompute(args: &[String]) -> Result<String, (u8, String)> {
 }
 
 fn cmd_audit(args: &[String]) -> Result<String, (u8, String)> {
-    let mut cfg = AuditConfig {
-        site_dir: "_site".to_owned(),
-        baseurl: String::new(),
+    let (baseurl, pos) = parse_flag(args, "--baseurl");
+    let cfg = AuditConfig {
+        site_dir: pos
+            .first()
+            .map(|s| s.as_str())
+            .unwrap_or("_site")
+            .to_owned(),
+        baseurl: baseurl.unwrap_or_default(),
     };
-    let mut i = 0;
-    while i < args.len() {
-        if let Some(v) = args[i].strip_prefix("--baseurl=") {
-            cfg.baseurl = v.to_owned();
-        } else if args[i] == "--baseurl" && i + 1 < args.len() {
-            i += 1;
-            cfg.baseurl = args[i].clone();
-        } else {
-            cfg.site_dir = args[i].clone();
-        }
-        i += 1;
-    }
     let report =
         audit_site_with_config(&cfg).map_err(|e| (1, err_json(e.code(), &e.to_string())))?;
     let json = serde_json::to_string(&Envelope::ok(&report)).map_err(|e| (1, e.to_string()))?;
@@ -101,16 +99,22 @@ fn cmd_transform() -> Result<String, (u8, String)> {
 
 fn cmd_build(args: &[String]) -> Result<String, (u8, String)> {
     let flat_urls = args.iter().any(|a| a == "--flat-urls");
-    let pos: Vec<&String> = args.iter().filter(|a| *a != "--flat-urls").collect();
-    let cfg_json = if pos.first().map(|s| s.as_str()) == Some("--config") && pos.len() > 1 {
-        fs::read_to_string(pos[1]).map_err(|e| (1, e.to_string()))?
-    } else if let Some(p) = pos.first().and_then(|s| s.strip_prefix("--config=")) {
+    let no_flat: Vec<String> = args
+        .iter()
+        .filter(|a| *a != "--flat-urls")
+        .cloned()
+        .collect();
+    let (baseurl_opt, rest) = parse_flag(&no_flat, "--baseurl");
+    let no_base: Vec<String> = rest.into_iter().cloned().collect();
+    let (cfg_path, pos) = parse_flag(&no_base, "--config");
+    let cfg_json = if let Some(p) = cfg_path {
         fs::read_to_string(p).map_err(|e| (1, e.to_string()))?
     } else if pos.len() >= 2 {
         serde_json::to_string(&BuildConfig {
             source: pos[0].clone(),
             destination: pos[1].clone(),
             site_url: "https://example.com".to_owned(),
+            baseurl: baseurl_opt.clone().unwrap_or_default(),
             title: "Documentation".to_owned(),
             lang: "en".to_owned(),
             chunk_size: 2048,
@@ -127,6 +131,9 @@ fn cmd_build(args: &[String]) -> Result<String, (u8, String)> {
     let mut cfg: BuildConfig = serde_json::from_str(&cfg_json)
         .map_err(|e| (2, err_json("invalid_input", &e.to_string())))?;
     cfg.flat_urls |= flat_urls;
+    if let Some(b) = baseurl_opt {
+        cfg.baseurl = b;
+    }
     let report = build_site(&cfg).map_err(|e| (1, err_json(e.code(), &e.to_string())))?;
     serde_json::to_string(&Envelope::ok(report)).map_err(|e| (1, e.to_string()))
 }

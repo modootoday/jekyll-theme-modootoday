@@ -1,9 +1,9 @@
 ---
 id: adr:modootoday/20261225093500
 title: Wave-3 v2.6.0 zero-residual finish (TransformBridge, Document OutputCache, render baseurl, 3-target release matrix)
-status: draft
+status: active
 created: 2026-12-25T09:35:00Z
-updated: 2026-12-25T09:35:00Z
+updated: 2026-12-25T09:57:00Z
 rel:
   governs: [crates, lib/jekyll_theme_modootoday/build, script/release, .github/workflows/release.yml, docs/guides/upgrade.md]
   depends_on: [adr:modootoday/20261219133600, adr:modootoday/20261225052001, adr:modootoday/20261225052002, adr:modootoday/20261225070000]
@@ -47,6 +47,13 @@ Close all six items without breaking `ABI_VERSION = 1`, `md-components v1`, Trac
    - Cover `TransformBridge` parity and zoom opt-out, `OutputCache` `Jekyll::Document` caching and neighbor invalidation, deterministic `pack-native.rb`, and `pages.yml.erb` + `pages-native.yml.erb` rendering at `2.6.0`.
 6. **Upgrade guides (`2.5 -> 2.6`) and measured verification**:
    - Add the `2.5 -> 2.6` row and summary bullet to `docs/guides/upgrade.{md,ko.md,ja.md}` and update `roadmap` and `print-academic-and-scale` EN/KO/JA docs with Wave-3 measurements.
+
+## Verified Wave-3 Measurements (8 cores, Jekyll 4.4.1, Ruby 3.3.4, YJIT)
+
+- Real `docs/` (`405` pages, `baseurl: /jekyll-theme-modootoday`):
+  - `OutputCache` (now including writable `.md` `Jekyll::Document` posts/collections + `{"o","c"}` restore): cold `50.643s` (`0/334`, +10 posts vs Wave-2 `324`) -> warm 2 guides + 1 post edit **`25.080s`** (`331/3` = **`99.1%` hit**, **`2.65x`** vs baseline `66.473s`); `diff -rq out-edit-off out-warm` shows **0 HTML/CSS/XML/JSON diffs** (only `sw.js` build hash).
+  - `hybrid-tx` (`markdown: native`, `strict: true`, `TransformBridge` active in `:pre_render` with exact-SHA guard and `pulldown-cmark` blockquote indent normalization on fallback): `46.178s`–`51.489s`, `tx_docs=395`, `modootoday-check --twins` **`OK (405 pages)` (`exit=0`)**.
+- Tier-3 `10k --flat-urls --baseurl=/sub` (after `SafeRoot::read_utf8` redundant `stat` cut + `emit_llms_shards_with_baseurl`): build **`1.745s`**, `audit --baseurl=/sub` **`0.504s`** (`files=10001`, **`errors=0`**, **`warnings=0`**), twin `href="/sub/index.md"`, sitemap `<loc>https://example.com/sub/</loc>`.
 
 ## Consequences
 

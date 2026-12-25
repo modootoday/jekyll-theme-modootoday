@@ -11,7 +11,8 @@ use rayon::prelude::*;
 
 use crate::assets::copy_assets;
 use crate::cache::DiskCache;
-use crate::shell::{rel_to_url, resolve_cache_dir, write_index, write_llms, write_sitemaps};
+use crate::emit::{write_index, write_llms, write_sitemaps};
+use crate::shell::{rel_to_url, resolve_cache_dir};
 use crate::worker::{process_page, PageOutcome, PageWork, MAX_MD_BYTES};
 
 /// Precomputes `_data/build_index.json` schema v1 directly from a site source directory.
@@ -115,6 +116,7 @@ fn compute_global_digest(cfg: &BuildConfig, works: &[PageWork]) -> String {
         b.extend_from_slice(s.as_bytes());
     };
     push_s(&mut buf, &cfg.site_url);
+    push_s(&mut buf, &cfg.baseurl);
     push_s(&mut buf, &cfg.title);
     buf.extend_from_slice(&cfg.llms_full_max_pages.to_le_bytes());
     buf.extend_from_slice(&[cfg.emit_twins as u8, cfg.flat_urls as u8]);

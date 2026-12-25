@@ -3,7 +3,7 @@ use std::fs;
 use std::path::{Path, PathBuf};
 
 use jekyll_modootoday_core::hash::keyed_sha256;
-use jekyll_modootoday_core::{EngineError, Result, ENGINE_VERSION};
+use jekyll_modootoday_core::{BuildConfig, EngineError, Result, ENGINE_VERSION};
 use serde::{Deserialize, Serialize};
 
 /// Compact per-page metadata stored once in `manifest.json` (zero per-page cache files).
@@ -27,25 +27,21 @@ pub struct CachedPageMeta {
     pub emit_twins: bool,
     #[serde(default)]
     pub flat_urls: bool,
+    #[serde(default)]
+    pub baseurl: String,
 }
 
 impl CachedPageMeta {
-    pub fn fast_matches(
-        &self,
-        mtime_secs: u64,
-        mtime_nanos: u32,
-        size: u64,
-        emit_twins: bool,
-        flat_urls: bool,
-    ) -> bool {
+    pub fn fast_matches(&self, stat: (u64, u32, u64), cfg: &BuildConfig, base: &str) -> bool {
         self.engine_version == ENGINE_VERSION
-            && (self.mtime_secs, self.mtime_nanos, self.size) == (mtime_secs, mtime_nanos, size)
-            && (self.emit_twins, self.flat_urls) == (emit_twins, flat_urls)
+            && (self.mtime_secs, self.mtime_nanos, self.size) == stat
+            && (self.emit_twins, self.flat_urls) == (cfg.emit_twins, cfg.flat_urls)
+            && self.baseurl == base
     }
-
-    pub fn content_matches(&self, bytes: &[u8], emit_twins: bool, flat_urls: bool) -> bool {
+    pub fn content_matches(&self, bytes: &[u8], cfg: &BuildConfig, base: &str) -> bool {
         self.engine_version == ENGINE_VERSION
-            && (self.emit_twins, self.flat_urls) == (emit_twins, flat_urls)
+            && (self.emit_twins, self.flat_urls) == (cfg.emit_twins, cfg.flat_urls)
+            && self.baseurl == base
             && self.size == bytes.len() as u64
             && self.sha256 == keyed_sha256(ENGINE_VERSION, bytes)
     }
