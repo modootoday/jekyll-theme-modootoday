@@ -41,8 +41,10 @@ jobs:
             exit 0
           fi
           ruby script/release-status "$GITHUB_SHA" --verify
-      - name: Test, then build and check the starter sites
-        run: bundle exec rake
+      - name: Test in parallel, then build and check the starter sites
+        run: |
+          bundle exec ruby script/ci/test-parallel
+          bundle exec rake starters:build
       - name: Check tag matches gem version
         run: |
           v=$(ruby -e 'puts Gem::Specification.load("jekyll-theme-modootoday.gemspec").version')
@@ -94,7 +96,7 @@ jobs:
           path: ${{ runner.temp }}/release-cli/*
           if-no-files-found: error
 
-  # 3-target native FFI/CLI release matrix (adr:modootoday/20261225093500).
+  # 4-target native FFI/CLI release matrix (adr:modootoday/20261225093500, adr:modootoday/20261225163502).
   native:
     name: Build native (${{ matrix.target }})
     needs: push
@@ -103,9 +105,10 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { target: linux-x86_64, os: ubuntu-24.04, lib_ext: so }
-          - { target: linux-arm64, os: ubuntu-24.04-arm, lib_ext: so }
-          - { target: macos-arm64, os: macos-15, lib_ext: dylib }
+          - { target: linux-x86_64, os: ubuntu-24.04, lib_prefix: lib, lib_ext: so, bin_ext: "" }
+          - { target: linux-arm64, os: ubuntu-24.04-arm, lib_prefix: lib, lib_ext: so, bin_ext: "" }
+          - { target: macos-arm64, os: macos-15, lib_prefix: lib, lib_ext: dylib, bin_ext: "" }
+          - { target: windows-x86_64, os: windows-latest, lib_prefix: "", lib_ext: dll, bin_ext: ".exe" }
     permissions:
       contents: read
       id-token: write
@@ -123,9 +126,12 @@ jobs:
           workspaces: crates
       - name: Build and pack deterministic native tarball
         id: pack
+        shell: bash
         env:
           TARGET: ${{ matrix.target }}
+          LIB_PREFIX: ${{ matrix.lib_prefix }}
           LIB_EXT: ${{ matrix.lib_ext }}
+          BIN_EXT: ${{ matrix.bin_ext }}
         run: |
           set -euo pipefail
           ver="${GITHUB_REF_NAME#v}"
@@ -136,8 +142,8 @@ jobs:
           bundle="jekyll-theme-modootoday-native-$GITHUB_REF_NAME-${TARGET}.sigstore.json"
           ruby script/release/pack-native.rb \
             --version="$ver" --target="$TARGET" \
-            --bin=crates/target/release/jekyll-modootoday \
-            --lib="crates/target/release/libjekyll_modootoday.${LIB_EXT}" \
+            --bin="crates/target/release/jekyll-modootoday${BIN_EXT}" \
+            --lib="crates/target/release/${LIB_PREFIX}jekyll_modootoday.${LIB_EXT}" \
             --out="$out_dir/$tarball"
           echo "tarball=$out_dir/$tarball" >> "$GITHUB_OUTPUT"
           echo "bundle=$out_dir/$bundle" >> "$GITHUB_OUTPUT"
@@ -147,6 +153,7 @@ jobs:
         with:
           subject-path: ${{ steps.pack.outputs.tarball }}
       - name: Stage native Sigstore bundle
+        shell: bash
         env:
           BUNDLE_SRC: ${{ steps.attest_native.outputs.bundle-path }}
           BUNDLE_DST: ${{ steps.pack.outputs.bundle }}

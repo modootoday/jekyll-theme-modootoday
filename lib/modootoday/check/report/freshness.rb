@@ -1,0 +1,112 @@
+# frozen_string_literal: true
+
+require "date"
+
+module Modootoday
+  module Check
+    module Report
+      # Opt-in deterministic freshness and repo-path drift check (adr:modootoday/20261225163503).
+      # Zero network or LLM calls; reports warnings (errors under --strict).
+      module Freshness
+        DEFAULT_DAYS = 180
+        SKIP_LAYOUTS = %w[redirect twin error].freeze
+        REPO_PREFIXES = %w[lib script _includes assets crates].freeze
+        PATH_TOKEN = %r{\A(?:#{REPO_PREFIXES.join('|')})/[A-Za-z0-9._/\-]+\z}
+
+        module_function
+
+        def parse_days(argv)
+          opt = argv.find { |a| a == "--freshness" || a.start_with?("--freshness=") }
+          return nil unless opt
+          return DEFAULT_DAYS if opt == "--freshness"
+
+          raw = opt.delete_prefix("--freshness=")
+          raise ArgumentError, "--freshness must be a positive integer (got #{raw.inspect})" unless raw.match?(/\A[1-9]\d*\z/)
+
+          raw.to_i
+        end
+
+        def call(ctx, today: Date.today)
+          days = parse_days(ctx.argv)
+          return unless days
+
+          repo_root = detect_repo_root(ctx.src)
+          ctx.mds.each do |file|
+            rel = ctx.rel(file)
+            next if rel.start_with?("versions/")
+
+            fm = ctx.fm_of(file)
+            next unless fm.is_a?(Hash)
+            next if skip_page?(fm)
+
+            check_date(ctx, rel, fm["last_modified_at"], days, today)
+            check_repo_paths(ctx, rel, file, repo_root) if repo_root
+          end
+        end
+
+        def skip_page?(fm)
+          return true if fm["status"].to_s == "archived"
+          return true if fm["mt_status_page"] == true
+          return true if fm["version"] && !fm["version"].to_s.empty?
+
+          SKIP_LAYOUTS.include?(fm["layout"].to_s)
+        end
+
+        def check_date(ctx, rel, val, days, today)
+          return if val.nil? || val == false
+
+          date = val.is_a?(Date) ? val : (val.is_a?(Time) ? val.to_date : parse_date(val.to_s))
+          return unless date
+
+          age = (today - date).to_i
+          ctx.warns << "#{rel}: stale last_modified_at (#{date}, #{age}d > #{days}d)" if age > days
+        end
+
+        def parse_date(str)
+          s = str.strip[0, 10]
+          return nil unless s.match?(/\A\d{4}-\d{2}-\d{2}\z/)
+
+          Date.iso8601(s)
+        rescue Date::Error
+          nil
+        end
+
+        def detect_repo_root(src)
+          cur = File.expand_path(src)
+          loop do
+            return cur if REPO_PREFIXES.any? { |p| Dir.exist?(File.join(cur, p)) }
+
+            parent = File.dirname(cur)
+            return nil if parent == cur
+
+            cur = parent
+          end
+        end
+
+        def check_repo_paths(ctx, rel, file, repo_root)
+          text = File.read(file, encoding: "UTF-8")
+          in_fence = false
+          seen = {}
+          text.each_line do |line|
+            if line.match?(/\A\s*```/)
+              in_fence = !in_fence
+              next
+            end
+            next if in_fence
+
+            line.scan(/`([^`\n]+)`/).flatten.each do |tok|
+              t = tok.strip
+              next if t.include?("<") || t.include?(">") || t.include?("*") || t.include?("...")
+              next unless t.match?(PATH_TOKEN)
+              next if seen[t]
+
+              seen[t] = true
+              target = File.join(repo_root, t)
+              ctx.warns << "#{rel}: broken repo path reference `#{t}`" unless File.exist?(target)
+            end
+          end
+        end
+      end
+    end
+  end
+end

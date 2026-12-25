@@ -3,15 +3,16 @@
 
 require "open3"
 require "fileutils"
+require_relative "native_env"
 require_relative "overlay"
 
 module Modootoday
   module Dev
-    # Stdlib-only local authoring DX wrapper (adr:modootoday/20261224135004).
+    # Stdlib-only local authoring DX wrapper (adr:modootoday/20261224135004, adr:modootoday/20261225163502).
     # Defaults to loopback 127.0.0.1 and requires zero extra runtime plugins or listen gem.
     module Serve
       USAGE = "usage: ruby script/dev/serve.rb [--src=DIR] [--port=PORT] [--host=HOST] " \
-              "[--config=FILES] [--no-livereload] [--watch-checks] [--overlay [--overlay-port=PORT]] [--check-only] [--dry-run] [--help]"
+              "[--config=FILES] [--no-livereload] [--watch-checks] [--native] [--overlay [--overlay-port=PORT]] [--check-only] [--dry-run] [--help]"
       DEFAULT_HOST = "127.0.0.1"
       DEFAULT_PORT = 4000
       CHECKS = [
@@ -24,12 +25,13 @@ module Modootoday
 
       def parse_args(argv)
         opts = { src: ".", port: DEFAULT_PORT, host: DEFAULT_HOST, config: nil, overlay: false, overlay_port: nil,
-                 livereload: true, watch_checks: false, check_only: false, dry_run: false, help: false }
+                 native: false, livereload: true, watch_checks: false, check_only: false, dry_run: false, help: false }
         argv.each do |arg|
           case arg
           when "-h", "--help" then opts[:help] = true
           when "--no-livereload" then opts[:livereload] = false
           when "--watch-checks" then opts[:watch_checks] = true
+          when "--native" then opts[:native] = true
           when "--overlay" then opts[:overlay] = true
           when "--check-only" then opts[:check_only] = true
           when "--dry-run" then opts[:dry_run] = true
@@ -113,9 +115,11 @@ module Modootoday
         end
         cmd = jekyll_cmd(opts)
         env = env_for(root)
+        env = env.merge(NativeEnv.detect(root)) if opts[:native]
         if opts[:dry_run]
           available_checks(root).each { |name, c| out.puts "preflight #{name}: #{c.join(' ')}" }
-          prefix = env.empty? ? "" : "BUNDLE_GEMFILE=#{env['BUNDLE_GEMFILE']} "
+          prefix = env.map { |k, v| "#{k}=#{v}" }.join(" ")
+          prefix = "#{prefix} " unless prefix.empty?
           out.puts "overlay: http://#{opts[:host]}:#{opts[:overlay_port]}/" if opts[:overlay]
           out.puts "serve: #{prefix}#{cmd.join(' ')}"
           return 0

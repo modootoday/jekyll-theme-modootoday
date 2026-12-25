@@ -4,12 +4,14 @@ require_relative "i18n/lag"
 require_relative "federation/runner"
 require_relative "versions/snapshot"
 require_relative "precompute/builder"
+require_relative "eject/runner"
+require_relative "cli/args"
 
 module Modootoday
   module Stubs
     # Command line: options, modes (preview by default, --write, --check) and exit codes.
     module CLI
-      USAGE = "usage: modootoday-stubs SRC [--twins] [--aliases] [--records[=SET,...]] [--pwa] [--last-modified] [--source-revs] [--translation-lag] [--precompute] [--federate] [--snapshot-version=VER [--noindex] [--force]] [--openapi=SPEC [--samples] [--try-it] [--out=DIR]] [--spec=KIND:PATH [--out=DIR]] [--academic=KIND:PATH [--csl=apa|ieee] [--out=DIR]] [--cms=sveltia [--out=DIR]] [--write | --check] [--no-prune] [--json] [--quiet]"
+      USAGE = "usage: modootoday-stubs SRC [--twins] [--aliases] [--records[=SET,...]] [--pwa] [--last-modified] [--source-revs] [--translation-lag] [--precompute] [--federate] [--snapshot-version=VER [--noindex] [--force]] [--eject=NS/ID|list [--force]] [--openapi=SPEC [--samples] [--try-it] [--out=DIR]] [--spec=KIND:PATH [--out=DIR]] [--academic=KIND:PATH [--csl=apa|ieee] [--out=DIR]] [--cms=sveltia [--out=DIR]] [--write | --check] [--no-prune] [--json] [--quiet]"
       # Single source for --help and the README "Commands" table (script/readme-commands).
       OPTIONS = [
         ["SRC", "the site source; without `--write` or `--check` nothing is written and the planned creates, updates and deletes are listed"],
@@ -23,6 +25,7 @@ module Modootoday
         ["--precompute", "write deterministic `_data/build_index.json` (schema v1) for O(1) Liquid lookups on Track A and Track B"],
         ["--federate", "sync local multi-repo docs listed in `_data/federation.yml` with link rewrites and `source_rev` manifest tracking"],
         ["--snapshot-version=VER", "snapshot current Markdown docs under a version prefix (`--noindex`, `--force`, `--out=DIR`)"],
+        ["--eject=NS/ID|list", "copy projected `_includes/`, `_sass/`, and optional `assets/` files for a colocated component into `SRC` (or list all components)"],
         ["--openapi=SPEC", "generate deterministic `md-components v1` API reference pages from an OpenAPI 3.x JSON or YAML spec (default output: `SRC/api-reference`)"],
         ["--samples", "with `--openapi=SPEC`, emit multi-language `c: tabs` request samples (`cURL`, `JavaScript`, `Python`, `Go`, `Ruby`, `HTTPie`)"],
         ["--try-it", "with `--openapi=SPEC`, emit `openapi_try:` front matter payloads for the opt-in `openapi-try` click-to-run facade"],
@@ -47,45 +50,27 @@ module Modootoday
       def run(argv)
         return help(argv.find { |a| a == "-h" || a.start_with?("--help") }) if argv.any? { |a| a == "-h" || a.start_with?("--help") }
         return (puts Modootoday.version_line("modootoday-stubs"); 0) if argv.include?("--version")
-        snap, argv = extract_snapshot_arg(argv)
-        opts, pos = argv.partition { |a| a.start_with?("-") }
-        sets = opts.find { |a| a.start_with?("--records=") }&.delete_prefix("--records=")&.split(",")
-        openapi = opts.find { |a| a.start_with?("--openapi=") }&.delete_prefix("--openapi=")
-        spec_arg = opts.find { |a| a.start_with?("--spec=") }&.delete_prefix("--spec=")
-        acad_arg = opts.find { |a| a.start_with?("--academic=") }&.delete_prefix("--academic=")
-        csl_opt = opts.find { |a| a.start_with?("--csl=") }
-        cms = opts.find { |a| a.start_with?("--cms=") }&.delete_prefix("--cms=")
-        out_opt = opts.find { |a| a.start_with?("--out=") }&.delete_prefix("--out=")
-        opts = opts.map { |a| a.start_with?("--records=") ? "--records" : (a.start_with?("--openapi=", "--spec=", "--academic=", "--csl=", "--cms=", "--out=") ? nil : a) }.compact
+
+        opts, pos, v = Args.parse(argv)
         bad = opts - FLAGS
         return usage("unknown option #{bad.first}") unless bad.empty?
         return usage("give one SRC") unless pos.size == 1
         return usage("--write and --check exclude each other") if opts.include?("--write") && opts.include?("--check")
-        return usage("--records=: name at least one set") if sets && sets.empty?
-        return I18nLag.run(pos.first, json: opts.include?("--json")) if opts.include?("--translation-lag")
-        return Precompute::Builder.run(pos.first, opts) if opts.include?("--precompute")
-        return Federation::Runner.run(pos.first, opts) if opts.include?("--federate")
-        return Versions::Snapshot.run(pos.first, snap, out_opt, opts) if snap
-        return run_openapi(pos.first, openapi, out_opt || "api-reference", opts) if openapi
-        return Specs::Runner.run(pos.first, spec_arg, out_opt, opts) if spec_arg
-        return Academic::Runner.run(pos.first, acad_arg, out_opt, csl_opt ? opts + [csl_opt] : opts) if acad_arg
-        return run_cms(pos.first, cms, out_opt || "admin", opts) if cms
+        return usage("--records=: name at least one set") if v[:sets] && v[:sets].empty?
+        src = pos.first
+        return I18nLag.run(src, json: opts.include?("--json")) if opts.include?("--translation-lag")
+        return Precompute::Builder.run(src, opts) if opts.include?("--precompute")
+        return Federation::Runner.run(src, opts) if opts.include?("--federate")
+        return Versions::Snapshot.run(src, v[:snap], v[:out], opts) if v[:snap]
+        return Eject::Runner.run(src, v[:eject], opts) if v[:eject]
+        return run_openapi(src, v[:openapi], v[:out] || "api-reference", opts) if v[:openapi]
+        return Specs::Runner.run(src, v[:spec], v[:out], opts) if v[:spec]
+        return Academic::Runner.run(src, v[:acad], v[:out], v[:csl] ? opts + [v[:csl]] : opts) if v[:acad]
+        return run_cms(src, v[:cms], v[:out] || "admin", opts) if v[:cms]
 
         kinds = KINDS.select { |flag, _| opts.include?(flag) }.values
-        return usage("choose what to make: --twins, --aliases, --records, --pwa, --last-modified, --source-revs, --federate, --snapshot-version=VER, --openapi=SPEC, --spec=KIND:PATH, --academic=KIND:PATH, --cms=sveltia or a mix") if kinds.empty?
-        execute(pos.first, kinds, opts, { records: { only: sets } })
-      end
-
-      def extract_snapshot_arg(argv)
-        rest, ver, i = [], nil, 0
-        while i < argv.size
-          if argv[i].start_with?("--snapshot-version=") then ver = argv[i].delete_prefix("--snapshot-version=")
-          elsif argv[i] == "--snapshot-version" then ver = argv[i += 1].to_s
-          else rest << argv[i]
-          end
-          i += 1
-        end
-        [ver, rest]
+        return usage("choose what to make: --twins, --aliases, --records, --pwa, --last-modified, --source-revs, --precompute, --federate, --snapshot-version=VER, --eject=NS/ID|list, --openapi=SPEC, --spec=KIND:PATH, --academic=KIND:PATH, --cms=sveltia or a mix") if kinds.empty?
+        execute(src, kinds, opts, { records: { only: v[:sets] } })
       end
 
       def run_plan(src, kind, out_rel, opts, &block)
