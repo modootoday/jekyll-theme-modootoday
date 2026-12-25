@@ -1,7 +1,7 @@
 ---
 lang: ja
 permalink: /ja/recipes/standards/print-academic-and-scale/
-source_rev: sha256:20ab43efc57b
+source_rev: sha256:1d40e9d1bda7
 translation_of: true
 nav_order: 110
 title: 印刷・学術変換・規模ベンチマーク
@@ -50,18 +50,18 @@ ruby script/bench/scale.rb --pages=1000
 | 階層 | 対象規模 | 実行パス |
 | --- | --- | --- |
 | Tier 1 (Track A) | 1–500 ページ | 純粋 Liquid + Kramdown + Ruby Sass 3.7（`modootoday-stubs --precompute` で `_data/build_index.json` を任意利用） |
-| Tier 2 (Track B ハイブリッド) | 500–5,000 ページ | `JekyllThemeModootoday::Build::*`（`IndexGenerator`、`NavCache`、`DiffCache`、`MarkdownBridge`、`modootoday-check --jobs=N`） |
-| Tier 3 (ネイティブストリーミング) | 5,000–100,000+ ページ | `jekyll-modootoday build` CLI または `jekyll_modootoday_build_site`（`Fiddle` `.so`）、`rayon` 2,048 ページチャンク、分割 `sitemapindex`（`<= 50,000` URL/ファイル）、`fallback_paths` ハイブリッド退避 |
+| Tier 2 (Track B ハイブリッド) | 500–5,000 ページ | `JekyllThemeModootoday::Build::*`（`IndexGenerator`、`baseurl` 対応 `NavCache`、`DiffCache`、全 `page.output` `OutputCache`、`MarkdownBridge`、ファイル分割 `modootoday-check --jobs=N`） |
+| Tier 3 (ネイティブストリーミング) | 5,000–100,000+ ページ | `jekyll-modootoday build [--flat-urls]` CLI または `jekyll_modootoday_build_site`（`Fiddle` `.so`）、`SafeRoot` ディレクトリーキャッシュ + 直接 `write_all`、`rayon::join` 2,048 ページチャンク、並列 `scan.rs`、`global_digest` スキップ、分割 `sitemapindex`（`<= 50,000` URL/ファイル）、`fallback_paths` ハイブリッド退避 |
 
-任意の 7 クレート 4 層非循環 Rust ワークスペース（`crates/Cargo.toml`、`publish = false`、gem 除外）:
+任意の 8 クレート 4 層非循環 Rust ワークスペース（`crates/Cargo.toml`、`publish = false`、gem 除外）:
 
-- **L0**: `jekyll-modootoday-core`（`u32` 文字列インターナー、JSON エンベロープ、パス隔離、SHA-256）。
-- **L1**: `jekyll-modootoday-markdown`（`pulldown-cmark` GFM + Kramdown 互換）、`jekyll-modootoday-index`（`u32` アリーナ + `_data/build_index.json` v1）、`jekyll-modootoday-audit`（ストリーミング並列監査）。
-- **L2**: `jekyll-modootoday-render`（チャンクストリーミング HTML・Markdown 版出力、差分キャッシュ、分割 `sitemapindex`/`llms-<section>.txt`）。
-- **L3**: `jekyll-modootoday-ffi`（`libjekyll_modootoday.{so,dylib}`、`ABI_VERSION = 1`、`unsafe` は `src/abi.rs` のみ）および `jekyll-modootoday-cli`（`jekyll-modootoday` バイナリ）。
+- **L0**: `jekyll-modootoday-core`（`u32` 文字列インターナー、JSON エンベロープ、`SafeRoot` ディレクトリーキャッシュ・パス隔離、SHA-256）。
+- **L1**: `jekyll-modootoday-markdown`（`pulldown-cmark` GFM + Kramdown 互換）、`jekyll-modootoday-index`（`u32` アリーナ、並列 `scan.rs`、`_data/build_index.json` v1）、`jekyll-modootoday-audit`（`--baseurl=PREFIX` 対応ストリーミング並列監査）、Wave-2 `jekyll-modootoday-transform`（`#![forbid(unsafe_code)]`、`_includes/modootoday/markdown/components.html` のアラート・バッジ・kbd・図変換）。
+- **L2**: `jekyll-modootoday-render`（直接 `write_all` + `rayon::join` ストリーミング HTML・Markdown 版出力、`global_digest` スキップ対応差分キャッシュ、任意 `flat_urls`、分割 `sitemapindex`/`llms-<section>.txt`）。
+- **L3**: `jekyll-modootoday-ffi`（`libjekyll_modootoday.{so,dylib}`、`ABI_VERSION = 1`、`jekyll_modootoday_transform_html` を含む 9 個の C-ABI シンボル、`unsafe` は `src/abi.rs` のみ）および `jekyll-modootoday-cli`（`jekyll-modootoday` バイナリ）。
 
 トランスポート選択（`transport: auto | ffi | cli`）はインプロセス `Fiddle` FFI を優先し、CLI、純粋 Ruby の順にフォールバックします（`strict: true` を除く）。環境変数上書き: `JEKYLL_MODOOTODAY_LIB`、`JEKYLL_MODOOTODAY_BIN`、`JEKYLL_MODOOTODAY_TRANSPORT`、`JEKYLL_MODOOTODAY_REQUIRE_NATIVE`。
 
-ページ単位の差分キャッシュ（`.jekyll-cache/jekyll-theme-modootoday/v1/`）は `mtime+size` 高速判定と SHA-256 検証を使い、全体集計レイアウト（`llms`、`llms-full`、`sitemap`、`search`、`search-chunks`、`feed`、`podcast-feed`、`changelog-feed`、`schemamap`、`schema-feed`、`directory`、`blog`、`news`）は常にスキップします。ベンチマーク（`150p`、`1,000p`、`5,000p`、実 `docs/` `345p`、`10k`/`50k`/`100k`）は `script/bench/scale.rb` でコールド・ウォーム時間と最大 RSS を計測します。
+ページ単位の差分キャッシュ（`.jekyll-cache/jekyll-theme-modootoday/v1/`）と Track B の全 `page.output` `OutputCache`（`.jekyll-cache/jekyll-theme-modootoday/v1/pages/`）は `mtime+size` 高速判定と SHA-256 検証を使い、全体集計レイアウト（`llms`、`llms-full`、`sitemap`、`search`、`search-chunks`、`feed`、`podcast-feed`、`changelog-feed`、`schemamap`、`schema-feed`、`directory`、`blog`、`news`）は常にスキップします。ベンチマーク（`150p`、`1,000p`、`5,000p`、実 `docs/` `345p`、`10k`/`50k`/`100k`）は `script/bench/scale.rb`（任意 `--flat-urls`、`--audit`）でコールド・ウォーム時間と最大 RSS を計測します。実測 `100,000p` Tier-3 基準値: コールド `108.170s`、5 ページウォーム `3.383s`、最大 RSS `476.3 MiB`（Wave-2 再計測後に更新予定）。
 
 詳細は [学術出版とノートブック](../media/academic-publishing.ja.md)と [印刷と PDF の移行](../print-migration.ja.md) を参照してください。

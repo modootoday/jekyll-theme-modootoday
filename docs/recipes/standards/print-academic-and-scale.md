@@ -46,18 +46,18 @@ Opt in via `modootoday.build` (`false` by default) to scale across three tiers w
 | Tier | Target scale | Execution path |
 | --- | --- | --- |
 | Tier 1 (Track A) | 1–500 pages | Pure Liquid + Kramdown + Ruby Sass 3.7 (optional `_data/build_index.json` via `modootoday-stubs --precompute`) |
-| Tier 2 (Track B hybrid) | 500–5,000 pages | `JekyllThemeModootoday::Build::*` (`IndexGenerator`, `NavCache`, `DiffCache`, `MarkdownBridge`, `modootoday-check --jobs=N`) |
-| Tier 3 (Native streaming) | 5,000–100,000+ pages | `jekyll-modootoday build` CLI or `jekyll_modootoday_build_site` (`Fiddle` `.so`), `rayon` 2,048-page chunks, sharded `sitemapindex` (`<= 50,000` URLs/file), `fallback_paths` hybrid escape hatch |
+| Tier 2 (Track B hybrid) | 500–5,000 pages | `JekyllThemeModootoday::Build::*` (`IndexGenerator`, `NavCache` with `baseurl` support, `DiffCache`, `OutputCache` full `page.output` cache, `MarkdownBridge`, file-sharded `modootoday-check --jobs=N`) |
+| Tier 3 (Native streaming) | 5,000–100,000+ pages | `jekyll-modootoday build [--flat-urls]` CLI or `jekyll_modootoday_build_site` (`Fiddle` `.so`), `SafeRoot` dir cache + direct `write_all`, `rayon::join` 2,048-page chunks, parallel `scan.rs`, `global_digest` skip, sharded `sitemapindex` (`<= 50,000` URLs/file), `fallback_paths` hybrid escape hatch |
 
-The optional 7-crate, 4-layer acyclic Rust workspace (`crates/Cargo.toml`, `publish = false`, excluded from the gem):
+The optional 8-crate, 4-layer acyclic Rust workspace (`crates/Cargo.toml`, `publish = false`, excluded from the gem):
 
-- **L0**: `jekyll-modootoday-core` (`u32` string interner, JSON envelope, security/path containment, SHA-256).
-- **L1**: `jekyll-modootoday-markdown` (`pulldown-cmark` GFM + Kramdown compat), `jekyll-modootoday-index` (`u32` arena + `_data/build_index.json` v1), `jekyll-modootoday-audit` (streaming parallel audit).
-- **L2**: `jekyll-modootoday-render` (chunked streaming HTML/twin writer, diff cache, sharded `sitemapindex`/`llms-<section>.txt`).
-- **L3**: `jekyll-modootoday-ffi` (`libjekyll_modootoday.{so,dylib}`, `ABI_VERSION = 1`, `unsafe` confined to `src/abi.rs`) and `jekyll-modootoday-cli` (`jekyll-modootoday` binary).
+- **L0**: `jekyll-modootoday-core` (`u32` string interner, JSON envelope, `SafeRoot` dir cache + path containment, SHA-256).
+- **L1**: `jekyll-modootoday-markdown` (`pulldown-cmark` GFM + Kramdown compat), `jekyll-modootoday-index` (`u32` arena, parallel `scan.rs`, `_data/build_index.json` v1), `jekyll-modootoday-audit` (streaming parallel audit with `--baseurl=PREFIX`), and Wave-2 `jekyll-modootoday-transform` (`#![forbid(unsafe_code)]`, alerts/badges/kbd/figures matching `_includes/modootoday/markdown/components.html`).
+- **L2**: `jekyll-modootoday-render` (direct `write_all` + `rayon::join` streaming HTML/twin writer, diff cache with `global_digest` skip, optional `flat_urls`, sharded `sitemapindex`/`llms-<section>.txt`).
+- **L3**: `jekyll-modootoday-ffi` (`libjekyll_modootoday.{so,dylib}`, `ABI_VERSION = 1`, 9 C-ABI symbols incl. `jekyll_modootoday_transform_html`, `unsafe` confined to `src/abi.rs`) and `jekyll-modootoday-cli` (`jekyll-modootoday` binary).
 
 Transport selection (`transport: auto | ffi | cli`) prefers in-process `Fiddle` FFI, falls back to the CLI binary, then pure Ruby (unless `strict: true`). Environment overrides: `JEKYLL_MODOOTODAY_LIB`, `JEKYLL_MODOOTODAY_BIN`, `JEKYLL_MODOOTODAY_TRANSPORT`, `JEKYLL_MODOOTODAY_REQUIRE_NATIVE`.
 
-The page-level differential cache (`.jekyll-cache/jekyll-theme-modootoday/v1/`) uses an `mtime+size` fast-path verified by SHA-256 and always skips global aggregate layouts (`llms`, `llms-full`, `sitemap`, `search`, `search-chunks`, `feed`, `podcast-feed`, `changelog-feed`, `schemamap`, `schema-feed`, `directory`, `blog`, `news`). Benchmark tiers (`150p`, `1,000p`, `5,000p`, real `docs/` `345p`, plus `10k`/`50k`/`100k`) run via `script/bench/scale.rb` tracking cold wall time, warm edit time, and peak RSS.
+The page-level differential cache (`.jekyll-cache/jekyll-theme-modootoday/v1/`) and Track B full `page.output` `OutputCache` (`.jekyll-cache/jekyll-theme-modootoday/v1/pages/`) use an `mtime+size` fast-path verified by SHA-256 and always skip global aggregate layouts (`llms`, `llms-full`, `sitemap`, `search`, `search-chunks`, `feed`, `podcast-feed`, `changelog-feed`, `schemamap`, `schema-feed`, `directory`, `blog`, `news`). Benchmark tiers (`150p`, `1,000p`, `5,000p`, real `docs/` `345p`, plus `10k`/`50k`/`100k`) run via `script/bench/scale.rb` (with optional `--flat-urls` and `--audit`) tracking cold wall time, warm edit time, and peak RSS. Measured `100,000p` Tier-3 baseline: `108.170s` cold, `3.383s` warm 5-page edit, `476.3 MiB` peak RSS (Wave-2 numbers pending re-benchmark).
 
 See [Academic publishing](../media/academic-publishing.md) and [Print and PDF migration](../print-migration.md).

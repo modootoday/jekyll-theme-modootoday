@@ -2,7 +2,7 @@
 lang: ja
 permalink: /ja/guides/configuration/
 translation_of: true
-source_rev: sha256:41036b69374a
+source_rev: sha256:33e6d85b5658
 nav_order: 20
 title: 設定
 description: _config.yml の modootoday キーに書くサイト全体の設定をすべてまとめ、それぞれの既定値、変わる点、詳しく説明しているページを示します。
@@ -86,7 +86,7 @@ modootoday:
 | `indieweb` | オフ | **2.5** 任意の IndieWeb・Fediverse メタデータです（`fediverse_creator` `@user@host`、HTTPS 専用 `webmention` URL、任意の `h_card: true`）。未設定時は出力せず、設定時のみ `<meta name="fediverse:creator">` と `<link rel="webmention">` を出力します。[IndieWeb・スライド・対話型チャート](../recipes/media/indieweb-slides-and-charts.ja.md)を参照。 |
 | `comments` | オフ | **1.16** オプトインのクリック読み込み式コメントファサードです(`provider: giscus`、`repo: OWNER/REPO`、`repo_id`、`category`、`category_id`、任意で `mapping`、`strict`、`reactions_enabled`、`emit_metadata`、`input_position`、`lang`、`theme`、`discussion_url`)。ボタンをクリックするまでサードパーティへのリクエストを送りません。`post` と `news-article` では `comments: false` でない限り表示され、通常の `doc` では `comments: true` のときだけ表示されます。厳格な CSP では `script-src https://giscus.app` と `frame-src https://giscus.app` の例外が必要です。[CSP](../recipes/csp.ja.md#コメント)を参照してください。 |
 | `build_link` | `false` | **1.7** `true` なら、サイトをビルドしたコミットを「[commit] からビルド」と表示し、GitHub のそのコミットにリンクします。 |
-| `build` | `false` | 任意のデュアルトラックビルドエンジンです（`true` または `{index, nav_cache, diff_cache, markdown: kramdown\|native, transport: auto\|ffi\|cli, library, binary, strict}`）。事前計算 `_data/build_index.json`、安全なページ単位差分キャッシュ、任意のネイティブ `Fiddle` FFI または `jekyll-modootoday` CLI に対応します。[印刷・学術変換・規模ベンチマーク](../recipes/standards/print-academic-and-scale.ja.md#4-デュアルトラックビルドエンジンとネイティブワークスペース)を参照。 |
+| `build` | `false` | 任意のデュアルトラックビルドエンジンです（`true` または `{index, nav_cache, diff_cache, markdown: kramdown\|native, transport: auto\|ffi\|cli, library, binary, strict}`）。事前計算 `_data/build_index.json`、`baseurl` 対応 `NavCache`、安全なページ単位差分キャッシュと全 `page.output` `OutputCache`（`.jekyll-cache/jekyll-theme-modootoday/v1/pages/`）、任意のネイティブ `Fiddle` FFI（`jekyll_modootoday_transform_html` を含む）または `jekyll-modootoday` CLI に対応します。[印刷・学術変換・規模ベンチマーク](../recipes/standards/print-academic-and-scale.ja.md#4-デュアルトラックビルドエンジンとネイティブワークスペース)を参照。 |
 | `archive` | なし | `{tags: /tags/, categories: /categories/}` のようなタグ・カテゴリーページの URL。記事フッターのリンク先になる。[記事とアーカイブ](../reference/api.ja.md#記事とアーカイブ)を参照。 |
 | `mermaid` | 無効 | ```` ```mermaid ```` ブロックを図として描く。[図と数式のローダー](../recipes/figures/loaders.ja.md#組み込みローダー)を参照。 |
 | `diagrams` | `{dir: /assets/diagrams/, dark: true, source: details}` | [静的な Mermaid の図](../recipes/figures/math-diagrams.ja.md#静的な-mermaid-の図)の SVG を置く場所、ダークモード用の SVG があるかどうか、Mermaid のソースをページに残すかどうかを決める。 |

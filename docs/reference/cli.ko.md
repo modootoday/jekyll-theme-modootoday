@@ -2,7 +2,7 @@
 lang: ko
 permalink: /ko/reference/cli/
 translation_of: true
-source_rev: sha256:f3ce513ec408
+source_rev: sha256:d3368edf4018
 nav_order: 20
 title: 명령줄
 description: modootoday-check, modootoday-stubs, modootoday-marketplace의 모든 옵션과 각 종료 코드의 뜻을 정리합니다.
@@ -117,14 +117,15 @@ last_modified_at: 2026-12-25T06:34:53+00:00
 추가되는 빌드 엔진 플래그와 선택형 네이티브 `jekyll-modootoday` CLI입니다([인쇄, 학술 변환, 대규모 벤치마크](../recipes/standards/print-academic-and-scale.ko.md#4-이중-트랙-빌드-엔진과-네이티브-워크스페이스) 참고).
 
 - `modootoday-stubs SRC --precompute [--write | --check]`: Track A·B 모두에서 O(1) Liquid 조회를 쓰기 위한 `_data/build_index.json`(스키마 v1)을 결정론적으로 생성합니다.
-- `modootoday-check SRC SITE --jobs=N`: 표준 라이브러리 `Process.fork` + `IO.pipe`로 검사를 병렬 실행합니다(기본 `1`, 미지원 환경 순차 폴백, 결정론적 정렬 출력).
+- `modootoday-check SRC SITE --jobs=N`: 표준 라이브러리 `Process.fork` + `IO.pipe`와 HTML 파일 청크 샤딩으로 검사를 병렬 실행합니다(기본 `1`, 미지원 환경 순차 폴백, `--jobs=1`과 동일한 결정론적 출력).
 - `jekyll-modootoday`(`jekyll-theme-modootoday-native` 릴리스 아카이브의 선택형 네이티브 바이너리):
 
 | 명령 | 동작 |
 | --- | --- |
-| `jekyll-modootoday build` | 전체 네이티브 스트리밍 사이트 빌드(`rayon` 청크, 차분 캐시, `fallback_paths`, 샤딩 `sitemapindex`) |
+| `jekyll-modootoday build [--flat-urls]` | 전체 네이티브 스트리밍 사이트 빌드(`SafeRoot` 디렉터리 캐시 + 직접 `write_all`, `rayon::join` 청크, `global_digest` 생략 차분 캐시, 선택형 `--flat-urls`, `fallback_paths`, 샤딩 `sitemapindex`) |
 | `jekyll-modootoday batch` | `pulldown-cmark` + Kramdown 호환 계층으로 Markdown 일괄 변환 |
-| `jekyll-modootoday precompute` | `u32` 인터닝 그래프 기반 `_data/build_index.json` 스키마 v1 생성 |
-| `jekyll-modootoday audit` | 제한된 RSS 스트리밍 병렬 구조·링크·JSON-LD·사본 감사 |
+| `jekyll-modootoday precompute` | `u32` 인터닝 그래프와 병렬 `scan.rs` 기반 `_data/build_index.json` 스키마 v1 생성 |
+| `jekyll-modootoday transform` | `jekyll-modootoday-transform`으로 HTML 알림·배지·kbd·그림 변환(`jekyll_modootoday_transform_html` 대응) |
+| `jekyll-modootoday audit [--baseurl=PREFIX]` | 제한된 RSS 스트리밍 병렬 구조·링크(선택형 `baseurl` 접두사 제거)·JSON-LD·사본 감사 |
 | `jekyll-modootoday --version` | 네이티브 CLI 버전 출력 |
 | `jekyll-modootoday --abi-version` | C-ABI 버전(`1`) 출력 |

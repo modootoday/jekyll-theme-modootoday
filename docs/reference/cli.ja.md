@@ -2,7 +2,7 @@
 lang: ja
 permalink: /ja/reference/cli/
 translation_of: true
-source_rev: sha256:f3ce513ec408
+source_rev: sha256:d3368edf4018
 nav_order: 20
 title: コマンドライン
 description: modootoday-check、modootoday-stubs、modootoday-marketplace のすべてのオプションと各終了コードの意味をまとめます。
@@ -117,14 +117,15 @@ last_modified_at: 2026-12-25T06:34:53+00:00
 追加されるビルドエンジンフラグと任意のネイティブ `jekyll-modootoday` CLI です（[印刷・学術変換・規模ベンチマーク](../recipes/standards/print-academic-and-scale.ja.md#4-デュアルトラックビルドエンジンとネイティブワークスペース)を参照）。
 
 - `modootoday-stubs SRC --precompute [--write | --check]`: Track A・B の両方で O(1) Liquid 参照に使える `_data/build_index.json`（スキーマ v1）を決定論的に生成します。
-- `modootoday-check SRC SITE --jobs=N`: 標準ライブラリ `Process.fork` + `IO.pipe` で検査を並列実行します（既定 `1`、非対応環境は順次フォールバック、決定論的ソート出力）。
+- `modootoday-check SRC SITE --jobs=N`: 標準ライブラリ `Process.fork` + `IO.pipe` と HTML ファイルチャンク分割で検査を並列実行します（既定 `1`、非対応環境は順次フォールバック、`--jobs=1` と同一の決定論的出力）。
 - `jekyll-modootoday`（`jekyll-theme-modootoday-native` リリースアーカイブの任意ネイティブバイナリ）:
 
 | コマンド | 動作 |
 | --- | --- |
-| `jekyll-modootoday build` | 全ネイティブストリーミングビルド（`rayon` チャンク、差分キャッシュ、`fallback_paths`、分割 `sitemapindex`） |
+| `jekyll-modootoday build [--flat-urls]` | 全ネイティブストリーミングビルド（`SafeRoot` ディレクトリーキャッシュ + 直接 `write_all`、`rayon::join` チャンク、`global_digest` スキップ差分キャッシュ、任意 `--flat-urls`、`fallback_paths`、分割 `sitemapindex`） |
 | `jekyll-modootoday batch` | `pulldown-cmark` + Kramdown 互換層による Markdown 一括変換 |
-| `jekyll-modootoday precompute` | `u32` インターン化グラフによる `_data/build_index.json` スキーマ v1 生成 |
-| `jekyll-modootoday audit` | 制限 RSS のストリーミング並列構造・リンク・JSON-LD・Markdown 版監査 |
+| `jekyll-modootoday precompute` | `u32` インターン化グラフと並列 `scan.rs` による `_data/build_index.json` スキーマ v1 生成 |
+| `jekyll-modootoday transform` | `jekyll-modootoday-transform` による HTML アラート・バッジ・kbd・図変換（`jekyll_modootoday_transform_html` 対応） |
+| `jekyll-modootoday audit [--baseurl=PREFIX]` | 制限 RSS のストリーミング並列構造・リンク（任意 `baseurl` 接頭辞除去）・JSON-LD・Markdown 版監査 |
 | `jekyll-modootoday --version` | ネイティブ CLI バージョン出力 |
 | `jekyll-modootoday --abi-version` | C-ABI バージョン（`1`）出力 |

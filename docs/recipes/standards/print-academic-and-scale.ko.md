@@ -1,7 +1,7 @@
 ---
 lang: ko
 permalink: /ko/recipes/standards/print-academic-and-scale/
-source_rev: sha256:20ab43efc57b
+source_rev: sha256:1d40e9d1bda7
 translation_of: true
 nav_order: 110
 title: 인쇄, 학술 변환, 대규모 벤치마크
@@ -50,18 +50,18 @@ ruby script/bench/scale.rb --pages=1000
 | 단계 | 대상 규모 | 실행 경로 |
 | --- | --- | --- |
 | Tier 1 (Track A) | 1–500페이지 | 순수 Liquid + Kramdown + Ruby Sass 3.7(`modootoday-stubs --precompute`로 `_data/build_index.json` 선택 사용) |
-| Tier 2 (Track B 하이브리드) | 500–5,000페이지 | `JekyllThemeModootoday::Build::*`(`IndexGenerator`, `NavCache`, `DiffCache`, `MarkdownBridge`, `modootoday-check --jobs=N`) |
-| Tier 3 (네이티브 스트리밍) | 5,000–100,000+페이지 | `jekyll-modootoday build` CLI 또는 `jekyll_modootoday_build_site`(`Fiddle` `.so`), `rayon` 2,048페이지 청크, 샤딩 `sitemapindex`(`<= 50,000` URL/파일), `fallback_paths` 하이브리드 폴백 |
+| Tier 2 (Track B 하이브리드) | 500–5,000페이지 | `JekyllThemeModootoday::Build::*`(`IndexGenerator`, `baseurl` 지원 `NavCache`, `DiffCache`, 전체 `page.output` `OutputCache`, `MarkdownBridge`, 파일 샤딩 `modootoday-check --jobs=N`) |
+| Tier 3 (네이티브 스트리밍) | 5,000–100,000+페이지 | `jekyll-modootoday build [--flat-urls]` CLI 또는 `jekyll_modootoday_build_site`(`Fiddle` `.so`), `SafeRoot` 디렉터리 캐시 + 직접 `write_all`, `rayon::join` 2,048페이지 청크, 병렬 `scan.rs`, `global_digest` 생략, 샤딩 `sitemapindex`(`<= 50,000` URL/파일), `fallback_paths` 하이브리드 폴백 |
 
-선택형 7-크레이트 4계층 비순환 Rust 워크스페이스(`crates/Cargo.toml`, `publish = false`, gem 제외):
+선택형 8-크레이트 4계층 비순환 Rust 워크스페이스(`crates/Cargo.toml`, `publish = false`, gem 제외):
 
-- **L0**: `jekyll-modootoday-core`(`u32` 문자열 인터너, JSON 봉투, 경로 격리, SHA-256).
-- **L1**: `jekyll-modootoday-markdown`(`pulldown-cmark` GFM + Kramdown 호환), `jekyll-modootoday-index`(`u32` 아레나 + `_data/build_index.json` v1), `jekyll-modootoday-audit`(스트리밍 병렬 감사).
-- **L2**: `jekyll-modootoday-render`(청크 스트리밍 HTML/사본 작성기, 차분 캐시, 샤딩 `sitemapindex`/`llms-<section>.txt`).
-- **L3**: `jekyll-modootoday-ffi`(`libjekyll_modootoday.{so,dylib}`, `ABI_VERSION = 1`, `unsafe`는 `src/abi.rs` 전용) 및 `jekyll-modootoday-cli`(`jekyll-modootoday` 바이너리).
+- **L0**: `jekyll-modootoday-core`(`u32` 문자열 인터너, JSON 봉투, `SafeRoot` 디렉터리 캐시·경로 격리, SHA-256).
+- **L1**: `jekyll-modootoday-markdown`(`pulldown-cmark` GFM + Kramdown 호환), `jekyll-modootoday-index`(`u32` 아레나, 병렬 `scan.rs`, `_data/build_index.json` v1), `jekyll-modootoday-audit`(`--baseurl=PREFIX` 지원 스트리밍 병렬 감사), Wave-2 `jekyll-modootoday-transform`(`#![forbid(unsafe_code)]`, `_includes/modootoday/markdown/components.html` 알림·배지·kbd·그림 변환).
+- **L2**: `jekyll-modootoday-render`(직접 `write_all` + `rayon::join` 스트리밍 HTML/사본 작성기, `global_digest` 생략 차분 캐시, 선택형 `flat_urls`, 샤딩 `sitemapindex`/`llms-<section>.txt`).
+- **L3**: `jekyll-modootoday-ffi`(`libjekyll_modootoday.{so,dylib}`, `ABI_VERSION = 1`, `jekyll_modootoday_transform_html` 포함 9개 C-ABI 심볼, `unsafe`는 `src/abi.rs` 전용) 및 `jekyll-modootoday-cli`(`jekyll-modootoday` 바이너리).
 
 전송 선택(`transport: auto | ffi | cli`)은 인프로세스 `Fiddle` FFI를 우선 사용하고 CLI, 순수 Ruby 순으로 폴백합니다(`strict: true` 제외). 환경 변수 재정의: `JEKYLL_MODOOTODAY_LIB`, `JEKYLL_MODOOTODAY_BIN`, `JEKYLL_MODOOTODAY_TRANSPORT`, `JEKYLL_MODOOTODAY_REQUIRE_NATIVE`.
 
-페이지 단위 차분 캐시(`.jekyll-cache/jekyll-theme-modootoday/v1/`)는 `mtime+size` 빠른 경로와 SHA-256 검증을 사용하며 전역 집계 레이아웃(`llms`, `llms-full`, `sitemap`, `search`, `search-chunks`, `feed`, `podcast-feed`, `changelog-feed`, `schemamap`, `schema-feed`, `directory`, `blog`, `news`)은 항상 건너뜁니다. 벤치마크(`150p`, `1,000p`, `5,000p`, 실제 `docs/` `345p`, `10k`/`50k`/`100k`)는 `script/bench/scale.rb`로 콜드/웜 시간과 최대 RSS를 측정합니다.
+페이지 단위 차분 캐시(`.jekyll-cache/jekyll-theme-modootoday/v1/`)와 Track B 전체 `page.output` `OutputCache`(`.jekyll-cache/jekyll-theme-modootoday/v1/pages/`)는 `mtime+size` 빠른 경로와 SHA-256 검증을 사용하며 전역 집계 레이아웃(`llms`, `llms-full`, `sitemap`, `search`, `search-chunks`, `feed`, `podcast-feed`, `changelog-feed`, `schemamap`, `schema-feed`, `directory`, `blog`, `news`)은 항상 건너뜁니다. 벤치마크(`150p`, `1,000p`, `5,000p`, 실제 `docs/` `345p`, `10k`/`50k`/`100k`)는 `script/bench/scale.rb`(선택형 `--flat-urls`, `--audit`)로 콜드/웜 시간과 최대 RSS를 측정합니다. 측정된 `100,000p` Tier-3 기준치: 콜드 `108.170s`, 5페이지 웜 `3.383s`, 최대 RSS `476.3 MiB`(Wave-2 재측정 후 갱신 예정).
 
 자세한 내용은 [학술 출판과 노트북](../media/academic-publishing.ko.md)과 [인쇄 및 PDF 마이그레이션](../print-migration.ko.md)을 참고하세요.
