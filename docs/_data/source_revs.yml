@@ -21,7 +21,7 @@
 "/guides/tools/theme-customizer/": sha256:f747622182f0
 "/guides/translate-site/": sha256:44b297db3891
 "/guides/translation/": sha256:b9e722e19688
-"/guides/upgrade/": sha256:ad65182079a9
+"/guides/upgrade/": sha256:80edf230fbcb
 "/layouts/": sha256:fa8836cac047
 "/layouts/blog-news/": sha256:50a072721d9f
 "/layouts/blog-news/archive/": sha256:0dd9a86de101
@@ -111,7 +111,7 @@
 "/recipes/standards/edge-headers/": sha256:ac09c4f89180
 "/recipes/standards/mcp-bridge/": sha256:8b4f60aaf438
 "/recipes/standards/pagefind-and-hashing/": sha256:ec4193d352d6
-"/recipes/standards/print-academic-and-scale/": sha256:442a804377f9
+"/recipes/standards/print-academic-and-scale/": sha256:47ca2ddd4e58
 "/recipes/standards/sveltia-cms/": sha256:1db09c217325
 "/recipes/system/": sha256:a4092b351184
 "/recipes/updates/": sha256:c7843d387e8f
@@ -120,7 +120,7 @@
 "/reference/api/": sha256:8ec714ef475b
 "/reference/changelog/": sha256:a6ae06fb7d25
 "/reference/cli/": sha256:d3368edf4018
-"/reference/roadmap/": sha256:7ca8d2f79127
+"/reference/roadmap/": sha256:4d13408ead4f
 "/reference/rules/": sha256:141e47eea414
 "/reference/showcase/": sha256:fd1e8c876d6c
 "/tags/": sha256:abbfd196c0da

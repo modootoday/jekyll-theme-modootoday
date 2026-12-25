@@ -13,6 +13,7 @@ The content rules have their own version header (`md-components v1`) in [RULES.m
 - Add NavCache baseurl, OutputCache, HTML-sharded parallel check, and transform bridge
 - Add jekyll-modootoday-transform crate and 9th C-ABI symbol
 - Add baseurl AuditConfig, anchor/scheme checks, and parallel walk
+- Complete Wave-3 v2.6.0 zero-residual finish
 
 ### Changed
 
