@@ -51,7 +51,7 @@ Both modes: preload hints first (assets/preload.html), the site's own sheets (as
 <link rel="stylesheet" href="{{ mt_asset_url }}">
 {%- endif -%}
 {%- assign _mt_print = site.modootoday.print -%}{%- assign _mt_print_on = false -%}{%- if _mt_print and _mt_print != false -%}{%- assign _mt_print_on = true -%}{%- endif -%}
-{%- assign _mt_pstyle = nil -%}{%- if page.print == "workbook" or page.print == "paper" -%}{%- assign _mt_pstyle = page.print -%}{%- endif -%}
+{%- assign _mt_pstyle = nil -%}{%- if page.print == "workbook" or page.print == "paper" -%}{%- assign _mt_pstyle = page.print -%}{%- elsif page.print.style == "workbook" or page.print.style == "paper" -%}{%- assign _mt_pstyle = page.print.style -%}{%- endif -%}
 {%- assign _mt_has_psec = false -%}{%- assign _mt_has_ponly = false -%}
 {%- for _s in page.sections -%}{%- if _s.print == false or _s.print == "only" or _s.print.break or _s.print.page -%}{%- assign _mt_has_psec = true -%}{%- if _s.print == "only" -%}{%- assign _mt_has_ponly = true -%}{%- endif -%}{%- endif -%}{%- endfor -%}
 {%- if _mt_print_on -%}{%- if _mt_pstyle == "paper" or _mt_has_ponly -%}{%- include modootoday/assets/url.html path="/assets/css/modootoday/print/screen.css" %}

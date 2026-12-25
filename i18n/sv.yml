@@ -1,0 +1,222 @@
+# Swedish interface strings for the modoo.today theme. Matches i18n/en.yml keys and placeholders.
+language: Svenska
+direction: ltr
+skip: Hoppa till innehåll
+new_window: {hint: "öppnas i nytt fönster", open: "Öppna i nytt fönster"}
+callout: {note: Notering, tip: Tips, important: Viktigt, warning: Varning, caution: Aktsamhet}
+status: {available: Tillgänglig, partial: Delvis, planned: Planerad}
+task: {done: Klar, open: Öppen}
+tabs: {label: Alternativ}
+toc: {label: På denna sida}
+anchor: {label: "Länk till avsnitt: [name]"}
+theme: {toggle: Mörkt läge}
+sidebar: {label: "Dokumentation"}
+page_actions: {label: "Sidåtgärder", copy: "Kopiera sida", copy_ai: "Kopiera för AI", view: "Visa som Markdown", source: "Källa", offline_save: "Gör tillgänglig offline", offline_saved: "Sparad för offlineläsning", offline_remove: "Ta bort offlinekopia", offline_removed: "Offlinekopia borttagen", print: "Skriv ut / Spara som PDF"}
+breadcrumb: {label: Brödsmulor}
+nav: {label: Huvudmeny, back_to_top: Till toppen, menu: Meny}
+pagination: {label: Sidor, prev: Föregående, next: Nästa}
+code: {copy: Kopiera, copied: Kopierad, label: Kod, file: Fil}
+table: {label: Tabell}
+diagram: {label: Diagram, source: Diagramkälla}
+math: {label: "Formel [n]"}
+search: {label: Sök}
+filter: {label: "Filter", count: "[n] visas"}
+page: {edit: Redigera sidan, updated: Senast uppdaterad, built: "Byggd från [commit]", issue: "Rapportera ett fel", helpful: "Var den här sidan hjälpsam?", helpful_yes: "Ja", helpful_no: "Nej", discuss: "Diskutera"}
+languages: {label: Språk}
+post: {date_format: "%Y-%m-%d", author: Om författaren, related: Relaterade inlägg, share: Dela}
+fallback: {notice: "Den här sidan är inte översatt ännu och visas på engelska."}
+archive:
+  years: "År"
+  tags: "Taggar"
+  categories: "Kategorier"
+  posts: "inlägg"
+  empty: "Inga inlägg ännu."
+blog:
+  featured: "Utvalt"
+  read_more: "Läs mer"
+  reading_time: "[n] min läsning"
+  by: "Av"
+  updated: "Uppdaterad"
+  newer: "Nyare inlägg"
+  older: "Äldre inlägg"
+  related: "Relaterade inlägg"
+  series: "Serie"
+  series_part: "Del [n] av [total]"
+  share: "Kopiera länk"
+  copied: "Länk kopierad"
+  feed: "Flöde"
+  subscribe: "Prenumerera (Atom)"
+  latest: "Senaste"
+  breaking: "Senaste nytt"
+  live: "Live"
+  correction: "Rättelse"
+  sources: "Källor"
+  more: "Mer i [section]"
+  authors: "Författare"
+filetree: {label: Filträd}
+gallery: {close: Stäng}
+zoom: {open: "[name], visa större"}
+embed: {title: Inbäddat innehåll, notice: "Laddas först när du väljer det. Källa:"}
+pricing: {recommended: Rekommenderas}
+banner: {label: Meddelande, release: "[version] är ute.", release_link: "Nyheter"}
+footnote: {back: Tillbaka till referens}
+progress: {label: Förlopp}
+subscribe: {email: E-postadress, submit: Prenumerera}
+params: {required: Obligatoriskt}
+chart: {data: Diagramdata}
+widget: {fallback: "Detta interaktiva innehåll kräver JavaScript."}
+region: {named: "[label], [name]", nth: "[name] [n]"}
+loading: {label: Laddar…}
+answer: {summary: "Sammanfattning"}
+a11y:
+  standard: "Standard"
+  status: "Överensstämmelse"
+  full: "Fullt förenlig"
+  partial: "Delvis förenlig"
+  non: "Inte förenlig"
+  not_assessed: "Inte bedömd"
+  assessment: "Bedömningsmetod"
+  self: "Självutvärdering"
+  external: "Extern utvärdering"
+  technologies: "Tekniker som används"
+  report: "Utvärderingsrapport"
+  date: "Utlåtandedatum"
+  limitations: "Kända begränsningar"
+  reason: "Orsak"
+  pair: "[label]: [text]"
+  alternative: "Alternativ"
+  feedback: "Återkoppling"
+  phone: "Telefon"
+  response: "Svarstid"
+  complaints: "Formella klagomål"
+  organization: "Organisation"
+  plan: "Vad vi gör åt det"
+  compatible: "Kompatibel med"
+  incompatible: "Inte kompatibel med"
+pages:
+  not_found: "Sidan hittades inte"
+  not_found_text: "Sidan du begärde finns inte eller har flyttats."
+  gone: "Sidan borttagen"
+  gone_text: "Den här sidan har tagits bort avsiktligt och kommer inte tillbaka."
+  error: "Något gick fel"
+  error_text: "Servern kunde inte visa sidan. Försök igen om en stund."
+  home: "Gå till startsidan"
+  moved: "Den här sidan har flyttats."
+  moved_link: "Fortsätt till den nya sidan"
+  search_hint: "Skriv minst två bokstäver för att söka."
+layouts:
+  all: "Alla"
+  filter: "Filtrera efter"
+  role: "Roll"
+  client: "Kund"
+  year: "År"
+  stack: "Verktyg"
+  links: "Länkar"
+  location: "Plats"
+  employment: "Anställningsform"
+  employment_full_time: "Heltid"
+  employment_part_time: "Deltid"
+  employment_contractor: "Konsult"
+  employment_temporary: "Tillfällig"
+  employment_intern: "Praktik"
+  employment_volunteer: "Volontär"
+  employment_per_diem: "Timanställd"
+  employment_other: "Annat"
+  salary: "Lön"
+  salary_from: "Från [n]"
+  salary_up_to: "Upp till [n]"
+  posted: "Publicerad"
+  deadline: "Sök senast"
+  apply: "Ansök"
+  starts: "Startar"
+  ends: "Slutar"
+  venue: "Lokal"
+  online: "Online"
+  agenda: "Program"
+  tickets: "Köp biljetter"
+  price: "Pris"
+  free: "Gratis"
+  releases_feed: "GitHub-versioner (Atom)"
+  calendar: "Lägg till i kalender"
+  episode: "Avsnitt [n]"
+  season: "Säsong [n]"
+  duration: "Längd"
+  listen: "Lyssna"
+  transcript: "Transkript"
+  monthly: "Månadsvis"
+  yearly: "Årsvis"
+  billing: "Faktureringsperiod"
+  popular: "Mest populär"
+  download: "Ladda ner"
+  version: "Version"
+  colors: "Färger"
+  assets: "Tillgångar"
+  send: "Skicka"
+  name: "Namn"
+  email: "E-post"
+  message: "Meddelande"
+  contact: "Kontakt"
+  added: "Tillagd"
+  changed: "Ändrad"
+  fixed: "Åtgärdad"
+  removed: "Borttagen"
+  security: "Säkerhet"
+  now: "Nu"
+  next: "Nästa"
+  later: "Senare"
+  letters: "Hoppa till bokstav"
+  lessons: "Lektioner"
+  start: "Starta kursen"
+  minutes: "[n] min"
+  module: "Modul [n]"
+  chapter: "Kapitel [n]"
+  effective: "Gäller från"
+  experience: "Erfarenhet"
+  education: "Utbildning"
+  skills: "Färdigheter"
+  present: "Nuvarande"
+  loading: "Laddar…"
+  contents: "Innehåll"
+showcase:
+  region: "Temapresentation"
+  theme: "modoo.today tema"
+  demo: "livedemo"
+  docs: "Dokumentation"
+  docs_short: "Docs"
+  use: "Använd denna mall"
+  dismiss: "Dölj för detta besök"
+  starters: {docs: "Dokumentationsmall", blog: "Bloggmall", landing: "Landningssida", saas: "SaaS-mall", help-center: "Hjälpcentermall", portfolio: "Portföljmall", company: "Företagsmall", oss: "Öppen källkod-mall", course: "Kursmall", newsroom: "Nyhetsrumsmall", conference: "Konferensmall", podcast: "Podcastmall", marketplace: "Marknadsplatsmall", print: "Utskriftsmall"}
+pwa:
+  offline_title: "Du är offline"
+  offline_text: "Den här sidan är inte sparad på enheten. Kontrollera anslutningen och försök igen."
+  offline_pages: "Sidor du kan läsa offline"
+  retry: "Försök igen"
+  update: "En ny version av webbplatsen är klar."
+  reload: "Ladda om"
+  later: "Senare"
+  offline_notice: "Du är offline. Besökta sidor fungerar fortfarande."
+  close: "Stäng"
+  install: "Installera"
+  install_hint: "Din webbläsare kan också installera webbplatsen från menyn eller dela-menyn."
+  push_enable: "Aktivera aviseringar"
+  push_disable: "Inaktivera aviseringar"
+  push_enabled: "Aviseringar är aktiverade."
+  push_disabled: "Aviseringar är inaktiverade."
+  push_denied: "Aviseringar är blockerade i webbläsarinställningarna."
+  push_unsupported: "Push-aviseringar stöds inte i den här webbläsaren."
+  push_error: "Kunde inte uppdatera aviseringsinställningar. Försök igen."
+translation:
+  note: "Den här sidan är en översättning av [original]; vid avvikelser gäller originalet."
+  original: "originalsidan"
+  outdated: "Översättningen kan vara inaktuell; se [original] för senaste versionen."
+repo: {stars: "Stjärnor", forks: "Förgreningar", license: "Licens", release: "Version", contributors: "Bidragsgivare"}
+comments: {label: "Kommentarer", load: "Läs in kommentarer", notice: "Kommentarer laddas från giscus.app. Inga externa förfrågningar görs förrän du klickar."}
+versions:
+  label: "Version"
+  older: "Du visar dokumentation för [version]. Se [latest] för aktuell version."
+  preview: "Du visar förhandsversion av dokumentation för [version]. Se [latest] för aktuell version."
+  latest: "senaste versionen"
+print:
+  figure: "Figur"
+  keywords: "Nyckelord"
+  table: "Tabell"

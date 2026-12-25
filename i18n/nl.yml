@@ -1,0 +1,222 @@
+# Dutch interface strings for the modoo.today theme. Matches i18n/en.yml keys and placeholders.
+language: Nederlands
+direction: ltr
+skip: Ga naar inhoud
+new_window: {hint: "opent in een nieuw venster", open: "Openen in nieuw venster"}
+callout: {note: Opmerking, tip: Tip, important: Belangrijk, warning: Waarschuwing, caution: Let op}
+status: {available: Beschikbaar, partial: Gedeeltelijk, planned: Gepland}
+task: {done: Klaar, open: Open}
+tabs: {label: Opties}
+toc: {label: Op deze pagina}
+anchor: {label: "Link naar sectie: [name]"}
+theme: {toggle: Donkere modus}
+sidebar: {label: "Docs"}
+page_actions: {label: "Pagina-acties", copy: "Pagina kopiëren", copy_ai: "Kopiëren voor AI", view: "Bekijken als Markdown", source: "Bron", offline_save: "Offline beschikbaar maken", offline_saved: "Opgeslagen voor offline lezen", offline_remove: "Offline kopie verwijderen", offline_removed: "Offline kopie verwijderd", print: "Afdrukken / Opslaan als PDF"}
+breadcrumb: {label: Broodkruimelpad}
+nav: {label: Hoofdmenu, back_to_top: Naar boven, menu: Menu}
+pagination: {label: Pagina's, prev: Vorige, next: Volgende}
+code: {copy: Kopiëren, copied: Gekopieerd, label: Code, file: Bestand}
+table: {label: Tabel}
+diagram: {label: Diagram, source: Diagrambron}
+math: {label: "Formule [n]"}
+search: {label: Zoeken}
+filter: {label: "Filter", count: "[n] getoond"}
+page: {edit: Deze pagina bewerken, updated: Laatst bijgewerkt, built: "Gebouwd van [commit]", issue: "Probleem melden", helpful: "Was deze pagina nuttig?", helpful_yes: "Ja", helpful_no: "Nee", discuss: "Bespreken"}
+languages: {label: Talen}
+post: {date_format: "%Y-%m-%d", author: Over de auteur, related: Gerelateerde berichten, share: Delen}
+fallback: {notice: "Deze pagina is nog niet vertaald en wordt in het Engels getoond."}
+archive:
+  years: "Jaren"
+  tags: "Tags"
+  categories: "Categorieën"
+  posts: "berichten"
+  empty: "Nog geen berichten."
+blog:
+  featured: "Uitgelicht"
+  read_more: "Lees meer"
+  reading_time: "[n] min lezen"
+  by: "Door"
+  updated: "Bijgewerkt"
+  newer: "Nieuwere berichten"
+  older: "Oudere berichten"
+  related: "Gerelateerde berichten"
+  series: "Reeks"
+  series_part: "Deel [n] van [total]"
+  share: "Link kopiëren"
+  copied: "Link gekopieerd"
+  feed: "Feed"
+  subscribe: "Abonneren (Atom)"
+  latest: "Laatste"
+  breaking: "Laatste nieuws"
+  live: "Live"
+  correction: "Correctie"
+  sources: "Bronnen"
+  more: "Meer in [section]"
+  authors: "Auteurs"
+filetree: {label: Bestandsboom}
+gallery: {close: Sluiten}
+zoom: {open: "[name], groter bekijken"}
+embed: {title: Ingesloten inhoud, notice: "Laadt pas wanneer je het kiest. Bron:"}
+pricing: {recommended: Aanbevolen}
+banner: {label: Aankondiging, release: "[version] is uit.", release_link: "Wat is er nieuw"}
+footnote: {back: Terug naar verwijzing}
+progress: {label: Voortgang}
+subscribe: {email: E-mailadres, submit: Abonneren}
+params: {required: Vereist}
+chart: {data: Grafiekgegevens}
+widget: {fallback: "Deze interactieve inhoud vereist JavaScript."}
+region: {named: "[label], [name]", nth: "[name] [n]"}
+loading: {label: Laden…}
+answer: {summary: "Samenvatting"}
+a11y:
+  standard: "Standaard"
+  status: "Conformiteitsstatus"
+  full: "Volledig conform"
+  partial: "Gedeeltelijk conform"
+  non: "Niet conform"
+  not_assessed: "Niet beoordeeld"
+  assessment: "Beoordelingsmethode"
+  self: "Zelfevaluatie"
+  external: "Externe evaluatie"
+  technologies: "Gebruikte technologieën"
+  report: "Evaluatierapport"
+  date: "Datum verklaring"
+  limitations: "Bekende beperkingen"
+  reason: "Reden"
+  pair: "[label]: [text]"
+  alternative: "Alternatief"
+  feedback: "Feedback"
+  phone: "Telefoon"
+  response: "Reactietijd"
+  complaints: "Formele klachten"
+  organization: "Organisatie"
+  plan: "Wat we eraan doen"
+  compatible: "Compatibel met"
+  incompatible: "Niet compatibel met"
+pages:
+  not_found: "Pagina niet gevonden"
+  not_found_text: "De opgevraagde pagina bestaat niet of is verplaatst."
+  gone: "Pagina verwijderd"
+  gone_text: "Deze pagina is bewust verwijderd en komt niet terug."
+  error: "Er ging iets mis"
+  error_text: "De server kon deze pagina niet tonen. Probeer het later opnieuw."
+  home: "Naar de startpagina"
+  moved: "Deze pagina is verplaatst."
+  moved_link: "Ga verder naar de nieuwe pagina"
+  search_hint: "Typ minstens twee letters om te zoeken."
+layouts:
+  all: "Alle"
+  filter: "Filteren op"
+  role: "Rol"
+  client: "Klant"
+  year: "Jaar"
+  stack: "Tools"
+  links: "Links"
+  location: "Locatie"
+  employment: "Dienstverband"
+  employment_full_time: "Voltijd"
+  employment_part_time: "Deeltijd"
+  employment_contractor: "Freelance"
+  employment_temporary: "Tijdelijk"
+  employment_intern: "Stage"
+  employment_volunteer: "Vrijwilliger"
+  employment_per_diem: "Op oproep"
+  employment_other: "Overig"
+  salary: "Salaris"
+  salary_from: "Vanaf [n]"
+  salary_up_to: "Tot [n]"
+  posted: "Geplaatst"
+  deadline: "Solliciteren voor"
+  apply: "Solliciteren"
+  starts: "Begint"
+  ends: "Eindigt"
+  venue: "Locatie"
+  online: "Online"
+  agenda: "Programma"
+  tickets: "Tickets kopen"
+  price: "Prijs"
+  free: "Gratis"
+  releases_feed: "GitHub-releases (Atom)"
+  calendar: "Toevoegen aan agenda"
+  episode: "Aflevering [n]"
+  season: "Seizoen [n]"
+  duration: "Duur"
+  listen: "Luisteren"
+  transcript: "Transcript"
+  monthly: "Maandelijks"
+  yearly: "Jaarlijks"
+  billing: "Factureringsperiode"
+  popular: "Meest populair"
+  download: "Downloaden"
+  version: "Versie"
+  colors: "Kleuren"
+  assets: "Bestanden"
+  send: "Verzenden"
+  name: "Naam"
+  email: "E-mail"
+  message: "Bericht"
+  contact: "Contact"
+  added: "Toegevoegd"
+  changed: "Gewijzigd"
+  fixed: "Opgelost"
+  removed: "Verwijderd"
+  security: "Beveiliging"
+  now: "Nu"
+  next: "Volgende"
+  later: "Later"
+  letters: "Ga naar letter"
+  lessons: "Lessen"
+  start: "Start de cursus"
+  minutes: "[n] min"
+  module: "Module [n]"
+  chapter: "Hoofdstuk [n]"
+  effective: "Ingangsdatum"
+  experience: "Ervaring"
+  education: "Opleiding"
+  skills: "Vaardigheden"
+  present: "Heden"
+  loading: "Laden…"
+  contents: "Inhoud"
+showcase:
+  region: "Thema-showcase"
+  theme: "modoo.today thema"
+  demo: "live demo"
+  docs: "Documentatie"
+  docs_short: "Docs"
+  use: "Gebruik deze starter"
+  dismiss: "Verbergen voor dit bezoek"
+  starters: {docs: "Docs-starter", blog: "Blog-starter", landing: "Landing-starter", saas: "SaaS-starter", help-center: "Helpcentrum-starter", portfolio: "Portfolio-starter", company: "Bedrijfs-starter", oss: "Open source-starter", course: "Cursus-starter", newsroom: "Nieuwsredactie-starter", conference: "Conferentie-starter", podcast: "Podcast-starter", marketplace: "Marktplaats-starter", print: "Print-starter"}
+pwa:
+  offline_title: "Je bent offline"
+  offline_text: "Deze pagina is niet op dit apparaat opgeslagen. Controleer je verbinding en probeer het opnieuw."
+  offline_pages: "Pagina's die je offline kunt lezen"
+  retry: "Opnieuw proberen"
+  update: "Er is een nieuwe versie van deze site beschikbaar."
+  reload: "Herladen"
+  later: "Later"
+  offline_notice: "Je bent offline. Bezochte pagina's blijven beschikbaar."
+  close: "Sluiten"
+  install: "Installeren"
+  install_hint: "Je browser kan deze site ook installeren via het menu of de deelknop."
+  push_enable: "Meldingen inschakelen"
+  push_disable: "Meldingen uitschakelen"
+  push_enabled: "Meldingen zijn ingeschakeld."
+  push_disabled: "Meldingen zijn uitgeschakeld."
+  push_denied: "Meldingen zijn geblokkeerd in je browserinstellingen."
+  push_unsupported: "Pushmeldingen zijn niet beschikbaar in deze browser."
+  push_error: "Kon meldingsinstellingen niet bijwerken. Probeer het opnieuw."
+translation:
+  note: "Deze pagina is een vertaling van de [original]; bij verschillen geldt het origineel."
+  original: "oorspronkelijke pagina"
+  outdated: "Deze vertaling is mogelijk verouderd; bekijk de [original] voor de nieuwste versie."
+repo: {stars: "Sterren", forks: "Forks", license: "Licentie", release: "Release", contributors: "Bijdragers"}
+comments: {label: "Reacties", load: "Reacties laden", notice: "Reacties worden geladen via giscus.app. Er worden geen externe verzoeken gedaan totdat je klikt."}
+versions:
+  label: "Versie"
+  older: "Je bekijkt documentatie voor [version]. Zie de [latest] voor de huidige release."
+  preview: "Je bekijkt voorlopige documentatie voor [version]. Zie de [latest] voor de huidige release."
+  latest: "nieuwste versie"
+print:
+  figure: "Figuur"
+  keywords: "Trefwoorden"
+  table: "Tabel"

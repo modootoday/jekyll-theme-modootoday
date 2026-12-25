@@ -573,14 +573,14 @@
       ]
     },
     "/assets/css/modootoday/print/paged.css": {
-      "hash": "8e3caf202679",
+      "hash": "7156f89d7306",
       "bytes": 1343,
       "deps": [
         "_sass/modootoday/print/_paged.scss"
       ]
     },
     "/assets/css/modootoday/print/paper.css": {
-      "hash": "57750bc6ac7c",
+      "hash": "b34483162530",
       "bytes": 140,
       "deps": [
         "_sass/modootoday/print/_paper.scss"

@@ -1,0 +1,6 @@
+---
+layout: twin
+twin_of: print-academic-and-scale.md
+path: recipes/standards/print-academic-and-scale.md.txt
+permalink: /recipes/standards/print-academic-and-scale/index.md
+---

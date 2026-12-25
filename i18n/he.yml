@@ -1,0 +1,222 @@
+# Hebrew (RTL) interface strings for the modoo.today theme. Matches i18n/en.yml keys and placeholders.
+language: עברית
+direction: rtl
+skip: דלג לתוכן
+new_window: {hint: "נפתח בחלון חדש", open: "פתח בחלון חדש"}
+callout: {note: הערה, tip: טיפ, important: חשוב, warning: אזהרה, caution: זהירות}
+status: {available: זמין, partial: חלקי, planned: מתוכנן}
+task: {done: בוצע, open: פתוח}
+tabs: {label: אפשרויות}
+toc: {label: בעמוד זה}
+anchor: {label: "קישור למקטע: [name]"}
+theme: {toggle: מצב כהה}
+sidebar: {label: "תיעוד"}
+page_actions: {label: "פעולות עמוד", copy: "העתק עמוד", copy_ai: "העתק ל-AI", view: "הצג כ-Markdown", source: "מקור", offline_save: "שמור לקריאה לא מקוונת", offline_saved: "נשמר לקריאה לא מקוונת", offline_remove: "הסר עותק לא מקוון", offline_removed: "העותק הלא מקוון הוסר", print: "הדפסה / שמירה כ-PDF"}
+breadcrumb: {label: פירורי לחם}
+nav: {label: ראשי, back_to_top: חזרה למעלה, menu: תפריט}
+pagination: {label: עמודים, prev: הקודם, next: הבא}
+code: {copy: העתק, copied: הועתק, label: קוד, file: קובץ}
+table: {label: טבלה}
+diagram: {label: תרשים, source: מקור התרשים}
+math: {label: "נוסחה [n]"}
+search: {label: חיפוש}
+filter: {label: "סינון", count: "[n] מוצגים"}
+page: {edit: ערוך עמוד זה, updated: עודכן לאחרונה, built: "נבנה מתוך [commit]", issue: "דווח על תקלה", helpful: "האם עמוד זה עזר?", helpful_yes: "כן", helpful_no: "לא", discuss: "דיון"}
+languages: {label: שפות}
+post: {date_format: "%Y-%m-%d", author: על המחבר, related: פוסטים קשורים, share: שיתוף}
+fallback: {notice: "עמוד זה טרם תורגם, ולכן הוא מוצג באנגלית."}
+archive:
+  years: "שנים"
+  tags: "תגיות"
+  categories: "קטגוריות"
+  posts: "פוסטים"
+  empty: "אין פוסטים עדיין."
+blog:
+  featured: "מומלץ"
+  read_more: "קרא עוד"
+  reading_time: "[n] דקות קריאה"
+  by: "מאת"
+  updated: "עודכן"
+  newer: "פוסטים חדשים יותר"
+  older: "פוסטים ישנים יותר"
+  related: "פוסטים קשורים"
+  series: "סדרה"
+  series_part: "חלק [n] מתוך [total]"
+  share: "העתק קישור"
+  copied: "הקישור הועתק"
+  feed: "פיד"
+  subscribe: "הרשמה (Atom)"
+  latest: "האחרונים"
+  breaking: "מבזק"
+  live: "חי"
+  correction: "תיקון"
+  sources: "מקורות"
+  more: "עוד ב-[section]"
+  authors: "מחברים"
+filetree: {label: עץ קבצים}
+gallery: {close: סגור}
+zoom: {open: "[name], תצוגה מוגדלת"}
+embed: {title: תוכן מוטמע, notice: "נטען רק לאחר בחירה. מקור:"}
+pricing: {recommended: מומלץ}
+banner: {label: הודעה, release: "[version] יצא לאור.", release_link: "מה חדש"}
+footnote: {back: חזרה להערה}
+progress: {label: התקדמות}
+subscribe: {email: כתובת אימייל, submit: הרשמה}
+params: {required: נדרש}
+chart: {data: נתוני תרשים}
+widget: {fallback: "תוכן אינטראקטיבי זה דורש JavaScript."}
+region: {named: "[label], [name]", nth: "[name] [n]"}
+loading: {label: טוען…}
+answer: {summary: "סיכום"}
+a11y:
+  standard: "תקן"
+  status: "סטטוס תאימות"
+  full: "תאימות מלאה"
+  partial: "תאימות חלקית"
+  non: "אינו תואם"
+  not_assessed: "לא הוערך"
+  assessment: "שיטת הערכה"
+  self: "הערכה עצמית"
+  external: "הערכה חיצונית"
+  technologies: "טכנולוגיות בשימוש"
+  report: "דוח הערכה"
+  date: "תאריך ההצהרה"
+  limitations: "מגבלות ידועות"
+  reason: "סיבה"
+  pair: "[label]: [text]"
+  alternative: "חלופה"
+  feedback: "משוב"
+  phone: "טלפון"
+  response: "זמן תגובה"
+  complaints: "תלונות רשמיות"
+  organization: "ארגון"
+  plan: "מה אנו עושים בנושא"
+  compatible: "תואם ל-"
+  incompatible: "לא תואם ל-"
+pages:
+  not_found: "העמוד לא נמצא"
+  not_found_text: "העמוד שביקשת אינו קיים או שהועבר."
+  gone: "העמוד הוסר"
+  gone_text: "עמוד זה הוסר בכוונה ולא ישוב."
+  error: "משהו השתבש"
+  error_text: "השרת לא הצליח להציג עמוד זה. נסה שוב בעוד רגע."
+  home: "חזור לדף הבית"
+  moved: "עמוד זה הועבר."
+  moved_link: "המשך לעמוד החדש"
+  search_hint: "הקלד לפחות שתי אותיות לחיפוש."
+layouts:
+  all: "הכול"
+  filter: "סנן לפי"
+  role: "תפקיד"
+  client: "לקוח"
+  year: "שנה"
+  stack: "כלים"
+  links: "קישורים"
+  location: "מיקום"
+  employment: "סוג משרה"
+  employment_full_time: "משרה מלאה"
+  employment_part_time: "משרה חלקית"
+  employment_contractor: "קבלן"
+  employment_temporary: "זמני"
+  employment_intern: "התמחות"
+  employment_volunteer: "התנדבות"
+  employment_per_diem: "יומי"
+  employment_other: "אחר"
+  salary: "שכר"
+  salary_from: "מ-[n]"
+  salary_up_to: "עד [n]"
+  posted: "פורסם"
+  deadline: "הגש מועמדות עד"
+  apply: "הגש מועמדות"
+  starts: "מתחיל"
+  ends: "מסתיים"
+  venue: "מקום"
+  online: "מקוון"
+  agenda: "סדר יום"
+  tickets: "כרטיסים"
+  price: "מחיר"
+  free: "חינם"
+  releases_feed: "מהדורות GitHub (Atom)"
+  calendar: "הוסף ליומן"
+  episode: "פרק [n]"
+  season: "עונה [n]"
+  duration: "משך"
+  listen: "האזן"
+  transcript: "תמליל"
+  monthly: "חודשי"
+  yearly: "שנתי"
+  billing: "תקופת חיוב"
+  popular: "הפופולרי ביותר"
+  download: "הורדה"
+  version: "גרסה"
+  colors: "צבעים"
+  assets: "משאבים"
+  send: "שלח"
+  name: "שם"
+  email: "אימייל"
+  message: "הודעה"
+  contact: "יצירת קשר"
+  added: "נוסף"
+  changed: "שונה"
+  fixed: "תוקן"
+  removed: "הוסר"
+  security: "אבטחה"
+  now: "עכשיו"
+  next: "הבא"
+  later: "מאוחר יותר"
+  letters: "קפוץ לאות"
+  lessons: "שיעורים"
+  start: "התחל את הקורס"
+  minutes: "[n] דק׳"
+  module: "מודול [n]"
+  chapter: "פרק [n]"
+  effective: "בתוקף מ-"
+  experience: "ניסיון"
+  education: "השכלה"
+  skills: "כישורים"
+  present: "הווה"
+  loading: "טוען…"
+  contents: "תוכן העניינים"
+showcase:
+  region: "תצוגת ערכת עיצוב"
+  theme: "ערכת העיצוב modoo.today"
+  demo: "הדגמה חיה"
+  docs: "תיעוד"
+  docs_short: "תיעוד"
+  use: "השתמש בתבנית זו"
+  dismiss: "הסתר לביקור זה"
+  starters: {docs: "תבנית תיעוד", blog: "תבנית בלוג", landing: "דף נחיתה", saas: "תבנית SaaS", help-center: "מרכז עזרה", portfolio: "תיק עבודות", company: "אתר חברה", oss: "קוד פתוח", course: "תבנית קורס", newsroom: "חדר חדשות", conference: "תבנית כנס", podcast: "תבנית פודקאסט", marketplace: "שוק מקוון", print: "תבנית הדפסה"}
+pwa:
+  offline_title: "אתה לא מקוון"
+  offline_text: "עמוד זה אינו שמור במכשיר. בדוק את החיבור ונסה שוב."
+  offline_pages: "עמודים זמינים ללא חיבור"
+  retry: "נסה שוב"
+  update: "גרסה חדשה של האתר מוכנה."
+  reload: "טען מחדש"
+  later: "מאוחר יותר"
+  offline_notice: "אתה לא מקוון. עמודים שביקרת בהם עדיין נפתחים."
+  close: "סגור"
+  install: "התקנה"
+  install_hint: "הדפדפן שלך יכול גם להתקין את האתר מהתפריט או משיתוף."
+  push_enable: "הפעל התראות"
+  push_disable: "כבה התראות"
+  push_enabled: "התראות מופעלות."
+  push_disabled: "התראות כבויות."
+  push_denied: "התראות חסומות בהגדרות הדפדפן."
+  push_unsupported: "התראות דחיפה אינן זמינות בדפדפן זה."
+  push_error: "לא ניתן לעדכן את הגדרות ההתראות. נסה שוב."
+translation:
+  note: "עמוד זה הוא תרגום של [original]; בכל סתירה, המקור קובע."
+  original: "העמוד המקורי"
+  outdated: "תרגום זה עשוי להיות מיושן; עיין ב-[original] לגרסה העדכנית."
+repo: {stars: "כוכבים", forks: "התפצלויות", license: "רישיון", release: "גרסה", contributors: "תורמים"}
+comments: {label: "תגובות", load: "טען תגובות", notice: "תגובות נטענות מ-giscus.app. לא נשלחות בקשות חיצוניות עד ללחיצה."}
+versions:
+  label: "גרסה"
+  older: "אתה צופה בתיעוד עבור [version]. עיין ב-[latest] לגרסה הנוכחית."
+  preview: "אתה צופה בתיעוד מקדים עבור [version]. עיין ב-[latest] לגרסה הנוכחית."
+  latest: "הגרסה האחרונה"
+print:
+  figure: "איור"
+  keywords: "מילות מפתח"
+  table: "טבלה"

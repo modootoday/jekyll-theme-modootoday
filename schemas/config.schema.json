@@ -240,6 +240,16 @@
         "hreflang": {
           "type": "boolean"
         },
+        "indieweb": {
+          "oneOf": [
+            {
+              "const": false
+            },
+            {
+              "type": "object"
+            }
+          ]
+        },
         "language_switcher": {
           "enum": [
             "header",

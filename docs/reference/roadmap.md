@@ -2,7 +2,7 @@
 nav_order: 50
 title: Roadmap
 description: What the theme supports today, which stacks it runs on, and the themes of the work planned next.
-last_modified_at: 2026-12-24T14:50:18+00:00
+last_modified_at: 2026-12-25T03:15:00+00:00
 ---
 # Roadmap
 
@@ -43,6 +43,7 @@ last_modified_at: 2026-12-24T14:50:18+00:00
 - `2.2.0` scale and polish: Track B opt-in Pagefind (`modootoday.search.engine: pagefind`), Wave 2 `src/components/content/` colocation, CSS asset hashing (`script/assets/css-manifest.mjs`), cookieless `modootoday.analytics` (`plausible` | `umami` | `cloudflare`), HTTPS form endpoint validation, and sandboxed click-to-load `code-preview.js`.
 - `2.3.0` edge MCP, multi-protocol specs, academic publishing, and local DX: deployable Cloudflare Worker `/mcp` (`script/mcp/worker-mcp.mjs`), OpenAPI 3.1 `webhooks`/bounded `$ref`/examples plus GraphQL SDL & AsyncAPI (`--spec`), stdlib BibTeX/CSL-JSON & `.ipynb` converters (`--academic`), and local authoring wrapper (`script/dev/serve.rb`).
 - `2.4.0` colocation, Baseline UI, audits, and localization: Waves 3–4 `src/components/` (`26/56`), progressive `commandfor` (`invoker.js`) & `::scroll-marker` (no `@supports selector(...)`), `modootoday-check --report=json|md`, opt-in SSRF-safe `--links --external`, and `modootoday-stubs --translation-lag [--json]`.
+- `2.5.0` complete colocation, AI/API DX, governance, and platform milestone: strict SemVer 2.0.0 & zero-residual release policy (`adr:modootoday/20261225014501`), **56/56** component colocation (`components-build --check` 100% coverage), edge MCP UTF-8/resources/prompts + Deno/Vercel adapters, opt-in BYO `modootoday.ai_search` & API playground v2 (Go/Ruby/HTTPie, `graphql-try.js`), JSON Schema `2020-12`, loopback dev overlay, `--federate`, `--snapshot-version`, print binding/2-column papers, SVG QR, Marimo `.py`, APA/IEEE CSL, `script/bench/scale.rb`, opt-in `modootoday.indieweb`, `layout: slides`, interactive chart facade, and 30 built-in theme locales.
 
 ## Compatibility
 

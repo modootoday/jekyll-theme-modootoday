@@ -1,0 +1,222 @@
+# Hindi interface strings for the modoo.today theme. Matches i18n/en.yml keys and placeholders.
+language: हिन्दी
+direction: ltr
+skip: मुख्य सामग्री पर जाएं
+new_window: {hint: "नई विंडो में खुलता है", open: "नई विंडो में खोलें"}
+callout: {note: नोट, tip: सुझाव, important: महत्वपूर्ण, warning: चेतावनी, caution: सावधानी}
+status: {available: उपलब्ध, partial: आंशिक, planned: नियोजित}
+task: {done: पूर्ण, open: खुला}
+tabs: {label: विकल्प}
+toc: {label: इस पृष्ठ पर}
+anchor: {label: "अनुभाग लिंक: [name]"}
+theme: {toggle: डार्क मोड}
+sidebar: {label: "दस्तावेज़"}
+page_actions: {label: "पृष्ठ क्रियाएं", copy: "पृष्ठ कॉपी करें", copy_ai: "AI के लिए कॉपी करें", view: "Markdown के रूप में देखें", source: "स्रोत", offline_save: "ऑफ़लाइन उपलब्ध कराएं", offline_saved: "ऑफ़लाइन पढ़ने के लिए सहेजा गया", offline_remove: "ऑफ़लाइन प्रति हटाएं", offline_removed: "ऑफ़लाइन प्रति हटाई गई", print: "प्रिंट / PDF सहेजें"}
+breadcrumb: {label: ब्रेडक्रंब}
+nav: {label: मुख्य, back_to_top: ऊपर वापस जाएं, menu: मेनू}
+pagination: {label: पृष्ठ, prev: पिछला, next: अगला}
+code: {copy: कॉपी, copied: कॉपी हो गया, label: कोड, file: फ़ाइल}
+table: {label: तालिका}
+diagram: {label: आरेख, source: आरेख स्रोत}
+math: {label: "सूत्र [n]"}
+search: {label: खोज}
+filter: {label: "फ़िल्टर", count: "[n] दिखाए गए"}
+page: {edit: यह पृष्ठ संपादित करें, updated: अंतिम अपडेट, built: "[commit] से निर्मित", issue: "समस्या रिपोर्ट करें", helpful: "क्या यह पृष्ठ उपयोगी था?", helpful_yes: "हाँ", helpful_no: "नहीं", discuss: "चर्चा करें"}
+languages: {label: भाषाएं}
+post: {date_format: "%Y-%m-%d", author: लेखक के बारे में, related: संबंधित पोस्ट, share: साझा करें}
+fallback: {notice: "यह पृष्ठ अभी अनुवादित नहीं है, इसलिए अंग्रेज़ी में दिखाया जा रहा है।"}
+archive:
+  years: "वर्ष"
+  tags: "टैग"
+  categories: "श्रेणियां"
+  posts: "पोस्ट"
+  empty: "अभी कोई पोस्ट नहीं।"
+blog:
+  featured: "विशेष"
+  read_more: "और पढ़ें"
+  reading_time: "[n] मिनट पठन"
+  by: "द्वारा"
+  updated: "अपडेट किया गया"
+  newer: "नए पोस्ट"
+  older: "पुराने पोस्ट"
+  related: "संबंधित पोस्ट"
+  series: "श्रृंखला"
+  series_part: "भाग [n] / [total]"
+  share: "लिंक कॉपी करें"
+  copied: "लिंक कॉपी हुआ"
+  feed: "फ़ीड"
+  subscribe: "सदस्यता लें (Atom)"
+  latest: "नवीनतम"
+  breaking: "ताज़ा खबर"
+  live: "लाइव"
+  correction: "संशोधन"
+  sources: "स्रोत"
+  more: "[section] में और"
+  authors: "लेखक"
+filetree: {label: फ़ाइल ट्री}
+gallery: {close: बंद करें}
+zoom: {open: "[name], बड़ा देखें"}
+embed: {title: एम्बेडेड सामग्री, notice: "चुनने पर ही लोड होगी। स्रोत:"}
+pricing: {recommended: अनुशंसित}
+banner: {label: घोषणा, release: "[version] जारी हो गया।", release_link: "नया क्या है"}
+footnote: {back: संदर्भ पर वापस}
+progress: {label: प्रगति}
+subscribe: {email: ईमेल पता, submit: सदस्यता लें}
+params: {required: आवश्यक}
+chart: {data: चार्ट डेटा}
+widget: {fallback: "इस इंटरैक्टिव सामग्री के लिए JavaScript आवश्यक है।"}
+region: {named: "[label], [name]", nth: "[name] [n]"}
+loading: {label: लोड हो रहा है…}
+answer: {summary: "सारांश"}
+a11y:
+  standard: "मानक"
+  status: "अनुपालन स्थिति"
+  full: "पूर्ण रूप से अनुरूप"
+  partial: "आंशिक रूप से अनुरूप"
+  non: "अनुरूप नहीं"
+  not_assessed: "मूल्यांकन नहीं हुआ"
+  assessment: "मूल्यांकन पद्धति"
+  self: "स्व-मूल्यांकन"
+  external: "बाहरी मूल्यांकन"
+  technologies: "उपयोग की गई तकनीकें"
+  report: "मूल्यांकन रिपोर्ट"
+  date: "कथन दिनांक"
+  limitations: "ज्ञात सीमाएं"
+  reason: "कारण"
+  pair: "[label]: [text]"
+  alternative: "विकल्प"
+  feedback: "प्रतिक्रिया"
+  phone: "फ़ोन"
+  response: "प्रतिक्रिया समय"
+  complaints: "औपचारिक शिकायतें"
+  organization: "संगठन"
+  plan: "हम क्या कर रहे हैं"
+  compatible: "संगत"
+  incompatible: "असंगत"
+pages:
+  not_found: "पृष्ठ नहीं मिला"
+  not_found_text: "आपने जो पृष्ठ माँगा वह मौजूद नहीं है या स्थानांतरित हो गया है।"
+  gone: "पृष्ठ हटा दिया गया"
+  gone_text: "यह पृष्ठ जानबूझकर हटा दिया गया है और वापस नहीं आएगा।"
+  error: "कुछ गड़बड़ हो गई"
+  error_text: "सर्वर यह पृष्ठ नहीं दिखा सका। कृपया थोड़ी देर में पुनः प्रयास करें।"
+  home: "मुख पृष्ठ पर जाएं"
+  moved: "यह पृष्ठ स्थानांतरित हो गया है।"
+  moved_link: "नए पृष्ठ पर जाएं"
+  search_hint: "खोजने के लिए कम से कम दो अक्षर लिखें।"
+layouts:
+  all: "सभी"
+  filter: "फ़िल्टर करें"
+  role: "भूमिका"
+  client: "ग्राहक"
+  year: "वर्ष"
+  stack: "टूल्स"
+  links: "लिंक"
+  location: "स्थान"
+  employment: "रोज़गार प्रकार"
+  employment_full_time: "पूर्णकालिक"
+  employment_part_time: "अंशकालिक"
+  employment_contractor: "अनुबंध"
+  employment_temporary: "अस्थायी"
+  employment_intern: "इंटर्नशिप"
+  employment_volunteer: "स्वयंसेवक"
+  employment_per_diem: "दैनिक"
+  employment_other: "अन्य"
+  salary: "वेतन"
+  salary_from: "[n] से"
+  salary_up_to: "[n] तक"
+  posted: "प्रकाशित"
+  deadline: "आवेदन की अंतिम तिथि"
+  apply: "आवेदन करें"
+  starts: "शुरू"
+  ends: "समाप्त"
+  venue: "स्थल"
+  online: "ऑनलाइन"
+  agenda: "कार्यसूची"
+  tickets: "टिकट खरीदें"
+  price: "मूल्य"
+  free: "निःशुल्क"
+  releases_feed: "GitHub रिलीज़ (Atom)"
+  calendar: "कैलेंडर में जोड़ें"
+  episode: "एपिसोड [n]"
+  season: "सीज़न [n]"
+  duration: "अवधि"
+  listen: "सुनें"
+  transcript: "प्रतिलेख"
+  monthly: "मासिक"
+  yearly: "वार्षिक"
+  billing: "बिलिंग अवधि"
+  popular: "सबसे लोकप्रिय"
+  download: "डाउनलोड"
+  version: "संस्करण"
+  colors: "रंग"
+  assets: "संसाधन"
+  send: "भेजें"
+  name: "नाम"
+  email: "ईमेल"
+  message: "संदेश"
+  contact: "संपर्क"
+  added: "जोड़ा गया"
+  changed: "बदला गया"
+  fixed: "सुधारा गया"
+  removed: "हटाया गया"
+  security: "सुरक्षा"
+  now: "अभी"
+  next: "अगला"
+  later: "बाद में"
+  letters: "अक्षर पर जाएं"
+  lessons: "पाठ"
+  start: "कोर्स शुरू करें"
+  minutes: "[n] मिनट"
+  module: "मॉड्यूल [n]"
+  chapter: "अध्याय [n]"
+  effective: "प्रभावी"
+  experience: "अनुभव"
+  education: "शिक्षा"
+  skills: "कौशल"
+  present: "वर्तमान"
+  loading: "लोड हो रहा है…"
+  contents: "विषय सूची"
+showcase:
+  region: "थीम प्रदर्शन"
+  theme: "modoo.today थीम"
+  demo: "लाइव डेमो"
+  docs: "दस्तावेज़"
+  docs_short: "डॉक"
+  use: "इस स्टार्टर का उपयोग करें"
+  dismiss: "इस विज़िट के लिए छिपाएं"
+  starters: {docs: "डॉक स्टार्टर", blog: "ब्लॉग स्टार्टर", landing: "लैंडिंग स्टार्टर", saas: "SaaS स्टार्टर", help-center: "सहायता केंद्र", portfolio: "पोर्टफोलियो स्टार्टर", company: "कंपनी स्टार्टर", oss: "ओपन सोर्स स्टार्टर", course: "कोर्स स्टार्टर", newsroom: "न्यूज़रूम स्टार्टर", conference: "सम्मेलन स्टार्टर", podcast: "पॉडकास्ट स्टार्टर", marketplace: "मार्केटप्लेस स्टार्टर", print: "प्रिंट स्टार्टर"}
+pwa:
+  offline_title: "आप ऑफ़लाइन हैं"
+  offline_text: "यह पृष्ठ इस डिवाइस पर सहेजा नहीं गया है। अपना कनेक्शन जांचें और पुनः प्रयास करें।"
+  offline_pages: "ऑफ़लाइन पढ़ने योग्य पृष्ठ"
+  retry: "पुनः प्रयास करें"
+  update: "इस साइट का नया संस्करण तैयार है।"
+  reload: "पुनः लोड करें"
+  later: "बाद में"
+  offline_notice: "आप ऑफ़लाइन हैं। देखे गए पृष्ठ अभी भी खुलेंगे।"
+  close: "बंद करें"
+  install: "इंस्टॉल करें"
+  install_hint: "आपका ब्राउज़र मेनू या शेयर विकल्प से भी इस साइट को इंस्टॉल कर सकता है।"
+  push_enable: "सूचनाएं सक्षम करें"
+  push_disable: "सूचनाएं अक्षम करें"
+  push_enabled: "सूचनाएं सक्षम हैं।"
+  push_disabled: "सूचनाएं अक्षम हैं।"
+  push_denied: "ब्राउज़र सेटिंग में सूचनाएं अवरुद्ध हैं।"
+  push_unsupported: "इस ब्राउज़र में पुश सूचनाएं उपलब्ध नहीं हैं।"
+  push_error: "सूचना सेटिंग अपडेट नहीं हो सकी। पुनः प्रयास करें।"
+translation:
+  note: "यह पृष्ठ [original] का अनुवाद है; अंतर होने पर मूल पृष्ठ मान्य होगा।"
+  original: "मूल पृष्ठ"
+  outdated: "यह अनुवाद पुराना हो सकता है; नवीनतम संस्करण के लिए [original] देखें।"
+repo: {stars: "स्टार", forks: "फ़ोर्क", license: "लाइसेंस", release: "रिलीज़", contributors: "योगदानकर्ता"}
+comments: {label: "टिप्पणियाँ", load: "टिप्पणियाँ लोड करें", notice: "टिप्पणियाँ giscus.app से लोड होती हैं। क्लिक करने से पहले कोई बाहरी अनुरोध नहीं भेजा जाता।"}
+versions:
+  label: "संस्करण"
+  older: "आप [version] संस्करण के दस्तावेज़ देख रहे हैं। वर्तमान रिलीज़ के लिए [latest] देखें।"
+  preview: "आप [version] पूर्वावलोकन दस्तावेज़ देख रहे हैं। वर्तमान रिलीज़ के लिए [latest] देखें।"
+  latest: "नवीनतम संस्करण"
+print:
+  figure: "आकृति"
+  keywords: "मुख्य शब्द"
+  table: "तालिका"

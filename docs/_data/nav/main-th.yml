@@ -107,12 +107,14 @@
         - {title: Audit reports and localization, url: /recipes/standards/audit-and-localization/}
         - {title: AI search and API playground, url: /recipes/standards/ai-search-and-playground/}
         - {title: "Schemas, dev overlay, and federation", url: /recipes/standards/authoring-dx-and-federation/}
+        - {title: "Print, academic, and scale", url: /recipes/standards/print-academic-and-scale/}
     - title: Media and OpenAPI workflows
       url: /recipes/media/
       items:
         - {title: Responsive images and OG cards, url: /recipes/media/media-og/}
         - {title: Multi-repository static publishing, url: /recipes/media/multi-repo/}
         - {title: Academic publishing, url: /recipes/media/academic-publishing/}
+        - {title: "IndieWeb, slides, and charts", url: /recipes/media/indieweb-slides-and-charts/}
 - title: ข้อมูลอ้างอิง
   url: /reference/
   items:

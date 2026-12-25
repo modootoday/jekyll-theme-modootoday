@@ -2,7 +2,7 @@
 nav_order: 40
 title: Standards and provenance
 description: Edge header recipes for AIPREF Content-Usage policies and external GitHub Actions workflows for C2PA Content Credentials provenance.
-last_modified_at: 2026-12-25T02:19:16+00:00
+last_modified_at: 2026-12-25T03:15:00+00:00
 ---
 # Standards and provenance
 
@@ -19,4 +19,5 @@ These recipes pair static GitHub Pages output with optional reverse-proxy header
 - [Audit reports and localization](audit-and-localization.md) — Generate deterministic AEO audit reports, run opt-in SSRF-safe external HTTP link checks, and export translation-lag data for BYOK or Sveltia workflows.
 - [AI search and API playground](ai-search-and-playground.md) — Configure the opt-in BYO Ask-AI facade with build-time search chunks and explore OpenAPI or GraphQL endpoints with the session-only API playground v2.
 - [Schemas, dev overlay, and federation](authoring-dx-and-federation.md) — Validate configs with JSON Schema 2020-12, inspect issues in the loopback dev overlay, federate multi-repo docs, and snapshot versioned documentation trees.
+- [Print, academic, and scale](print-academic-and-scale.md) — Use binding margins, 2-column papers, stdlib SVG QR codes, Marimo notebooks, APA/IEEE CSL citations, and the 1,000-page scale benchmark.
 <!-- spec:docs-index:end -->

@@ -143,6 +143,13 @@
       "hash": "eeecfdde7c8f",
       "bytes": 3565
     },
+    "/assets/js/modootoday/data/chart-interactive.js": {
+      "hash": "5b3e54994e98",
+      "bytes": 4543,
+      "deps": [
+        "/assets/js/modootoday/data/chart-table.js"
+      ]
+    },
     "/assets/js/modootoday/data/chart-table.js": {
       "hash": "ba9b58277a7b",
       "bytes": 726
@@ -171,6 +178,10 @@
     "/assets/js/modootoday/data/table-stack.js": {
       "hash": "92b4b9c33ce2",
       "bytes": 2625
+    },
+    "/assets/js/modootoday/doc/slides.js": {
+      "hash": "836a132132f9",
+      "bytes": 2996
     },
     "/assets/js/modootoday/dom/config.js": {
       "hash": "57fb8a12f663",

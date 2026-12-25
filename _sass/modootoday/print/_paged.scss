@@ -12,3 +12,7 @@ table > caption { break-after: avoid; }
 tr, pre, blockquote, .mt-callout { break-inside: avoid; }
 p, li { orphans: 3; widows: 3; }
 html { font-size: 10.5pt; }
+// Opt-in binding margins (modootoday.print.binding: true) via named page mt-binding; default @page is unchanged.
+@page mt-binding:left { margin: 18mm 24mm 18mm 14mm; }
+@page mt-binding:right { margin: 18mm 14mm 18mm 24mm; }
+.mt-print-binding { page: mt-binding; }

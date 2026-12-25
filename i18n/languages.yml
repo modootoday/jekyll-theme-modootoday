@@ -24,3 +24,10 @@
 - {code: ml, name: മലയാളം, en: Malayalam, dir: ltr}
 - {code: ur-Latn, name: Roman Urdu, en: Roman Urdu, dir: ltr}
 - {code: ro, name: Română, en: Romanian, dir: ltr}
+- {code: nl, name: Nederlands, en: Dutch, dir: ltr}
+- {code: sv, name: Svenska, en: Swedish, dir: ltr}
+- {code: cs, name: Čeština, en: Czech, dir: ltr}
+- {code: hu, name: Magyar, en: Hungarian, dir: ltr}
+- {code: he, name: עברית, en: Hebrew, dir: rtl}
+- {code: bn, name: বাংলা, en: Bengali, dir: ltr}
+- {code: hi, name: हिन्दी, en: Hindi, dir: ltr}

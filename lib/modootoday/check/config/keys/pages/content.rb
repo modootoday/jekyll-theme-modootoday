@@ -30,9 +30,9 @@ module Modootoday
       end
       print_opts = lambda do |ctx, path, v|
         next if [true, false].include?(v)
-        next ctx.errs << "_config.yml: #{path} must be true, false, or a map of size, header, footer, and pdf" unless v.is_a?(Hash)
-        extra = v.keys - %w[size header footer pdf]
-        ctx.errs << "_config.yml: #{path} has unknown key(s) #{extra.join(', ')} (allowed: size, header, footer, pdf)" unless extra.empty?
+        next ctx.errs << "_config.yml: #{path} must be true, false, or a map of size, header, footer, pdf, and binding" unless v.is_a?(Hash)
+        extra = v.keys - %w[size header footer pdf binding]
+        ctx.errs << "_config.yml: #{path} has unknown key(s) #{extra.join(', ')} (allowed: size, header, footer, pdf, binding)" unless extra.empty?
         if v.key?("size") && !%w[A4 Letter].include?(v["size"])
           ctx.errs << "_config.yml: #{path}.size must be A4 or Letter (got #{v['size'].inspect})"
         end
@@ -40,6 +40,9 @@ module Modootoday
         print_text.call(ctx, path, "footer", v["footer"]) if v.key?("footer")
         if v.key?("pdf") && ![true, false].include?(v["pdf"])
           ctx.errs << "_config.yml: #{path}.pdf must be true or false (got #{v['pdf'].inspect})"
+        end
+        if v.key?("binding") && ![true, false].include?(v["binding"])
+          ctx.errs << "_config.yml: #{path}.binding must be true or false (got #{v['binding'].inspect})"
         end
       end
       Schema.register(Key.new(name: "print", type: :any, check: print_opts))

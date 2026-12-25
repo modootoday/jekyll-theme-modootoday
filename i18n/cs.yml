@@ -1,0 +1,222 @@
+# Czech interface strings for the modoo.today theme. Matches i18n/en.yml keys and placeholders.
+language: Čeština
+direction: ltr
+skip: Přeskočit na obsah
+new_window: {hint: "otevře se v novém okně", open: "Otevřít v novém okně"}
+callout: {note: Poznámka, tip: Tip, important: Důležité, warning: Varování, caution: Upozornění}
+status: {available: Dostupná, partial: Částečná, planned: Plánovaná}
+task: {done: Hotovo, open: Otevřeno}
+tabs: {label: Možnosti}
+toc: {label: Na této stránce}
+anchor: {label: "Odkaz na sekci: [name]"}
+theme: {toggle: Tmavý režim}
+sidebar: {label: "Dokumentace"}
+page_actions: {label: "Akce stránky", copy: "Kopírovat stránku", copy_ai: "Kopírovat pro AI", view: "Zobrazit jako Markdown", source: "Zdroj", offline_save: "Zpřístupnit offline", offline_saved: "Uloženo pro offline čtení", offline_remove: "Odebrat offline kopii", offline_removed: "Offline kopie odebrána", print: "Tisk / Uložit jako PDF"}
+breadcrumb: {label: Drobečková navigace}
+nav: {label: Hlavní navigace, back_to_top: Nahoru, menu: Menu}
+pagination: {label: Stránky, prev: Předchozí, next: Další}
+code: {copy: Kopírovat, copied: Zkopírováno, label: Kód, file: Soubor}
+table: {label: Tabulka}
+diagram: {label: Diagram, source: Zdroj diagramu}
+math: {label: "Vzorec [n]"}
+search: {label: Hledat}
+filter: {label: "Filtr", count: "Zobrazeno: [n]"}
+page: {edit: Upravit tuto stránku, updated: Naposledy aktualizováno, built: "Sestaveno z [commit]", issue: "Nahlásit problém", helpful: "Byla tato stránka užitečná?", helpful_yes: "Ano", helpful_no: "Ne", discuss: "Diskutovat"}
+languages: {label: Jazyky}
+post: {date_format: "%Y-%m-%d", author: O autorovi, related: Související příspěvky, share: Sdílet}
+fallback: {notice: "Tato stránka ještě není přeložena, proto se zobrazuje anglicky."}
+archive:
+  years: "Roky"
+  tags: "Štítky"
+  categories: "Kategorie"
+  posts: "příspěvků"
+  empty: "Zatím žádné příspěvky."
+blog:
+  featured: "Doporučené"
+  read_more: "Číst dále"
+  reading_time: "[n] min čtení"
+  by: "Od"
+  updated: "Aktualizováno"
+  newer: "Novější příspěvky"
+  older: "Starší příspěvky"
+  related: "Související příspěvky"
+  series: "Série"
+  series_part: "Část [n] z [total]"
+  share: "Kopírovat odkaz"
+  copied: "Odkaz zkopírován"
+  feed: "Kanál"
+  subscribe: "Odebírat (Atom)"
+  latest: "Nejnovější"
+  breaking: "Mimořádné"
+  live: "Živě"
+  correction: "Oprava"
+  sources: "Zdroje"
+  more: "Více v [section]"
+  authors: "Autoři"
+filetree: {label: Strom souborů}
+gallery: {close: Zavřít}
+zoom: {open: "[name], zobrazit větší"}
+embed: {title: Vložený obsah, notice: "Načte se až po vašem výběru. Zdroj:"}
+pricing: {recommended: Doporučeno}
+banner: {label: Oznámení, release: "Vyšla verze [version].", release_link: "Co je nového"}
+footnote: {back: Zpět k odkazu}
+progress: {label: Postup}
+subscribe: {email: E-mailová adresa, submit: Odebírat}
+params: {required: Povinné}
+chart: {data: Data grafu}
+widget: {fallback: "Tento interaktivní obsah vyžaduje JavaScript."}
+region: {named: "[label], [name]", nth: "[name] [n]"}
+loading: {label: Načítání…}
+answer: {summary: "Shrnutí"}
+a11y:
+  standard: "Standard"
+  status: "Stav shody"
+  full: "Plně vyhovující"
+  partial: "Částečně vyhovující"
+  non: "Nevyhovující"
+  not_assessed: "Nehodnoceno"
+  assessment: "Způsob posouzení"
+  self: "Vlastní hodnocení"
+  external: "Externí hodnocení"
+  technologies: "Použité technologie"
+  report: "Zpráva o hodnocení"
+  date: "Datum prohlášení"
+  limitations: "Známá omezení"
+  reason: "Důvod"
+  pair: "[label]: [text]"
+  alternative: "Alternativa"
+  feedback: "Zpětná vazba"
+  phone: "Telefon"
+  response: "Doba odezvy"
+  complaints: "Formální stížnosti"
+  organization: "Organizace"
+  plan: "Co s tím děláme"
+  compatible: "Kompatibilní s"
+  incompatible: "Nekompatibilní s"
+pages:
+  not_found: "Stránka nenalezena"
+  not_found_text: "Požadovaná stránka neexistuje nebo byla přesunuta."
+  gone: "Stránka odstraněna"
+  gone_text: "Tato stránka byla záměrně odstraněna a nevrátí se."
+  error: "Něco se pokazilo"
+  error_text: "Server nemohl tuto stránku zobrazit. Zkuste to prosím za chvíli."
+  home: "Přejít na úvodní stránku"
+  moved: "Tato stránka byla přesunuta."
+  moved_link: "Pokračovat na novou stránku"
+  search_hint: "Pro vyhledávání zadejte alespoň dvě písmena."
+layouts:
+  all: "Vše"
+  filter: "Filtrovat podle"
+  role: "Role"
+  client: "Klient"
+  year: "Rok"
+  stack: "Nástroje"
+  links: "Odkazy"
+  location: "Místo"
+  employment: "Typ úvazku"
+  employment_full_time: "Plný úvazek"
+  employment_part_time: "Částečný úvazek"
+  employment_contractor: "Kontrakt"
+  employment_temporary: "Dočasný"
+  employment_intern: "Stáž"
+  employment_volunteer: "Dobrovolník"
+  employment_per_diem: "Nárazový"
+  employment_other: "Jiný"
+  salary: "Mzda"
+  salary_from: "Od [n]"
+  salary_up_to: "Do [n]"
+  posted: "Zveřejněno"
+  deadline: "Přihlásit se do"
+  apply: "Přihlásit se"
+  starts: "Začíná"
+  ends: "Končí"
+  venue: "Místo konání"
+  online: "Online"
+  agenda: "Program"
+  tickets: "Koupit vstupenky"
+  price: "Cena"
+  free: "Zdarma"
+  releases_feed: "Vydání GitHub (Atom)"
+  calendar: "Přidat do kalendáře"
+  episode: "Epizoda [n]"
+  season: "Řada [n]"
+  duration: "Délka"
+  listen: "Poslechnout"
+  transcript: "Přepis"
+  monthly: "Měsíčně"
+  yearly: "Ročně"
+  billing: "Fakturační období"
+  popular: "Nejoblíbenější"
+  download: "Stáhnout"
+  version: "Verze"
+  colors: "Barvy"
+  assets: "Zdroje"
+  send: "Odeslat"
+  name: "Jméno"
+  email: "E-mail"
+  message: "Zpráva"
+  contact: "Kontakt"
+  added: "Přidáno"
+  changed: "Změněno"
+  fixed: "Opraveno"
+  removed: "Odebráno"
+  security: "Zabezpečení"
+  now: "Nyní"
+  next: "Další"
+  later: "Později"
+  letters: "Skočit na písmeno"
+  lessons: "Lekce"
+  start: "Spustit kurz"
+  minutes: "[n] min"
+  module: "Modul [n]"
+  chapter: "Kapitola [n]"
+  effective: "Účinné od"
+  experience: "Zkušenosti"
+  education: "Vzdělání"
+  skills: "Dovednosti"
+  present: "Současnost"
+  loading: "Načítání…"
+  contents: "Obsah"
+showcase:
+  region: "Ukázka motivu"
+  theme: "motiv modoo.today"
+  demo: "živá ukázka"
+  docs: "Dokumentace"
+  docs_short: "Docs"
+  use: "Použít tuto šablonu"
+  dismiss: "Skrýt pro tuto návštěvu"
+  starters: {docs: "Šablona dokumentace", blog: "Šablona blogu", landing: "Úvodní stránka", saas: "Šablona SaaS", help-center: "Šablona nápovědy", portfolio: "Šablona portfolia", company: "Firemní šablona", oss: "Šablona open source", course: "Šablona kurzu", newsroom: "Šablona redakce", conference: "Šablona konference", podcast: "Šablona podcastu", marketplace: "Šablona tržiště", print: "Tisková šablona"}
+pwa:
+  offline_title: "Jste offline"
+  offline_text: "Tato stránka není v zařízení uložena. Zkontrolujte připojení a zkuste to znovu."
+  offline_pages: "Stránky dostupné offline"
+  retry: "Zkusit znovu"
+  update: "Je k dispozici nová verze tohoto webu."
+  reload: "Obnovit"
+  later: "Později"
+  offline_notice: "Jste offline. Navštívené stránky lze dál otevírat."
+  close: "Zavřít"
+  install: "Instalovat"
+  install_hint: "Váš prohlížeč může tento web také nainstalovat z nabídky nebo sdílení."
+  push_enable: "Povolit oznámení"
+  push_disable: "Zakázat oznámení"
+  push_enabled: "Oznámení jsou povolena."
+  push_disabled: "Oznámení jsou zakázána."
+  push_denied: "Oznámení jsou zablokována v nastavení prohlížeče."
+  push_unsupported: "Push oznámení nejsou v tomto prohlížeči dostupná."
+  push_error: "Nepodařilo se aktualizovat nastavení oznámení. Zkuste to znovu."
+translation:
+  note: "Tato stránka je překladem [original]; při rozdílech má přednost originál."
+  original: "původní stránky"
+  outdated: "Tento překlad může být zastaralý; nejnovější verzi najdete na [original]."
+repo: {stars: "Hvězdy", forks: "Forky", license: "Licence", release: "Vydání", contributors: "Přispěvatelé"}
+comments: {label: "Komentáře", load: "Načíst komentáře", notice: "Komentáře se načítají z giscus.app. Do kliknutí neproběhnou žádné externí požadavky."}
+versions:
+  label: "Verze"
+  older: "Prohlížíte dokumentaci pro [version]. Aktuální vydání najdete na [latest]."
+  preview: "Prohlížíte předběžnou dokumentaci pro [version]. Aktuální vydání najdete na [latest]."
+  latest: "nejnovější verzi"
+print:
+  figure: "Obrázek"
+  keywords: "Klíčová slova"
+  table: "Tabulka"

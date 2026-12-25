@@ -12,14 +12,17 @@ Enabled with modootoday.backlinks: true; disabled per page with backlinks: false
 {%- for _c in site.collections -%}{%- if _c.output -%}{%- assign _bl_all = _bl_all | concat: _c.docs -%}{%- endif -%}{%- endfor -%}
 {%- assign _bl_items = "" | split: "" -%}
 {%- for _p in _bl_all -%}
-  {%- assign _u = _p.url | append: "" -%}
-  {%- if _u == "" or _p.layout == "twin" or _p.layout == "redirect" or _p.layout == "error" or _p.sitemap == false or _p.mt_status_page == true -%}{%- continue -%}{%- endif -%}
-  {%- assign _k = "|" | append: _u | append: "|" -%}
-  {%- if _bl_seen contains _k -%}{%- continue -%}{%- endif -%}
-  {%- assign _body = _p.content | append: "" -%}
-  {%- if _body contains _bl_href1 or _body contains _bl_href2 or _body contains _bl_md1 or _body contains _bl_md2 -%}
-    {%- assign _bl_seen = _bl_seen | append: _u | append: "|" -%}
-    {%- assign _bl_items = _bl_items | push: _p -%}
+  {%- if _p.content contains _bl_self -%}
+    {%- if _p.layout == "twin" or _p.layout == "redirect" or _p.layout == "error" or _p.sitemap == false or _p.mt_status_page == true -%}{%- continue -%}{%- endif -%}
+    {%- assign _u = _p.url | append: "" -%}
+    {%- if _u == "" -%}{%- continue -%}{%- endif -%}
+    {%- assign _k = "|" | append: _u | append: "|" -%}
+    {%- if _bl_seen contains _k -%}{%- continue -%}{%- endif -%}
+    {%- assign _body = _p.content -%}
+    {%- if _body contains _bl_href1 or _body contains _bl_href2 or _body contains _bl_md1 or _body contains _bl_md2 -%}
+      {%- assign _bl_seen = _bl_seen | append: _u | append: "|" -%}
+      {%- assign _bl_items = _bl_items | push: _p -%}
+    {%- endif -%}
   {%- endif -%}
 {%- endfor -%}
 {%- if _bl_items.size > 0 -%}

@@ -1,0 +1,222 @@
+# Bengali interface strings for the modoo.today theme. Matches i18n/en.yml keys and placeholders.
+language: বাংলা
+direction: ltr
+skip: মূল বিষয়বস্তুতে যান
+new_window: {hint: "নতুন উইন্ডোতে খোলে", open: "নতুন উইন্ডোতে খুলুন"}
+callout: {note: নোট, tip: টিপ, important: গুরুত্বপূর্ণ, warning: সতর্কবার্তা, caution: সাবধান}
+status: {available: উপলব্ধ, partial: আংশিক, planned: পরিকল্পিত}
+task: {done: সম্পন্ন, open: খোলা}
+tabs: {label: বিকল্প}
+toc: {label: এই পৃষ্ঠায়}
+anchor: {label: "অংশের লিঙ্ক: [name]"}
+theme: {toggle: ডার্ক মোড}
+sidebar: {label: "ডক্স"}
+page_actions: {label: "পৃষ্ঠার কাজ", copy: "পৃষ্ঠা কপি করুন", copy_ai: "AI-এর জন্য কপি করুন", view: "Markdown হিসেবে দেখুন", source: "উৎস", offline_save: "অফলাইনে সংরক্ষণ করুন", offline_saved: "অফলাইন পড়ার জন্য সংরক্ষিত", offline_remove: "অফলাইন কপি সরান", offline_removed: "অফলাইন কপি সরানো হয়েছে", print: "প্রিন্ট / PDF সংরক্ষণ"}
+breadcrumb: {label: ব্রেডক্রাম্ব}
+nav: {label: প্রধান, back_to_top: উপরে ফিরুন, menu: মেনু}
+pagination: {label: পৃষ্ঠা, prev: পূর্ববর্তী, next: পরবর্তী}
+code: {copy: কপি, copied: কপি হয়েছে, label: কোড, file: ফাইল}
+table: {label: টেবিল}
+diagram: {label: ডায়াগ্রাম, source: ডায়াগ্রাম উৎস}
+math: {label: "সূত্র [n]"}
+search: {label: অনুসন্ধান}
+filter: {label: "ফিল্টার", count: "[n]টি প্রদর্শিত"}
+page: {edit: পৃষ্ঠা সম্পাদনা করুন, updated: সর্বশেষ আপডেট, built: "[commit] থেকে নির্মিত", issue: "সমস্যা জানান", helpful: "এই পৃষ্ঠাটি কি সহায়ক ছিল?", helpful_yes: "হ্যাঁ", helpful_no: "না", discuss: "আলোচনা"}
+languages: {label: ভাষা}
+post: {date_format: "%Y-%m-%d", author: লেখক সম্পর্কে, related: সম্পর্কিত পোস্ট, share: শেয়ার}
+fallback: {notice: "এই পৃষ্ঠাটি এখনো অনূদিত হয়নি, তাই ইংরেজিতে দেখানো হচ্ছে।"}
+archive:
+  years: "বছর"
+  tags: "ট্যাগ"
+  categories: "বিভাগ"
+  posts: "পোস্ট"
+  empty: "এখনো কোনো পোস্ট নেই।"
+blog:
+  featured: "নির্বাচিত"
+  read_more: "আরও পড়ুন"
+  reading_time: "[n] মিনিট পড়া"
+  by: "লেখক"
+  updated: "আপডেট"
+  newer: "নতুন পোস্ট"
+  older: "পুরোনো পোস্ট"
+  related: "সম্পর্কিত পোস্ট"
+  series: "সিরিজ"
+  series_part: "পর্ব [n] / [total]"
+  share: "লিঙ্ক কপি করুন"
+  copied: "লিঙ্ক কপি হয়েছে"
+  feed: "ফিড"
+  subscribe: "সাবস্ক্রাইব (Atom)"
+  latest: "সর্বশেষ"
+  breaking: "জরুরি"
+  live: "লাইভ"
+  correction: "সংশোধন"
+  sources: "সূত্রসমূহ"
+  more: "[section]-এ আরও"
+  authors: "লেখকবৃন্দ"
+filetree: {label: ফাইল ট্রি}
+gallery: {close: বন্ধ}
+zoom: {open: "[name], বড় করে দেখুন"}
+embed: {title: এমবেড করা বিষয়বস্তু, notice: "নির্বাচন করলেই কেবল লোড হবে। উৎস:"}
+pricing: {recommended: প্রস্তাবিত}
+banner: {label: ঘোষণা, release: "[version] প্রকাশিত হয়েছে।", release_link: "নতুন কী আছে"}
+footnote: {back: রেফারেন্সে ফিরুন}
+progress: {label: অগ্রগতি}
+subscribe: {email: ইমেইল ঠিকানা, submit: সাবস্ক্রাইব}
+params: {required: আবশ্যক}
+chart: {data: চার্ট ডেটা}
+widget: {fallback: "এই ইন্টারেক্টিভ বিষয়বস্তুর জন্য JavaScript প্রয়োজন।"}
+region: {named: "[label], [name]", nth: "[name] [n]"}
+loading: {label: লোড হচ্ছে…}
+answer: {summary: "সারাংশ"}
+a11y:
+  standard: "মানদণ্ড"
+  status: "সম্মতির অবস্থা"
+  full: "সম্পূর্ণ সম্মত"
+  partial: "আংশিক সম্মত"
+  non: "অসম্মত"
+  not_assessed: "মূল্যায়ন করা হয়নি"
+  assessment: "মূল্যায়ন পদ্ধতি"
+  self: "স্ব-মূল্যায়ন"
+  external: "বাহ্যিক মূল্যায়ন"
+  technologies: "ব্যবহৃত প্রযুক্তি"
+  report: "মূল্যায়ন প্রতিবেদন"
+  date: "বিবৃতির তারিখ"
+  limitations: "জ্ঞাত সীমাবদ্ধতা"
+  reason: "কারণ"
+  pair: "[label]: [text]"
+  alternative: "বিকল্প"
+  feedback: "মতামত"
+  phone: "ফোন"
+  response: "সাড়ার সময়"
+  complaints: "আনুষ্ঠানিক অভিযোগ"
+  organization: "প্রতিষ্ঠান"
+  plan: "আমরা যা করছি"
+  compatible: "সামঞ্জস্যপূর্ণ"
+  incompatible: "সামঞ্জস্যপূর্ণ নয়"
+pages:
+  not_found: "পৃষ্ঠা পাওয়া যায়নি"
+  not_found_text: "আপনি যে পৃষ্ঠাটি চেয়েছেন তা নেই বা সরানো হয়েছে।"
+  gone: "পৃষ্ঠা মুছে ফেলা হয়েছে"
+  gone_text: "এই পৃষ্ঠাটি উদ্দেশ্যমূলকভাবে সরানো হয়েছে এবং আর ফিরবে না।"
+  error: "কিছু ভুল হয়েছে"
+  error_text: "সার্ভার এই পৃষ্ঠাটি দেখাতে পারেনি। কিছুক্ষণ পর আবার চেষ্টা করুন।"
+  home: "হোম পৃষ্ঠায় যান"
+  moved: "এই পৃষ্ঠাটি সরানো হয়েছে।"
+  moved_link: "নতুন পৃষ্ঠায় যান"
+  search_hint: "খুঁজতে অন্তত দুটি অক্ষর লিখুন।"
+layouts:
+  all: "সব"
+  filter: "ফিল্টার করুন"
+  role: "ভূমিকা"
+  client: "ক্লায়েন্ট"
+  year: "বছর"
+  stack: "টুলস"
+  links: "লিঙ্ক"
+  location: "অবস্থান"
+  employment: "চাকরির ধরন"
+  employment_full_time: "পূর্ণকালীন"
+  employment_part_time: "খণ্ডকালীন"
+  employment_contractor: "চুক্তিভিত্তিক"
+  employment_temporary: "অস্থায়ী"
+  employment_intern: "ইন্টার্নশিপ"
+  employment_volunteer: "স্বেচ্ছাসেবক"
+  employment_per_diem: "দৈনিক"
+  employment_other: "অন্যান্য"
+  salary: "বেতন"
+  salary_from: "[n] থেকে"
+  salary_up_to: "[n] পর্যন্ত"
+  posted: "প্রকাশিত"
+  deadline: "আবেদনের শেষ তারিখ"
+  apply: "আবেদন করুন"
+  starts: "শুরু"
+  ends: "শেষ"
+  venue: "স্থান"
+  online: "অনলাইন"
+  agenda: "সূচি"
+  tickets: "টিকিট কিনুন"
+  price: "মূল্য"
+  free: "বিনামূল্যে"
+  releases_feed: "GitHub রিলিজ (Atom)"
+  calendar: "ক্যালেন্ডারে যোগ করুন"
+  episode: "পর্ব [n]"
+  season: "সিজন [n]"
+  duration: "সময়কাল"
+  listen: "শুনুন"
+  transcript: "ট্রান্সক্রিপ্ট"
+  monthly: "মাসিক"
+  yearly: "বার্ষিক"
+  billing: "বিলিং সময়কাল"
+  popular: "সবচেয়ে জনপ্রিয়"
+  download: "ডাউনলোড"
+  version: "সংস্করণ"
+  colors: "রং"
+  assets: "সম্পদ"
+  send: "পাঠান"
+  name: "নাম"
+  email: "ইমেইল"
+  message: "বার্তা"
+  contact: "যোগাযোগ"
+  added: "যোগ করা হয়েছে"
+  changed: "পরিবর্তিত"
+  fixed: "সমাধান করা হয়েছে"
+  removed: "সরানো হয়েছে"
+  security: "নিরাপত্তা"
+  now: "এখন"
+  next: "পরবর্তী"
+  later: "পরে"
+  letters: "অক্ষরে যান"
+  lessons: "পাঠ"
+  start: "কোর্স শুরু করুন"
+  minutes: "[n] মিনিট"
+  module: "মডিউল [n]"
+  chapter: "অধ্যায় [n]"
+  effective: "কার্যকর"
+  experience: "অভিজ্ঞতা"
+  education: "শিক্ষা"
+  skills: "দক্ষতা"
+  present: "বর্তমান"
+  loading: "লোড হচ্ছে…"
+  contents: "সূচিপত্র"
+showcase:
+  region: "থিম প্রদর্শনী"
+  theme: "modoo.today থিম"
+  demo: "লাইভ ডেমো"
+  docs: "ডকুমেন্টেশন"
+  docs_short: "ডক্স"
+  use: "এই স্টার্টার ব্যবহার করুন"
+  dismiss: "এই ভিজিটে লুকান"
+  starters: {docs: "ডক্স স্টার্টার", blog: "ব্লগ স্টার্টার", landing: "ল্যান্ডিং স্টার্টার", saas: "SaaS স্টার্টার", help-center: "সহায়তা কেন্দ্র", portfolio: "পোর্টফোলিও স্টার্টার", company: "কোম্পানি স্টার্টার", oss: "ওপেন সোর্স স্টার্টার", course: "কোর্স স্টার্টার", newsroom: "নিউজরুম স্টার্টার", conference: "সম্মেলন স্টার্টার", podcast: "পডকাস্ট স্টার্টার", marketplace: "মার্কেটপ্লেস স্টার্টার", print: "প্রিন্ট স্টার্টার"}
+pwa:
+  offline_title: "আপনি অফলাইনে আছেন"
+  offline_text: "এই পৃষ্ঠাটি এই ডিভাইসে সংরক্ষিত নেই। সংযোগ পরীক্ষা করে আবার চেষ্টা করুন।"
+  offline_pages: "অফলাইনে পড়ার পৃষ্ঠা"
+  retry: "আবার চেষ্টা করুন"
+  update: "এই সাইটের একটি নতুন সংস্করণ প্রস্তুত।"
+  reload: "রিলোড"
+  later: "পরে"
+  offline_notice: "আপনি অফলাইনে আছেন। দেখা পৃষ্ঠাগুলো এখনো খুলবে।"
+  close: "বন্ধ"
+  install: "ইনস্টল"
+  install_hint: "আপনার ব্রাউজারের মেনু বা শেয়ার অপশন থেকেও এই সাইট ইনস্টল করা যাবে।"
+  push_enable: "বিজ্ঞপ্তি চালু করুন"
+  push_disable: "বিজ্ঞপ্তি বন্ধ করুন"
+  push_enabled: "বিজ্ঞপ্তি চালু আছে।"
+  push_disabled: "বিজ্ঞপ্তি বন্ধ আছে।"
+  push_denied: "ব্রাউজার সেটিংসে বিজ্ঞপ্তি ব্লক করা আছে।"
+  push_unsupported: "এই ব্রাউজারে পুশ বিজ্ঞপ্তি উপলব্ধ নয়।"
+  push_error: "বিজ্ঞপ্তি সেটিংস আপডেট করা যায়নি। আবার চেষ্টা করুন।"
+translation:
+  note: "এই পৃষ্ঠাটি [original]-এর অনুবাদ; পার্থক্য থাকলে মূল পৃষ্ঠাই প্রযোজ্য।"
+  original: "মূল পৃষ্ঠা"
+  outdated: "এই অনুবাদটি পুরোনো হতে পারে; সর্বশেষ সংস্করণের জন্য [original] দেখুন।"
+repo: {stars: "স্টার", forks: "ফর্ক", license: "লাইসেন্স", release: "রিলিজ", contributors: "অবদানকারী"}
+comments: {label: "মন্তব্য", load: "মন্তব্য লোড করুন", notice: "মন্তব্য giscus.app থেকে লোড হয়। ক্লিক না করা পর্যন্ত কোনো বাহ্যিক অনুরোধ পাঠানো হয় না।"}
+versions:
+  label: "সংস্করণ"
+  older: "আপনি [version] সংস্করণের ডকুমেন্টেশন দেখছেন। বর্তমান প্রকাশের জন্য [latest] দেখুন।"
+  preview: "আপনি [version] প্রিভিউ ডকুমেন্টেশন দেখছেন। বর্তমান প্রকাশের জন্য [latest] দেখুন।"
+  latest: "সর্বশেষ সংস্করণ"
+print:
+  figure: "চিত্র"
+  keywords: "মূলশব্দ"
+  table: "টেবিল"
