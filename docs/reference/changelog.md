@@ -11,6 +11,19 @@ last_modified_at: 2026-12-25T17:32:23+00:00
 Every release, newest first, with the opening words of each change. The full entries, with the reasons and the decisions they cite, are in [CHANGELOG.md](https://github.com/modootoday/jekyll-theme-modootoday/blob/main/CHANGELOG.md); each version links its release on GitHub. To move a site to a newer release, read [Migrate and upgrade](../guides/upgrade.md). Feed readers can follow [this list as Atom](../changelog.xml), one entry per release, or [GitHub's releases feed](https://github.com/modootoday/jekyll-theme-modootoday/releases.atom).
 
 <!-- spec:docs-index:begin -->
+## 2.8
+
+### [2.8.0](https://github.com/modootoday/jekyll-theme-modootoday/releases/tag/v2.8.0) – 2026-12-25
+
+2.8.0 brings modern AI licensing, discovery, and reader workflows alongside a practical Tier-3 native authoring loop: new opt-in layouts add RSL 1.0 (`layout: rsl` plus `robots.html` `license:`), JSON Feed 1.1…
+
+- **Added (3)**
+  - Add 25-lang highlighter, theme shell, and loopback serve with SSE
+  - Add RSL, JSON Feed, MCP card, open-in AI, feedback widget, and doc series
+  - Add RSL, JSON Feed, MCP card, open_in, feedback endpoint, and doc_reading_time checks
+- **Fixed (1)**
+  - Resolve verifier findings, update docs stamps and starter map
+
 ## 2.7
 
 ### [2.7.0](https://github.com/modootoday/jekyll-theme-modootoday/releases/tag/v2.7.0) – 2026-12-25
