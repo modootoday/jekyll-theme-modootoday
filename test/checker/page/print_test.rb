@@ -39,7 +39,7 @@ class PrintPageTest < CheckerCase
     setup_page({ "title" => "T", "print" => "booklet" })
     o, code = check
     assert_equal 1, code
-    assert_match(/print: must be workbook or paper/, o)
+    assert_match(/print: must be workbook, paper, or/, o)
 
     [["affiliations", "A\nB"], ["affiliations", []], ["keywords", [""]], ["keywords", 42]].each do |k, v|
       setup_page({ "title" => "T", k => v })
