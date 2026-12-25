@@ -3,7 +3,7 @@ id: sot:modootoday/governance-and-conventions
 title: Governance and authoring conventions
 status: active
 created: 2026-12-21T16:35:13Z
-updated: 2026-12-25T01:45:00Z
+updated: 2026-12-25T05:20:00Z
 verify: [sh script/hooks/pre-push]
 rel:
   governs: [.spec, AGENTS.md, CONTRIBUTING.md, test/project]
@@ -22,11 +22,12 @@ Canonical summary of repository governance and authoring conventions (details in
    - At most `12` tracked files per directory (exceptions justified in `FLAT_OK`).
    - Code files (`lib/`, `exe/`, `script/`, `assets/js/`, `test/` helpers): at most `150` lines.
    - Test files (`*_test.rb`, `*.test.js`): at most `300` lines.
+   - Native workspace (`crates/`): at most `12` tracked files per directory, `150` lines for `crates/*/src/**/*.rs`, and `300` lines for `crates/*/tests/**/*.rs` (`adr:modootoday/20261225052002`).
    - `AGENTS.md` at most `4096` bytes (`test/project/governance_test.rb`); `README*.md` at most `150` lines (`test/project/readme_test.rb`).
    - One responsibility per file; assembling files sit beside their parts directory.
 4. **Generators fix, checks verify** (`adr:modootoday/20261109225836`): `bundle exec rake fix` runs generators (`docs-index`, `readme-commands`, `i18n-build`, `version-include`, `changelog`). Never edit generated output by hand.
 5. **Commits and changelog**: Conventional Commits (`script/commit-check`), `git-cliff` generated `CHANGELOG.md` (`cliff.toml`), corrections for pushed commits via `.changelog-overrides.yml`, stamp commits carry `Changelog: none`. PRs land via rebase merge (never force-push or squash, preserving `last_modified_at` commit dates).
-6. **Documentation and localization**: English (`README.md`, `RULES.md`, `docs/`) is canonical; Korean and Japanese translations update together, stamped via `ruby script/docs-index --stamp`, then `modootoday-stubs docs --last-modified --write` and `--source-revs --write`. Relative links name the Markdown file (`adr:modootoday/20261114115001`). Interface strings live in `i18n/<lang>.yml` (23 locale catalogs + `languages.yml` + `glossary.yml`).
+6. **Documentation and localization**: English (`README.md`, `RULES.md`, `docs/`) is canonical; Korean and Japanese translations update together, stamped via `ruby script/docs-index --stamp`, then `modootoday-stubs docs --last-modified --write` and `--source-revs --write`. Relative links name the Markdown file (`adr:modootoday/20261114115001`). Interface strings live in `i18n/<lang>.yml` (30 locale catalogs + `languages.yml` + `glossary.yml`).
 7. **Public-surface hygiene**: zero local paths, box names, private emails, tokens, internal draft paths, or unapproved emojis in committed files, commits, PRs, or releases (`specfold guard public-surface`, `test/project/governance_test.rb`).
 8. **Release gates** (`adr:modootoday/20261225014501`): SemVer 2.0.0 tag releases only through protected RubyGems environment (`RELEASING.md`, `adr:modootoday/20261029201115`) with manual `ci.yml`, `lighthouse.yml`, and `visual.yml` verification and starter synchronization:
    - **Version bump mapping**: `PATCH` for fixes and security patches only; `MINOR` for a single cohesive non-breaking milestone release; `MAJOR` for breaking changes accompanied by a migration bridge and upgrade guide.
