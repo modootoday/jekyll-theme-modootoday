@@ -1,0 +1,4 @@
+ns: table-stack
+id: table-stack
+outputs:
+  sass: _sass/modootoday/components/table-stack/_table-stack.scss

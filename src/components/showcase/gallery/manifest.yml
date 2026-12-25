@@ -1,0 +1,5 @@
+ns: showcase
+id: gallery
+outputs:
+  sass: _sass/modootoday/components/showcase/_gallery.scss
+  include: _includes/modootoday/markdown/c/gallery.html

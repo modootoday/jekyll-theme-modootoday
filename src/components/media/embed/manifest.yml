@@ -1,0 +1,4 @@
+ns: media
+id: embed
+outputs:
+  sass: _sass/modootoday/components/media/_embed.scss

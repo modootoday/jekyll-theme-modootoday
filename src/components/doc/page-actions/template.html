@@ -1,0 +1,28 @@
+{%- comment -%}Page actions menu (needs modootoday/config.html): for pages with a Markdown twin, view the twin, and with
+code-copy.js copy it ("Copy page") or copy it with its source URL ("Copy for AI"). With modootoday.pwa enabled,
+offline.js reveals "Make available offline" when Cache API and service workers are supported. With modootoday.print
+enabled (true or {size, footer}), print.js reveals "Print / Save as PDF" when window.print is available (on pages
+without a twin, the menu starts hidden so JS-free visitors never see an empty menu). Hidden with front matter
+page_actions: false. Labels: i18n keys page_actions.*.{%- endcomment -%}
+{%- assign _paon = page.page_actions -%}{%- if _paon == nil and layout.mt_doc_extras == false -%}{%- assign _paon = false -%}{%- endif -%}
+{%- if mt_components contains "page-actions" and _paon != false and site.modootoday.page_actions != false -%}
+{%- include modootoday/doc/twin.html -%}
+{%- assign _mt_print_on = false -%}{%- if site.modootoday.print and site.modootoday.print != false -%}{%- assign _mt_print_on = true -%}{%- endif -%}
+{%- if mt_twin or _mt_print_on -%}
+{%- assign _lang = page.lang | default: site.lang | default: "en" -%}{%- if _lang == "all" -%}{%- assign _lang = site.lang | default: "en" -%}{%- endif -%}
+{%- include modootoday/i18n.html lang=_lang -%}
+<details class="mt-menu mt-page-actions"{% if mt_twin %} data-mt-twin="{{ mt_twin | relative_url }}" data-mt-source="{{ mt_t_page_actions_source }}" data-mt-url="{{ page.url | absolute_url }}"{% else %} data-mt-print-pending aria-hidden="true"{% endif %}><summary><span data-nosnippet>{{ mt_t_page_actions_label }}</span></summary><ul>
+{%- if mt_twin %}
+<li hidden><button type="button" data-mt-act="copy"><span data-nosnippet>{{ mt_t_page_actions_copy }}</span></button></li>
+<li hidden><button type="button" data-mt-act="ai"><span data-nosnippet>{{ mt_t_page_actions_copy_ai }}</span></button></li>
+<li><a href="{{ mt_twin | relative_url }}" type="text/markdown"><span data-nosnippet>{{ mt_t_page_actions_view }}</span></a></li>
+{%- if site.modootoday.pwa.enabled == true and page.layout != "pages/offline" %}
+<li hidden><button type="button" data-mt-offline-act aria-pressed="false" data-mt-offline-save="{{ mt_t_page_actions_offline_save | escape }}" data-mt-offline-saved="{{ mt_t_page_actions_offline_saved | escape }}" data-mt-offline-remove="{{ mt_t_page_actions_offline_remove | escape }}" data-mt-offline-removed="{{ mt_t_page_actions_offline_removed | escape }}"><span data-nosnippet>{{ mt_t_page_actions_offline_save }}</span></button></li>
+{%- endif -%}
+{%- endif -%}
+{%- if _mt_print_on %}
+<li hidden><button type="button" data-mt-print-act><span data-nosnippet>{{ mt_t_page_actions_print }}</span></button></li>
+{%- endif %}
+</ul></details>
+{%- endif -%}
+{%- endif -%}

@@ -1,0 +1,5 @@
+ns: doc
+id: toc
+outputs:
+  sass: _sass/modootoday/components/doc/_toc.scss
+  include: _includes/modootoday/toc.html

@@ -1,7 +1,7 @@
 ---
 id: adr:modootoday/20261225014501
 title: Strict SemVer 2.0.0 bump mapping and zero-residual release completeness policy
-status: draft
+status: active
 created: 2026-12-25T01:45:01Z
 updated: 2026-12-25T01:45:01Z
 rel:

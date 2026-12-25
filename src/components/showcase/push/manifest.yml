@@ -1,0 +1,5 @@
+ns: showcase
+id: push
+outputs:
+  sass: _sass/modootoday/components/showcase/_push.scss
+  include: _includes/modootoday/pwa/push.html

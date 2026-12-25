@@ -1,0 +1,51 @@
+// Doc sidebar from grouped nav: a sticky column from 64rem (aside.mt-doc-nav), a collapsed <details> below it. The sticky column rule is shared with the TOC in layout/_shell.scss.
+// Columns come from hooks (registry/_hooks.scss): sidebar-width, the text measure, toc-width from 80rem, doc-gap between.
+@include mt-layer(components) {
+  .mt-sidebar { font-size: mt-size(sm); line-height: mt-leading(sm); }
+  .mt-sidebar ul { list-style: none; margin: 0; padding: 0; }
+  .mt-sidebar a { display: flex; align-items: center; min-height: 2rem; padding: 0 .5rem; border-radius: mt(radius); color: mt(muted-foreground); text-decoration: none; }
+  .mt-sidebar a:hover, .mt-sidebar [aria-current] { color: mt(foreground); background: mt(accent); }
+  .mt-sidebar [aria-current] { font-weight: 500; }
+  .mt-sidebar-group { margin-top: 1.25rem; }
+  .mt-sidebar summary { cursor: pointer; }
+  .mt-sidebar ul ul summary { display: flex; align-items: center; justify-content: space-between; list-style: none; padding: .375rem .5rem;
+    color: mt(muted-foreground); }
+  .mt-sidebar ul ul { padding-inline-start: .75rem; }
+  // The group title is a summary (a 28px target): item size at weight 600 in the text colour, so it reads above its
+  // links, with a chevron at the end in place of the small native marker.
+  .mt-sidebar-title { display: flex; align-items: center; justify-content: space-between; padding: .25rem .5rem; list-style: none;
+    font-weight: 600; color: mt(foreground); }
+  // Nested groups and the narrow-screen Guides and On this page disclosures (_toc.scss) take the same chevron.
+  .mt-sidebar-mobile > summary, .mt-toc-mobile > summary { display: flex; align-items: center; justify-content: space-between; list-style: none; }
+  :is(.mt-sidebar-title, .mt-sidebar ul ul summary, .mt-sidebar-mobile > summary, .mt-toc-mobile > summary)::-webkit-details-marker { display: none; }
+  :is(.mt-sidebar-title, .mt-sidebar ul ul summary, .mt-sidebar-mobile > summary, .mt-toc-mobile > summary)::after { content: ""; flex: none; width: .375rem; height: .375rem;
+    margin-inline-end: .25rem; border: solid mt(muted-foreground); border-width: 0 1.5px 1.5px 0; rotate: -45deg; }
+  [dir="rtl"] :is(.mt-sidebar-title, .mt-sidebar ul ul summary, .mt-sidebar-mobile > summary, .mt-toc-mobile > summary)::after { rotate: 135deg; }
+  [open] > :is(.mt-sidebar-title, .mt-sidebar ul ul summary, .mt-sidebar-mobile > summary, .mt-toc-mobile > summary)::after { rotate: 45deg; }
+  // The skip link targets the text column past the sidebar (layouts/doc.html); like main, it shows no ring.
+  .mt-doc-main:focus { outline: none; }
+  .mt-doc-nav { display: none; }
+  .mt-sidebar-mobile { margin: 0 0 1rem; border: 1px solid mt(border); border-radius: mt(radius); background: mt(muted); font-size: .875rem; }
+  .mt-sidebar-mobile > summary { cursor: pointer; padding: .55rem .85rem; font-weight: 600; }
+  .mt-sidebar-mobile > .mt-sidebar { padding: 0 .5rem .6rem; max-height: 60vh; overflow-y: auto; }
+  // A page with a sidebar widens header, main and footer to doc-container. The class is on body (layouts/default.html),
+  // so the header is wide in the first frame while the HTML still streams; :has() keeps overridden default layouts wide.
+  .mt-body.mt-body-sidebar :is(.mt-header-inner,.mt-main,.mt-footer-inner) { max-width: mt-hook(doc-container); }
+  .mt-body:has(.mt-has-sidebar) :is(.mt-header-inner,.mt-main,.mt-footer-inner) { max-width: mt-hook(doc-container); }
+  @media (min-width: 64rem) {
+    .mt-sidebar-mobile, .mt-has-sidebar .mt-doc-aside { display: none; }
+    // The TOC (grid-column 3 from 80rem) gets an implicit column of toc-width.
+    .mt-doc-layout.mt-has-sidebar { display: grid; grid-template-columns: #{mt-hook(sidebar-width)} minmax(0, #{mt(measure)}); grid-auto-columns: mt-hook(toc-width); gap: mt-hook(doc-gap); max-width: none; }
+    .mt-has-sidebar .mt-doc-nav { display: block; }
+    .mt-has-sidebar .mt-toc-mobile { display: block; }
+    // Page meta, pager and back-to-top start on the text column, by the same formula at both breakpoints.
+    .mt-doc-layout.mt-has-sidebar ~ * { max-width: mt(measure); margin-inline-start: calc(#{mt-hook(sidebar-width)} + #{mt-hook(doc-gap)}); }
+  }
+  @media (min-width: 80rem) {
+    // toc: false gives the text column the TOC's track (a landing page such as the docs home).
+    .mt-doc-layout.mt-has-sidebar.mt-toc-off { grid-template-columns: #{mt-hook(sidebar-width)} minmax(0, calc(#{mt(measure)} + #{mt-hook(doc-gap)} + #{mt-hook(toc-width)})); }
+    .mt-doc-layout.mt-toc-off ~ * { max-width: calc(#{mt(measure)} + #{mt-hook(doc-gap)} + #{mt-hook(toc-width)}); }
+    .mt-has-sidebar .mt-doc-aside { display: block; grid-column: 3; grid-row: 1; }
+    .mt-has-sidebar .mt-toc-mobile { display: none; }
+  }
+}

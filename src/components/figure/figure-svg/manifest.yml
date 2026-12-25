@@ -1,0 +1,4 @@
+ns: figure
+id: figure-svg
+outputs:
+  sass: _sass/modootoday/components/figure/_figure-svg.scss

@@ -41,7 +41,7 @@ test("worker-mcp handles Streamable HTTP MCP 2025-03-26 methods and tools", asyn
   assert.strictEqual(init.result.protocolVersion, "2025-03-26");
 
   const list = await (await post({ jsonrpc: "2.0", id: 2, method: "tools/list" })).json();
-  assert.deepStrictEqual(list.result.tools.map((t) => t.name), ["search_docs", "list_pages", "get_page"]);
+  assert.deepStrictEqual(list.result.tools.map((t) => t.name), ["search_docs", "list_pages", "get_page", "get_outline", "search_by_tag", "get_api_endpoint"]);
 
   const search = await (await post({ jsonrpc: "2.0", id: 3, method: "tools/call", params: { name: "search_docs", arguments: { query: "gem" } } })).json();
   assert.strictEqual(JSON.parse(search.result.content[0].text)[0].url, "/guide/");

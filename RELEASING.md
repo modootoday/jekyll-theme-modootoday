@@ -4,6 +4,16 @@ The first release is **1.0.0** (tag `v1.0.0`). No earlier version was published;
 
 Releases are published only from a `v*` tag by `.github/workflows/release.yml`, through the protected `rubygems` environment (a maintainer approves the run) and RubyGems trusted publishing (OIDC, no API key).
 
+## Release policy (SemVer 2.0.0 and zero residuals)
+
+Per `adr:modootoday/20261225014501` and `sot:modootoday/governance-and-conventions`:
+
+- **Strict SemVer 2.0.0 mapping:**
+  - `PATCH` (`x.y.Z`): bug fixes, regressions, and security patches only; zero new public config keys, layouts, or CLI flags.
+  - `MINOR` (`x.Y.0`): one cohesive, non-breaking milestone release containing all planned additive features and completed migrations together.
+  - `MAJOR` (`X.0.0`): breaking public API, default-behavior, or layout/shadowing removals, always paired with migration bridges and an upgrade guide.
+- **Zero-residual release completeness rule:** never cut fragmented or mid-wave releases for partially finished milestones. Every planned milestone item and in-flight migration must reach 100% completion, pass dual-stack CI and caps checks, and receive an independent verifier PASS with zero open P0/P1/P2 residuals before tagging.
+
 ## Checklist
 
 1. **Prepare.** With a clean tree on `main` and `npm ci` done, run `script/release-prep X.Y.Z` (adr:modootoday/20261109225836). It stops first when the Upgrade guide (`docs/guides/upgrade.md` and its Korean and Japanese pages) has no table row ending at `X.Y` (adr:modootoday/20261217032314); then it writes the `## [X.Y.Z] - YYYY-MM-DD` entry of `CHANGELOG.md` from the commits since the last tag with git-cliff (see CONTRIBUTING, "Commits and the changelog"), empties `## [Unreleased]` and moves the link definitions; empties the list of `.changelog-overrides.yml`, whose entries name only unreleased commits; sets `spec.version` and the install pins of the nine files `script/release/pins.rb` lists (`test/project/version_test.rb` checks them); regenerates `_includes/modootoday/version.html` (`mt_version`, the `?v=` query on theme asset URLs) and the release list of the docs Changelog page (`ruby script/docs-index`); and checks the gem's file list (only `_layouts`, `_includes`, `_sass`, `assets`, `exe`, `lib`, `i18n`, LICENSE, READMEs, RULES.md and CHANGELOG.md).

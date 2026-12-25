@@ -6,7 +6,7 @@ translation_of: true
 nav_order: 30
 title: Docs MCP ブリッジ
 description: 静的 llms.txt と検索シャードを使い、ローカル stdio JSON-RPC やステートレス Cloudflare Worker からコーディングエージェントへ文書を配信します。
-last_modified_at: 2026-12-24T13:59:07+00:00
+last_modified_at: 2026-12-25T01:49:09+00:00
 ---
 # Docs MCP ブリッジ
 
@@ -20,15 +20,14 @@ last_modified_at: 2026-12-24T13:59:07+00:00
 node script/mcp/docs-mcp.mjs --site _site
 ```
 
-`package.json` の追加依存なしで stdio JSON-RPC 2.0（`initialize`、`tools/list`、`tools/call`）を処理し、`--site` 外へのパスアクセスを拒否します。
+`package.json` の追加依存なしで stdio JSON-RPC 2.0（`initialize`、`tools/list`、`tools/call`、`resources/list`、`resources/read`、`prompts/list`、`prompts/get`）と UTF-8 バイト境界の切り詰めを処理し、`--site` 外へのパスアクセスを拒否します。
 
-- `search_docs`: `/search.json` と `/<lang>/search.json` をキーワード検索し、URL・タイトル・スニペットを返します。
-- `list_pages`: 言語または URL プレフィックスでインデックス済みページを一覧します。
-- `get_page`: バイト上限内で該当の Markdown 版または抜粋を安全に読み込みます。
+- ツール: `search_docs`（`/search.json`・`/<lang>/search.json` のキーワード検索）、`list_pages`（言語・プレフィックス指定一覧）、`get_page`（Markdown 版・抜粋）、`get_outline`（見出し構成）、`search_by_tag`（タグ検索）、`get_api_endpoint`（API 参照取得）。
+- リソースとプロンプト: 同一オリジン制限・バイト上限付きの読み取り専用 `resources/*`（`llms.txt`、`llms-full.txt`、Markdown 版）と、検証済み文字列引数を使う決定論的 `prompts/*` テンプレート。
 
-## 2. デプロイ可能な Cloudflare Worker `/mcp` ブリッジ
+## 2. デプロイ可能なエッジ `/mcp` ブリッジとアダプター
 
-リモートエージェントには、同梱の依存ゼロ Worker テンプレート `script/mcp/worker-mcp.mjs` と `script/mcp/wrangler.toml.example` をコピーしてデプロイできます。
+同梱の依存ゼロ Cloudflare Worker テンプレート `script/mcp/worker-mcp.mjs` と `script/mcp/wrangler.toml.example` をコピーしてデプロイできます（共通プロトコルヘルパーは `script/mcp/lib/`）。
 
 ```sh
 cp script/mcp/worker-mcp.mjs worker-mcp.mjs
@@ -37,10 +36,13 @@ cp script/mcp/wrangler.toml.example wrangler.toml
 npx wrangler deploy
 ```
 
-`worker-mcp.mjs` が標準で提供する機能:
+同じ Streamable HTTP ハンドラーとリクエスト保護を再利用する薄いアダプターとして、Deno Deploy（`script/mcp/deno-mcp.mjs`）と Vercel Edge（`script/mcp/vercel-mcp.mjs`）も同梱しています。
 
-- **`POST /mcp` Streamable HTTP MCP（`2025-03-26`）**: 公開済みの `llms.txt`、Search v2 JSON シャード、Markdown 版を使って JSON-RPC 2.0 `initialize`、`notifications/initialized`、`tools/list`、`tools/call`（`search_docs`、`list_pages`、`get_page`）を処理します。
-- **リクエスト保護**: 許可 HTTP メソッド制限（`POST`/`OPTIONS` 以外は `405`）、`POST` に対する `ALLOWED_ORIGINS` 許可リスト（`403`）、`Content-Type: application/json`（`415`）、`16 KiB` 本文上限（`413`）、`..`・`%2e%2e`・`\`・`\0`・`//` を拒否する同一オリジンパス検証。
+共通エッジハンドラーが標準で提供する機能:
+
+- **`POST /mcp` Streamable HTTP MCP（`2025-03-26`）**: 公開済みの `llms.txt`、Search v2 JSON シャード、Markdown 版を使って JSON-RPC 2.0 `initialize`、`notifications/initialized`、`tools/list`、`tools/call`（`search_docs`、`list_pages`、`get_page`、`get_outline`、`search_by_tag`、`get_api_endpoint`）、`resources/list`、`resources/read`、`prompts/list`、`prompts/get` を処理します。
+- **UTF-8 安全な切り詰め**: UTF-8 `TextDecoder` でデコードし、マルチバイトの日本語・韓国語・絵文字を分割せずに UTF-8 バイト境界（`<= MAX_PAGE_BYTES`）で切り詰めます。
+- **リクエスト保護**: 許可 HTTP メソッド制限（`POST`/`OPTIONS` 以外は `405`）、`POST` に対する `ALLOWED_ORIGINS` 許可リスト（`403`、不許可オリジンを返さない）、`Content-Type: application/json`（`415`）、`16 KiB` 本文上限（`413`）、`..`・`%2e%2e`・`\`・`\0`・`//` を拒否する同一オリジンパス検証。
 - **Markdown ネゴシエーション**: `/mcp` 以外の `GET`/`HEAD` リクエストが `Accept: text/markdown` を送ると、対応する `.md` 版を `Content-Type: text/markdown; charset=utf-8`、`Vary: Accept`、RFC 8288 `Link` ヘッダー（`rel="alternate"` と `/llms.txt` への `rel="describedby"`）付きで返します。
 - **フェイルクローズ**: スタックトレースやオリジン内部情報を漏らさず、安全なエラーだけを返します。
 

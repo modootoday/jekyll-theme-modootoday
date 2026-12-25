@@ -1,7 +1,7 @@
 ---
 id: adr:modootoday/20261225014502
 title: Complete component colocation (56/56) via deterministic projection
-status: draft
+status: active
 created: 2026-12-25T01:45:02Z
 updated: 2026-12-25T01:45:02Z
 rel:

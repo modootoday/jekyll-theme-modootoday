@@ -6,7 +6,7 @@ translation_of: true
 nav_order: 30
 title: Docs MCP 브리지
 description: 정적 llms.txt와 검색 샤드를 재사용해 로컬 stdio JSON-RPC 또는 무상태 Cloudflare Worker 엔드포인트로 코딩 에이전트에 문서를 제공합니다.
-last_modified_at: 2026-12-24T13:59:07+00:00
+last_modified_at: 2026-12-25T01:49:09+00:00
 ---
 # Docs MCP 브리지
 
@@ -20,15 +20,14 @@ last_modified_at: 2026-12-24T13:59:07+00:00
 node script/mcp/docs-mcp.mjs --site _site
 ```
 
-추가 `package.json` 의존성 없이 stdio JSON-RPC 2.0(`initialize`, `tools/list`, `tools/call`)을 처리하며 `--site` 경로 밖 접근을 차단합니다.
+추가 `package.json` 의존성 없이 stdio JSON-RPC 2.0(`initialize`, `tools/list`, `tools/call`, `resources/list`, `resources/read`, `prompts/list`, `prompts/get`)과 UTF-8 바이트 경계 잘라내기를 처리하며 `--site` 경로 밖 접근을 차단합니다.
 
-- `search_docs`: `/search.json`과 `/<lang>/search.json`에서 키워드를 검색해 URL, 제목, 스니펫을 반환합니다.
-- `list_pages`: 언어 또는 URL 접두사로 색인된 페이지 목록을 반환합니다.
-- `get_page`: 바이트 상한 안에서 해당 Markdown 사본이나 발췌문을 안전하게 읽습니다.
+- 도구: `search_docs`(`/search.json`·`/<lang>/search.json` 키워드 검색), `list_pages`(언어·접두사 필터 목록), `get_page`(Markdown 사본·발췌), `get_outline`(제목 개요), `search_by_tag`(태그 필터 검색), `get_api_endpoint`(API 참조 조회).
+- 리소스와 프롬프트: 동일 출처 격리와 바이트 상한이 적용된 읽기 전용 `resources/*`(`llms.txt`, `llms-full.txt`, Markdown 사본) 및 검증된 문자열 인자를 쓰는 결정론적 `prompts/*` 템플릿.
 
-## 2. 배포 가능한 Cloudflare Worker `/mcp` 브리지
+## 2. 배포 가능한 에지 `/mcp` 브리지와 어댑터
 
-원격 에이전트에는 저장소에 포함된 무의존성 Worker 템플릿 `script/mcp/worker-mcp.mjs`와 `script/mcp/wrangler.toml.example`을 복사해 배포하세요.
+저장소에 포함된 무의존성 Cloudflare Worker 템플릿 `script/mcp/worker-mcp.mjs`와 `script/mcp/wrangler.toml.example`을 복사해 배포하세요(공유 프로토콜 헬퍼는 `script/mcp/lib/`에 있습니다).
 
 ```sh
 cp script/mcp/worker-mcp.mjs worker-mcp.mjs
@@ -37,10 +36,13 @@ cp script/mcp/wrangler.toml.example wrangler.toml
 npx wrangler deploy
 ```
 
-`worker-mcp.mjs`가 기본으로 제공하는 기능:
+동일한 Streamable HTTP 핸들러와 요청 가드를 재사용하는 얇은 어댑터로 Deno Deploy(`script/mcp/deno-mcp.mjs`)와 Vercel Edge(`script/mcp/vercel-mcp.mjs`)도 함께 제공합니다.
 
-- **`POST /mcp` Streamable HTTP MCP(`2025-03-26`)**: 공개된 `llms.txt`, Search v2 JSON 샤드, Markdown 사본 위에서 JSON-RPC 2.0 `initialize`, `notifications/initialized`, `tools/list`, `tools/call`(`search_docs`, `list_pages`, `get_page`)을 처리합니다.
-- **요청 가드**: 허용 HTTP 메서드 제한(`POST`/`OPTIONS` 외 `405`), `POST` 대상 `ALLOWED_ORIGINS` 허용 목록(`403`), `Content-Type: application/json`(`415`), `16 KiB` 본문 상한(`413`), 그리고 `..`·`%2e%2e`·`\`·`\0`·`//`를 거부하는 동일 출처 경로 검증.
+공유 에지 핸들러가 기본으로 제공하는 기능:
+
+- **`POST /mcp` Streamable HTTP MCP(`2025-03-26`)**: 공개된 `llms.txt`, Search v2 JSON 샤드, Markdown 사본 위에서 JSON-RPC 2.0 `initialize`, `notifications/initialized`, `tools/list`, `tools/call`(`search_docs`, `list_pages`, `get_page`, `get_outline`, `search_by_tag`, `get_api_endpoint`), `resources/list`, `resources/read`, `prompts/list`, `prompts/get`을 처리합니다.
+- **UTF-8 안전 잘라내기**: UTF-8 `TextDecoder`로 본문을 디코딩하고 멀티바이트 한글·CJK·이모지를 깨뜨리지 않도록 UTF-8 바이트 경계(`<= MAX_PAGE_BYTES`)에서만 잘라냅니다.
+- **요청 가드**: 허용 HTTP 메서드 제한(`POST`/`OPTIONS` 외 `405`), `POST` 대상 `ALLOWED_ORIGINS` 허용 목록(`403`, 미허용 출처 미반사), `Content-Type: application/json`(`415`), `16 KiB` 본문 상한(`413`), 그리고 `..`·`%2e%2e`·`\`·`\0`·`//`를 거부하는 동일 출처 경로 검증.
 - **Markdown 협상**: `/mcp` 외 `GET`/`HEAD` 요청이 `Accept: text/markdown`을 보내면 대응하는 `.md` 사본을 `Content-Type: text/markdown; charset=utf-8`, `Vary: Accept`, RFC 8288 `Link` 검색 헤더(`rel="alternate"`, `/llms.txt` 대상 `rel="describedby"`)와 함께 반환합니다.
 - **실패 시 안전 차단**: 스택 트레이스나 원본 출처 세부 정보를 노출하지 않고 정제된 오류만 반환합니다.
 

@@ -1,0 +1,5 @@
+ns: media
+id: diagram
+outputs:
+  sass: _sass/modootoday/components/media/_diagram.scss
+  include: _includes/modootoday/markdown/figures/diagrams.html

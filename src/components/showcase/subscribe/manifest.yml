@@ -1,0 +1,5 @@
+ns: showcase
+id: subscribe
+outputs:
+  sass: _sass/modootoday/components/showcase/_subscribe.scss
+  include: _includes/modootoday/markdown/c/subscribe.html

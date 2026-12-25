@@ -1,0 +1,5 @@
+ns: media
+id: widget
+outputs:
+  sass: _sass/modootoday/components/media/_widget.scss
+  include: _includes/modootoday/markdown/c/widget.html

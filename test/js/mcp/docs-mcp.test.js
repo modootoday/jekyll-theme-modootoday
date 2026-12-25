@@ -37,7 +37,7 @@ test("docs-mcp handles initialize, tools/list, search_docs, list_pages, and get_
     assert.strictEqual(handle({ jsonrpc: "2.0", method: "notifications/initialized" }), null);
 
     const list = handle({ jsonrpc: "2.0", id: 2, method: "tools/list" });
-    assert.deepStrictEqual(list.result.tools.map((t) => t.name), ["search_docs", "list_pages", "get_page"]);
+    assert.deepStrictEqual(list.result.tools.map((t) => t.name), ["search_docs", "list_pages", "get_page", "get_outline", "search_by_tag", "get_api_endpoint"]);
 
     const search = JSON.parse(handle({ jsonrpc: "2.0", id: 3, method: "tools/call", params: { name: "search_docs", arguments: { query: "gem" } } }).result.content[0].text);
     assert.strictEqual(search[0].url, "/guide/");
@@ -73,7 +73,7 @@ test("docs-mcp stdio CLI parses JSON-RPC lines and rejects invalid JSON", () => 
     assert.strictEqual(res.status, 0);
     const lines = res.stdout.trim().split("\n").map((l) => JSON.parse(l));
     assert.strictEqual(lines.length, 2);
-    assert.strictEqual(lines[0].result.tools.length, 3);
+    assert.strictEqual(lines[0].result.tools.length, 6);
     assert.strictEqual(lines[1].error.code, -32700);
   } finally {
     fs.rmSync(dir, { recursive: true, force: true });

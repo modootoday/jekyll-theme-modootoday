@@ -1,0 +1,4 @@
+ns: lists
+id: lists
+outputs:
+  sass: _sass/modootoday/components/lists/_lists.scss

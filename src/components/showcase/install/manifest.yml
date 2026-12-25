@@ -1,0 +1,5 @@
+ns: showcase
+id: install
+outputs:
+  sass: _sass/modootoday/components/showcase/_install.scss
+  include: _includes/modootoday/markdown/c/install.html

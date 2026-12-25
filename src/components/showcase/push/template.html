@@ -1,0 +1,7 @@
+{%- comment -%}c: push — opt-in Web Push notification toggle (adr:modootoday/20261222223502).
+  The button stays hidden until pwa/push.js confirms browser PushManager support and modootoday.pwa.push config.
+  Permission is requested only on click. Labels: pwa.push_*.{%- endcomment -%}
+{{ include.html }}
+<button type="button" class="mt-push" aria-pressed="false" data-enable="{{ mt_t_pwa_push_enable | escape }}" data-disable="{{ mt_t_pwa_push_disable | escape }}" data-enabled="{{ mt_t_pwa_push_enabled | escape }}" data-disabled="{{ mt_t_pwa_push_disabled | escape }}" data-denied="{{ mt_t_pwa_push_denied | escape }}" data-unsupported="{{ mt_t_pwa_push_unsupported | escape }}" data-error="{{ mt_t_pwa_push_error | escape }}" hidden>{{ mt_t_pwa_push_enable }}</button>
+<p class="mt-push-status" role="status" aria-live="polite" hidden></p>
+<p class="mt-push-hint">{{ mt_t_pwa_push_unsupported }}</p>
