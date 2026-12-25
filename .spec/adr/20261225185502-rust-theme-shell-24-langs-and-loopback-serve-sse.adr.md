@@ -1,7 +1,7 @@
 ---
 id: adr:modootoday/20261225185502
 title: Tier-3 theme HTML shell, 25-language Rust highlighter, and loopback serve with SSE live reload
-status: draft
+status: active
 created: 2026-12-25T18:55:00Z
 updated: 2026-12-25T18:55:00Z
 rel:
@@ -36,9 +36,11 @@ Keep `ABI_VERSION = 1`, zero new crate dependencies, and `#![forbid(unsafe_code)
    - Run a background snapshot poller incrementing an atomic generation counter on rebuilds and expose `/__mt_reload` as a Server-Sent Events stream (`text/event-stream`, `data: reload\n\n`).
    - Support `--port=N` (incl. `0`), `--interval-ms=N`, `--flat-urls`, `--shard-depth`, `--baseurl`, `--theme-shell`, and deterministic `--once` for tests.
 
-## Verified Benchmarks
+## Verified Benchmarks (8 cores, `/tmp` ext4, highlighted `toml`/`cpp`/`graphql`)
 
-- _To be filled during WP2 empirical verification (`10k --flat-urls --shard-depth=1 --theme-shell`)._
+| Mode | Cold Build | Warm Build | Audit | Notes |
+| --- | --- | --- | --- | --- |
+| `10k --flat-urls --shard-depth=1 --theme-shell` | `2.933s` (`2901ms` engine) | `0.197s` (`169ms` engine, `10,000` cached) | `0.386s` (`0` errors) | Theme shell (`mt-header`, `modootoday.css`, `mt-doc-main`) and Rouge spans verified; `serve --once` returns `http://127.0.0.1:<port>/` |
 
 ## Consequences
 

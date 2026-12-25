@@ -1,7 +1,7 @@
 ---
 id: adr:modootoday/20261225185501
 title: RSL 1.0, JSON Feed 1.1, MCP server card, Open in AI links, BYO feedback widget, and doc series
-status: draft
+status: active
 created: 2026-12-25T18:55:00Z
 updated: 2026-12-25T18:55:00Z
 rel:
@@ -37,7 +37,7 @@ Comparing `v2.7.0` against Mintlify, Fumadocs, Chirpy, and 2026 web standards hi
    - `assets/js/modootoday/doc/feedback.js` progressively enhances `.mt-page-feedback` using `createElement`/`textContent` only (zero `innerHTML`, Trusted Types clean), sends JSON `{url, title, helpful, comment?}` via `POST`, disables controls after success, and announces status via `aria-live="polite"`.
 6. **Doc `series:`, `doc_reading_time`, and Korean calibration**:
    - Calibrate `ko` character-based reading speed (`400` chars/min) in `_includes/modootoday/blog/reading-time.html`.
-   - Support `series:` / `series_order:` across `site.pages` (same `lang`) and opt-in `doc_reading_time: true` in `_layouts/doc.html` without duplicating `post.html` / `news-article.html` headers.
+   - Support `series:` / `series_order:` across `site.pages` (same `lang`) via `_includes/modootoday/pages/doc-series.html` (`_includes/modootoday/doc/` is at 12/12) and opt-in `doc_reading_time: true` in `_layouts/doc.html` without duplicating `post.html` / `news-article.html` headers.
 7. **Governance & Checks**:
    - Keep `lib/modootoday/check/config/keys/pages/` at 12 files by extending `feedback.rb` and `content.rb`, and extending `appearance/switches.rb` for `page_actions`.
    - Place `rsl.rb`, `json_feed.rb`, and `mcp_card.rb` validators inside `lib/modootoday/check/layouts/well_known/`.

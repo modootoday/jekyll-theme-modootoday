@@ -13,8 +13,8 @@
   "protocol_version": {{ _mc_proto | jsonify }},
   "endpoint": {{ _mc_ep | jsonify }},
   "transport": {{ _mc_tr | jsonify }},
-  "capabilities": {% if page.capabilities.first %}{{ page.capabilities | jsonify }}{% else %}{{ page.capabilities | default: "tools,resources,prompts,skills" | split: "," | jsonify }}{% endif %},
-  "resources": {% if page.resources.first %}{{ page.resources | jsonify }}{% else %}{{ page.resources | default: "/llms.txt,/llms-full.txt" | split: "," | jsonify }}{% endif %},
+  "capabilities": {% if page.capabilities != nil %}{% if page.capabilities.first != nil or page.capabilities == empty %}{{ page.capabilities | jsonify }}{% else %}{{ page.capabilities | split: "," | jsonify }}{% endif %}{% else %}{{ "tools,resources,prompts,skills" | split: "," | jsonify }}{% endif %},
+  "resources": {% if page.resources != nil %}{% if page.resources.first != nil or page.resources == empty %}{{ page.resources | jsonify }}{% else %}{{ page.resources | split: "," | jsonify }}{% endif %}{% else %}{{ "/llms.txt,/llms-full.txt" | split: "," | jsonify }}{% endif %},
   "skills_url": {{ _mc_skills | jsonify }},
   "documentation_url": {{ _mc_doc | jsonify }}
 }

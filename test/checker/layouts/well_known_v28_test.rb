@@ -36,13 +36,25 @@ class WellKnownV28CheckTest < Minitest::Test
       assert_empty ctx.errs
     end
 
+    map_src = { "rsl.xml" => "---\nlayout: rsl\ncontents:\n  - url: /news/\n    permits: [search]\n    prohibits: [ai-train]\n    payment: { type: attribution }\n---\n" }
+    with_site("title: T\n", map_src, ok_built) do |ctx|
+      Modootoday::Check::WellKnown::Rsl.call(ctx)
+      assert_empty ctx.errs
+    end
+
+    bad_map_src = { "rsl.xml" => "---\nlayout: rsl\ncontents:\n  - url: /news/\n    permits: [invalid]\n---\n" }
+    with_site("title: T\n", bad_map_src, ok_built) do |ctx|
+      Modootoday::Check::WellKnown::Rsl.call(ctx)
+      assert ctx.errs.any? { |e| e.include?("contents[/news/]: permits entries") }
+    end
+
     bad_src = { "rsl.xml" => "---\nlayout: rsl\npermits: [bogus]\npayment: bitcoin\ncontents: relative\nterms: http://insecure.example/t\n---\n" }
     bad_built = { "rsl.xml" => "<rsl></rsl>" }
     with_site("title: T\n", bad_src, bad_built) do |ctx|
       Modootoday::Check::WellKnown::Rsl.call(ctx)
       assert ctx.errs.any? { |e| e.include?("permits entries") }
       assert ctx.errs.any? { |e| e.include?("payment must be") }
-      assert ctx.errs.any? { |e| e.include?("contents must be") }
+      assert ctx.errs.any? { |e| e.include?("contents entries must be") }
       assert ctx.errs.any? { |e| e.include?("terms must be") }
       assert ctx.errs.any? { |e| e.include?("xmlns=") }
     end
@@ -78,11 +90,17 @@ class WellKnownV28CheckTest < Minitest::Test
       assert_empty ctx.errs
     end
 
+    rel_src = { ".well-known/mcp.json" => "---\nlayout: mcp-card\npermalink: /.well-known/mcp.json\nendpoint: /mcp\nskills_url: /.well-known/agent-skills/index.json\n---\n" }
+    with_site("include: [.well-known]\n", rel_src, ok_built) do |ctx|
+      Modootoday::Check::WellKnown::McpCard.call(ctx)
+      assert_empty ctx.errs
+    end
+
     bad_src = { ".well-known/mcp.json" => "---\nlayout: mcp-card\nendpoint: http://insecure.example/mcp\n---\n" }
     with_site("title: T\n", bad_src, { ".well-known/mcp.json" => "{}" }) do |ctx|
       Modootoday::Check::WellKnown::McpCard.call(ctx)
       assert ctx.errs.any? { |e| e.include?("include must list .well-known") }
-      assert ctx.errs.any? { |e| e.include?("endpoint must be an https:// URL") }
+      assert ctx.errs.any? { |e| e.include?("endpoint must be a site path starting with / or an https:// URL") }
       assert ctx.errs.any? { |e| e.include?("server_name or endpoint") }
     end
   end

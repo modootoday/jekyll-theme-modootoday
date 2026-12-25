@@ -1,5 +1,5 @@
 use std::fs;
-use std::io::{BufRead, BufReader, Write};
+use std::io::{BufRead, BufReader, Read, Write};
 use std::net::TcpStream;
 use std::sync::atomic::{AtomicU64, Ordering};
 use std::time::Duration;
@@ -22,7 +22,7 @@ pub(crate) fn handle_connection(
         return;
     };
     let mut line = String::new();
-    if BufReader::new(reader_stream)
+    if BufReader::new(reader_stream.take(8192))
         .read_line(&mut line)
         .unwrap_or(0)
         == 0
