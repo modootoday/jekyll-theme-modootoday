@@ -14,12 +14,10 @@
 ## 特長
 
 - **ページには標準の Markdown だけ。** GFM と GitHub のアラートだけを使うので、同じファイルが github.com でもそのまま読めます。
-- **GitHub Pages で動く。** レイアウトと include は Liquid だけなので、従来のビルドの `remote_theme` でも、Jekyll 4 でも動きます（大規模サイト向けに任意の `modootoday.build`・`jekyll-modootoday-native`・8 クレート `jekyll-modootoday` ワークスペースも備えます）。
-- **マークアップなしのコンポーネント。** アラート、ステータスバッジ、カード、タブ、ボタン、アコーディオン、ステップ、タイムラインなどが、ふつうの Markdown のパターンから作られます。
+- **GitHub Pages・マークアップなし。** Liquid だけで `remote_theme` と Jekyll 4（任意の `modootoday.build`・`jekyll-modootoday-native`・8 クレート `jekyll-modootoday`）に対応し、アラート・バッジ・カード・タブ・ボタン・アコーディオン・ステップ・タイムラインを Markdown パターンから生成します。
 - **ページの種類。** ドキュメント以外にも多くのレイアウトがあります（[一覧](https://modootoday.github.io/jekyll-theme-modootoday/ja/reference/api/#レイアウト)）。ホーム、ブログとニュース、ディレクトリ（チーム、求人、イベント、スポンサー、ポートフォリオ）、詳細ページ、マーケティング（料金、機能、お問い合わせ、リンク集）、文書（法的ページ、履歴書）、ドキュメント拡張（リファレンス、変更履歴、ロードマップ、用語集、講座、書籍）です。5つのプリセット（studio、editorial、product、terminal、stage）がキー1つでサイトの見た目を変え（[カスタマイズ > プリセット](https://modootoday.github.io/jekyll-theme-modootoday/ja/guides/customize/#プリセット)）、14 のスターターサイトはライブデモ付きのテンプレートリポジトリです（[インストール > スターターサイト](https://modootoday.github.io/jekyll-theme-modootoday/ja/guides/install/#スターターサイト)）。
 - **デザインされたようなセクション。** `sections:` の項目には、`visual:` の include やコードと組み合わせる `c: split`、全幅の `bleed:` の帯、`reveal:` のフェードイン、4 列のカードなどを指定でき、分割ヒーローも同じように書けます。
-- **23 言語、LTR と RTL。** テーマの文言は 23 言語にローカライズされ、言語メニュー、`hreflang`、右から左に書くレイアウトに対応します。
-- **エージェント対応とチェッカー。** ページごとに原文そのままの Markdown 版と `llms.txt`、`llms-full.txt` を置け、`modootoday-check` がソースとビルド結果を検査します。
+- **23 言語・エージェント・チェッカー。** 23 言語（LTR/RTL・`hreflang`）とページごとの Markdown 版・`llms.txt`・`llms-full.txt` を備え、`modootoday-check` がソースとビルド結果を検査します。
 - **アクセシビリティと任意機能。** キーボードショートカット、見えるフォーカス、セーフエリア、44 px タッチターゲット、ハイコントラスト・視差効果削減を内蔵し、検索、ライト/ダーク切替、Mermaid・KaTeX（利用ページのみ読込）、静的 SVG・MathML、schema.org JSON-LD を備えます。
 
 ## インストール
@@ -73,6 +71,7 @@ bundle exec modootoday-check . _site
 | `--twins` | every page has a Markdown twin of its source text (links aimed at the site), per-language `llms.txt` and `llms-full.txt` |
 | `--links` | same-site links in the built HTML (`a`, `link`, `img`, `script`, `source srcset`) point at files that exist and `#` fragments match an `id` or `a[name]` on the target page; external URLs are not fetched unless `--external` is also passed. Warnings, failures with `--strict`; needs the nokogiri gem, and fails the run without it |
 | `--external` | with `--links`, opt into SSRF-guarded outbound HTTP `HEAD` checks on external `http://`/`https://` URLs (off by default) |
+| `--freshness[=DAYS]` | warn on stale `last_modified_at` (default `180` days) and broken backticked repo paths (`lib/`, `script/`, `_includes/`, `assets/`, `crates/`) |
 | `--jobs=N` | run independent rule groups across `N` worker processes (`1`..`8`, default `1`; deterministic output identical to `--jobs=1`) |
 | `--report=json|md` | emit a deterministic AEO audit summary as JSON or Markdown instead of default line text |
 | `--aliases` | the URL aliases `modootoday.aliases` declares: `/<page>.md` byte-identical to the twin (`md`), `/<page>.html` redirecting to the page with the page URL as canonical (`html`); two pages with one alias, or an alias over another source file, fail |
@@ -110,6 +109,7 @@ bundle exec modootoday-check . _site
 | `--precompute` | write deterministic `_data/build_index.json` (schema v1) for O(1) Liquid lookups on Track A and Track B |
 | `--federate` | sync local multi-repo docs listed in `_data/federation.yml` with link rewrites and `source_rev` manifest tracking |
 | `--snapshot-version=VER` | snapshot current Markdown docs under a version prefix (`--noindex`, `--force`, `--out=DIR`) |
+| `--eject=NS/ID|list` | copy projected `_includes/`, `_sass/`, and optional `assets/` files for a colocated component into `SRC` (or list all components) |
 | `--openapi=SPEC` | generate deterministic `md-components v1` API reference pages from an OpenAPI 3.x JSON or YAML spec (default output: `SRC/api-reference`) |
 | `--samples` | with `--openapi=SPEC`, emit multi-language `c: tabs` request samples (`cURL`, `JavaScript`, `Python`, `Go`, `Ruby`, `HTTPie`) |
 | `--try-it` | with `--openapi=SPEC`, emit `openapi_try:` front matter payloads for the opt-in `openapi-try` click-to-run facade |

@@ -1,7 +1,7 @@
 ---
 id: plan:modootoday/20261225163500
 title: v2.7.0 Native Completeness, Modern DX, and Agent Standards Plan
-status: draft
+status: archived
 created: 2026-12-25T16:35:00Z
 updated: 2026-12-25T16:35:00Z
 rel:

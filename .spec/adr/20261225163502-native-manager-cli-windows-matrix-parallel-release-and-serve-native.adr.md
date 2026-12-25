@@ -1,7 +1,7 @@
 ---
 id: adr:modootoday/20261225163502
 title: Native manager CLI, 4-target release matrix, parallel release push, and serve --native
-status: draft
+status: active
 created: 2026-12-25T16:35:00Z
 updated: 2026-12-25T16:35:00Z
 rel:

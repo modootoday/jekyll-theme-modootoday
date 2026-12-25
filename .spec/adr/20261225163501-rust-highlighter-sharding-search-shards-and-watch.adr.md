@@ -1,7 +1,7 @@
 ---
 id: adr:modootoday/20261225163501
 title: Pure-safe Rust syntax highlighter, Tier-3 directory sharding, search shards, and watch mode
-status: draft
+status: active
 created: 2026-12-25T16:35:00Z
 updated: 2026-12-25T16:35:00Z
 rel:
@@ -38,6 +38,16 @@ Keep `ABI_VERSION = 1`, zero external highlighting dependencies, and `#![forbid(
    - Add `crates/jekyll-modootoday-cli/src/watch.rs` polling `(rel_path, len, mtime)` snapshots and invoking incremental `build_site` on changes, supporting `--interval-ms`, `--flat-urls`, `--shard-depth`, `--baseurl`, and deterministic `--once`.
 5. **Cross-platform `SafeRoot::write_atomic`**:
    - Keep Windows compilation and atomic replacement safe via `#[cfg(windows)]` pre-remove fallback before `fs::rename`.
+
+## Verified Benchmarks (8 cores, `/tmp` ext4, highlighted ````sh```` + cross-page sharded links)
+
+| Scale / Mode | Cold Build | Warm Build (5p edit) | Audit (`err / warn`) | `search.json` |
+| --- | --- | --- | --- | --- |
+| `10k` `--flat-urls --shard-depth=1` | `8.073s` (`8027ms` engine) | `0.618s` (`9,996` cached) | `3.501s` (`10,001` files, `0 / 0`) | `1,233,481 B` |
+| `100k` `--flat-urls --shard-depth=1` | `104.811s` (`104180ms` engine) | `8.483s` (`99,996` cached) | `106.283s` (`100,001` files, `0 / 0`) | `12,933,481 B` |
+
+- Rouge spans verified (`<span class="k">fn</span>`, `<span class="s">`), `watch --once` verified (`10,001` cached).
+- Guidance: use `--shard-depth=1` (`256` dirs, ~390 files/dir) for `10k–1M` pages and reserve `--shard-depth=2` (`65,536` dirs) for `>1M` pages.
 
 ## Consequences
 
