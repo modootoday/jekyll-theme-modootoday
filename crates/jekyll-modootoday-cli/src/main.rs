@@ -1,0 +1,23 @@
+#![forbid(unsafe_code)]
+
+//! Thin CLI adapter exposing `build`, `batch`, `precompute`, `audit`, `--version`,
+//! and `--abi-version` (adr:modootoday/20261225052002).
+
+mod cmd;
+
+use std::io::Write;
+use std::process::ExitCode;
+
+fn main() -> ExitCode {
+    let args: Vec<String> = std::env::args().skip(1).collect();
+    match cmd::run(&args) {
+        Ok(out) => {
+            let _ = writeln!(std::io::stdout(), "{out}");
+            ExitCode::SUCCESS
+        }
+        Err((code, msg)) => {
+            let _ = writeln!(std::io::stderr(), "{msg}");
+            ExitCode::from(code)
+        }
+    }
+}

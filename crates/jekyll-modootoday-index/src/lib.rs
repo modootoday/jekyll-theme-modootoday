@@ -1,0 +1,20 @@
+#![forbid(unsafe_code)]
+
+//! 100k-capable `u32`-interned site graph, `_data/build_index.json` schema v1 builder,
+//! diff-cache key helpers, Sitemaps 0.9 auto-sharded `<sitemapindex>`, and section-sharded
+//! `llms-<section>.txt` emitters.
+
+mod crumbs;
+pub mod diff_key;
+pub mod frontmatter;
+pub mod graph;
+pub mod llms;
+pub mod scan;
+pub mod sitemap;
+
+pub use diff_key::{diff_digest, DiffKey};
+pub use frontmatter::{parse_front_matter, PageMeta};
+pub use graph::{build_index, GraphPage};
+pub use llms::{emit_llms_shards, LlmsEntry, LlmsOutput};
+pub use scan::{scan_markdown_files, ScannedFile};
+pub use sitemap::{emit_sitemaps, SitemapEntry, SitemapOutput, SITEMAP_MAX_URLS};

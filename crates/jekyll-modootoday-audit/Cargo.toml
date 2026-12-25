@@ -1,0 +1,15 @@
+[package]
+name = "jekyll-modootoday-audit"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[lib]
+name = "jekyll_modootoday_audit"
+crate-type = ["rlib"]
+
+[dependencies]
+jekyll-modootoday-core = { workspace = true }
+rayon = { workspace = true }
+serde_json = { workspace = true }
