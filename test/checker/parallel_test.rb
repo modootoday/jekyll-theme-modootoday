@@ -35,4 +35,29 @@ class ParallelCheckTest < Minitest::Test
       assert_equal ctx1.warns, ctx4.warns
     end
   end
+
+  def test_html_chunk_sharding_matches_sequential_exactly
+    Dir.mktmpdir do |dir|
+      src = File.join(dir, "src")
+      site = File.join(dir, "site")
+      FileUtils.mkdir_p(src)
+      FileUtils.mkdir_p(site)
+      File.write(File.join(src, "_config.yml"), "title: Sharded\nmodootoday:\n  build: true\n")
+      12.times do |i|
+        File.write(File.join(src, "p#{i}.md"), "---\ntitle: P#{i}\n---\n# P#{i}\n")
+        ld = i.even? ? '{"@context":"https://schema.org","@type":"BadType"}' : "{bad json"
+        File.write(File.join(site, "p#{i}.html"), "<!doctype html><html><head><title>P#{i}</title><script type=\"application/ld+json\">#{ld}</script></head><body><h1>P#{i}</h1></body></html>\n")
+      end
+
+      ctx1 = Modootoday::Check::Context.new(src, site, [src, site, "--jobs=1"])
+      Modootoday::Check::Report::Parallel.run(Modootoday::Check::CLI::RULES, ctx1, jobs: 1)
+
+      ctx4 = Modootoday::Check::Context.new(src, site, [src, site, "--jobs=4"])
+      Modootoday::Check::Report::Parallel.run(Modootoday::Check::CLI::RULES, ctx4, jobs: 4)
+
+      assert_operator ctx1.errs.size, :>=, 12
+      assert_equal ctx1.errs, ctx4.errs
+      assert_equal ctx1.warns, ctx4.warns
+    end
+  end
 end

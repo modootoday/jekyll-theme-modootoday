@@ -12,7 +12,7 @@ module JekyllThemeModootoday
     class NativeLoader
       ABI_VERSION = 1
       LIB_EXT = RUBY_PLATFORM.match?(/darwin/i) ? "dylib" : "so"
-      FNS = %w[render_markdown render_batch precompute_index audit_site build_site].freeze
+      FNS = %w[render_markdown render_batch precompute_index audit_site build_site transform_html].freeze
 
       attr_reader :config, :transport
 
@@ -29,7 +29,14 @@ module JekyllThemeModootoday
       def render_markdown(markdown) = call_native("render_markdown", markdown.to_s, raw: true, cli_args: nil)
       def render_batch(items) = call_native("render_batch", items, cli_args: ["batch"])
       def precompute_index(site_dir) = call_native("precompute_index", site_dir.to_s, raw: true, cli_args: ["precompute", site_dir.to_s], stdin: false)
-      def audit_site(site_dir) = call_native("audit_site", site_dir.to_s, raw: true, cli_args: ["audit", site_dir.to_s], stdin: false)
+      def audit_site(site_dir, baseurl: nil)
+        bu = baseurl.to_s.strip
+        return call_native("audit_site", site_dir.to_s, raw: true, cli_args: ["audit", site_dir.to_s], stdin: false) if bu.empty?
+
+        call_native("audit_site", { "site_dir" => site_dir.to_s, "baseurl" => bu }, cli_args: ["audit", site_dir.to_s, "--baseurl=#{bu}"], stdin: false)
+      end
+
+      def transform_html(req_hash) = call_native("transform_html", req_hash, cli_args: ["transform"])
       def build_site(payload) = call_native("build_site", payload, cli_args: ["build"])
 
       private

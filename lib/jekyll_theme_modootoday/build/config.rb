@@ -34,6 +34,7 @@ module JekyllThemeModootoday
       def index? = @enabled && @raw["index"] == true
       def nav_cache? = @enabled && @raw["nav_cache"] == true
       def diff_cache? = @enabled && @raw["diff_cache"] == true
+      def output_cache? = @enabled && @raw["diff_cache"] == true && @raw["output_cache"] != false
       def strict? = @raw["strict"] == true
       def markdown = @raw["markdown"].to_s
       def transport = @raw["transport"].to_s
