@@ -105,6 +105,8 @@
         - {title: "분석, 폼, 코드 미리보기", url: /ko/recipes/standards/analytics-forms-preview/}
         - {title: 다중 프로토콜 API 명세, url: /ko/recipes/standards/api-specs/}
         - {title: 감사 리포트와 번역 지연 추적, url: /ko/recipes/standards/audit-and-localization/}
+        - {title: AI 검색과 API 플레이그라운드, url: /ko/recipes/standards/ai-search-and-playground/}
+        - {title: "스키마, 개발 오버레이, 다중 저장소 연합", url: /ko/recipes/standards/authoring-dx-and-federation/}
     - title: 미디어와 OpenAPI 워크플로
       url: /ko/recipes/media/
       items:

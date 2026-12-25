@@ -12,7 +12,7 @@ sections:
   - head
   - i18n
   - registry
-last_modified_at: 2026-12-24T11:36:30+00:00
+last_modified_at: 2026-12-25T02:19:16+00:00
 ---
 # 설정
 
@@ -28,7 +28,7 @@ modootoday:
   nav: main
 ```
 
-설명이 굵은 릴리스 번호로 시작하는 행은 그 번호의 릴리스가 추가한 키, 또는 기존 키의 새 형식(`edit_url: auto` 등)입니다. 더 오래된 gem에 고정한 사이트에는 아직 없습니다. **1.8** 표시가 있는 키는 `llms`, **1.7** 표시가 있는 키는 `heading_anchors`, `og_image`, `pwa`, `edit_url`, `feedback`, `build_link`, `banner`, `print`이고, **1.11** 표시가 있는 키는 `color`, `view_transitions`, `embed_consent`, `preset`이고, **1.13** 표시가 있는 키는 `feed`, `tabs_sync`, `zoom`, `reading_progress`, `content_visibility`이고, **1.14** 표시가 있는 키는 `robots`, `translation_lag`, `webmcp`, `marketplace`이고, **1.16** 표시가 있는 키는 `comments`, **1.20** 표시가 있는 키는 `versions`, **1.21**·**1.22**·**1.23** 확장은 `print`, **1.24** 표시가 있는 키는 `backlinks`(`search`, `marketplace` 선택형 확장 포함), **2.2** 표시가 있는 키는 `analytics`(`asset_version: hash` CSS 해싱 및 `search.engine: pagefind` 포함)입니다. 릴리스마다 추가된 내용은 [마이그레이션과 업그레이드](upgrade.ko.md#업그레이드)에 있습니다.
+설명이 굵은 릴리스 번호로 시작하는 행은 그 번호의 릴리스가 추가한 키, 또는 기존 키의 새 형식(`edit_url: auto` 등)입니다. 더 오래된 gem에 고정한 사이트에는 아직 없습니다. **1.8** 표시가 있는 키는 `llms`, **1.7** 표시가 있는 키는 `heading_anchors`, `og_image`, `pwa`, `edit_url`, `feedback`, `build_link`, `banner`, `print`이고, **1.11** 표시가 있는 키는 `color`, `view_transitions`, `embed_consent`, `preset`이고, **1.13** 표시가 있는 키는 `feed`, `tabs_sync`, `zoom`, `reading_progress`, `content_visibility`이고, **1.14** 표시가 있는 키는 `robots`, `translation_lag`, `webmcp`, `marketplace`이고, **1.16** 표시가 있는 키는 `comments`, **1.20** 표시가 있는 키는 `versions`, **1.21**·**1.22**·**1.23** 확장은 `print`, **1.24** 표시가 있는 키는 `backlinks`(`search`, `marketplace` 선택형 확장 포함), **2.2** 표시가 있는 키는 `analytics`(`asset_version: hash` CSS 해싱 및 `search.engine: pagefind` 포함), **2.5** 표시가 있는 키는 `ai_search`입니다. 릴리스마다 추가된 내용은 [마이그레이션과 업그레이드](upgrade.ko.md#업그레이드)에 있습니다.
 
 | 키 | 기본값 | 하는 일 |
 |---|---|---|
@@ -52,6 +52,7 @@ modootoday:
 | `scripts` | 없음 | 직접 만든 JavaScript 모듈입니다. `script:`로 이름을 적었거나 그 `element`(위젯)가 있는 페이지만 불러옵니다. [모듈 스크립트와 포스터](customize.ko.md#모듈-스크립트와-포스터), [위젯](../recipes/figures/widgets.ko.md) 참고. |
 | `search` | 없음 | 헤더 검색 설정입니다. 색인할 글의 양, `headings` 앵커, 언어별 샤드, 검색어를 맞추는 방식을 정합니다. [검색](../recipes/search.ko.md) 참고. |
 | `webmcp` | `false` | **1.14** 실험적 옵트인 WebMCP(W3C WebML CG 초안, Chrome Origin Trial)입니다. `.mt-search-form`에 선언형 속성을 더하고 `document.modelContext`에만 읽기 전용 `search_site` 도구를 등록합니다. `Permissions-Policy: tools=()`는 순수 GitHub Pages 밖의 엣지 헤더가 필요합니다. |
+| `ai_search` | 꺼짐 | **2.5** 선택형 BYO Ask-AI 파사드입니다(`endpoint`, 선택 `max_chunks`, `model`). 기본값은 꺼짐(로드 시 0바이트·네트워크 요청 없음)이며 `endpoint`는 자격 증명과 제어 문자가 없는 `https://` URL이어야 합니다. [AI 검색과 API 플레이그라운드](../recipes/standards/ai-search-and-playground.ko.md) 참고. |
 | `twins` | 스텁 | 페이지마다 Markdown 사본을 내는 방식입니다. `source`는 front matter 없는 페이지를 씁니다. [AI 에이전트](agents.ko.md) 참고. |
 | `llms` | 기본 | **1.8** `llms.txt`, `llms-full.txt`와 (**1.14**) 섹션 샤드 설정입니다. `group_by: nav`는 메뉴 파일 기준으로 페이지를 묶고 정렬하며, `shards:`는 `## Sections` 아래에 샤드를 나열하고, `optional:`은 `## Optional` 절을 더합니다. `false`면 플러그인 생성을 끕니다. [llms.txt](agents.ko.md#llmstxt) 참고. |
 | `aliases` | 없음 | 에이전트용 추가 URL입니다. `md: true`는 `/<page>.md`를 더하고, `html: true`는 `/<page>.html`을 리다이렉트합니다. [URL 별칭](agents.ko.md#url-별칭) 참고. |

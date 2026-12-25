@@ -2,7 +2,7 @@
 nav_order: 10
 title: Public API
 description: The names, classes, includes and files this theme documents for your site, which stay stable within a major version, and how they may change.
-last_modified_at: 2026-12-24T14:50:18+00:00
+last_modified_at: 2026-12-25T02:19:16+00:00
 ---
 # Public API
 
@@ -63,7 +63,7 @@ Every layout the theme ships, by the page that documents its front matter. The n
 | [Blog and news](../layouts/blog-news/index.md) | `blog`, `news`, `news-article`, `author`, `feed`, `changelog-feed` |
 | [Docs extras](../layouts/docs-extra/index.md) | `reference`, `changelog`, `roadmap`, `glossary`, `hub`, `course`, `book` |
 | [Documents](../layouts/documents/index.md) | `legal`, `accessibility`, `resume` |
-| [AI agents](../guides/agents.md) | `twin`, `llms`, `llms-full` |
+| [AI agents](../guides/agents.md) | `twin`, `llms`, `llms-full`, `search-chunks` |
 | [Configuration: robots.txt](../guides/configuration.md#robotstxt-and-ai-crawlers) | `robots`, `sitemap`, `schemamap`, `schema-feed` |
 | [Configuration: IndexNow](../guides/configuration.md#indexnow) | `indexnow` |
 | [AI agents](../guides/agents.md#edge-content-negotiation) | `security-txt`, `speculation-rules` |

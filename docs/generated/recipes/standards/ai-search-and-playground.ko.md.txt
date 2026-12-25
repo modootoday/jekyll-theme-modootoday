@@ -1,0 +1,7 @@
+---
+layout: twin
+twin_of: ai-search-and-playground.ko.md
+lang: ko
+path: recipes/standards/ai-search-and-playground.ko.md.txt
+permalink: /ko/recipes/standards/ai-search-and-playground/index.md
+---

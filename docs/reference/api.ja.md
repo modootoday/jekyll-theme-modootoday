@@ -6,7 +6,7 @@ source_rev: sha256:edbc7653b02b
 nav_order: 10
 title: 公開 API
 description: このテーマがサイト向けに文書化している名前、クラス、include、ファイルをまとめます。メジャーバージョンの中では変わらず、変わるときの決まりも説明します。
-last_modified_at: 2026-12-24T14:50:18+00:00
+last_modified_at: 2026-12-25T02:19:16+00:00
 ---
 # 公開 API
 
@@ -67,7 +67,7 @@ last_modified_at: 2026-12-24T14:50:18+00:00
 | [ブログとニュース](../layouts/blog-news/index.ja.md) | `blog`, `news`, `news-article`, `author`, `feed`, `changelog-feed` |
 | [ドキュメント拡張](../layouts/docs-extra/index.ja.md) | `reference`, `changelog`, `roadmap`, `glossary`, `hub`, `course`, `book` |
 | [文書](../layouts/documents/index.ja.md) | `legal`, `accessibility`, `resume` |
-| [AI エージェント](../guides/agents.ja.md) | `twin`, `llms`, `llms-full` |
+| [AI エージェント](../guides/agents.ja.md) | `twin`, `llms`, `llms-full`, `search-chunks` |
 | [設定: robots.txt](../guides/configuration.ja.md#robotstxt-と-ai-クローラー) | `robots`, `sitemap`, `schemamap`, `schema-feed` |
 | [設定: IndexNow](../guides/configuration.ja.md#indexnow) | `indexnow` |
 | [AI エージェント](../guides/agents.ja.md#エッジのコンテンツネゴシエーション) | `security-txt`, `speculation-rules` |

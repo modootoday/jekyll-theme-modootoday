@@ -6,7 +6,7 @@ translation_of: true
 nav_order: 40
 title: 標準と来歴証明
 description: 静的 GitHub Pages の出力を補う AIPREF Content-Usage のエッジヘッダー例と、外部 GitHub Actions による C2PA 来歴証明の手順です。
-last_modified_at: 2026-12-24T14:57:29+00:00
+last_modified_at: 2026-12-25T02:19:16+00:00
 ---
 # 標準と来歴証明
 
@@ -21,4 +21,6 @@ last_modified_at: 2026-12-24T14:57:29+00:00
 - [解析、フォーム、コードプレビュー](analytics-forms-preview.ja.md) — Cookie レス解析の正確な CSP ヘッダー設定、BYO 静的フォームの HTTPS 検証とレート制限、サンドボックス実行のコードプレビュー手順です。
 - [マルチプロトコル API 仕様](api-specs.ja.md) — 標準ライブラリ Ruby のみで OpenAPI 3.1 の Webhook とスキーマ、GraphQL SDL、AsyncAPI から静的参照ページを生成する手順です。
 - [監査レポートと翻訳ラグ追跡](audit-and-localization.ja.md) — 決定論的な AEO 監査レポート生成、SSRF 保護付きの任意の外部 HTTP リンク検査、BYOK・Sveltia 連携の翻訳ラグ出力手順です。
+- [AI 検索と API プレイグラウンド](ai-search-and-playground.ja.md) — ビルド時検索チャンクを使う任意の BYO Ask-AI ファサード設定と、セッション限定認証の API プレイグラウンド v2 利用手順です。
+- [スキーマ、開発オーバーレイ、フェデレーション](authoring-dx-and-federation.ja.md) — JSON Schema 2020-12 による設定検証、ループバック開発オーバーレイ、複数リポジトリーの文書統合、バージョン別スナップショット手順です。
 <!-- spec:docs-index:end -->

@@ -12,7 +12,7 @@ sections:
   - head
   - i18n
   - registry
-last_modified_at: 2026-12-24T11:36:30+00:00
+last_modified_at: 2026-12-25T02:19:16+00:00
 ---
 # 設定
 
@@ -28,7 +28,7 @@ modootoday:
   nav: main
 ```
 
-説明が太字のリリース番号で始まる行は、その番号のリリースで追加されたキー、または既存のキーの新しい形(`edit_url: auto` など)です。古い gem に固定したサイトにはまだありません。**1.8** の印が付いたキーは `llms`、**1.7** の印が付いたキーは `heading_anchors`、`og_image`、`pwa`、`edit_url`、`feedback`、`build_link`、`banner`、`print`、**1.11** の印が付いたキーは `color`、`view_transitions`、`embed_consent`、`preset`、**1.13** の印が付いたキーは `feed`、`tabs_sync`、`zoom`、`reading_progress`、`content_visibility`、**1.14** の印が付いたキーは `robots`、`translation_lag`、`webmcp`、`marketplace`、**1.16** の印が付いたキーは `comments`、**1.20** の印が付いたキーは `versions`、**1.21**・**1.22**・**1.23** の拡張は `print`、**1.24** の印が付いたキーは `backlinks`（`search`・`marketplace` の任意拡張を含む）、**2.2** の印が付いたキーは `analytics`（`asset_version: hash` の CSS ハッシュ化と `search.engine: pagefind` を含む）です。リリースごとの追加内容は[移行とアップグレード](upgrade.ja.md#アップグレード)にあります。
+説明が太字のリリース番号で始まる行は、その番号のリリースで追加されたキー、または既存のキーの新しい形(`edit_url: auto` など)です。古い gem に固定したサイトにはまだありません。**1.8** の印が付いたキーは `llms`、**1.7** の印が付いたキーは `heading_anchors`、`og_image`、`pwa`、`edit_url`、`feedback`、`build_link`、`banner`、`print`、**1.11** の印が付いたキーは `color`、`view_transitions`、`embed_consent`、`preset`、**1.13** の印が付いたキーは `feed`、`tabs_sync`、`zoom`、`reading_progress`、`content_visibility`、**1.14** の印が付いたキーは `robots`、`translation_lag`、`webmcp`、`marketplace`、**1.16** の印が付いたキーは `comments`、**1.20** の印が付いたキーは `versions`、**1.21**・**1.22**・**1.23** の拡張は `print`、**1.24** の印が付いたキーは `backlinks`（`search`・`marketplace` の任意拡張を含む）、**2.2** の印が付いたキーは `analytics`（`asset_version: hash` の CSS ハッシュ化と `search.engine: pagefind` を含む）、**2.5** の印が付いたキーは `ai_search` です。リリースごとの追加内容は[移行とアップグレード](upgrade.ja.md#アップグレード)にあります。
 
 | キー | 既定値 | 役割 |
 |---|---|---|
@@ -52,6 +52,7 @@ modootoday:
 | `scripts` | なし | 独自の JavaScript モジュール。`script:` で名前を指定したページか、その `element`（ウィジェット）があるページだけが読み込む。[モジュールスクリプトとポスター](customize.ja.md#モジュールスクリプトとポスター)と[ウィジェット](../recipes/figures/widgets.ja.md)を参照。 |
 | `search` | なし | ヘッダー検索の設定。索引する本文の量、`headings` アンカー、言語別シャード、検索語の照合方法を決める。[検索](../recipes/search.ja.md)を参照。 |
 | `webmcp` | `false` | **1.14** 実験的なオプトイン WebMCP（W3C WebML CG ドラフト、Chrome Origin Trial）。`.mt-search-form` に宣言型属性を付け、`document.modelContext` のみに読み取り専用の `search_site` ツールを登録する。`Permissions-Policy: tools=()` には素の GitHub Pages 外のエッジヘッダーが必要。 |
+| `ai_search` | オフ | **2.5** 任意の BYO Ask-AI ファサードです（`endpoint`、任意の `max_chunks`・`model`）。既定はオフ（読み込み時 0 バイト・通信ゼロ）で、`endpoint` は認証情報や制御文字を含まない `https://` URL が必須です。[AI 検索と API プレイグラウンド](../recipes/standards/ai-search-and-playground.ja.md)を参照。 |
 | `twins` | スタブ | 各ページの Markdown 版の出し方。`source` は front matter のないページを使う。[AI エージェント](agents.ja.md)を参照。 |
 | `llms` | 既定 | **1.8** `llms.txt`、`llms-full.txt` と (**1.14**) セクションシャードの設定。`group_by: nav` はメニューファイルに沿ってグループ化と並べ替えを行い、`shards:` は `## Sections` の下にシャードを並べ、`optional:` は `## Optional` 節を加える。`false` でプラグイン生成を止める。[llms.txt](agents.ja.md#llmstxt)を参照。 |
 | `aliases` | なし | エージェント向けの追加 URL。`md: true` は `/<page>.md` を加え、`html: true` は `/<page>.html` をリダイレクトする。[URL エイリアス](agents.ja.md#url-エイリアス)を参照。 |

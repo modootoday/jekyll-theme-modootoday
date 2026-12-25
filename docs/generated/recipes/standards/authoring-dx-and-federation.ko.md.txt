@@ -1,0 +1,7 @@
+---
+layout: twin
+twin_of: authoring-dx-and-federation.ko.md
+lang: ko
+path: recipes/standards/authoring-dx-and-federation.ko.md.txt
+permalink: /ko/recipes/standards/authoring-dx-and-federation/index.md
+---

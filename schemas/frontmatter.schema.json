@@ -1,0 +1,169 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://modootoday.com/schemas/frontmatter.schema.json",
+  "title": "modootoday page front matter schema",
+  "type": "object",
+  "properties": {
+    "author": {
+      "type": [
+        "string",
+        "object",
+        "array"
+      ]
+    },
+    "categories": {
+      "type": [
+        "string",
+        "array"
+      ]
+    },
+    "description": {
+      "type": "string"
+    },
+    "diagrams": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "hero": {
+      "type": [
+        "boolean",
+        "object"
+      ]
+    },
+    "image": {
+      "type": [
+        "string",
+        "object"
+      ]
+    },
+    "lang": {
+      "type": "string",
+      "minLength": 2
+    },
+    "last_modified_at": {
+      "type": [
+        "string",
+        "boolean"
+      ]
+    },
+    "layout": {
+      "enum": [
+        "accessibility",
+        "archive",
+        "author",
+        "blog",
+        "book",
+        "brand",
+        "case-study",
+        "changelog",
+        "changelog-feed",
+        "contact",
+        "course",
+        "default",
+        "detail",
+        "directory",
+        "doc",
+        "download",
+        "episode",
+        "error",
+        "event",
+        "events",
+        "feature",
+        "feed",
+        "glossary",
+        "home",
+        "hub",
+        "indexnow",
+        "integrations",
+        "job",
+        "jobs",
+        "legal",
+        "links",
+        "llms",
+        "llms-full",
+        "minimal",
+        "news",
+        "news-article",
+        "page",
+        "podcast-feed",
+        "portfolio",
+        "post",
+        "pricing",
+        "project",
+        "redirect",
+        "reference",
+        "resume",
+        "roadmap",
+        "robots",
+        "schema-feed",
+        "schemamap",
+        "search",
+        "search-chunks",
+        "security-txt",
+        "sitemap",
+        "speculation-rules",
+        "sponsors",
+        "team",
+        "twin",
+        "wide"
+      ]
+    },
+    "math": {
+      "type": "boolean"
+    },
+    "mermaid": {
+      "type": "boolean"
+    },
+    "nav_order": {
+      "type": [
+        "integer",
+        "number"
+      ]
+    },
+    "noindex": {
+      "type": "boolean"
+    },
+    "openapi_try": {
+      "type": "object"
+    },
+    "permalink": {
+      "type": "string",
+      "pattern": "^/"
+    },
+    "print": {
+      "enum": [
+        "paper",
+        "workbook",
+        "slides"
+      ]
+    },
+    "redirect_to": {
+      "type": "string"
+    },
+    "sections": {
+      "type": "boolean"
+    },
+    "source_rev": {
+      "type": "string",
+      "minLength": 1
+    },
+    "tags": {
+      "type": [
+        "string",
+        "array"
+      ]
+    },
+    "title": {
+      "type": "string"
+    },
+    "toc": {
+      "type": "boolean"
+    },
+    "version": {
+      "type": "string",
+      "minLength": 1
+    }
+  }
+}

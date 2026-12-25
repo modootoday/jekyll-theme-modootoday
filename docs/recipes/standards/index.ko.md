@@ -6,7 +6,7 @@ translation_of: true
 nav_order: 40
 title: 표준과 출처 증명
 description: 정적 GitHub Pages 출력을 확장하는 AIPREF Content-Usage 에지 헤더 레시피와 외부 GitHub Actions 기반 C2PA 콘텐츠 자격 증명 안내입니다.
-last_modified_at: 2026-12-24T14:57:29+00:00
+last_modified_at: 2026-12-25T02:19:16+00:00
 ---
 # 표준과 출처 증명
 
@@ -21,4 +21,6 @@ last_modified_at: 2026-12-24T14:57:29+00:00
 - [분석, 폼, 코드 미리보기](analytics-forms-preview.ko.md) — 쿠키 없는 선택형 분석의 정확한 CSP 헤더 설정, BYO 정적 폼 HTTPS 검증과 속도 제한, 샌드박스 클릭 실행 코드 미리보기 사용법입니다.
 - [다중 프로토콜 API 명세](api-specs.ko.md) — 표준 라이브러리 Ruby만으로 OpenAPI 3.1 웹훅과 스키마, GraphQL SDL, AsyncAPI 문서에서 정적 md-components v1 참조 페이지를 생성하는 방법입니다.
 - [감사 리포트와 번역 지연 추적](audit-and-localization.ko.md) — 결정론적 AEO 감사 리포트 생성, SSRF 방어 기반 선택형 외부 HTTP 링크 검사, BYOK·Sveltia 연계 번역 지연 JSON 출력 방법입니다.
+- [AI 검색과 API 플레이그라운드](ai-search-and-playground.ko.md) — 빌드 타임 검색 청크 기반의 선택형 BYO Ask-AI 파사드 설정과 세션 전용 인증을 지원하는 API 플레이그라운드 v2 사용 방법입니다.
+- [스키마, 개발 오버레이, 다중 저장소 연합](authoring-dx-and-federation.ko.md) — JSON Schema 2020-12로 설정을 검증하고 루프백 개발 오버레이, 다중 저장소 문서 연합, 버전별 문서 스냅샷 도구를 쓰는 방법입니다.
 <!-- spec:docs-index:end -->

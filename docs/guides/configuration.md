@@ -8,7 +8,7 @@ sections:
   - head
   - i18n
   - registry
-last_modified_at: 2026-12-24T11:36:30+00:00
+last_modified_at: 2026-12-25T02:19:16+00:00
 ---
 # Configuration
 
@@ -24,7 +24,7 @@ modootoday:
   nav: main
 ```
 
-A description that starts with a release number in bold marks a key, or the newest form of an older one (such as `edit_url: auto`), that is new in the release that added it; a site pinned to an older gem does not have it yet. The key marked **1.8** is `llms`. The keys marked **1.7** are `heading_anchors`, `og_image`, `pwa`, `edit_url`, `feedback`, `build_link`, `banner` and `print`; the keys marked **1.11** are `color`, `view_transitions`, `embed_consent` and `preset`; the keys marked **1.13** are `feed`, `tabs_sync`, `zoom`, `reading_progress` and `content_visibility`; the keys marked **1.14** are `robots`, `translation_lag`, `webmcp` and `marketplace`; the key marked **1.16** is `comments`; the key marked **1.20** is `versions`; the **1.21**, **1.22**, and **1.23** forms extend `print`; the key marked **1.24** is `backlinks` (plus opt-in extensions to `search` and `marketplace`); the key marked **2.2** is `analytics` (plus `asset_version: hash` CSS hashing and `search.engine: pagefind`). [Migrate and upgrade](upgrade.md#upgrading) lists what each release added.
+A description that starts with a release number in bold marks a key, or the newest form of an older one (such as `edit_url: auto`), that is new in the release that added it; a site pinned to an older gem does not have it yet. The key marked **1.8** is `llms`. The keys marked **1.7** are `heading_anchors`, `og_image`, `pwa`, `edit_url`, `feedback`, `build_link`, `banner` and `print`; the keys marked **1.11** are `color`, `view_transitions`, `embed_consent` and `preset`; the keys marked **1.13** are `feed`, `tabs_sync`, `zoom`, `reading_progress` and `content_visibility`; the keys marked **1.14** are `robots`, `translation_lag`, `webmcp` and `marketplace`; the key marked **1.16** is `comments`; the key marked **1.20** is `versions`; the **1.21**, **1.22**, and **1.23** forms extend `print`; the key marked **1.24** is `backlinks` (plus opt-in extensions to `search` and `marketplace`); the key marked **2.2** is `analytics` (plus `asset_version: hash` CSS hashing and `search.engine: pagefind`); the key marked **2.5** is `ai_search`. [Migrate and upgrade](upgrade.md#upgrading) lists what each release added.
 
 | Key | Default | What it does |
 |---|---|---|
@@ -48,6 +48,7 @@ A description that starts with a release number in bold marks a key, or the newe
 | `scripts` | none | Your own JavaScript modules, loaded only on pages that name them with `script:` or contain their `element` (a widget). See [Module scripts and posters](customize.md#module-scripts-and-posters) and [Widgets](../recipes/figures/widgets.md). |
 | `search` | none | Header search settings: how much text is indexed, `headings` anchors, per-language shards and how queries match. See [Search](../recipes/search.md). |
 | `webmcp` | `false` | **1.14** Experimental opt-in WebMCP (W3C WebML CG draft, Chrome Origin Trial): adds declarative attributes on `.mt-search-form` and registers a read-only `search_site` tool on `document.modelContext` only. `Permissions-Policy: tools=()` requires edge headers outside raw GitHub Pages. |
+| `ai_search` | off | **2.5** Opt-in BYO Ask-AI facade (`endpoint`, optional `max_chunks`, `model`). Disabled by default (zero bytes and zero network calls on load); `endpoint` must use `https://` with no embedded userinfo or control chars. See [AI search and API playground](../recipes/standards/ai-search-and-playground.md). |
 | `twins` | stubs | How each page's Markdown copy is published; `source` uses pages without front matter. See [AI agents](agents.md). |
 | `llms` | default | **1.8** `llms.txt`, `llms-full.txt` and (**1.14**) section shard settings: `group_by: nav` groups and orders pages by the nav file, `shards:` lists section shards under `## Sections`, `optional:` adds an `## Optional` section, and `false` turns plugin generation off. See [llms.txt](agents.md#llmstxt). |
 | `aliases` | none | Extra URLs for agents: `md: true` adds `/<page>.md`, `html: true` redirects `/<page>.html`. See [URL aliases](agents.md#url-aliases). |

@@ -3,6 +3,7 @@
 
 require "open3"
 require "fileutils"
+require_relative "overlay"
 
 module Modootoday
   module Dev
@@ -10,7 +11,7 @@ module Modootoday
     # Defaults to loopback 127.0.0.1 and requires zero extra runtime plugins or listen gem.
     module Serve
       USAGE = "usage: ruby script/dev/serve.rb [--src=DIR] [--port=PORT] [--host=HOST] " \
-              "[--config=FILES] [--no-livereload] [--watch-checks] [--check-only] [--dry-run] [--help]"
+              "[--config=FILES] [--no-livereload] [--watch-checks] [--overlay [--overlay-port=PORT]] [--check-only] [--dry-run] [--help]"
       DEFAULT_HOST = "127.0.0.1"
       DEFAULT_PORT = 4000
       CHECKS = [
@@ -22,27 +23,29 @@ module Modootoday
       module_function
 
       def parse_args(argv)
-        opts = { src: ".", port: DEFAULT_PORT, host: DEFAULT_HOST, config: nil,
+        opts = { src: ".", port: DEFAULT_PORT, host: DEFAULT_HOST, config: nil, overlay: false, overlay_port: nil,
                  livereload: true, watch_checks: false, check_only: false, dry_run: false, help: false }
         argv.each do |arg|
           case arg
           when "-h", "--help" then opts[:help] = true
           when "--no-livereload" then opts[:livereload] = false
           when "--watch-checks" then opts[:watch_checks] = true
+          when "--overlay" then opts[:overlay] = true
           when "--check-only" then opts[:check_only] = true
           when "--dry-run" then opts[:dry_run] = true
           when /\A--(?:src|source)=(.+)\z/ then opts[:src] = Regexp.last_match(1)
           when /\A--host=(.+)\z/ then opts[:host] = Regexp.last_match(1)
           when /\A--config=(.+)\z/ then opts[:config] = Regexp.last_match(1)
-          when /\A--port=(\d+)\z/
-            port = Regexp.last_match(1).to_i
+          when /\A--(overlay-)?port=(\d+)\z/
+            port = Regexp.last_match(2).to_i
             raise ArgumentError, "invalid port: #{port}" unless port.between?(1, 65_535)
 
-            opts[:port] = port
-          else
-            raise ArgumentError, "unknown option: #{arg}"
+            opts[Regexp.last_match(1) ? :overlay_port : :port] = port
+          else raise ArgumentError, "unknown option: #{arg}"
           end
         end
+        Overlay.assert_loopback!(opts[:host]) if opts[:overlay]
+        opts[:overlay_port] ||= [opts[:port] + 1, 65_535].min
         opts
       end
 
@@ -68,18 +71,17 @@ module Modootoday
         end
       end
 
-      def run_checks(root, out: $stdout)
-        ok = true
-        available_checks(root).each do |name, cmd|
+      def collect_checks(root)
+        available_checks(root).map do |name, cmd|
           stdout, stderr, status = Open3.capture3(*cmd)
-          if status.success?
-            out.puts "check #{name}: OK"
-          else
-            ok = false
-            out.puts "check #{name}: DRIFT\n#{stdout}#{stderr}".strip
-          end
+          { name: name, ok: status.success?, detail: status.success? ? "OK" : "#{stdout}#{stderr}".strip }
         end
-        ok
+      end
+
+      def run_checks(root, out: $stdout)
+        results = collect_checks(root)
+        results.each { |r| out.puts(r[:ok] ? "check #{r[:name]}: OK" : "check #{r[:name]}: DRIFT\n#{r[:detail]}".strip) }
+        results.all? { |r| r[:ok] }
       end
 
       def watch_snapshot(root)
@@ -114,6 +116,7 @@ module Modootoday
         if opts[:dry_run]
           available_checks(root).each { |name, c| out.puts "preflight #{name}: #{c.join(' ')}" }
           prefix = env.empty? ? "" : "BUNDLE_GEMFILE=#{env['BUNDLE_GEMFILE']} "
+          out.puts "overlay: http://#{opts[:host]}:#{opts[:overlay_port]}/" if opts[:overlay]
           out.puts "serve: #{prefix}#{cmd.join(' ')}"
           return 0
         end
@@ -122,11 +125,14 @@ module Modootoday
 
         stop_flag = { stop: false }
         watcher = start_watcher(root, stop_flag, out: out) if opts[:watch_checks]
+        ov_srv, ov_thr = Overlay.start_server(host: opts[:host], port: opts[:overlay_port], provider: -> { collect_checks(root) }) if opts[:overlay]
         begin
           system(env, *cmd) ? 0 : 1
         ensure
           stop_flag[:stop] = true
           watcher&.join(0.5)
+          ov_srv&.close
+          ov_thr&.join(0.5)
         end
       rescue ArgumentError => e
         err.puts "serve: #{e.message}\n#{USAGE}"

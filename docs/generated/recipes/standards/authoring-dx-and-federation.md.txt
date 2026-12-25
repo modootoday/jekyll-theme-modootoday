@@ -1,0 +1,6 @@
+---
+layout: twin
+twin_of: authoring-dx-and-federation.md
+path: recipes/standards/authoring-dx-and-federation.md.txt
+permalink: /recipes/standards/authoring-dx-and-federation/index.md
+---

@@ -11,7 +11,7 @@
 "/guides/": sha256:757c59e09039
 "/guides/accessibility/": sha256:629abd66ec01
 "/guides/agents/": sha256:fa0e59a01073
-"/guides/configuration/": sha256:8d66ea40728e
+"/guides/configuration/": sha256:d3dd7e5664e2
 "/guides/customize/": sha256:e9f5ed667a10
 "/guides/first-page/": sha256:7b5c5644d682
 "/guides/install/": sha256:ab2e8a29003e
@@ -101,9 +101,11 @@
 "/recipes/search/": sha256:0c0f3aa706b1
 "/recipes/site-types/": sha256:860a92c6e84d
 "/recipes/standards/": sha256:8fc403b3c426
+"/recipes/standards/ai-search-and-playground/": sha256:9ea4c58569d3
 "/recipes/standards/analytics-forms-preview/": sha256:50df30dc77fb
 "/recipes/standards/api-specs/": sha256:6de1d41593e2
 "/recipes/standards/audit-and-localization/": sha256:c367663c1a80
+"/recipes/standards/authoring-dx-and-federation/": sha256:a998be278c03
 "/recipes/standards/c2pa/": sha256:7b4b52e3f985
 "/recipes/standards/edge-headers/": sha256:ac09c4f89180
 "/recipes/standards/mcp-bridge/": sha256:8b4f60aaf438
@@ -113,7 +115,7 @@
 "/recipes/updates/": sha256:c7843d387e8f
 "/recipes/widgets/": sha256:8b686881705d
 "/reference/": sha256:76c84548b8d9
-"/reference/api/": sha256:edbc7653b02b
+"/reference/api/": sha256:d49c3549db77
 "/reference/changelog/": sha256:a6ae06fb7d25
 "/reference/cli/": sha256:d0b5b61e5436
 "/reference/roadmap/": sha256:53f3208dd2a6
