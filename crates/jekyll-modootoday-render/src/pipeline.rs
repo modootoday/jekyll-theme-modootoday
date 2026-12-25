@@ -53,6 +53,15 @@ pub fn build_site(cfg: &BuildConfig) -> Result<BuildReport> {
         .as_deref()
         .map(PathBuf::from)
         .unwrap_or_else(|| src.path().join(".jekyll-cache/jekyll-theme-modootoday/v1"));
+    if cfg.diff_cache {
+        if let Ok(m) = fs::symlink_metadata(&cache_dir) {
+            if m.file_type().is_symlink() {
+                return Err(jekyll_modootoday_core::EngineError::SymlinkRejected(
+                    cache_dir.display().to_string(),
+                ));
+            }
+        }
+    }
     let mut cache = DiskCache::open(cache_dir, cfg.diff_cache);
     let files = scan_markdown_files(src.path())?;
     let mut works: Vec<PageWork> = Vec::with_capacity(files.len());

@@ -95,9 +95,11 @@ pub(crate) fn process_page(
         let (html_rel, twin_rel) = url_to_out_paths(&url);
         let twin_ref = cfg.emit_twins.then_some(twin_rel.as_str());
         let full_html = render_html_shell(&title, &meta.description, lang, &r.html, twin_ref);
-        let _ = write_buffered(dst, &html_rel, full_html.as_bytes());
-        if cfg.emit_twins {
-            let _ = write_buffered(dst, &twin_rel, raw_bytes);
+        if write_buffered(dst, &html_rel, full_html.as_bytes()).is_err() {
+            return None;
+        }
+        if cfg.emit_twins && write_buffered(dst, &twin_rel, raw_bytes).is_err() {
+            return None;
         }
         r.links
     };

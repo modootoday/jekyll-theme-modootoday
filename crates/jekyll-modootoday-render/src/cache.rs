@@ -99,11 +99,27 @@ impl DiskCache {
         if !self.enabled || !self.dirty {
             return Ok(());
         }
+        if let Ok(m) = fs::symlink_metadata(&self.dir) {
+            if m.file_type().is_symlink() {
+                return Err(jekyll_modootoday_core::EngineError::SymlinkRejected(
+                    self.dir.display().to_string(),
+                ));
+            }
+        }
         fs::create_dir_all(&self.dir)?;
-        fs::write(
-            self.dir.join("manifest.json"),
-            serde_json::to_vec(&self.manifest)?,
-        )?;
+        let target = self.dir.join("manifest.json");
+        if let Ok(m) = fs::symlink_metadata(&target) {
+            if m.file_type().is_symlink() {
+                return Err(jekyll_modootoday_core::EngineError::SymlinkRejected(
+                    target.display().to_string(),
+                ));
+            }
+        }
+        let tmp = self
+            .dir
+            .join(format!(".manifest.tmp.{}", std::process::id()));
+        fs::write(&tmp, serde_json::to_vec(&self.manifest)?)?;
+        fs::rename(&tmp, &target)?;
         Ok(())
     }
 }

@@ -121,10 +121,17 @@ impl SafeRoot {
 
     pub fn write_atomic(&self, rel: &str, bytes: &[u8]) -> Result<PathBuf> {
         let dest = self.prepare_output(rel)?;
-        if let Some(parent) = dest.parent() {
-            fs::create_dir_all(parent)?;
-        }
-        fs::write(&dest, bytes)?;
+        let parent = dest
+            .parent()
+            .ok_or_else(|| EngineError::UnsafePath(rel.to_owned()))?;
+        fs::create_dir_all(parent)?;
+        let tmp = parent.join(format!(
+            ".{}.tmp.{}",
+            dest.file_name().and_then(|n| n.to_str()).unwrap_or("out"),
+            std::process::id()
+        ));
+        fs::write(&tmp, bytes)?;
+        fs::rename(&tmp, &dest)?;
         Ok(dest)
     }
 }

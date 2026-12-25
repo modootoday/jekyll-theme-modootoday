@@ -6,7 +6,7 @@ translation_of: true
 nav_order: 110
 title: 印刷・学術変換・規模ベンチマーク
 description: 製本余白と 2 段組み論文、標準ライブラリ SVG QR コード、Marimo ノートブック、APA/IEEE 引用、1,000 ページ規模計測の手順です。
-last_modified_at: 2026-12-25T05:23:18+00:00
+last_modified_at: 2026-12-25T06:34:53+00:00
 ---
 # 印刷・学術変換・規模ベンチマーク
 

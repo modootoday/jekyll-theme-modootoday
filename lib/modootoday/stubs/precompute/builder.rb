@@ -68,9 +68,10 @@ module Modootoday
           return nil if require_permalink && !(fm["permalink"].is_a?(String) && !fm["permalink"].empty?)
 
           url = require_permalink ? fm["permalink"] : page_url(rel, fm, source.config)
+          body = text.sub(/\A---\r?\n.*?\r?\n---(?:\r?\n|\z)/m, "")
           { rel: rel, url: url, title: fm["title"].to_s, short_title: fm["short_title"],
             lang: fm["lang"].to_s, layout: fm["layout"].to_s, sitemap: fm["sitemap"],
-            mt_status_page: fm["mt_status_page"], body: text.split(/^---\s*$/, 3)[2].to_s }
+            mt_status_page: fm["mt_status_page"], body: body }
         end
 
         def collect_static_paths(source)

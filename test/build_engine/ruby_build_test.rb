@@ -73,6 +73,13 @@ class RubyBuildEngineTest < Minitest::Test
     ENV["JEKYLL_MODOOTODAY_REQUIRE_NATIVE"] = prev if prev
   end
 
+  def test_nav_cache_rejects_html_metacharacters_and_escapes_links
+    refute JekyllThemeModootoday::Build::NavCache.simple_items?([{ "title" => "A<b>", "url" => "/a/" }])
+    refute JekyllThemeModootoday::Build::NavCache.simple_items?([{ "title" => "Safe", "url" => '/a"onclick="x' }])
+    assert JekyllThemeModootoday::Build::NavCache.simple_items?([{ "title" => "Guide", "url" => "/guide/" }])
+    assert_includes JekyllThemeModootoday::Build::NavCache.render_link({ "title" => "A&B", "url" => '/a"b' }, "/"), "&amp;"
+  end
+
   def test_byte_identical_output_across_baseline_build_true_precompute_and_warm_edit
     Jekyll.logger.log_level = :error
     Dir.mktmpdir do |dir|
