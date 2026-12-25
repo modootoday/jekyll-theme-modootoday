@@ -116,6 +116,7 @@ dependencies = [
  "jekyll-modootoday-core",
  "jekyll-modootoday-markdown",
  "jekyll-modootoday-render",
+ "jekyll-modootoday-transform",
  "serde_json",
 ]
 
@@ -136,6 +137,7 @@ dependencies = [
  "jekyll-modootoday-core",
  "jekyll-modootoday-markdown",
  "jekyll-modootoday-render",
+ "jekyll-modootoday-transform",
  "serde",
  "serde_json",
 ]
@@ -167,6 +169,15 @@ dependencies = [
  "jekyll-modootoday-index",
  "jekyll-modootoday-markdown",
  "rayon",
+ "serde",
+ "serde_json",
+]
+
+[[package]]
+name = "jekyll-modootoday-transform"
+version = "2.5.0"
+dependencies = [
+ "jekyll-modootoday-core",
  "serde",
  "serde_json",
 ]

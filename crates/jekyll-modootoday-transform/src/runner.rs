@@ -1,0 +1,58 @@
+use std::collections::BTreeMap;
+
+use jekyll_modootoday_core::Result;
+use serde::{Deserialize, Serialize};
+
+use crate::alerts::transform_alerts;
+use crate::badges::transform_badges;
+use crate::figures::transform_figures;
+use crate::kbd::transform_kbd;
+
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq)]
+pub struct TransformRequest {
+    pub html: String,
+    #[serde(default = "default_true")]
+    pub badges: bool,
+    #[serde(default = "default_true")]
+    pub kbd: bool,
+    #[serde(default = "default_true")]
+    pub figure: bool,
+    #[serde(default)]
+    pub paper_print: bool,
+    #[serde(default)]
+    pub labels: BTreeMap<String, String>,
+    #[serde(default)]
+    pub icons: BTreeMap<String, String>,
+}
+
+fn default_true() -> bool {
+    true
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq)]
+pub struct TransformResult {
+    pub html: String,
+    pub changed: bool,
+}
+
+/// Applies enabled `md-components v1` HTML transforms in canonical order.
+pub fn transform_html(req: &TransformRequest) -> TransformResult {
+    let mut out = transform_alerts(&req.html, &req.labels, &req.icons);
+    if req.badges {
+        out = transform_badges(&out, &req.labels);
+    }
+    if req.kbd {
+        out = transform_kbd(&out);
+    }
+    if req.figure {
+        out = transform_figures(&out, req.paper_print, &req.labels);
+    }
+    let changed = out != req.html;
+    TransformResult { html: out, changed }
+}
+
+/// Parses a `TransformRequest` JSON payload and returns `TransformResult`.
+pub fn transform_html_json(input_json: &str) -> Result<TransformResult> {
+    let req: TransformRequest = serde_json::from_str(input_json)?;
+    Ok(transform_html(&req))
+}

@@ -14,4 +14,5 @@ jekyll-modootoday-core = { workspace = true }
 jekyll-modootoday-markdown = { workspace = true }
 jekyll-modootoday-audit = { workspace = true }
 jekyll-modootoday-render = { workspace = true }
+jekyll-modootoday-transform = { workspace = true }
 serde_json = { workspace = true }

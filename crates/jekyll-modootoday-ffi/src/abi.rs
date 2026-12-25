@@ -6,7 +6,7 @@ use jekyll_modootoday_core::{ABI_VERSION, ENGINE_VERSION};
 
 use crate::envelope::{
     encode_err, handle_audit_site, handle_build_site, handle_precompute_index, handle_render_batch,
-    handle_render_markdown,
+    handle_render_markdown, handle_transform_html,
 };
 
 fn into_c_string(s: String) -> *mut c_char {
@@ -82,4 +82,9 @@ pub extern "C" fn jekyll_modootoday_audit_site(site_dir: *const c_char) -> *mut 
 #[no_mangle]
 pub extern "C" fn jekyll_modootoday_build_site(config_json: *const c_char) -> *mut c_char {
     call_with_str(config_json, handle_build_site)
+}
+
+#[no_mangle]
+pub extern "C" fn jekyll_modootoday_transform_html(input_json: *const c_char) -> *mut c_char {
+    call_with_str(input_json, handle_transform_html)
 }

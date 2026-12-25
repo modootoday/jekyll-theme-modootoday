@@ -5,6 +5,7 @@ use jekyll_modootoday_audit::audit_site;
 use jekyll_modootoday_core::{BuildConfig, Envelope, ABI_VERSION, ENGINE_VERSION};
 use jekyll_modootoday_markdown::render_batch_json;
 use jekyll_modootoday_render::{build_site, precompute_site_index};
+use jekyll_modootoday_transform::transform_html_json;
 
 pub fn run(args: &[String]) -> Result<String, (u8, String)> {
     let Some(cmd) = args.first().map(String::as_str) else {
@@ -18,12 +19,14 @@ pub fn run(args: &[String]) -> Result<String, (u8, String)> {
         "precompute" => cmd_precompute(&args[1..]),
         "audit" => cmd_audit(&args[1..]),
         "build" => cmd_build(&args[1..]),
+        "transform" => cmd_transform(),
         other => Err((2, format!("unknown command: {other}\n{}", usage()))),
     }
 }
 
 fn usage() -> String {
-    "usage: jekyll-modootoday <build|batch|precompute|audit|--version|--abi-version>".to_owned()
+    "usage: jekyll-modootoday <build|batch|precompute|audit|transform|--version|--abi-version>"
+        .to_owned()
 }
 
 fn read_stdin() -> Result<String, (u8, String)> {
@@ -64,14 +67,31 @@ fn cmd_precompute(args: &[String]) -> Result<String, (u8, String)> {
 }
 
 fn cmd_audit(args: &[String]) -> Result<String, (u8, String)> {
-    let site = args.first().map(String::as_str).unwrap_or("_site");
-    let report = audit_site(site).map_err(|e| (1, err_json(e.code(), &e.to_string())))?;
+    let mut site = "_site".to_owned();
+    let mut i = 0;
+    while i < args.len() {
+        if args[i].starts_with("--baseurl=") {
+            // Accepted for Wave-2 CLI compatibility; wired when audit_site_with_config merges.
+        } else if args[i] == "--baseurl" && i + 1 < args.len() {
+            i += 1;
+        } else {
+            site = args[i].clone();
+        }
+        i += 1;
+    }
+    let report = audit_site(&site).map_err(|e| (1, err_json(e.code(), &e.to_string())))?;
     let json = serde_json::to_string(&Envelope::ok(&report)).map_err(|e| (1, e.to_string()))?;
     if report.errors > 0 {
         Err((1, json))
     } else {
         Ok(json)
     }
+}
+
+fn cmd_transform() -> Result<String, (u8, String)> {
+    let input = read_stdin()?;
+    let res = transform_html_json(&input).map_err(|e| (1, err_json(e.code(), &e.to_string())))?;
+    serde_json::to_string(&Envelope::ok(res)).map_err(|e| (1, e.to_string()))
 }
 
 fn cmd_build(args: &[String]) -> Result<String, (u8, String)> {

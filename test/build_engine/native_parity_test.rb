@@ -39,7 +39,8 @@ class NativeParityTest < Minitest::Test
       batch: Fiddle::Function.new(lib["jekyll_modootoday_render_batch"], [Fiddle::TYPE_VOIDP], Fiddle::TYPE_VOIDP),
       index: Fiddle::Function.new(lib["jekyll_modootoday_precompute_index"], [Fiddle::TYPE_VOIDP], Fiddle::TYPE_VOIDP),
       audit: Fiddle::Function.new(lib["jekyll_modootoday_audit_site"], [Fiddle::TYPE_VOIDP], Fiddle::TYPE_VOIDP),
-      build: Fiddle::Function.new(lib["jekyll_modootoday_build_site"], [Fiddle::TYPE_VOIDP], Fiddle::TYPE_VOIDP)
+      build: Fiddle::Function.new(lib["jekyll_modootoday_build_site"], [Fiddle::TYPE_VOIDP], Fiddle::TYPE_VOIDP),
+      transform: Fiddle::Function.new(lib["jekyll_modootoday_transform_html"], [Fiddle::TYPE_VOIDP], Fiddle::TYPE_VOIDP)
     }
   end
 
@@ -170,5 +171,24 @@ class NativeParityTest < Minitest::Test
         assert_equal 0, aud["errors"]
       end
     end
+  end
+
+  def test_transform_html_via_ffi_and_cli
+    ensure_native!
+    ffi = load_ffi
+    payload = JSON.generate({
+      html: "<blockquote>\n  <p>[!TIP]\n  Use fast mode.</p>\n</blockquote>\n<p><code>status:available</code> <code>kbd:Ctrl+K</code></p>",
+      badges: true, kbd: true, figure: true, labels: { "callout_tip" => "Tip", "status_available" => "Available" }
+    })
+    ffi_res = call_c_str(ffi[:transform], ffi[:free], payload)
+    assert_equal true, ffi_res["ok"]
+    assert_equal true, ffi_res.dig("data", "changed")
+    assert_includes ffi_res.dig("data", "html"), "mt-callout-tip"
+    assert_includes ffi_res.dig("data", "html"), "mt-badge-available"
+    assert_includes ffi_res.dig("data", "html"), "<kbd class=\"mt-kbd\"><kbd>Ctrl</kbd>+<kbd>K</kbd></kbd>"
+
+    out, err, st = Open3.capture3(BIN_PATH, "transform", stdin_data: payload)
+    assert st.success?, err
+    assert_equal ffi_res["data"], JSON.parse(out)["data"]
   end
 end
