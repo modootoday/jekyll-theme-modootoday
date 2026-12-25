@@ -57,7 +57,8 @@ class RubyBuildEngineTest < Minitest::Test
   end
 
   def test_native_loader_falls_back_gracefully_and_respects_strict
-    prev = ENV.delete("JEKYLL_MODOOTODAY_REQUIRE_NATIVE")
+    keys = %w[JEKYLL_MODOOTODAY_REQUIRE_NATIVE JEKYLL_MODOOTODAY_LIB JEKYLL_MODOOTODAY_BIN JEKYLL_MODOOTODAY_TRANSPORT]
+    saved = keys.to_h { |k| [k, ENV.delete(k)] }
     cfg = JekyllThemeModootoday::Build::Config.new(
       { "modootoday" => { "build" => { "markdown" => "native", "library" => "/nonexistent/lib.so", "binary" => "/nonexistent/bin" } } }
     )
@@ -72,7 +73,7 @@ class RubyBuildEngineTest < Minitest::Test
     )
     assert_raises(JekyllThemeModootoday::Build::NativeError) { JekyllThemeModootoday::Build::NativeLoader.new(strict_cfg) }
   ensure
-    ENV["JEKYLL_MODOOTODAY_REQUIRE_NATIVE"] = prev if prev
+    saved&.each { |k, v| v.nil? ? ENV.delete(k) : ENV[k] = v }
   end
 
   def test_nav_cache_rejects_html_metacharacters_and_escapes_links
