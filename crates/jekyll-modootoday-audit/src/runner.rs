@@ -1,42 +1,69 @@
 use std::collections::HashSet;
 use std::fs;
-use std::path::Path;
+use std::path::{Path, PathBuf};
 
 use jekyll_modootoday_core::{AuditFinding, AuditReport, EngineError, Result, SafeRoot};
 use rayon::prelude::*;
+use serde::{Deserialize, Serialize};
 
 use crate::jsonld::check_jsonld;
-use crate::links::{check_links, extract_ids};
-use crate::twins::check_twin_link;
+use crate::links::{check_links_with_baseurl, extract_ids, normalize_baseurl};
+use crate::twins::check_twin_link_with_baseurl;
 
 const CHUNK_SIZE: usize = 1024;
 const MAX_HTML_BYTES: u64 = 4 * 1024 * 1024;
 
+/// Configuration for running a structural HTML audit over a built site directory.
+#[derive(Debug, Clone, Default, Serialize, Deserialize)]
+pub struct AuditConfig {
+    pub site_dir: String,
+    #[serde(default)]
+    pub baseurl: String,
+}
+
+#[derive(Default)]
+struct Collected {
+    html_files: Vec<String>,
+    known_files: HashSet<String>,
+    known_urls: HashSet<String>,
+}
+
+impl Collected {
+    fn merge(&mut self, other: Self) {
+        self.html_files.extend(other.html_files);
+        self.known_files.extend(other.known_files);
+        self.known_urls.extend(other.known_urls);
+    }
+}
+
 /// Runs a bounded-RSS parallel structural audit over all HTML files inside `site_dir`.
 pub fn audit_site(site_dir: impl AsRef<Path>) -> Result<AuditReport> {
-    let safe = SafeRoot::open(site_dir)?;
-    let mut html_files = Vec::new();
-    let mut known_files = HashSet::new();
-    let mut known_urls = HashSet::new();
-    collect(
-        safe.path(),
-        safe.path(),
-        &mut html_files,
-        &mut known_files,
-        &mut known_urls,
-    )?;
-    html_files.sort();
+    let cfg = AuditConfig {
+        site_dir: site_dir.as_ref().to_string_lossy().into_owned(),
+        baseurl: String::new(),
+    };
+    audit_site_with_config(&cfg)
+}
+
+/// Runs a bounded-RSS parallel structural audit honoring `cfg.baseurl` prefix stripping.
+pub fn audit_site_with_config(cfg: &AuditConfig) -> Result<AuditReport> {
+    let safe = SafeRoot::open(&cfg.site_dir)?;
+    let baseurl = normalize_baseurl(&cfg.baseurl);
+    let mut collected = collect_dir(safe.path(), safe.path())?;
+    collected.html_files.sort();
 
     let mut findings: Vec<AuditFinding> = Vec::new();
-    for chunk in html_files.chunks(CHUNK_SIZE) {
+    for chunk in collected.html_files.chunks(CHUNK_SIZE) {
         let mut part: Vec<AuditFinding> = chunk
             .par_iter()
             .flat_map(|rel| match safe.read_utf8(rel, MAX_HTML_BYTES) {
                 Ok(html) => {
                     let ids = extract_ids(&html);
-                    let mut out = check_links(rel, &html, &known_urls, &ids);
+                    let urls = &collected.known_urls;
+                    let mut out = check_links_with_baseurl(rel, &html, urls, &ids, &baseurl);
                     out.extend(check_jsonld(rel, &html));
-                    out.extend(check_twin_link(rel, &html, &known_files));
+                    let files = &collected.known_files;
+                    out.extend(check_twin_link_with_baseurl(rel, &html, files, &baseurl));
                     out
                 }
                 Err(err) => vec![AuditFinding {
@@ -58,20 +85,16 @@ pub fn audit_site(site_dir: impl AsRef<Path>) -> Result<AuditReport> {
     let errors = findings.iter().filter(|f| f.severity == "error").count();
     let warnings = findings.iter().filter(|f| f.severity == "warning").count();
     Ok(AuditReport {
-        files_scanned: html_files.len(),
+        files_scanned: collected.html_files.len(),
         errors,
         warnings,
         findings,
     })
 }
 
-fn collect(
-    root: &Path,
-    dir: &Path,
-    html_files: &mut Vec<String>,
-    known_files: &mut HashSet<String>,
-    known_urls: &mut HashSet<String>,
-) -> Result<()> {
+fn collect_dir(root: &Path, dir: &Path) -> Result<Collected> {
+    let mut local = Collected::default();
+    let mut subdirs: Vec<PathBuf> = Vec::new();
     for entry in fs::read_dir(dir)? {
         let entry = entry?;
         let path = entry.path();
@@ -80,29 +103,40 @@ fn collect(
             continue;
         }
         if meta.is_dir() {
-            collect(root, &path, html_files, known_files, known_urls)?;
+            subdirs.push(path);
             continue;
         }
         if !meta.is_file() {
             continue;
         }
-        let rel = path
-            .strip_prefix(root)
-            .map_err(|e| EngineError::UnsafePath(e.to_string()))?
-            .components()
-            .map(|c| c.as_os_str().to_string_lossy().to_string())
-            .collect::<Vec<_>>()
-            .join("/");
-        known_files.insert(rel.clone());
-        known_urls.insert(format!("/{rel}"));
+        let rel = to_rel_path(root, &path)?;
+        local.known_files.insert(rel.clone());
+        local.known_urls.insert(format!("/{rel}"));
         if rel == "index.html" {
-            known_urls.insert("/".to_owned());
+            local.known_urls.insert("/".to_owned());
         } else if let Some(dir_rel) = rel.strip_suffix("/index.html") {
-            known_urls.insert(format!("/{dir_rel}/"));
+            local.known_urls.insert(format!("/{dir_rel}/"));
         }
         if rel.ends_with(".html") {
-            html_files.push(rel);
+            local.html_files.push(rel);
         }
     }
-    Ok(())
+    let sub_results: Result<Vec<Collected>> = subdirs
+        .into_par_iter()
+        .map(|sub| collect_dir(root, &sub))
+        .collect();
+    for sub in sub_results? {
+        local.merge(sub);
+    }
+    Ok(local)
+}
+
+fn to_rel_path(root: &Path, path: &Path) -> Result<String> {
+    Ok(path
+        .strip_prefix(root)
+        .map_err(|e| EngineError::UnsafePath(e.to_string()))?
+        .components()
+        .map(|c| c.as_os_str().to_string_lossy().to_string())
+        .collect::<Vec<_>>()
+        .join("/"))
 }
