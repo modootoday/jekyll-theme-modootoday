@@ -1,0 +1,29 @@
+{%- comment -%}RFC 9727 API Catalog (/.well-known/api-catalog, application/linkset+json, adr:modootoday/20261225233501).
+  Stub .well-known/api-catalog with layout: api-catalog and front matter apis: (or single anchor: + service-desc/doc/status/meta).
+  Requires include: [.well-known] in _config.yml. All values escaped via jsonify.{%- endcomment -%}
+{%- assign _ac_items = page.apis -%}
+{%- unless _ac_items and _ac_items.size > 0 -%}
+  {%- assign _ac_items = "" | split: "" -%}
+  {%- if page.anchor or page.service-desc or page.service_desc or page.service-doc or page.service_doc or page.status -%}
+    {%- assign _ac_items = "single" | split: "," -%}
+  {%- endif -%}
+{%- endunless -%}
+{
+  "linkset": [{%- for _it in _ac_items -%}
+    {%- if forloop.index0 > 0 -%},{%- endif -%}
+    {%- if _it == "single" -%}{%- assign _e = page -%}{%- else -%}{%- assign _e = _it -%}{%- endif -%}
+    {%- assign _raw_anchor = _e.anchor | default: page.anchor | default: "/" -%}
+    {%- if _raw_anchor contains "://" -%}{%- assign _anchor = _raw_anchor -%}{%- else -%}{%- assign _anchor = _raw_anchor | absolute_url -%}{%- endif %}
+    {
+      "anchor": {{ _anchor | jsonify }}
+      {%- assign _rels = "service-desc,service-doc,status,service-meta" | split: "," -%}
+      {%- for _rel in _rels -%}
+        {%- assign _alt = _rel | replace: "-", "_" -%}
+        {%- assign _val = _e[_rel] | default: _e[_alt] -%}
+        {%- if _val != nil -%},
+      {{ _rel | jsonify }}: [{% if _val.href %}{% if _val.href contains "://" %}{% assign _h = _val.href %}{% else %}{% assign _h = _val.href | absolute_url %}{% endif %}{"href": {{ _h | jsonify }}{% if _val.type %}, "type": {{ _val.type | jsonify }}{% endif %}{% if _val.title %}, "title": {{ _val.title | jsonify }}{% endif %}}{% elsif _val.first != nil and _val != empty %}{% for _v in _val %}{% if forloop.index0 > 0 %}, {% endif %}{% assign _vh = _v.href | default: _v %}{% if _vh contains "://" %}{% assign _h = _vh %}{% else %}{% assign _h = _vh | absolute_url %}{% endif %}{"href": {{ _h | jsonify }}{% if _v.type %}, "type": {{ _v.type | jsonify }}{% endif %}{% if _v.title %}, "title": {{ _v.title | jsonify }}{% endif %}}{% endfor %}{% else %}{% if _val contains "://" %}{% assign _h = _val %}{% else %}{% assign _h = _val | absolute_url %}{% endif %}{"href": {{ _h | jsonify }}}{% endif %}]
+        {%- endif -%}
+      {%- endfor %}
+    }{%- endfor %}
+  ]
+}

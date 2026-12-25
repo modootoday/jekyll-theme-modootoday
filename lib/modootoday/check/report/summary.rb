@@ -58,7 +58,7 @@ module Modootoday
             },
             "errors" => eff_errs,
             "warnings" => eff_warns,
-          }
+          }.tap { |h| h["llms_budget"] = ctx.llms_budget if ctx.llms_budget }
         end
 
         def to_markdown(data)
@@ -74,8 +74,11 @@ module Modootoday
             "| SAM | #{data.dig('sam', 'enabled') ? 'enabled' : 'disabled'} | spec=#{data.dig('sam', 'spec_version')}, catalog=#{data.dig('sam', 'catalog_present')} |",
             "| Security | #{data.dig('security', 'csp')} CSP | trusted_types=#{data.dig('security', 'trusted_types')} |",
             "| Links | internal=#{data.dig('links', 'internal_checked')} | external=#{data.dig('links', 'external_checked')} |",
-            "",
           ]
+          if (lb = data["llms_budget"])
+            lines << "| llms budget | #{lb['over_budget'].to_i.zero? ? 'OK' : 'OVER'} | total=#{lb['total_tokens']}/#{lb['budget']} tokens (#{Array(lb['files']).size} files) |"
+          end
+          lines << ""
           unless data["errors"].empty?
             lines << "## Errors" << ""
             data["errors"].each { |e| lines << "- #{e.to_s.gsub(/[\r\n]+/, ' ')}" }

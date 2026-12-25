@@ -8,7 +8,7 @@ module Modootoday
       SKIP = %r{(^|/)(_site|_includes|_layouts|_data|vendor|node_modules)/}
 
       attr_reader :src, :site, :argv, :errs, :warns, :mds, :comps, :i18n, :site_cfg, :mtc
-      attr_accessor :part_uses
+      attr_accessor :part_uses, :llms_budget
 
       def initialize(src, site, argv)
         @src, @site, @argv = src, site, argv

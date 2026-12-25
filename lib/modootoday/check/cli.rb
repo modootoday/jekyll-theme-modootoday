@@ -4,12 +4,13 @@ require_relative "report/freshness"
 require_relative "report/links"
 require_relative "report/parallel"
 require_relative "report/summary"
+require_relative "build/stubs/llms_budget"
 
 module Modootoday
   module Check
     # Command line: usage, --help/--version, running the rule groups in order, reporting.
     module CLI
-      USAGE = "usage: modootoday-check SRC SITE [--twins] [--aliases] [--links [--external]] [--freshness[=DAYS]] [--jobs=N] [--report=json|md] [--byte-exact=DIR,...] [--config=FILE,...] [--github-pages[=VERSION]] [--gh] [--strict] [--strict-schema | --no-strict-schema] [--schema-recommended] [--rich-results] [--i18n] [--i18n-pages] [--i18n-init=LANG,...]\n       modootoday-check SRC --diagrams\n       modootoday-check SRC --math"
+      USAGE = "usage: modootoday-check SRC SITE [--twins] [--aliases] [--links [--external]] [--freshness[=DAYS]] [--llms-budget[=TOKENS]] [--jobs=N] [--report=json|md] [--byte-exact=DIR,...] [--config=FILE,...] [--github-pages[=VERSION]] [--gh] [--strict] [--strict-schema | --no-strict-schema] [--schema-recommended] [--rich-results] [--i18n] [--i18n-pages] [--i18n-init=LANG,...]\n       modootoday-check SRC --diagrams\n       modootoday-check SRC --math"
       # Single source for --help and the README "Commands" table (script/readme-commands, test/project/readme_test.rb).
       OPTIONS = [
         ["SRC SITE", "always: front matter, `md-components v1` syntax, alerts, badges, fences, and `sections:` counts; `_data/i18n`, `_data/components.yml`, and translated page parity; Sass/CSS portability, token hook, `site_css`/`scripts`/`preload`, figures (`diagrams:`, static math, `chart:`, `widget:`, `filter:`); `search.json`, `modootoday.color` contrast (beyond `color`, use axe/Lighthouse), `preset`, `showcase`; schema.org JSON-LD (v30 `Quantity`), `summary:`/`sources:`, `robots.txt`, `sitemap`, `schemamap`, `schema-feed`, IndexNow, Static Agent Marketplace `0.1.0-draft`, `records`, `pwa`, and `banner.release` (full list: `reference/cli/`)"],
@@ -38,7 +39,7 @@ module Modootoday
         ["--version", "print the gem version and the rules version, such as `modootoday-check 1.13.0 (rules md-components v1)`"],
       ].freeze
       # Rule groups in report order.
-      RULES = [Registry, SiteConfig.method(:source_mode), Pages, RobotsMeta, IndexNow, WellKnown::SecurityTxt, WellKnown::SpeculationRules, WellKnown::Rsl, WellKnown::JsonFeed, WellKnown::McpCard, Layouts, Native::Layouts, Native::Collections, I18n, Registry.method(:i18n_keys), BuiltParts,
+      RULES = [Registry, SiteConfig.method(:source_mode), Pages, RobotsMeta, IndexNow, WellKnown::SecurityTxt, WellKnown::SpeculationRules, WellKnown::Rsl, WellKnown::JsonFeed, WellKnown::McpCard, WellKnown::ApiCatalog, WellKnown::AgentCard, WellKnown::PagesHidden, Layouts, Native::Layouts, Native::Collections, I18n, Registry.method(:i18n_keys), BuiltParts,
                BuildOutput.method(:residue), NewWindow.method(:built), Illustration, StructuredData, TermSets, Stylesheets, SiteHook, BuildOutput.method(:css), BuildOutput.method(:search_index), SiteConfig, ShowcaseBuild, SiteAssets, Renderers, Blog, GithubPages, Twins, Aliases, Records, Links, Feeds, ReleaseBanner, Pwa, ByteExact, MarketplaceBuild, Contributors, GhRender].freeze
 
       module_function
@@ -64,6 +65,7 @@ module Modootoday
         Report::Parallel.run(RULES, ctx, jobs: jobs)
         begin
           Report::Freshness.call(ctx)
+          LlmsBudget.call(ctx)
         rescue ArgumentError => e
           abort "modootoday-check: #{e.message}"
         end
