@@ -10,7 +10,7 @@ class CheckSiteConfigTest < CheckerCase
     assert_equal 1, code
     assert_includes o, "color_scheme must be auto, auto-dark, auto-light, light or dark"
     assert_includes o, "sidebar must be auto, true or false"
-    assert_includes o, "page_actions must be true or false"
+    assert_includes o, "page_actions must be true, false, or {open_in: [claude, chatgpt, perplexity]}"
     assert_includes o, "css_layers must be true or false"
     assert_includes o, "unknown component 'carousel'"
     refute_includes o, "unknown component 'callout'"

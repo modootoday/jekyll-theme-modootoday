@@ -11,9 +11,9 @@ _config.yml: modootoday.badges must be true or false
 _config.yml: modootoday.seo must be true or false
 _config.yml: modootoday.hreflang must be true or false
 _config.yml: modootoday.feed must be true or false
-_config.yml: modootoday.page_actions must be true or false
 _config.yml: modootoday.back_to_top must be true or false
 _config.yml: modootoday.loading must be true or false
+_config.yml: modootoday.page_actions must be true, false, or {open_in: [claude, chatgpt, perplexity]}
 _config.yml: modootoday.css must be split or bundle
 _config.yml: modootoday.banner needs text: or release: (latest, or {version, url})
 _config.yml: modootoday.header must be a map with compact_title: set to true or false
