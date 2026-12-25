@@ -6,6 +6,10 @@ The content rules have their own version header (`md-components v1`) in [RULES.m
 
 ## [Unreleased]
 
+### Fixed
+
+- Upload hidden dot-prefixed includes on Pages
+
 ## [2.8.0] - 2026-12-25
 
 Visual: install pins update to `2.8.0` across docs home and install guides; docs `reference/changelog` gains the 2.8.0 entry; docs `configuration` grows for the `2.8` `page_actions.open_in`, `feedback.endpoint`, and `doc_reading_time` options; no unintended visual changes to starter demos.
