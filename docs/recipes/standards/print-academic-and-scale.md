@@ -52,7 +52,7 @@ Opt in via `modootoday.build` (`false` by default) to scale across three tiers w
 The optional 7-crate, 4-layer acyclic Rust workspace (`crates/Cargo.toml`, `publish = false`, excluded from the gem):
 
 - **L0**: `jekyll-modootoday-core` (`u32` string interner, JSON envelope, security/path containment, SHA-256).
-- **L1**: `jekyll-modootoday-markdown` (`comrak` GFM + Kramdown compat), `jekyll-modootoday-index` (`u32` arena + `_data/build_index.json` v1), `jekyll-modootoday-audit` (streaming parallel audit).
+- **L1**: `jekyll-modootoday-markdown` (`pulldown-cmark` GFM + Kramdown compat), `jekyll-modootoday-index` (`u32` arena + `_data/build_index.json` v1), `jekyll-modootoday-audit` (streaming parallel audit).
 - **L2**: `jekyll-modootoday-render` (chunked streaming HTML/twin writer, diff cache, sharded `sitemapindex`/`llms-<section>.txt`).
 - **L3**: `jekyll-modootoday-ffi` (`libjekyll_modootoday.{so,dylib}`, `ABI_VERSION = 1`, `unsafe` confined to `src/abi.rs`) and `jekyll-modootoday-cli` (`jekyll-modootoday` binary).
 

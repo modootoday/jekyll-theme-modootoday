@@ -30,6 +30,7 @@ last_modified_at: 2026-12-25T05:23:18+00:00
 | `--twins` | every page has a Markdown twin of its source text (links aimed at the site), per-language `llms.txt` and `llms-full.txt` |
 | `--links` | same-site links in the built HTML (`a`, `link`, `img`, `script`, `source srcset`) point at files that exist and `#` fragments match an `id` or `a[name]` on the target page; external URLs are not fetched unless `--external` is also passed. Warnings, failures with `--strict`; needs the nokogiri gem, and fails the run without it |
 | `--external` | with `--links`, opt into SSRF-guarded outbound HTTP `HEAD` checks on external `http://`/`https://` URLs (off by default) |
+| `--jobs=N` | run independent rule groups across `N` worker processes (`1`..`8`, default `1`; deterministic output identical to `--jobs=1`) |
 | `--report=json|md` | emit a deterministic AEO audit summary as JSON or Markdown instead of default line text |
 | `--aliases` | the URL aliases `modootoday.aliases` declares: `/<page>.md` byte-identical to the twin (`md`), `/<page>.html` redirecting to the page with the page URL as canonical (`html`); two pages with one alias, or an alias over another source file, fail |
 | `--byte-exact=DIR,...` | files under these source folders (an API, downloads) are in the build with the same sha256; a folder under `_` or `.` or excluded, a file with front matter, or one Jekyll converts (Markdown, Sass) fails |
@@ -63,6 +64,7 @@ last_modified_at: 2026-12-25T05:23:18+00:00
 | `--last-modified` | set `last_modified_at:` in the front matter of every page, post and document of a collection with `output: true` to the author date of the newest commit that changed the file other than in that line (so committing the stamp does not move it); files git does not track, record pages, `layout: redirect` pages, PWA stubs and `last_modified_at: false` are left alone. Needs the full git history |
 | `--source-revs` | write `_data/source_revs.yml` mapping each translated default-language page URL to its current `source_rev` hash for opt-in `modootoday.translation_lag: true` notices |
 | `--translation-lag` | report missing translations, missing `source_rev`, and stale `source_rev` entries per configured language (pair with `--json`) |
+| `--precompute` | write deterministic `_data/build_index.json` (schema v1) for O(1) Liquid lookups on Track A and Track B |
 | `--federate` | sync local multi-repo docs listed in `_data/federation.yml` with link rewrites and `source_rev` manifest tracking |
 | `--snapshot-version=VER` | snapshot current Markdown docs under a version prefix (`--noindex`, `--force`, `--out=DIR`) |
 | `--openapi=SPEC` | generate deterministic `md-components v1` API reference pages from an OpenAPI 3.x JSON or YAML spec (default output: `SRC/api-reference`) |
@@ -121,7 +123,7 @@ last_modified_at: 2026-12-25T05:23:18+00:00
 | コマンド | 動作 |
 | --- | --- |
 | `jekyll-modootoday build` | 全ネイティブストリーミングビルド（`rayon` チャンク、差分キャッシュ、`fallback_paths`、分割 `sitemapindex`） |
-| `jekyll-modootoday batch` | `comrak` + Kramdown 互換層による Markdown 一括変換 |
+| `jekyll-modootoday batch` | `pulldown-cmark` + Kramdown 互換層による Markdown 一括変換 |
 | `jekyll-modootoday precompute` | `u32` インターン化グラフによる `_data/build_index.json` スキーマ v1 生成 |
 | `jekyll-modootoday audit` | 制限 RSS のストリーミング並列構造・リンク・JSON-LD・Markdown 版監査 |
 | `jekyll-modootoday --version` | ネイティブ CLI バージョン出力 |

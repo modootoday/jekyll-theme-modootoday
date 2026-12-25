@@ -19,10 +19,8 @@
 - **ページの種類。** ドキュメント以外にも多くのレイアウトがあります（[一覧](https://modootoday.github.io/jekyll-theme-modootoday/ja/reference/api/#レイアウト)）。ホーム、ブログとニュース、ディレクトリ（チーム、求人、イベント、スポンサー、ポートフォリオ）、詳細ページ、マーケティング（料金、機能、お問い合わせ、リンク集）、文書（法的ページ、履歴書）、ドキュメント拡張（リファレンス、変更履歴、ロードマップ、用語集、講座、書籍）です。5つのプリセット（studio、editorial、product、terminal、stage）がキー1つでサイトの見た目を変え（[カスタマイズ > プリセット](https://modootoday.github.io/jekyll-theme-modootoday/ja/guides/customize/#プリセット)）、14 のスターターサイトはライブデモ付きのテンプレートリポジトリです（[インストール > スターターサイト](https://modootoday.github.io/jekyll-theme-modootoday/ja/guides/install/#スターターサイト)）。
 - **デザインされたようなセクション。** `sections:` の項目には、`visual:` の include やコードと組み合わせる `c: split`、全幅の `bleed:` の帯、`reveal:` のフェードイン、4 列のカードなどを指定でき、分割ヒーローも同じように書けます。
 - **23 言語、LTR と RTL。** テーマの文言は 23 言語にローカライズされ、言語メニュー、`hreflang`、右から左に書くレイアウトに対応します。
-- **エージェントが読みやすい。** ページごとに原文そのままの Markdown 版と、`llms.txt`、`llms-full.txt` を置けます。
-- **アクセシブル。** キーボードショートカット、見えるフォーカス、スマートフォンのセーフエリア、44 px のタッチターゲット、ハイコントラストと視差効果を減らす設定が組み込まれています。
-- **チェッカー。** `modootoday-check` がソースとビルド結果を検査します。
-- **任意の機能。** 検索、ライト/ダークの切り替え、Mermaid の図と KaTeX の数式（既定ではオフで、使うページだけで読み込みます）、コミットした SVG ファイルと MathML で表示する静的な図と数式、schema.org JSON-LD があります。
+- **エージェント対応とチェッカー。** ページごとに原文そのままの Markdown 版と `llms.txt`、`llms-full.txt` を置け、`modootoday-check` がソースとビルド結果を検査します。
+- **アクセシビリティと任意機能。** キーボードショートカット、見えるフォーカス、セーフエリア、44 px タッチターゲット、ハイコントラスト・視差効果削減を内蔵し、検索、ライト/ダーク切替、Mermaid・KaTeX（利用ページのみ読込）、静的 SVG・MathML、schema.org JSON-LD を備えます。
 
 ## インストール
 
@@ -75,6 +73,7 @@ bundle exec modootoday-check . _site
 | `--twins` | every page has a Markdown twin of its source text (links aimed at the site), per-language `llms.txt` and `llms-full.txt` |
 | `--links` | same-site links in the built HTML (`a`, `link`, `img`, `script`, `source srcset`) point at files that exist and `#` fragments match an `id` or `a[name]` on the target page; external URLs are not fetched unless `--external` is also passed. Warnings, failures with `--strict`; needs the nokogiri gem, and fails the run without it |
 | `--external` | with `--links`, opt into SSRF-guarded outbound HTTP `HEAD` checks on external `http://`/`https://` URLs (off by default) |
+| `--jobs=N` | run independent rule groups across `N` worker processes (`1`..`8`, default `1`; deterministic output identical to `--jobs=1`) |
 | `--report=json|md` | emit a deterministic AEO audit summary as JSON or Markdown instead of default line text |
 | `--aliases` | the URL aliases `modootoday.aliases` declares: `/<page>.md` byte-identical to the twin (`md`), `/<page>.html` redirecting to the page with the page URL as canonical (`html`); two pages with one alias, or an alias over another source file, fail |
 | `--byte-exact=DIR,...` | files under these source folders (an API, downloads) are in the build with the same sha256; a folder under `_` or `.` or excluded, a file with front matter, or one Jekyll converts (Markdown, Sass) fails |
@@ -108,6 +107,7 @@ bundle exec modootoday-check . _site
 | `--last-modified` | set `last_modified_at:` in the front matter of every page, post and document of a collection with `output: true` to the author date of the newest commit that changed the file other than in that line (so committing the stamp does not move it); files git does not track, record pages, `layout: redirect` pages, PWA stubs and `last_modified_at: false` are left alone. Needs the full git history |
 | `--source-revs` | write `_data/source_revs.yml` mapping each translated default-language page URL to its current `source_rev` hash for opt-in `modootoday.translation_lag: true` notices |
 | `--translation-lag` | report missing translations, missing `source_rev`, and stale `source_rev` entries per configured language (pair with `--json`) |
+| `--precompute` | write deterministic `_data/build_index.json` (schema v1) for O(1) Liquid lookups on Track A and Track B |
 | `--federate` | sync local multi-repo docs listed in `_data/federation.yml` with link rewrites and `source_rev` manifest tracking |
 | `--snapshot-version=VER` | snapshot current Markdown docs under a version prefix (`--noindex`, `--force`, `--out=DIR`) |
 | `--openapi=SPEC` | generate deterministic `md-components v1` API reference pages from an OpenAPI 3.x JSON or YAML spec (default output: `SRC/api-reference`) |

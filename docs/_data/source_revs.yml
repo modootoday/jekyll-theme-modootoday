@@ -111,7 +111,7 @@
 "/recipes/standards/edge-headers/": sha256:ac09c4f89180
 "/recipes/standards/mcp-bridge/": sha256:8b4f60aaf438
 "/recipes/standards/pagefind-and-hashing/": sha256:ec4193d352d6
-"/recipes/standards/print-academic-and-scale/": sha256:20ab43efc57b
+"/recipes/standards/print-academic-and-scale/": sha256:bf219625bce2
 "/recipes/standards/sveltia-cms/": sha256:1db09c217325
 "/recipes/system/": sha256:a4092b351184
 "/recipes/updates/": sha256:c7843d387e8f
@@ -119,7 +119,7 @@
 "/reference/": sha256:76c84548b8d9
 "/reference/api/": sha256:8ec714ef475b
 "/reference/changelog/": sha256:a6ae06fb7d25
-"/reference/cli/": sha256:f3ce513ec408
+"/reference/cli/": sha256:ce09a2d568c6
 "/reference/roadmap/": sha256:2bab33af016d
 "/reference/rules/": sha256:141e47eea414
 "/reference/showcase/": sha256:fd1e8c876d6c

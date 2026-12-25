@@ -26,20 +26,20 @@ module JekyllThemeModootoday
 
       def available? = !@transport.nil?
 
-      def render_markdown(markdown, options = {})
-        call_native("render_markdown", { "markdown" => markdown.to_s, "options" => options }, cli_args: nil)
+      def render_markdown(markdown)
+        call_native("render_markdown", markdown.to_s, raw: true, cli_args: nil)
       end
 
       def render_batch(items)
-        call_native("render_batch", { "items" => items }, cli_args: ["batch"])
+        call_native("render_batch", items, cli_args: ["batch"])
       end
 
-      def precompute_index(payload)
-        call_native("precompute_index", payload, cli_args: ["precompute"])
+      def precompute_index(site_dir)
+        call_native("precompute_index", site_dir.to_s, raw: true, cli_args: ["precompute", site_dir.to_s], stdin: false)
       end
 
-      def audit_site(payload)
-        call_native("audit_site", payload, cli_args: ["audit"])
+      def audit_site(site_dir)
+        call_native("audit_site", site_dir.to_s, raw: true, cli_args: ["audit", site_dir.to_s], stdin: false)
       end
 
       def build_site(payload)
@@ -67,7 +67,7 @@ module JekyllThemeModootoday
 
         require "fiddle"
         @lib = Fiddle.dlopen(path)
-        abi_fn = Fiddle::Function.new(@lib["jekyll_modootoday_abi_version"], [], Fiddle::TYPE_UINT32_T)
+        abi_fn = Fiddle::Function.new(@lib["jekyll_modootoday_abi_version"], [], Fiddle::TYPE_INT)
         ver = abi_fn.call
         raise NativeError, "ABI version mismatch: expected #{ABI_VERSION}, got #{ver}" unless ver == ABI_VERSION
 
@@ -84,26 +84,26 @@ module JekyllThemeModootoday
       end
 
       def find_lib
-        cands = [@config.library, File.expand_path("../../../crates/target/release/libjekyll_modootoday.#{LIB_EXT}", __dir__)].compact
+        cands = @config.library ? [@config.library] : [File.expand_path("../../../crates/target/release/libjekyll_modootoday.#{LIB_EXT}", __dir__)]
         cands.find { |p| File.file?(p) && !File.symlink?(p) }
       end
 
       def find_bin
-        cands = [@config.binary, File.expand_path("../../../crates/target/release/jekyll-modootoday", __dir__)].compact
+        cands = @config.binary ? [@config.binary] : [File.expand_path("../../../crates/target/release/jekyll-modootoday", __dir__)]
         @bin = cands.find { |p| File.file?(p) && !File.symlink?(p) && File.executable?(p) }
         !@bin.nil?
       end
 
-      def call_native(name, payload, cli_args:)
-        json = JSON.generate(payload)
-        raw = if @transport == :ffi
-                ffi_call(name, json)
+      def call_native(name, payload, cli_args:, raw: false, stdin: true)
+        body = raw ? payload.to_s : JSON.generate(payload)
+        out = if @transport == :ffi
+                ffi_call(name, body)
               elsif @transport == :cli && cli_args
-                cli_call(cli_args, json)
+                cli_call(cli_args, stdin ? body : "")
               else
                 return nil
               end
-        parse_envelope(raw, name)
+        parse_envelope(out, name)
       rescue StandardError => e
         raise NativeError, "#{name}: #{e.message}" if @config.strict?
 

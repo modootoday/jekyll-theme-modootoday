@@ -7,6 +7,7 @@ use jekyll_modootoday_core::{EngineError, Result};
 pub struct ScannedFile {
     pub rel_path: String,
     pub mtime_secs: u64,
+    pub mtime_nanos: u32,
     pub size: u64,
 }
 
@@ -53,15 +54,16 @@ fn walk(root: &Path, dir: &Path, out: &mut Vec<ScannedFile>) -> Result<()> {
                 .map(|c| c.as_os_str().to_string_lossy().to_string())
                 .collect::<Vec<_>>()
                 .join("/");
-            let mtime_secs = meta
+            let (mtime_secs, mtime_nanos) = meta
                 .modified()
                 .ok()
                 .and_then(|t| t.duration_since(std::time::UNIX_EPOCH).ok())
-                .map(|d| d.as_secs())
-                .unwrap_or(0);
+                .map(|d| (d.as_secs(), d.subsec_nanos()))
+                .unwrap_or((0, 0));
             out.push(ScannedFile {
                 rel_path,
                 mtime_secs,
+                mtime_nanos,
                 size: meta.len(),
             });
         }

@@ -56,7 +56,7 @@ ruby script/bench/scale.rb --pages=1000
 선택형 7-크레이트 4계층 비순환 Rust 워크스페이스(`crates/Cargo.toml`, `publish = false`, gem 제외):
 
 - **L0**: `jekyll-modootoday-core`(`u32` 문자열 인터너, JSON 봉투, 경로 격리, SHA-256).
-- **L1**: `jekyll-modootoday-markdown`(`comrak` GFM + Kramdown 호환), `jekyll-modootoday-index`(`u32` 아레나 + `_data/build_index.json` v1), `jekyll-modootoday-audit`(스트리밍 병렬 감사).
+- **L1**: `jekyll-modootoday-markdown`(`pulldown-cmark` GFM + Kramdown 호환), `jekyll-modootoday-index`(`u32` 아레나 + `_data/build_index.json` v1), `jekyll-modootoday-audit`(스트리밍 병렬 감사).
 - **L2**: `jekyll-modootoday-render`(청크 스트리밍 HTML/사본 작성기, 차분 캐시, 샤딩 `sitemapindex`/`llms-<section>.txt`).
 - **L3**: `jekyll-modootoday-ffi`(`libjekyll_modootoday.{so,dylib}`, `ABI_VERSION = 1`, `unsafe`는 `src/abi.rs` 전용) 및 `jekyll-modootoday-cli`(`jekyll-modootoday` 바이너리).
 
