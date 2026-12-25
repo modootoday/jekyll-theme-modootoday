@@ -24,6 +24,9 @@ class NativeManagerTest < Minitest::Test
       assert_nil JekyllThemeModootoday::Native::Archive.verify_sha256!(tgz, "a.tar.gz", "#{sha}  a.tar.gz\n")
       assert_raises(RuntimeError) { JekyllThemeModootoday::Native::Archive.verify_sha256!(tgz, "a.tar.gz", "#{'0' * 64}  a.tar.gz\n") }
       assert_raises(RuntimeError) { JekyllThemeModootoday::Native::Archive.verify_sha256!(tgz, "b.tar.gz", "#{sha}  a.tar.gz\n") }
+      assert_raises(RuntimeError) { JekyllThemeModootoday::Native::Archive.verify_sha256!(tgz, "a.tar.gz", "#{sha}  a.tar.gz\n#{'0' * 64}  a.tar.gz\n") }
+      assert_raises(RuntimeError) { JekyllThemeModootoday::Native::Archive.verify_sha256!(tgz, "a.tar.gz", "not-hex  a.tar.gz\n") }
+      assert_raises(RuntimeError) { JekyllThemeModootoday::Native::Manager.resolve_paths({ version: "2.7.0", target: "linux-x86_64", dest: "/tmp/bad\x00dir" }) }
     end
   end
 

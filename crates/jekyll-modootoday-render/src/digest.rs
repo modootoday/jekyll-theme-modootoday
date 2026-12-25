@@ -9,7 +9,7 @@ use crate::worker::PageWork;
 
 pub(crate) fn write_manifest(dir: &Path, manifest: &CacheManifest) -> Result<()> {
     let target = dir.join("manifest.json");
-    for p in [dir, target.as_path()] {
+    for p in dir.ancestors().chain(std::iter::once(target.as_path())) {
         if fs::symlink_metadata(p).is_ok_and(|m| m.file_type().is_symlink()) {
             return Err(EngineError::SymlinkRejected(p.display().to_string()));
         }

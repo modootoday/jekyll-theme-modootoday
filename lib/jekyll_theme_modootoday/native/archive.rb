@@ -14,6 +14,7 @@ module JekyllThemeModootoday
     # for attested native FFI/CLI release bundles (adr:modootoday/20261225163502).
     module Archive
       REPO = "modootoday/jekyll-theme-modootoday"
+      MAX_DOWNLOAD_BYTES = 128 * 1024 * 1024
 
       module_function
 
@@ -38,10 +39,16 @@ module JekyllThemeModootoday
       end
 
       def verify_sha256!(tarball_path, expected_name, sums_text)
-        line = sums_text.lines.find { |l| l.strip.split(/\s+/, 2)[1]&.sub(/\A\*/, "") == expected_name }
-        raise "missing checksum entry for #{expected_name} in SHA256SUMS" unless line
+        matches = sums_text.lines.filter_map do |l|
+          parts = l.strip.split(/\s+/, 2)
+          parts[0] if parts.size == 2 && parts[1].sub(/\A\*/, "") == expected_name
+        end
+        raise "missing checksum entry for #{expected_name} in SHA256SUMS" if matches.empty?
+        raise "duplicate checksum entry for #{expected_name} in SHA256SUMS" if matches.size > 1
 
-        expected = line.strip.split(/\s+/, 2)[0].downcase
+        expected = matches.first.downcase
+        raise "malformed SHA-256 checksum for #{expected_name}: #{expected.inspect}" unless expected.match?(/\A[0-9a-f]{64}\z/)
+
         actual = Digest::SHA256.file(tarball_path).hexdigest
         raise "SHA-256 mismatch for #{expected_name}: expected #{expected}, got #{actual}" unless actual == expected
       end
@@ -56,7 +63,7 @@ module JekyllThemeModootoday
                 raise "refusing non-regular tar entry: #{entry.full_name}" unless entry.file? || entry.directory?
                 rel = safe_entry_path!(entry.full_name.sub(%r{\A\./}, "").chomp("/"))
                 out = File.join(dest_dir, rel)
-                raise "refusing symlink target: #{rel}" if File.symlink?(out)
+                reject_symlinks!(out)
                 if entry.directory?
                   FileUtils.mkdir_p(out)
                 else
@@ -70,20 +77,45 @@ module JekyllThemeModootoday
         end
       end
 
-      def fetch_https(url, limit: 5)
+      def fetch_https(url, limit: 5, max_bytes: MAX_DOWNLOAD_BYTES)
         raise "too many redirects" if limit <= 0
         uri = URI.parse(url)
         raise "only https URLs allowed: #{url}" unless uri.scheme == "https" && uri.userinfo.nil?
-        res = Net::HTTP.start(uri.host, uri.port, use_ssl: true, open_timeout: 10, read_timeout: 30) { |h| h.get(uri.request_uri) }
-        return fetch_https(res["location"], limit: limit - 1) if res.is_a?(Net::HTTPRedirection) && res["location"]
-        raise "HTTP #{res.code} for #{url}" unless res.is_a?(Net::HTTPSuccess)
+        body = +""
+        Net::HTTP.start(uri.host, uri.port, use_ssl: true, open_timeout: 10, read_timeout: 30) do |h|
+          h.request_get(uri.request_uri) do |res|
+            if res.is_a?(Net::HTTPRedirection) && res["location"]
+              return fetch_https(URI.join(url, res["location"]).to_s, limit: limit - 1, max_bytes: max_bytes)
+            end
+            raise "HTTP #{res.code} for #{url}" unless res.is_a?(Net::HTTPSuccess)
 
-        res.body
+            res.read_body do |chunk|
+              body << chunk
+              raise "download exceeds #{max_bytes} bytes: #{url}" if body.bytesize > max_bytes
+            end
+          end
+        end
+        body
+      end
+
+      def find_gh
+        names = RbConfig::CONFIG["host_os"].match?(/mswin|mingw|cygwin/i) ? %w[gh.exe gh] : %w[gh]
+        ENV.fetch("PATH", "").split(File::PATH_SEPARATOR).each do |dir|
+          names.each do |n|
+            p = File.join(dir, n)
+            return p if File.file?(p) && File.executable?(p)
+          end
+        end
+        nil
       end
 
       def verify_attestation!(tarball_path, bundle_path, version)
-        return true unless system("command -v gh >/dev/null 2>&1")
-        args = ["gh", "attestation", "verify", tarball_path, "--repo", REPO, "--bundle", bundle_path,
+        gh = find_gh
+        unless gh
+          warn "jekyll-modootoday-native: warning: gh CLI not found; skipping Sigstore attestation check"
+          return true
+        end
+        args = [gh, "attestation", "verify", tarball_path, "--repo", REPO, "--bundle", bundle_path,
                 "--signer-workflow", "#{REPO}/.github/workflows/release.yml", "--source-ref", "refs/tags/v#{version}"]
         _o, err, st = Open3.capture3(*args)
         raise "attestation verification failed: #{err.strip}" unless st.success?

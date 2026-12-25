@@ -6,6 +6,12 @@ The content rules have their own version header (`md-components v1`) in [RULES.m
 
 ## [Unreleased]
 
+### Added
+
+- Add Rouge highlighter, flat-URL sharding, search shards, and watch CLI
+- Add native manager CLI, 4-target release matrix, freshness, and eject
+- Add code UX, Skills over MCP, WebMCP forms, and palette actions
+
 ## [2.6.0] - 2026-12-25
 
 Visual: install pins update to `2.6.0` across docs home and install guides; docs `reference/changelog` gains the 2.6.0 entry; docs `configuration` grows for the new `modootoday.build` table rows; no unintended visual changes to starter demos.

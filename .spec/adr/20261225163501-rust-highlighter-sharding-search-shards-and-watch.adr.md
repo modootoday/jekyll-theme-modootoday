@@ -31,7 +31,7 @@ Keep `ABI_VERSION = 1`, zero external highlighting dependencies, and `#![forbid(
    - When `flat_urls == true && shard_depth > 0`, place output files under deterministic hex-prefix subdirectories derived from `sha256_hex(rel_path)` (`xx/` for depth `1`, `xx/yy/` for depth `2`).
    - Propagate sharded URLs consistently across HTML links, `build_index.json`, `sitemap*.xml`, `llms*.txt`, and `search*.json`.
    - Include `shard_depth` and `emit_search` in `compute_global_digest` and cache metadata so toggling invalidates cleanly.
-   - Update `crates/jekyll-modootoday-audit` to resolve sharded paths efficiently so `100k --flat-urls --shard-depth=2` audits in single-digit seconds (`0` errors, `0` warnings).
+   - Update `crates/jekyll-modootoday-audit` to resolve sharded paths cleanly (`errors=0`, `warnings=0` on sharded flat-URL outputs; see Verified Benchmarks below).
 3. **Per-language Search v2 shard emission (`BuildConfig.emit_search: bool`, default `true`)**:
    - Add `crates/jekyll-modootoday-index/src/search.rs` building deterministic JSON arrays (`title`, `url`, `text`, `headings`) grouped by language, emitted as `search.json` (default language) and `search-<lang>.json` inside parallel `emit_outputs`.
 4. **Zero-dependency `jekyll-modootoday watch`**:
