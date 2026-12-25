@@ -179,9 +179,17 @@
       "hash": "92b4b9c33ce2",
       "bytes": 2625
     },
+    "/assets/js/modootoday/doc/backlinks-graph.js": {
+      "hash": "0798de2efbe2",
+      "bytes": 3624
+    },
     "/assets/js/modootoday/doc/feedback.js": {
       "hash": "30aa149d7287",
       "bytes": 3758
+    },
+    "/assets/js/modootoday/doc/link-preview.js": {
+      "hash": "21da0d5c1993",
+      "bytes": 5094
     },
     "/assets/js/modootoday/doc/slides.js": {
       "hash": "836a132132f9",

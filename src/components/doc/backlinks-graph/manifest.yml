@@ -1,0 +1,5 @@
+ns: doc
+id: backlinks-graph
+outputs:
+  sass: _sass/modootoday/doc/_backlinks-graph-svg.scss
+  script: assets/js/modootoday/doc/backlinks-graph.js

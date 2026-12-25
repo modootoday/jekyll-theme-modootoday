@@ -14,13 +14,13 @@ class ComponentsBuildTest < Minitest::Test
     io = StringIO.new
     err = StringIO.new
     assert_equal 0, Components::Build.run(ROOT, mode: :check, io: io, err: err), err.string
-    assert_equal "components-build: ok (56 component(s))\n", io.string
+    assert_equal "components-build: ok (58 component(s))\n", io.string
 
     sass_files = Dir.glob(File.join(ROOT, Components::Build::SASS_COMP_GLOB)).sort
     assert_equal 56, sass_files.size
 
     manifests = Components::Build.manifests(ROOT)
-    assert_equal 56, manifests.size
+    assert_equal 58, manifests.size
     manifests.each do |mpath|
       spec = YAML.safe_load(File.read(mpath, encoding: "UTF-8"), aliases: false)
       dir = File.dirname(mpath)

@@ -1,0 +1,41 @@
+// Opt-in internal link preview popover (modootoday.link_preview, adr:modootoday/20261225233503).
+// Positioned purely via CSS (fixed safe corner); zero inline styles.
+@include mt-layer(components) {
+  .mt-link-preview {
+    position: fixed;
+    inset: auto 1rem 1rem auto;
+    width: min(22rem, calc(100vw - 2rem));
+    margin: 0;
+    padding: 0.75rem 0.9rem;
+    border: 1px solid mt(border);
+    border-radius: mt(radius-lg);
+    background: mt(card);
+    color: mt(foreground);
+    box-shadow: 0 8px 24px color-mix(in srgb, #{mt(foreground)} 12%, transparent);
+    font-size: 0.875rem;
+    line-height: 1.45;
+    pointer-events: none;
+    z-index: 40;
+  }
+  .mt-link-preview-section {
+    margin: 0 0 0.2rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: mt(muted-foreground);
+  }
+  .mt-link-preview-title {
+    margin: 0 0 0.25rem;
+    font-weight: 600;
+    color: mt(foreground);
+  }
+  .mt-link-preview-excerpt {
+    margin: 0;
+    color: mt(muted-foreground);
+  }
+  @media (hover: none) {
+    .mt-link-preview { display: none; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .mt-link-preview { transition: none; }
+  }
+}
