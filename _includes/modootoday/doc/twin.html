@@ -1,9 +1,15 @@
 {%- comment -%}Sets mt_twin to the URL of this page's Markdown twin (llms.txt convention: /<page>/index.md, or /<post>.md for a URL ending in .html), or nil.
 Front-matter-less mode (jekyll-optional-front-matter): the raw source is copied as a static file at its own path.{%- endcomment -%}
 {%- assign mt_twin = nil -%}
+{%- if site.data.build_index.version == 1 and site.data.build_index.twins and site.data.build_index.twins[page.url] -%}
+{%- assign mt_twin = site.data.build_index.twins[page.url] -%}
+{%- elsif site.data.build_index.version == 1 and site.data.build_index.page_urls_bar -%}
+{%- assign _twk = "|" | append: page.url | append: "|" -%}{%- if site.data.build_index.page_urls_bar contains _twk -%}{%- assign mt_twin = nil -%}{%- else -%}{%- assign _tw = page.url | append: "index.md" -%}{%- if page.url == "/" -%}{%- assign _tw = "/index.md" -%}{%- elsif page.url contains ".html" -%}{%- assign _tw = page.url | replace: ".html", ".md" -%}{%- else -%}{%- assign _tl = page.url | slice: -1 -%}{%- if _tl != "/" -%}{%- assign _tw = page.url | append: ".md" -%}{%- endif -%}{%- endif -%}{%- include modootoday/lookup/urls.html -%}{%- unless mt_static_paths -%}{%- assign mt_static_paths = site.static_files | map: "path" | join: "|" | prepend: "|" | append: "|" -%}{%- endunless -%}{%- assign _sp = "/" | append: page.path -%}{%- assign _twk = "|" | append: _sp | append: "|" -%}{%- if mt_static_paths contains _twk -%}{%- assign mt_twin = _sp -%}{%- else -%}{%- assign _twk = "|" | append: _tw | append: "|" -%}{%- if mt_page_urls contains _twk -%}{%- assign mt_twin = _tw -%}{%- endif -%}{%- endif -%}{%- endif -%}
+{%- else -%}
 {%- assign _tw = page.url | append: "index.md" -%}{%- if page.url == "/" -%}{%- assign _tw = "/index.md" -%}{%- elsif page.url contains ".html" -%}{%- assign _tw = page.url | replace: ".html", ".md" -%}{%- else -%}{%- assign _tl = page.url | slice: -1 -%}{%- if _tl != "/" -%}{%- assign _tw = page.url | append: ".md" -%}{%- endif -%}{%- endif -%}
 {%- include modootoday/lookup/urls.html -%}
 {%- unless mt_static_paths -%}{%- assign mt_static_paths = site.static_files | map: "path" | join: "|" | prepend: "|" | append: "|" -%}{%- endunless -%}
 {%- assign _sp = "/" | append: page.path -%}{%- assign _twk = "|" | append: _sp | append: "|" -%}
 {%- if mt_static_paths contains _twk -%}{%- assign mt_twin = _sp -%}
 {%- else -%}{%- assign _twk = "|" | append: _tw | append: "|" -%}{%- if mt_page_urls contains _twk -%}{%- assign mt_twin = _tw -%}{%- endif -%}{%- endif -%}
+{%- endif -%}

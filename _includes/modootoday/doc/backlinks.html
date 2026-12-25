@@ -2,6 +2,10 @@
 Enabled with modootoday.backlinks: true; disabled per page with backlinks: false.{%- endcomment -%}
 {%- if site.modootoday.backlinks == true and page.backlinks != false and page.url and page.url != "" -%}
 {%- assign _bl_self = page.url | append: "" -%}
+{%- if site.data.build_index.version == 1 and site.data.build_index.backlinks -%}
+{%- assign _bl_items = site.data.build_index.backlinks[_bl_self] | default: "" -%}
+{%- if _bl_items == "" -%}{%- assign _bl_items = "" | split: "" -%}{%- endif -%}
+{%- else -%}
 {%- assign _bl_abs = _bl_self | relative_url -%}
 {%- assign _bl_href1 = 'href="' | append: _bl_abs | append: '"' -%}
 {%- assign _bl_href2 = 'href="' | append: _bl_self | append: '"' -%}
@@ -25,6 +29,7 @@ Enabled with modootoday.backlinks: true; disabled per page with backlinks: false
     {%- endif -%}
   {%- endif -%}
 {%- endfor -%}
+{%- endif -%}
 {%- if _bl_items.size > 0 -%}
 <nav class="mt-backlinks" aria-labelledby="mt-backlinks-title">
 <h2 id="mt-backlinks-title" class="mt-backlinks-title">Backlinks</h2>

@@ -3,12 +3,13 @@
 require_relative "i18n/lag"
 require_relative "federation/runner"
 require_relative "versions/snapshot"
+require_relative "precompute/builder"
 
 module Modootoday
   module Stubs
     # Command line: options, modes (preview by default, --write, --check) and exit codes.
     module CLI
-      USAGE = "usage: modootoday-stubs SRC [--twins] [--aliases] [--records[=SET,...]] [--pwa] [--last-modified] [--source-revs] [--translation-lag] [--federate] [--snapshot-version=VER [--noindex] [--force]] [--openapi=SPEC [--samples] [--try-it] [--out=DIR]] [--spec=KIND:PATH [--out=DIR]] [--academic=KIND:PATH [--csl=apa|ieee] [--out=DIR]] [--cms=sveltia [--out=DIR]] [--write | --check] [--no-prune] [--json] [--quiet]"
+      USAGE = "usage: modootoday-stubs SRC [--twins] [--aliases] [--records[=SET,...]] [--pwa] [--last-modified] [--source-revs] [--translation-lag] [--precompute] [--federate] [--snapshot-version=VER [--noindex] [--force]] [--openapi=SPEC [--samples] [--try-it] [--out=DIR]] [--spec=KIND:PATH [--out=DIR]] [--academic=KIND:PATH [--csl=apa|ieee] [--out=DIR]] [--cms=sveltia [--out=DIR]] [--write | --check] [--no-prune] [--json] [--quiet]"
       # Single source for --help and the README "Commands" table (script/readme-commands).
       OPTIONS = [
         ["SRC", "the site source; without `--write` or `--check` nothing is written and the planned creates, updates and deletes are listed"],
@@ -19,6 +20,7 @@ module Modootoday
         ["--last-modified", "set `last_modified_at:` in the front matter of every page, post and document of a collection with `output: true` to the author date of the newest commit that changed the file other than in that line (so committing the stamp does not move it); files git does not track, record pages, `layout: redirect` pages, PWA stubs and `last_modified_at: false` are left alone. Needs the full git history"],
         ["--source-revs", "write `_data/source_revs.yml` mapping each translated default-language page URL to its current `source_rev` hash for opt-in `modootoday.translation_lag: true` notices"],
         ["--translation-lag", "report missing translations, missing `source_rev`, and stale `source_rev` entries per configured language (pair with `--json`)"],
+        ["--precompute", "write deterministic `_data/build_index.json` (schema v1) for O(1) Liquid lookups on Track A and Track B"],
         ["--federate", "sync local multi-repo docs listed in `_data/federation.yml` with link rewrites and `source_rev` manifest tracking"],
         ["--snapshot-version=VER", "snapshot current Markdown docs under a version prefix (`--noindex`, `--force`, `--out=DIR`)"],
         ["--openapi=SPEC", "generate deterministic `md-components v1` API reference pages from an OpenAPI 3.x JSON or YAML spec (default output: `SRC/api-reference`)"],
@@ -38,7 +40,7 @@ module Modootoday
         ["--version", "print the gem version and the rules version, such as `modootoday-stubs 1.13.0 (rules md-components v1)`"],
       ].freeze
       KINDS = { "--twins" => :twins, "--aliases" => :aliases, "--records" => :records, "--pwa" => :pwa, "--last-modified" => :last_modified, "--source-revs" => :source_revs }.freeze
-      FLAGS = (KINDS.keys + %w[--write --check --no-prune --prune --json --quiet --samples --try-it --translation-lag --federate --noindex --force]).freeze
+      FLAGS = (KINDS.keys + %w[--write --check --no-prune --prune --json --quiet --samples --try-it --translation-lag --precompute --federate --noindex --force]).freeze
 
       module_function
 
@@ -61,6 +63,7 @@ module Modootoday
         return usage("--write and --check exclude each other") if opts.include?("--write") && opts.include?("--check")
         return usage("--records=: name at least one set") if sets && sets.empty?
         return I18nLag.run(pos.first, json: opts.include?("--json")) if opts.include?("--translation-lag")
+        return Precompute::Builder.run(pos.first, opts) if opts.include?("--precompute")
         return Federation::Runner.run(pos.first, opts) if opts.include?("--federate")
         return Versions::Snapshot.run(pos.first, snap, out_opt, opts) if snap
         return run_openapi(pos.first, openapi, out_opt || "api-reference", opts) if openapi
@@ -89,16 +92,12 @@ module Modootoday
         changes = block.call
         mode = opts.include?("--write") ? "write" : (opts.include?("--check") ? "check" : "preview")
         yield(:write, changes) if mode == "write"
-        if opts.include?("--json")
-          puts JSON.generate({ mode: mode, kinds: [kind], changes: changes.map { |c| c.slice(:path, :action, :reason) } })
-        elsif !opts.include?("--quiet") || (mode == "check" && !changes.empty?)
-          changes.each { |c| puts "#{c[:action]} #{c[:path]} (#{c[:reason]})" }
+        if opts.include?("--json") then puts JSON.generate({ mode: mode, kinds: [kind], changes: changes.map { |c| c.slice(:path, :action, :reason) } })
+        elsif !opts.include?("--quiet") || (mode == "check" && !changes.empty?) then changes.each { |c| puts "#{c[:action]} #{c[:path]} (#{c[:reason]})" }
         end
         mode == "check" && !changes.empty? ? 1 : 0
-      rescue ConfigError => e
-        warn("modootoday-stubs: #{e.message}"); 2
-      rescue DataError => e
-        warn("modootoday-stubs: #{e.message}"); 3
+      rescue ConfigError => e; warn("modootoday-stubs: #{e.message}"); 2
+      rescue DataError => e; warn("modootoday-stubs: #{e.message}"); 3
       end
 
       def run_cms(src, cms, out_rel, opts)
@@ -118,17 +117,12 @@ module Modootoday
         Writer.apply(source, plan.changes) if mode == "write"
         opts.include?("--json") ? Report.json(plan, mode) : Report.text(plan, mode, quiet: opts.include?("--quiet"))
         mode == "check" && !plan.empty? ? 1 : 0
-      rescue ConfigError => e
-        warn "modootoday-stubs: #{e.message}"
-        2
-      rescue DataError => e
-        warn "modootoday-stubs: #{e.message}"
-        3
+      rescue ConfigError => e; warn("modootoday-stubs: #{e.message}"); 2
+      rescue DataError => e; warn("modootoday-stubs: #{e.message}"); 3
       end
 
       def usage(why)
-        warn "modootoday-stubs: #{why}", USAGE
-        2
+        warn("modootoday-stubs: #{why}", USAGE); 2
       end
 
       def help(h)
@@ -139,7 +133,7 @@ module Modootoday
           puts USAGE, "", "options:"
           OPTIONS.each { |o, d| puts format("  %-20s %s", o, d.delete("`")) }
           puts "", "exit status: 0 nothing to do, previewed or written; 1 --check found drift; 2 usage or _config.yml error;",
-               "3 data error (front matter, unsafe permalink, alias conflict, record without or with a duplicate key, a site file at a PWA stub path)"
+               "3 data error"
         end
         0
       end

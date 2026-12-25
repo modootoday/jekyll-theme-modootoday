@@ -114,6 +114,7 @@
           "type": "object"
         },
         "blog": {},
+        "build": {},
         "build_link": {
           "type": "boolean"
         },

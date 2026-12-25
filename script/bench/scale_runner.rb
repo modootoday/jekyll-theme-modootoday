@@ -1,0 +1,86 @@
+# frozen_string_literal: true
+
+require "fileutils"
+require "json"
+require "yaml"
+require_relative "../../lib/jekyll_theme_modootoday/build/config"
+require_relative "../../lib/jekyll_theme_modootoday/build/native_loader"
+
+module Bench
+  # Shared execution helpers for script/bench/scale.rb (adr:modootoday/20261225052000).
+  module ScaleRunner
+    module_function
+
+    def peak_rss_mib
+      if File.readable?("/proc/self/status")
+        kb = File.read("/proc/self/status")[/VmHWM:\s+(\d+)/, 1]
+        return (kb.to_f / 1024.0).round(1) if kb
+      end
+      out = IO.popen(["ps", "-o", "rss=", "-p", Process.pid.to_s], &:read).to_s.strip
+      out.empty? ? nil : (out.to_f / 1024.0).round(1)
+    end
+
+    def build_config(opts)
+      build = if opts[:build_ruby] || opts[:diff_cache] || opts[:markdown_native]
+                {
+                  "index" => opts[:build_ruby],
+                  "nav_cache" => opts[:build_ruby],
+                  "diff_cache" => opts[:diff_cache],
+                  "markdown" => opts[:markdown_native] ? "native" : "kramdown",
+                  "transport" => opts[:transport] || "auto",
+                  "library" => opts[:native_lib],
+                  "binary" => opts[:native_bin]
+                }.compact
+              else
+                false
+              end
+      {
+        "title" => "Scale benchmark",
+        "lang" => "en",
+        "permalink" => "pretty",
+        "markdown" => "kramdown",
+        "kramdown" => { "input" => "GFM", "syntax_highlighter" => "rouge" },
+        "plugins" => (build ? ["jekyll-theme-modootoday"] : []),
+        "modootoday" => {
+          "backlinks" => opts[:backlinks],
+          "build" => build,
+          "llms" => opts[:llms_nav] ? { "group_by" => "nav" } : {},
+          "nav" => opts[:llms_nav] ? "nav" : nil
+        }.compact
+      }
+    end
+
+    def run_native_stream(src, dest, opts)
+      cfg = JekyllThemeModootoday::Build::Config.new(
+        { "modootoday" => { "build" => { "markdown" => "native", "transport" => opts[:transport] || "auto",
+                                         "library" => opts[:native_lib], "binary" => opts[:native_bin], "strict" => true } } }
+      )
+      loader = JekyllThemeModootoday::Build::NativeLoader.new(cfg)
+      t0 = Process.clock_gettime(Process::CLOCK_MONOTONIC)
+      data = loader.build_site({ "source" => src, "destination" => dest, "diff_cache" => opts[:diff_cache] })
+      elapsed = Process.clock_gettime(Process::CLOCK_MONOTONIC) - t0
+      {
+        "mode" => "native-stream:#{loader.transport}",
+        "pages" => opts[:pages],
+        "seconds" => elapsed.round(3),
+        "pages_per_sec" => (opts[:pages] / [elapsed, 0.001].max).round(1),
+        "peak_rss_mib" => peak_rss_mib,
+        "html_files" => Dir.glob(File.join(dest, "**", "*.html")).size,
+        "data" => data
+      }
+    end
+
+    def edit_pages(src, count)
+      files = Dir.glob(File.join(src, "docs/page-*.md")).sort.first(count)
+      files.each_with_index { |f, i| File.write(f, "#{File.read(f)}\nEdited pass #{i}.\n") }
+      files.size
+    end
+
+    def format_row(res)
+      format("| %s | %d | %s | %s | %.3f | %.1f | %s | %d | %d |",
+             res["mode"] || "jekyll", res["pages"], res["backlinks"], res["llms_nav"],
+             res["seconds"], res["pages_per_sec"], res["peak_rss_mib"] || "-",
+             res["llms_bytes"] || 0, res["search_bytes"] || 0)
+    end
+  end
+end
