@@ -111,8 +111,10 @@ module Modootoday
       }
     end
 
+    def fmt(obj) = "#{JSON.pretty_generate(obj).gsub(/\{\n[ ]*\}/, "{}").gsub(/\[\n[ ]*\]/, "[]")}\n"
+
     def generate(root)
-      { "config.schema.json" => "#{JSON.pretty_generate(config_schema)}\n", "frontmatter.schema.json" => "#{JSON.pretty_generate(frontmatter_schema(root))}\n" }
+      { "config.schema.json" => fmt(config_schema), "frontmatter.schema.json" => fmt(frontmatter_schema(root)) }
     end
 
     def run(argv, root: File.expand_path("../..", __dir__), out: $stdout, err: $stderr)
