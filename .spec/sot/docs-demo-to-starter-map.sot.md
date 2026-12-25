@@ -135,6 +135,7 @@ Starters per layout. "+" lists further starters that also show it.
 | indexnow | docs (a key file works only at a host root, so no starter under a `baseurl` ships one; the Configuration guide shows the stub) |
 | security-txt | docs (opt-in RFC 9116 `/.well-known/security.txt`; works only at a host root, documented in the Agents and API guides) |
 | speculation-rules | docs (opt-in WICG JSON edge header recipe; documented in the CSP and API guides) |
+| search-chunks | docs (opt-in JSON chunk index for BYO Ask-AI; documented in the AI search and playground recipe) |
 | blog, post | blog + saas, company |
 | archive | blog + conference, newsroom |
 | author | blog + course, newsroom |
