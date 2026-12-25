@@ -62,6 +62,8 @@ module Release
         lib_name => [lib_bytes, 0o755],
         "manifest.json" => ["#{JSON.generate(manifest)}\n".b, 0o644]
       }
+      prev_sde = ENV["SOURCE_DATE_EPOCH"]
+      ENV["SOURCE_DATE_EPOCH"] = "0"
       FileUtils.mkdir_p(File.dirname(opts[:out]))
       File.open(opts[:out], "wb") do |io|
         gz = Zlib::GzipWriter.new(io)
@@ -75,6 +77,8 @@ module Release
         gz.close
       end
       manifest
+    ensure
+      prev_sde.nil? ? ENV.delete("SOURCE_DATE_EPOCH") : ENV["SOURCE_DATE_EPOCH"] = prev_sde
     end
   end
 end
