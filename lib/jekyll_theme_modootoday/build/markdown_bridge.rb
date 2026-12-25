@@ -100,6 +100,7 @@ module JekyllThemeModootoday
       return if @hooks_installed
 
       @hooks_installed = true
+      Jekyll::Hooks.register(:site, :after_reset) { |site| MarkdownBridge.finish(site) }
       Jekyll::Hooks.register(:site, :post_read) { |site| MarkdownBridge.prepare(site) }
       Jekyll::Hooks.register(:site, :pre_render) { |site| IndexGenerator.new.populate(site) }
       Jekyll::Hooks.register(:site, :post_write) { |site| MarkdownBridge.finish(site) }

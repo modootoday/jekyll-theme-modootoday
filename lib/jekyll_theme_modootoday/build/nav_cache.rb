@@ -1,10 +1,14 @@
 # frozen_string_literal: true
 
+require "cgi"
+
 module JekyllThemeModootoday
   module Build
     # Pre-renders sidebar nav HTML per (page.url, lang) when items use plain internal links,
     # matching _includes/modootoday/doc/sidebar.html byte-identically (adr:modootoday/20261225052001).
     module NavCache
+      UNSAFE_HTML = /[<>"'&]/
+
       module_function
 
       def build(site)
@@ -66,8 +70,9 @@ module JekyllThemeModootoday
         items.all? do |it|
           next false unless it.is_a?(Hash)
           next false if it["new_window"] || it["target"]
+          next false if it["title"].to_s.match?(UNSAFE_HTML)
           u = it["url"]
-          next false if u && !u.to_s.start_with?("/")
+          next false if u && (!u.to_s.start_with?("/") || u.to_s.match?(UNSAFE_HTML))
           sub = it["items"]
           sub.nil? || (sub.is_a?(Array) && simple_items?(sub))
         end
@@ -93,7 +98,7 @@ module JekyllThemeModootoday
 
       def render_link(it, url)
         cur = it["url"] == url ? ' aria-current="page"' : ""
-        %(<a href="#{it['url']}"#{cur}>#{it['title']}</a>)
+        %(<a href="#{CGI.escapeHTML(it['url'].to_s)}"#{cur}>#{CGI.escapeHTML(it['title'].to_s)}</a>)
       end
     end
   end

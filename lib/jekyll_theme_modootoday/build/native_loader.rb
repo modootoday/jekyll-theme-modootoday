@@ -26,25 +26,11 @@ module JekyllThemeModootoday
 
       def available? = !@transport.nil?
 
-      def render_markdown(markdown)
-        call_native("render_markdown", markdown.to_s, raw: true, cli_args: nil)
-      end
-
-      def render_batch(items)
-        call_native("render_batch", items, cli_args: ["batch"])
-      end
-
-      def precompute_index(site_dir)
-        call_native("precompute_index", site_dir.to_s, raw: true, cli_args: ["precompute", site_dir.to_s], stdin: false)
-      end
-
-      def audit_site(site_dir)
-        call_native("audit_site", site_dir.to_s, raw: true, cli_args: ["audit", site_dir.to_s], stdin: false)
-      end
-
-      def build_site(payload)
-        call_native("build_site", payload, cli_args: ["build"])
-      end
+      def render_markdown(markdown) = call_native("render_markdown", markdown.to_s, raw: true, cli_args: nil)
+      def render_batch(items) = call_native("render_batch", items, cli_args: ["batch"])
+      def precompute_index(site_dir) = call_native("precompute_index", site_dir.to_s, raw: true, cli_args: ["precompute", site_dir.to_s], stdin: false)
+      def audit_site(site_dir) = call_native("audit_site", site_dir.to_s, raw: true, cli_args: ["audit", site_dir.to_s], stdin: false)
+      def build_site(payload) = call_native("build_site", payload, cli_args: ["build"])
 
       private
 
@@ -83,14 +69,28 @@ module JekyllThemeModootoday
         false
       end
 
+      def no_symlink_file?(path)
+        return false unless path && File.file?(path) && !File.symlink?(path)
+
+        cur = File.dirname(File.expand_path(path))
+        root = File.expand_path("../../..", __dir__)
+        while cur.start_with?(root) && cur != File.dirname(cur)
+          return false if File.symlink?(cur)
+          break if cur == root
+
+          cur = File.dirname(cur)
+        end
+        true
+      end
+
       def find_lib
         cands = @config.library ? [@config.library] : [File.expand_path("../../../crates/target/release/libjekyll_modootoday.#{LIB_EXT}", __dir__)]
-        cands.find { |p| File.file?(p) && !File.symlink?(p) }
+        cands.find { |p| no_symlink_file?(p) }
       end
 
       def find_bin
         cands = @config.binary ? [@config.binary] : [File.expand_path("../../../crates/target/release/jekyll-modootoday", __dir__)]
-        @bin = cands.find { |p| File.file?(p) && !File.symlink?(p) && File.executable?(p) }
+        @bin = cands.find { |p| no_symlink_file?(p) && File.executable?(p) }
         !@bin.nil?
       end
 

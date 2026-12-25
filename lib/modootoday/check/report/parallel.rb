@@ -59,9 +59,12 @@ module Modootoday
 
           collected = {}
           pipes.each do |pid, rd|
-            data = Marshal.load(rd.read)
+            raw = rd.read
             rd.close
             _, status = Process.wait2(pid)
+            raise RuntimeError, "parallel worker exited #{status.exitstatus || status.termsig} without payload" if raw.nil? || raw.empty?
+
+            data = Marshal.load(raw)
             if data.is_a?(Array) && data.first&.first == :error
               raise RuntimeError, "parallel worker failed (#{data.first[1]}: #{data.first[2]})"
             end
