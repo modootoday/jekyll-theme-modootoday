@@ -59,6 +59,9 @@ Content-Security-Policy: default-src 'self'; script-src 'self' https://giscus.ap
 ## Speculation Rules와 Trusted Types
 
 - **Speculation Rules**: `layout: speculation-rules`는 인라인 `<script type="speculationrules">` 대신 독립 JSON 파일을 내보내 `script-src 'self'`를 유지합니다. 호스트가 커스텀 응답 헤더를 지원하면 `Content-Type: application/speculationrules+json`과 함께 `Speculation-Rules: "/speculation-rules.json"`을 보내세요.
-- **Trusted Types**: `assets/js/modootoday/` 모듈은 원시 HTML 및 HTML 파서 싱크(`innerHTML`, `outerHTML`, `insertAdjacentHTML`, `document.write`, `eval`, `new Function`, `DOMParser(..., "text/html")`)를 쓰지 않습니다. `require-trusted-types-for 'script'`를 강제하는 사이트는 해당 기능을 켤 때만 아래 두 선택 정책을 허용하면 됩니다.
-  - 런타임 Mermaid 렌더링(`assets/js/modootoday-mermaid.js`, 삽입 전 `<script>`와 `on*` 속성 제거)을 쓸 때의 `modootoday-mermaid` 정책.
+- **Trusted Types**: `assets/js/modootoday/` 모듈은 원시 HTML 및 HTML 파서 싱크(`innerHTML`, `outerHTML`, `insertAdjacentHTML`, `document.write`, `eval`, `new Function`, `DOMParser(..., "text/html")`)를 쓰지 않습니다. `require-trusted-types-for 'script'`를 강제하는 사이트는 해당 기능을 켤 때만 아래 선택 정책을 허용하면 됩니다.
+  - 런타임 Mermaid 렌더링(`assets/js/modootoday-mermaid.js`, 삽입 전 `<script>`, `<foreignObject>`, `on*` 속성 제거)을 쓸 때의 `modootoday-mermaid` 정책.
+  - `modootoday.pwa`를 켤 때의 `modootoday-sw` 정책(`assets/js/modootoday/pwa/register.js`, `createScriptURL`로 동일 출처 서비스 워커 URL 검증).
+  - `modootoday.code_run`을 켤 때의 `modootoday-code-run` 정책(`assets/js/modootoday/content/code-run.js`, `allow-same-origin` 없는 `sandbox="allow-scripts"` `srcdoc`).
+  - 샌드박스 코드 미리보기를 쓸 때의 `modootoday-preview` 정책(`assets/js/modootoday/content/code-preview.js`, 내부 엄격 CSP가 적용된 `srcdoc`).
   - 클릭-투-로드 `modootoday.comments`를 쓸 때 `https://giscus.app/client.js`(`GISCUS_ORIGIN`)를 허용하는 `TrustedScriptURL` 정책.

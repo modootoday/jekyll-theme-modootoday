@@ -37,7 +37,7 @@ test("code-run creates no iframe on load, uses strict sandbox, Trusted Types, an
   assert.strictEqual(policyName, "modootoday-code-run");
   assert.strictEqual(ttCalls, 1);
   assert.match(frame.srcdoc, /default-src 'none'; script-src 'unsafe-inline'/);
-  assert.strictEqual((frame.srcdoc.match(/<script>/g) || []).length, 2, "two script tags isolate shim from user code");
+  assert.strictEqual(frame.srcdoc.split("<script>").length - 1, 2, "two script tags isolate shim from user code");
   assert.match(frame.srcdoc, /"info","debug","warn","error","table"/);
   assert.match(frame.srcdoc, /<\\\/script>hi/);
 
