@@ -6,6 +6,12 @@ The content rules have their own version header (`md-components v1`) in [RULES.m
 
 ## [Unreleased]
 
+### Added
+
+- Standalone parity, vectors, build hardening, and CSS bundling
+- Tighten asset/link/jsonld checks and add css, a11y, budget, freshness, and sarif
+- Add tdmrep, content-signal, SAM 0.2, SARIF, stubs, and script hardening
+
 ## [2.10.0] - 2026-12-26
 
 Visual: install pins update to `2.10.0` across docs home and install guides; docs `reference/changelog` gains the 2.10.0 entry; docs `configuration` grows for the `2.10` `search.hybrid` and `code_run` rows; no unintended visual changes to starter demos.
