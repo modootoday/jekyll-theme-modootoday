@@ -50,6 +50,18 @@ modootoday:
 
 これらのキーがなければ、検索はこれまでと同じです。入力どおりに探し、結果は 8件、各ページ 300 語を索引します。
 
+## オフラインハイブリッド検索
+
+`modootoday.search` の下に `hybrid: true` を設定すると `data-search-hybrid="1"` が出力され、最初の検索時に `assets/js/modootoday/chrome/search/hybrid.js` を遅延読み込みします。
+
+```yaml
+modootoday:
+  search:
+    hybrid: true
+```
+
+順位付けは BM25F（`k1=1.2`、`b=0.75`、重み `title: 4`、`headings: 2.5`、`parent: 2`、`tags: 2`、`text: 1`）と任意の Int8 量子化 `search-vec.json`（または `search-<lang>-vec.json`）ベクトルシャードのコサイン類似度を組み合わせます。ベクトルシャードがない場合は、外部依存・`innerHTML`・インラインスタイルなしで BM25F と文字バイグラム重複へフォールバックします。
+
 検索は 2文字から、漢字・かな・ハングルなら 1文字（표、表）から始まります。結果のタイトルと抜粋で一致した語はすべて `mark` になり、プライマリカラーを薄く敷いた背景に下線が付きます（1行の抜粋では下線だけになり、省略記号で切れた語に色が残りません）。見た目は `.mt-search-results mark` で変えられます。Tab で検索ボックスの外に出ると結果は閉じ、Esc は検索語を消します。
 
 ## リストや表を絞り込む
