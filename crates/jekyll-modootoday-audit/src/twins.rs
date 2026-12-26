@@ -2,7 +2,8 @@ use std::collections::HashSet;
 
 use jekyll_modootoday_core::AuditFinding;
 
-use crate::links::{is_external_or_special, next_attr, normalize_target};
+use crate::html::next_attr;
+use crate::links::{is_external_or_special, normalize_target};
 
 const TWIN_MARKER: &str = "type=\"text/markdown\"";
 
