@@ -4,7 +4,7 @@ title: Changelog
 description: Every release of the theme, newest first, with a one-line lead for each change and a link to its full notes.
 feed: /changelog.xml
 releases_feed: https://github.com/modootoday/jekyll-theme-modootoday/releases.atom
-last_modified_at: 2026-12-26T02:12:33+00:00
+last_modified_at: 2026-12-26T04:38:18+00:00
 ---
 # Changelog
 
@@ -14,6 +14,8 @@ Every release, newest first, with the opening words of each change. The full ent
 ## 2.10
 
 ### [2.10.0](https://github.com/modootoday/jekyll-theme-modootoday/releases/tag/v2.10.0) – 2026-12-26
+
+2.10.0 advances the zero-Jekyll native engine, docs verification, and interactive reading workflows while keeping classic GitHub Pages compatibility unchanged.
 
 - **Added (3)**
   - Add SEP-1649 v1 mcp-card, `--code-lint`, and `--doc-drift`
