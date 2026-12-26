@@ -11,10 +11,15 @@ pub(crate) fn cmd_audit(args: &[String]) -> Result<String, (u8, String)> {
     let (fresh_opt, rest) = take_opt(&rest, "--freshness")?;
     let (report_fmt, pos) = take_opt(&rest, "--report")?;
     let budget = match budget_opt {
-        Some(b) => Some(
-            b.parse::<usize>()
-                .map_err(|_| (2, err_json("invalid_input", "invalid --llms-budget")))?,
-        ),
+        Some(b) => {
+            let n = b
+                .parse::<usize>()
+                .map_err(|_| (2, err_json("invalid_input", "invalid --llms-budget")))?;
+            if n == 0 {
+                return Err((2, err_json("invalid_input", "--llms-budget must be >= 1")));
+            }
+            Some(n)
+        }
         None => None,
     };
     let max_days = match fresh_opt {

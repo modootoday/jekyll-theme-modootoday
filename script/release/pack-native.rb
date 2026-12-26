@@ -52,8 +52,12 @@ module Release
       Dir.glob("**/*.css", base: css_dir).sort.each do |rel|
         raise ArgumentError, "unsafe css path: #{rel}" if rel.empty? || rel.start_with?("/") || rel.include?("\\") || rel.include?("\0") || rel.split("/").include?("..")
 
+        cur = css_dir
+        rel.split("/").each do |seg|
+          cur = File.join(cur, seg)
+          raise ArgumentError, "refusing symlink in css_dir: #{cur}" if File.symlink?(cur)
+        end
         full = File.join(css_dir, rel)
-        raise ArgumentError, "refusing symlink in css_dir: #{full}" if File.symlink?(full)
         next unless File.file?(full)
 
         entries["css/#{rel}"] = [File.binread(full), 0o644]

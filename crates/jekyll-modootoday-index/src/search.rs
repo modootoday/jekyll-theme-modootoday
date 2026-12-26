@@ -36,26 +36,32 @@ struct SearchRecord<'a> {
     headings: &'a [String],
 }
 
-/// Emits deterministic Search v2 JSON shards (`search.json` default + `search-<lang>.json`).
-pub fn emit_search_shards(
-    default_lang: &str,
-    baseurl: &str,
-    entries: &[SearchEntry],
-) -> SearchOutput {
+/// Emits deterministic Search v2 JSON shards (`search.json` + `<lang>/search.json`).
+pub fn emit_search_shards(def_lang: &str, baseurl: &str, entries: &[SearchEntry]) -> SearchOutput {
     let refs: Vec<_> = entries
         .iter()
-        .map(|e| SearchEntryRef { title: &e.title, url: &e.url, text: &e.text, headings: &e.headings, lang: &e.lang })
+        .map(|e| {
+            let (title, url, text, headings, lang) =
+                (&e.title, &e.url, &e.text, &e.headings, &e.lang);
+            SearchEntryRef {
+                title,
+                url,
+                text,
+                headings,
+                lang,
+            }
+        })
         .collect();
-    emit_search_shards_from_refs(default_lang, baseurl, &refs)
+    emit_search_shards_from_refs(def_lang, baseurl, &refs)
 }
 
-/// Zero-clone variant of [`emit_search_shards`] accepting borrowed entry slices.
+/// Zero-clone variant of [`emit_search_shards`].
 pub fn emit_search_shards_from_refs(
-    default_lang: &str,
+    def: &str,
     baseurl: &str,
     entries: &[SearchEntryRef<'_>],
 ) -> SearchOutput {
-    let def = sanitize_lang(default_lang);
+    let def = sanitize_lang(def);
     let base = norm_base(baseurl);
     let mut by_lang: BTreeMap<String, Vec<SearchEntryRef<'_>>> = BTreeMap::new();
     for &e in entries {
@@ -66,11 +72,13 @@ pub fn emit_search_shards_from_refs(
         };
         by_lang.entry(key).or_default().push(e);
     }
-    let mut files = Vec::with_capacity(by_lang.len().max(1));
-    let def_json = by_lang
-        .get(&def)
-        .map_or_else(|| "[]".to_owned(), |items| serialize_group(&base, items));
-    files.push(("search.json".to_owned(), def_json));
+    let (mut files, def_json) = (
+        Vec::with_capacity(by_lang.len().max(1)),
+        by_lang
+            .get(&def)
+            .map_or_else(|| "[]".into(), |items| serialize_group(&base, items)),
+    );
+    files.push(("search.json".into(), def_json));
     for (lang, items) in &by_lang {
         if lang != &def {
             files.push((format!("{lang}/search.json"), serialize_group(&base, items)));
