@@ -3,7 +3,7 @@ nav_order: 20
 nav_title: CSP
 title: Content Security Policy
 description: Run the theme under a strict Content Security Policy without unsafe-inline, with the headers to send and the settings that keep every page working.
-last_modified_at: 2026-12-22T23:34:15+00:00
+last_modified_at: 2026-12-26T09:23:12+00:00
 ---
 # Content Security Policy
 
