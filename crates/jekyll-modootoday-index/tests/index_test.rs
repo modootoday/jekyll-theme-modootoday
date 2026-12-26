@@ -1,4 +1,5 @@
 use std::fs;
+#[cfg(unix)]
 use std::os::unix::fs::symlink;
 use std::time::{SystemTime, UNIX_EPOCH};
 
@@ -161,8 +162,11 @@ fn parallel_scan_is_deterministic_and_skips_symlinks_and_ignored_dirs() {
     fs::write(root.join("_site/nope.md"), "skip").unwrap();
     fs::write(root.join("_drafts/nope.md"), "skip").unwrap();
     fs::write(root.join("vendor/nope.md"), "skip").unwrap();
-    symlink(outside.join("secret.md"), root.join("a/link.md")).unwrap();
-    symlink(&outside, root.join("linked_dir")).unwrap();
+    #[cfg(unix)]
+    {
+        symlink(outside.join("secret.md"), root.join("a/link.md")).unwrap();
+        symlink(&outside, root.join("linked_dir")).unwrap();
+    }
 
     let first = scan_markdown_files(&root).unwrap();
     let second = scan_markdown_files(&root).unwrap();

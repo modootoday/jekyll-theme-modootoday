@@ -38,20 +38,26 @@ pub(crate) struct PageOutcome {
 }
 
 pub(crate) fn write_manifest(dir: &Path, manifest: &CacheManifest) -> Result<()> {
-    let target = dir.join("manifest.json");
-    for p in dir.ancestors().chain(std::iter::once(target.as_path())) {
+    let reject = |p: &Path| -> Result<()> {
         if fs::symlink_metadata(p).is_ok_and(|m| m.file_type().is_symlink()) {
             return Err(EngineError::SymlinkRejected(p.display().to_string()));
         }
-    }
+        Ok(())
+    };
+    let target = dir.join("manifest.json");
+    reject(dir)?;
+    reject(&target)?;
     fs::create_dir_all(dir)?;
-    let tmp = dir.join(format!(".manifest.tmp.{}", std::process::id()));
+    let canon = fs::canonicalize(dir)?;
+    let final_target = canon.join("manifest.json");
+    reject(&final_target)?;
+    let tmp = canon.join(format!(".manifest.tmp.{}", std::process::id()));
     fs::write(&tmp, serde_json::to_vec(manifest)?)?;
     #[cfg(windows)]
-    if target.exists() {
-        let _ = fs::remove_file(&target);
+    if final_target.exists() {
+        let _ = fs::remove_file(&final_target);
     }
-    fs::rename(&tmp, &target)?;
+    fs::rename(&tmp, &final_target)?;
     Ok(())
 }
 

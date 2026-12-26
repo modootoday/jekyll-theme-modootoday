@@ -1,4 +1,5 @@
 use std::fs;
+#[cfg(unix)]
 use std::os::unix::fs::symlink;
 use std::time::{SystemTime, UNIX_EPOCH};
 
@@ -62,10 +63,12 @@ fn safe_root_rejects_traversal_symlinks_and_oversized_files() {
     let outside = tmp_dir("out");
     fs::write(outside.join("secret.md"), "TOP SECRET").unwrap();
     fs::write(dir.join("ok.md"), "hello").unwrap();
+    #[cfg(unix)]
     symlink(outside.join("secret.md"), dir.join("link.md")).unwrap();
 
     let safe = SafeRoot::open(&dir).unwrap();
     assert_eq!(safe.read_utf8("ok.md", 64).unwrap(), "hello");
+    #[cfg(unix)]
     assert!(matches!(
         safe.read_utf8("link.md", 64),
         Err(EngineError::SymlinkRejected(_))
@@ -96,15 +99,18 @@ fn safe_root_caches_dirs_and_rejects_symlink_leaf_in_cached_dir() {
     assert_eq!(safe.cached_dir_count(), after_first);
 
     // Symlinked leaf added inside an already-cached dir must still be rejected.
-    symlink(outside.join("secret.md"), dir.join("docs/sub/evil.md")).unwrap();
-    assert!(matches!(
-        safe.read_utf8("docs/sub/evil.md", 64),
-        Err(EngineError::SymlinkRejected(_))
-    ));
-    assert!(matches!(
-        safe.prepare_output("docs/sub/evil.md"),
-        Err(EngineError::SymlinkRejected(_))
-    ));
+    #[cfg(unix)]
+    {
+        symlink(outside.join("secret.md"), dir.join("docs/sub/evil.md")).unwrap();
+        assert!(matches!(
+            safe.read_utf8("docs/sub/evil.md", 64),
+            Err(EngineError::SymlinkRejected(_))
+        ));
+        assert!(matches!(
+            safe.prepare_output("docs/sub/evil.md"),
+            Err(EngineError::SymlinkRejected(_))
+        ));
+    }
 
     // Atomic write succeeds for nested paths inside verified root.
     safe.write_atomic("docs/sub/out.html", b"<p>ok</p>")
@@ -115,11 +121,14 @@ fn safe_root_caches_dirs_and_rejects_symlink_leaf_in_cached_dir() {
     );
 
     // Symlinked directory must be rejected.
-    symlink(&outside, dir.join("escape")).unwrap();
-    assert!(matches!(
-        safe.read_utf8("escape/secret.md", 64),
-        Err(EngineError::SymlinkRejected(_))
-    ));
+    #[cfg(unix)]
+    {
+        symlink(&outside, dir.join("escape")).unwrap();
+        assert!(matches!(
+            safe.read_utf8("escape/secret.md", 64),
+            Err(EngineError::SymlinkRejected(_))
+        ));
+    }
 
     let _ = fs::remove_dir_all(dir);
     let _ = fs::remove_dir_all(outside);
