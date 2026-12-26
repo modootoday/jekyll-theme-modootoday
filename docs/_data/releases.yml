@@ -2,6 +2,8 @@
 - version: 2.10.0
   date: '2026-12-26'
   url: https://github.com/modootoday/jekyll-theme-modootoday/releases/tag/v2.10.0
+  summary: 2.10.0 advances the zero-Jekyll native engine, docs verification, and interactive
+    reading workflows while keeping classic GitHub Pages compatibility unchanged.
   sections:
   - name: Added
     count: 3
