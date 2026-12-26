@@ -2,7 +2,7 @@
 nav_order: 110
 title: Print, academic, and scale
 description: Use binding margins, 2-column papers, stdlib SVG QR codes, Marimo notebooks, APA/IEEE CSL citations, and the 1,000-page scale benchmark.
-last_modified_at: 2026-12-25T19:25:56+00:00
+last_modified_at: 2026-12-26T03:34:49+00:00
 ---
 # Print, academic, and scale
 
