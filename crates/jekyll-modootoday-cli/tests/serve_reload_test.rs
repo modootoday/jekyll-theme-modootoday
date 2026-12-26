@@ -122,3 +122,71 @@ fn config_yml_defaults_and_loopback_reload_js_injection() {
 
     let _ = (fs::remove_dir_all(src), fs::remove_dir_all(dst));
 }
+
+#[test]
+fn serve_once_with_theme_root_copies_assets_and_emits_feeds() {
+    let theme = tmp_dir("theme");
+    let src = tmp_dir("ssrc");
+    let dst = tmp_dir("sdst");
+    fs::create_dir_all(theme.join("assets/css")).unwrap();
+    fs::write(theme.join("assets/css/theme.css"), "body{color:#111}").unwrap();
+    fs::create_dir_all(src.join("assets/css")).unwrap();
+    fs::write(src.join("assets/css/custom.css"), "body{margin:0}").unwrap();
+    fs::write(
+        src.join("index.md"),
+        "---\ntitle: Standalone\n---\n# Hello\n",
+    )
+    .unwrap();
+
+    let out = Command::new(bin())
+        .args([
+            "serve",
+            &format!("--source={}", src.display()),
+            &format!("--dest={}", dst.display()),
+            &format!("--theme-root={}", theme.display()),
+            "--site-url=https://docs.example",
+            "--baseurl=/kb",
+            "--theme-shell",
+            "--port=0",
+            "--once",
+        ])
+        .output()
+        .unwrap();
+    assert!(
+        out.status.success(),
+        "{}",
+        String::from_utf8_lossy(&out.stderr)
+    );
+    let v: serde_json::Value = serde_json::from_slice(&out.stdout).unwrap();
+    assert_eq!(v["ok"], true);
+    assert!(dst.join("assets/css/theme.css").is_file());
+    assert!(dst.join("assets/css/custom.css").is_file());
+    assert!(dst.join("feed.xml").is_file());
+    assert!(dst.join("feed.json").is_file());
+    let robots = fs::read_to_string(dst.join("robots.txt")).unwrap();
+    assert!(robots.contains("Sitemap: https://docs.example/kb/sitemap.xml"));
+
+    // --no-feeds suppresses feed/robots generation even with --theme-shell.
+    let dst2 = tmp_dir("sdst2");
+    let out2 = Command::new(bin())
+        .args([
+            "build",
+            src.to_str().unwrap(),
+            dst2.to_str().unwrap(),
+            "--theme-shell",
+            "--no-feeds",
+        ])
+        .output()
+        .unwrap();
+    assert!(out2.status.success());
+    assert!(!dst2.join("feed.xml").exists());
+    assert!(!dst2.join("feed.json").exists());
+    assert!(!dst2.join("robots.txt").exists());
+
+    let _ = (
+        fs::remove_dir_all(theme),
+        fs::remove_dir_all(src),
+        fs::remove_dir_all(dst),
+        fs::remove_dir_all(dst2),
+    );
+}

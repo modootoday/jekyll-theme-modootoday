@@ -6,6 +6,7 @@
 mod args;
 mod cmd;
 mod config_read;
+mod flags;
 mod http;
 mod http_util;
 mod serve;

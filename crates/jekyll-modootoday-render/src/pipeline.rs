@@ -7,10 +7,10 @@ use jekyll_modootoday_index::{build_index, parse_front_matter, scan_markdown_fil
 use jekyll_modootoday_markdown::render_with_meta;
 use rayon::prelude::*;
 
-use crate::assets::copy_assets;
+use crate::assets::copy_theme_and_site_assets;
 use crate::cache::DiskCache;
-use crate::digest::{compute_global_digest, PageOutcome, PageWork};
-use crate::emit::{write_index, write_llms, write_search, write_sitemaps};
+use crate::digest::{compute_global_digest, globals_present, PageOutcome, PageWork};
+use crate::emit::{write_feeds, write_index, write_llms, write_search, write_sitemaps};
 use crate::shell::{rel_to_url, resolve_cache_dir};
 use crate::worker::{process_page, MAX_MD_BYTES};
 
@@ -79,17 +79,12 @@ pub fn build_site(cfg: &BuildConfig) -> Result<BuildReport> {
     if cfg.theme_shell {
         crate::theme_shell::flush_theme_pages(&dst, cfg, &works, &pending)?;
     }
-    let _ = copy_assets(src.path(), dst.path())?;
+    let tr = cfg.theme_root.as_deref().map(Path::new);
+    let _ = copy_theme_and_site_assets(tr, src.path(), dst.path())?;
     let digest = compute_global_digest(cfg, &works);
     let (prev_digest, prev_shards) = cache.global_meta();
-    let shards_ok =
-        (2..=prev_shards[0]).all(|i| dst.path().join(format!("sitemap-{i}.xml")).is_file());
-    let globals_ok = ["build_index.json", "sitemap.xml", "llms.txt"]
-        .into_iter()
-        .all(|n| dst.path().join(n).is_file())
-        && (!cfg.emit_search || dst.path().join("search.json").is_file())
-        && shards_ok;
-    let [sitemap_shards, llms_shards] = if cfg.diff_cache && globals_ok && prev_digest == digest {
+    let ok = cfg.diff_cache && globals_present(&dst, cfg, prev_shards) && prev_digest == digest;
+    let [sitemap_shards, llms_shards] = if ok {
         prev_shards
     } else {
         let (sm, llms) = emit_outputs(&dst, cfg, &works)?;
@@ -116,7 +111,7 @@ pub fn build_site(cfg: &BuildConfig) -> Result<BuildReport> {
 }
 
 fn emit_outputs(dst: &SafeRoot, cfg: &BuildConfig, works: &[PageWork]) -> Result<(usize, usize)> {
-    let ((idx_res, srch_res), (sm_res, llms_res)) = rayon::join(
+    let ((idx_res, srch_res), ((sm_res, llms_res), feed_res)) = rayon::join(
         || {
             rayon::join(
                 || write_index(dst, cfg, works),
@@ -131,12 +126,24 @@ fn emit_outputs(dst: &SafeRoot, cfg: &BuildConfig, works: &[PageWork]) -> Result
         },
         || {
             rayon::join(
-                || write_sitemaps(dst, cfg, works),
-                || write_llms(dst, cfg, works),
+                || {
+                    rayon::join(
+                        || write_sitemaps(dst, cfg, works),
+                        || write_llms(dst, cfg, works),
+                    )
+                },
+                || {
+                    if cfg.emit_feeds {
+                        write_feeds(dst, cfg, works)
+                    } else {
+                        Ok(())
+                    }
+                },
             )
         },
     );
     idx_res?;
     srch_res?;
+    feed_res?;
     Ok((sm_res?, llms_res?))
 }

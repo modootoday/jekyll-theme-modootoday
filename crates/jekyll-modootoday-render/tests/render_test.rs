@@ -30,6 +30,8 @@ fn base_cfg(src: &std::path::Path, dst: &std::path::Path, cache: &std::path::Pat
         shard_depth: 0,
         emit_search: true,
         theme_shell: false,
+        theme_root: None,
+        emit_feeds: false,
         preset: String::new(),
         cache_dir: Some(cache.display().to_string()),
         llms_full_max_pages: 100,
