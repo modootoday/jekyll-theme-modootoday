@@ -64,6 +64,7 @@ Both commands are also listed on the [Command line](https://modootoday.github.io
 | Option | Checks |
 |---|---|
 | `SRC SITE` | always: front matter, `md-components v1` syntax, alerts, badges, fences, and `sections:` counts; `_data/i18n`, `_data/components.yml`, and translated page parity; Sass/CSS portability, token hook, `site_css`/`scripts`/`preload`, figures (`diagrams:`, static math, `chart:`, `widget:`, `filter:`); `search.json`, `modootoday.color` contrast (beyond `color`, use axe/Lighthouse), `preset`, `showcase`; schema.org JSON-LD (v30 `Quantity`), `summary:`/`sources:`, `robots.txt`, `sitemap`, `schemamap`, `schema-feed`, IndexNow, Static Agent Marketplace `0.1.0-draft`, `records`, `pwa`, and `banner.release` (full list: `reference/cli/`) |
+| `--aaa` | evaluate the 6-pillar 100-point AAA starter scorecard and Hard Gates (supports `--report=json\|md\|sarif` and `--output=PATH`) |
 | `--twins` | every page has a Markdown twin of its source text (links aimed at the site), per-language `llms.txt` and `llms-full.txt` |
 | `--links` | same-site links in the built HTML (`a`, `link`, `img`, `script`, `source srcset`) point at files that exist and `#` fragments match an `id` or `a[name]` on the target page; external URLs are not fetched unless `--external` is also passed. Warnings, failures with `--strict`; needs the nokogiri gem, and fails the run without it |
 | `--external` | with `--links`, opt into SSRF-guarded outbound HTTP `HEAD` checks on external `http://`/`https://` URLs (off by default) |
@@ -143,7 +144,6 @@ Every page `guide.md` has a twin at `/guide/index.md` (`rel="alternate" type="te
 | 1 | problems found (listed on stderr) or bad usage (`modootoday-stubs`: `--check` found drift) |
 | 2 | `modootoday-stubs`: bad usage or a `_config.yml` error |
 | 3 | `modootoday-stubs`: a data error (front matter, unsafe permalink, alias conflict, a record without a key or with a duplicate key) |
-
 ## Contributing
 Issues and PRs are welcome. English is the canonical language; translations follow it. ([CONTRIBUTING.md](CONTRIBUTING.md)). The 14 starters (`docs`, `blog`, `landing`, `saas`, `help-center`, `portfolio`, `company`, `oss`, `course`, `newsroom`, `conference`, `podcast`, `marketplace`, `print`) live in [`example/`](example/) as submodules (`example/starters.yml`); `bundle exec rake starters:render` builds both GitHub Pages (`remote_theme`) and Jekyll 4 trees, scored by `modootoday-check --aaa` (`rake starters:aaa`).
 ## License
