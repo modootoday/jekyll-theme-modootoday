@@ -45,7 +45,7 @@ module Starters
       search = mt["search"].is_a?(Hash) ? "#{mt["search"]["engine"] || "builtin"}#{mt["search"]["hybrid"] == true ? " + hybrid" : ""}" : "builtin"
       pwa = mt["pwa"].is_a?(Hash) ? (mt["pwa"]["enabled"] == true ? "on" : (mt["pwa"]["enabled"] == "kill" ? "kill" : "off")) : "off"
       print_val = mt["print"].is_a?(Hash) ? (mt["print"]["pdf"] == true ? "on (pdf)" : "on") : (mt["print"] == true ? "on" : "off")
-      schema_strict = (mt["schema"].is_a?(Hash) ? mt["schema"]["strict"] != false : mt["schema"] != false) ? "on" : "off"
+      schema_strict = (mt["schema"].is_a?(Hash) && mt["schema"]["strict"] == true) ? "on" : "off"
       well_known = Array(@cfg["include"]).any? { |p| p.to_s.sub(%r{\A/+}, "").start_with?(".well-known") } ? "included" : "off"
       feeds = mt["feed"] == false ? "off" : (mt["feed"] == true ? "on" : "auto")
       [

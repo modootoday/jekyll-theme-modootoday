@@ -2,7 +2,7 @@
 lang: ko
 permalink: /ko/reference/cli/
 translation_of: true
-source_rev: sha256:2165209117e3
+source_rev: sha256:efdd89056492
 nav_order: 20
 title: 명령줄
 description: modootoday-check, modootoday-stubs, modootoday-marketplace의 모든 옵션과 각 종료 코드의 뜻을 정리합니다.
@@ -133,7 +133,7 @@ last_modified_at: 2026-12-26T23:22:57+00:00
 - `modootoday-check SRC SITE --code-lint`: 표준 라이브러리 `JSON.parse`/`YAML.safe_load`로 사이트 Markdown의 `json`·`yaml`·`yml` 펜스 코드 블록을 검증하고(`_site`, `vendor`, `node_modules`, `_includes`, `_layouts`, `_data`, `.git` 제외; `invalid`/`example-error`, 말줄임표·자리 표시자, Liquid 태그 건너뜀) `file:line` 경고를 보고합니다.
 - `modootoday-check SRC SITE --doc-drift[=MANIFEST]`: 문서의 `--flags`와 백틱 저장소 경로를 선택형 JSON/YAML 매니페스트(`paths:`/`flags:`/`symbols:`, 기본 `_data/doc_drift.{yml,yaml,json}`)와 심볼릭 링크 안전 경로 검사로 비교하며 `--report=json|md`에 `doc_drift` 블록을 포함합니다.
 - `modootoday-check SRC [SITE] --report=json|md|sarif [--output=PATH]`: 결정론적 JSON, Markdown, 또는 SARIF 2.1.0 감사 리포트를 출력합니다(`--code-lint`, `--doc-drift`, `--freshness`는 `SITE` 없이도 실행 가능).
-- `modootoday-check SRC SITE --aaa [--report=json|sarif] [--output=PATH]`: 6개 영역 100점 AAA 스타터 점수표와 필수 게이트(`csp: strict`, `schema.strict`, `/.well-known/security.txt`, `include: [.well-known]`, `robots.txt` + `Content-Signal`, `sitemap.xml`, `og_image` 1200x630, `404.html`, `llms.txt`/`llms-full.txt`, 이미지 보유, 자리 표시자 문구 제거)를 평가해 점수(`0..100`)와 `PASS`/`FAIL`을 반환합니다. 또한 빌드 결과에 `.well-known/agent-skills/index.json`이 있을 때 각 `skill-md` 항목이 HTML이 아닌 실제 파일이며 `sha256:` 해시와 바이트 단위로 일치하는지 검증합니다.
+- `modootoday-check SRC SITE --aaa [--report=json|md|sarif] [--output=PATH]`: 6개 영역 100점 AAA 스타터 점수표와 필수 게이트(`csp: strict`, `schema.strict`, `/.well-known/security.txt`, `include: [.well-known]`, `robots.txt` + `Content-Signal`, `sitemap.xml`, `og_image` 1200x630, `404.html`, `llms.txt`/`llms-full.txt`, 이미지 보유, 자리 표시자 문구 제거)를 평가해 점수(`0..100`)와 `PASS`/`FAIL`을 반환합니다. 또한 빌드 결과에 `.well-known/agent-skills/index.json`이 있을 때 각 `skill-md` 항목이 HTML이 아닌 실제 파일이며 `sha256:` 해시와 바이트 단위로 일치하는지 검증합니다.
 - `jekyll-modootoday-native`(gem에 포함된 네이티브 번들 설치·점검용 표준 라이브러리 CLI):
 
 | 명령 | 동작 |

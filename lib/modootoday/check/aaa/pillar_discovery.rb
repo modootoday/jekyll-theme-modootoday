@@ -62,8 +62,10 @@ module Modootoday
           text = Helpers.read_utf8(path)
           has_cs = text.match?(/^\s*Content-Signal\s*:/i) || has_fm_content_signal?(path, text)
           return [false, "robots.txt missing Content-Signal directive"] unless has_cs
+          has_sm = text.match?(/^\s*Sitemap\s*:/i) || (text.start_with?("---") && (fm = Markdown.fm(text)).is_a?(Hash) && (fm["sitemap"] || fm["layout"] == "robots"))
+          return [false, "robots.txt missing Sitemap: directive"] unless has_sm
 
-          [true, "robots.txt declares Content-Signal"]
+          [true, "robots.txt declares Content-Signal and Sitemap"]
         end
 
         def has_fm_content_signal?(path, text)

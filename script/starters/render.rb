@@ -132,11 +132,11 @@ module Starters
 
     def sync_extra_stubs(starter, dir, site)
       sync_stub(starter, dir, "--search-vectors", Modootoday::Stubs::Search::Vectors) if site.hybrid_search?
-      sync_stub(starter, dir, "--agent-skill", Modootoday::Stubs::Skills::ThemeSkill) if site.agent_skill?
+      sync_stub(starter, dir, "--agent-skill", Modootoday::Stubs::Skills::ThemeSkill, version: site.theme.version) if site.agent_skill?
     end
 
-    def sync_stub(starter, dir, flag, mod)
-      rc = mod.run(dir, %w[--write --quiet])
+    def sync_stub(starter, dir, flag, mod, **kw)
+      rc = kw.empty? ? mod.run(dir, %w[--write --quiet]) : mod.run(dir, %w[--write --quiet], **kw)
       raise ManifestError, "#{starter.name}: modootoday-stubs #{flag} --write failed (exit #{rc})" unless rc.zero?
     end
   end
