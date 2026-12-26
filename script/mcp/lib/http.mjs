@@ -1,5 +1,6 @@
 // Shared Web Fetch Streamable HTTP MCP handler for edge runtimes (adr:modootoday/20261225014503).
 import { createAsyncHandler } from "./protocol.mjs";
+import { prefersMarkdown } from "../../edge/markdown-negotiate.mjs";
 import { MAX_PAGE_BYTES, MAX_REQ_BYTES, decodeUtf8, safeLink, safePath } from "./utf8.mjs";
 
 const ASSET_EXT = /\.(?:css|m?js|json|xml|svg|png|jpe?g|webp|avif|gif|ico|woff2?|ttf|pdf|zip|txt|webmanifest)$/i;
@@ -116,26 +117,31 @@ export function createEdgeHandler({ serverName = "modootoday-edge-mcp", version 
   }
 
   return async function fetchHandler(req, env) {
-    let u;
-    try { u = new URL(req.url); } catch { return new Response("Bad Request", { status: 400 }); }
-    const p = safePath(u.pathname);
-    if (!p) { return new Response("Bad Request", { status: 400 }); }
-    if (p === "/mcp") { return handleMcp(req, env); }
-    if (req.method !== "GET" && req.method !== "HEAD") { return new Response("Method Not Allowed", { status: 405, headers: { allow: "GET, HEAD" } }); }
-    const origin = baseOrigin(req, env);
-    if (!origin) { return new Response("Bad Gateway", { status: 502 }); }
+  let u; try { u = new URL(req.url); } catch { return new Response("Bad Request", { status: 400 }); }
+  const p = safePath(u.pathname); if (!p) { return new Response("Bad Request", { status: 400 }); }
+  if (p === "/mcp") { return handleMcp(req, env); }
+  if (req.method !== "GET" && req.method !== "HEAD") { return new Response("Method Not Allowed", { status: 405, headers: { allow: "GET, HEAD" } }); }
+  const origin = baseOrigin(req, env); if (!origin) { return new Response("Bad Gateway", { status: 502 }); }
     const isAsset = ASSET_EXT.test(p) || p.endsWith(".md");
     const twin = isAsset ? null : `${p.replace(/\/+$/, "")}/index.md`;
     const link = twin ? `<${safeLink(twin)}>; rel="alternate"; type="text/markdown", </llms.txt>; rel="describedby"; type="text/plain"` : `</llms.txt>; rel="describedby"; type="text/plain"`;
-    const wantsMd = !isAsset && String(req.headers.get("accept") || "").toLowerCase().includes("text/markdown");
+    const wantsMd = !isAsset && prefersMarkdown(req.headers.get("accept"));
+    const cs = env?.CONTENT_SIGNAL ? String(env.CONTENT_SIGNAL).replace(/[\r\n]+/g, " ").trim() : "";
     try {
       if (wantsMd && twin) {
         const md = await fetchSite(env, origin, twin, { method: req.method });
-        if (md.ok) { return new Response(req.method === "HEAD" ? null : md.body, { status: 200, headers: { "content-type": "text/markdown; charset=utf-8", vary: "Accept", link } }); }
+        if (md.ok) {
+          const mh = { "content-type": "text/markdown; charset=utf-8", vary: "Accept", link, ...(cs ? { "content-signal": cs } : {}) };
+          return new Response(req.method === "HEAD" ? null : md.body, { status: 200, headers: mh });
+        }
       }
       const res = await fetchSite(env, origin, p + u.search, { method: req.method });
       const h = new Headers(res.headers);
-      if (!isAsset) { h.set("vary", "Accept"); h.set("link", link); }
+      if (!isAsset) {
+        h.set("vary", [...new Set([...String(h.get("vary") || "").split(",").map((s) => s.trim()).filter(Boolean), "Accept"])].join(", "));
+        h.set("link", link);
+        if (cs) { h.set("content-signal", cs); }
+      }
       return new Response(req.method === "HEAD" ? null : res.body, { status: res.status, headers: h });
     } catch { return new Response("Bad Gateway", { status: 502 }); }
   };

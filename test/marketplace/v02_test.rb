@@ -2,6 +2,7 @@
 # Tests for opt-in SAM 0.2.0-draft, Agent Skills Discovery 0.2.0, AIPREF, C2PA, and tarball/gemspec parity (adr:modootoday/20261223091504).
 require "minitest/autorun"
 require "tmpdir"
+require "digest"
 require "fileutils"
 require "json"
 require_relative "../../lib/modootoday/marketplace/v02/discovery"
@@ -88,12 +89,22 @@ class SamV02Test < Minitest::Test
     Dir.mktmpdir do |dir|
       src = File.join(dir, "src"); site = File.join(dir, "site")
       FileUtils.mkdir_p(src)
-      skills_ok = { "$schema" => SCHEMA, "skills" => [{ "name" => "s1", "type" => "skill-md", "url" => "/s1/SKILL.md", "digest" => "sha256:#{SHA}" }] }
+      FileUtils.mkdir_p(File.join(site, "s1"))
+      skill_body = "# Skill 1\n"
+      File.write(File.join(site, "s1/SKILL.md"), skill_body)
+      skill_sha = Digest::SHA256.hexdigest(skill_body)
+      skills_ok = { "$schema" => SCHEMA, "skills" => [{ "name" => "s1", "type" => "skill-md", "url" => "/s1/SKILL.md", "digest" => "sha256:#{skill_sha}" }] }
       write_minimal_site(site, spec_version: "0.2.0-draft", skills_doc: skills_ok)
 
       ctx_v02 = build_ctx(src, site, { "source" => "skills", "spec_version" => "0.2.0-draft" })
       Modootoday::Check::MarketplaceBuild.call(ctx_v02)
       assert_empty ctx_v02.errs
+
+      skills_bad_sha = { "$schema" => SCHEMA, "skills" => [{ "name" => "s1", "type" => "skill-md", "url" => "/s1/SKILL.md", "digest" => "sha256:#{SHA}" }] }
+      write_minimal_site(site, spec_version: "0.2.0-draft", skills_doc: skills_bad_sha)
+      ctx_bad = build_ctx(src, site, { "source" => "skills", "spec_version" => "0.2.0-draft" })
+      Modootoday::Check::MarketplaceBuild.call(ctx_bad)
+      assert ctx_bad.errs.any? { |e| e.include?("sha256 mismatch") }
 
       ctx_def = build_ctx(src, site, { "source" => "skills" })
       Modootoday::Check::MarketplaceBuild.call(ctx_def)

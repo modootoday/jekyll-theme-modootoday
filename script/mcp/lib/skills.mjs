@@ -19,16 +19,25 @@ export function parseSkillUri(uri) {
   return isValidSkillName(name) ? name : null;
 }
 
-function normalizeSkillRel(raw) {
+function normalizeSkillRel(raw, siteOrigin = null) {
   if (typeof raw !== "string" || !raw.trim() || hasControlOrBackslash(raw)) { return null; }
   const trimmed = raw.trim();
-  if (trimmed.includes("://") || trimmed.startsWith("//")) { return null; }
+  if (trimmed.startsWith("//")) { return null; }
+  if (trimmed.includes("://")) {
+    if (!siteOrigin) { return null; }
+    try {
+      const u = new URL(trimmed);
+      const base = new URL(siteOrigin);
+      if (u.protocol !== "https:" || u.username || u.password || u.origin !== base.origin) { return null; }
+      return safePath(u.pathname) && u.pathname !== "/" ? u.pathname : null;
+    } catch { return null; }
+  }
   const safe = safePath(trimmed);
   if (!safe || safe === "/") { return null; }
   return safe;
 }
 
-export function parseSkillsIndex(raw) {
+export function parseSkillsIndex(raw, siteOrigin = null) {
   let doc;
   try { doc = typeof raw === "string" ? JSON.parse(raw) : raw; } catch { return []; }
   const list = Array.isArray(doc) ? doc : Array.isArray(doc?.skills) ? doc.skills : [];
@@ -38,7 +47,7 @@ export function parseSkillsIndex(raw) {
     if (!item || typeof item !== "object") { continue; }
     const name = typeof item.name === "string" ? item.name.trim() : "";
     if (!isValidSkillName(name) || seen.has(name)) { continue; }
-    const rel = normalizeSkillRel(item.url || item.path || `/.well-known/agent-skills/${name}/SKILL.md`);
+    const rel = normalizeSkillRel(item.url || item.path || `/.well-known/agent-skills/${name}/SKILL.md`, siteOrigin);
     if (!rel) { continue; }
     seen.add(name);
     out.push({
@@ -53,11 +62,17 @@ export function parseSkillsIndex(raw) {
 }
 
 export function buildSkillResources(skills) {
+  const mimeFor = (u) => {
+    const low = u.toLowerCase();
+    if (low.endsWith(".json")) { return "application/json; charset=utf-8"; }
+    if (low.endsWith(".zip")) { return "application/zip"; }
+    return "text/markdown; charset=utf-8";
+  };
   return (Array.isArray(skills) ? skills : []).map((s) => ({
     uri: s.uri,
     name: s.name,
     description: s.description,
-    mimeType: s.url.toLowerCase().endsWith(".json") ? "application/json; charset=utf-8" : "text/markdown; charset=utf-8",
+    mimeType: mimeFor(s.url),
   }));
 }
 
@@ -80,7 +95,11 @@ export async function readSkillsFromAsync(readBytes) {
 
 export function formatSkillRead(uri, rel, r) {
   if (!r) { return null; }
-  const mimeType = rel.toLowerCase().endsWith(".json") ? "application/json; charset=utf-8" : "text/markdown; charset=utf-8";
+  const low = rel.toLowerCase();
+  if (low.endsWith(".zip")) {
+    return { contents: [{ uri, mimeType: "application/zip", blob: Buffer.from(r.bytes).toString("base64") }] };
+  }
+  const mimeType = low.endsWith(".json") ? "application/json; charset=utf-8" : "text/markdown; charset=utf-8";
   return { contents: [{ uri, mimeType, text: formatCappedBytes(r.bytes, MAX_PAGE_BYTES, r.truncated) }] };
 }
 

@@ -1,6 +1,7 @@
 # frozen_string_literal: true
 
 require "date"
+require_relative "../source/drift_helpers"
 
 module Modootoday
   module Check
@@ -10,8 +11,8 @@ module Modootoday
       module Freshness
         DEFAULT_DAYS = 180
         SKIP_LAYOUTS = %w[redirect twin error].freeze
-        REPO_PREFIXES = %w[lib script _includes assets crates].freeze
-        PATH_TOKEN = %r{\A(?:#{REPO_PREFIXES.join('|')})/[A-Za-z0-9._/\-]+\z}
+        REPO_PREFIXES = %w[lib script _includes _layouts assets crates].freeze
+        PATH_TOKEN = %r{\A(?:#{REPO_PREFIXES.join('|')})/[A-Za-z0-9._/\-#]+\z}
 
         module_function
 
@@ -28,9 +29,12 @@ module Modootoday
 
         def call(ctx, today: Date.today)
           days = parse_days(ctx.argv)
-          return unless days
+          return nil unless days
 
           repo_root = detect_repo_root(ctx.src)
+          stale = 0
+          broken = 0
+          checked = 0
           ctx.mds.each do |file|
             rel = ctx.rel(file)
             next if rel.start_with?("versions/")
@@ -39,9 +43,11 @@ module Modootoday
             next unless fm.is_a?(Hash)
             next if skip_page?(fm)
 
-            check_date(ctx, rel, fm["last_modified_at"], days, today)
-            check_repo_paths(ctx, rel, file, repo_root) if repo_root
+            checked += 1
+            stale += 1 if check_date(ctx, rel, fm["last_modified_at"], days, today)
+            broken += check_repo_paths(ctx, rel, file, repo_root) if repo_root
           end
+          ctx.freshness = { "enabled" => true, "max_days" => days, "checked" => checked, "stale" => stale, "broken_paths" => broken }
         end
 
         def skip_page?(fm)
@@ -53,13 +59,16 @@ module Modootoday
         end
 
         def check_date(ctx, rel, val, days, today)
-          return if val.nil? || val == false
+          return false if val.nil? || val == false
 
           date = val.is_a?(Date) ? val : (val.is_a?(Time) ? val.to_date : parse_date(val.to_s))
-          return unless date
+          return false unless date
 
           age = (today - date).to_i
-          ctx.warns << "#{rel}: stale last_modified_at (#{date}, #{age}d > #{days}d)" if age > days
+          return false unless age > days
+
+          ctx.warns << "#{rel}: stale last_modified_at (#{date}, #{age}d > #{days}d)"
+          true
         end
 
         def parse_date(str)
@@ -84,28 +93,22 @@ module Modootoday
         end
 
         def check_repo_paths(ctx, rel, file, repo_root)
-          text = File.read(file, encoding: "UTF-8")
-          fence = nil
+          text = Source::DriftHelpers.strip_fences(File.read(file, encoding: "UTF-8"))
           seen = {}
-          text.each_line do |line|
-            if (m = line.match(/\A\s*(`{3,}|~{3,})/))
-              mark = m[1][0]
-              fence = fence.nil? ? mark : (fence == mark ? nil : fence)
-              next
-            end
-            next if fence
+          broken = 0
+          text.scan(/`([^`\n]+)`/).flatten.each do |tok|
+            t = tok.strip
+            next if t.include?("<") || t.include?(">") || t.include?("*") || t.include?("...")
+            next unless t.match?(PATH_TOKEN)
+            next if seen[t]
 
-            line.scan(/`([^`\n]+)`/).flatten.each do |tok|
-              t = tok.strip
-              next if t.include?("<") || t.include?(">") || t.include?("*") || t.include?("...")
-              next unless t.match?(PATH_TOKEN)
-              next if seen[t]
+            seen[t] = true
+            next if Source::DriftHelpers.safe_repo_path(repo_root, t)
 
-              seen[t] = true
-              target = File.join(repo_root, t)
-              ctx.warns << "#{rel}: broken repo path reference `#{t}`" unless File.exist?(target)
-            end
+            broken += 1
+            ctx.warns << "#{rel}: broken repo path reference `#{t}`"
           end
+          broken
         end
       end
     end

@@ -102,7 +102,11 @@ module Modootoday
         end
 
         def plan(src, spec_path, out_rel: "asyncapi-reference")
-          Runner.plan_files(src, pages(load(File.expand_path(spec_path, src)), out_rel: out_rel))
+          root = File.expand_path(src)
+          full = File.expand_path(spec_path, root)
+          raise DataError, "asyncapi spec escapes site root: #{spec_path}" unless full.start_with?("#{root}/")
+          raise DataError, "refusing symlink asyncapi spec: #{spec_path}" if (File.exist?(full) || File.symlink?(full)) && File.lstat(full).symlink?
+          Runner.plan_files(src, pages(load(full), out_rel: out_rel))
         end
 
         def index_md(spec, base)

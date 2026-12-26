@@ -1,6 +1,8 @@
 # frozen_string_literal: true
 
+require "digest"
 require "json"
+require "uri"
 require_relative "../../../marketplace/v02/discovery"
 require_relative "paths"
 
@@ -39,6 +41,33 @@ module Modootoday
           Marketplace::V02::Discovery.validate_skills_index(obj).each do |msg|
             ctx.errs << ".well-known/agent-skills/index.json: #{msg}"
           end
+          verify_skill_digests(ctx, obj)
+        end
+
+        def verify_skill_digests(ctx, obj)
+          return unless ctx.site && Dir.exist?(ctx.site) && obj["skills"].is_a?(Array)
+
+          site_url = ctx.site_cfg["url"].to_s.chomp("/")
+          baseurl = ctx.site_cfg["baseurl"].to_s
+          obj["skills"].each do |s|
+            next unless s.is_a?(Hash) && s["url"].is_a?(String) && s["digest"].to_s.start_with?("sha256:")
+
+            rel = skill_rel_path(s["url"], site_url)
+            next unless rel
+
+            file = Paths.safe_site_file(ctx.site, rel, baseurl: baseurl)
+            next ctx.errs << ".well-known/agent-skills/index.json: skill #{s['name']} file #{rel} missing or escapes site root" unless file
+
+            actual = "sha256:#{Digest::SHA256.file(file).hexdigest}"
+            ctx.errs << ".well-known/agent-skills/index.json: skill #{s['name']} sha256 mismatch (expected #{s['digest']}, got #{actual})" unless actual == s["digest"]
+          end
+        end
+
+        def skill_rel_path(url, site_url)
+          return url.delete_prefix("/") if url.start_with?("/") && !url.start_with?("//")
+          return url.delete_prefix("#{site_url}/") if !site_url.empty? && url.start_with?("#{site_url}/")
+
+          nil
         end
 
         def check_c2pa_manifests(ctx, mp)

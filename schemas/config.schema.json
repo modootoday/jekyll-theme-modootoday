@@ -67,8 +67,24 @@
         "aliases": {
           "type": "object",
           "properties": {
-            "html": {},
-            "md": {}
+            "html": {
+              "type": [
+                "boolean",
+                "string",
+                "number",
+                "object",
+                "array"
+              ]
+            },
+            "md": {
+              "type": [
+                "boolean",
+                "string",
+                "number",
+                "object",
+                "array"
+              ]
+            }
           },
           "additionalProperties": false
         },
@@ -85,8 +101,24 @@
         "archive": {
           "type": "object",
           "properties": {
-            "categories": {},
-            "tags": {}
+            "categories": {
+              "type": [
+                "boolean",
+                "string",
+                "number",
+                "object",
+                "array"
+              ]
+            },
+            "tags": {
+              "type": [
+                "boolean",
+                "string",
+                "number",
+                "object",
+                "array"
+              ]
+            }
           },
           "additionalProperties": false
         },
@@ -116,8 +148,24 @@
         "banner": {
           "type": "object"
         },
-        "blog": {},
-        "build": {},
+        "blog": {
+          "type": [
+            "boolean",
+            "string",
+            "number",
+            "object",
+            "array"
+          ]
+        },
+        "build": {
+          "type": [
+            "boolean",
+            "string",
+            "number",
+            "object",
+            "array"
+          ]
+        },
         "build_link": {
           "type": "boolean"
         },
@@ -133,7 +181,15 @@
             "github"
           ]
         },
-        "color": {},
+        "color": {
+          "type": [
+            "boolean",
+            "string",
+            "number",
+            "object",
+            "array"
+          ]
+        },
         "color_scheme": {
           "enum": [
             "auto",
@@ -146,19 +202,123 @@
         "comments": {
           "type": "object",
           "properties": {
-            "category": {},
-            "category_id": {},
-            "discussion_url": {},
-            "emit_metadata": {},
-            "input_position": {},
-            "lang": {},
-            "mapping": {},
-            "provider": {},
-            "reactions_enabled": {},
-            "repo": {},
-            "repo_id": {},
-            "strict": {},
-            "theme": {}
+            "category": {
+              "type": [
+                "boolean",
+                "string",
+                "number",
+                "object",
+                "array"
+              ]
+            },
+            "category_id": {
+              "type": [
+                "boolean",
+                "string",
+                "number",
+                "object",
+                "array"
+              ]
+            },
+            "discussion_url": {
+              "type": [
+                "boolean",
+                "string",
+                "number",
+                "object",
+                "array"
+              ]
+            },
+            "emit_metadata": {
+              "type": [
+                "boolean",
+                "string",
+                "number",
+                "object",
+                "array"
+              ]
+            },
+            "input_position": {
+              "type": [
+                "boolean",
+                "string",
+                "number",
+                "object",
+                "array"
+              ]
+            },
+            "lang": {
+              "type": [
+                "boolean",
+                "string",
+                "number",
+                "object",
+                "array"
+              ]
+            },
+            "mapping": {
+              "type": [
+                "boolean",
+                "string",
+                "number",
+                "object",
+                "array"
+              ]
+            },
+            "provider": {
+              "type": [
+                "boolean",
+                "string",
+                "number",
+                "object",
+                "array"
+              ]
+            },
+            "reactions_enabled": {
+              "type": [
+                "boolean",
+                "string",
+                "number",
+                "object",
+                "array"
+              ]
+            },
+            "repo": {
+              "type": [
+                "boolean",
+                "string",
+                "number",
+                "object",
+                "array"
+              ]
+            },
+            "repo_id": {
+              "type": [
+                "boolean",
+                "string",
+                "number",
+                "object",
+                "array"
+              ]
+            },
+            "strict": {
+              "type": [
+                "boolean",
+                "string",
+                "number",
+                "object",
+                "array"
+              ]
+            },
+            "theme": {
+              "type": [
+                "boolean",
+                "string",
+                "number",
+                "object",
+                "array"
+              ]
+            }
           },
           "additionalProperties": false
         },
@@ -197,15 +357,39 @@
         "doc_reading_time": {
           "type": "boolean"
         },
-        "edit_url": {},
+        "edit_url": {
+          "type": [
+            "boolean",
+            "string",
+            "number",
+            "object",
+            "array"
+          ]
+        },
         "embed_consent": {
           "type": "boolean"
         },
         "external_links": {
           "type": "object",
           "properties": {
-            "icon": {},
-            "new_window": {}
+            "icon": {
+              "type": [
+                "boolean",
+                "string",
+                "number",
+                "object",
+                "array"
+              ]
+            },
+            "new_window": {
+              "type": [
+                "boolean",
+                "string",
+                "number",
+                "object",
+                "array"
+              ]
+            }
           },
           "additionalProperties": false
         },
@@ -219,12 +403,60 @@
         "feedback": {
           "type": "object",
           "properties": {
-            "comment": {},
-            "discuss": {},
-            "endpoint": {},
-            "helpful": {},
-            "issues": {},
-            "labels": {}
+            "comment": {
+              "type": [
+                "boolean",
+                "string",
+                "number",
+                "object",
+                "array"
+              ]
+            },
+            "discuss": {
+              "type": [
+                "boolean",
+                "string",
+                "number",
+                "object",
+                "array"
+              ]
+            },
+            "endpoint": {
+              "type": [
+                "boolean",
+                "string",
+                "number",
+                "object",
+                "array"
+              ]
+            },
+            "helpful": {
+              "type": [
+                "boolean",
+                "string",
+                "number",
+                "object",
+                "array"
+              ]
+            },
+            "issues": {
+              "type": [
+                "boolean",
+                "string",
+                "number",
+                "object",
+                "array"
+              ]
+            },
+            "labels": {
+              "type": [
+                "boolean",
+                "string",
+                "number",
+                "object",
+                "array"
+              ]
+            }
           },
           "additionalProperties": false
         },
@@ -242,7 +474,15 @@
         "header": {
           "type": "object",
           "properties": {
-            "compact_title": {}
+            "compact_title": {
+              "type": [
+                "boolean",
+                "string",
+                "number",
+                "object",
+                "array"
+              ]
+            }
           },
           "additionalProperties": false
         },
@@ -281,12 +521,36 @@
         "lists": {
           "type": "object",
           "properties": {
-            "link_chips": {},
-            "titled_items": {}
+            "link_chips": {
+              "type": [
+                "boolean",
+                "string",
+                "number",
+                "object",
+                "array"
+              ]
+            },
+            "titled_items": {
+              "type": [
+                "boolean",
+                "string",
+                "number",
+                "object",
+                "array"
+              ]
+            }
           },
           "additionalProperties": false
         },
-        "llms": {},
+        "llms": {
+          "type": [
+            "boolean",
+            "string",
+            "number",
+            "object",
+            "array"
+          ]
+        },
         "loading": {
           "type": "boolean"
         },
@@ -294,9 +558,33 @@
           "type": "string",
           "minLength": 1
         },
-        "marketplace": {},
-        "math": {},
-        "mermaid": {},
+        "marketplace": {
+          "type": [
+            "boolean",
+            "string",
+            "number",
+            "object",
+            "array"
+          ]
+        },
+        "math": {
+          "type": [
+            "boolean",
+            "string",
+            "number",
+            "object",
+            "array"
+          ]
+        },
+        "mermaid": {
+          "type": [
+            "boolean",
+            "string",
+            "number",
+            "object",
+            "array"
+          ]
+        },
         "nav": {
           "oneOf": [
             {
@@ -308,9 +596,47 @@
             }
           ]
         },
-        "news": {},
-        "og_image": {},
-        "page_actions": {},
+        "news": {
+          "type": [
+            "boolean",
+            "string",
+            "number",
+            "object",
+            "array"
+          ]
+        },
+        "og_image": {
+          "type": [
+            "boolean",
+            "string",
+            "number",
+            "object",
+            "array"
+          ]
+        },
+        "page_actions": {
+          "oneOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "object",
+              "properties": {
+                "open_in": {
+                  "type": "array",
+                  "items": {
+                    "enum": [
+                      "claude",
+                      "chatgpt",
+                      "perplexity"
+                    ]
+                  }
+                }
+              },
+              "additionalProperties": false
+            }
+          ]
+        },
         "preload": {
           "type": "array",
           "items": {
@@ -331,7 +657,15 @@
             "terminal"
           ]
         },
-        "print": {},
+        "print": {
+          "type": [
+            "boolean",
+            "string",
+            "number",
+            "object",
+            "array"
+          ]
+        },
         "pwa": {
           "type": "object"
         },
@@ -344,9 +678,33 @@
         "robots": {
           "type": "object",
           "properties": {
-            "bing_grounding": {},
-            "bing_training": {},
-            "image_preview": {}
+            "bing_grounding": {
+              "type": [
+                "boolean",
+                "string",
+                "number",
+                "object",
+                "array"
+              ]
+            },
+            "bing_training": {
+              "type": [
+                "boolean",
+                "string",
+                "number",
+                "object",
+                "array"
+              ]
+            },
+            "image_preview": {
+              "type": [
+                "boolean",
+                "string",
+                "number",
+                "object",
+                "array"
+              ]
+            }
           },
           "additionalProperties": false
         },
@@ -390,7 +748,15 @@
             ]
           }
         },
-        "subscribe": {},
+        "subscribe": {
+          "type": [
+            "boolean",
+            "string",
+            "number",
+            "object",
+            "array"
+          ]
+        },
         "tabs_sync": {
           "enum": [
             true,
@@ -398,7 +764,15 @@
             "page"
           ]
         },
-        "theme_color": {},
+        "theme_color": {
+          "type": [
+            "boolean",
+            "string",
+            "number",
+            "object",
+            "array"
+          ]
+        },
         "tokens": {
           "type": "object"
         },

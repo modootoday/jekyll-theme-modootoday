@@ -53,11 +53,14 @@ module Modootoday
         }
         entry_points["agentSkillsIndex"] = "#{site_url}/.well-known/agent-skills/index.json" unless skills_out.empty?
 
+        spec_ver = params["spec_version"].to_s.empty? ? SPEC_VERSION : params["spec_version"].to_s
         cat = {
-          "$schema" => CATALOG_SCHEMA, "specVersion" => SPEC_VERSION, "marketplace" => mp,
+          "$schema" => CATALOG_SCHEMA, "specVersion" => spec_ver, "marketplace" => mp,
           "entryPoints" => entry_points, "plugins" => plugins_out, "skills" => skills_out,
           "external" => loaded[:external]
         }
+        cat["aipref"] = params["aipref"] if params["aipref"]
+        cat["c2pa"] = params["c2pa"] if params["c2pa"]
         cat["generator"] = generator if include_generator && generator
         { catalog: cat, archives: archives, lock_releases: lock_rels }
       end

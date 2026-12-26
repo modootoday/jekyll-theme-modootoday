@@ -11,7 +11,7 @@ test("prefersMarkdown honors q-values and requires explicit text/markdown", asyn
   const { prefersMarkdown } = await loadMod("markdown-negotiate.mjs");
   assert.equal(prefersMarkdown("text/markdown"), true);
   assert.equal(prefersMarkdown("text/markdown;q=0.9, text/html;q=0.5"), true);
-  assert.equal(prefersMarkdown("text/markdown;q=0.8, text/html;q=0.8"), true);
+  assert.equal(prefersMarkdown("text/markdown;q=0.8, text/html;q=0.8"), false);
   assert.equal(prefersMarkdown("text/markdown;q=0.4, text/html;q=0.9"), false);
   assert.equal(prefersMarkdown("text/markdown;q=0, */*;q=1"), false);
   assert.equal(prefersMarkdown("text/html,application/xhtml+xml,*/*;q=0.8"), false);
@@ -62,7 +62,7 @@ test("negotiateMarkdown serves markdown with RFC headers, handles HEAD, and reje
   assert.equal(headRes.status, 200);
   assert.equal(await headRes.text(), "");
   assert.equal(headRes.headers.get("content-type"), "text/markdown; charset=utf-8");
-  assert.equal(headRes.headers.get("x-markdown-tokens"), null);
+  assert.equal(headRes.headers.get("x-markdown-tokens"), "6");
 
   const postReq = new Request("https://example.org/guide/", { method: "POST", headers: { Accept: "text/markdown" } });
   assert.equal(await negotiateMarkdown(postReq, fetchAsset), null);

@@ -121,7 +121,7 @@ module Modootoday
       def build_params(cfg, mp)
         params = { "source" => mp["source"], "siteUrl" => (mp["site_url"] || cfg["url"]).to_s.chomp("/"),
                    "base" => mp["base"] || "/.agent-marketplace/", "pages" => mp["pages"] || "/plugins/" }
-        %w[marketplace version license].each { |k| params[k] = mp[k] if mp.key?(k) }
+        %w[marketplace version license spec_version aipref c2pa].each { |k| params[k] = mp[k] if mp.key?(k) }
         params
       end
 

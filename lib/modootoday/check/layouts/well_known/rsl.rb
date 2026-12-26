@@ -24,7 +24,8 @@ module Modootoday
         end
 
         def find_stubs(ctx)
-          Dir.glob("**/*.{xml,md}", base: ctx.src).reject { |r| r =~ SKIP }.filter_map do |rel|
+          cands = ([".well-known/rsl.xml"] + Dir.glob(".well-known/**/*.{xml,md}", base: ctx.src) + Dir.glob("**/*.{xml,md}", base: ctx.src)).uniq.sort
+          cands.reject { |r| r =~ SKIP }.filter_map do |rel|
             path = File.join(ctx.src, rel)
             next unless File.file?(path)
 
@@ -64,11 +65,11 @@ module Modootoday
             ok = !list.empty? && list.all? do |p|
               if p.is_a?(Hash)
                 u = p["url"]
-                next false unless u.is_a?(String) && u.start_with?("/") && !u.match?(/[\r\n]/)
+                next false unless u.is_a?(String) && u.start_with?("/") && !u.start_with?("//") && !u.match?(/[\x00-\x1f\x7f]/)
                 validate_policy(ctx.errs, "#{where}: contents[#{u}]", p)
                 true
               else
-                p.is_a?(String) && p.start_with?("/") && !p.match?(/[\r\n]/)
+                p.is_a?(String) && p.start_with?("/") && !p.start_with?("//") && !p.match?(/[\x00-\x1f\x7f]/)
               end
             end
             ctx.errs << "#{where}: contents entries must be a site path or map with url starting with / (got #{fm['contents'].inspect})" unless ok
@@ -76,7 +77,7 @@ module Modootoday
           return unless fm.key?("terms")
 
           terms = fm["terms"].to_s
-          ok = (terms.start_with?("/") || terms.start_with?("https://")) && !terms.match?(/[\r\n]/)
+          ok = ((terms.start_with?("/") && !terms.start_with?("//")) || terms.start_with?("https://")) && !terms.match?(/[\x00-\x1f\x7f]/)
           ctx.errs << "#{where}: terms must be an https:// URL or site path starting with / (got #{fm['terms'].inspect})" unless ok
         end
 

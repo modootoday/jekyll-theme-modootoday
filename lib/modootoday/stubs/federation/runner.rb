@@ -70,18 +70,19 @@ module Modootoday
         end
 
         def rewrite_links(text, prefix)
-          out = +""
-          pos = 0
-          while (idx = text.index("](", pos))
-            close = text.index(")", idx + 2)
-            break unless close
-
-            target = text[(idx + 2)...close]
-            out << text[pos...(idx + 2)]
-            out << rewrite_target(target, prefix) << ")"
-            pos = close + 1
-          end
-          out << text[pos..]
+          open_ch = nil
+          open_len = 0
+          text.lines.map do |line|
+            if open_ch.nil? && (m = line.match(/\A\s*(`{3,}|~{3,})/))
+              open_ch = m[1][0]; open_len = m[1].length; line
+            elsif open_ch && line.match?(/\A\s*#{Regexp.escape(open_ch)}{#{open_len},}\s*\z/)
+              open_ch = nil; line
+            elsif open_ch
+              line
+            else
+              line.gsub(/\]\(([^)\r\n]*)\)/) { "](#{rewrite_target(Regexp.last_match(1), prefix)})" }
+            end
+          end.join
         end
 
         def rewrite_target(target, prefix)

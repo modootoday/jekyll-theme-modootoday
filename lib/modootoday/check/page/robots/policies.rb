@@ -7,6 +7,8 @@ module Modootoday
       BING_TRAINING = %w[disallow].freeze
       CU_KEYS = %w[train_ai ai_use search].freeze
       CU_VALS = %w[y n].freeze
+      CS_KEYS = %w[ai_train search ai_input].freeze
+      CS_VALS = %w[yes no].freeze
 
       module_function
 
@@ -15,6 +17,7 @@ module Modootoday
           ctx.errs << "robots.txt: usage_ai_training must be true or false (got #{fm['usage_ai_training'].inspect})"
         end
         content_usage(ctx, fm["content_usage"]) if fm.key?("content_usage")
+        content_signal(ctx, fm["content_signal"]) if fm.key?("content_signal")
         schemamap(ctx, fm["schemamap"]) if fm.key?("schemamap")
       end
 
@@ -26,6 +29,17 @@ module Modootoday
           next if CU_VALS.include?(v)
 
           ctx.errs << "robots.txt: content_usage.#{k} must be \"y\" or \"n\" (got #{v.inspect})"
+        end
+      end
+
+      def content_signal(ctx, val)
+        return ctx.errs << "robots.txt: content_signal must be a map with #{CS_KEYS.join(', ')}" unless val.is_a?(Hash)
+
+        val.each do |k, v|
+          next ctx.errs << "robots.txt: content_signal.#{k} is not a known key (#{CS_KEYS.join(', ')})" unless CS_KEYS.include?(k)
+          next if CS_VALS.include?(v)
+
+          ctx.errs << "robots.txt: content_signal.#{k} must be \"yes\" or \"no\" (got #{v.inspect})"
         end
       end
 

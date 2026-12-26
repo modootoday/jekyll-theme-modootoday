@@ -38,8 +38,12 @@ async function loadSharp() {
 
 function listImages(root, base = root) {
   if (!fs.existsSync(root)) { return []; }
+  const realRoot = fs.realpathSync(root);
   return fs.readdirSync(root, { withFileTypes: true }).sort((a, b) => a.name.localeCompare(b.name)).flatMap((ent) => {
+    if (ent.isSymbolicLink()) { return []; }
     const full = path.join(root, ent.name);
+    const resolved = fs.realpathSync(full);
+    if (!resolved.startsWith(realRoot + path.sep)) { return []; }
     if (ent.isDirectory()) { return listImages(full, base); }
     return IMG_EXT.test(ent.name) ? [path.relative(base, full).split(path.sep).join("/")] : [];
   });

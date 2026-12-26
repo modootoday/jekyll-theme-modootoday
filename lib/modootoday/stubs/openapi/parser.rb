@@ -15,6 +15,8 @@ module Modootoday
         module_function
 
         def load(path)
+          raise DataError, "openapi spec not found: #{path}" unless File.exist?(path) || File.symlink?(path)
+          raise DataError, "refusing symlink openapi spec: #{path}" if File.lstat(path).symlink?
           raise DataError, "openapi spec not found: #{path}" unless File.file?(path)
 
           raw = File.read(path, encoding: "UTF-8")

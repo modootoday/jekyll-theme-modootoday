@@ -47,7 +47,7 @@ module Modootoday
           cur = File.expand_path(src)
           rel_path.split("/").each do |seg|
             cur = File.join(cur, seg)
-            raise DataError, "refusing symlink path #{rel_path.inspect}" if File.exist?(cur) || File.symlink?(cur) ? File.lstat(cur).symlink? : false
+            raise DataError, "refusing symlink path #{rel_path.inspect}" if (File.exist?(cur) || File.symlink?(cur)) && File.lstat(cur).symlink?
           end
         end
 
@@ -94,6 +94,8 @@ module Modootoday
                 { "name" => "title", "label" => "Title", "widget" => "string" },
                 { "name" => "date", "label" => "Date", "widget" => "datetime" },
                 { "name" => "description", "label" => "Description", "widget" => "text", "required" => false },
+                { "name" => "tags", "label" => "Tags", "widget" => "list", "required" => false },
+                { "name" => "draft", "label" => "Draft", "widget" => "boolean", "default" => false, "required" => false },
                 { "name" => "body", "label" => "Body", "widget" => "markdown" }
               ]
             }
