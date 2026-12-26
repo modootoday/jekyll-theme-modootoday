@@ -48,8 +48,8 @@ pub fn emit_feeds_from_refs(
     lang: &str,
     entries: &[FeedEntryRef<'_>],
 ) -> FeedsOutput {
-    let b = baseurl.trim().trim_matches('/');
-    let root = site_url.trim_end_matches('/');
+    let b = baseurl.trim().trim_matches('/').replace(['\r', '\n'], "");
+    let root = site_url.trim_end_matches('/').replace(['\r', '\n'], "");
     let base = if b.is_empty() {
         root.into()
     } else {

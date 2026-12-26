@@ -72,7 +72,7 @@ function embedQuery(qTokens, shard) {
   if (!shard?.vocab || !shard.dim) { return null; }
   const v = new Float64Array(shard.dim); let used = 0;
   for (const t of qTokens) {
-    const e = shard.vocab[t];
+    const e = Object.hasOwn(shard.vocab, t) ? shard.vocab[t] : undefined;
     if (typeof e === "number" && e >= 0 && e < shard.dim) { v[e] += 1; used++; }
     else if (okVec(e) && e.length === shard.dim) { for (let i = 0; i < shard.dim; i++) { v[i] += e[i]; } used++; }
   }

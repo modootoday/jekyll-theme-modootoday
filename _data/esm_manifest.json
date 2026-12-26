@@ -84,8 +84,8 @@
       "bytes": 1693
     },
     "/assets/js/modootoday/chrome/search/hybrid.js": {
-      "hash": "42746a8f0a2f",
-      "bytes": 7178,
+      "hash": "9760bb0e4fc1",
+      "bytes": 7222,
       "deps": [
         "/assets/js/modootoday/chrome/search/query.js",
         "/assets/js/modootoday/text/normalize.js"
