@@ -1,13 +1,34 @@
-{%- comment -%}Static MCP Server Card (.well-known/mcp.json, adr:modootoday/20261225185501).
-  Stub .well-known/mcp.json with layout: mcp-card. Requires include: [.well-known] in _config.yml.
-  Front matter: server_name:, protocol_version:, endpoint:, transport:, capabilities:, resources:,
-  skills_url:, documentation_url:. All values escaped via jsonify.{%- endcomment -%}
-{%- assign _mc_name = page.server_name | default: site.title | default: "modootoday-docs-mcp" -%}
+{%- comment -%}Static MCP Server Card (.well-known/mcp.json or .well-known/mcp/server-card.json).
+  Default flat format (adr:modootoday/20261225185501); opt-in format: sep-1649 (adr:modootoday/20261226032502).
+  Requires include: [.well-known] in _config.yml. All values escaped via jsonify.{%- endcomment -%}
+{%- assign _mc_name = page.server_name | default: page.title | default: site.title | default: "modootoday-docs-mcp" -%}
 {%- assign _mc_proto = page.protocol_version | default: "2025-03-26" -%}
 {%- assign _mc_ep = page.endpoint | default: "/mcp" -%}
 {%- assign _mc_tr = page.transport | default: "streamable-http" -%}
-{%- assign _mc_doc = page.documentation_url | default: "/" | absolute_url -%}
+{%- assign _mc_doc_raw = page.documentationUrl | default: page.documentation_url | default: "/" -%}
+{%- if _mc_doc_raw contains "://" -%}{%- assign _mc_doc = _mc_doc_raw -%}{%- else -%}{%- assign _mc_doc = _mc_doc_raw | absolute_url -%}{%- endif -%}
 {%- assign _mc_skills = page.skills_url | default: "/.well-known/agent-skills/index.json" -%}
+{%- if page.format == "sep-1649" -%}
+{%- assign _mc_schema = page.schema | default: "https://static.modelcontextprotocol.io/schemas/server-card/v1.json" -%}
+{%- assign _mc_desc = page.description | default: site.description | default: "" -%}
+{%- assign _mc_ver = page.version | default: "1.0.0" -%}
+{
+  "$schema": {{ _mc_schema | jsonify }},
+  "name": {{ _mc_name | jsonify }},
+  "description": {{ _mc_desc | jsonify }},
+  "version": {{ _mc_ver | jsonify }},
+  "transport": {
+    "type": {{ _mc_tr | jsonify }},
+    "endpoint": {{ _mc_ep | jsonify }}
+  },{% if page.authentication %}
+  "authentication": {
+    "type": {{ page.authentication.type | default: "none" | jsonify }}{% assign _mc_auth_url = page.authentication.authorizationUrl | default: page.authentication.authorization_url %}{% if _mc_auth_url %},
+    "authorizationUrl": {{ _mc_auth_url | jsonify }}{% endif %}
+  },{% endif %}
+  "capabilities": {% if page.capabilities != nil %}{% if page.capabilities.tools != nil or page.capabilities.resources != nil or page.capabilities.prompts != nil %}{{ page.capabilities | jsonify }}{% else %}{"tools": {% if page.capabilities contains "tools" %}true{% else %}false{% endif %}, "resources": {% if page.capabilities contains "resources" %}true{% else %}false{% endif %}, "prompts": {% if page.capabilities contains "prompts" %}true{% else %}false{% endif %}}{% endif %}{% else %}{"tools": true, "resources": true, "prompts": true}{% endif %},
+  "documentationUrl": {{ _mc_doc | jsonify }}
+}
+{%- else -%}
 {
   "server_name": {{ _mc_name | jsonify }},
   "protocol_version": {{ _mc_proto | jsonify }},
@@ -18,3 +39,4 @@
   "skills_url": {{ _mc_skills | jsonify }},
   "documentation_url": {{ _mc_doc | jsonify }}
 }
+{%- endif -%}
