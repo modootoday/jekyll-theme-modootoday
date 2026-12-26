@@ -6,7 +6,7 @@ module Modootoday
       # modootoday.search: what the search.json include indexes (words, collections, fields, exclude) and how chrome/search.js
       # matches (match, compact, results). fallback belongs to the search layout (layouts/shells.rb).
       module Search
-        KEYS = %w[words collections fields exclude match compact results headings fallback palette fuzzy synonyms facets engine].freeze
+        KEYS = %w[words collections fields exclude match compact results headings fallback palette fuzzy synonyms facets engine hybrid].freeze
         ENGINES = %w[builtin pagefind].freeze
         MATCH = %w[substring terms].freeze
         FIELD = /\A[A-Za-z_][\w-]*\z/
@@ -19,7 +19,7 @@ module Modootoday
           errs << ".results must be a whole number from 1 (got #{map['results'].inspect})" if map.key?("results") && !count?(map["results"], 1)
           errs << ".match must be substring or terms (got #{map['match'].inspect})" if map.key?("match") && !MATCH.include?(map["match"])
           errs << ".engine must be builtin or pagefind (got #{map['engine'].inspect})" if map.key?("engine") && !ENGINES.include?(map["engine"])
-          %w[compact headings palette fuzzy facets].each do |k|
+          %w[compact headings palette fuzzy facets hybrid].each do |k|
             errs << ".#{k} must be true or false" if map.key?(k) && ![true, false].include?(map[k])
           end
           errs << ".synonyms must be a map of term to list of non-empty strings" if map.key?("synonyms") && !synonyms?(map["synonyms"])

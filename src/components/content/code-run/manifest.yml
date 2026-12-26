@@ -1,0 +1,5 @@
+ns: content
+id: code-run
+outputs:
+  sass: _sass/modootoday/content/_code-run-panel.scss
+  script: assets/js/modootoday/content/code-run.js
