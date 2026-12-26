@@ -1,9 +1,9 @@
 ---
 id: plan:modootoday/20261226080000
 title: v2.11.0 full gap remediation — native standalone CSS parity, 2026 standards, frontend/TT security, i18n, and CI/docs hardening
-status: active
+status: archived
 created: 2026-12-26T08:00:00Z
-updated: 2026-12-26T08:00:00Z
+updated: 2026-12-26T08:35:00Z
 rel:
   governs: [crates, lib/jekyll_theme_modootoday, lib/modootoday, _layouts, _includes, _sass, assets, src/components, i18n, script, schemas, docs, .github/workflows]
   depends_on: [adr:modootoday/20261219133600, sot:modootoday/technical-standards, sot:modootoday/governance-and-conventions, sot:modootoday/md-components, adr:modootoday/20261226032501, adr:modootoday/20261226032502, adr:modootoday/20261226032503]

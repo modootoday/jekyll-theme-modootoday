@@ -1,0 +1,12 @@
+{
+  "$schema": "https://schemas.agentskills.io/discovery/0.2.0/schema.json",
+  "skills": [
+    {
+      "description": "Author, configure, and audit jekyll-theme-modootoday sites.",
+      "digest": "sha256:db205a5ea714b440b3377300942575bb2ad7a78ad6025db0fd2f655032fc13d6",
+      "name": "jekyll-theme-modootoday",
+      "type": "skill-md",
+      "url": "/.well-known/agent-skills/jekyll-theme-modootoday/SKILL.md"
+    }
+  ]
+}

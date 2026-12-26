@@ -1,0 +1,28 @@
+# Canonical repo-path and CLI-flag manifest checked by modootoday-check --doc-drift.
+paths:
+  - _layouts/default.html
+  - _layouts/doc.html
+  - _layouts/robots.html
+  - _layouts/tdmrep.html
+  - _layouts/mcp-card.html
+  - _includes/modootoday/pages/doc-series.html
+  - assets/css/modootoday.scss
+  - assets/js/modootoday/chrome/search/hybrid.js
+  - assets/js/modootoday/content/code-run.js
+  - lib/modootoday/check/report/sarif.rb
+  - lib/modootoday/stubs/search/vectors.rb
+  - lib/modootoday/stubs/skills/theme_skill.rb
+  - script/assets/css-bundle.rb
+  - script/edge/markdown-negotiate.mjs
+  - schemas/config.schema.json
+  - schemas/frontmatter.schema.json
+symbols:
+  - "modootoday.search.hybrid"
+  - "modootoday.code_run"
+  - "content_signal"
+  - "layout: tdmrep"
+  - "--report=json|md|sarif"
+  - "--search-vectors"
+  - "--agent-skill"
+  - "--emit-vectors"
+  - "--css-dir"

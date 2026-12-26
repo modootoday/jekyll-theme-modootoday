@@ -2,7 +2,7 @@
 lang: ko
 permalink: /ko/guides/install/
 translation_of: true
-source_rev: sha256:53ac6e5f5c97
+source_rev: sha256:9762eff5e480
 nav_order: 10
 title: 설치
 description: 기본 GitHub Pages 사이트나 Jekyll 4 사이트에 테마를 추가하고, 스타터 템플릿에서 출발하며, 테마의 검사기로 빌드 결과를 확인합니다.

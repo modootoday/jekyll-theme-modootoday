@@ -2,7 +2,7 @@
 lang: ja
 permalink: /ja/reference/cli/
 translation_of: true
-source_rev: sha256:d3368edf4018
+source_rev: sha256:a25e7af0fd0a
 nav_order: 20
 title: コマンドライン
 description: modootoday-check、modootoday-stubs、modootoday-marketplace のすべてのオプションと各終了コードの意味をまとめます。
@@ -123,12 +123,15 @@ last_modified_at: 2026-12-26T08:20:38+00:00
 ビルドエンジンフラグ、標準ライブラリ `jekyll-modootoday-native` マネージャー、任意のネイティブ `jekyll-modootoday` CLI です（[印刷・学術変換・規模ベンチマーク](../recipes/standards/print-academic-and-scale.ja.md#4-デュアルトラックビルドエンジンとネイティブワークスペース)を参照）。
 
 - `modootoday-stubs SRC --precompute [--write | --check]`: Track A・B の両方で O(1) Liquid 参照に使える `_data/build_index.json`（スキーマ v1）を決定論的に生成します。
+- `modootoday-stubs SRC --search-vectors [--write | --check]`: `chrome/search/hybrid.js` と互換性のある決定論的 Int8 量子化 `search-vec.json`（`{dim, vocab, docs}`）を生成します。
+- `modootoday-stubs SRC --agent-skill [--write | --check]`: 公式 `jekyll-theme-modootoday` の `SKILL.md` と `.well-known/agent-skills/index.json` を公開します。
 - `modootoday-stubs SRC --eject=<ns>/<id>|list [--force] [--write | --check] [--json]`: 単一コンポーネントの投影済み `_includes/`・`_sass/`・`assets/` ファイルを `SRC` にコピーします（`--force` なしで上書きせず、パストラバーサル・シンボリックリンクを拒否）。
 - `modootoday-check SRC SITE --jobs=N`: 標準ライブラリ `Process.fork` + `IO.pipe` と HTML ファイルチャンク分割で検査を並列実行します（既定 `1`、非対応環境は順次フォールバック、`--jobs=1` と同一の決定論的出力）。
 - `modootoday-check SRC SITE --freshness[=DAYS]`: 古い `last_modified_at` ページと切れたバッククォート付きリポジトリーパス（`lib/`、`script/`、`_includes/`、`assets/`、`crates/`）を検出する決定論的監査です（既定 `180` 日、ネットワーク/LLM なし、警告・`--strict` でエラー、`--report=json|md` 対応）。
 - `modootoday-check SRC SITE --llms-budget[=TOKENS]`: ビルド済み `llms*.txt` の決定論的 UTF-8 トークン見積もり（`ceil(ascii/4.0 + non_ascii/1.5)`、既定 `100000`）です。超過時は警告し、`--report=json|md` に `llms_budget` 指標を含めます。
 - `modootoday-check SRC SITE --code-lint`: 標準ライブラリ `JSON.parse`/`YAML.safe_load` でサイト Markdown の `json`・`yaml`・`yml` フェンスコードブロックを検証し（`_site`、`vendor`、`node_modules`、`_includes`、`_layouts`、`_data`、`.git` を除外、`invalid`/`example-error`・省略記法・プレースホルダー・Liquid タグをスキップ）、`file:line` の警告を出力します。
 - `modootoday-check SRC SITE --doc-drift[=MANIFEST]`: 文書の `--flags` とバッククォート付きリポジトリーパスを任意の JSON/YAML マニフェスト（`paths:`/`flags:`/`symbols:`、既定 `_data/doc_drift.{yml,yaml,json}`）とシンボリックリンク安全な境界検証で照合し、`--report=json|md` に `doc_drift` ブロックを追加します。
+- `modootoday-check SRC [SITE] --report=json|md|sarif [--output=PATH]`: 決定論的な JSON、Markdown、または SARIF 2.1.0 監査レポートを出力します（`--code-lint`、`--doc-drift`、`--freshness` は `SITE` なしでも実行可）。
 - `jekyll-modootoday-native`（gem に同梱されたネイティブバンドル導入・診断用標準ライブラリ CLI）:
 
 | コマンド | 動作 |
@@ -141,12 +144,12 @@ last_modified_at: 2026-12-26T08:20:38+00:00
 
 | コマンド | 動作 |
 | --- | --- |
-| `jekyll-modootoday build [--flat-urls] [--shard-depth=0\|1\|2] [--no-search] [--baseurl=PREFIX] [--title=T] [--lang=L] [--preset=P] [--theme-shell] [--theme-root=DIR] [--emit-feeds\|--no-feeds]` | `_config.yml` 既定値（`title`、`lang`、`baseurl`、`modootoday.preset`）を読む全ネイティブストリーミングビルド（`theme_root/assets/` → `src_root/assets/` の増分コピー（サイト優先、シンボリックリンク・未変更ファイルをスキップ）、`SafeRoot` ディレクトリーキャッシュ + 直接 `write_all`、`rayon::join` チャンク、`global_digest` スキップ差分キャッシュ、25 言語 Rouge 構文ハイライト、任意フラット URL 16 進分割、Search v2 `search*.json` シャード、単独 `feed.xml`/`feed.json`/`robots.txt`（`--theme-shell` 時は既定有効、`--no-feeds` で無効、上限 50 件）、任意厳格 CSP `--theme-shell`（サイドバー・目次・パンくず・前後ナビ・フッター・プリセット CSS・ダークモード切替）、`fallback_paths`、分割 `sitemapindex`） |
+| `jekyll-modootoday build [--flat-urls] [--shard-depth=0\|1\|2] [--no-search] [--no-twins] [--no-diff-cache] [--emit-vectors] [--css-dir=DIR] [--site-url=URL] [--baseurl=PREFIX] [--title=T] [--lang=L] [--preset=P] [--theme-shell] [--theme-root=DIR] [--emit-feeds\|--no-feeds]` | `_config.yml` 既定値（`title`、`lang`、`baseurl`、`modootoday.preset`）を読む全ネイティブストリーミングビルド（事前コンパイル `--css-dir` コピー（`script/assets/css-bundle.rb`）、`theme_root/assets/` → `src_root/assets/` の増分コピー（サイト優先、シンボリックリンク・未変更ファイルをスキップ）、`SafeRoot` ディレクトリーキャッシュ + 直接 `write_all`、`rayon::join` チャンク、`global_digest` スキップ差分キャッシュ、25 言語 Rouge 構文ハイライト、任意フラット URL 16 進分割、Search v2 `search*.json` + 任意 `--emit-vectors` Int8 シャード、単独 `feed.xml`/`feed.json`/`robots.txt`（`--site-url` + `baseurl`、上限 50 件）、任意厳格 CSP `--theme-shell`（サイドバー・目次・パンくず・前後ナビ・フッター・プリセット CSS・ダークモード切替・対話型モジュールスクリプト）、`fallback_paths`、分割 `sitemapindex`） |
 | `jekyll-modootoday serve --source=DIR --dest=DIR [--port=4000] [--interval-ms=500] [--flat-urls] [--shard-depth=N] [--baseurl=PREFIX] [--title=T] [--lang=L] [--preset=P] [--theme-shell] [--theme-root=DIR] [--emit-feeds\|--no-feeds] [--once]` | `_config.yml` 既定値、パストラバーサル・シンボリックリンク拒否、厳格 CSP ヘッダー、`/__mt_reload` SSE、ループバック HTML 応答専用の `/__mt_reload.js` 自動リロード付きのループバック専用（`127.0.0.1`）HTTP プレビューサーバー |
 | `jekyll-modootoday watch --source=DIR --dest=DIR [--interval-ms=500] [--flat-urls] [--shard-depth=N] [--baseurl=PREFIX] [--title=T] [--lang=L] [--preset=P] [--theme-shell] [--theme-root=DIR] [--emit-feeds\|--no-feeds] [--once]` | `_config.yml` 既定値を読み込み、変更時に増分 `build_site` を実行する依存ゼロのポーリング監視ループ |
 | `jekyll-modootoday batch` | `pulldown-cmark` + 25 言語 Rouge ハイライター + Kramdown 互換層による Markdown 一括変換 |
 | `jekyll-modootoday precompute` | `u32` インターン化グラフと並列 `scan.rs` による `_data/build_index.json` スキーマ v1 生成 |
 | `jekyll-modootoday transform` | `jekyll-modootoday-transform` による HTML アラート・バッジ・kbd・図変換（`jekyll_modootoday_transform_html` 対応） |
-| `jekyll-modootoday audit [--baseurl=PREFIX]` | 制限 RSS のストリーミング並列構造・リンク（任意 `baseurl` 接頭辞除去）・JSON-LD・Markdown 版監査（分割フラット URL 対応） |
+| `jekyll-modootoday audit [--baseurl=PREFIX] [--llms-budget[=TOKENS]] [--freshness[=DAYS]] [--report=json\|md\|sarif]` | 制限 RSS のストリーミング並列構造・リンク（任意 `baseurl` 接頭辞除去）・JSON-LD・Markdown 版・`llms*.txt` 予算・鮮度監査（任意 SARIF 2.1.0 出力） |
 | `jekyll-modootoday --version` | ネイティブ CLI バージョン出力 |
 | `jekyll-modootoday --abi-version` | C-ABI バージョン（`1`）出力 |

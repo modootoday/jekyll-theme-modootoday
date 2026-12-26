@@ -2,7 +2,7 @@
 lang: ja
 permalink: /ja/guides/upgrade/
 translation_of: true
-source_rev: sha256:bd69611d0b95
+source_rev: sha256:d47deba4264e
 nav_order: 30
 title: 移行とアップグレード
 description: 別の Jekyll テーマからサイトを移す方法、既存のプロジェクトにテーマを導入する方法、バージョン間でアップグレードするときに変える点を順に説明します。
@@ -87,6 +87,7 @@ Markdown 版はスタブファイル、プラグイン、ソースモードの�
 | 2.7 | 2.8 | `~> 2.8` に固定する（`remote_theme` では `@v2.8.0`）。ページの修正は不要です。 |
 | 2.8 | 2.9 | `~> 2.9` に固定する（`remote_theme` では `@v2.9.0`）。ページの修正は不要で、`.well-known/` スタブを使う場合は `.github/workflows/pages.yml` の `include-hidden-files: true` 警告ガードを確認してください。 |
 | 2.9 | 2.10 | `~> 2.10` に固定する（`remote_theme` では `@v2.10.0`）。非破壊のオプトイン追加で、ページの修正は不要です。 |
+| 2.10 | 2.11 | `~> 2.11` に固定する（`remote_theme` では `@v2.11.0`）。単独実行パリティ・標準・フロントエンド強化・文書改善で、ページの修正は不要です。 |
 
 どのアップグレードでもページの修正は不要です。各バージョンで加わったもの:
 
@@ -128,6 +129,7 @@ Markdown 版はスタブファイル、プラグイン、ソースモードの�
 - 2.8: 任意の `layout: rsl`（RSL 1.0 `rsl.xml`）+ `robots.html` `license:` ディレクティブ、`layout: json-feed`（JSON Feed 1.1）、`layout: mcp-card`（`.well-known/mcp.json`）、`modootoday.page_actions.open_in`（`claude`/`chatgpt`/`perplexity`）、トラッカーなしの `modootoday.feedback.endpoint`（`https://`）+ `comment:`（`feedback.js`）、`doc` `series:`/`series_order:` + `doc_reading_time`（韓国語 400 文字/分）、25 言語純粋安全 Rust ハイライター、Tier-3 `--theme-shell` 厳格 CSP HTML シェル、`/__mt_reload` SSE ライブリロード付きループバック専用 `jekyll-modootoday serve` を追加します。既存の `2.7` 既定値は変わりません。
 - 2.9: 任意の `layout: api-catalog`（RFC 9727 `/.well-known/api-catalog`）、`layout: agent-card`（A2A `/.well-known/agent-card.json`）、MCP SEP-1649 `/.well-known/mcp/server-card.json`、`pages.yml` `include-hidden-files: true` 警告ガード、`modootoday-check --llms-budget[=TOKENS]`（既定 `100000`）、デプロイ可能なエッジ Markdown ネゴシエーション（`script/edge/markdown-negotiate.mjs` + Worker/Vercel/Deno アダプター）、任意の `modootoday.link_preview`・`modootoday.backlinks_graph`、Rust ネイティブ `_config.yml` 既定値（`--title`/`--lang`/`--preset`）・完全 `--theme-shell` クローム・ループバック `/__mt_reload.js` 自動リロードを追加します。既存の `2.8` 既定値は変わりません。
 - 2.10: 任意のオフラインハイブリッド検索（`modootoday.search.hybrid`、`chrome/search/hybrid.js` BM25F + 任意 `search-vec.json` コサインとバイグラムフォールバック）、任意のサンドボックス JS コンソール実行機能（`modootoday.code_run`、`src/components/content/code-run/`、Trusted Types `modootoday-code-run`、`sandbox="allow-scripts"`）、`layout: mcp-card` の `format: sep-1649`（既存のフラット JSON 互換維持）、`modootoday-check --code-lint`・`--doc-drift[=MANIFEST]`、Rust ネイティブ `--theme-root=DIR`・`--emit-feeds`・`--no-feeds`（単独 `feed.xml`/`feed.json`/`robots.txt` と増分テーマ・サイトアセットコピー）、JS アセット上限の適正化（`59` コンポーネント）を追加します。既存の `2.9` 既定値は変わりません。
+- 2.11: Cloudflare `Content-Signal`（`layout: robots` の `content_signal: {ai_train, search, ai_input}`）、任意の W3C `layout: tdmrep`（`/.well-known/tdmrep.json`）、SARIF 2.1.0 監査出力（`modootoday-check --report=sarif --output=PATH` とネイティブ `--report=sarif`）、オフライン Int8 ベクトル生成（`modootoday-stubs --search-vectors`、`jekyll-modootoday --emit-vectors`）、公式テーマスキル生成（`modootoday-stubs --agent-skill`）、事前コンパイル CSS バンドル（`script/assets/css-bundle.rb`、`--css-dir`）、ネイティブ単独パリティ（`--site-url`、`--no-twins`、`--no-diff-cache`、`--llms-budget`、`--freshness`）、CI の `QA_TT=1` 強制監査、機能別 CSS シート 9 件、30 言語 JS ラベルを追加します。既存の `2.10` 既定値は変わりません。
 
 `##` 見出しより少ない `sections:` 項目を許していた 1.0 以前の草案を使っていたなら、残りの見出しごとに `notes` のような名前だけを足してください。今は数が一致する必要があり、`modootoday-check` がページと両方の数を報告します。
 

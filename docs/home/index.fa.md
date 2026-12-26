@@ -1,7 +1,7 @@
 ---
 lang: fa
 permalink: /fa/
-source_rev: sha256:cf7f8802f73a
+source_rev: sha256:ab8d5a714bf0
 toc: false
 hero: {visual: showcase}
 title: خانه

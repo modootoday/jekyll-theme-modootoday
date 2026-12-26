@@ -1,9 +1,9 @@
 ---
 id: adr:modootoday/20261226080001
 title: Native standalone precompiled CSS bundle, render/audit/serve/watch parity, and Ruby build-cache hardening
-status: draft
+status: active
 created: 2026-12-26T08:00:00Z
-updated: 2026-12-26T08:00:00Z
+updated: 2026-12-26T08:35:00Z
 rel:
   governs: [crates, lib/jekyll_theme_modootoday/build, lib/modootoday/native, script/assets, script/release/pack-native.rb, .github/workflows/release.yml]
   depends_on: [adr:modootoday/20261219133600, adr:modootoday/20261225052002, adr:modootoday/20261226032501]

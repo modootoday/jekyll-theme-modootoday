@@ -2,7 +2,7 @@
 lang: ja
 permalink: /ja/reference/roadmap/
 translation_of: true
-source_rev: sha256:7ca8d2f79127
+source_rev: sha256:b89cf7250ee4
 nav_order: 50
 title: ロードマップ
 description: テーマがいまサポートしている機能、動作する環境とバージョン、次に計画している作業のテーマをまとめます。進み具合はリポジトリの Issue で追えます。
@@ -50,6 +50,9 @@ last_modified_at: 2026-12-25T19:25:56+00:00
 - `2.6.0` デュアルトラックビルドエンジンと 8 クレートのネイティブワークスペース（[ガイド](../recipes/standards/print-academic-and-scale.ja.md#4-デュアルトラックビルドエンジンとネイティブワークスペース)）: 任意の `modootoday.build`（`_data/build_index.json` スキーマ v1、`baseurl` 対応 `NavCache`、`DiffCache`、ページ・投稿/コレクション文書対応 `OutputCache`、`TransformBridge`、`modootoday-stubs --precompute`、ファイル分割 `modootoday-check --jobs=N`）と、純粋 Ruby gem を保った任意の 8 クレート Rust ワークスペース（`crates/jekyll-modootoday-*`、`transform` および 9 個目の C-ABI シンボル `jekyll_modootoday_transform_html`、`SafeRoot` ディレクトリーキャッシュ + 直接 `write_all`、`rayon::join` + `global_digest` スキップ、並列 `scan.rs`、`build --baseurl --flat-urls`、`audit --baseurl=PREFIX`）、3 ターゲット（`linux-x86_64`、`linux-arm64`、`macos-arm64`）の Sigstore 証明付きリリースアーカイブ。
 - `2.7.0` ネイティブ DX、構文ハイライト、規模分割、執筆 UX: 純粋安全 Rouge 互換 Rust ハイライター、`flat_urls` ディレクトリー分割（`--shard-depth=1|2`）、言語別 Search v2 シャード（`search*.json`）、`jekyll-modootoday watch`、`jekyll-modootoday-native` CLI（`install`/`doctor`/`path`）、並列 `push` テスト付き 4 ターゲットリリースマトリクス（`+ windows-x86_64`）、`serve.rb --native`、シェルプロンプト除去コピー・折り返し切替・`.mt-code-terminal`・構文コントラスト検証、`modootoday-check --freshness[=DAYS]`、`modootoday-stubs --eject=<ns>/<id>|list`、MCP Skills（`skills/list`、`skill://`）、拡張された宣言型 WebMCP フォーム、コマンドパレット `<mark>` スニペットおよびクイックアクション。
 - `2.8.0` 標準、フィードバック UX、文書シリーズ、ネイティブプレビューサーバー: `layout: rsl`（RSL 1.0）+ `robots.html` `license:`、`layout: json-feed`（JSON Feed 1.1）、`layout: mcp-card`（`.well-known/mcp.json`）、`modootoday.page_actions.open_in`（`claude`/`chatgpt`/`perplexity`）、トラッカーなしの `modootoday.feedback.endpoint` + `comment:`（`feedback.js`）、`doc` `series:`/`series_order:` + `doc_reading_time`（韓国語 400 文字/分）、25 言語純粋安全 Rust ハイライター、Tier-3 `--theme-shell` 厳格 CSP HTML シェル、`/__mt_reload` SSE ライブリロード付きループバック `jekyll-modootoday serve`。
+- `2.9.0` エージェント発見、エッジネゴシエーション、ナレッジ UX、完全 Tier-3 クローム: `layout: api-catalog`（RFC 9727 `/.well-known/api-catalog`）、`layout: agent-card`（A2A `/.well-known/agent-card.json`）、MCP SEP-1649 `/.well-known/mcp/server-card.json`、`pages.yml` `include-hidden-files: true` ガード、`modootoday-check --llms-budget[=TOKENS]`、デプロイ可能な `script/edge/markdown-negotiate.mjs` + Worker/Vercel/Deno アダプター、任意の `modootoday.link_preview`・`modootoday.backlinks_graph`、Rust ネイティブ `_config.yml` 既定値（`--title`/`--lang`/`--preset`）・完全 `--theme-shell` クローム・ループバック `/__mt_reload.js` 自動リロード。
+- `2.10.0` オフラインハイブリッド検索、サンドボックス JS 実行機能、文書テスト、SEP-1649 v1、Jekyll レス単独実行: 任意の `modootoday.search.hybrid`（`chrome/search/hybrid.js` BM25F + 任意 `search-vec.json` コサインとバイグラムフォールバック）、任意の `modootoday.code_run`（`src/components/content/code-run/`、Trusted Types `modootoday-code-run`、`sandbox="allow-scripts"`）、`layout: mcp-card` の `format: sep-1649`、`modootoday-check --code-lint`・`--doc-drift[=MANIFEST]`、Rust ネイティブ `--theme-root=DIR`・`--emit-feeds`・`--no-feeds`（単独 `feed.xml`/`feed.json`/`robots.txt` と増分テーマ・サイトアセットコピー）、JS アセット上限の適正化（`59` コンポーネント）。
+- `2.11.0` 全ギャップ解消 — 単独パリティ・標準・フロントエンド/TT セキュリティ・国際化・CI 強化: Cloudflare `Content-Signal`（`layout: robots` の `content_signal`）、任意の W3C `layout: tdmrep`（`/.well-known/tdmrep.json`）、SARIF 2.1.0（`--report=sarif --output=PATH`）、オフライン Int8 ベクトル生成（`--search-vectors`、`--emit-vectors`）、公式テーマスキル生成（`--agent-skill`、`docs/.well-known/agent-skills/` で公開）、事前コンパイル CSS バンドル（`script/assets/css-bundle.rb`、`--css-dir`）、ネイティブ単独パリティ（`--site-url`、`--no-twins`、`--no-diff-cache`、`--llms-budget`、`--freshness`）、CI の `QA_TT=1` 強制監査、機能別 CSS シート 9 件、30 言語 JS ラベル。
 
 ## 互換性
 

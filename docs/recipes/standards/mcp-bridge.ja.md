@@ -1,7 +1,7 @@
 ---
 lang: ja
 permalink: /ja/recipes/standards/mcp-bridge/
-source_rev: sha256:313bb3e281cc
+source_rev: sha256:36e7676c9197
 translation_of: true
 nav_order: 30
 title: Docs MCP ブリッジ

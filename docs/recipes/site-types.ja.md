@@ -2,7 +2,7 @@
 lang: ja
 permalink: /ja/recipes/site-types/
 translation_of: true
-source_rev: sha256:a189302ba5d6
+source_rev: sha256:860a92c6e84d
 nav_order: 30
 title: サイトの種類
 description: 製品、会社、ドキュメント、ブログとニュース、個人、コミュニティのサイトをどのレイアウトで作るか、そしてどのサイトにも必要なシステムページを 1 ページにまとめます。

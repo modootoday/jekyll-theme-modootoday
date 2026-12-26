@@ -1,9 +1,9 @@
 ---
 id: adr:modootoday/20261226080004
 title: Docs translation parity, official agent SKILL.md publication, CI hardening, and starter dogfooding wave
-status: draft
+status: active
 created: 2026-12-26T08:00:00Z
-updated: 2026-12-26T08:00:00Z
+updated: 2026-12-26T08:35:00Z
 rel:
   governs: [docs, .github/workflows, test/system/audit/config.mjs, .spec/sot]
   depends_on: [adr:modootoday/20261219133600, adr:modootoday/20261226080002, adr:modootoday/20261226080003]

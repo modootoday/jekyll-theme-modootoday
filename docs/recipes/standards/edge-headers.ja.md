@@ -1,7 +1,7 @@
 ---
 lang: ja
 permalink: /ja/recipes/standards/edge-headers/
-source_rev: sha256:ac09c4f89180
+source_rev: sha256:e2d57b5b4c91
 translation_of: true
 nav_order: 10
 title: エッジヘッダーと AIPREF
@@ -66,6 +66,6 @@ add_header Vary "Accept" always;
 
 - `Accept` の q 値を解析し、`text/markdown` が明示的に `q > 0` で指定され `text/html` より優先される場合のみ応答します。
 - URL 正規化前にパストラバーサル（`..`、`.`、`\`、`\0`、`//`）を拒否し、`GET`/`HEAD` 以外は素通しします。
-- 事前ビルド済みの Markdown 版（`/path/index.md` または `/path.md`）を `Content-Type: text/markdown; charset=utf-8`、`Vary: Accept`、`x-markdown-tokens`、任意の `Content-Usage`、RFC 8288 `Link: <path>; rel="alternate"; type="text/html"` 付きで返します。
+- 事前ビルド済みの Markdown 版（`/path/index.md` または `/path.md`）を `Content-Type: text/markdown; charset=utf-8`、`Vary: Accept`、`x-markdown-tokens`、任意の `Content-Usage` および `Content-Signal`（`layout: robots` の `content_signal: {ai_train, search, ai_input}` を反映）、RFC 8288 `Link: <path>; rel="alternate"; type="text/html"` 付きで返します。HTML フォールバックにも `Vary: Accept` を維持し、`HEAD` 応答に `x-markdown-tokens` を含めます。W3C TDMRep 予約メタデータには `layout: tdmrep`（`/.well-known/tdmrep.json`）を併用してください。
 
 詳細は [AI エージェント](../../guides/agents.ja.md#エッジのコンテンツネゴシエーション)と [CSP](../csp.ja.md) を参照してください。

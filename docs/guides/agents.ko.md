@@ -2,7 +2,7 @@
 lang: ko
 permalink: /ko/guides/agents/
 translation_of: true
-source_rev: sha256:41e6bc34afcc
+source_rev: sha256:f3b53d2722c1
 nav_order: 60
 title: AI 에이전트
 description: 페이지마다 Markdown 버전, URL 별칭, llms.txt, llms-full.txt를 게시해 AI 에이전트가 사이트를 쓴 그대로 읽게 합니다.
@@ -170,7 +170,7 @@ export default {
 };
 ```
 
-RFC 9116 취약점 제보 메타데이터는 `include: [.well-known]`과 함께 `.well-known/security.txt` 스텁(`layout: security-txt`, `contact: https://example.com/security-contact`, ISO 8601 `expires:`)을 추가하면 됩니다. W3C TDMRep(`/.well-known/tdmrep.json`)은 테마 코어에 포함하지 않습니다.
+RFC 9116 취약점 제보 메타데이터는 `include: [.well-known]`과 함께 `.well-known/security.txt` 스텁(`layout: security-txt`, `contact: https://example.com/security-contact`, ISO 8601 `expires:`)을 추가하면 됩니다. W3C TDMRep(`/.well-known/tdmrep.json`)은 `layout: tdmrep` 스텁(`include: [.well-known]`)으로 발행할 수 있습니다.
 
 ### RSL과 MCP 서버 카드
 
@@ -179,3 +179,4 @@ RFC 9116 취약점 제보 메타데이터는 `include: [.well-known]`과 함께 
 - **API 카탈로그(`layout: api-catalog`, RFC 9727)**: front matter `anchor:`와 `apis:`로 `/.well-known/api-catalog`(`application/linkset+json`)을 발행합니다(`include: [.well-known]`).
 - **A2A 에이전트 카드(`layout: agent-card`)**: `agent_name:`(또는 `title:`, Jekyll이 `page.name`을 파일명으로 덮어씀), `description:`, `url:`, `version:`, 선택형 `skills:`로 `/.well-known/agent-card.json`을 발행합니다(`include: [.well-known]`).
 - **Pages 숨김 파일 가드와 토큰 예산**: `modootoday-check`는 `.well-known/` 스텁이 `include-hidden-files: true` 없는 `actions/upload-pages-artifact@`와 함께 있으면 경고하며, `--llms-budget[=TOKENS]`(기본 `100000`)로 빌드된 `llms*.txt`의 토큰 추정치(`ceil(ascii/4 + non_ascii/1.5)`)를 점검합니다.
+- **Content-Signal과 공식 테마 스킬**: `layout: robots`는 Cloudflare `content_signal: {ai_train, search, ai_input}`(`yes`/`no`)를 지원합니다. `modootoday-stubs SRC --agent-skill --write`를 실행하면 AI 코딩 에이전트용 `.well-known/agent-skills/index.json`과 `jekyll-theme-modootoday/SKILL.md`를 발행합니다.

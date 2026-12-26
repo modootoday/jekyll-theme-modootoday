@@ -166,7 +166,7 @@ export default {
 };
 ```
 
-For vulnerability disclosure under RFC 9116, add a stub at `.well-known/security.txt` with `layout: security-txt`, `include: [.well-known]`, `contact: https://example.com/security-contact`, and an ISO 8601 `expires:` date. W3C TDMRep (`/.well-known/tdmrep.json`) stays outside theme core.
+For vulnerability disclosure under RFC 9116, add a stub at `.well-known/security.txt` with `layout: security-txt`, `include: [.well-known]`, `contact: https://example.com/security-contact`, and an ISO 8601 `expires:` date. For W3C TDMRep (`/.well-known/tdmrep.json`), add a stub using `layout: tdmrep` (`include: [.well-known]`).
 
 ### RSL and MCP server card
 
@@ -175,3 +175,4 @@ For vulnerability disclosure under RFC 9116, add a stub at `.well-known/security
 - **API catalog (`layout: api-catalog`, RFC 9727)**: publish `/.well-known/api-catalog` (`application/linkset+json`) from front matter `anchor:` and `apis:` (`include: [.well-known]`).
 - **A2A agent card (`layout: agent-card`)**: publish `/.well-known/agent-card.json` (`include: [.well-known]`) using `agent_name:` (or `title:`, since Jekyll shadows `page.name`), `description:`, `url:`, `version:`, and optional `skills:`.
 - **Pages hidden-files guard & token budget**: `modootoday-check` warns when `.well-known/` stubs coexist with `actions/upload-pages-artifact@` without `include-hidden-files: true`; pass `--llms-budget[=TOKENS]` (default `100000`) to check built `llms*.txt` token estimates (`ceil(ascii/4 + non_ascii/1.5)`).
+- **Content-Signal & official theme skill**: `layout: robots` accepts Cloudflare `content_signal: {ai_train, search, ai_input}` (`yes`/`no`). Run `modootoday-stubs SRC --agent-skill --write` to publish `.well-known/agent-skills/index.json` and `jekyll-theme-modootoday/SKILL.md` for AI coding agents.

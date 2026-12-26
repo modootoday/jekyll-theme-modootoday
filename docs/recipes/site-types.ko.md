@@ -2,7 +2,7 @@
 lang: ko
 permalink: /ko/recipes/site-types/
 translation_of: true
-source_rev: sha256:a189302ba5d6
+source_rev: sha256:860a92c6e84d
 nav_order: 30
 title: 사이트 유형
 description: 제품, 회사, 문서, 블로그·뉴스, 개인, 커뮤니티 사이트를 어떤 레이아웃으로 만드는지, 그리고 모든 사이트에 필요한 시스템 페이지를 정리합니다.

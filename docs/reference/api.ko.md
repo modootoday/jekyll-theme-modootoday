@@ -2,7 +2,7 @@
 lang: ko
 permalink: /ko/reference/api/
 translation_of: true
-source_rev: sha256:edbc7653b02b
+source_rev: sha256:ed7ea4f598ce
 nav_order: 10
 title: 공개 API
 description: 이 테마가 사이트용으로 문서화한 이름, 클래스, include, 파일을 정리합니다. 이들은 메이저 버전 안에서 그대로 유지되며, 바뀌는 방식도 설명합니다.
@@ -84,10 +84,10 @@ last_modified_at: 2026-12-26T08:20:38+00:00
 | 컴포넌트 | 루트 | 부분 | 상태 |
 |---|---|---|---|
 | 페이지 틀 | `body.mt-body` | `a.mt-skip`, `header.mt-header`, `main.mt-main`, `footer.mt-footer` > `.mt-footer-inner` | `html[data-theme=light\|dark]`, 사이드바가 있는 문서 페이지의 `body.mt-body-sidebar`(헤더, 본문, 푸터가 문서 너비를 씁니다) |
-| 문서 페이지 | `article.mt-doc` | `.mt-doc-layout` > `.mt-doc-main`, `.mt-doc-aside`(`nav.mt-toc` 포함), `nav.mt-toc-mobile`, `div.mt-doc-bar`(`nav.mt-breadcrumb`와 페이지 도구를 담음), `.mt-page-meta`, `.mt-page-feedback`, `nav.mt-pagination` | `.mt-toc`·`.mt-toc-mobile` 안의 `a[aria-current=location]`, 선택형 `series:`/`series_order:`(`_includes/modootoday/doc/series.html`) 및 `modootoday.doc_reading_time` |
+| 문서 페이지 | `article.mt-doc` | `.mt-doc-layout` > `.mt-doc-main`, `.mt-doc-aside`(`nav.mt-toc` 포함), `nav.mt-toc-mobile`, `div.mt-doc-bar`(`nav.mt-breadcrumb`와 페이지 도구를 담음), `.mt-page-meta`, `.mt-page-feedback`, `nav.mt-pagination` | `.mt-toc`·`.mt-toc-mobile` 안의 `a[aria-current=location]`, 선택형 `series:`/`series_order:`(`_includes/modootoday/pages/doc-series.html`) 및 `modootoday.doc_reading_time` |
 | 문서 사이드바 | `aside.mt-doc-nav` > `nav.mt-sidebar`, `details.mt-sidebar-mobile` | `.mt-sidebar-group`, `.mt-sidebar-title`, 링크 `ul` | `.mt-doc-layout.mt-has-sidebar`, 모바일 메뉴의 `[open]` |
 | 페이지 도구 | `details.mt-menu.mt-page-actions` | `summary`, `button[data-mt-act=copy\|ai]`, `button[data-mt-print-act]`(`page_actions.print`, `modootoday.print` 활성 시), `a[type="text/markdown"]`, 선택형 `page_actions.open_in` 링크(`claude`/`chatgpt`/`perplexity`) | `[open]` |
-| 에이전트·피드 표준 | `layout: rsl`, `layout: json-feed`, `layout: mcp-card`, `layout: api-catalog`, `layout: agent-card` | RSL 1.0 `rsl.xml`(`xmlns="https://rslstandard.org/rsl"`), JSON Feed 1.1, `.well-known/mcp.json` / `.well-known/mcp/server-card.json`, RFC 9727 `/.well-known/api-catalog`, A2A `/.well-known/agent-card.json` | `robots.html` `license:`(`layout: rsl` 자동 감지, `false`로 비활성화) |
+| 에이전트·피드 표준 | `layout: rsl`, `layout: json-feed`, `layout: mcp-card`, `layout: api-catalog`, `layout: agent-card`, `layout: tdmrep` | RSL 1.0 `rsl.xml`(`xmlns="https://rslstandard.org/rsl"`), JSON Feed 1.1, `.well-known/mcp.json` / `.well-known/mcp/server-card.json`(`format: sep-1649`), RFC 9727 `/.well-known/api-catalog`, A2A `/.well-known/agent-card.json`, W3C `/.well-known/tdmrep.json` | `robots.html` `license:` 및 `content_signal:`(`ai_train`, `search`, `ai_input`) |
 | 인쇄 확장 | `caption[data-table-label]`, `[data-mt-pdf-toc]` | `[data-mt-toc-target="<id>"] .mt-toc-page`, `.mt-workbook-meta`(`print: workbook`) | `tables:`(`print.table`), `edition:`, `modootoday.print.{header,pdf}` |
 | Search v2와 역링크 | `search.mt-search`, `.mt-backlinks`, `.mt-bl-graph`, `.mt-link-preview` | `assets/js/modootoday/chrome/search/{loader,query,fuzzy,rank,facets,hybrid}.js`, `assets/js/modootoday/doc/{link-preview,backlinks-graph}.js` | `[data-fuzzy]`, `[data-synonyms]`, `[data-facets]`, `[data-search-hybrid="1"]`, `modootoday.search.hybrid`, `modootoday.backlinks`, `modootoday.backlinks_graph`, `modootoday.link_preview`, `layout: changelog-feed`, `asset_version: hash` |
 | 샌드박스 코드 실행기 | `[data-code-run]` | `assets/js/modootoday/content/code-run.js`, `pre.mt-code-run-out[role=status]`, `iframe.mt-code-run-frame[sandbox="allow-scripts"]` | `modootoday.code_run`, Trusted Types `modootoday-code-run`, `[data-code-run-ready]` |

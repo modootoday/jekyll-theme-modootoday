@@ -1,7 +1,7 @@
 ---
 lang: ko
 permalink: /ko/recipes/standards/edge-headers/
-source_rev: sha256:ac09c4f89180
+source_rev: sha256:e2d57b5b4c91
 translation_of: true
 nav_order: 10
 title: 에지 헤더와 AIPREF
@@ -66,6 +66,6 @@ add_header Vary "Accept" always;
 
 - `Accept` q-값을 파싱해 `text/markdown`이 명시적으로 `q > 0`으로 요청되고 `text/html`보다 우선할 때만 협상합니다.
 - URL 정규화 전에 경로 탈출(`..`, `.`, `\`, `\0`, `//`)을 차단하고 `GET`/`HEAD` 외 요청은 그대로 통과시킵니다.
-- 일치하는 사전 빌드 Markdown 버전(`/path/index.md` 또는 `/path.md`)을 `Content-Type: text/markdown; charset=utf-8`, `Vary: Accept`, `x-markdown-tokens`, 선택형 `Content-Usage`, RFC 8288 `Link: <path>; rel="alternate"; type="text/html"`과 함께 반환합니다.
+- 일치하는 사전 빌드 Markdown 버전(`/path/index.md` 또는 `/path.md`)을 `Content-Type: text/markdown; charset=utf-8`, `Vary: Accept`, `x-markdown-tokens`, 선택형 `Content-Usage` 및 `Content-Signal`(`layout: robots`의 `content_signal: {ai_train, search, ai_input}` 반영), RFC 8288 `Link: <path>; rel="alternate"; type="text/html"`과 함께 반환합니다. HTML 폴백에도 `Vary: Accept`를 유지하고 `HEAD` 응답에 `x-markdown-tokens`를 포함합니다. W3C TDMRep 예약 메타데이터는 `layout: tdmrep`(`/.well-known/tdmrep.json`)과 함께 사용하세요.
 
 자세한 내용은 [AI 에이전트](../../guides/agents.ko.md#에지-콘텐츠-협상)와 [CSP](../csp.ko.md)를 참고하세요.

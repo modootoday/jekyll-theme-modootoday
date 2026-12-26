@@ -30,6 +30,7 @@ jobs:
   visual:
     name: docs screenshots vs base
     runs-on: ubuntu-24.04
+    timeout-minutes: 25
     env:
       BUNDLE_GEMFILE: ${{ github.workspace }}/gemfiles/github-pages.gemfile
       BUNDLE_PATH: ${{ github.workspace }}/vendor/bundle
@@ -93,6 +94,7 @@ jobs:
   starters:
     name: ${{ matrix.starter }} demo screenshots vs base
     runs-on: ubuntu-24.04
+    timeout-minutes: 20
     strategy:
       fail-fast: false
       matrix:

@@ -1,7 +1,7 @@
 ---
 lang: ko
 permalink: /ko/recipes/standards/authoring-dx-and-federation/
-source_rev: sha256:000000000000
+source_rev: sha256:a998be278c03
 translation_of: true
 nav_order: 100
 title: 스키마, 개발 오버레이, 다중 저장소 연합

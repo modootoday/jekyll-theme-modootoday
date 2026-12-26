@@ -62,6 +62,6 @@ Behavior:
 
 - Parses `Accept` q-values to prefer `text/markdown` over `text/html` only when `text/markdown` is explicitly requested with `q > 0`.
 - Rejects traversal paths (`..`, `.`, `\`, `\0`, `//`) before URL normalization and passes through non-`GET`/`HEAD` requests.
-- Serves matching pre-built Markdown twins (`/path/index.md` or `/path.md`) with `Content-Type: text/markdown; charset=utf-8`, `Vary: Accept`, `x-markdown-tokens`, optional `Content-Usage`, and RFC 8288 `Link: <path>; rel="alternate"; type="text/html"`.
+- Serves matching pre-built Markdown twins (`/path/index.md` or `/path.md`) with `Content-Type: text/markdown; charset=utf-8`, `Vary: Accept`, `x-markdown-tokens`, optional `Content-Usage` and `Content-Signal` (mirroring `content_signal: {ai_train, search, ai_input}` on `layout: robots`), and RFC 8288 `Link: <path>; rel="alternate"; type="text/html"`. HTML fallbacks preserve `Vary: Accept`, and `HEAD` includes `x-markdown-tokens`. Pair with `layout: tdmrep` (`/.well-known/tdmrep.json`) for W3C TDMRep reservation metadata.
 
 See [AI agents](../../guides/agents.md#edge-content-negotiation) and [CSP](../csp.md).

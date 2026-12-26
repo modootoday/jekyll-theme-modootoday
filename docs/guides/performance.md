@@ -12,7 +12,7 @@ The theme sends a page only the CSS and JavaScript it uses, and gives every them
 
 | Asset | Loaded on |
 |---|---|
-| `assets/css/modootoday.css` (core sheet: tokens, base elements, header, nav, theme toggle) | every page |
+| `assets/css/modootoday.scss` (compiled to `modootoday.css`: core sheet — tokens, base elements, header, nav, theme toggle) | every page |
 | Component sheets (`content/code`, `chrome/doc-nav`, `content/inline`, `marketing/hero`, `content/extras`, `media/figure`, `chrome/banner`, `chrome/footer`), linked right after the core sheet | pages whose body or page footer uses them |
 | Context sheets (`docs/doc`, `chrome/search`, `content/loading`, `content/lists`, `content/anchor`, `structure/bleed`, `chrome/terminal`, `media/visual`, `media/zoom`, `data/filter`, `data/table`, `data/table-stack`) | pages whose layout or body uses them |
 | Section sheets (`tabs`, `faq`, `pricing`, …) | pages whose `sections:` use that component |

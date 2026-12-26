@@ -2,7 +2,7 @@
 lang: ko
 permalink: /ko/guides/upgrade/
 translation_of: true
-source_rev: sha256:bd69611d0b95
+source_rev: sha256:d47deba4264e
 nav_order: 30
 title: 마이그레이션과 업그레이드
 description: 다른 Jekyll 테마에서 사이트를 옮기는 방법, 기존 프로젝트에 테마를 도입하는 방법, 버전 사이에서 업그레이드할 때 바꿀 점을 단계별로 설명합니다.
@@ -87,6 +87,7 @@ Markdown 버전은 스텁 파일, 플러그인, 소스 모드 중 하나로 만�
 | 2.7 | 2.8 | `~> 2.8`로 고정합니다(`remote_theme`은 `@v2.8.0`). 페이지 수정은 필요 없습니다. |
 | 2.8 | 2.9 | `~> 2.9`로 고정합니다(`remote_theme`은 `@v2.9.0`). 페이지 수정은 필요 없으며 `.well-known/` 스텁을 쓸 때는 `.github/workflows/pages.yml`의 `include-hidden-files: true` 경고 검사를 확인하세요. |
 | 2.9 | 2.10 | `~> 2.10`으로 고정합니다(`remote_theme`은 `@v2.10.0`). 비파괴 선택형 추가이며 페이지 수정은 필요 없습니다. |
+| 2.10 | 2.11 | `~> 2.11`로 고정합니다(`remote_theme`은 `@v2.11.0`). 단독 패리티·표준·프런트엔드 보안·문서 개선이며 페이지 수정은 필요 없습니다. |
 
 어느 업그레이드도 페이지를 고칠 필요가 없습니다. 버전마다 더해진 것:
 
@@ -126,6 +127,7 @@ Markdown 버전은 스텁 파일, 플러그인, 소스 모드 중 하나로 만�
 - 2.8: 선택형 `layout: rsl`(RSL 1.0 `rsl.xml`) + `robots.html` `license:` 지시어, `layout: json-feed`(JSON Feed 1.1), `layout: mcp-card`(`.well-known/mcp.json`), `modootoday.page_actions.open_in`(`claude`/`chatgpt`/`perplexity`), 추적 없는 `modootoday.feedback.endpoint`(`https://`) + `comment:`(`feedback.js`), `doc` `series:`/`series_order:` + `doc_reading_time`(`ko` 분당 400자), 25개 언어 순수 안전 Rust 하이라이터, Tier-3 `--theme-shell` 엄격 CSP HTML 셸, `/__mt_reload` SSE 라이브 리로드를 갖춘 루프백 전용 `jekyll-modootoday serve`를 추가합니다. 기존 `2.7` 기본값은 바뀌지 않습니다.
 - 2.9: 선택형 `layout: api-catalog`(RFC 9727 `/.well-known/api-catalog`), `layout: agent-card`(A2A `/.well-known/agent-card.json`), MCP SEP-1649 `/.well-known/mcp/server-card.json`, `pages.yml` `include-hidden-files: true` 경고 가드, `modootoday-check --llms-budget[=TOKENS]`(기본 `100000`), 배포 가능한 에지 Markdown 협상(`script/edge/markdown-negotiate.mjs` + Worker/Vercel/Deno 어댑터), 선택형 `modootoday.link_preview`·`modootoday.backlinks_graph`, Rust 네이티브 `_config.yml` 기본값(`--title`/`--lang`/`--preset`)·전체 `--theme-shell` 크롬·루프백 `/__mt_reload.js` 자동 리로드를 추가합니다. 기존 `2.8` 기본값은 바뀌지 않습니다.
 - 2.10: 선택형 오프라인 하이브리드 검색(`modootoday.search.hybrid`, `chrome/search/hybrid.js` BM25F + 선택형 `search-vec.json` 코사인 및 바이그램 폴백), 선택형 샌드박스 JS 콘솔 실행기(`modootoday.code_run`, `src/components/content/code-run/`, Trusted Types `modootoday-code-run`, `sandbox="allow-scripts"`), `layout: mcp-card`의 `format: sep-1649`(기존 평면 JSON 호환 유지), `modootoday-check --code-lint`·`--doc-drift[=MANIFEST]`, Rust 네이티브 `--theme-root=DIR`·`--emit-feeds`·`--no-feeds`(단독 `feed.xml`/`feed.json`/`robots.txt` 및 증분 테마·사이트 자산 복사), JS 자산 상한 최적화(`59`개 컴포넌트)를 추가합니다. 기존 `2.9` 기본값은 바뀌지 않습니다.
+- 2.11: Cloudflare `Content-Signal`(`layout: robots`의 `content_signal: {ai_train, search, ai_input}`), 선택형 W3C `layout: tdmrep`(`/.well-known/tdmrep.json`), SARIF 2.1.0 감사 출력(`modootoday-check --report=sarif --output=PATH` 및 네이티브 `--report=sarif`), 오프라인 Int8 벡터 생성기(`modootoday-stubs --search-vectors`, `jekyll-modootoday --emit-vectors`), 공식 테마 스킬 생성기(`modootoday-stubs --agent-skill`), 사전 컴파일 CSS 번들(`script/assets/css-bundle.rb`, `--css-dir`), 네이티브 단독 패리티(`--site-url`, `--no-twins`, `--no-diff-cache`, `--llms-budget`, `--freshness`), CI `QA_TT=1` 강제 감사, 누락된 기능 CSS 시트 9개, 30개 언어 JS 레이블을 추가합니다. 기존 `2.10` 기본값은 바뀌지 않습니다.
 - 2.5: 엄격한 SemVer 2.0.0 및 무잔여 완성 정책(`adr:modootoday/20261225014501`)에 따른 통합 마일스톤 릴리스입니다. **56/56** 컴포넌트 콜로케이션(`components-build --check` 100% 강제), 에지 MCP UTF-8 안전 잘라내기·`resources/*`·`prompts/*`·추가 도구·Deno/Vercel 어댑터([Docs MCP 브리지](../recipes/standards/mcp-bridge.ko.md)), 선택형 BYO `modootoday.ai_search`(`search-chunks`, `ask.js`)와 API 플레이그라운드 v2(DOM JSON 트리, 세션 전용 인증, Go/Ruby/HTTPie 샘플, `graphql-try.js`, [AI 검색과 API 플레이그라운드](../recipes/standards/ai-search-and-playground.ko.md)), JSON Schema `2020-12`·루프백 개발 오버레이·`--federate`·`--snapshot-version`([스키마, 개발 오버레이, 다중 저장소 연합](../recipes/standards/authoring-dx-and-federation.ko.md)), 제본 여백·2단 논문·SVG QR·Marimo `.py`·APA/IEEE CSL·`scale.rb`([인쇄, 학술 변환, 대규모 벤치마크](../recipes/standards/print-academic-and-scale.ko.md)), 선택형 `modootoday.indieweb`·`layout: slides`·대화형 차트·30개 테마 로캘([IndieWeb, 슬라이드, 대화형 차트](../recipes/media/indieweb-slides-and-charts.ko.md))을 추가합니다. 기존 기본값은 바뀌지 않습니다.
 - 2.6: 선택형 `modootoday.build` 이중 트랙 빌드 엔진(`modootoday-stubs --precompute` 기반 `_data/build_index.json`, `baseurl` 지원 `NavCache`, `DiffCache`, 페이지·포스트/컬렉션 문서 `OutputCache`, `TransformBridge` 네이티브 컴포넌트 변환, 파일 샤딩 `modootoday-check --jobs=N`)과 3타깃(`linux-x86_64`, `linux-arm64`, `macos-arm64`) Sigstore 증명 네이티브 FFI/CLI 번들(`baseurl`·`--flat-urls` 지원). `modootoday.build`를 켜지 않은 기존 사이트의 Track A 출력은 그대로 유지됩니다.
 
