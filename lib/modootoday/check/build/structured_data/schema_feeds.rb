@@ -2,6 +2,7 @@
 
 require "json"
 require "rexml/document"
+require_relative "../marketplace/paths"
 
 module Modootoday
   module Check
@@ -50,8 +51,7 @@ module Modootoday
           next unless fm.is_a?(Hash) && fm["layout"] == "schema-feed"
 
           rel = fm["permalink"].to_s.empty? ? rel_src : fm["permalink"].delete_prefix("/")
-          out = File.join(ctx.site, rel)
-          out if File.file?(out)
+          MarketplaceBuild::Paths.safe_site_file(ctx.site, rel)
         end.uniq.sort
       end
 

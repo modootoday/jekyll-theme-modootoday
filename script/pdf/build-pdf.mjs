@@ -5,8 +5,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { createRequire } from "node:module";
 import { pathToFileURL } from "node:url";
-import { serveSite } from "../../test/system/site/server.mjs";
-import { CSP } from "../../test/system/audit/config.mjs";
+import { serveSite, CSP } from "./lib/server.mjs";
 import { extractOutline } from "./outline.mjs";
 
 const require = createRequire(import.meta.url);
@@ -94,25 +93,36 @@ export async function buildPdf(opts) {
       fs.writeFileSync(opts.tocJson, JSON.stringify(pass1, null, 2) + "\n");
     }
 
-    await page.evaluate((entries) => {
+    const applyToc = (entries) => page.evaluate((list) => {
       const toc = document.querySelector("[data-mt-pdf-toc]");
       if (!toc) return;
-      for (const e of entries) {
+      for (const e of list) {
         if (!e.id || e.page == null) continue;
         const sel = `[data-mt-toc-target="${CSS.escape(e.id)}"] .mt-toc-page`;
         toc.querySelectorAll(sel).forEach((el) => { el.textContent = String(e.page); });
       }
-    }, pass1);
+    }, entries);
 
+    await applyToc(pass1);
     if (opts.beforePass2) await opts.beforePass2(page, pass1);
-    const pass2Buf = await page.pdf({ preferCSSPageSize: true, printBackground: true, tagged: true, outline: true });
-    const pass2 = attachIds(extractOutline(pass2Buf), headings);
-    const mismatches = diffOutlines(pass1, pass2);
+    let finalBuf = await page.pdf({ preferCSSPageSize: true, printBackground: true, tagged: true, outline: true });
+    let finalOutline = attachIds(extractOutline(finalBuf), headings);
+    let mismatches = diffOutlines(pass1, finalOutline);
+    if (mismatches.length > 0 && !opts.noRetry) {
+      await applyToc(finalOutline);
+      const pass3Buf = await page.pdf({ preferCSSPageSize: true, printBackground: true, tagged: true, outline: true });
+      const pass3 = attachIds(extractOutline(pass3Buf), headings);
+      mismatches = diffOutlines(finalOutline, pass3);
+      finalBuf = pass3Buf;
+      finalOutline = pass3;
+    }
     if (mismatches.length > 0) {
-      const err = new Error(`PDF outline page mismatch between pass 1 and pass 2: ${JSON.stringify(mismatches)}`);
+      const err = new Error(`PDF outline page mismatch after convergence retry: ${JSON.stringify(mismatches)}`);
       err.mismatches = mismatches;
       throw err;
     }
+    const pass2Buf = finalBuf;
+    const pass2 = finalOutline;
 
     const cspViolations = opts.strictCsp || opts.check
       ? await page.evaluate(() => window.mtCsp || [])

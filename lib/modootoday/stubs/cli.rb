@@ -5,6 +5,8 @@ require_relative "federation/runner"
 require_relative "versions/snapshot"
 require_relative "precompute/builder"
 require_relative "eject/runner"
+require_relative "search/vectors"
+require_relative "skills/theme_skill"
 require_relative "cli/args"
 
 module Modootoday
@@ -43,7 +45,7 @@ module Modootoday
         ["--version", "print the gem version and the rules version, such as `modootoday-stubs 1.13.0 (rules md-components v1)`"],
       ].freeze
       KINDS = { "--twins" => :twins, "--aliases" => :aliases, "--records" => :records, "--pwa" => :pwa, "--last-modified" => :last_modified, "--source-revs" => :source_revs }.freeze
-      FLAGS = (KINDS.keys + %w[--write --check --no-prune --prune --json --quiet --samples --try-it --translation-lag --precompute --federate --noindex --force]).freeze
+      FLAGS = (KINDS.keys + %w[--write --check --no-prune --prune --json --quiet --samples --try-it --translation-lag --precompute --federate --noindex --force --search-vectors --agent-skill]).freeze
 
       module_function
 
@@ -58,11 +60,13 @@ module Modootoday
         return usage("--write and --check exclude each other") if opts.include?("--write") && opts.include?("--check")
         return usage("--records=: name at least one set") if v[:sets] && v[:sets].empty?
         src = pos.first
-        return I18nLag.run(src, json: opts.include?("--json")) if opts.include?("--translation-lag")
+        return I18nLag.run(src, json: opts.include?("--json"), check: opts.include?("--check")) if opts.include?("--translation-lag")
         return Precompute::Builder.run(src, opts) if opts.include?("--precompute")
         return Federation::Runner.run(src, opts) if opts.include?("--federate")
         return Versions::Snapshot.run(src, v[:snap], v[:out], opts) if v[:snap]
         return Eject::Runner.run(src, v[:eject], opts) if v[:eject]
+        return Search::Vectors.run(src, opts) if opts.include?("--search-vectors")
+        return Skills::ThemeSkill.run(src, opts) if opts.include?("--agent-skill")
         return run_openapi(src, v[:openapi], v[:out] || "api-reference", opts) if v[:openapi]
         return Specs::Runner.run(src, v[:spec], v[:out], opts) if v[:spec]
         return Academic::Runner.run(src, v[:acad], v[:out], v[:csl] ? opts + [v[:csl]] : opts) if v[:acad]

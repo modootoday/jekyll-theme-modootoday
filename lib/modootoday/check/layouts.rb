@@ -21,6 +21,7 @@ require_relative "layouts/well_known/mcp_card"
 require_relative "layouts/well_known/api_catalog"
 require_relative "layouts/well_known/agent_card"
 require_relative "layouts/well_known/pages_hidden"
+require_relative "layouts/well_known/tdmrep"
 
 module Modootoday
   module Check

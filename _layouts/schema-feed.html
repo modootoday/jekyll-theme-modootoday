@@ -3,7 +3,7 @@
   `feed_lang:`. Emits one compact single-line Schema.org JSON-LD object per line; skips noindex, robots noindex/none,
   status/error, utility, and non-HTML pages. Needs site.url for absolute https URLs.{%- endcomment -%}
 {%- if site.url and site.url != "" -%}
-{%- assign _sf_skip = "|error|redirect|twin|llms|llms-full|feed|podcast-feed|robots|indexnow|sitemap|schemamap|schema-feed|pwa-manifest|pwa-sw|pages/offline|" -%}
+{%- assign _sf_skip = "|error|redirect|twin|llms|llms-full|feed|podcast-feed|robots|indexnow|sitemap|schemamap|schema-feed|pwa-manifest|pwa-sw|pages/offline|rsl|json-feed|api-catalog|agent-card|mcp-card|tdmrep|" -%}
 {%- assign _sf_def = site.lang | default: "en" -%}
 {%- assign _sf_all = site.pages -%}
 {%- for _c in site.collections -%}{%- if _c.output -%}{%- assign _sf_all = _sf_all | concat: _c.docs -%}{%- endif -%}{%- endfor -%}

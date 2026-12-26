@@ -28,25 +28,33 @@ export function parseArgs(argv) {
   return opts;
 }
 
+const hasCjk = (s) => /[\u3000-\u9fff\uac00-\ud7af]/.test(String(s || ""));
+
 export function wrapLines(text, maxChars = 34, maxLines = 3) {
-  const words = String(text || "").trim().split(/\s+/).filter(Boolean);
+  const raw = String(text || "").trim();
+  if (!raw) { return []; }
+  const units = hasCjk(raw) ? [...raw] : raw.split(/\s+/).filter(Boolean);
+  const sep = hasCjk(raw) ? "" : " ";
+  const limit = hasCjk(raw) ? Math.max(8, Math.floor(maxChars * 0.65)) : maxChars;
   const lines = [];
   let cur = "";
-  for (const w of words) {
-    const next = cur ? `${cur} ${w}` : w;
-    if (next.length <= maxChars || !cur) { cur = next; }
-    else { lines.push(cur); cur = w; }
-    if (lines.length === maxLines - 1 && cur.length > maxChars) { break; }
+  for (const u of units) {
+    const next = cur ? `${cur}${sep}${u}` : u;
+    if (next.length <= limit || !cur) { cur = next; }
+    else { lines.push(cur); cur = u; }
+    if (lines.length === maxLines - 1 && cur.length > limit) { break; }
   }
   if (cur && lines.length < maxLines) { lines.push(cur); }
-  return lines.map((l, i) => (i === maxLines - 1 && words.join(" ").length > lines.join(" ").length ? `${l.slice(0, maxChars - 1)}…` : l));
+  const full = units.join(sep);
+  return lines.map((l, i) => (i === maxLines - 1 && full.length > lines.join(sep).length ? `${l.slice(0, limit - 1)}…` : l));
 }
 
 export function renderCardSvg(card, opts) {
   const w = opts.width, h = opts.height;
   const titleLines = wrapLines(card.title, 30, 3);
   const titleSvg = titleLines.map((l, i) => `<text x="72" y="${250 + i * 74}" fill="${escXml(opts.fg)}" font-family="system-ui, -apple-system, sans-serif" font-size="60" font-weight="700">${escXml(l)}</text>`).join("\n");
-  const sub = card.subtitle ? `<text x="72" y="${275 + titleLines.length * 74}" fill="${escXml(opts.fg)}" fill-opacity="0.78" font-family="system-ui, -apple-system, sans-serif" font-size="30">${escXml(card.subtitle)}</text>` : "";
+  const subLines = card.subtitle ? wrapLines(card.subtitle, 54, 2) : [];
+  const sub = subLines.map((l, i) => `<text x="72" y="${275 + titleLines.length * 74 + i * 40}" fill="${escXml(opts.fg)}" fill-opacity="0.78" font-family="system-ui, -apple-system, sans-serif" font-size="30">${escXml(l)}</text>`).join("\n");
   const site = card.site ? `<text x="72" y="${h - 72}" fill="${escXml(opts.fg)}" fill-opacity="0.88" font-family="system-ui, -apple-system, sans-serif" font-size="28" font-weight="600">${escXml(card.site)}</text>` : "";
   return [
     `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" role="img" aria-label="${escXml(card.title)}">`,

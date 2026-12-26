@@ -27,7 +27,8 @@
       <prohibits type="usage">{{ _x | xml_escape }}</prohibits>
       {%- endfor -%}{%- endif -%}
       {%- if _pay %}
-      <payment type="{{ _pay.type | default: 'free' | xml_escape }}">
+      {%- assign _pay_type = _pay.type | default: _pay -%}
+      <payment type="{{ _pay_type | default: 'free' | xml_escape }}">
         {%- if _pay.standard %}<standard>{{ _pay.standard | xml_escape }}</standard>{% endif -%}
         {%- if _pay.custom %}<custom>{{ _pay.custom | xml_escape }}</custom>{% endif -%}
       </payment>

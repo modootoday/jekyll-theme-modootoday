@@ -3,18 +3,20 @@
 require "date"
 require "find"
 require "json"
+require "rexml/document"
 require "yaml"
 
 module Modootoday
   module Check
     module Source
-      # Opt-in --code-lint check: validates fenced json, yaml, and yml code blocks
-      # in site Markdown files using stdlib JSON/YAML (adr:modootoday/20261226032502).
+      # Opt-in --code-lint check: validates Jekyll front matter and fenced json, jsonl/ndjson,
+      # yaml/yml, xml/svg, and ruby/rb code blocks in site Markdown using stdlib only.
       module CodeLint
-        PRUNE_DIRS = %w[_site vendor node_modules _includes _layouts _data .git].freeze
-        SKIP_INFO = /\b(invalid|example-error)\b/i
+        PRUNE_DIRS = %w[_site vendor node_modules _includes _layouts _data .git generated].freeze
+        SKIP_INFO = /\b(invalid|example-error|nolint|no-lint|skip)\b/i
         PLACEHOLDER = /\.\.\.|<[a-zA-Z_][a-zA-Z0-9._-]*>|\{\{|\{%/
-        LANGUAGES = %w[json yaml yml].freeze
+        XML_PLACEHOLDER = /\.\.\.|\{\{|\{%/
+        LANGUAGES = %w[json jsonl ndjson yaml yml xml svg ruby rb].freeze
 
         module_function
 
@@ -22,17 +24,22 @@ module Modootoday
           return 0 unless ctx.option?("--code-lint")
 
           checked = 0
+          before = ctx.warns.size
           markdown_files(ctx.src).each do |file|
             rel = ctx.rel(file)
-            each_fence(File.read(file, encoding: "UTF-8", invalid: :replace, undef: :replace)) do |lang, info, line, body|
+            text = File.read(file, encoding: "UTF-8", invalid: :replace, undef: :replace)
+            checked += validate_front_matter(ctx, rel, text)
+            each_fence(ctx, rel, text) do |lang, info, line, body|
               next unless LANGUAGES.include?(lang)
               next if info.match?(SKIP_INFO)
-              next if body.strip.empty? || body.match?(PLACEHOLDER)
+              ph = %w[xml svg].include?(lang) ? XML_PLACEHOLDER : PLACEHOLDER
+              next if body.strip.empty? || body.match?(ph)
 
               checked += 1
               validate_block(ctx, rel, lang, line, body)
             end
           end
+          ctx.code_lint = { "enabled" => true, "checked" => checked, "warnings" => ctx.warns.size - before }
           checked
         end
 
@@ -50,7 +57,17 @@ module Modootoday
           out.sort
         end
 
-        def each_fence(text)
+        def validate_front_matter(ctx, rel, text)
+          return 0 unless (m = text.match(/\A---\r?\n(.*?)\r?\n---\r?\n/m))
+
+          YAML.safe_load(m[1], permitted_classes: [Date, Time])
+          1
+        rescue Psych::SyntaxError => e
+          ctx.warns << "#{rel}:1: invalid YAML front matter (#{e.message.lines.first.to_s.strip})"
+          1
+        end
+
+        def each_fence(ctx, rel, text)
           open_char = nil
           open_len = 0
           lang = ""
@@ -74,15 +91,24 @@ module Modootoday
               buf << raw
             end
           end
+          return unless open_char
+
+          ctx.warns << "#{rel}:#{start_line}: unclosed code fence (#{open_char * open_len})"
         end
 
         def validate_block(ctx, rel, lang, line, body)
-          if lang == "json"
-            JSON.parse(body)
-          else
-            YAML.safe_load(body, permitted_classes: [Date, Time])
+          case lang
+          when "json" then JSON.parse(body)
+          when "jsonl", "ndjson"
+            body.each_line.with_index(1) { |l, i| JSON.parse(l) unless l.strip.empty? }
+          when "yaml", "yml"
+            YAML.respond_to?(:safe_load_stream) ? YAML.safe_load_stream(body, permitted_classes: [Date, Time]) : YAML.parse_stream(body)
+          when "xml", "svg"
+            REXML::Document.new(body)
+          when "ruby", "rb"
+            RubyVM::InstructionSequence.compile(body) if defined?(RubyVM::InstructionSequence)
           end
-        rescue JSON::ParserError, Psych::SyntaxError => e
+        rescue JSON::ParserError, Psych::SyntaxError, REXML::ParseException, SyntaxError => e
           msg = e.message.lines.first.to_s.strip
           ctx.warns << "#{rel}:#{line}: invalid #{lang} code block (#{msg})"
         end

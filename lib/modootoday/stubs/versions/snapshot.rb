@@ -61,7 +61,7 @@ module Modootoday
 
         def extract_body(text)
           m = text.match(/\A---\r?\n.*?\r?\n---\r?\n/m)
-          m ? text.byteslice(m.end(0)..).to_s : text
+          m ? text[m.end(0)..].to_s : text
         end
 
         def plan(src, version, out_opt: nil, noindex: false, force: false)
@@ -75,9 +75,11 @@ module Modootoday
             raise DataError, "snapshot destination already exists: #{prefix} (pass --force to overwrite)"
           end
 
+          custom_prefixes = Array(source.config.dig("modootoday", "versions", "list")).filter_map { |e| e.is_a?(Hash) && e["path"].to_s.start_with?("/") ? "#{e['path'].to_s.delete_prefix('/').chomp('/')}/" : nil }
+          skip_prefixes = ([ "#{prefix}/", "versions/" ] + custom_prefixes).uniq
           desired = {}
           source.files("**/*.md").each do |rel|
-            next if rel == prefix || rel.start_with?("#{prefix}/", "versions/")
+            next if rel == prefix || skip_prefixes.any? { |sp| rel.start_with?(sp) }
 
             reject_symlinks!(src, rel)
             full = File.join(src, rel)

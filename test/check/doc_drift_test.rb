@@ -49,7 +49,7 @@ class DocDriftTest < Minitest::Test
 
       ctx = Modootoday::Check::Context.new(src, site, ["--code-lint"])
       checked = Modootoday::Check::Source::CodeLint.call(ctx)
-      assert_equal 3, checked
+      assert_equal 4, checked
       assert_equal 2, ctx.warns.size
       assert ctx.warns.any? { |w| w.include?("guide.md:8: invalid json code block") }
       assert ctx.warns.any? { |w| w.include?("guide.md:12: invalid yaml code block") }

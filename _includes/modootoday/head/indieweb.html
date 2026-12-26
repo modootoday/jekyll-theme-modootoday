@@ -7,7 +7,24 @@
   {%- endif -%}
   {%- assign _iw_wm = _iw.webmention | append: "" -%}
   {%- assign _iw_wp = _iw_wm | slice: 0, 8 -%}
-  {%- if _iw_wp == "https://" -%}{%- unless _iw_wm contains "@" or _iw_wm contains " " %}
+  {%- if _iw_wp == "https://" -%}
+    {%- assign _iw_auth = _iw_wm | remove_first: "https://" | split: "/" | first -%}
+    {%- unless _iw_auth contains "@" or _iw_wm contains " " %}
   <link rel="webmention" href="{{ _iw_wm | escape }}">
-  {%- endunless -%}{%- endif -%}
+    {%- endunless -%}
+  {%- endif -%}
+  {%- if _iw.rel_me -%}
+    {%- for _me in _iw.rel_me -%}
+      {%- assign _meu = _me | append: "" -%}
+      {%- assign _mep = _meu | slice: 0, 8 -%}
+      {%- if _mep == "https://" -%}{%- unless _meu contains " " %}
+  <link rel="me" href="{{ _meu | escape }}">
+      {%- endunless -%}{%- endif -%}
+    {%- endfor -%}
+  {%- endif -%}
+  {%- if _iw.h_card == true -%}
+    {%- assign _hc_name = site.author.name | default: site.title | escape -%}
+    {%- assign _hc_url = "/" | absolute_url | escape %}
+  <a class="h-card" rel="me" href="{{ _hc_url }}" hidden>{{ _hc_name }}</a>
+  {%- endif -%}
 {%- endif -%}

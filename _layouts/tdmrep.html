@@ -1,0 +1,19 @@
+{%- comment -%}W3C TDM Reservation Protocol (/.well-known/tdmrep.json).
+  Stub .well-known/tdmrep.json with layout: tdmrep and front matter rules: (list of {location, tdm-reservation, tdm-policy})
+  or single location:/tdm_reservation:/tdm_policy:. Requires include: [.well-known] in _config.yml. All values escaped via jsonify.{%- endcomment -%}
+{%- assign _tdm_rules = page.rules -%}
+{%- unless _tdm_rules and _tdm_rules.size > 0 -%}
+  {%- assign _tdm_rules = "single" | split: "," -%}
+{%- endunless -%}
+[{%- for _item in _tdm_rules -%}
+  {%- if forloop.index0 > 0 -%},{%- endif -%}
+  {%- if _item == "single" -%}{%- assign _r = page -%}{%- else -%}{%- assign _r = _item -%}{%- endif -%}
+  {%- assign _loc = _r.location | default: "/" -%}
+  {%- assign _res = _r["tdm-reservation"] | default: _r.tdm_reservation | default: 0 | plus: 0 -%}
+  {%- assign _pol = _r["tdm-policy"] | default: _r.tdm_policy %}
+  {
+    "location": {{ _loc | jsonify }},
+    "tdm-reservation": {{ _res | jsonify }}{% if _pol and _pol != "" %},
+    "tdm-policy": {{ _pol | jsonify }}{% endif %}
+  }{%- endfor %}
+]

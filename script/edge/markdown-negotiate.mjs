@@ -31,7 +31,7 @@ export function parseAccept(header) {
 }
 
 function qualityFor(entries, target) {
-  const [tMain, tSub] = target.split("/");
+  const [tMain] = target.split("/");
   let bestSpec = -1;
   let bestQ = 0;
   for (const { type, q } of entries) {
@@ -53,7 +53,7 @@ export function prefersMarkdown(acceptHeader) {
   const md = qualityFor(entries, "text/markdown");
   const html = qualityFor(entries, "text/html");
   if (!md.explicit || md.q <= 0) { return false; }
-  return md.q >= html.q;
+  return md.q > html.q;
 }
 
 export function isUnsafePath(rawPath) {
@@ -62,8 +62,7 @@ export function isUnsafePath(rawPath) {
   let decoded = rawPath;
   try { decoded = decodeURIComponent(rawPath); } catch { return true; }
   if (decoded.includes("\\") || decoded.includes("\0") || decoded.includes("//")) { return true; }
-  const segs = decoded.split("/");
-  return segs.some((s) => s === "." || s === "..");
+  return decoded.split("/").some((s) => s === "." || s === "..");
 }
 
 export function mapMarkdownCandidates(pathname) {
@@ -78,24 +77,32 @@ export function mapMarkdownCandidates(pathname) {
   return [`${pathname}/index.md`, `${pathname}.md`];
 }
 
-function mergeVary(existing) {
+export function mergeVary(existing) {
   const vals = new Set(String(existing || "").split(",").map((s) => s.trim()).filter(Boolean));
   vals.add("Accept");
   return [...vals].join(", ");
 }
 
+export function withVaryAccept(response) {
+  const headers = new Headers(response.headers);
+  headers.set("Vary", mergeVary(headers.get("vary")));
+  return new Response(response.body, { status: response.status, statusText: response.statusText, headers });
+}
+
+function safeLinkPath(pathname) {
+  return String(pathname || "/").replace(/[\r\n\x00-\x1f<>"]/g, "");
+}
+
 function rawPathname(rawUrl) {
   const afterScheme = String(rawUrl || "").replace(/^[a-zA-Z][a-zA-Z0-9+.-]*:\/\/[^/?#]*/, "");
-  const pathPart = afterScheme.split(/[?#]/, 1)[0];
-  return pathPart || "/";
+  return afterScheme.split(/[?#]/, 1)[0] || "/";
 }
 
 export async function negotiateMarkdown(request, fetchAsset, options = {}) {
   const method = String(request.method || "GET").toUpperCase();
   if (method !== "GET" && method !== "HEAD") { return null; }
   if (!prefersMarkdown(request.headers.get("accept"))) { return null; }
-  const rawPath = rawPathname(request.url);
-  if (isUnsafePath(rawPath)) {
+  if (isUnsafePath(rawPathname(request.url))) {
     return new Response("Bad Request", { status: 400, headers: { "Content-Type": "text/plain; charset=utf-8" } });
   }
   const url = new URL(request.url);
@@ -107,19 +114,17 @@ export async function negotiateMarkdown(request, fetchAsset, options = {}) {
   for (const cand of cands) {
     const res = await fetchAsset(cand);
     if (!res || !res.ok) { continue; }
+    const ct = String(res.headers?.get("content-type") || "").toLowerCase();
+    if (ct.includes("text/html")) { continue; }
     const headers = new Headers();
     headers.set("Content-Type", "text/markdown; charset=utf-8");
     headers.set("Vary", mergeVary(res.headers?.get("vary")));
-    headers.set("Link", `<${url.pathname}>; rel="alternate"; type="text/html"`);
-    if (options.contentUsage) {
-      headers.set("Content-Usage", String(options.contentUsage).replace(/[\r\n]+/g, " ").trim());
-    }
-    if (method === "HEAD") {
-      return new Response(null, { status: 200, headers });
-    }
+    headers.set("Link", `<${safeLinkPath(url.pathname)}>; rel="alternate"; type="text/html"`);
+    if (options.contentUsage) { headers.set("Content-Usage", String(options.contentUsage).replace(/[\r\n]+/g, " ").trim()); }
+    if (options.contentSignal) { headers.set("Content-Signal", String(options.contentSignal).replace(/[\r\n]+/g, " ").trim()); }
     const body = await res.text();
     headers.set("x-markdown-tokens", String(estimateMarkdownTokens(body)));
-    return new Response(body, { status: 200, headers });
+    return new Response(method === "HEAD" ? null : body, { status: 200, headers });
   }
   return null;
 }

@@ -1,12 +1,13 @@
 {%- comment -%}md-components v1 robots.txt, from a stub robots.txt at the site root with front matter layout: robots. ai: allow-all
 (default), block-training or block-all-ai; usage_ai_training: true/false (default true in block-training and block-all-ai,
 emits User-agent: __usage_ai-training); content_usage: {train_ai, ai_use, search} with "y"/"n" (IETF aipref Content-Usage);
+content_signal: {ai_train, search, ai_input} with "yes"/"no" (Cloudflare Content-Signal);
 disallow: paths no crawler may fetch; sitemaps: paths or URLs (default /sitemap.xml with jekyll-sitemap or layout: sitemap),
 or false; schemamap: path or URL (or false) for NLWeb Schema Feeds; the body is appended.
 Crawlers read it only at the host root (adr:modootoday/20261217005009, adr:modootoday/20261219144502, adr:modootoday/20261219144503).{%- endcomment -%}
 {%- assign _ai = page.ai | default: "allow-all" -%}
-{%- assign _train = "GPTBot ClaudeBot Google-Extended Applebot-Extended CCBot meta-externalagent Amazonbot Bytespider AI2Bot Webzio-Extended" | split: " " -%}
-{%- assign _answer = "OAI-SearchBot ChatGPT-User Claude-SearchBot Claude-User PerplexityBot Perplexity-User meta-externalfetcher Amzn-SearchBot Amzn-User" | split: " " -%}
+{%- assign _train = "GPTBot ClaudeBot Google-Extended Applebot-Extended CCBot meta-externalagent Amazonbot Bytespider AI2Bot Webzio-Extended Diffbot Cohere-ai FacebookBot Google-CloudVertexBot" | split: " " -%}
+{%- assign _answer = "OAI-SearchBot ChatGPT-User Claude-SearchBot Claude-User PerplexityBot Perplexity-User meta-externalfetcher Amzn-SearchBot Amzn-User YouBot DuckAssistBot" | split: " " -%}
 {%- assign _block = "" | split: "" -%}
 {%- if _ai == "block-training" or _ai == "block-all-ai" -%}{%- assign _block = _train -%}{%- endif -%}
 {%- if _ai == "block-all-ai" -%}{%- assign _block = _block | concat: _answer -%}{%- endif -%}
@@ -24,12 +25,24 @@ Crawlers read it only at the host root (adr:modootoday/20261217005009, adr:modoo
     {%- endif -%}
   {%- endfor -%}
 {%- endif -%}
+{%- assign _cs = "" -%}
+{%- if page.content_signal -%}
+  {%- assign _cs_keys = "ai_train search ai_input" | split: " " -%}
+  {%- for _sk in _cs_keys -%}
+    {%- assign _sv = page.content_signal[_sk] -%}
+    {%- if _sv == "yes" or _sv == "no" -%}
+      {%- assign _sn = _sk | replace: "_", "-" -%}
+      {%- assign _cs = _cs | append: ", " | append: _sn | append: "=" | append: _sv -%}
+    {%- endif -%}
+  {%- endfor -%}
+{%- endif -%}
 {%- assign _maps = page.sitemaps -%}
 {%- if _maps == nil -%}{%- assign _maps = "" | split: "" -%}
   {%- if site.plugins contains "jekyll-sitemap" or site.gems contains "jekyll-sitemap" -%}{%- assign _maps = "/sitemap.xml" | split: "," -%}
   {%- else -%}{%- assign _sm_pg = site.pages | where: "layout", "sitemap" | first -%}{%- if _sm_pg -%}{%- assign _maps = _sm_pg.url | split: "," -%}{%- endif -%}{%- endif -%}
 {%- elsif _maps == false -%}{%- assign _maps = "" | split: "" -%}
 {%- elsif _maps.first == nil -%}{%- assign _maps = _maps | split: "," -%}{%- endif -%}
+{%- assign _cr = "%0D" | url_decode -%}
 # AI crawler policy: {{ _ai }}
 {%- for _ua in _block %}
 
@@ -43,17 +56,20 @@ Disallow: /
 {%- endif %}
 
 User-agent: *
-{%- if page.disallow -%}{%- for _d in page.disallow %}
-Disallow: {{ _d | relative_url }}
-{%- endfor -%}{%- else %}
+{%- if page.disallow -%}{%- for _d in page.disallow %}{%- assign _dc = _d | strip_newlines | remove: _cr | strip %}{%- if _dc != "" %}
+Disallow: {{ _dc | relative_url }}
+{%- endif -%}{%- endfor -%}{%- else %}
 Allow: /
 {%- endif -%}
 {%- if _cu != "" %}
 Content-Usage: {{ _cu | remove_first: ", " }}
 {%- endif -%}
-{%- assign _cr = "%0D" | url_decode -%}{%- assign _sm = "" -%}
+{%- if _cs != "" %}
+Content-Signal: {{ _cs | remove_first: ", " }}
+{%- endif -%}
+{%- assign _sm = "" -%}
 {%- for _m in _maps -%}{%- assign _mc = _m | strip_newlines | remove: _cr | strip -%}
-  {%- if _mc contains "://" -%}{%- assign _mp = _mc | slice: 0, 8 | downcase -%}{%- if _mp == "https://" -%}{%- assign _sm = _sm | append: "
+  {%- if _mc contains "://" -%}{%- assign _mp8 = _mc | slice: 0, 8 | downcase -%}{%- assign _mp7 = _mc | slice: 0, 7 | downcase -%}{%- if _mp8 == "https://" or _mp7 == "http://" -%}{%- assign _sm = _sm | append: "
 Sitemap: " | append: _mc -%}{%- endif -%}
   {%- elsif site.url and site.url != "" -%}{%- assign _mu = _mc | absolute_url -%}{%- assign _sm = _sm | append: "
 Sitemap: " | append: _mu -%}{%- endif -%}

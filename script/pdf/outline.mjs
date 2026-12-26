@@ -1,5 +1,5 @@
-// Zero-dependency PDF outline (/Outlines) parser: maps bookmarks to 1-based page numbers via pdf-inspect.mjs helpers.
-import { parseObjects, collectPageIds } from "../../test/system/audit/features/pdf-inspect.mjs";
+// Zero-dependency PDF outline (/Outlines) parser: maps bookmarks to 1-based page numbers via ./lib/objects.mjs.
+import { parseObjects, collectPageIds } from "./lib/objects.mjs";
 
 const unescapeLit = (s) => s.replace(/\\([nrtbf()\\]|[0-7]{1,3})/g, (_, e) =>
   /[0-7]/.test(e[0]) ? String.fromCharCode(parseInt(e, 8)) : (({ n: "\n", r: "\r", t: "\t", b: "\b", f: "\f" })[e] ?? e));

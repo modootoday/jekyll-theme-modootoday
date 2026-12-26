@@ -10,7 +10,7 @@ export function normalizeLimit(args = {}) {
 
 export function shardCandidates(lang) {
   const ok = safeLang(lang);
-  return ok ? [`/${ok}/search.json`, "/search.json"] : ["/search.json"];
+  return ok ? [`/${ok}/search.json`, `/search-${ok}.json`, "/search.json"] : ["/search.json"];
 }
 
 export function pageCandidates(raw) {

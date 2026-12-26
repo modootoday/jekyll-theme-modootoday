@@ -36,7 +36,7 @@ module Modootoday
             "schema" => {
               "enabled" => mtc["schema"] != false,
               "strict" => schema.key?("strict") ? schema["strict"] == true : true,
-              "faq" => schema["faq"] == false ? false : "auto",
+              "faq" => schema["faq"] == false ? false : (schema["faq"] == true ? true : "auto"),
             },
             "llms_twins" => {
               "twins_flag" => ctx.option?("--twins"),
@@ -45,7 +45,7 @@ module Modootoday
             "sam" => {
               "enabled" => !mp.empty?,
               "spec_version" => mp["spec_version"].to_s.empty? ? "0.1.0-draft" : mp["spec_version"].to_s,
-              "catalog_present" => !ctx.site.to_s.empty? && File.file?(File.join(ctx.site, ".agent-marketplace/catalog.json")),
+              "catalog_present" => !ctx.site.to_s.empty? && File.file?(File.join(ctx.site, (mp["base"].to_s.empty? ? ".agent-marketplace" : mp["base"].to_s.delete_prefix("/").chomp("/")), "catalog.json")),
             },
             "security" => {
               "csp" => mtc["csp"].to_s == "strict" ? "strict" : "default",
@@ -61,6 +61,8 @@ module Modootoday
           }.tap do |h|
             h["llms_budget"] = ctx.llms_budget if ctx.llms_budget
             h["doc_drift"] = ctx.doc_drift if ctx.doc_drift
+            h["code_lint"] = ctx.code_lint if ctx.code_lint
+            h["freshness"] = ctx.freshness if ctx.freshness
           end
         end
 
@@ -83,6 +85,12 @@ module Modootoday
           end
           if (dd = data["doc_drift"])
             lines << "| doc drift | #{dd['total_drifts'].to_i.zero? ? 'OK' : 'DRIFT'} | paths=#{dd['missing_paths']}, flags=#{dd['unknown_flags']}, symbols=#{dd['missing_symbols']} |"
+          end
+          if (cl = data["code_lint"])
+            lines << "| code lint | #{cl['warnings'].to_i.zero? ? 'OK' : 'WARN'} | checked=#{cl['checked']}, warnings=#{cl['warnings']} |"
+          end
+          if (fr = data["freshness"])
+            lines << "| freshness | #{(fr['stale'].to_i + fr['broken_paths'].to_i).zero? ? 'OK' : 'WARN'} | checked=#{fr['checked']}, stale=#{fr['stale']}, broken=#{fr['broken_paths']} |"
           end
           lines << ""
           unless data["errors"].empty?

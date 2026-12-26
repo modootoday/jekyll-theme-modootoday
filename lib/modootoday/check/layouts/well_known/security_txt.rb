@@ -81,6 +81,7 @@ module Modootoday
           t = val.is_a?(Time) ? val : Time.iso8601(raw.strip)
           now = Time.now.utc
           warns << "#{where}: expires #{t.utc.iso8601} is in the past" if t < now
+          warns << "#{where}: expires #{t.utc.iso8601} is within 30 days" if t >= now && t < now + (30 * 86_400)
           warns << "#{where}: expires #{t.utc.iso8601} is more than #{MAX_EXPIRES_DAYS} days ahead" if t > now + (MAX_EXPIRES_DAYS * 86_400)
         rescue ArgumentError
           errs << "#{where}: expires must be a valid ISO 8601 date-time (got #{val.inspect})"
@@ -107,7 +108,7 @@ module Modootoday
 
         def check_delivery(ctx, stubs)
           inc = Array(ctx.site_cfg["include"]).map(&:to_s)
-          needs_wk = stubs.any? { |rel, _| rel.start_with?(".well-known/") }
+          needs_wk = stubs.any? { |rel, fm| rel.start_with?(".well-known/") || fm["permalink"].to_s.start_with?("/.well-known/") }
           if needs_wk && !inc.include?(".well-known")
             ctx.errs << "_config.yml: include must list .well-known so Jekyll publishes /.well-known/security.txt"
           end

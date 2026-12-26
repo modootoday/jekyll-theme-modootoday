@@ -4,6 +4,7 @@ require "uri"
 require "fileutils"
 require_relative "canonical"
 require_relative "catalog"
+require_relative "v02/discovery"
 
 module Modootoday
   module Marketplace
@@ -71,12 +72,12 @@ module Modootoday
       end
 
       def agent_skills_index(cat)
-        skills = cat["skills"].sort_by { |s| s["name"] }.map do |s|
+        entries = cat["skills"].map do |s|
           pkg = s["packages"]["skillArchive"]
           { "description" => s["description"], "digest" => "sha256:#{pkg['sha256']}",
-            "name" => s["name"], "type" => "archive", "url" => pkg["url"] }
+            "name" => s["name"], "type" => s["type"] || "archive", "url" => pkg["url"] }
         end
-        { "$schema" => SKILLS_SCHEMA, "skills" => skills }
+        V02::Discovery.build_skills_index(entries)
       end
 
       def claude_marketplace(cat, loaded_plugins)

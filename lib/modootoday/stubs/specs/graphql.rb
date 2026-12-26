@@ -81,7 +81,10 @@ module Modootoday
         end
 
         def plan(src, spec_path, out_rel: "graphql-reference")
-          full = File.expand_path(spec_path, src)
+          root = File.expand_path(src)
+          full = File.expand_path(spec_path, root)
+          raise DataError, "graphql schema escapes site root: #{spec_path}" unless full.start_with?("#{root}/")
+          raise DataError, "refusing symlink graphql schema: #{spec_path}" if (File.exist?(full) || File.symlink?(full)) && File.lstat(full).symlink?
           raise DataError, "graphql schema not found: #{full}" unless File.file?(full)
 
           Runner.plan_files(src, pages(parse(File.read(full, encoding: "UTF-8")), out_rel: out_rel))

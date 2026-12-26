@@ -4,6 +4,12 @@
   "title": "modootoday page front matter schema",
   "type": "object",
   "properties": {
+    "apis": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
     "author": {
       "type": [
         "string",
@@ -17,6 +23,12 @@
         "array"
       ]
     },
+    "contents": {
+      "type": [
+        "string",
+        "array"
+      ]
+    },
     "description": {
       "type": "string"
     },
@@ -25,6 +37,9 @@
       "items": {
         "type": "object"
       }
+    },
+    "format": {
+      "type": "string"
     },
     "hero": {
       "type": [
@@ -91,6 +106,7 @@
         "news",
         "news-article",
         "page",
+        "pages/offline",
         "podcast-feed",
         "portfolio",
         "post",
@@ -111,6 +127,7 @@
         "slides",
         "speculation-rules",
         "sponsors",
+        "tdmrep",
         "team",
         "twin",
         "wide"
@@ -137,9 +154,27 @@
         "type": "object"
       }
     },
+    "payment": {
+      "type": [
+        "string",
+        "object"
+      ]
+    },
     "permalink": {
       "type": "string",
       "pattern": "^/"
+    },
+    "permits": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "prohibits": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
     },
     "print": {
       "oneOf": [
@@ -175,11 +210,33 @@
     "redirect_to": {
       "type": "string"
     },
+    "rules": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
     "sections": {
       "type": [
         "array",
         "boolean"
       ]
+    },
+    "series": {
+      "type": "string",
+      "minLength": 1
+    },
+    "series_order": {
+      "type": [
+        "integer",
+        "number"
+      ]
+    },
+    "skills": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
     },
     "source_rev": {
       "type": "string",

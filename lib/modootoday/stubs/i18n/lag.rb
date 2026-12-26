@@ -79,7 +79,7 @@ module Modootoday
         { "missing" => missing, "missing_source_rev" => missing_rev.sort, "stale" => stale.sort_by { |s| s["path"] } }
       end
 
-      def run(src, json: false)
+      def run(src, json: false, check: false)
         data = build(src)
         if json
           puts JSON.generate(data)
@@ -91,7 +91,7 @@ module Modootoday
             r["stale"].each { |s| puts "  [#{lang}] stale: #{s['path']} (#{s['source_rev']} != #{s['expected']})" }
           end
         end
-        0
+        check && data["total_lag"].to_i.positive? ? 1 : 0
       rescue ConfigError => e
         warn "modootoday-stubs: #{e.message}"
         2

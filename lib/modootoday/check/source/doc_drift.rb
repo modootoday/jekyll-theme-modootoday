@@ -4,6 +4,7 @@ require "date"
 require "json"
 require "yaml"
 require_relative "code_lint"
+require_relative "drift_helpers"
 
 module Modootoday
   module Check
@@ -12,8 +13,6 @@ module Modootoday
       # --flags against disk (symlink-safe containment) and optional JSON/YAML manifest
       # (adr:modootoday/20261226032502).
       module DocDrift
-        REPO_PREFIXES = %w[lib script _includes _layouts assets crates].freeze
-        PATH_TOKEN = %r{\A(?:#{REPO_PREFIXES.join('|')})/[A-Za-z0-9._/\-]+\z}
         FLAG_TOKEN = /(?<![A-Za-z0-9\-])--([a-z][a-z0-9\-]*)/
 
         module_function
@@ -47,34 +46,8 @@ module Modootoday
           raise ArgumentError, "--doc-drift manifest parse error (#{e.message.lines.first.to_s.strip})"
         end
 
-        def safe_repo_path(root, rel)
-          return nil unless rel.is_a?(String) && !rel.empty? && !rel.include?("\0") && !rel.include?("\\") && !rel.start_with?("/")
-
-          segs = rel.split("/", -1)
-          return nil if segs.empty? || segs.any? { |s| s.empty? || s == "." || s == ".." }
-
-          expanded_root = File.expand_path(root)
-          cur = expanded_root
-          segs.each do |seg|
-            cur = File.join(cur, seg)
-            return nil unless File.exist?(cur) || File.symlink?(cur)
-            return nil if File.lstat(cur).symlink?
-          end
-          final = File.expand_path(cur)
-          final.start_with?("#{expanded_root}/") ? final : nil
-        end
-
-        def repo_root(src)
-          cur = File.expand_path(src)
-          loop do
-            return cur if REPO_PREFIXES.any? { |p| Dir.exist?(File.join(cur, p)) }
-
-            parent = File.dirname(cur)
-            return File.expand_path(src) if parent == cur
-
-            cur = parent
-          end
-        end
+        def safe_repo_path(root, rel) = DriftHelpers.safe_repo_path(root, rel)
+        def repo_root(src) = DriftHelpers.repo_root(src)
 
         def call(ctx)
           opt = parse_manifest(ctx.argv)
@@ -85,7 +58,11 @@ module Modootoday
           seen_paths = {}
           seen_flags = {}
           missing_paths = check_manifest_paths(ctx, manifest, root, seen_paths)
-          allowed_flags = Array(manifest["flags"]).map { |f| f.to_s.delete_prefix("--") }.uniq
+          allowed_flags = if manifest.key?("flags")
+                            Array(manifest["flags"]).map { |f| f.to_s.delete_prefix("--") }.uniq
+                          else
+                            DriftHelpers.auto_cli_flags
+                          end
           unknown_flags = []
           all_text = scan_markdown(ctx, root, seen_paths, missing_paths, allowed_flags, seen_flags, unknown_flags)
           missing_symbols = Array(manifest["symbols"]).map(&:to_s).reject { |s| s.empty? || all_text.include?(s) }
@@ -122,27 +99,28 @@ module Modootoday
             rel = ctx.rel(file)
             text = File.read(file, encoding: "UTF-8", invalid: :replace, undef: :replace)
             all_text << text << "\n"
-            unfenced = strip_fences(text)
+            unfenced = DriftHelpers.strip_fences(text)
             unfenced.scan(/`([^`\n]+)`/).flatten.each do |tok|
               t = tok.strip
-              next if t.include?("<") || t.include?(">") || t.include?("*") || t.include?("...") || !t.match?(PATH_TOKEN) || seen_paths[t]
+              next if t.include?("<") || t.include?(">") || t.include?("*") || t.include?("...") || !t.match?(DriftHelpers::PATH_TOKEN) || seen_paths[t]
+
               seen_paths[t] = true
               next if safe_repo_path(root, t)
+
               missing_paths << t
               ctx.warns << "#{rel}: doc-drift missing or unsafe repo path `#{t}`"
             end
             next if allowed_flags.empty?
+
             unfenced.scan(FLAG_TOKEN).flatten.each do |flag|
               next if seen_flags[flag] || allowed_flags.include?(flag)
+
               seen_flags[flag] = true
               unknown_flags << "--#{flag}"
               ctx.warns << "#{rel}: doc-drift unknown flag `--#{flag}` (not in manifest)"
             end
           end
           all_text
-        end
-        def strip_fences(text)
-          in_f = false; text.lines.map { |l| l =~ /\A\s*```/ ? (in_f = !in_f; "\n") : (in_f ? "\n" : l) }.join
         end
       end
     end

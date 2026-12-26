@@ -11,7 +11,7 @@ module Modootoday
     module Academic
       # Stdlib-only BibTeX/CSL-JSON converter -> _data/publications.yml + bibliography page (adr:modootoday/20261224135003).
       module Bibtex
-        TYPES = %w[article inproceedings book misc techreport phdthesis].freeze
+        TYPES = %w[article inproceedings book misc techreport phdthesis mastersthesis incollection proceedings booklet manual unpublished].freeze
         DOI_RE = %r{\A10\.\d{4,9}/[-._;()/:A-Za-z0-9]+\z}
         HOST_RE = /\A[a-z0-9](?:[a-z0-9-]*[a-z0-9])?(?:\.[a-z0-9](?:[a-z0-9-]*[a-z0-9])?)*\z/i
         MAX_INPUT_BYTES = 2 * 1024 * 1024
@@ -19,10 +19,9 @@ module Modootoday
         module_function
 
         def safe_out!(out_rel)
-          raw = out_rel.to_s
-          base = raw.chomp("/")
-          bad = raw.include?("\0") || raw.include?("\\") || raw.start_with?("/") || base.empty? || base.split("/").any? { |s| s.empty? || s == "." || s == ".." }
-          raise DataError, "unsafe --out path #{out_rel.inspect}" if bad; base
+          raw = out_rel.to_s; base = raw.chomp("/")
+          raise DataError, "unsafe --out path #{out_rel.inspect}" if raw.include?("\0") || raw.include?("\\") || raw.start_with?("/") || base.empty? || base.split("/").any? { |s| s.empty? || s == "." || s == ".." }
+          base
         end
         def reject_symlinks!(root, rel_path)
           cur = File.expand_path(root)
@@ -128,8 +127,11 @@ module Modootoday
           (["---", "title: Publications", "layout: doc", "print: paper", "---", "", "# Publications", ""] + rows).join("\n") + "\n"
         end
         def plan(src, input_path, out_dir: "publications")
-          out_base, raw = safe_out!(out_dir), read_input!(input_path)
-          sorted = (input_path.to_s.downcase.end_with?(".json") ? parse_csl(raw) : parse_bibtex(raw)).sort_by { |e| [-(e["year"] || 0), e["id"]] }
+          root, raw_in = File.expand_path(src), input_path.to_s
+          full_in = raw_in.start_with?("/") ? raw_in : File.expand_path(raw_in, root)
+          raise DataError, "bibliography escapes site root: #{input_path}" if !raw_in.start_with?("/") && !full_in.start_with?("#{root}/")
+          out_base, raw = safe_out!(out_dir), read_input!(full_in)
+          sorted = (raw_in.downcase.end_with?(".json") ? parse_csl(raw) : parse_bibtex(raw)).sort_by { |e| [-(e["year"] || 0), e["id"]] }
           desired = { "_data/publications.yml" => YAML.dump(sorted), "#{out_base}/index.md" => render_md(sorted) }
           desired.keys.sort.filter_map do |rel|
             full = File.join(src, rel)
