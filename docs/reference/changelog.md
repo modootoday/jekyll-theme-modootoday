@@ -4,7 +4,7 @@ title: Changelog
 description: Every release of the theme, newest first, with a one-line lead for each change and a link to its full notes.
 feed: /changelog.xml
 releases_feed: https://github.com/modootoday/jekyll-theme-modootoday/releases.atom
-last_modified_at: 2026-12-25T21:52:25+00:00
+last_modified_at: 2026-12-26T02:12:02+00:00
 ---
 # Changelog
 
@@ -14,6 +14,8 @@ Every release, newest first, with the opening words of each change. The full ent
 ## 2.9
 
 ### [2.9.0](https://github.com/modootoday/jekyll-theme-modootoday/releases/tag/v2.9.0) – 2026-12-26
+
+2.9.0 completes the agent discovery triangle with opt-in `layout: api-catalog` (RFC 9727 `/.well-known/api-catalog`), `layout: agent-card` (A2A `/.well-known/agent-card.json`), and MCP SEP-1649…
 
 - **Added (3)**
   - Add opt-in link preview popover and backlinks knowledge graph
