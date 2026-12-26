@@ -59,6 +59,7 @@ module Starters
       end
       source = Modootoday::Stubs::Source.new(dir)
       Modootoday::Stubs::Writer.apply(source, Modootoday::Stubs::Plan.new(source, site.stub_kinds).changes)
+      sync_extra_stubs(starter, dir, site)
       dir
     end
 
@@ -127,6 +128,16 @@ module Starters
     def write(dir, path, text)
       FileUtils.mkdir_p(File.dirname(File.join(dir, path)))
       File.binwrite(File.join(dir, path), text)
+    end
+
+    def sync_extra_stubs(starter, dir, site)
+      sync_stub(starter, dir, "--search-vectors", Modootoday::Stubs::Search::Vectors) if site.hybrid_search?
+      sync_stub(starter, dir, "--agent-skill", Modootoday::Stubs::Skills::ThemeSkill) if site.agent_skill?
+    end
+
+    def sync_stub(starter, dir, flag, mod)
+      rc = mod.run(dir, %w[--write --quiet])
+      raise ManifestError, "#{starter.name}: modootoday-stubs #{flag} --write failed (exit #{rc})" unless rc.zero?
     end
   end
 end
