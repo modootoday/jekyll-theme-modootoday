@@ -11,6 +11,7 @@ The content rules have their own version header (`md-components v1`) in [RULES.m
 - Standalone parity, vectors, build hardening, and CSS bundling
 - Tighten asset/link/jsonld checks and add css, a11y, budget, freshness, and sarif
 - Add tdmrep, content-signal, SAM 0.2, SARIF, stubs, and script hardening
+- Harden CSP/TT, add feature CSS, and expand 30-locale i18n
 
 ## [2.10.0] - 2026-12-26
 
