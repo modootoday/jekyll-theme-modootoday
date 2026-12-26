@@ -8,7 +8,7 @@ title: 変更履歴
 description: テーマのすべてのリリースを新しい順に並べた英語の変更履歴ページと、理由や決定まで書いた完全な記録、リリースを購読できる Atom フィードへの道筋を案内します。
 feed: /changelog.xml
 releases_feed: https://github.com/modootoday/jekyll-theme-modootoday/releases.atom
-last_modified_at: 2026-12-26T04:38:18+00:00
+last_modified_at: 2026-12-26T09:46:17+00:00
 ---
 # 変更履歴
 
