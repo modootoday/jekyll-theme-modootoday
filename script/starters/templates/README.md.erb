@@ -35,6 +35,49 @@ bundle exec jekyll serve
 `jekyll serve` downloads the theme from GitHub (remote_theme), so it needs a network connection. The `Gemfile` also installs the theme gem for its two commands.
 <% end -%>
 
+<% if v212? -%>
+## Included features
+
+| Feature | Setting |
+|---|---|
+<% feature_rows.each do |name, value| -%>
+| `<%= name %>` | `<%= value %>` |
+<% end -%>
+
+## 5-minute launch checklist
+
+1. Set your production `url` in `_config.yml` (and add `CNAME` if using a custom domain).
+2. Replace the brand logo, favicon, and `og_image` social card under `assets/images/`.
+3. Update `.well-known/security.txt` contact and `Expires` date (or add one if absent).
+4. Optionally configure edge CSP and Markdown-negotiation response headers on your host.
+
+## Customization map
+
+- `_config.yml` — site identity, `url`, `modootoday` feature flags, and `include:` entries.
+- `_data/nav/` — header (`main.yml`) and footer (`footer.yml`) menus, plus per-language overrides.
+- `_data/i18n/` — site-specific interface string overrides.
+- `assets/images/` — logo, favicon, social cards, and page media.
+- `.well-known/` — discovery files such as `security.txt` and agent metadata.
+
+## Local verification
+
+Every page has a Markdown twin at `<page>/index.md`. After adding, renaming or deleting a page, sync stubs, build and check:
+
+```sh
+bundle exec modootoday-stubs . <%= stub_flags %> --write
+<% if hybrid_search? -%>
+bundle exec modootoday-stubs . --search-vectors --write
+<% end -%>
+<% if agent_skill? -%>
+bundle exec modootoday-stubs . --agent-skill --write
+<% end -%>
+bundle exec jekyll build
+bundle exec modootoday-check . _site <%= check_flags %>
+<% if hybrid_search? -%>
+bundle exec modootoday-stubs . --search-vectors --check
+<% end -%>
+```
+<% else -%>
 ## Add or rename a page
 
 Every page has a Markdown twin at `<page>/index.md`. GitHub Pages runs no plugin that writes it, so each page has a small stub file beside it. After you add, rename or delete a page, write the stubs and check the site:
@@ -44,6 +87,7 @@ bundle exec modootoday-stubs . <%= stub_flags %> --write
 bundle exec jekyll build
 bundle exec modootoday-check . _site <%= check_flags %>
 ```
+<% end -%>
 <% if starter.languages.size > 1 -%>
 
 ## Languages

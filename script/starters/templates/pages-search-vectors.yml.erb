@@ -1,0 +1,2 @@
+      - name: Check search vector shard
+        run: <%= remote? ? 'ruby "$RUNNER_TEMP/mt-cli/exe/modootoday-stubs" . --search-vectors --check' : 'bundle exec modootoday-stubs . --search-vectors --check' %>

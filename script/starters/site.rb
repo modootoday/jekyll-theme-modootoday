@@ -25,8 +25,36 @@ module Starters
     def check_flags = starter.check_flags(remote?)
 
     # The stub kinds this site's settings ask for; the README tells the reader to run the same command.
-    def stub_kinds = [:twins] + (mt["records"] ? [:records] : []) + (mt["aliases"] ? [:aliases] : [])
+    def v212? = Gem::Version.new(theme.version) >= Gem::Version.new("2.12.0")
+    def pwa_enabled? = v212? && mt["pwa"].is_a?(Hash) && mt["pwa"]["enabled"] == true
+    def hybrid_search? = v212? && mt["search"].is_a?(Hash) && mt["search"]["hybrid"] == true
+
+    def agent_skill?
+      return false unless v212?
+      return true if mt["agent_skill"] == true
+      return false if mt["marketplace"].is_a?(Hash)
+
+      Array(@cfg["include"]).any? { |p| p.to_s.sub(%r{\A/+}, "") == ".well-known/agent-skills/index.json" }
+    end
+
+    def stub_kinds = [:twins] + (mt["records"] ? [:records] : []) + (mt["aliases"] ? [:aliases] : []) + (pwa_enabled? ? [:pwa] : [])
     def stub_flags = stub_kinds.map { |k| "--#{k}" }.join(" ")
+
+    # Auto-derived feature matrix rows for the >= 2.12.0 starter README.
+    def feature_rows
+      search = mt["search"].is_a?(Hash) ? "#{mt["search"]["engine"] || "builtin"}#{mt["search"]["hybrid"] == true ? " + hybrid" : ""}" : "builtin"
+      pwa = mt["pwa"].is_a?(Hash) ? (mt["pwa"]["enabled"] == true ? "on" : (mt["pwa"]["enabled"] == "kill" ? "kill" : "off")) : "off"
+      print_val = mt["print"].is_a?(Hash) ? (mt["print"]["pdf"] == true ? "on (pdf)" : "on") : (mt["print"] == true ? "on" : "off")
+      schema_strict = (mt["schema"].is_a?(Hash) ? mt["schema"]["strict"] != false : mt["schema"] != false) ? "on" : "off"
+      well_known = Array(@cfg["include"]).any? { |p| p.to_s.sub(%r{\A/+}, "").start_with?(".well-known") } ? "included" : "off"
+      feeds = mt["feed"] == false ? "off" : (mt["feed"] == true ? "on" : "auto")
+      [
+        ["preset", mt["preset"] || "default"], ["csp", mt["csp"] || "default"],
+        ["schema.strict", schema_strict], ["search", search],
+        ["pwa", pwa], ["print", print_val], ["feeds", feeds],
+        [".well-known", well_known], ["languages", starter.languages.join(", ")],
+      ]
+    end
 
     # Opt-in two-pass Chromium PDF workflow steps (adr:modootoday/20261223091503), gated to >= 1.23.0.
     CJK_LANGS = %w[ko ja zh-CN zh-TW].freeze
@@ -36,6 +64,8 @@ module Starters
     # Opt-in Track B Pagefind index step (adr:modootoday/20261224084504), gated to !remote? and >= 2.2.0.
     def pagefind_enabled? = !remote? && Gem::Version.new(theme.version) >= Gem::Version.new("2.2.0") && mt["search"].is_a?(Hash) && mt["search"]["engine"] == "pagefind"
     def pagefind_steps = pagefind_enabled? ? ERB.new(File.read(File.join(Render::TEMPLATES, "pages-pagefind.yml.erb")), trim_mode: "-").result(binding) : ""
+    # Deterministic search vector shard drift check (adr:modootoday/20261226220002), gated to >= 2.12.0.
+    def search_vectors_steps = hybrid_search? ? ERB.new(File.read(File.join(Render::TEMPLATES, "pages-search-vectors.yml.erb")), trim_mode: "-").result(binding) : ""
     # Opt-in Track B native build bundle step (adr:modootoday/20261225052002), gated to !remote? and >= 2.6.0.
     def native_enabled? = !remote? && Gem::Version.new(theme.version) >= Gem::Version.new("2.6.0") && mt["build"].is_a?(Hash) && mt["build"]["markdown"] == "native"
     def native_steps = native_enabled? ? ERB.new(File.read(File.join(Render::TEMPLATES, "pages-native.yml.erb")), trim_mode: "-").result(binding) : ""

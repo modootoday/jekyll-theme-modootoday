@@ -51,7 +51,7 @@ export async function checkDemos(browser, dir, fails, { serve = (d) => serveSite
       const modules = checkModules(demo.site, readRegistry(), fails, warns);
       const pageTypes = Object.fromEntries(Object.entries(lists.types || {}).map(([type, pages]) => [type, { pages }]));
       const types = checkTypes(demo.site, modules, fails, warns, pageTypes);
-      const csp = lists.csp ? await checkCsp(browser, demo.site, fails, demo.qa, demo.base) : [];
+      const csp = lists.csp ? await checkCsp(browser, demo.site, fails, demo.qa, demo.base, { trustedTypes: process.env.QA_TT === "1" }) : [];
       rows[demo.name] = { ...rows[demo.name], axe: report.axe, shots: report.shots, contrast: report.contrast, types, csp };
     } finally {
       close();
