@@ -102,8 +102,8 @@ export function init(root) {
     const cites = box.querySelector("[data-mt-ask-citations]") || box.appendChild(Object.assign(doc.createElement("ul"), { className: "mt-ask-citations" }));
     status.setAttribute("role", "status");
     status.setAttribute("aria-live", "polite");
-    let cachedChunks = null, activeCtrl = null;
-    cancelBtn?.addEventListener("click", () => activeCtrl?.abort());
+    let cachedChunks = null, activeCtrl = null, cancelled = false;
+    cancelBtn?.addEventListener("click", () => { cancelled = true; activeCtrl?.abort(); });
     const onSubmit = async (ev) => {
       if (ev?.preventDefault) { ev.preventDefault(); }
       const query = String(input?.value || "").trim();
@@ -114,7 +114,7 @@ export function init(root) {
       const timeoutMs = clamp(d.timeoutMs, DEFAULT_TIMEOUT, MAX_TIMEOUT);
       const maxBytes = clamp(d.maxBytes, DEFAULT_BYTES, MAX_BYTES);
       const ctrl = typeof AbortController === "function" ? new AbortController() : null;
-      activeCtrl = ctrl;
+      activeCtrl = ctrl; cancelled = false;
       const timer = ctrl ? win.setTimeout(() => ctrl.abort(), timeoutMs) : null;
       if (btn) { btn.disabled = true; }
       if (cancelBtn) { cancelBtn.hidden = false; }
@@ -137,7 +137,7 @@ export function init(root) {
         renderCitations(doc, cites, data?.citations, pageOrigin);
         status.textContent = d.labelReady || "Answer ready.";
       } catch (err) {
-        status.textContent = err?.name === "AbortError" ? `Request timed out after ${timeoutMs}ms.` : (d.labelFailed || "Request failed.");
+        status.textContent = err?.name === "AbortError" ? (cancelled ? (d.labelCancelled || "Request cancelled.") : `Request timed out after ${timeoutMs}ms.`) : (d.labelFailed || "Request failed.");
       } finally { if (timer != null) { win.clearTimeout(timer); } activeCtrl = null; if (cancelBtn) { cancelBtn.hidden = true; } if (btn) { btn.disabled = false; } }
     };
     input?.addEventListener("keydown", (e) => { if ((e.ctrlKey || e.metaKey) && e.key === "Enter") { onSubmit(e); } });

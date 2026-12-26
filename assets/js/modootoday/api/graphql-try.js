@@ -46,8 +46,8 @@ export function init(root) {
     const outEl = box.querySelector("[data-graphql-out]") || box.appendChild(Object.assign(doc.createElement("div"), { className: "mt-graphql-out" }));
     statusEl.setAttribute("role", "status"); statusEl.setAttribute("aria-live", "polite");
     outEl.setAttribute("dir", "ltr");
-    let ctrl = null;
-    cancelBtn.addEventListener("click", () => ctrl?.abort());
+    let ctrl = null, cancelled = false;
+    cancelBtn.addEventListener("click", () => { cancelled = true; ctrl?.abort(); });
 
     btn.addEventListener("click", async () => {
       const url = validateApiUrl(d.endpoint || d.url || "", { sameOrigin: d.sameOrigin === "true", pageOrigin: win.location?.origin || "" });
@@ -55,6 +55,7 @@ export function init(root) {
       const built = buildGraphQLPayload(queryEl?.value || d.query || "", varsEl?.value || d.variables || "", { queryRequired: d.labelQueryRequired });
       if (built.error) { statusEl.textContent = built.error; return; }
       ctrl = typeof AbortController === "function" ? new AbortController() : null;
+      cancelled = false;
       const timer = ctrl ? win.setTimeout(() => ctrl?.abort(), clampNum(d.timeoutMs, 10000, 30000)) : null;
       btn.disabled = true; cancelBtn.hidden = false;
       statusEl.textContent = d.labelExecuting || "Executing…";
@@ -70,7 +71,7 @@ export function init(root) {
         if (parsed.ok) { outEl.appendChild(renderJsonTree(doc, parsed.value)); }
         else { const pre = doc.createElement("pre"); pre.textContent = res.body; outEl.appendChild(pre); }
       } catch (err) {
-        statusEl.textContent = err?.name === "AbortError" ? (d.labelTimeout || "Request timed out.") : `${d.labelFailed || "Request failed."}: ${err?.message || "network error"}`;
+        statusEl.textContent = err?.name === "AbortError" ? (cancelled ? (d.labelCancelled || "Request cancelled.") : (d.labelTimeout || "Request timed out.")) : `${d.labelFailed || "Request failed."}: ${err?.message || "network error"}`;
       } finally {
         if (timer != null) { win.clearTimeout(timer); }
         ctrl = null; cancelBtn.hidden = true; btn.disabled = false;

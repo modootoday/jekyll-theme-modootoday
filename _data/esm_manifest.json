@@ -2,12 +2,12 @@
   "schema": 1,
   "modules": {
     "/assets/js/modootoday/ai/ask.js": {
-      "hash": "4d79e76ef8a9",
-      "bytes": 8657
+      "hash": "a589894e54c6",
+      "bytes": 8777
     },
     "/assets/js/modootoday/api/graphql-try.js": {
-      "hash": "af8ab022ab92",
-      "bytes": 5059,
+      "hash": "2b0286c6ee12",
+      "bytes": 5185,
       "deps": [
         "/assets/js/modootoday/api/http-client.js",
         "/assets/js/modootoday/api/json-tree.js",
@@ -137,8 +137,8 @@
       "bytes": 3577
     },
     "/assets/js/modootoday/content/code-preview.js": {
-      "hash": "2811a159d1fe",
-      "bytes": 2780
+      "hash": "4de06892eb7f",
+      "bytes": 2903
     },
     "/assets/js/modootoday/content/code-run.js": {
       "hash": "a4b47c521d20",

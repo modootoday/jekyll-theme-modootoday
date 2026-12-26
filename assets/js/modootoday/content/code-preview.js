@@ -13,7 +13,9 @@ const read = (b) => b.dataset.codePreviewSrc
   || b.querySelector("[data-code-preview-source],pre>code")?.textContent || "";
 const wrap = (s) => {
   if (/^\s*(?:<!doctype|<html)/i.test(s)) {
-    return /<head[^>]*>/i.test(s) ? s.replace(/<head[^>]*>/i, (m) => `${m}${INNER_CSP}`) : s.replace(/<html[^>]*>/i, (m) => `${m}<head>${INNER_CSP}</head>`);
+    if (/<head[^>]*>/i.test(s)) return s.replace(/<head[^>]*>/i, (m) => `${m}${INNER_CSP}`);
+    if (/<html[^>]*>/i.test(s)) return s.replace(/<html[^>]*>/i, (m) => `${m}<head>${INNER_CSP}</head>`);
+    return s.replace(/<!doctype[^>]*>/i, (m) => `${m}<head>${INNER_CSP}</head>`);
   }
   return `<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">${INNER_CSP}</head><body>${s}</body></html>`;
 };
