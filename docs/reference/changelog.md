@@ -11,6 +11,16 @@ last_modified_at: 2026-12-26T04:38:48+00:00
 Every release, newest first, with the opening words of each change. The full entries, with the reasons and the decisions they cite, are in [CHANGELOG.md](https://github.com/modootoday/jekyll-theme-modootoday/blob/main/CHANGELOG.md); each version links its release on GitHub. To move a site to a newer release, read [Migrate and upgrade](../guides/upgrade.md). Feed readers can follow [this list as Atom](../changelog.xml), one entry per release, or [GitHub's releases feed](https://github.com/modootoday/jekyll-theme-modootoday/releases.atom).
 
 <!-- spec:docs-index:begin -->
+## 2.11
+
+### [2.11.0](https://github.com/modootoday/jekyll-theme-modootoday/releases/tag/v2.11.0) – 2026-12-26
+
+- **Added (4)**
+  - Standalone parity, vectors, build hardening, and CSS bundling
+  - Tighten asset/link/jsonld checks and add css, a11y, budget, freshness, and sarif
+  - Add tdmrep, content-signal, SAM 0.2, SARIF, stubs, and script hardening
+  - Harden CSP/TT, add feature CSS, and expand 30-locale i18n
+
 ## 2.10
 
 ### [2.10.0](https://github.com/modootoday/jekyll-theme-modootoday/releases/tag/v2.10.0) – 2026-12-26
