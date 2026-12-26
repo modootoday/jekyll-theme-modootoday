@@ -101,6 +101,34 @@ namespace :starters do
     end
   end
 
+  desc "Run modootoday-check --aaa across all starters (or NAME) and print the AAA scorecard table; exits 1 only when AAA_STRICT=1 and a starter scores <95 or fails a Hard Gate"
+  task(:aaa, [:name]) do |_, a|
+    require "json"
+    require "open3"
+    r = starters.call
+    rows = r.manifest.starters.select { |s| a[:name].to_s.empty? || s.name == a[:name] }.map do |s|
+      Dir.mktmpdir do |d|
+        r.one(s, "jekyll4", "#{d}/src")
+        sh "bundle", "exec", "jekyll", "build", "-q", "-s", "#{d}/src", "-d", "#{d}/site"
+        out, _ = Open3.capture2(RbConfig.ruby, "exe/modootoday-check", "#{d}/src", "#{d}/site", "--aaa", "--report=json")
+        JSON.parse(out).merge("name" => s.name)
+      end
+    end
+    puts format("%-14s %5s  %-7s %4s %4s %4s %4s %4s %4s  %s", "Starter", "Score", "Verdict", "Sec", "Disc", "Vis", "Cnt", "UX", "DX", "Failed")
+    puts "-" * 72
+    rows.each do |row|
+      pm = row["pillars"].to_h { |p| [p["id"], p["score"]] }
+      puts format("%-14s %5d  %-7s %4d %4d %4d %4d %4d %4d  %d",
+                  row["name"], row["score"], row["verdict"],
+                  pm["security"].to_i, pm["discovery"].to_i, pm["visual"].to_i,
+                  pm["content"].to_i, pm["ux"].to_i, pm["dx"].to_i, row["failed_gates"].to_i)
+    end
+    if ENV["AAA_STRICT"] == "1"
+      bad = rows.select { |row| row["verdict"] != "PASS" || row["score"].to_i < 95 }
+      abort("starters:aaa: #{bad.map { |b| "#{b['name']} (#{b['score']}, #{b['verdict']})" }.join(', ')}") unless bad.empty?
+    end
+  end
+
   desc "Print each starter repository's description, website and topics as JSON (the maintainer's repository settings)"
   task(:repos) do
     require "json"
