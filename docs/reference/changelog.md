@@ -11,6 +11,15 @@ last_modified_at: 2026-12-25T21:52:25+00:00
 Every release, newest first, with the opening words of each change. The full entries, with the reasons and the decisions they cite, are in [CHANGELOG.md](https://github.com/modootoday/jekyll-theme-modootoday/blob/main/CHANGELOG.md); each version links its release on GitHub. To move a site to a newer release, read [Migrate and upgrade](../guides/upgrade.md). Feed readers can follow [this list as Atom](../changelog.xml), one entry per release, or [GitHub's releases feed](https://github.com/modootoday/jekyll-theme-modootoday/releases.atom).
 
 <!-- spec:docs-index:begin -->
+## 2.9
+
+### [2.9.0](https://github.com/modootoday/jekyll-theme-modootoday/releases/tag/v2.9.0) – 2026-12-26
+
+- **Added (3)**
+  - Add opt-in link preview popover and backlinks knowledge graph
+  - Add api-catalog, agent-card, SEP-1649, pages guard, llms budget, and edge markdown
+  - Add full theme-shell chrome, _config.yml reader, and loopback auto-reload
+
 ## 2.8
 
 ### [2.8.1](https://github.com/modootoday/jekyll-theme-modootoday/releases/tag/v2.8.1) – 2026-12-25
