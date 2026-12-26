@@ -1,7 +1,7 @@
 ---
 lang: ja
 permalink: /ja/recipes/standards/authoring-dx-and-federation/
-source_rev: sha256:000000000000
+source_rev: sha256:a998be278c03
 translation_of: true
 nav_order: 100
 title: スキーマ、開発オーバーレイ、フェデレーション

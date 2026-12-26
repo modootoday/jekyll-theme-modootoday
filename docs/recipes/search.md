@@ -56,7 +56,7 @@ modootoday:
     hybrid: true
 ```
 
-Ranking combines BM25F (`k1=1.2`, `b=0.75`, weights `title: 4`, `headings: 2.5`, `parent: 2`, `tags: 2`, `text: 1`) with cosine similarity over an optional Int8-quantized `search-vec.json` (or `search-<lang>-vec.json`) vector shard. When no vector shard is shipped, it falls back cleanly to BM25F plus character bigram overlap with zero external dependencies, zero `innerHTML`, and zero inline styles.
+Ranking combines BM25F (`k1=1.2`, `b=0.75`, weights `title: 4`, `headings: 2.5`, `parent: 2`, `tags: 2`, `text: 1`) with cosine similarity over an optional Int8-quantized `search-vec.json` (or `search-<lang>-vec.json`) vector shard. When no vector shard is shipped, it falls back cleanly to BM25F plus character bigram overlap with zero external dependencies, zero `innerHTML`, and zero inline styles. Generate deterministic Int8 shards offline with `modootoday-stubs SRC --search-vectors --write` (Ruby) or `jekyll-modootoday build --emit-vectors` (Rust native).
 
 A query starts at two characters, or at one Han, kana or Hangul character (표, 表). In the results, every matched word in the title and the snippet is a `mark`, underlined on a light tint of the primary color (in the one-line snippet, underlined only, so a match cut by the ellipsis leaves no tint); restyle it with `.mt-search-results mark`. The results close when Tab moves focus out of the search box, and Esc clears the query.
 

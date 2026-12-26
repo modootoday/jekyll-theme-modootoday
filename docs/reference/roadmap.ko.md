@@ -2,7 +2,7 @@
 lang: ko
 permalink: /ko/reference/roadmap/
 translation_of: true
-source_rev: sha256:7ca8d2f79127
+source_rev: sha256:b89cf7250ee4
 nav_order: 50
 title: 로드맵
 description: 테마가 지금 지원하는 것, 동작하는 환경과 버전, 다음에 계획한 작업의 주제를 정리합니다. 작업 진행은 저장소의 이슈에서 따라갈 수 있습니다.
@@ -50,6 +50,9 @@ last_modified_at: 2026-12-25T19:25:56+00:00
 - `2.6.0` 이중 트랙 빌드 엔진과 8-크레이트 네이티브 워크스페이스([가이드](../recipes/standards/print-academic-and-scale.ko.md#4-이중-트랙-빌드-엔진과-네이티브-워크스페이스)): 선택형 `modootoday.build`(`_data/build_index.json` 스키마 v1, `baseurl` 지원 `NavCache`, `DiffCache`, 페이지·포스트/컬렉션 문서 `OutputCache`, `TransformBridge`, `modootoday-stubs --precompute`, 파일 샤딩 `modootoday-check --jobs=N`)와 순수 Ruby gem 설치를 유지하는 선택형 8-크레이트 Rust 워크스페이스(`crates/jekyll-modootoday-*`, `transform` 및 9번째 C-ABI 심볼 `jekyll_modootoday_transform_html`, `SafeRoot` 디렉터리 캐시 + 직접 `write_all`, `rayon::join` + `global_digest` 생략, 병렬 `scan.rs`, `build --baseurl --flat-urls`, `audit --baseurl=PREFIX`) 및 3타깃(`linux-x86_64`, `linux-arm64`, `macos-arm64`) Sigstore 증명 릴리스 아카이브.
 - `2.7.0` 네이티브 DX, 구문 강조, 규모 샤딩, 저작 UX: 순수 안전 Rouge 호환 Rust 하이라이터, `flat_urls` 디렉터리 샤딩(`--shard-depth=1|2`), 언어별 Search v2 샤드(`search*.json`), `jekyll-modootoday watch`, `jekyll-modootoday-native` CLI(`install`/`doctor`/`path`), 병렬 `push` 테스트를 포함한 4타깃 릴리스 매트릭스(`+ windows-x86_64`), `serve.rb --native`, 셸 프롬프트 제거 복사·줄 바꿈 전환·`.mt-code-terminal`·구문 대비 테스트, `modootoday-check --freshness[=DAYS]`, `modootoday-stubs --eject=<ns>/<id>|list`, MCP Skills(`skills/list`, `skill://`), 확장된 선언형 WebMCP 폼, 명령 팔레트 `<mark>` 스니펫 및 빠른 동작.
 - `2.8.0` 표준, 피드백 UX, 문서 시리즈, 네이티브 미리보기 서버: `layout: rsl`(RSL 1.0) + `robots.html` `license:`, `layout: json-feed`(JSON Feed 1.1), `layout: mcp-card`(`.well-known/mcp.json`), `modootoday.page_actions.open_in`(`claude`/`chatgpt`/`perplexity`), 추적 없는 `modootoday.feedback.endpoint` + `comment:`(`feedback.js`), `doc` `series:`/`series_order:` + `doc_reading_time`(`ko` 분당 400자), 25개 언어 순수 안전 Rust 하이라이터, Tier-3 `--theme-shell` 엄격 CSP HTML 셸, `/__mt_reload` SSE 라이브 리로드를 갖춘 루프백 `jekyll-modootoday serve`.
+- `2.9.0` 에이전트 탐색, 에지 협상, 지식 UX, 전체 Tier-3 크롬: `layout: api-catalog`(RFC 9727 `/.well-known/api-catalog`), `layout: agent-card`(A2A `/.well-known/agent-card.json`), MCP SEP-1649 `/.well-known/mcp/server-card.json`, `pages.yml` `include-hidden-files: true` 가드, `modootoday-check --llms-budget[=TOKENS]`, 배포 가능한 `script/edge/markdown-negotiate.mjs` + Worker/Vercel/Deno 어댑터, 선택형 `modootoday.link_preview`·`modootoday.backlinks_graph`, Rust 네이티브 `_config.yml` 기본값(`--title`/`--lang`/`--preset`)·전체 `--theme-shell` 크롬·루프백 `/__mt_reload.js` 자동 리로드.
+- `2.10.0` 오프라인 하이브리드 검색, 샌드박스 JS 실행기, 문서 테스트, SEP-1649 v1, 무Jekyll 단독 실행: 선택형 `modootoday.search.hybrid`(`chrome/search/hybrid.js` BM25F + 선택형 `search-vec.json` 코사인 및 바이그램 폴백), 선택형 `modootoday.code_run`(`src/components/content/code-run/`, Trusted Types `modootoday-code-run`, `sandbox="allow-scripts"`), `layout: mcp-card`의 `format: sep-1649`, `modootoday-check --code-lint`·`--doc-drift[=MANIFEST]`, Rust 네이티브 `--theme-root=DIR`·`--emit-feeds`·`--no-feeds`(단독 `feed.xml`/`feed.json`/`robots.txt` + 증분 테마·사이트 자산 복사), JS 자산 상한 최적화(`59`개 컴포넌트).
+- `2.11.0` 전체 갭 해소 — 단독 패리티·표준·프런트엔드/TT 보안·현지화·CI 강화: Cloudflare `Content-Signal`(`layout: robots`의 `content_signal`), 선택형 W3C `layout: tdmrep`(`/.well-known/tdmrep.json`), SARIF 2.1.0(`--report=sarif --output=PATH`), 오프라인 Int8 벡터 생성기(`--search-vectors`, `--emit-vectors`), 공식 테마 스킬 생성기(`--agent-skill`, `docs/.well-known/agent-skills/` 발행), 사전 컴파일 CSS 번들(`script/assets/css-bundle.rb`, `--css-dir`), 네이티브 단독 패리티(`--site-url`, `--no-twins`, `--no-diff-cache`, `--llms-budget`, `--freshness`), CI `QA_TT=1` 강제 감사, 누락된 기능 CSS 시트 9개, 30개 언어 JS 레이블.
 
 ## 호환성
 

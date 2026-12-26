@@ -25,6 +25,7 @@ jobs:
   build:
     name: ${{ matrix.starter }} (${{ matrix.stack }})
     runs-on: ubuntu-24.04
+    timeout-minutes: 15
     strategy:
       fail-fast: false
       matrix:
@@ -100,6 +101,7 @@ jobs:
     name: ${{ matrix.starter }} (actions/jekyll-build-pages)
     if: github.event_name == 'push' || github.event.pull_request.head.repo.full_name == github.repository
     runs-on: ubuntu-24.04
+    timeout-minutes: 15
     strategy:
       fail-fast: false
       matrix:
@@ -139,6 +141,7 @@ jobs:
   showcase:
     name: ${{ matrix.starter }} demo audit
     runs-on: ubuntu-24.04
+    timeout-minutes: 15
     strategy:
       fail-fast: false
       matrix:

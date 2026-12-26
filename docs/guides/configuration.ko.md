@@ -2,7 +2,7 @@
 lang: ko
 permalink: /ko/guides/configuration/
 translation_of: true
-source_rev: sha256:33e6d85b5658
+source_rev: sha256:5a811dde1701
 nav_order: 20
 title: 설정
 description: _config.yml의 modootoday 키 아래에 두는 사이트 전체 설정을 모두 정리하고, 각 설정의 기본값, 바뀌는 점, 자세히 설명하는 페이지를 알려 줍니다.
@@ -28,7 +28,7 @@ modootoday:
   nav: main
 ```
 
-설명이 굵은 릴리스 번호로 시작하는 행은 그 번호의 릴리스가 추가한 키, 또는 기존 키의 새 형식(`edit_url: auto` 등)입니다. 더 오래된 gem에 고정한 사이트에는 아직 없습니다. **1.8** 표시가 있는 키는 `llms`, **1.7** 표시가 있는 키는 `heading_anchors`, `og_image`, `pwa`, `edit_url`, `feedback`, `build_link`, `banner`, `print`이고, **1.11** 표시가 있는 키는 `color`, `view_transitions`, `embed_consent`, `preset`이고, **1.13** 표시가 있는 키는 `feed`, `tabs_sync`, `zoom`, `reading_progress`, `content_visibility`이고, **1.14** 표시가 있는 키는 `robots`, `translation_lag`, `webmcp`, `marketplace`이고, **1.16** 표시가 있는 키는 `comments`, **1.20** 표시가 있는 키는 `versions`, **1.21**·**1.22**·**1.23** 확장은 `print`, **1.24** 표시가 있는 키는 `backlinks`(`search`, `marketplace` 선택형 확장 포함), **2.2** 표시가 있는 키는 `analytics`(`asset_version: hash` CSS 해싱 및 `search.engine: pagefind` 포함), **2.5** 표시가 있는 키는 `ai_search`와 `indieweb`, **2.8** 표시가 있는 키는 `doc_reading_time`(`page_actions`, `feedback` 선택형 확장 포함), **2.9** 표시가 있는 키는 `link_preview`와 `backlinks_graph`, **2.10** 표시가 있는 키는 `search.hybrid`와 `code_run`입니다. 릴리스마다 추가된 내용은 [마이그레이션과 업그레이드](upgrade.ko.md#업그레이드)에 있습니다.
+설명이 굵은 릴리스 번호로 시작하는 행은 그 번호의 릴리스가 추가한 키, 또는 기존 키의 새 형식(`edit_url: auto` 등)입니다. 더 오래된 gem에 고정한 사이트에는 아직 없습니다. **1.8** 표시가 있는 키는 `llms`, **1.7** 표시가 있는 키는 `heading_anchors`, `og_image`, `pwa`, `edit_url`, `feedback`, `build_link`, `banner`, `print`이고, **1.11** 표시가 있는 키는 `color`, `view_transitions`, `embed_consent`, `preset`이고, **1.13** 표시가 있는 키는 `feed`, `tabs_sync`, `zoom`, `reading_progress`, `content_visibility`이고, **1.14** 표시가 있는 키는 `robots`, `translation_lag`, `webmcp`, `marketplace`이고, **1.16** 표시가 있는 키는 `comments`, **1.20** 표시가 있는 키는 `versions`, **1.21**·**1.22**·**1.23** 확장은 `print`, **1.24** 표시가 있는 키는 `backlinks`(`search`, `marketplace` 선택형 확장 포함), **2.2** 표시가 있는 키는 `analytics`(`asset_version: hash` CSS 해싱 및 `search.engine: pagefind` 포함), **2.5** 표시가 있는 키는 `ai_search`와 `indieweb`, **2.8** 표시가 있는 키는 `doc_reading_time`(`page_actions`, `feedback` 선택형 확장 포함), **2.9** 표시가 있는 키는 `link_preview`와 `backlinks_graph`, **2.10** 표시가 있는 키는 `search.hybrid`와 `code_run`입니다. **2.11**은 `layout: robots`의 `content_signal`, `layout: tdmrep`, 오프라인 `search-vec.json` 생성(`--search-vectors` / `--emit-vectors`), 사전 컴파일 CSS 번들, 기능 CSS 시트 9개, 30개 언어 JS 레이블을 더합니다. 릴리스마다 추가된 내용은 [마이그레이션과 업그레이드](upgrade.ko.md#업그레이드)에 있습니다.
 
 | 키 | 기본값 | 하는 일 |
 |---|---|---|

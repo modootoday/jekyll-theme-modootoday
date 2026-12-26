@@ -1,7 +1,7 @@
 ---
 lang: ja
 permalink: /ja/recipes/media/indieweb-slides-and-charts/
-source_rev: sha256:000000000000
+source_rev: sha256:42467a8ae374
 translation_of: true
 nav_order: 40
 title: IndieWeb・スライド・対話型チャート

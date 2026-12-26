@@ -29,6 +29,7 @@ jobs:
   render:
     name: docs diagrams are fresh
     runs-on: ubuntu-24.04
+    timeout-minutes: 15
     outputs:
       stale: ${{ steps.list.outputs.stale }}
     steps:
@@ -77,6 +78,7 @@ jobs:
     needs: render
     if: github.event_name == 'workflow_dispatch' && inputs.commit && needs.render.outputs.stale == '1'
     runs-on: ubuntu-24.04
+    timeout-minutes: 5
     permissions:
       contents: write
     steps:

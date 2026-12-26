@@ -2,7 +2,7 @@
 lang: ko
 permalink: /ko/reference/showcase/
 translation_of: true
-source_rev: sha256:704f64596705
+source_rev: sha256:fd1e8c876d6c
 nav_order: 30
 title: 스타터 데모 쇼케이스
 description: 스타터의 라이브 데모에 테마 이름과 문서 링크를 담은 막대나 알약을 보여 주고, 복사한 사이트에는 나오지 않게 하는 방법을 설명합니다.

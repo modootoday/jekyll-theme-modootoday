@@ -1,9 +1,9 @@
 ---
 id: adr:modootoday/20261226080002
 title: Content-Signal, W3C TDMRep, SARIF 2.1.0, offline search-vec generator, official SKILL.md, SAM 0.2.0 alignment, and CLI fixes
-status: draft
+status: active
 created: 2026-12-26T08:00:00Z
-updated: 2026-12-26T08:00:00Z
+updated: 2026-12-26T08:35:00Z
 rel:
   governs: [_layouts, _includes/modootoday/meta, _includes/modootoday/head, lib/modootoday, script/edge, script/mcp, script/pdf, script/media, script/schema, schemas, jekyll-theme-modootoday.gemspec]
   depends_on: [adr:modootoday/20261219133600, sot:modootoday/technical-standards, adr:modootoday/20261226032502]

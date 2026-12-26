@@ -2,7 +2,7 @@
 lang: ja
 permalink: /ja/guides/agents/
 translation_of: true
-source_rev: sha256:41e6bc34afcc
+source_rev: sha256:f3b53d2722c1
 nav_order: 60
 title: AI エージェント
 description: ページごとの Markdown 版、URL エイリアス、llms.txt、llms-full.txt を公開し、AI エージェントがサイトを書いたとおりに読めるようにします。
@@ -170,7 +170,7 @@ export default {
 };
 ```
 
-RFC 9116 の脆弱性報告メタデータは、`include: [.well-known]` のうえで `.well-known/security.txt` スタブ（`layout: security-txt`、`contact: https://example.com/security-contact`、ISO 8601 の `expires:`）を追加してください。W3C TDMRep（`/.well-known/tdmrep.json`）はテーマコアに含めません。
+RFC 9116 の脆弱性報告メタデータは、`include: [.well-known]` のうえで `.well-known/security.txt` スタブ（`layout: security-txt`、`contact: https://example.com/security-contact`、ISO 8601 の `expires:`）を追加してください。W3C TDMRep（`/.well-known/tdmrep.json`）は `layout: tdmrep` スタブ（`include: [.well-known]`）で公開できます。
 
 ### RSL と MCP サーバーカード
 
@@ -179,3 +179,4 @@ RFC 9116 の脆弱性報告メタデータは、`include: [.well-known]` のう�
 - **API カタログ（`layout: api-catalog`、RFC 9727）**: front matter の `anchor:` と `apis:` から `/.well-known/api-catalog`（`application/linkset+json`）を公開します（`include: [.well-known]`）。
 - **A2A エージェントカード（`layout: agent-card`）**: `agent_name:`（または `title:`。Jekyll が `page.name` をファイル名で上書きするため）、`description:`、`url:`、`version:`、任意の `skills:` で `/.well-known/agent-card.json` を公開します（`include: [.well-known]`）。
 - **Pages 隠しファイル警告とトークン予算**: `modootoday-check` は `.well-known/` スタブが `include-hidden-files: true` のない `actions/upload-pages-artifact@` と併用されている場合に警告し、`--llms-budget[=TOKENS]`（既定 `100000`）でビルド済み `llms*.txt` のトークン見積もり（`ceil(ascii/4 + non_ascii/1.5)`）を検証します。
+- **Content-Signal と公式テーマスキル**: `layout: robots` は Cloudflare `content_signal: {ai_train, search, ai_input}`（`yes`/`no`）を受け付けます。`modootoday-stubs SRC --agent-skill --write` で AI コーディングエージェント向けの `.well-known/agent-skills/index.json` と `jekyll-theme-modootoday/SKILL.md` を公開できます。

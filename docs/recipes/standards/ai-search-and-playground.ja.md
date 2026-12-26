@@ -1,7 +1,7 @@
 ---
 lang: ja
 permalink: /ja/recipes/standards/ai-search-and-playground/
-source_rev: sha256:000000000000
+source_rev: sha256:9ea4c58569d3
 translation_of: true
 nav_order: 90
 title: AI 検索と API プレイグラウンド

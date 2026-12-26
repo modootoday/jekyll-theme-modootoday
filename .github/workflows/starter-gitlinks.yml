@@ -19,6 +19,7 @@ jobs:
     name: move the starter gitlinks
     if: github.repository == 'modootoday/jekyll-theme-modootoday'
     runs-on: ubuntu-24.04
+    timeout-minutes: 15
     permissions:
       contents: write
     env:

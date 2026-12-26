@@ -2,7 +2,7 @@
 lang: ja
 permalink: /ja/guides/configuration/
 translation_of: true
-source_rev: sha256:33e6d85b5658
+source_rev: sha256:5a811dde1701
 nav_order: 20
 title: 設定
 description: _config.yml の modootoday キーに書くサイト全体の設定をすべてまとめ、それぞれの既定値、変わる点、詳しく説明しているページを示します。
@@ -28,7 +28,7 @@ modootoday:
   nav: main
 ```
 
-説明が太字のリリース番号で始まる行は、その番号のリリースで追加されたキー、または既存のキーの新しい形(`edit_url: auto` など)です。古い gem に固定したサイトにはまだありません。**1.8** の印が付いたキーは `llms`、**1.7** の印が付いたキーは `heading_anchors`、`og_image`、`pwa`、`edit_url`、`feedback`、`build_link`、`banner`、`print`、**1.11** の印が付いたキーは `color`、`view_transitions`、`embed_consent`、`preset`、**1.13** の印が付いたキーは `feed`、`tabs_sync`、`zoom`、`reading_progress`、`content_visibility`、**1.14** の印が付いたキーは `robots`、`translation_lag`、`webmcp`、`marketplace`、**1.16** の印が付いたキーは `comments`、**1.20** の印が付いたキーは `versions`、**1.21**・**1.22**・**1.23** の拡張は `print`、**1.24** の印が付いたキーは `backlinks`（`search`・`marketplace` の任意拡張を含む）、**2.2** の印が付いたキーは `analytics`（`asset_version: hash` の CSS ハッシュ化と `search.engine: pagefind` を含む）、**2.5** の印が付いたキーは `ai_search` と `indieweb`、**2.8** の印が付いたキーは `doc_reading_time`（`page_actions`・`feedback` の任意拡張を含む）、**2.9** の印が付いたキーは `link_preview` と `backlinks_graph`、**2.10** の印が付いたキーは `search.hybrid` と `code_run` です。リリースごとの追加内容は[移行とアップグレード](upgrade.ja.md#アップグレード)にあります。
+説明が太字のリリース番号で始まる行は、その番号のリリースで追加されたキー、または既存のキーの新しい形(`edit_url: auto` など)です。古い gem に固定したサイトにはまだありません。**1.8** の印が付いたキーは `llms`、**1.7** の印が付いたキーは `heading_anchors`、`og_image`、`pwa`、`edit_url`、`feedback`、`build_link`、`banner`、`print`、**1.11** の印が付いたキーは `color`、`view_transitions`、`embed_consent`、`preset`、**1.13** の印が付いたキーは `feed`、`tabs_sync`、`zoom`、`reading_progress`、`content_visibility`、**1.14** の印が付いたキーは `robots`、`translation_lag`、`webmcp`、`marketplace`、**1.16** の印が付いたキーは `comments`、**1.20** の印が付いたキーは `versions`、**1.21**・**1.22**・**1.23** の拡張は `print`、**1.24** の印が付いたキーは `backlinks`（`search`・`marketplace` の任意拡張を含む）、**2.2** の印が付いたキーは `analytics`（`asset_version: hash` の CSS ハッシュ化と `search.engine: pagefind` を含む）、**2.5** の印が付いたキーは `ai_search` と `indieweb`、**2.8** の印が付いたキーは `doc_reading_time`（`page_actions`・`feedback` の任意拡張を含む）、**2.9** の印が付いたキーは `link_preview` と `backlinks_graph`、**2.10** の印が付いたキーは `search.hybrid` と `code_run` です。**2.11** では `layout: robots` の `content_signal`、`layout: tdmrep`、オフライン `search-vec.json` 生成（`--search-vectors` / `--emit-vectors`）、事前コンパイル CSS バンドル、機能別 CSS シート 9 件、30 言語 JS ラベルが加わります。リリースごとの追加内容は[移行とアップグレード](upgrade.ja.md#アップグレード)にあります。
 
 | キー | 既定値 | 役割 |
 |---|---|---|

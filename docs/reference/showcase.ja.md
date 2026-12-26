@@ -2,7 +2,7 @@
 lang: ja
 permalink: /ja/reference/showcase/
 translation_of: true
-source_rev: sha256:704f64596705
+source_rev: sha256:fd1e8c876d6c
 nav_order: 30
 title: スターターのデモのショーケース
 description: スターターのライブデモに、テーマ名とドキュメントへのリンクを載せたバーかピルを表示し、そこからコピーしたサイトには出さない方法を説明します。

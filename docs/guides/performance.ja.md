@@ -2,7 +2,7 @@
 lang: ja
 permalink: /ja/guides/performance/
 translation_of: true
-source_rev: sha256:e5a615a79f17
+source_rev: sha256:e51bd4629a66
 nav_order: 75
 title: パフォーマンス
 description: ページごとに読み込むファイル、CDN で長くキャッシュするためのバージョン付きアセット URL、CI が守るサイズ予算を説明し、サイトを軽く保つ方法を示します。
@@ -16,7 +16,7 @@ last_modified_at: 2026-12-22T02:27:07+00:00
 
 | アセット | 読み込むページ |
 |---|---|
-| `assets/css/modootoday.css` (コアシート: トークン、基本要素、ヘッダー、ナビゲーション、テーマ切り替えボタン) | すべてのページ |
+| `assets/css/modootoday.scss`（`modootoday.css` にコンパイルされるコアシート: トークン、基本要素、ヘッダー、ナビゲーション、テーマ切り替えボタン） | すべてのページ |
 | コンポーネントシート (`content/code`、`chrome/doc-nav`、`content/inline`、`marketing/hero`、`content/extras`、`media/figure`、`chrome/banner`、`chrome/footer`)。コアシートのすぐ後に読み込む | 本文かページ下部がそのシートを使うページ |
 | コンテキストシート (`docs/doc`、`chrome/search`、`content/loading`、`content/lists`、`content/anchor`、`structure/bleed`、`chrome/terminal`、`media/visual`、`media/zoom`、`data/filter`、`data/table`、`data/table-stack`) | レイアウトか本文がそのシートを使うページ |
 | セクションシート (`tabs`、`faq`、`pricing` など) | `sections:` でそのコンポーネントを使うページ |

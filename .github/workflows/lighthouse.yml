@@ -23,6 +23,7 @@ jobs:
   lighthouse-build:
     name: Lighthouse docs build
     runs-on: ubuntu-24.04
+    timeout-minutes: 15
     env:
       BUNDLE_GEMFILE: ${{ github.workspace }}/gemfiles/github-pages.gemfile
     steps:
@@ -47,6 +48,7 @@ jobs:
     name: Lighthouse budget shard (${{ matrix.shard }})
     needs: lighthouse-build
     runs-on: ubuntu-24.04
+    timeout-minutes: 20
     strategy:
       fail-fast: false
       matrix:
@@ -94,6 +96,7 @@ jobs:
     if: always()
     needs: [lighthouse-build, lighthouse-shard]
     runs-on: ubuntu-24.04
+    timeout-minutes: 5
     steps:
       - uses: actions/checkout@v7
         if: needs.lighthouse-build.result == 'success' && needs.lighthouse-shard.result == 'success'
@@ -131,6 +134,7 @@ jobs:
   starters:
     name: Lighthouse ${{ matrix.starter }} demo (median of 3)
     runs-on: ubuntu-24.04
+    timeout-minutes: 20
     strategy:
       fail-fast: false
       matrix:
@@ -152,12 +156,14 @@ jobs:
           node-version: 24
       - name: Demo build
         run: bundle exec rake "starters:demo[${{ matrix.starter }},$RUNNER_TEMP/demo]"
+      - name: Install lighthouse@13 once
+        run: npm --prefix "$RUNNER_TEMP/lh" install --no-save --no-audit --no-fund lighthouse@13
       - name: Run Lighthouse
         run: |
           demo="$RUNNER_TEMP/demo/${{ matrix.starter }}"
           export BASE="$(ruby -rjson -e 'puts JSON.parse(File.read(ARGV[0]))["base"]' "$demo.json")"
           export PAGES="$(ruby -rjson -e 'puts JSON.parse(File.read(ARGV[0]))["qa"].map { |p| p.empty? ? "." : p }.join(" ")' "$demo.json")"
-          CHROME_PATH="$(command -v google-chrome)" SKIP=seo test/system/lighthouse/lighthouse.sh "$demo" qa-out/lighthouse-${{ matrix.starter }}
+          LH_BIN="$RUNNER_TEMP/lh/node_modules/.bin/lighthouse" CHROME_PATH="$(command -v google-chrome)" SKIP=seo test/system/lighthouse/lighthouse.sh "$demo" qa-out/lighthouse-${{ matrix.starter }}
       - name: Check budget
         run: node test/system/lighthouse/budget.mjs qa-out/lighthouse-${{ matrix.starter }} --skip seo
       - uses: actions/upload-artifact@v7

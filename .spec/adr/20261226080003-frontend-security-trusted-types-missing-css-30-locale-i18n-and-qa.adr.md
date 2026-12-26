@@ -1,9 +1,9 @@
 ---
 id: adr:modootoday/20261226080003
 title: Frontend strict CSP and Trusted Types hardening, missing feature CSS, 30-locale i18n, UX/a11y/RTL fixes, and Playwright QA
-status: draft
+status: active
 created: 2026-12-26T08:00:00Z
-updated: 2026-12-26T08:00:00Z
+updated: 2026-12-26T08:35:00Z
 rel:
   governs: [assets/js/modootoday, assets/css/modootoday, _sass/modootoday, src/components, _layouts, _includes/modootoday, i18n, test/js, test/system/audit]
   depends_on: [adr:modootoday/20261219133600, sot:modootoday/technical-standards, adr:modootoday/20261226032503]
