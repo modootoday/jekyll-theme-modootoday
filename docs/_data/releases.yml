@@ -2,6 +2,9 @@
 - version: 2.9.0
   date: '2026-12-26'
   url: https://github.com/modootoday/jekyll-theme-modootoday/releases/tag/v2.9.0
+  summary: '2.9.0 completes the agent discovery triangle with opt-in `layout: api-catalog`
+    (RFC 9727 `/.well-known/api-catalog`), `layout: agent-card` (A2A `/.well-known/agent-card.json`),
+    and MCP SEP-1649…'
   sections:
   - name: Added
     count: 3
