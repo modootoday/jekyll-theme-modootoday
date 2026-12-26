@@ -15,7 +15,7 @@ test("hybrid.js: BM25F constants, tokenization, cosine, and shard URL mapping", 
   const h = await load("chrome/search/hybrid.js");
   assert.strictEqual(h.BM25F_K1, 1.2);
   assert.strictEqual(h.BM25F_B, 0.75);
-  assert.deepStrictEqual(h.tokenize("Guide: 표 쓰기 v2"), ["guide", "표", "쓰", "기", "v2"]);
+  assert.deepStrictEqual(h.tokenize("Guide: 표 쓰기 v2"), ["guide", "표", "쓰", "기", "쓰기", "v2"]);
   assert.strictEqual(h.cosine(new Int8Array([100, 0]), new Int8Array([50, 0])), 1);
   assert.strictEqual(h.cosine([1, 0], [0, 1]), 0);
   assert.strictEqual(h.cosine([0, 0], [1, 1]), 0);
@@ -23,6 +23,7 @@ test("hybrid.js: BM25F constants, tokenization, cosine, and shard URL mapping", 
   assert.strictEqual(h.vectorShardUrl("/search.json"), "/search-vec.json");
   assert.strictEqual(h.vectorShardUrl("/ko/search.json"), "/ko/search-vec.json");
   assert.strictEqual(h.vectorShardUrl("/search-ko.json"), "/search-ko-vec.json");
+  assert.strictEqual(h.vectorShardUrl("/ko/search.json?v=123"), "/ko/search-vec.json?v=123");
 });
 
 test("hybrid.js: BM25F ranks title field above body repetitions and bigram fallback works", async () => {
@@ -51,6 +52,7 @@ test("hybrid.js: parseVectorShard accepts valid shapes and cosine boosts concept
   assert.strictEqual(ranked[0].url, "/guides/perf/");
   assert.strictEqual(h.parseVectorShard([{ url: "/a/", vec: [1, 2] }]).vectors.size, 1);
   assert.strictEqual(h.parseVectorShard({ dim: 2, docs: [{ url: "/a/", vec: [3, 4] }] }).vectors.size, 1);
+  assert.strictEqual(h.parseVectorShard({ dim: 2, vectors: { "/q/": { scale: 0.5, data: [10, 20] } } }).vectors.get("/q/")[1], 10);
 });
 
 test("search.js integration: lazy-loads hybrid.js only with data-search-hybrid='1' and handles 404 vec shard", async () => {
@@ -82,13 +84,16 @@ test("search.js integration: lazy-loads hybrid.js only with data-search-hybrid='
   const off = await makePage("", true);
   assert.deepStrictEqual(off.requested, ["/search.json"], "vec shard must not load when hybrid disabled");
 
-  const withVec = await makePage(' data-search-hybrid="1"', true);
+  const withVec = await makePage(' data-search-hybrid="1" data-hybrid-vec="1"', true);
   assert.deepStrictEqual(withVec.requested, ["/search.json", "/search-vec.json"]);
   const vecHits = await withVec.box.mtQuery("fast");
   assert.strictEqual(vecHits[0].url, "/guides/perf/");
 
-  const fallback = await makePage(' data-search-hybrid="1"', false);
+  const fallback = await makePage(' data-search-hybrid="1" data-hybrid-vec="1"', false);
   assert.deepStrictEqual(fallback.requested, ["/search.json", "/search-vec.json"]);
   const fbHits = await fallback.box.mtQuery("routing");
   assert.strictEqual(fbHits[0].url, "/guides/routing/");
+
+  const noVec = await makePage(' data-search-hybrid="1"', true);
+  assert.deepStrictEqual(noVec.requested, ["/search.json"], "vec shard must not load without data-hybrid-vec");
 });

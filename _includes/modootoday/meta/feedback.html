@@ -10,8 +10,10 @@
 {%- if _fb.labels -%}{%- assign mt_fb_labels = _fb.labels | join: "," -%}{%- endif -%}
 {%- assign _fb_ep = _fb.endpoint | append: "" | strip -%}
 {%- assign _fb_ep_p = _fb_ep | slice: 0, 8 | downcase -%}
-{%- assign _fb_auth = _fb_ep | slice: 8, 999 | split: "/" | first -%}
-{%- if _fb_ep != "" and _fb_ep_p == "https://" -%}{%- unless _fb_auth contains "@" -%}{%- assign mt_fb_endpoint = _fb_ep -%}{%- endunless -%}{%- endif -%}
+{%- assign _fb_auth = _fb_ep | slice: 8, 999 | split: "/" | first | split: "?" | first | split: "#" | first -%}
+{%- assign _fb_nl = _fb_ep | strip_newlines -%}
+{%- assign _fb_bad = false -%}{%- if _fb_nl != _fb_ep or _fb_ep contains " " or _fb_ep contains "\t" -%}{%- assign _fb_bad = true -%}{%- endif -%}
+{%- if _fb_ep != "" and _fb_ep_p == "https://" and _fb_bad == false -%}{%- unless _fb_auth contains "@" -%}{%- assign mt_fb_endpoint = _fb_ep -%}{%- endunless -%}{%- endif -%}
 {%- if _fb.comment == true -%}{%- assign mt_fb_comment = true -%}{%- endif -%}
 {%- if _fb.helpful == true -%}{%- if mt_fb_issues != "" or mt_fb_endpoint != "" -%}{%- assign mt_fb_helpful = true -%}{%- endif -%}{%- endif -%}
 {%- assign mt_fb_discuss = _fb.discuss | default: "" -%}

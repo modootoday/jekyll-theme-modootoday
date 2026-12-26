@@ -112,7 +112,7 @@ test("modootoday-mermaid.js sanitizes SVG and invokes trustedTypes policy", asyn
   w.mermaid = {
     initialize() {},
     render: async () => ({
-      svg: '<svg xmlns="http://www.w3.org/2000/svg"><script>alert(1)</script><a id="a1" href="java&#x09;script:alert(2)" onclick="alert(3)"><text>ok</text></a><a id="a2" href="data:image/svg+xml,&lt;svg/&gt;">x</a></svg>',
+      svg: '<svg xmlns="http://www.w3.org/2000/svg"><script>alert(1)</script><foreignObject><div>bad</div></foreignObject><a id="a1" href="java&#x09;script:alert(2)" onclick="alert(3)"><text>ok</text></a><a id="a2" href="data:image/svg+xml,&lt;svg/&gt;">x</a></svg>',
     }),
   };
   vm.runInNewContext(src, {
@@ -127,6 +127,7 @@ test("modootoday-mermaid.js sanitizes SVG and invokes trustedTypes policy", asyn
   const fig = w.document.querySelector(".mt-mermaid");
   assert.ok(fig);
   assert.strictEqual(fig.querySelector("script"), null);
+  assert.strictEqual(fig.querySelector("foreignObject"), null);
   const link = fig.querySelector("#a1");
   assert.strictEqual(link.getAttribute("onclick"), null);
   assert.strictEqual(link.getAttribute("href"), null);

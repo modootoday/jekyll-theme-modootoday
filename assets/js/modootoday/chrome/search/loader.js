@@ -12,7 +12,7 @@ export function createLoader({ win, index, compact, useFuzzy, useFacets }) {
   let data = null;
   let mods = null;
   const fetchJson = (u) => win.fetch(u).then((r) => (r.ok === false ? Promise.reject(r.status) : r.json()));
-  const rootIdx = index.replace(/\/[^/]+\/search\.json$/, "/search.json");
+  const rootIdx = index.replace(/\/[^/]+\/(search\.json(?:[?#].*)?)$/, "/$1");
   const loadMods = () => (mods || (!useFuzzy && !useFacets) ? Promise.resolve(mods) : Promise.all([
     useFuzzy ? import("./fuzzy.js") : null,
     useFuzzy ? import("./rank.js") : null,

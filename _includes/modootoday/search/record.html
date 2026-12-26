@@ -9,6 +9,7 @@
 {%- for _msk2 in _ms_fields -%}{%- assign _msv = include.p[_msk2] -%}{%- if _msv -%}{%- assign _msv = _msv | join: " " -%}{%- assign _msf = _msf | append: _msv | append: " " -%}{%- endif -%}{%- endfor -%}
 {%- assign _mst = _msf | append: _mst -%}
 {%- unless _first %},{% endunless -%}{%- assign _first = false -%}
-{"title":{{ include.p.title | jsonify }},"url":{{ include.p.url | relative_url | jsonify }},"lang":{{ include.p.lang | default: site.lang | default: "en" | jsonify }},"text":{{ _mst | jsonify }}}
+{%- assign _ms_rich = false -%}{%- if site.modootoday.search.hybrid == true or site.modootoday.search.facets == true -%}{%- assign _ms_rich = true -%}{%- endif -%}
+{"title":{{ include.p.title | jsonify }},"url":{{ include.p.url | relative_url | jsonify }},"lang":{{ include.p.lang | default: site.lang | default: "en" | jsonify }},"text":{{ _mst | jsonify }}{% if _ms_rich %}{% if include.p.tags and include.p.tags.size > 0 %},"tags":{{ include.p.tags | jsonify }}{% endif %}{% if include.p.section or include.p.collection %},"section":{{ include.p.section | default: include.p.collection | jsonify }}{% endif %}{% if include.p.description %},"description":{{ include.p.description | jsonify }}{% endif %}{% endif %}}
 {%- if include.html and _ms_headings != false -%}{%- include modootoday/search/headings.html p=include.p html=include.html -%}{%- endif -%}
 {%- endunless -%}

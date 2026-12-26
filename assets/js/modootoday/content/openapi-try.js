@@ -43,17 +43,19 @@ async function readCap(res, max) {
   }
   const r = res.body.getReader(), d = new TextDecoder();
   let t = "", n = 0;
-  for (;;) {
-    const { done, value: v } = await r.read();
-    if (done) return t;
-    if (n + v.byteLength > max) {
-      t += d.decode(v.subarray(0, max - n));
-      await r.cancel();
-      return `${t}\n[truncated]`;
+  try {
+    for (;;) {
+      const { done, value: v } = await r.read();
+      if (done) return t + d.decode();
+      if (n + v.byteLength > max) {
+        t += d.decode(v.subarray(0, max - n));
+        await r.cancel();
+        return `${t}\n[truncated]`;
+      }
+      t += d.decode(v, { stream: true });
+      n += v.byteLength;
     }
-    t += d.decode(v, { stream: true });
-    n += v.byteLength;
-  }
+  } finally { r.releaseLock?.(); }
 }
 
 export function init(root) {
@@ -63,9 +65,13 @@ export function init(root) {
   root.querySelectorAll("[data-openapi-try]").forEach((box) => {
     if (box.dataset.openapiReady) { return; }
     box.dataset.openapiReady = "1";
-    const btn = box.querySelector("[data-openapi-run]") || box.appendChild(Object.assign(doc.createElement("button"), { type: "button", textContent: "Run" }));
+    const btn = box.querySelector("[data-openapi-run]") || box.appendChild(Object.assign(doc.createElement("button"), { type: "button", textContent: box.dataset.labelRun || "Run" }));
+    const cancelBtn = box.querySelector("[data-openapi-cancel]") || box.appendChild(Object.assign(doc.createElement("button"), { type: "button", className: "mt-api-cancel", textContent: box.dataset.labelCancel || "Cancel" }));
+    cancelBtn.hidden = true;
     const out = box.querySelector("[data-openapi-out]") || box.appendChild(Object.assign(doc.createElement("pre"), { className: "mt-openapi-out" }));
-    out.setAttribute("aria-live", "polite");
+    out.setAttribute("aria-live", "polite"); out.setAttribute("dir", "ltr");
+    let activeCtrl = null;
+    cancelBtn.addEventListener("click", () => activeCtrl?.abort());
     btn.addEventListener("click", async () => {
       const method = String(box.dataset.method || "GET").toUpperCase();
       if (!METHODS.has(method)) { out.textContent = `Blocked method: ${method}`; return; }
@@ -77,8 +83,9 @@ export function init(root) {
       const timeoutMs = clamp(box.dataset.timeoutMs, DEFAULT_TIMEOUT, MAX_TIMEOUT);
       const maxBytes = clamp(box.dataset.maxBytes, DEFAULT_BYTES, MAX_BYTES);
       const ctrl = typeof AbortController === "function" ? new AbortController() : null;
+      activeCtrl = ctrl;
       const timer = ctrl ? win.setTimeout(() => ctrl.abort(), timeoutMs) : null;
-      btn.disabled = true;
+      btn.disabled = true; cancelBtn.hidden = false;
       out.textContent = "Running…";
       try {
         const opts = { method, headers: safeHeaders(box.dataset.headers), credentials: "omit", signal: ctrl?.signal };
@@ -92,7 +99,7 @@ export function init(root) {
         out.textContent = err?.name === "AbortError" ? `Request timed out after ${timeoutMs}ms` : `Request failed: ${err?.message || "network error"}`;
       } finally {
         if (timer != null) { win.clearTimeout(timer); }
-        btn.disabled = false;
+        activeCtrl = null; cancelBtn.hidden = true; btn.disabled = false;
       }
     });
   });

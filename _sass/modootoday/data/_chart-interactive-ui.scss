@@ -1,0 +1,73 @@
+// Opt-in click-to-load interactive SVG chart facade (adr:modootoday/20261225014506).
+@include mt-layer(components) {
+  .mt-chart-interactive {
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+    margin-block: 1rem;
+    padding: 0.75rem;
+    border: 1px solid mt(border);
+    border-radius: mt(radius-lg);
+    background: mt(card);
+    color: mt(card-foreground);
+  }
+  .mt-chart-interactive > button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+  .mt-chart-stage {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+  .mt-chart-stage:empty,
+  .mt-chart-tip:empty {
+    display: none;
+  }
+  .mt-chart-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+  .mt-chart-legend button {
+    padding: 0.2rem 0.6rem;
+    border: 1px solid mt(border);
+    border-radius: mt(radius-pill);
+    background: mt(muted);
+    color: mt(foreground);
+    font-size: mt-size(xs);
+    font-weight: 500;
+    cursor: pointer;
+  }
+  .mt-chart-legend button[aria-pressed="true"] {
+    border-color: mt(primary);
+    background: mt(primary);
+    color: mt(primary-foreground);
+  }
+  .mt-chart-legend button:focus-visible {
+    outline: 2px solid mt(ring);
+    outline-offset: 2px;
+  }
+  .mt-chart-svg {
+    display: block;
+    width: 100%;
+    max-width: 34rem;
+    height: auto;
+    margin-inline: auto;
+    color: mt(foreground);
+  }
+  .mt-chart-svg [role="graphics-symbol"]:focus-visible {
+    outline: 2px solid mt(ring);
+    outline-offset: 1px;
+  }
+  .mt-chart-tip {
+    color: mt(muted-foreground);
+    font-size: mt-size(sm);
+    font-variant-numeric: tabular-nums;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .mt-chart-legend button {
+      transition: none;
+    }
+  }
+}

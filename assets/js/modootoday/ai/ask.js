@@ -1,13 +1,10 @@
 // Opt-in click-to-load BYO Ask-AI facade (adr:modootoday/20261225014504). Zero initial network, DOM-only text nodes.
 const DEFAULT_TIMEOUT = 15000, MAX_TIMEOUT = 30000;
-const DEFAULT_BYTES = 65536, MAX_BYTES = 262144;
+const DEFAULT_BYTES = 65536, MAX_BYTES = 262144, MAX_CHUNKS_BYTES = 524288;
 const DEFAULT_CHUNKS = 5, MAX_CHUNKS = 20;
 
 function hasCtrl(s) {
-  for (let i = 0; i < s.length; i++) {
-    const c = s.charCodeAt(i);
-    if (c <= 0x1f || c === 0x7f) { return true; }
-  }
+  for (let i = 0; i < s.length; i++) { const c = s.charCodeAt(i); if (c <= 0x1f || c === 0x7f) { return true; } }
   return false;
 }
 
@@ -95,52 +92,56 @@ export function init(root) {
   root.querySelectorAll("[data-mt-ask]").forEach((box) => {
     if (box.dataset.mtAskReady) { return; }
     box.dataset.mtAskReady = "1";
-    const form = box.querySelector("form") || box;
+    const form = box.querySelector("form") || box, d = box.dataset;
     const input = box.querySelector("[data-mt-ask-input]") || box.querySelector("input, textarea");
     const btn = box.querySelector("[data-mt-ask-submit]") || box.querySelector("button");
+    const cancelBtn = box.querySelector("[data-mt-ask-cancel]") || (btn ? btn.after(Object.assign(doc.createElement("button"), { type: "button", className: "mt-ask-cancel", textContent: d.labelCancel || "Cancel" })) : null) || box.querySelector(".mt-ask-cancel");
+    if (cancelBtn) { cancelBtn.hidden = true; }
     const status = box.querySelector("[data-mt-ask-status]") || box.appendChild(Object.assign(doc.createElement("div"), { className: "mt-ask-status" }));
     const answer = box.querySelector("[data-mt-ask-answer]") || box.appendChild(Object.assign(doc.createElement("div"), { className: "mt-ask-answer" }));
     const cites = box.querySelector("[data-mt-ask-citations]") || box.appendChild(Object.assign(doc.createElement("ul"), { className: "mt-ask-citations" }));
     status.setAttribute("role", "status");
     status.setAttribute("aria-live", "polite");
-    let cachedChunks = null;
+    let cachedChunks = null, activeCtrl = null;
+    cancelBtn?.addEventListener("click", () => activeCtrl?.abort());
     const onSubmit = async (ev) => {
       if (ev?.preventDefault) { ev.preventDefault(); }
       const query = String(input?.value || "").trim();
-      if (!query) { status.textContent = "Enter a question."; return; }
+      if (!query) { status.textContent = d.labelEmpty || "Enter a question."; return; }
       const pageOrigin = win.location?.origin || "";
-      const endpoint = validateEndpoint(box.dataset.endpoint || "", { sameOrigin: box.dataset.sameOrigin === "true", pageOrigin });
-      if (!endpoint) { status.textContent = "Blocked endpoint: requires https:// without userinfo."; return; }
-      const timeoutMs = clamp(box.dataset.timeoutMs, DEFAULT_TIMEOUT, MAX_TIMEOUT);
-      const maxBytes = clamp(box.dataset.maxBytes, DEFAULT_BYTES, MAX_BYTES);
+      const endpoint = validateEndpoint(d.endpoint || "", { sameOrigin: d.sameOrigin === "true", pageOrigin });
+      if (!endpoint) { status.textContent = d.labelBlocked || "Blocked endpoint: requires https:// without userinfo."; return; }
+      const timeoutMs = clamp(d.timeoutMs, DEFAULT_TIMEOUT, MAX_TIMEOUT);
+      const maxBytes = clamp(d.maxBytes, DEFAULT_BYTES, MAX_BYTES);
       const ctrl = typeof AbortController === "function" ? new AbortController() : null;
+      activeCtrl = ctrl;
       const timer = ctrl ? win.setTimeout(() => ctrl.abort(), timeoutMs) : null;
       if (btn) { btn.disabled = true; }
-      status.textContent = "Asking…";
-      answer.textContent = "";
-      renderCitations(doc, cites, [], pageOrigin);
+      if (cancelBtn) { cancelBtn.hidden = false; }
+      status.textContent = d.labelAsking || "Asking…";
+      answer.textContent = ""; renderCitations(doc, cites, [], pageOrigin);
       try {
-        const cu = box.dataset.chunksUrl || "";
-        if (!cachedChunks && cu.startsWith("/") && !cu.startsWith("//") && !cu.includes("\\") && !/[\x00-\x1f\x7f]/.test(cu) && !cu.split("?")[0].split("#")[0].split("/").includes("..")) {
+        const cu = d.chunksUrl || "";
+        if (!cachedChunks && cu.startsWith("/") && !cu.startsWith("//") && !cu.includes("\\") && !hasCtrl(cu) && !cu.split("?")[0].split("#")[0].split("/").includes("..")) {
           const cr = await win.fetch(cu, { credentials: "omit", signal: ctrl?.signal });
-          if (cr.ok) { const p = JSON.parse((await readCap(cr, MAX_BYTES)).text || "[]"); if (Array.isArray(p)) { cachedChunks = p; } }
+          if (cr.ok) { const p = JSON.parse((await readCap(cr, MAX_CHUNKS_BYTES)).text || "[]"); if (Array.isArray(p)) { cachedChunks = p; } }
         }
-        const payload = buildAskPayload(query, cachedChunks || [], { model: box.dataset.model || "", maxChunks: box.dataset.maxChunks });
+        const payload = buildAskPayload(query, cachedChunks || [], { model: d.model || "", maxChunks: d.maxChunks });
         const res = await win.fetch(endpoint, { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" }, credentials: "omit", body: JSON.stringify(payload), signal: ctrl?.signal });
         const capped = await readCap(res, maxBytes);
         if (capped.overflow) { status.textContent = `Response exceeded ${maxBytes} bytes.`; return; }
         let data = null;
         try { data = JSON.parse(capped.text); } catch { data = null; }
-        if (res.status >= 400) { status.textContent = `Request failed (${res.status}).`; return; }
+        if (res.status >= 400) { status.textContent = `${d.labelFailed || "Request failed."} (${res.status})`; return; }
         answer.textContent = typeof data?.answer === "string" ? data.answer : capped.text;
         renderCitations(doc, cites, data?.citations, pageOrigin);
-        status.textContent = "Answer ready.";
+        status.textContent = d.labelReady || "Answer ready.";
       } catch (err) {
-        status.textContent = err?.name === "AbortError" ? `Request timed out after ${timeoutMs}ms.` : "Request failed.";
-      } finally { if (timer != null) { win.clearTimeout(timer); } if (btn) { btn.disabled = false; } }
+        status.textContent = err?.name === "AbortError" ? `Request timed out after ${timeoutMs}ms.` : (d.labelFailed || "Request failed.");
+      } finally { if (timer != null) { win.clearTimeout(timer); } activeCtrl = null; if (cancelBtn) { cancelBtn.hidden = true; } if (btn) { btn.disabled = false; } }
     };
-    if (form.tagName === "FORM") { form.addEventListener("submit", onSubmit); }
-    else if (btn) { btn.addEventListener("click", onSubmit); }
+    input?.addEventListener("keydown", (e) => { if ((e.ctrlKey || e.metaKey) && e.key === "Enter") { onSubmit(e); } });
+    if (form.tagName === "FORM") { form.addEventListener("submit", onSubmit); } else if (btn) { btn.addEventListener("click", onSubmit); }
   });
 }
 

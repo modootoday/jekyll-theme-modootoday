@@ -1,0 +1,99 @@
+// Opt-in slide deck layout (layout: slides, adr:modootoday/20261225014506). Print shows all slides.
+@include mt-layer(components) {
+  .mt-slides {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    margin-block: 1rem;
+  }
+  .mt-slides-nav {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.5rem 0.75rem;
+    border: 1px solid mt(border);
+    border-radius: mt(radius-lg);
+    background: mt(muted);
+  }
+  .mt-slides-nav button {
+    padding: 0.35rem 0.75rem;
+    border: 1px solid mt(border);
+    border-radius: mt(radius);
+    background: mt(background);
+    color: mt(foreground);
+    font-size: mt-size(sm);
+    font-weight: 500;
+    cursor: pointer;
+  }
+  .mt-slides-nav button:hover:not(:disabled) {
+    border-color: mt(primary);
+    color: mt(primary);
+  }
+  .mt-slides-nav button[aria-pressed="true"] {
+    border-color: mt(primary);
+    background: mt(primary);
+    color: mt(primary-foreground);
+  }
+  .mt-slides-nav button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+  .mt-slides-nav button:focus-visible {
+    outline: 2px solid mt(ring);
+    outline-offset: 2px;
+  }
+  .mt-slides-status {
+    margin-inline: auto;
+    color: mt(muted-foreground);
+    font-size: mt-size(sm);
+    font-variant-numeric: tabular-nums;
+  }
+  .mt-slides-deck {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+  .mt-slides[data-mt-slides-mode="overview"] .mt-slides-deck {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
+    gap: 1rem;
+  }
+  .mt-slide {
+    padding: 1.5rem;
+    border: 1px solid mt(border);
+    border-radius: mt(radius-lg);
+    background: mt(card);
+    color: mt(card-foreground);
+    overflow-wrap: anywhere;
+  }
+  .mt-slide[hidden] {
+    display: none;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .mt-slides-nav button,
+    .mt-slide {
+      transition: none;
+    }
+  }
+  @media print {
+    .mt-slides-nav {
+      display: none;
+    }
+    .mt-slides[data-mt-slides-mode="overview"] .mt-slides-deck {
+      display: block;
+    }
+    .mt-slide,
+    .mt-slide[hidden] {
+      display: block;
+      margin-block-end: 1rem;
+      border-color: mt(border);
+      background: transparent;
+      break-inside: avoid;
+      page-break-after: always;
+    }
+    .mt-slide:last-child {
+      page-break-after: auto;
+    }
+  }
+}

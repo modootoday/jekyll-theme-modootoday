@@ -1,0 +1,139 @@
+// Opt-in API playground, OpenAPI try-it, GraphQL try-it, and JSON tree viewer (adr:modootoday/20261225014504).
+@include mt-layer(components) {
+  .mt-api-playground,
+  .mt-openapi-try,
+  .mt-graphql-try {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    margin-block: 1rem;
+    padding: 0.85rem;
+    border: 1px solid mt(border);
+    border-radius: mt(radius-lg);
+    background: mt(card);
+    color: mt(card-foreground);
+  }
+  .mt-api-playground button,
+  .mt-openapi-try button,
+  .mt-graphql-try button {
+    width: fit-content;
+    padding: 0.35rem 0.8rem;
+    border: 1px solid mt(border);
+    border-radius: mt(radius);
+    background: mt(background);
+    color: mt(foreground);
+    font-size: mt-size(sm);
+    font-weight: 500;
+    cursor: pointer;
+  }
+  .mt-api-playground button:hover:not(:disabled),
+  .mt-openapi-try button:hover:not(:disabled),
+  .mt-graphql-try button:hover:not(:disabled) {
+    border-color: mt(primary);
+    color: mt(primary);
+  }
+  .mt-api-playground button:disabled,
+  .mt-openapi-try button:disabled,
+  .mt-graphql-try button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+  .mt-api-playground button:focus-visible,
+  .mt-openapi-try button:focus-visible,
+  .mt-graphql-try button:focus-visible {
+    outline: 2px solid mt(ring);
+    outline-offset: 2px;
+  }
+  .mt-api-status,
+  .mt-graphql-status {
+    min-height: 1.25rem;
+    color: mt(muted-foreground);
+    font-size: mt-size(sm);
+    font-variant-numeric: tabular-nums;
+  }
+  .mt-api-headers {
+    margin: 0;
+    padding: 0.5rem 0.75rem;
+    border: 1px solid mt(border);
+    border-radius: mt(radius);
+    background: mt(muted);
+    color: mt(foreground);
+    font-family: mt(font-mono);
+    font-size: mt-size(xs);
+    list-style: none;
+    direction: ltr;
+    unicode-bidi: isolate;
+    text-align: start;
+    overflow-wrap: anywhere;
+  }
+  .mt-api-headers:empty,
+  .mt-api-out:empty,
+  .mt-graphql-out:empty,
+  .mt-openapi-out:empty { display: none; }
+  .mt-openapi-out,
+  .mt-api-out,
+  .mt-graphql-out {
+    margin: 0;
+    padding: 0.75rem;
+    border: 1px solid mt(border);
+    border-radius: mt(radius);
+    background: mt(code-background);
+    color: mt(foreground);
+    font-family: mt(font-mono);
+    font-size: mt-size(xs);
+    line-height: 1.5;
+    direction: ltr;
+    unicode-bidi: isolate;
+    text-align: start;
+    overflow: auto;
+    overflow-wrap: anywhere;
+  }
+  .mt-openapi-out {
+    white-space: pre-wrap;
+  }
+  .mt-api-out pre,
+  .mt-graphql-out pre {
+    margin: 0;
+    font-family: inherit;
+    white-space: pre-wrap;
+  }
+  .mt-json-tree {
+    font-family: mt(font-mono);
+    font-size: mt-size(xs);
+    line-height: 1.5;
+    direction: ltr;
+    unicode-bidi: isolate;
+    text-align: start;
+  }
+  .mt-json-node > summary {
+    cursor: pointer;
+    color: mt(foreground);
+  }
+  .mt-json-node > summary:focus-visible {
+    outline: 2px solid mt(ring);
+    outline-offset: 2px;
+  }
+  .mt-json-children {
+    margin-inline-start: 1rem;
+    padding-inline-start: 0.6rem;
+    border-inline-start: 1px solid mt(border);
+  }
+  .mt-json-leaf {
+    padding-inline-start: 0.25rem;
+  }
+  .mt-json-key { color: mt(code-tag); font-weight: 500; }
+  .mt-json-string { color: mt(code-string); }
+  .mt-json-number { color: mt(code-number); }
+  .mt-json-boolean { color: mt(code-keyword); }
+  .mt-json-null { color: mt(code-comment); font-style: italic; }
+  .mt-json-type,
+  .mt-json-collapsed,
+  .mt-json-more { color: mt(muted-foreground); }
+  @media (prefers-reduced-motion: reduce) {
+    .mt-api-playground button,
+    .mt-openapi-try button,
+    .mt-graphql-try button {
+      transition: none;
+    }
+  }
+}

@@ -1,0 +1,17 @@
+{%- comment -%}Opt-in click-to-run GraphQL facade hooks from page.graphql_try (adr:modootoday/20261225014504).
+  Strict CSP: zero inline scripts/styles/handlers; all attribute values escaped; zero network until user click.{%- endcomment -%}
+{%- if page.graphql_try and page.graphql_try.size > 0 -%}
+{%- for _gq in page.graphql_try -%}
+{%- assign _gq_u = _gq.endpoint | default: _gq.url | default: "" | append: "" | strip -%}
+{%- if _gq_u != "" -%}
+{%- assign _gq_q = _gq.query | default: "" | append: "" -%}
+{%- assign _gq_v = "" -%}
+{%- if _gq.variables != nil -%}
+{%- assign _gq_vj = _gq.variables | jsonify -%}
+{%- assign _gq_v0 = _gq_vj | slice: 0 -%}
+{%- if _gq_v0 == '"' -%}{%- assign _gq_v = _gq.variables | append: "" -%}{%- else -%}{%- assign _gq_v = _gq_vj -%}{%- endif -%}
+{%- endif -%}
+<div class="mt-graphql-try" data-graphql-try data-endpoint="{{ _gq_u | escape }}"{% if _gq_q != "" %} data-query="{{ _gq_q | escape }}"{% endif %}{% if _gq_v != "" %} data-variables="{{ _gq_v | escape }}"{% endif %}{% if _gq.same_origin == true %} data-same-origin="true"{% endif %}></div>
+{%- endif -%}
+{%- endfor -%}
+{%- endif -%}

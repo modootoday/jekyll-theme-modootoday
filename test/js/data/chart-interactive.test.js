@@ -4,12 +4,12 @@ const assert = require("node:assert");
 const { JSDOM } = require("jsdom");
 const { load, run } = require("../support/module.js");
 
-test("chartBounds returns max across visible series with safe floor of 1", async () => {
+test("chartBounds returns min/max across visible series with safe floor of 1", async () => {
   const { chartBounds } = await load("data/chart-interactive.js");
-  const data = { series: [{ name: "A", values: [10, 20] }, { name: "B", values: [5, 100] }] };
-  assert.strictEqual(chartBounds(data, new Set([0])), 20);
-  assert.strictEqual(chartBounds(data, new Set([0, 1])), 100);
-  assert.strictEqual(chartBounds({ series: [{ name: "Z", values: [0, 0] }] }, new Set([0])), 1);
+  const data = { series: [{ name: "A", values: [-10, 20] }, { name: "B", values: [5, 100] }] };
+  assert.deepStrictEqual(chartBounds(data, new Set([0])), { min: -10, max: 20 });
+  assert.deepStrictEqual(chartBounds(data, new Set([0, 1])), { min: -10, max: 100 });
+  assert.deepStrictEqual(chartBounds({ series: [{ name: "Z", values: [0, 0] }] }, new Set([0])), { min: 0, max: 1 });
 });
 
 test("chart-interactive stays lazy until click, renders pure SVG bars, toggles series, and updates tooltip", async () => {
@@ -33,15 +33,19 @@ test("chart-interactive stays lazy until click, renders pure SVG bars, toggles s
   firstBar.dispatchEvent(new w.Event("focus"));
   assert.match(w.document.querySelector("[data-mt-chart-tip]").textContent, /Visits.*Jan.*100/);
 
-  const toggles = [...w.document.querySelectorAll(".mt-chart-legend button")];
+  const toggles = [...w.document.querySelectorAll(".mt-chart-legend button:not(.mt-chart-reset)")];
   assert.strictEqual(toggles.length, 2);
   toggles[1].click();
   assert.strictEqual(w.document.querySelectorAll("svg rect").length, 2);
-  assert.strictEqual(w.document.querySelectorAll(".mt-chart-legend button")[1].getAttribute("aria-pressed"), "false");
+  assert.strictEqual(w.document.querySelectorAll(".mt-chart-legend button:not(.mt-chart-reset)")[1].getAttribute("aria-pressed"), "false");
 
   // Guard keeps at least one series visible.
-  w.document.querySelectorAll(".mt-chart-legend button")[0].click();
+  w.document.querySelectorAll(".mt-chart-legend button:not(.mt-chart-reset)")[0].click();
   assert.strictEqual(w.document.querySelectorAll("svg rect").length, 2);
+
+  // Reset restores all series.
+  w.document.querySelector(".mt-chart-reset").click();
+  assert.strictEqual(w.document.querySelectorAll("svg rect").length, 4);
 });
 
 test("chart-interactive reports empty state cleanly without throwing", async () => {

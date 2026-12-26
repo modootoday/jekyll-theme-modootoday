@@ -10,14 +10,14 @@ export function init(root) {
   const input = box.querySelector("input"), out = box.querySelector("ul"), cfg = box.dataset;
   const byTerms = cfg.match == "terms", compact = cfg.compact != null, max = +cfg.results || 8;
   const useFuzzy = cfg.fuzzy != null || !!cfg.synonyms, useFacets = cfg.facets != null;
-  const usePagefind = cfg.engine === "pagefind", useHybrid = cfg.searchHybrid === "1";
+  const usePagefind = cfg.engine === "pagefind", useHybrid = cfg.searchHybrid === "1", useHybVec = useHybrid && box.hasAttribute("data-hybrid-vec");
   let syns = null, activeFacet = "", pfPromise = null, hybPromise = null, hyb = null;
   if (cfg.synonyms) { try { syns = JSON.parse(cfg.synonyms); } catch { syns = null; } }
   const el = (t, c) => Object.assign(doc.createElement(t), { className: c || "" });
   const loader = createLoader({ win, index: cfg.index, compact, useFuzzy, useFacets });
   const loadPf = () => pfPromise || (pfPromise = import("./search/pagefind.js").then((m) => m.createPagefind({ index: cfg.index, path: cfg.pagefindPath, max })).catch(() => null));
   const loadHyb = () => (!useHybrid ? Promise.resolve(null) : (hybPromise || (hybPromise = import("./search/hybrid.js")
-    .then(async (mod) => (hyb = { mod, vec: await mod.loadVectorShard(win, cfg.index) })).catch(() => null))));
+    .then(async (mod) => (hyb = { mod, vec: useHybVec ? await mod.loadVectorShard(win, cfg.index) : null })).catch(() => null))));
   const loadData = () => (useHybrid ? Promise.all([loader.load(), loadHyb()]).then(([d]) => d) : loader.load());
   const query = (d, q) => {
     const o = { byTerms, compact, max, useFuzzy, useFacets, syns, mods: loader.getMods(), activeFacet, docLang: doc.documentElement.lang, cfgLang: cfg.lang };

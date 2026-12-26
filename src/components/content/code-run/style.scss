@@ -27,11 +27,17 @@
     font-weight: 500;
     cursor: pointer;
   }
-  .mt-code-run-btn:hover,
-  .mt-code-run-stop:hover,
-  .mt-code-run-clear:hover {
+  .mt-code-run-btn:hover:not(:disabled),
+  .mt-code-run-stop:hover:not(:disabled),
+  .mt-code-run-clear:hover:not(:disabled) {
     border-color: mt(primary);
     color: mt(primary);
+  }
+  .mt-code-run-btn:disabled,
+  .mt-code-run-stop:disabled,
+  .mt-code-run-clear:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
   }
   .mt-code-run-out {
     margin: 0;

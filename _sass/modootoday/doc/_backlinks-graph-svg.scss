@@ -27,6 +27,13 @@
   .mt-bl-node-link:focus-visible .mt-bl-node {
     fill: mt(primary);
   }
+  .mt-bl-node-link:focus-visible {
+    outline: none;
+  }
+  .mt-bl-node-link:focus-visible .mt-bl-node {
+    stroke: mt(ring);
+    stroke-width: 3;
+  }
   .mt-bl-center {
     fill: mt(primary);
     stroke: mt(background);

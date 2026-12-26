@@ -1,0 +1,7 @@
+---
+# md-components v1 — jekyll-theme-modootoday optional sheet (API playground and JSON tree). Linked only when enabled.
+---
+{%- include modootoday/css-config.html registry=true -%}
+$mt-css-layers: {{ mt_css_layers }};
+@import "modootoday/sheet";
+{% include modootoday/assets/imports.html row="api-playground" %}
