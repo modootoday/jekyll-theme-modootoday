@@ -6,6 +6,12 @@ The content rules have their own version header (`md-components v1`) in [RULES.m
 
 ## [Unreleased]
 
+## [2.11.2] - 2026-12-26
+
+Visual: install pins update to `2.11.2` across docs home and install guides; docs `reference/changelog` gains the 2.11.2 entry; no unintended visual changes to starter demos.
+
+2.11.2 completes cross-OS verification across all four native release targets (`linux-x86_64`, `linux-arm64`, `macos-arm64`, `windows-x86_64`) with precompiled CSS bundles, superseding gem-only `2.11.0` and `2.11.1`. It fixes Windows backslash JSON serialization in `audit_test` and adds permanent `macos-15` and `windows-latest` Rust test coverage to pull request CI.
+
 ### Fixed
 
 - Escape Windows paths in audit_test and add cross-OS Rust CI
@@ -1161,7 +1167,8 @@ Internal development milestones, never released. They are all part of 1.0.0.
 - Example: `sass.silence_deprecations: [import]` for Dart Sass; `llms.txt` per language generated instead of hand-written.
 - Raw `<name>.md` copies in `_site` on GitHub Pages: caused by content files without front matter (rendered by `jekyll-optional-front-matter` and also copied). Front matter is now required and checked.
 
-[Unreleased]: https://github.com/modootoday/jekyll-theme-modootoday/compare/v2.11.1...HEAD
+[Unreleased]: https://github.com/modootoday/jekyll-theme-modootoday/compare/v2.11.2...HEAD
+[2.11.2]: https://github.com/modootoday/jekyll-theme-modootoday/releases/tag/v2.11.2
 [2.11.1]: https://github.com/modootoday/jekyll-theme-modootoday/releases/tag/v2.11.1
 [2.11.0]: https://github.com/modootoday/jekyll-theme-modootoday/releases/tag/v2.11.0
 [2.10.0]: https://github.com/modootoday/jekyll-theme-modootoday/releases/tag/v2.10.0

@@ -2,7 +2,7 @@
 
 Gem::Specification.new do |spec|
   spec.name          = "jekyll-theme-modootoday"
-  spec.version       = "2.11.1"
+  spec.version       = "2.11.2"
   spec.authors       = ["modootoday"]
   spec.summary       = "A Jekyll theme that keeps page bodies in plain GitHub Markdown and styles them with layouts, includes and CSS."
   spec.description   = "GitHub alerts, status badges, sectioned pages, install tabs, about 40 page layouts (blog, news, directory, marketing, documents), five presets (studio, editorial, product, terminal, stage), fourteen starter sites with live demos, labels in 23 languages with RTL, and agent-readable Markdown twins for Jekyll and GitHub Pages, plus a checker (modootoday-check), a stub writer (modootoday-stubs), and a Static Agent Marketplace generator (modootoday-marketplace)."

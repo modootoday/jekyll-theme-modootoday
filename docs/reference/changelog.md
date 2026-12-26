@@ -13,6 +13,11 @@ Every release, newest first, with the opening words of each change. The full ent
 <!-- spec:docs-index:begin -->
 ## 2.11
 
+### [2.11.2](https://github.com/modootoday/jekyll-theme-modootoday/releases/tag/v2.11.2) – 2026-12-26
+
+- **Fixed (1)**
+  - Escape Windows paths in audit_test and add cross-OS Rust CI
+
 ### [2.11.1](https://github.com/modootoday/jekyll-theme-modootoday/releases/tag/v2.11.1) – 2026-12-26
 
 2.11.1 fixes cross-platform portability issues in the optional native Rust engine so all four release targets (`linux-x86_64`, `linux-arm64`, `macos-arm64`, `windows-x86_64`) pass verification and ship with…
