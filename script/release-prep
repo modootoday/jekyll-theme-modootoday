@@ -40,6 +40,9 @@ def prepare(version)
   changed = ["CHANGELOG.md"] + Release::Pins.bump(version)
   changed << File.basename(Release::Overrides::FILE) if Release::Overrides.reset
   %w[script/version-include script/docs-index].each { |s| system(RbConfig.ruby, File.join(ROOT, s)) or abort "release-prep: #{s} failed" }
+  if File.file?(File.join(ROOT, "docs/.well-known/agent-skills/index.json"))
+    system(RbConfig.ruby, File.join(ROOT, "exe/modootoday-stubs"), File.join(ROOT, "docs"), "--agent-skill", "--write") or abort "release-prep: agent-skill sync failed"
+  end
   problems = gem_files_problems
   abort "release-prep: #{problems.join("; ")}" unless problems.empty?
 

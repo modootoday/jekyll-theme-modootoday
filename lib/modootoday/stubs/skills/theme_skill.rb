@@ -9,11 +9,12 @@ require_relative "../../version"
 module Modootoday
   module Stubs
     module Skills
-      # Official Agent Skill stub generator (`--agent-skill`): emits SKILL.md and
-      # .well-known/agent-skills/index.json conforming to Agent Skills Discovery 0.2.0.
+      # Official Agent Skill stub generator (`--agent-skill`): emits a classic-Pages-safe
+      # SKILL.md.txt stub and .well-known/agent-skills/index.json (Agent Skills Discovery 0.2.0).
       module ThemeSkill
         SKILL_NAME = "jekyll-theme-modootoday"
         SKILL_REL = ".well-known/agent-skills/#{SKILL_NAME}/SKILL.md"
+        SKILL_STUB_REL = "#{SKILL_REL}.txt"
         INDEX_REL = ".well-known/agent-skills/index.json"
 
         module_function
@@ -43,6 +44,11 @@ module Modootoday
           MD
         end
 
+        def skill_stub(md = skill_markdown)
+          body = md.sub(/\A---\n(.*?)\n---\n/m) { "{{ \"---\" }}\n#{$1}\n{{ \"---\" }}\n" }
+          "---\nlayout: null\npermalink: /#{SKILL_REL}\nsitemap: false\ntwin: false\nsearch: false\n---\n#{body}"
+        end
+
         def files_map
           md = skill_markdown
           sha = Digest::SHA256.hexdigest(md)
@@ -53,14 +59,24 @@ module Modootoday
             "url" => "/#{SKILL_REL}",
             "digest" => "sha256:#{sha}",
           }])
-          { SKILL_REL => md, INDEX_REL => "#{JSON.pretty_generate(index)}\n" }
+          { SKILL_STUB_REL => skill_stub(md), INDEX_REL => "#{JSON.pretty_generate(index)}\n" }
         end
 
         def run(src, opts)
           mode = opts.include?("--write") ? "write" : (opts.include?("--check") ? "check" : "preview")
-          planned = files_map
+          changes = sync_files(src, mode)
+          prune_legacy(src, mode, changes)
+          if opts.include?("--json")
+            puts JSON.generate({ mode: mode, kinds: ["agent-skill"], changes: changes })
+          elsif !opts.include?("--quiet") || (mode == "check" && !changes.empty?)
+            changes.each { |c| puts "#{c[:action]} #{c[:path]} (#{c[:reason]})" }
+          end
+          mode == "check" && !changes.empty? ? 1 : 0
+        end
+
+        def sync_files(src, mode)
           changes = []
-          planned.each do |rel, body|
+          files_map.each do |rel, body|
             dest = File.join(src, rel)
             same = File.file?(dest) && File.read(dest, encoding: "UTF-8") == body
             next if same
@@ -71,12 +87,15 @@ module Modootoday
               File.write(dest, body, encoding: "UTF-8")
             end
           end
-          if opts.include?("--json")
-            puts JSON.generate({ mode: mode, kinds: ["agent-skill"], changes: changes })
-          elsif !opts.include?("--quiet") || (mode == "check" && !changes.empty?)
-            changes.each { |c| puts "#{c[:action]} #{c[:path]} (#{c[:reason]})" }
-          end
-          mode == "check" && !changes.empty? ? 1 : 0
+          changes
+        end
+
+        def prune_legacy(src, mode, changes)
+          legacy = File.join(src, SKILL_REL)
+          return unless File.file?(legacy)
+
+          changes << { path: SKILL_REL, action: "remove", reason: "replaced by classic-Pages-safe SKILL.md.txt stub" }
+          FileUtils.rm_f(legacy) if mode == "write"
         end
       end
     end
