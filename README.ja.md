@@ -127,7 +127,7 @@ bundle exec modootoday-check . _site
 
 <!-- stubs:end -->
 ## AI エージェント
-各 `guide.md` の Markdown 版は `/guide/index.md`(`rel="alternate" type="text/markdown"`)に、`llms.txt`・`llms-full.txt` は `/` と `/<lang>/` の下にあり、Jekyll 4（`plugins: [jekyll-theme-modootoday]`）または GitHub Pages 用の `modootoday-stubs SRC --twins --write`（`--aliases --write`）で生成します。[AI エージェント](https://modootoday.github.io/jekyll-theme-modootoday/ja/guides/agents/)、[RULES.md §5a](RULES.md#5a-markdown-twins)、`modootoday-marketplace`（`0.1.0-draft`）、[llms.txt](https://modootoday.github.io/jekyll-theme-modootoday/llms.txt) を参照。
+各 `guide.md` の Markdown 版は `/guide/index.md`(`rel="alternate" type="text/markdown"`)に、`llms.txt`・`llms-full.txt` は `/` と `/<lang>/` の下にあり、Jekyll 4（`plugins: [jekyll-theme-modootoday]`）または GitHub Pages 用の `modootoday-stubs SRC --twins --write`（`--aliases`、`modootoday-check` バイト検証付き `--agent-skill` `SKILL.md.txt`）で生成します。[AI エージェント](https://modootoday.github.io/jekyll-theme-modootoday/ja/guides/agents/)、[RULES.md §5a](RULES.md#5a-markdown-twins)、`modootoday-marketplace`（`0.1.0-draft`）、[llms.txt](https://modootoday.github.io/jekyll-theme-modootoday/llms.txt) を参照。
 ## ガイド
 
 - **はじめる:** [ドキュメント](https://modootoday.github.io/jekyll-theme-modootoday/ja/)（[`docs/`](docs/)） · [インストール](https://modootoday.github.io/jekyll-theme-modootoday/ja/guides/install/) · [最初のページ](https://modootoday.github.io/jekyll-theme-modootoday/ja/guides/first-page/) · [設定](https://modootoday.github.io/jekyll-theme-modootoday/ja/guides/configuration/) · [カスタマイズ](https://modootoday.github.io/jekyll-theme-modootoday/ja/guides/customize/) · [移行とアップグレード](https://modootoday.github.io/jekyll-theme-modootoday/ja/guides/upgrade/)
@@ -144,6 +144,6 @@ bundle exec modootoday-check . _site
 | 3 | `modootoday-stubs`: データのエラー（front matter、安全でない permalink、エイリアスの衝突、キーがないか重複するレコード） |
 
 ## コントリビュート
-Issue とプルリクエストを歓迎します。[CONTRIBUTING.md](CONTRIBUTING.md) をご覧ください。14 のスターターサイト（`docs`、`blog`、`landing`、`saas`、`help-center`、`portfolio`、`company`、`oss`、`course`、`newsroom`、`conference`、`podcast`、`marketplace`、`print`）はライブデモ付きのテンプレートリポジトリで、一覧は `example/starters.yml` に、リポジトリは [`example/`](example/) に git サブモジュールとしてあります（`--recurse-submodules` でクローンします）。`bundle exec rake starters:render` は各サイトを GitHub Pages（`remote_theme`）用と Jekyll 4 用に書き出し、`Gemfile`、`README.md`、`modootoday-check` を実行する Pages のワークフロー、スタブも一緒に書きます。
+Issue とプルリクエストを歓迎します。[CONTRIBUTING.md](CONTRIBUTING.md) をご覧ください。14 のスターターサイト（`docs`、`blog`、`landing`、`saas`、`help-center`、`portfolio`、`company`、`oss`、`course`、`newsroom`、`conference`、`podcast`、`marketplace`、`print`）はライブデモ付きのテンプレートリポジトリで、一覧は `example/starters.yml` に、リポジトリは [`example/`](example/) に git サブモジュールとしてあります（`--recurse-submodules` でクローンします）。`bundle exec rake starters:render` は各サイトを GitHub Pages（`remote_theme`）用と Jekyll 4 用に書き出し、`Gemfile`、`README.md`、Pages ワークフロー、スタブを生成し、`modootoday-check --aaa`（`rake starters:aaa`）で評価します。
 ## ライセンス
 [MIT](LICENSE) © modootoday (모두의오늘)

@@ -7,7 +7,7 @@ The short entry point for coding agents (and contributors). [CONTRIBUTING.md](CO
 ## Read order
 
 1. `AGENTS.md` (this file: commands, caps, rules).
-2. `.spec/sot/` (canonical contracts: `governance-and-conventions`, `modularity-and-extensibility`, `technical-standards`, `md-components`).
+2. `.spec/sot/` (`governance-and-conventions`, `modularity-and-extensibility`, `technical-standards`, `md-components`, `starter-aaa-standard`).
 3. `lib/modootoday/schema/standards.yml` (machine-readable technical standards registry).
 4. `RULES.md` (`md-components v1` body grammar) and relevant `.spec/adr/` entries.
 
