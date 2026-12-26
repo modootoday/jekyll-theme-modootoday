@@ -44,13 +44,7 @@ pub fn emit_search_shards(
 ) -> SearchOutput {
     let refs: Vec<_> = entries
         .iter()
-        .map(|e| SearchEntryRef {
-            title: &e.title,
-            url: &e.url,
-            text: &e.text,
-            headings: &e.headings,
-            lang: &e.lang,
-        })
+        .map(|e| SearchEntryRef { title: &e.title, url: &e.url, text: &e.text, headings: &e.headings, lang: &e.lang })
         .collect();
     emit_search_shards_from_refs(default_lang, baseurl, &refs)
 }
@@ -62,12 +56,7 @@ pub fn emit_search_shards_from_refs(
     entries: &[SearchEntryRef<'_>],
 ) -> SearchOutput {
     let def = sanitize_lang(default_lang);
-    let trimmed = baseurl.trim().trim_matches('/');
-    let base = if trimmed.is_empty() {
-        String::new()
-    } else {
-        format!("/{trimmed}")
-    };
+    let base = norm_base(baseurl);
     let mut by_lang: BTreeMap<String, Vec<SearchEntryRef<'_>>> = BTreeMap::new();
     for &e in entries {
         let key = if e.lang.trim().is_empty() {
@@ -122,32 +111,28 @@ pub fn html_to_search_text(html: &str, max_words: usize) -> String {
             _ => {}
         }
     }
-    let decoded = plain
+    let dec = plain
         .replace("&amp;", "&")
         .replace("&lt;", "<")
         .replace("&gt;", ">")
         .replace("&quot;", "\"")
         .replace("&#39;", "'");
-    let mut words = decoded.split_whitespace();
-    let iter: Box<dyn Iterator<Item = &str>> = if max_words > 0 {
-        Box::new(words.by_ref().take(max_words))
-    } else {
-        Box::new(words)
-    };
-    iter.collect::<Vec<_>>().join(" ")
+    let it = dec.split_whitespace();
+    let cap = if max_words > 0 { max_words } else { usize::MAX };
+    it.take(cap).collect::<Vec<_>>().join(" ")
 }
 
 pub(crate) fn sanitize_lang(raw: &str) -> String {
-    let out: String = raw
+    let s: String = raw
         .trim()
         .chars()
         .flat_map(char::to_lowercase)
         .filter(|c| c.is_ascii_alphanumeric() || *c == '-')
         .collect();
-    if out.is_empty() {
-        "en".to_owned()
+    if s.is_empty() {
+        "en".into()
     } else {
-        out
+        s
     }
 }
 

@@ -66,7 +66,7 @@ Every layout the theme ships, by the page that documents its front matter. The n
 | [AI agents](../guides/agents.md) | `twin`, `llms`, `llms-full`, `search-chunks` |
 | [Configuration: robots.txt](../guides/configuration.md#robotstxt-and-ai-crawlers) | `robots`, `sitemap`, `schemamap`, `schema-feed`, `rsl` |
 | [Configuration: IndexNow](../guides/configuration.md#indexnow) | `indexnow` |
-| [AI agents](../guides/agents.md#edge-content-negotiation) | `security-txt`, `speculation-rules`, `mcp-card`, `api-catalog`, `agent-card` |
+| [AI agents](../guides/agents.md#edge-content-negotiation) | `security-txt`, `speculation-rules`, `mcp-card`, `api-catalog`, `agent-card`, `tdmrep` |
 | Internal | `detail`, the base the detail pages extend; use one of them instead |
 
 ## Markdown rules

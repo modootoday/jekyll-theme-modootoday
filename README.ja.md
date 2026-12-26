@@ -13,12 +13,9 @@
 
 ## 特長
 
-- **ページには標準の Markdown だけ。** GFM と GitHub のアラートだけを使うので、同じファイルが github.com でもそのまま読めます。
-- **GitHub Pages・マークアップなし。** Liquid だけで `remote_theme` と Jekyll 4（任意の `modootoday.build`・`jekyll-modootoday-native`・8 クレート `jekyll-modootoday`）に対応し、アラート・バッジ・カード・タブ・ボタン・アコーディオン・ステップ・タイムラインを Markdown パターンから生成します。
+- **標準 Markdown・GitHub Pages・コンポーネント。** GFM とアラートだけを使い Liquid だけで `remote_theme` と Jekyll 4（任意の `modootoday.build`・`jekyll-modootoday-native`・8 クレート `jekyll-modootoday`）に対応し、アラート・バッジ・カード・タブ・ボタン・アコーディオン・ステップ・タイムラインと `sections:`（`c: split`・`visual:`・`bleed:`・`reveal:`・4 列カード・分割ヒーロー）を提供します。
 - **ページの種類。** ドキュメント以外にも多くのレイアウトがあります（[一覧](https://modootoday.github.io/jekyll-theme-modootoday/ja/reference/api/#レイアウト)）。ホーム、ブログとニュース、ディレクトリ（チーム、求人、イベント、スポンサー、ポートフォリオ）、詳細ページ、マーケティング（料金、機能、お問い合わせ、リンク集）、文書（法的ページ、履歴書）、ドキュメント拡張（リファレンス、変更履歴、ロードマップ、用語集、講座、書籍）です。5つのプリセット（studio、editorial、product、terminal、stage）がキー1つでサイトの見た目を変え（[カスタマイズ > プリセット](https://modootoday.github.io/jekyll-theme-modootoday/ja/guides/customize/#プリセット)）、14 のスターターサイトはライブデモ付きのテンプレートリポジトリです（[インストール > スターターサイト](https://modootoday.github.io/jekyll-theme-modootoday/ja/guides/install/#スターターサイト)）。
-- **デザインされたようなセクション。** `sections:` の項目には、`visual:` の include やコードと組み合わせる `c: split`、全幅の `bleed:` の帯、`reveal:` のフェードイン、4 列のカードなどを指定でき、分割ヒーローも同じように書けます。
-- **23 言語・エージェント・チェッカー。** 23 言語（LTR/RTL・`hreflang`）とページごとの Markdown 版・`llms.txt`・`llms-full.txt` を備え、`modootoday-check` がソースとビルド結果を検査します。
-- **アクセシビリティと任意機能。** キーボードショートカット、見えるフォーカス、セーフエリア、44 px タッチターゲット、ハイコントラスト・視差効果削減を内蔵し、検索、ライト/ダーク切替、Mermaid・KaTeX（利用ページのみ読込）、静的 SVG・MathML、schema.org JSON-LD を備えます。
+- **23 言語・エージェント・アクセシビリティ・任意機能。** 23 言語（LTR/RTL・`hreflang`）、Markdown 版・`llms.txt`・`llms-full.txt`、`modootoday-check`、キーボード・フォーカス・セーフエリア・44 px タッチターゲット・ハイコントラスト・視差効果削減、検索・ライト/ダーク切替・Mermaid/KaTeX（利用ページのみ読込）・静的 SVG/MathML・schema.org JSON-LD を備えます。
 
 ## インストール
 
@@ -52,9 +49,7 @@ bundle exec modootoday-check . _site
 
 ## 考え方
 
-- **本文はシンプルに、レイアウトは豊かに。** 本文は GFM で、front matter の `sections:` が `##` ごとにコンポーネントを対応させます。[コンポーネント](https://modootoday.github.io/jekyll-theme-modootoday/ja/components/)と[キッチンシンク](https://modootoday.github.io/jekyll-theme-modootoday/ja/components/kitchen-sink/)をご覧ください。
-- **ルール。** 本文に書けるものと、各パターンが何に変換されるかは [RULES.md](RULES.md)（`md-components v1`）が決めます。
-- **まずはふつうの Jekyll。** `jekyll new` で作ったサイトは、`_config.yml` のテーマの行と `Gemfile` のテーマの gem（`gem "minima"` の代わり）を変えるだけでビルドできます。`layout: page`、ホームの投稿一覧、ヘッダーの `header_pages` やタイトル付きのページ、あらゆる形の `author:` を読み込みます。[移行とアップグレード](https://modootoday.github.io/jekyll-theme-modootoday/ja/guides/upgrade/)をご覧ください。
+- **本文はシンプルに、ルールと互換性。** 本文は GFM、`sections:` がコンポーネントを対応させ（[コンポーネント](https://modootoday.github.io/jekyll-theme-modootoday/ja/components/)、[キッチンシンク](https://modootoday.github.io/jekyll-theme-modootoday/ja/components/kitchen-sink/)）、規則は [RULES.md](RULES.md)（`md-components v1`）が定めます。`jekyll new` のサイトはテーマの行と gem を変えるだけでビルドできます（[移行とアップグレード](https://modootoday.github.io/jekyll-theme-modootoday/ja/guides/upgrade/)）。
 - **設定とトークン。** `_config.yml` の `modootoday:` ブロック 1 つ、サイトが 1 つの Sass フック（`_sass/modootoday/_site.scss`、インラインスタイルなし）から設定する CSS カスタムプロパティ `--mt-*`、コンポーネントごとの Sass パーシャル。[設定](https://modootoday.github.io/jekyll-theme-modootoday/ja/guides/configuration/)と[カスタマイズ](https://modootoday.github.io/jekyll-theme-modootoday/ja/guides/customize/)をご覧ください。
 - **ブログとニュース。** `blog`、`news`、`news-article`、`author`、`feed` のレイアウト: ページ送り付きのカード一覧（list、grid、magazine）、`_data/authors.yml` からの著者表示、シリーズ、関連する投稿、共有、JSON-LD、言語ごとの Atom フィード。Liquid だけで、スタイルとスクリプトは任意のバンドルです。[ブログとニュース](https://modootoday.github.io/jekyll-theme-modootoday/ja/layouts/blog-news/)をご覧ください。
 - **データから作るページ。** `modootoday.records` は、`_data` ファイルのレコードごとに従来の Pages でページを 1 つずつ作ります。`modootoday-stubs --records` がレコードごとに front matter だけのページを書き、`records:` を付けたディレクトリのページがその一覧を表示し、`modootoday-check --byte-exact=api` はフォルダーがバイト単位のまま公開されたことを確かめます。[生成ページ](https://modootoday.github.io/jekyll-theme-modootoday/ja/recipes/generated-pages/)をご覧ください。
@@ -71,9 +66,13 @@ bundle exec modootoday-check . _site
 | `--twins` | every page has a Markdown twin of its source text (links aimed at the site), per-language `llms.txt` and `llms-full.txt` |
 | `--links` | same-site links in the built HTML (`a`, `link`, `img`, `script`, `source srcset`) point at files that exist and `#` fragments match an `id` or `a[name]` on the target page; external URLs are not fetched unless `--external` is also passed. Warnings, failures with `--strict`; needs the nokogiri gem, and fails the run without it |
 | `--external` | with `--links`, opt into SSRF-guarded outbound HTTP `HEAD` checks on external `http://`/`https://` URLs (off by default) |
-| `--freshness[=DAYS]` | warn on stale `last_modified_at` (default `180` days) and broken backticked repo paths (`lib/`, `script/`, `_includes/`, `assets/`, `crates/`) |
+| `--freshness[=DAYS]` | warn on stale `last_modified_at` (default `180` days) and broken backticked repo paths (`lib/`, `script/`, `_includes/`, `_layouts/`, `assets/`, `crates/`) |
+| `--llms-budget[=TOKENS]` | check built `llms*.txt` UTF-8 token budget (default `100000`) and emit warnings on overrun |
+| `--code-lint` | validate front matter and fenced `json`, `jsonl`/`ndjson`, `yaml`/`yml`, `xml`/`svg`, and `ruby`/`rb` code blocks |
+| `--doc-drift[=MANIFEST]` | verify documented repo paths, `--flags`, and manifest symbols against disk with symlink-safe containment |
 | `--jobs=N` | run independent rule groups across `N` worker processes (`1`..`8`, default `1`; deterministic output identical to `--jobs=1`) |
-| `--report=json|md` | emit a deterministic AEO audit summary as JSON or Markdown instead of default line text |
+| `--report=json|md|sarif` | emit a deterministic AEO audit summary as JSON, Markdown, or SARIF 2.1.0 instead of default line text |
+| `--output=PATH` | write `--report` output to PATH instead of stdout |
 | `--aliases` | the URL aliases `modootoday.aliases` declares: `/<page>.md` byte-identical to the twin (`md`), `/<page>.html` redirecting to the page with the page URL as canonical (`html`); two pages with one alias, or an alias over another source file, fail |
 | `--byte-exact=DIR,...` | files under these source folders (an API, downloads) are in the build with the same sha256; a folder under `_` or `.` or excluded, a file with front matter, or one Jekyll converts (Markdown, Sass) fails |
 | `--config=FILE,...` | read the site settings from these files instead of `SRC/_config.yml`, merged in order with later keys winning, as `jekyll build --config` does; a missing file fails |
