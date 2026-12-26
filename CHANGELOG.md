@@ -6,6 +6,10 @@ The content rules have their own version header (`md-components v1`) in [RULES.m
 
 ## [Unreleased]
 
+### Fixed
+
+- Escape Windows paths in audit_test and add cross-OS Rust CI
+
 ## [2.11.1] - 2026-12-26
 
 Visual: install pins update to `2.11.1` across docs home and install guides; docs `reference/changelog` gains the 2.11.1 entry; no unintended visual changes to starter demos.
