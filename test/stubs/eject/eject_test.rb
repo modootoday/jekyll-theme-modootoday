@@ -8,11 +8,13 @@ require "tmpdir"
 require_relative "../../../lib/modootoday/stubs"
 
 class StubsEjectTest < Minitest::Test
-  def test_eject_list_returns_all_56_components
+  def test_eject_list_returns_all_58_components
     names = Modootoday::Stubs::Eject::Runner.components.keys.sort
-    assert_equal 56, names.size
+    assert_equal 58, names.size
     assert_includes names, "content/callout"
     assert_includes names, "doc/sidebar"
+    assert_includes names, "doc/link-preview"
+    assert_includes names, "doc/backlinks-graph"
   end
 
   def test_eject_copies_component_files_and_guards_overwrite_and_symlinks
