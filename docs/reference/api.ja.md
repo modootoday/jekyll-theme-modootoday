@@ -70,7 +70,7 @@ last_modified_at: 2026-12-26T03:34:49+00:00
 | [AI エージェント](../guides/agents.ja.md) | `twin`, `llms`, `llms-full`, `search-chunks` |
 | [設定: robots.txt](../guides/configuration.ja.md#robotstxt-と-ai-クローラー) | `robots`, `sitemap`, `schemamap`, `schema-feed`, `rsl` |
 | [設定: IndexNow](../guides/configuration.ja.md#indexnow) | `indexnow` |
-| [AI エージェント](../guides/agents.ja.md#エッジのコンテンツネゴシエーション) | `security-txt`, `speculation-rules`, `mcp-card`, `api-catalog`, `agent-card` |
+| [AI エージェント](../guides/agents.ja.md#エッジのコンテンツネゴシエーション) | `security-txt`, `speculation-rules`, `mcp-card`, `api-catalog`, `agent-card`, `tdmrep` |
 | 内部用 | `detail`。詳細ページのレイアウトの土台なので、そのどれかを使ってください |
 
 ## Markdown のルール

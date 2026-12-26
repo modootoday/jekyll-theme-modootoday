@@ -10,15 +10,11 @@ A Jekyll theme that keeps page bodies in plain GitHub Markdown and styles them w
 
 ## Why
 
-- **Only standard Markdown in your pages.** GFM plus GitHub alerts; the same file reads well on github.com.
-- **Works on GitHub Pages.** Layouts and includes are Liquid only, so `remote_theme` works on the classic build; Jekyll 4 works too (with an optional dual-track `modootoday.build` engine, `jekyll-modootoday-native` manager, and 8-crate `jekyll-modootoday` workspace for large sites).
-- **Components without markup.** Alerts, status badges, card grids, tabs, buttons, accordion, steps, timeline and more come from plain Markdown patterns.
+- **Only standard Markdown in your pages.** GFM plus GitHub alerts; the same file reads well on github.com. Works on GitHub Pages (Liquid-only `remote_theme`) and Jekyll 4 (plus optional `modootoday.build`, `jekyll-modootoday-native`, and the 8-crate `jekyll-modootoday` workspace).
+- **Components without markup.** Alerts, status badges, card grids, tabs, buttons, accordion, steps, timeline and more come from plain Markdown patterns. `sections:` adds `c: split` (`visual:` include or code), `bleed:` bands, `reveal:` fade-ins, four-column cards, and split heroes.
 - **Page families.** Layouts beyond docs ([the full list](https://modootoday.github.io/jekyll-theme-modootoday/reference/api/#layouts)): home, blog and news, directory (team, jobs, events, sponsors, portfolio), detail pages, marketing (pricing, feature, contact, links), documents (legal, resume) and docs extras (reference, changelog, roadmap, glossary, course, book). Five presets (studio, editorial, product, terminal, stage) restyle a site from one key ([Customize > Presets](https://modootoday.github.io/jekyll-theme-modootoday/guides/customize/#presets)), and fourteen starter sites are template repositories with live demos ([Install > Starter sites](https://modootoday.github.io/jekyll-theme-modootoday/guides/install/#starter-sites)).
-- **Sections that look designed.** `sections:` items take options such as `c: split` with a `visual:` include or code, full-width `bleed:` bands, `reveal:` fade-ins and four-column cards; a split hero works the same way.
-- **23 languages, LTR and RTL.** Theme labels ship localized for 23 languages, with a language menu, `hreflang` and right-to-left layouts.
-- **Readable by agents.** Every page can have a Markdown twin of its source text, plus `llms.txt` and `llms-full.txt`.
-- **Accessible & checked.** Keyboard shortcuts, visible focus, safe areas, 44 px touch targets, high contrast and reduced motion are built in; `modootoday-check` validates sources and built HTML.
-- **Optional extras.** Search, a light/dark toggle, Mermaid diagrams and KaTeX math (off by default, loaded only on pages that use them), static diagrams and math from SVG files and MathML you commit, and schema.org JSON-LD.
+- **23 languages, LTR and RTL.** Localized theme labels, language menu, `hreflang`, and RTL layouts. **Readable by agents:** Markdown twins, `llms.txt`, and `llms-full.txt`.
+- **Accessible, checked, and extensible.** Keyboard shortcuts, visible focus, safe areas, 44 px touch targets, high contrast, reduced motion, and `modootoday-check`; optional search, theme toggle, Mermaid/KaTeX (page-scoped), static SVG/MathML, and schema.org JSON-LD.
 
 ## Install
 
@@ -71,9 +67,13 @@ Both commands are also listed on the [Command line](https://modootoday.github.io
 | `--twins` | every page has a Markdown twin of its source text (links aimed at the site), per-language `llms.txt` and `llms-full.txt` |
 | `--links` | same-site links in the built HTML (`a`, `link`, `img`, `script`, `source srcset`) point at files that exist and `#` fragments match an `id` or `a[name]` on the target page; external URLs are not fetched unless `--external` is also passed. Warnings, failures with `--strict`; needs the nokogiri gem, and fails the run without it |
 | `--external` | with `--links`, opt into SSRF-guarded outbound HTTP `HEAD` checks on external `http://`/`https://` URLs (off by default) |
-| `--freshness[=DAYS]` | warn on stale `last_modified_at` (default `180` days) and broken backticked repo paths (`lib/`, `script/`, `_includes/`, `assets/`, `crates/`) |
+| `--freshness[=DAYS]` | warn on stale `last_modified_at` (default `180` days) and broken backticked repo paths (`lib/`, `script/`, `_includes/`, `_layouts/`, `assets/`, `crates/`) |
+| `--llms-budget[=TOKENS]` | check built `llms*.txt` UTF-8 token budget (default `100000`) and emit warnings on overrun |
+| `--code-lint` | validate front matter and fenced `json`, `jsonl`/`ndjson`, `yaml`/`yml`, `xml`/`svg`, and `ruby`/`rb` code blocks |
+| `--doc-drift[=MANIFEST]` | verify documented repo paths, `--flags`, and manifest symbols against disk with symlink-safe containment |
 | `--jobs=N` | run independent rule groups across `N` worker processes (`1`..`8`, default `1`; deterministic output identical to `--jobs=1`) |
-| `--report=json|md` | emit a deterministic AEO audit summary as JSON or Markdown instead of default line text |
+| `--report=json|md|sarif` | emit a deterministic AEO audit summary as JSON, Markdown, or SARIF 2.1.0 instead of default line text |
+| `--output=PATH` | write `--report` output to PATH instead of stdout |
 | `--aliases` | the URL aliases `modootoday.aliases` declares: `/<page>.md` byte-identical to the twin (`md`), `/<page>.html` redirecting to the page with the page URL as canonical (`html`); two pages with one alias, or an alias over another source file, fail |
 | `--byte-exact=DIR,...` | files under these source folders (an API, downloads) are in the build with the same sha256; a folder under `_` or `.` or excluded, a file with front matter, or one Jekyll converts (Markdown, Sass) fails |
 | `--config=FILE,...` | read the site settings from these files instead of `SRC/_config.yml`, merged in order with later keys winning, as `jekyll build --config` does; a missing file fails |

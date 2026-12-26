@@ -70,7 +70,7 @@ last_modified_at: 2026-12-26T03:34:49+00:00
 | [AI 에이전트](../guides/agents.ko.md) | `twin`, `llms`, `llms-full`, `search-chunks` |
 | [설정: robots.txt](../guides/configuration.ko.md#robotstxt와-ai-크롤러) | `robots`, `sitemap`, `schemamap`, `schema-feed`, `rsl` |
 | [설정: IndexNow](../guides/configuration.ko.md#indexnow) | `indexnow` |
-| [AI 에이전트](../guides/agents.ko.md#에지-콘텐츠-협상) | `security-txt`, `speculation-rules`, `mcp-card`, `api-catalog`, `agent-card` |
+| [AI 에이전트](../guides/agents.ko.md#에지-콘텐츠-협상) | `security-txt`, `speculation-rules`, `mcp-card`, `api-catalog`, `agent-card`, `tdmrep` |
 | 내부용 | `detail`. 상세 페이지 레이아웃들의 바탕이니 그중 하나를 쓰세요 |
 
 ## Markdown 규칙

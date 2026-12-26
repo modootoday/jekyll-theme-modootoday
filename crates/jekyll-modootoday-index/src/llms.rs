@@ -32,14 +32,9 @@ pub fn emit_llms_shards(
     entries: &[LlmsEntry],
     full_max_pages: usize,
 ) -> LlmsOutput {
-    let refs: Vec<LlmsEntryRef<'_>> = entries
+    let refs: Vec<_> = entries
         .iter()
-        .map(|e| LlmsEntryRef {
-            title: &e.title,
-            url: &e.url,
-            description: &e.description,
-            section: &e.section,
-        })
+        .map(|e| LlmsEntryRef { title: &e.title, url: &e.url, description: &e.description, section: &e.section })
         .collect();
     emit_llms_shards_from_refs(site_title, &refs, full_max_pages)
 }
@@ -60,63 +55,54 @@ pub fn emit_llms_shards_with_baseurl(
     entries: &[LlmsEntryRef<'_>],
     full_max_pages: usize,
 ) -> LlmsOutput {
-    let t = baseurl.trim().trim_matches('/');
-    let base = if t.is_empty() {
-        String::new()
-    } else {
-        format!("/{t}")
-    };
+    let base = crate::search::norm_base(baseurl);
     let mut by_section: BTreeMap<String, Vec<LlmsEntryRef<'_>>> = BTreeMap::new();
     for &e in entries {
-        let key = sanitize_section(e.section);
-        by_section.entry(key).or_default().push(e);
+        by_section
+            .entry(sanitize_section(e.section))
+            .or_default()
+            .push(e);
     }
-    let mut files = Vec::new();
-    let mut root = format!("# {site_title}\n\n");
-    let shard_mode = entries.len() > full_max_pages && !by_section.is_empty();
-    if shard_mode {
+    let (mut files, mut root) = (Vec::new(), format!("# {site_title}\n\n"));
+    if entries.len() > full_max_pages && !by_section.is_empty() {
         root.push_str("## Sections\n\n");
         for (sec, mut items) in by_section {
             let fname = format!("llms-{sec}.txt");
-            root.push_str(&format!(
-                "- [{sec}]({base}/{fname}): {} pages\n",
-                items.len()
-            ));
-            let mut body = String::with_capacity(items.len().saturating_mul(64).saturating_add(64));
-            body.push_str(&format!("# {site_title} - {sec}\n\n"));
+            let n = items.len();
+            root.push_str(&format!("- [{sec}]({base}/{fname}): {n} pages\n"));
+            let mut body = format!("# {site_title} - {sec}\n\n");
             items.sort_by(|a, b| a.url.cmp(b.url));
             write_entries(&mut body, &base, &items);
             files.push((fname, body));
         }
         let shard_count = files.len();
-        files.insert(0, ("llms.txt".to_owned(), root));
-        LlmsOutput {
+        files.insert(0, ("llms.txt".into(), root));
+        return LlmsOutput {
             files,
             shard_count,
             included_full: false,
+        };
+    }
+    let mut sorted = entries.to_vec();
+    sorted.sort_by(|a, b| a.url.cmp(b.url));
+    write_entries(&mut root, &base, &sorted);
+    files.push(("llms.txt".into(), root));
+    let included_full = entries.len() <= full_max_pages;
+    if included_full {
+        let mut full = format!("# {site_title}\n\n");
+        for it in &sorted {
+            let (t, d) = (it.title, it.description);
+            full.push_str(&format!(
+                "## {t}\nURL: {}\n\n{d}\n\n",
+                resolve_url(&base, it.url)
+            ));
         }
-    } else {
-        let mut sorted: Vec<LlmsEntryRef<'_>> = entries.to_vec();
-        sorted.sort_by(|a, b| a.url.cmp(b.url));
-        write_entries(&mut root, &base, &sorted);
-        files.push(("llms.txt".to_owned(), root));
-        let included_full = entries.len() <= full_max_pages;
-        if included_full {
-            let mut full = format!("# {site_title}\n\n");
-            for it in &sorted {
-                let url = resolve_url(&base, it.url);
-                full.push_str(&format!(
-                    "## {}\nURL: {url}\n\n{}\n\n",
-                    it.title, it.description
-                ));
-            }
-            files.push(("llms-full.txt".to_owned(), full));
-        }
-        LlmsOutput {
-            files,
-            shard_count: 0,
-            included_full,
-        }
+        files.push(("llms-full.txt".into(), full));
+    }
+    LlmsOutput {
+        files,
+        shard_count: 0,
+        included_full,
     }
 }
 
@@ -124,18 +110,19 @@ fn resolve_url(base: &str, url: &str) -> String {
     if url.starts_with('/') {
         format!("{base}{url}")
     } else {
-        url.to_owned()
+        url.into()
     }
 }
 
 fn write_entries(out: &mut String, base: &str, items: &[LlmsEntryRef<'_>]) {
     for it in items {
-        let url = resolve_url(base, it.url);
-        if it.description.is_empty() {
-            out.push_str(&format!("- [{}]({url})\n", it.title));
+        let u = resolve_url(base, it.url);
+        let suffix = if it.description.is_empty() {
+            String::new()
         } else {
-            out.push_str(&format!("- [{}]({url}): {}\n", it.title, it.description));
-        }
+            format!(": {}", it.description)
+        };
+        out.push_str(&format!("- [{}]({u}){suffix}\n", it.title));
     }
 }
 
