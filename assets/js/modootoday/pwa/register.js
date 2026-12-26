@@ -2,6 +2,26 @@
 // the worker; a waiting worker and a lost network get a notice (pwa/update-toast.js); a window shown after an hour checks
 // for a new sw.js. An early install offer is kept for pwa/install.js.
 const HOUR = 36e5;
+const SW_POLICIES = new WeakMap();
+
+const swUrl = (win, raw) => {
+  const tt = win.trustedTypes;
+  if (!tt?.createPolicy) return raw;
+  let p = SW_POLICIES.get(tt);
+  if (!p) {
+    try {
+      p = tt.createPolicy("modootoday-sw", {
+        createScriptURL: (u) => {
+          const parsed = new win.URL(u, win.location.href);
+          if (parsed.origin !== win.location.origin) throw new TypeError("cross-origin sw");
+          return parsed.href;
+        },
+      });
+      SW_POLICIES.set(tt, p);
+    } catch { return raw; }
+  }
+  return p.createScriptURL(raw);
+};
 
 export function init(root) {
   const doc = root.ownerDocument || root;
@@ -58,7 +78,7 @@ export function init(root) {
     });
   };
   const start = () => {
-    sw.register(link.dataset.mtSw, { scope }).then((reg) => {
+    sw.register(swUrl(win, link.dataset.mtSw), { scope }).then((reg) => {
       watch(reg);
       return first ? sw.ready : null;
     }).then((reg) => {

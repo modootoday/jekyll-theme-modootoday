@@ -233,8 +233,8 @@
       "bytes": 4252
     },
     "/assets/js/modootoday/pwa/register.js": {
-      "hash": "454a476dc328",
-      "bytes": 2991,
+      "hash": "5a9686e6dd81",
+      "bytes": 3571,
       "deps": [
         "/assets/js/modootoday/pwa/update-toast.js"
       ]

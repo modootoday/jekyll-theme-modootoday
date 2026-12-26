@@ -55,6 +55,9 @@ Content-Security-Policy: default-src 'self'; script-src 'self' https://giscus.ap
 ## Speculation Rules and Trusted Types
 
 - **Speculation Rules**: `layout: speculation-rules` emits a standalone JSON file instead of an inline `<script type="speculationrules">` element, keeping `script-src 'self'` intact. When your host supports custom headers, send `Speculation-Rules: "/speculation-rules.json"` with `Content-Type: application/speculationrules+json`.
-- **Trusted Types**: theme modules under `assets/js/modootoday/` avoid raw HTML and HTML-parser sinks (`innerHTML`, `outerHTML`, `insertAdjacentHTML`, `document.write`, `eval`, `new Function`, and `DOMParser(..., "text/html")`). Sites enforcing `require-trusted-types-for 'script'` need two optional policy allowlist entries only if they enable those features:
-  - `modootoday-mermaid` when running runtime Mermaid rendering (`assets/js/modootoday-mermaid.js`, which scrubs `<script>` elements and `on*` attributes before insertion).
+- **Trusted Types**: theme modules under `assets/js/modootoday/` avoid raw HTML and HTML-parser sinks (`innerHTML`, `outerHTML`, `insertAdjacentHTML`, `document.write`, `eval`, `new Function`, and `DOMParser(..., "text/html")`). Sites enforcing `require-trusted-types-for 'script'` need optional policy allowlist entries only for the features they enable:
+  - `modootoday-mermaid` when running runtime Mermaid rendering (`assets/js/modootoday-mermaid.js`, which scrubs `<script>`, `<foreignObject>`, and `on*` attributes before insertion).
+  - `modootoday-sw` when enabling `modootoday.pwa` (`assets/js/modootoday/pwa/register.js`, which verifies the service worker URL is same-origin via `createScriptURL`).
+  - `modootoday-code-run` when enabling `modootoday.code_run` (`assets/js/modootoday/content/code-run.js`, sandboxed `srcdoc` with `sandbox="allow-scripts"` and no `allow-same-origin`).
+  - `modootoday-preview` when using sandboxed code preview (`assets/js/modootoday/content/code-preview.js`, sandboxed `srcdoc` with strict inner CSP).
   - A `TrustedScriptURL` policy allowing `https://giscus.app/client.js` (`GISCUS_ORIGIN`) when enabling click-to-load `modootoday.comments`.

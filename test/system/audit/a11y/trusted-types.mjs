@@ -3,7 +3,7 @@
 import { serveSite } from "../../site/server.mjs";
 import { CSP, CSP_PAGES } from "../config.mjs";
 
-export const TT_POLICY = "require-trusted-types-for 'script'; trusted-types modootoday-mermaid modootoday-code-run modootoday-preview";
+export const TT_POLICY = "require-trusted-types-for 'script'; trusted-types modootoday-mermaid modootoday-code-run modootoday-preview modootoday-sw";
 
 export async function checkTrustedTypes(browser, site, fails, pages = CSP_PAGES, base = undefined) {
   const policy = `${CSP}; ${TT_POLICY}`;
