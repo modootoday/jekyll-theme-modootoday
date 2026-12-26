@@ -58,7 +58,10 @@ module Modootoday
             },
             "errors" => eff_errs,
             "warnings" => eff_warns,
-          }.tap { |h| h["llms_budget"] = ctx.llms_budget if ctx.llms_budget }
+          }.tap do |h|
+            h["llms_budget"] = ctx.llms_budget if ctx.llms_budget
+            h["doc_drift"] = ctx.doc_drift if ctx.doc_drift
+          end
         end
 
         def to_markdown(data)
@@ -77,6 +80,9 @@ module Modootoday
           ]
           if (lb = data["llms_budget"])
             lines << "| llms budget | #{lb['over_budget'].to_i.zero? ? 'OK' : 'OVER'} | total=#{lb['total_tokens']}/#{lb['budget']} tokens (#{Array(lb['files']).size} files) |"
+          end
+          if (dd = data["doc_drift"])
+            lines << "| doc drift | #{dd['total_drifts'].to_i.zero? ? 'OK' : 'DRIFT'} | paths=#{dd['missing_paths']}, flags=#{dd['unknown_flags']}, symbols=#{dd['missing_symbols']} |"
           end
           lines << ""
           unless data["errors"].empty?
