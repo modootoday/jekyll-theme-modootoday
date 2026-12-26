@@ -6,6 +6,12 @@ The content rules have their own version header (`md-components v1`) in [RULES.m
 
 ## [Unreleased]
 
+## [2.11.0] - 2026-12-26
+
+Visual: install pins update to `2.11.0` across docs home and install guides; docs `reference/changelog` gains the 2.11.0 entry; docs `configuration` grows for the `2.11` rows; no unintended visual changes to starter demos.
+
+2.11.0 closes gaps across the optional pure-safe Rust engine, 2026 web and agent standards, strict-CSP/Trusted Types frontend security, 30-locale i18n, and CI hardening while preserving classic GitHub Pages compatibility. The native engine adds a precompiled CSS bundle (`pack-native.rb --css-dir=`, `release.yml`), standalone shell/page parity (`search.html`, `404.html`, `llms-full.txt`, ESM scripts, localized search shards), Int8 64-dim `--emit-vectors`, Windows library discovery, hardened Ruby cache keys, and expanded HTML/JSON-LD/a11y/llms/freshness/SARIF audits. Standards and CLI tooling add `content_signal` in `robots.txt`, opt-in `layout: tdmrep` (`/.well-known/tdmrep.json`), Static Agent Marketplace `0.2.0-draft` alignment, `modootoday-check --report=sarif`, `--search-vectors`, `--agent-skill`, linear ReDoS-safe parsers, and updated JSON schemas. Frontend and QA add the same-origin validating `modootoday-sw` Trusted Types policy for PWA service worker registration, `QA_TT=1` CI enforcement, eight new feature Sass partial/sheet pairs, 42 new keys across all 30 locales (320 total), six Playwright audit modules, and `timeout-minutes` plus `docs-build` static checks across CI workflows.
+
 ### Added
 
 - Standalone parity, vectors, build hardening, and CSS bundling
@@ -1141,7 +1147,8 @@ Internal development milestones, never released. They are all part of 1.0.0.
 - Example: `sass.silence_deprecations: [import]` for Dart Sass; `llms.txt` per language generated instead of hand-written.
 - Raw `<name>.md` copies in `_site` on GitHub Pages: caused by content files without front matter (rendered by `jekyll-optional-front-matter` and also copied). Front matter is now required and checked.
 
-[Unreleased]: https://github.com/modootoday/jekyll-theme-modootoday/compare/v2.10.0...HEAD
+[Unreleased]: https://github.com/modootoday/jekyll-theme-modootoday/compare/v2.11.0...HEAD
+[2.11.0]: https://github.com/modootoday/jekyll-theme-modootoday/releases/tag/v2.11.0
 [2.10.0]: https://github.com/modootoday/jekyll-theme-modootoday/releases/tag/v2.10.0
 [2.9.0]: https://github.com/modootoday/jekyll-theme-modootoday/releases/tag/v2.9.0
 [2.8.1]: https://github.com/modootoday/jekyll-theme-modootoday/releases/tag/v2.8.1

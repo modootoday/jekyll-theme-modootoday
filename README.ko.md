@@ -23,14 +23,14 @@ gem 방식(`_config.yml`에 `theme: jekyll-theme-modootoday`):
 
 ```ruby
 # Gemfile
-gem "jekyll-theme-modootoday", "~> 2.10"
+gem "jekyll-theme-modootoday", "~> 2.11"
 ```
 
 Gemfile 없는 GitHub Pages(`remote_theme:`, 태그/커밋 고정, 자세한 내용: [설치 가이드](https://modootoday.github.io/jekyll-theme-modootoday/ko/guides/install/)):
 
 ```yaml
 # _config.yml
-remote_theme: modootoday/jekyll-theme-modootoday@v2.10.0
+remote_theme: modootoday/jekyll-theme-modootoday@v2.11.0
 plugins: [jekyll-remote-theme]
 ```
 
@@ -38,7 +38,7 @@ plugins: [jekyll-remote-theme]
 
 ```sh
 mkdir my-docs && cd my-docs
-printf 'source "https://rubygems.org"\ngem "jekyll", "~> 4.4"\ngem "jekyll-theme-modootoday", "~> 2.10"\n' > Gemfile
+printf 'source "https://rubygems.org"\ngem "jekyll", "~> 4.4"\ngem "jekyll-theme-modootoday", "~> 2.11"\n' > Gemfile
 printf 'theme: jekyll-theme-modootoday\nmarkdown: kramdown\nkramdown: {input: GFM}\nsass: {style: compressed, silence_deprecations: [import, global-builtin]}\n' > _config.yml
 printf -- '---\nlayout: doc\ntitle: Home\n---\n# Hello\n\n> [!TIP]\n> Plain Markdown, styled.\n' > index.md
 bundle install && bundle exec jekyll build
