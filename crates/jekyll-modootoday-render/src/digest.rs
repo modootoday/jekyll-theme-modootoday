@@ -86,6 +86,21 @@ pub(crate) fn search_fields(
     (st, hs)
 }
 
+pub(crate) fn globals_present(dst: &SafeRoot, cfg: &BuildConfig, prev_shards: [usize; 2]) -> bool {
+    let shards_ok =
+        (2..=prev_shards[0]).all(|i| dst.path().join(format!("sitemap-{i}.xml")).is_file());
+    let feeds_ok = !cfg.emit_feeds
+        || ["feed.xml", "feed.json", "robots.txt"]
+            .into_iter()
+            .all(|n| dst.path().join(n).is_file());
+    ["build_index.json", "sitemap.xml", "llms.txt"]
+        .into_iter()
+        .all(|n| dst.path().join(n).is_file())
+        && (!cfg.emit_search || dst.path().join("search.json").is_file())
+        && feeds_ok
+        && shards_ok
+}
+
 pub(crate) fn compute_global_digest(cfg: &BuildConfig, works: &[PageWork]) -> String {
     let mut order: Vec<usize> = (0..works.len()).collect();
     order.sort_by(|&a, &b| (&works[a].url, &works[a].rel).cmp(&(&works[b].url, &works[b].rel)));
@@ -97,6 +112,7 @@ pub(crate) fn compute_global_digest(cfg: &BuildConfig, works: &[PageWork]) -> St
     push_s(&mut buf, &cfg.site_url);
     push_s(&mut buf, &norm_baseurl(&cfg.baseurl));
     push_s(&mut buf, &cfg.title);
+    push_s(&mut buf, &cfg.lang);
     push_s(&mut buf, &cfg.preset);
     buf.extend_from_slice(&cfg.llms_full_max_pages.to_le_bytes());
     buf.extend_from_slice(&[
@@ -104,6 +120,7 @@ pub(crate) fn compute_global_digest(cfg: &BuildConfig, works: &[PageWork]) -> St
         cfg.flat_urls as u8,
         cfg.shard_depth.min(2),
         cfg.emit_search as u8,
+        cfg.emit_feeds as u8,
         cfg.theme_shell as u8,
     ]);
     for i in order {

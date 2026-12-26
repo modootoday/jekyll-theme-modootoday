@@ -2,6 +2,7 @@ use std::fs;
 use std::io::Write;
 
 use jekyll_modootoday_core::{BuildConfig, Result, SafeRoot};
+use jekyll_modootoday_index::feeds::{emit_feeds_from_refs, FeedEntryRef};
 use jekyll_modootoday_index::graph::{build_index_from_refs, GraphPageRef};
 use jekyll_modootoday_index::llms::{emit_llms_shards_with_baseurl, LlmsEntryRef};
 use jekyll_modootoday_index::search::{emit_search_shards_from_refs, SearchEntryRef};
@@ -113,6 +114,23 @@ pub(crate) fn write_search(dst: &SafeRoot, cfg: &BuildConfig, works: &[PageWork]
         })
         .collect();
     let out = emit_search_shards_from_refs(&cfg.lang, &cfg.baseurl, &refs);
+    out.files
+        .iter()
+        .try_for_each(|(n, body)| write_buffered(dst, n, body.as_bytes()))
+}
+
+pub(crate) fn write_feeds(dst: &SafeRoot, cfg: &BuildConfig, works: &[PageWork]) -> Result<()> {
+    let refs: Vec<_> = works
+        .iter()
+        .filter(|w| w.sitemap && !w.fallback)
+        .map(|w| FeedEntryRef {
+            title: &w.title,
+            url: &w.url,
+            summary: &w.description,
+            lastmod: &w.lastmod,
+        })
+        .collect();
+    let out = emit_feeds_from_refs(&cfg.site_url, &cfg.baseurl, &cfg.title, &cfg.lang, &refs);
     out.files
         .iter()
         .try_for_each(|(n, body)| write_buffered(dst, n, body.as_bytes()))

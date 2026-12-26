@@ -6,6 +6,7 @@
 
 mod crumbs;
 pub mod diff_key;
+pub mod feeds;
 pub mod frontmatter;
 pub mod graph;
 pub mod llms;
@@ -14,6 +15,7 @@ pub mod search;
 pub mod sitemap;
 
 pub use diff_key::{diff_digest, DiffKey};
+pub use feeds::{emit_feeds, FeedEntry, FeedsOutput, MAX_FEED_ENTRIES};
 pub use frontmatter::{parse_front_matter, PageMeta};
 pub use graph::{build_index, GraphPage};
 pub use llms::{emit_llms_shards, LlmsEntry, LlmsOutput};
