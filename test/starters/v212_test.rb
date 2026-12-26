@@ -128,7 +128,8 @@ class StarterV212Test < Minitest::Test
     Dir.mktmpdir do |d|
       explicit = "include: [.well-known]\nmodootoday:\n  agent_skill: true\n"
       out = build_site(d, explicit, version: "2.12.0")
-      assert File.file?(File.join(out, Modootoday::Stubs::Skills::ThemeSkill::SKILL_REL))
+      assert File.file?(File.join(out, Modootoday::Stubs::Skills::ThemeSkill::SKILL_STUB_REL))
+      refute File.exist?(File.join(out, Modootoday::Stubs::Skills::ThemeSkill::SKILL_REL))
       idx = JSON.parse(File.read(File.join(out, Modootoday::Stubs::Skills::ThemeSkill::INDEX_REL)))
       assert_equal "jekyll-theme-modootoday", idx.dig("skills", 0, "name")
       assert_includes File.read(File.join(out, "README.md")), "bundle exec modootoday-stubs . --agent-skill --write"
