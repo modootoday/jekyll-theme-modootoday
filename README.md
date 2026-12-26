@@ -29,7 +29,7 @@ Classic GitHub Pages without a Gemfile (`remote_theme:`, pinned to a tag or comm
 
 ```yaml
 # _config.yml
-remote_theme: modootoday/jekyll-theme-modootoday@v2.11.0
+remote_theme: modootoday/jekyll-theme-modootoday@v2.11.1
 plugins: [jekyll-remote-theme]
 ```
 
