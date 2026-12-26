@@ -167,7 +167,7 @@ fn audit_config_defaults_baseurl_and_collects_nested_subdirs_deterministically()
         )
         .unwrap();
     }
-    let json = format!(r#"{{"site_dir":"{}"}}"#, site.to_string_lossy());
+    let json = serde_json::json!({ "site_dir": site.to_string_lossy() }).to_string();
     let cfg: AuditConfig = serde_json::from_str(&json).unwrap();
     assert_eq!(cfg.baseurl, "");
 

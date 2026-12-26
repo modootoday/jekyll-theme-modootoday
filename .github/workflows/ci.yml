@@ -242,6 +242,26 @@ jobs:
           JEKYLL_MODOOTODAY_BIN: ${{ github.workspace }}/crates/target/release/jekyll-modootoday
         run: bundle exec ruby -Itest test/build_engine/native_parity_test.rb
 
+  native-rust-cross:
+    name: native Rust tests (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-15, windows-latest]
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: crates
+      - name: Run workspace tests
+        shell: bash
+        run: cargo test --manifest-path crates/Cargo.toml --workspace --locked
+
   docs-build:
     name: docs build & static checks
     # Pull requests and the manual release check only.
