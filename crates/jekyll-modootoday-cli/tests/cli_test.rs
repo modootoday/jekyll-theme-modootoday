@@ -214,10 +214,16 @@ fn cli_serve_loopback_headers_traversal_rejection_and_sse() {
     assert!(home.contains("Content-Security-Policy:"), "{home}");
     assert!(home.contains("mt-header"), "{home}");
 
-    for bad_path in ["/../secret.txt", "/%2e%2e/secret.txt", "/link.txt"] {
+    for bad_path in ["/../secret.txt", "/%2e%2e/secret.txt"] {
         let resp = http_get(bad_path);
         assert!(resp.starts_with("HTTP/1.1 403"), "{bad_path}: {resp}");
         assert!(!resp.contains("TOPSECRET"), "{bad_path}: leaked secret");
+    }
+    #[cfg(unix)]
+    {
+        let resp = http_get("/link.txt");
+        assert!(resp.starts_with("HTTP/1.1 403"), "/link.txt: {resp}");
+        assert!(!resp.contains("TOPSECRET"), "/link.txt: leaked secret");
     }
 
     let mut sse = TcpStream::connect(("127.0.0.1", port)).unwrap();

@@ -59,26 +59,33 @@ pub(crate) fn err_json(code: &str, msg: &str) -> String {
 
 pub(crate) fn atomic_write_file(dest: &str, bytes: &[u8]) -> Result<(), (u8, String)> {
     let target = std::path::Path::new(dest);
-    for p in target.ancestors() {
-        if !p.as_os_str().is_empty()
-            && std::fs::symlink_metadata(p).is_ok_and(|m| m.file_type().is_symlink())
-        {
+    let reject = |p: &std::path::Path| {
+        if std::fs::symlink_metadata(p).is_ok_and(|m| m.file_type().is_symlink()) {
             return Err((
                 1,
                 err_json("symlink_rejected", &format!("symlink: {}", p.display())),
             ));
         }
-    }
+        Ok(())
+    };
+    reject(target)?;
     let parent = target
         .parent()
         .filter(|p| !p.as_os_str().is_empty())
         .unwrap_or_else(|| std::path::Path::new("."));
+    reject(parent)?;
     std::fs::create_dir_all(parent).map_err(|e| (1, e.to_string()))?;
-    let tmp = parent.join(format!(".precompute.tmp.{}", std::process::id()));
+    let canon_parent = std::fs::canonicalize(parent).map_err(|e| (1, e.to_string()))?;
+    let file_name = target
+        .file_name()
+        .ok_or_else(|| (2, err_json("invalid_input", "invalid --out file name")))?;
+    let final_target = canon_parent.join(file_name);
+    reject(&final_target)?;
+    let tmp = canon_parent.join(format!(".precompute.tmp.{}", std::process::id()));
     std::fs::write(&tmp, bytes).map_err(|e| (1, e.to_string()))?;
     #[cfg(windows)]
-    if target.exists() {
-        let _ = std::fs::remove_file(target);
+    if final_target.exists() {
+        let _ = std::fs::remove_file(&final_target);
     }
-    std::fs::rename(&tmp, target).map_err(|e| (1, e.to_string()))
+    std::fs::rename(&tmp, &final_target).map_err(|e| (1, e.to_string()))
 }
