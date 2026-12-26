@@ -129,11 +129,12 @@ Starters per layout. "+" lists further starters that also show it.
 | wide | saas + company |
 | search | docs + blog, help-center, marketplace |
 | redirect | docs |
-| robots | docs (its `robots.txt` stub lands with the WP6 starter update) |
-| rsl | newsroom (opt-in RSL 1.0 `rsl.xml`, `adr:modootoday/20261225185501`; starter adoption PR in WP4) |
+| robots | docs (`robots.txt` with AI crawler policy and optional `content_signal:`) |
+| rsl | newsroom (opt-in RSL 1.0 `rsl.xml`, `adr:modootoday/20261225185501`) |
 | sitemap | docs (opt-in Liquid-only `sitemap.xml` alternative to `jekyll-sitemap`; documented in the Configuration guide) |
 | schemamap, schema-feed | docs (opt-in Liquid-only NLWeb Schema Feeds; documented in the Structured data guide) |
 | indexnow | docs (a key file works only at a host root, so no starter under a `baseurl` ships one; the Configuration guide shows the stub) |
+| tdmrep | docs (opt-in W3C TDMRep `/.well-known/tdmrep.json`, `adr:modootoday/20261226080002`) |
 | security-txt | docs (opt-in RFC 9116 `/.well-known/security.txt`; works only at a host root, documented in the Agents and API guides) |
 | mcp-card | docs (opt-in static `/.well-known/mcp.json` and `/.well-known/mcp/server-card.json` discovery card, `adr:modootoday/20261225185501`, `adr:modootoday/20261225233501`) |
 | api-catalog | docs (opt-in RFC 9727 `/.well-known/api-catalog` linkset, `adr:modootoday/20261225233501`; documented in the Agents and API guides) |
@@ -156,7 +157,7 @@ Starters per layout. "+" lists further starters that also show it.
 | detail | docs (records) + marketplace |
 | project | portfolio + company |
 | case-study | saas + portfolio, company |
-| episode, podcast-feed | podcast (the feed page lands with the WP6 starter update) |
+| episode, podcast-feed | podcast |
 | feature | saas + company |
 | pricing | landing + saas, conference |
 | download | landing + oss |
@@ -180,7 +181,7 @@ Features with a demo page or a docs-only fixture today:
 | filter (text) | docs + help-center, marketplace |
 | filter (facets) | marketplace + saas, company, conference |
 | strict CSP | docs + help-center, marketplace |
-| `code_theme: github` | docs + oss |
+| `code_theme: github` | docs (planned starter opt-in) + oss |
 | records and byte-exact folders | docs + marketplace |
 | directory-mode languages | docs |
 | sibling-mode languages and source revisions | help-center |
@@ -191,7 +192,7 @@ Features with a demo page or a docs-only fixture today:
 Gaps: none among layouts. Kept out of starters on purpose, each shown elsewhere:
 
 - `css_layers` and `twins: source`: test fixtures in the theme's test suite;
-- charts: until the chart feature lands;
+- charts: demonstrated in docs components and interactive chart facade recipes;
 - the RTL kitchen sink: in the docs.
 
 ## Why
