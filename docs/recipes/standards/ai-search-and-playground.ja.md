@@ -6,7 +6,7 @@ translation_of: true
 nav_order: 90
 title: AI 検索と API プレイグラウンド
 description: ビルド時検索チャンクを使う任意の BYO Ask-AI ファサード設定と、セッション限定認証の API プレイグラウンド v2 利用手順です。
-last_modified_at: 2026-12-25T02:19:16+00:00
+last_modified_at: 2026-12-26T08:41:38+00:00
 ---
 # AI 検索と API プレイグラウンド
 

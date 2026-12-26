@@ -6,7 +6,7 @@ translation_of: true
 nav_order: 10
 title: エッジヘッダーと AIPREF
 description: 静的 GitHub Pages サイトの CDN やリバースプロキシで layout robots の AIPREF 設定と揃えた HTTP Content-Usage ヘッダーを返す手順です。
-last_modified_at: 2026-12-25T23:47:11+00:00
+last_modified_at: 2026-12-26T08:41:38+00:00
 ---
 # エッジヘッダーと AIPREF
 

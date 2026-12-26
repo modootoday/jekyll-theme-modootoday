@@ -6,7 +6,7 @@ translation_of: true
 nav_order: 110
 title: 인쇄, 학술 변환, 대규모 벤치마크
 description: 제본 여백과 2단 논문 인쇄, 표준 라이브러리 SVG QR 코드, Marimo 노트북, APA/IEEE 인용, 1,000페이지 규모 벤치마크 사용 방법입니다.
-last_modified_at: 2026-12-26T03:34:49+00:00
+last_modified_at: 2026-12-26T08:41:38+00:00
 ---
 # 인쇄, 학술 변환, 대규모 벤치마크
 

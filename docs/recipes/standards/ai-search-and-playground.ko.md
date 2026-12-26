@@ -6,7 +6,7 @@ translation_of: true
 nav_order: 90
 title: AI 검색과 API 플레이그라운드
 description: 빌드 타임 검색 청크 기반의 선택형 BYO Ask-AI 파사드 설정과 세션 전용 인증을 지원하는 API 플레이그라운드 v2 사용 방법입니다.
-last_modified_at: 2026-12-25T02:19:16+00:00
+last_modified_at: 2026-12-26T08:41:38+00:00
 ---
 # AI 검색과 API 플레이그라운드
 

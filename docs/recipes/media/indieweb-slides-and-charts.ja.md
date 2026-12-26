@@ -6,7 +6,7 @@ translation_of: true
 nav_order: 40
 title: IndieWeb・スライド・対話型チャート
 description: 任意の Fediverse・Webmention タグ設定、layout slides による Markdown スライド作成、SVG チャートツールチップと 30 ロケールの手順です。
-last_modified_at: 2026-12-25T03:15:00+00:00
+last_modified_at: 2026-12-26T08:41:38+00:00
 ---
 # IndieWeb・スライド・対話型チャート
 

@@ -6,7 +6,7 @@ translation_of: true
 nav_order: 40
 title: IndieWeb, 슬라이드, 대화형 차트
 description: 선택형 Fediverse·Webmention 메타데이터 설정, layout slides Markdown 발표 자료 작성, 클릭형 SVG 차트 툴팁과 30개 로캘 사용법입니다.
-last_modified_at: 2026-12-25T03:15:00+00:00
+last_modified_at: 2026-12-26T08:41:38+00:00
 ---
 # IndieWeb, 슬라이드, 대화형 차트
 

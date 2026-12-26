@@ -6,7 +6,7 @@ translation_of: true
 nav_order: 10
 title: 에지 헤더와 AIPREF
 description: 정적 GitHub Pages 사이트 앞단의 CDN이나 리버스 프록시에서 layout robots AIPREF 설정과 일치하는 HTTP Content-Usage 헤더를 보내는 방법입니다.
-last_modified_at: 2026-12-25T23:47:11+00:00
+last_modified_at: 2026-12-26T08:41:38+00:00
 ---
 # 에지 헤더와 AIPREF
 
