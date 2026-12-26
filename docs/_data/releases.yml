@@ -2,6 +2,9 @@
 - version: 2.11.0
   date: '2026-12-26'
   url: https://github.com/modootoday/jekyll-theme-modootoday/releases/tag/v2.11.0
+  summary: 2.11.0 closes gaps across the optional pure-safe Rust engine, 2026 web
+    and agent standards, strict-CSP/Trusted Types frontend security, 30-locale i18n,
+    and CI hardening while preserving classic GitHub Pages…
   sections:
   - name: Added
     count: 4

@@ -4,7 +4,7 @@ title: Changelog
 description: Every release of the theme, newest first, with a one-line lead for each change and a link to its full notes.
 feed: /changelog.xml
 releases_feed: https://github.com/modootoday/jekyll-theme-modootoday/releases.atom
-last_modified_at: 2026-12-26T04:38:48+00:00
+last_modified_at: 2026-12-26T09:46:17+00:00
 ---
 # Changelog
 
@@ -14,6 +14,8 @@ Every release, newest first, with the opening words of each change. The full ent
 ## 2.11
 
 ### [2.11.0](https://github.com/modootoday/jekyll-theme-modootoday/releases/tag/v2.11.0) – 2026-12-26
+
+2.11.0 closes gaps across the optional pure-safe Rust engine, 2026 web and agent standards, strict-CSP/Trusted Types frontend security, 30-locale i18n, and CI hardening while preserving classic GitHub Pages…
 
 - **Added (4)**
   - Standalone parity, vectors, build hardening, and CSS bundling
