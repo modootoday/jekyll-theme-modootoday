@@ -6,6 +6,7 @@ require_relative "report/parallel"
 require_relative "report/summary"
 require_relative "report/sarif"
 require_relative "build/stubs/llms_budget"
+require_relative "build/well_known/agent_skills"
 require_relative "source/code_lint"
 require_relative "source/doc_drift"
 
@@ -49,7 +50,7 @@ module Modootoday
         ["--version", "print the gem version and the rules version, such as `modootoday-check 1.13.0 (rules md-components v1)`"],
       ].freeze
       # Rule groups in report order.
-      RULES = [Registry, SiteConfig.method(:source_mode), Pages, RobotsMeta, IndexNow, WellKnown::SecurityTxt, WellKnown::SpeculationRules, WellKnown::Rsl, WellKnown::JsonFeed, WellKnown::McpCard, WellKnown::ApiCatalog, WellKnown::AgentCard, WellKnown::Tdmrep, WellKnown::PagesHidden, Layouts, Native::Layouts, Native::Collections, I18n, Registry.method(:i18n_keys), BuiltParts,
+      RULES = [Registry, SiteConfig.method(:source_mode), Pages, RobotsMeta, IndexNow, WellKnown::SecurityTxt, WellKnown::SpeculationRules, WellKnown::Rsl, WellKnown::JsonFeed, WellKnown::McpCard, WellKnown::ApiCatalog, WellKnown::AgentCard, WellKnown::Tdmrep, WellKnown::PagesHidden, WellKnown::AgentSkills, Layouts, Native::Layouts, Native::Collections, I18n, Registry.method(:i18n_keys), BuiltParts,
                BuildOutput.method(:residue), NewWindow.method(:built), Illustration, StructuredData, TermSets, Stylesheets, SiteHook, BuildOutput.method(:css), BuildOutput.method(:search_index), SiteConfig, ShowcaseBuild, SiteAssets, Renderers, Blog, GithubPages, Twins, Aliases, Records, Links, Feeds, ReleaseBanner, Pwa, ByteExact, MarketplaceBuild, Contributors, GhRender].freeze
 
       module_function

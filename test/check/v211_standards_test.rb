@@ -1,5 +1,6 @@
 # frozen_string_literal: true
 
+require "digest"
 require "fileutils"
 require "json"
 require "minitest/autorun"
@@ -112,10 +113,64 @@ class V211StandardsTest < Minitest::Test
 
       _, st2 = Open3.capture2e(RbConfig.ruby, STUBS, src, "--agent-skill", "--write")
       assert_equal 0, st2.exitstatus
-      assert File.file?(File.join(src, ".well-known/agent-skills/jekyll-theme-modootoday/SKILL.md"))
+      stub_path = File.join(src, ".well-known/agent-skills/jekyll-theme-modootoday/SKILL.md.txt")
+      legacy_path = File.join(src, ".well-known/agent-skills/jekyll-theme-modootoday/SKILL.md")
+      assert File.file?(stub_path)
+      refute File.exist?(legacy_path)
+      stub_text = File.read(stub_path, encoding: "UTF-8")
+      assert_includes stub_text, "layout: null"
+      assert_includes stub_text, "permalink: /.well-known/agent-skills/jekyll-theme-modootoday/SKILL.md"
+      assert_includes stub_text, "sitemap: false"
+      assert_includes stub_text, "twin: false"
+      assert_includes stub_text, "search: false"
+      assert_includes stub_text, '{{ "---" }}'
+      body = stub_text.sub(/\A---\n.*?\n---\n/m, "").gsub('{{ "---" }}', "---")
+      assert_equal Modootoday::Stubs::Skills::ThemeSkill.skill_markdown, body
       idx = JSON.parse(File.read(File.join(src, ".well-known/agent-skills/index.json")))
       assert_equal "jekyll-theme-modootoday", idx["skills"][0]["name"]
       assert_equal "skill-md", idx["skills"][0]["type"]
+      assert_equal "sha256:#{Digest::SHA256.hexdigest(body)}", idx["skills"][0]["digest"]
+
+      # Legacy SKILL.md is pruned on --write and flagged on --check.
+      File.write(legacy_path, "legacy")
+      _, st_chk = Open3.capture2e(RbConfig.ruby, STUBS, src, "--agent-skill", "--check")
+      assert_equal 1, st_chk.exitstatus
+      _, st_prune = Open3.capture2e(RbConfig.ruby, STUBS, src, "--agent-skill", "--write")
+      assert_equal 0, st_prune.exitstatus
+      refute File.exist?(legacy_path)
+    end
+  end
+
+  def test_well_known_agent_skills_verifier
+    Dir.mktmpdir do |dir|
+      src = File.join(dir, "src"); site = File.join(dir, "_site")
+      skill_rel = ".well-known/agent-skills/demo/SKILL.md"
+      idx_rel = ".well-known/agent-skills/index.json"
+      md = "---\nname: demo\ndescription: Demo skill.\n---\n\n# Demo\n"
+      sha = Digest::SHA256.hexdigest(md)
+      FileUtils.mkdir_p([src, File.dirname(File.join(site, skill_rel))])
+      File.write(File.join(src, "_config.yml"), "title: T\ninclude: [.well-known]\n")
+      File.write(File.join(site, skill_rel), md)
+      File.write(File.join(site, idx_rel), JSON.generate(skills: [{ name: "demo", type: "skill-md", url: "/#{skill_rel}", digest: "sha256:#{sha}" }]))
+
+      ctx_ok = Modootoday::Check::Context.new(src, site, [])
+      Modootoday::Check::WellKnown::AgentSkills.call(ctx_ok)
+      assert_empty ctx_ok.errs
+
+      File.write(File.join(site, skill_rel), "<!doctype html><html><body>oops</body></html>")
+      ctx_html = Modootoday::Check::Context.new(src, site, [])
+      Modootoday::Check::WellKnown::AgentSkills.call(ctx_html)
+      assert ctx_html.errs.any? { |e| e.include?("rendered as HTML") }
+
+      File.write(File.join(site, skill_rel), "#{md}\ntampered\n")
+      ctx_sha = Modootoday::Check::Context.new(src, site, [])
+      Modootoday::Check::WellKnown::AgentSkills.call(ctx_sha)
+      assert ctx_sha.errs.any? { |e| e.include?("sha256 mismatch") }
+
+      FileUtils.rm_f(File.join(site, skill_rel))
+      ctx_miss = Modootoday::Check::Context.new(src, site, [])
+      Modootoday::Check::WellKnown::AgentSkills.call(ctx_miss)
+      assert ctx_miss.errs.any? { |e| e.include?("missing or escapes site root") }
     end
   end
 end

@@ -1,11 +1,18 @@
 ---
+layout: null
+permalink: /.well-known/agent-skills/jekyll-theme-modootoday/SKILL.md
+sitemap: false
+twin: false
+search: false
+---
+{{ "---" }}
 name: jekyll-theme-modootoday
 description: Author, configure, audit, and maintain jekyll-theme-modootoday documentation sites with strict CSP and agent-ready Markdown twins.
----
+{{ "---" }}
 
 # jekyll-theme-modootoday
 
-Version: 2.10.0
+Version: 2.11.2
 
 ## Commands
 
