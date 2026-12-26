@@ -6,6 +6,12 @@ The content rules have their own version header (`md-components v1`) in [RULES.m
 
 ## [Unreleased]
 
+### Added
+
+- Add SEP-1649 v1 mcp-card, --code-lint, and --doc-drift
+- Add hybrid search, sandboxed JS runner, and cap headroom
+- Standalone theme asset copying and feed/robots emission
+
 ## [2.9.0] - 2026-12-26
 
 Visual: install pins update to `2.9.0` across docs home and install guides; docs `reference/changelog` gains the 2.9.0 entry; docs `configuration` grows for the `2.9` `link_preview` and `backlinks_graph` rows; no unintended visual changes to starter demos.
