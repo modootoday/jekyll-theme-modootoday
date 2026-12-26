@@ -4,11 +4,14 @@
 //! `transform`, `--version`, and `--abi-version` (adr:modootoday/20261225052002).
 
 mod args;
+mod build_cfg;
 mod cmd;
 mod config_read;
 mod flags;
 mod http;
+mod http_resp;
 mod http_util;
+mod sarif;
 mod serve;
 mod watch;
 

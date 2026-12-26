@@ -96,3 +96,49 @@ fn minimal_json_request_and_no_op_flag() {
     assert!(!res.changed);
     assert_eq!(res.html, "<p>Plain text.</p>");
 }
+
+#[test]
+fn handles_crlf_alerts_strict_badges_and_empty_kbd_segments() {
+    let req = base_req(
+        "<blockquote>\r\n  <p>[!NOTE]\r\n  CRLF indented.</p>\r\n</blockquote>\r\n\
+         <blockquote>\r\n<p>[!CAUTION]\r\nCRLF compact.</p>\r\n</blockquote>\r\n\
+         <blockquote>\r\n  <p>[!TIP]</p>\r\n  <p>Separate p.</p>\r\n</blockquote>\r\n\
+         <p><code>tag:ok_1-2.3</code> <code>tag:bad&lt;script&gt;</code> \
+         <code>tag:a&amp;b</code> <code>tag:foo/bar</code> <code>tag:</code> \
+         <code>tag:a'b\"c</code> <code>tag:semi;colon</code></p>\r\n\
+         <p><code>kbd:Ctrl++</code> <code>kbd:+K</code> <code>kbd:Ctrl++Shift++</code> \
+         <code>kbd:++</code> <code>kbd:+</code></p>",
+    );
+    let res = transform_html(&req);
+    assert!(res.changed);
+    assert!(res.html.contains("mt-callout-note"));
+    assert!(res.html.contains("CRLF indented."));
+    assert!(res.html.contains("mt-callout-caution"));
+    assert!(res.html.contains("CRLF compact."));
+    assert!(res.html.contains("mt-callout-tip"));
+    assert!(res.html.contains("Separate p."));
+    assert!(res
+        .html
+        .contains("<span class=\"mt-badge mt-badge-tag\" data-variant=\"tag\">ok_1-2.3</span>"));
+    for raw in [
+        "<code>tag:bad&lt;script&gt;</code>",
+        "<code>tag:a&amp;b</code>",
+        "<code>tag:foo/bar</code>",
+        "<code>tag:</code>",
+        "<code>tag:a'b\"c</code>",
+        "<code>tag:semi;colon</code>",
+    ] {
+        assert!(res.html.contains(raw), "expected raw badge: {raw}");
+    }
+    assert!(res
+        .html
+        .contains("<kbd class=\"mt-kbd\"><kbd>Ctrl</kbd></kbd>"));
+    assert!(res
+        .html
+        .contains("<kbd class=\"mt-kbd\"><kbd>K</kbd></kbd>"));
+    assert!(res
+        .html
+        .contains("<kbd class=\"mt-kbd\"><kbd>Ctrl</kbd>+<kbd>Shift</kbd></kbd>"));
+    assert!(res.html.contains("<code>kbd:++</code>"));
+    assert!(res.html.contains("<code>kbd:+</code>"));
+}

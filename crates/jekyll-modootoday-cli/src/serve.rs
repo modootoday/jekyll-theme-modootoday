@@ -22,18 +22,17 @@ use crate::args::{err_json, strip_bool, take_opt};
 use crate::config_read::read_site_defaults;
 use crate::flags::{make_build_cfg, take_build_flags};
 use crate::http::handle_connection;
-use crate::watch::snapshot;
+use crate::watch::snapshot_paths;
 
 /// Runs `jekyll-modootoday serve`: loopback-only HTTP server with snapshot polling and SSE reload.
 pub fn cmd_serve(args: &[String]) -> Result<String, (u8, String)> {
     let (flags, args) = take_build_flags(args)?;
     let (once, args) = strip_bool(&args, "--once");
-    let (src_opt, args) = take_opt(&args, "--source");
-    let (dst_opt, args) = take_opt(&args, "--dest");
-    let (host_opt, args) = take_opt(&args, "--host");
-    let (port_opt, args) = take_opt(&args, "--port");
-    let (url_opt, args) = take_opt(&args, "--site-url");
-    let (int_opt, pos) = take_opt(&args, "--interval-ms");
+    let (src_opt, args) = take_opt(&args, "--source")?;
+    let (dst_opt, args) = take_opt(&args, "--dest")?;
+    let (host_opt, args) = take_opt(&args, "--host")?;
+    let (port_opt, args) = take_opt(&args, "--port")?;
+    let (int_opt, pos) = take_opt(&args, "--interval-ms")?;
 
     let host = host_opt.unwrap_or_else(|| "127.0.0.1".to_owned());
     let bind_ip = match host.as_str() {
@@ -70,7 +69,7 @@ pub fn cmd_serve(args: &[String]) -> Result<String, (u8, String)> {
     let mut cfg = make_build_cfg(
         source.clone(),
         destination.clone(),
-        url_opt.unwrap_or_else(|| "https://example.com".to_owned()),
+        "https://example.com".to_owned(),
         &flags,
         defs,
     );
@@ -93,10 +92,22 @@ pub fn cmd_serve(args: &[String]) -> Result<String, (u8, String)> {
     let poll_gen = Arc::clone(&gen);
     let poll_cfg = cfg;
     std::thread::spawn(move || {
-        let mut prev = snapshot(Path::new(&poll_cfg.source));
+        let tr_assets = poll_cfg
+            .theme_root
+            .as_deref()
+            .map(|r| Path::new(r).join("assets"));
+        let mut prev = snapshot_paths(
+            Path::new(&poll_cfg.source),
+            Some(Path::new(&poll_cfg.destination)),
+            tr_assets.as_deref(),
+        );
         loop {
             std::thread::sleep(Duration::from_millis(interval_ms));
-            let next = snapshot(Path::new(&poll_cfg.source));
+            let next = snapshot_paths(
+                Path::new(&poll_cfg.source),
+                Some(Path::new(&poll_cfg.destination)),
+                tr_assets.as_deref(),
+            );
             if next != prev {
                 prev = next;
                 if build_site(&poll_cfg).is_ok() {

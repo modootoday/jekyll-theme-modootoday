@@ -190,3 +190,77 @@ fn serve_once_with_theme_root_copies_assets_and_emits_feeds() {
         fs::remove_dir_all(dst2),
     );
 }
+
+#[test]
+fn cli_v211_flags_missing_opt_precompute_and_sarif_audit() {
+    let src = tmp_dir("v211-src");
+    let dst = tmp_dir("v211-dst");
+    let css = tmp_dir("v211-css");
+    fs::write(css.join("bundle.css"), "body{}").unwrap();
+    fs::write(src.join("index.md"), "---\ntitle: Home\n---\n# Home\n").unwrap();
+
+    // Trailing value-less option exits 2.
+    let bad = Command::new(bin())
+        .args([
+            "build",
+            src.to_str().unwrap(),
+            dst.to_str().unwrap(),
+            "--title",
+        ])
+        .output()
+        .unwrap();
+    assert_eq!(bad.status.code(), Some(2));
+
+    // New build flags: --css-dir, --site-url, --no-twins, --no-diff-cache, --emit-vectors.
+    let ok = Command::new(bin())
+        .args([
+            "build",
+            src.to_str().unwrap(),
+            dst.to_str().unwrap(),
+            "--theme-shell",
+            "--site-url=https://kb.example",
+            &format!("--css-dir={}", css.display()),
+            "--no-twins",
+            "--no-diff-cache",
+            "--emit-vectors",
+        ])
+        .output()
+        .unwrap();
+    assert!(
+        ok.status.success(),
+        "{}",
+        String::from_utf8_lossy(&ok.stderr)
+    );
+    assert!(!dst.join("index.md").exists());
+    assert!(dst.join("assets/css/bundle.css").is_file());
+    assert!(dst.join("search-vec.json").is_file());
+    assert!(fs::read_to_string(dst.join("index.html"))
+        .unwrap()
+        .contains("https://kb.example/"));
+
+    // Atomic precompute writes build_index.json.
+    let out_idx = dst.join("precomputed.json");
+    let pre = Command::new(bin())
+        .args([
+            "precompute",
+            src.to_str().unwrap(),
+            &format!("--out={}", out_idx.display()),
+        ])
+        .output()
+        .unwrap();
+    assert!(pre.status.success() && out_idx.is_file());
+
+    // Audit --report=sarif returns valid SARIF 2.1.0 JSON.
+    let sar = Command::new(bin())
+        .args(["audit", dst.to_str().unwrap(), "--report=sarif"])
+        .output()
+        .unwrap();
+    let v: serde_json::Value = serde_json::from_slice(&sar.stdout).unwrap();
+    assert_eq!(v["version"], "2.1.0");
+
+    let _ = (
+        fs::remove_dir_all(src),
+        fs::remove_dir_all(dst),
+        fs::remove_dir_all(css),
+    );
+}

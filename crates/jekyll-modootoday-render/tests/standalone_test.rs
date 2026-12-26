@@ -111,7 +111,9 @@ fn emit_feeds_pipeline_warm_skip_and_digest_invalidation() {
         emit_search: true,
         theme_shell: true,
         theme_root: Some(theme.display().to_string()),
+        css_dir: None,
         emit_feeds: false,
+        emit_vectors: false,
         preset: String::new(),
         cache_dir: Some(cache.display().to_string()),
         llms_full_max_pages: 100,
@@ -155,6 +157,110 @@ fn emit_feeds_pipeline_warm_skip_and_digest_invalidation() {
 
     let _ = (
         fs::remove_dir_all(theme),
+        fs::remove_dir_all(src),
+        fs::remove_dir_all(dst),
+        fs::remove_dir_all(cache),
+    );
+}
+
+#[test]
+fn v211_scss_skip_css_dir_twins_drafts_vectors_nav_and_rtl() {
+    use jekyll_modootoday_render::assets::copy_css_dir;
+    use jekyll_modootoday_render::liquid_detect::{
+        has_dynamic_front_matter, needs_jekyll_fallback,
+    };
+
+    // liquid_detect: {% raw %}, multi-backtick, and dynamic front matter.
+    assert!(!needs_jekyll_fallback(
+        "doc",
+        "{% raw %}{{ site.title }}{% endraw %}"
+    ));
+    assert!(!needs_jekyll_fallback("doc", "Use ``{{ literal }}`` here"));
+    assert!(needs_jekyll_fallback(
+        "doc",
+        "Use `x` then {{ site.title }}"
+    ));
+    assert!(has_dynamic_front_matter("hero:\n  title: Hi\n"));
+    assert!(has_dynamic_front_matter("print: true\n"));
+    assert!(!has_dynamic_front_matter("title: Plain\nzoom: false\n"));
+
+    let theme = tmp_dir("v211-theme");
+    let css = tmp_dir("v211-css");
+    let src = tmp_dir("v211-src");
+    let dst = tmp_dir("v211-dst");
+    let cache = tmp_dir("v211-cache");
+
+    fs::create_dir_all(theme.join("assets/css")).unwrap();
+    fs::write(theme.join("assets/css/raw.scss"), "$x: 1;").unwrap();
+    fs::write(theme.join("assets/css/real.css"), "body{}").unwrap();
+    fs::create_dir_all(css.join("modootoday")).unwrap();
+    fs::write(css.join("modootoday/bundle.css"), "h1{}").unwrap();
+    fs::write(css.join("modootoday/ignore.txt"), "nope").unwrap();
+    assert_eq!(copy_css_dir(&css, &dst).unwrap(), 1);
+    assert!(dst.join("assets/css/modootoday/bundle.css").is_file());
+    assert!(!dst.join("assets/css/modootoday/ignore.txt").exists());
+    assert_eq!(copy_css_dir(&css, &dst).unwrap(), 0);
+
+    fs::write(
+        src.join("index.md"),
+        "---\ntitle: Home\nlang: ar\n---\n# Home\n\nBody text\n",
+    )
+    .unwrap();
+    fs::write(
+        src.join("draft.md"),
+        "---\ntitle: Draft\ndraft: true\n---\n# Draft\n",
+    )
+    .unwrap();
+    fs::write(
+        src.join("unpub.md"),
+        "---\ntitle: Unpub\npublished: false\n---\n# Unpub\n",
+    )
+    .unwrap();
+
+    let cfg = BuildConfig {
+        source: src.display().to_string(),
+        destination: dst.display().to_string(),
+        site_url: "https://example.org".into(),
+        baseurl: String::new(),
+        title: "Docs".into(),
+        lang: "en".into(),
+        chunk_size: 4,
+        diff_cache: true,
+        emit_twins: true,
+        flat_urls: false,
+        shard_depth: 0,
+        emit_search: true,
+        theme_shell: true,
+        theme_root: Some(theme.display().to_string()),
+        css_dir: Some(css.display().to_string()),
+        emit_feeds: true,
+        emit_vectors: true,
+        preset: String::new(),
+        cache_dir: Some(cache.display().to_string()),
+        llms_full_max_pages: 100,
+    };
+    let r1 = build_site(&cfg).unwrap();
+    assert_eq!(r1.stats.total_pages, 1);
+    assert!(!dst.join("assets/css/raw.scss").exists());
+    assert!(dst.join("assets/css/real.css").is_file());
+    assert!(!dst.join("draft/index.html").exists());
+    assert!(!dst.join("unpub/index.html").exists());
+    let twin = fs::read_to_string(dst.join("index.md")).unwrap();
+    assert!(!twin.starts_with("---") && twin.contains("# Home"));
+    let html = fs::read_to_string(dst.join("index.html")).unwrap();
+    assert!(html.contains("dir=\"rtl\"") && !html.contains("data-theme=\"light\""));
+    assert!(dst.join("search-vec.json").is_file() && dst.join("llms-full.txt").is_file());
+
+    // Adding a second page invalidates nav_digest so Home's sidebar/pagination refreshes.
+    fs::write(src.join("guide.md"), "---\ntitle: Guide\n---\n# Guide\n").unwrap();
+    let r2 = build_site(&cfg).unwrap();
+    assert_eq!(r2.stats.total_pages, 2);
+    let home2 = fs::read_to_string(dst.join("index.html")).unwrap();
+    assert!(home2.contains("href=\"/guide/\"") && home2.contains("Guide"));
+
+    let _ = (
+        fs::remove_dir_all(theme),
+        fs::remove_dir_all(css),
         fs::remove_dir_all(src),
         fs::remove_dir_all(dst),
         fs::remove_dir_all(cache),

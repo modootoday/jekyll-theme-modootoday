@@ -25,13 +25,23 @@ pub(crate) fn strip_bool(args: &[String], flag: &str) -> (bool, Vec<String>) {
     (found, rest)
 }
 
-pub(crate) fn take_opt(args: &[String], name: &str) -> (Option<String>, Vec<String>) {
+/// Parses `--name=value` or `--name value`, returning exit code `2` on trailing missing value.
+pub(crate) fn take_opt(
+    args: &[String],
+    name: &str,
+) -> Result<(Option<String>, Vec<String>), (u8, String)> {
     let prefix = format!("{name}=");
     let (mut val, mut rest, mut i) = (None, Vec::new(), 0);
     while i < args.len() {
         if let Some(v) = args[i].strip_prefix(&prefix) {
             val = Some(v.to_owned());
-        } else if args[i] == name && i + 1 < args.len() {
+        } else if args[i] == name {
+            if i + 1 >= args.len() {
+                return Err((
+                    2,
+                    err_json("invalid_input", &format!("{name} requires a value")),
+                ));
+            }
             i += 1;
             val = Some(args[i].clone());
         } else {
@@ -39,10 +49,36 @@ pub(crate) fn take_opt(args: &[String], name: &str) -> (Option<String>, Vec<Stri
         }
         i += 1;
     }
-    (val, rest)
+    Ok((val, rest))
 }
 
 pub(crate) fn err_json(code: &str, msg: &str) -> String {
     serde_json::to_string(&Envelope::<serde_json::Value>::err(code, msg))
         .unwrap_or_else(|_| msg.to_owned())
+}
+
+pub(crate) fn atomic_write_file(dest: &str, bytes: &[u8]) -> Result<(), (u8, String)> {
+    let target = std::path::Path::new(dest);
+    for p in target.ancestors() {
+        if !p.as_os_str().is_empty()
+            && std::fs::symlink_metadata(p).is_ok_and(|m| m.file_type().is_symlink())
+        {
+            return Err((
+                1,
+                err_json("symlink_rejected", &format!("symlink: {}", p.display())),
+            ));
+        }
+    }
+    let parent = target
+        .parent()
+        .filter(|p| !p.as_os_str().is_empty())
+        .unwrap_or_else(|| std::path::Path::new("."));
+    std::fs::create_dir_all(parent).map_err(|e| (1, e.to_string()))?;
+    let tmp = parent.join(format!(".precompute.tmp.{}", std::process::id()));
+    std::fs::write(&tmp, bytes).map_err(|e| (1, e.to_string()))?;
+    #[cfg(windows)]
+    if target.exists() {
+        let _ = std::fs::remove_file(target);
+    }
+    std::fs::rename(&tmp, target).map_err(|e| (1, e.to_string()))
 }

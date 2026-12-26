@@ -95,6 +95,16 @@ jobs:
           name: release-cli
           path: ${{ runner.temp }}/release-cli/*
           if-no-files-found: error
+      - name: Compile default CSS bundle
+        run: |
+          mkdir -p "$RUNNER_TEMP/release-css"
+          bundle exec ruby script/assets/css-bundle.rb --out="$RUNNER_TEMP/release-css"
+      - name: Upload default CSS bundle
+        uses: actions/upload-artifact@v4
+        with:
+          name: release-css
+          path: ${{ runner.temp }}/release-css
+          if-no-files-found: error
 
   # 4-target native FFI/CLI release matrix (adr:modootoday/20261225093500, adr:modootoday/20261225163502).
   native:
@@ -124,6 +134,11 @@ jobs:
       - uses: Swatinem/rust-cache@v2
         with:
           workspaces: crates
+      - name: Download default CSS bundle
+        uses: actions/download-artifact@v4
+        with:
+          name: release-css
+          path: ${{ runner.temp }}/release-css
       - name: Build and pack deterministic native tarball
         id: pack
         shell: bash
@@ -138,12 +153,14 @@ jobs:
           out_dir="$RUNNER_TEMP/release-native"
           mkdir -p "$out_dir"
           cargo build --manifest-path crates/Cargo.toml --release --locked
+          cargo test --manifest-path crates/Cargo.toml --workspace --offline
           tarball="jekyll-theme-modootoday-native-$GITHUB_REF_NAME-${TARGET}.tar.gz"
           bundle="jekyll-theme-modootoday-native-$GITHUB_REF_NAME-${TARGET}.sigstore.json"
           ruby script/release/pack-native.rb \
             --version="$ver" --target="$TARGET" \
             --bin="crates/target/release/jekyll-modootoday${BIN_EXT}" \
             --lib="crates/target/release/${LIB_PREFIX}jekyll_modootoday.${LIB_EXT}" \
+            --css-dir="$RUNNER_TEMP/release-css" \
             --out="$out_dir/$tarball"
           echo "tarball=$out_dir/$tarball" >> "$GITHUB_OUTPUT"
           echo "bundle=$out_dir/$bundle" >> "$GITHUB_OUTPUT"

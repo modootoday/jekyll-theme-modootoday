@@ -1,15 +1,14 @@
 use jekyll_modootoday_core::hash::keyed_sha256;
-use jekyll_modootoday_core::{BuildConfig, SafeRoot, ENGINE_VERSION};
+use jekyll_modootoday_core::{BuildConfig, Result, SafeRoot, ENGINE_VERSION};
 use jekyll_modootoday_index::{parse_front_matter, ScannedFile};
 use jekyll_modootoday_markdown::render_with_meta;
 
 use crate::cache::{CachedPageMeta, DiskCache};
-use crate::digest::{output_present, search_fields, PageOutcome, PendingThemePage};
+use crate::digest::{output_present, search_fields, PageOutcome};
 use crate::emit::{maybe_transform, write_buffered};
-use crate::liquid_detect::needs_jekyll_fallback;
-use crate::shell::{
-    norm_baseurl, render_html_shell_with_baseurl, resolve_page_paths, work_from_meta,
-};
+use crate::liquid_detect::{has_dynamic_front_matter, needs_jekyll_fallback};
+use crate::shell::{norm_baseurl, resolve_page_paths, work_from_meta};
+use crate::standalone::flush::{extract_fm_header, render_or_pend};
 
 pub(crate) const MAX_MD_BYTES: u64 = 4 * 1024 * 1024;
 
@@ -19,36 +18,45 @@ pub(crate) fn process_page(
     dst: &SafeRoot,
     cache: &DiskCache,
     cfg: &BuildConfig,
-) -> Option<PageOutcome> {
+    force_theme: bool,
+) -> Result<Option<PageOutcome>> {
     let base = norm_baseurl(&cfg.baseurl);
     let stat = (f.mtime_secs, f.mtime_nanos, f.size);
-    if let Some(prev) = cache.get(&f.rel_path) {
-        if prev.fast_matches(stat, cfg, &base)
-            && (prev.fallback || output_present(dst, &prev.url, cfg.emit_twins, cfg.flat_urls))
-        {
-            return Some(PageOutcome {
-                work: work_from_meta(&f.rel_path, prev, true),
-                cache_meta: None,
-                pending: None,
-            });
+    if !force_theme {
+        if let Some(prev) = cache.get(&f.rel_path) {
+            if prev.fast_matches(stat, cfg, &base)
+                && (prev.fallback || output_present(dst, &prev.url, cfg.emit_twins, cfg.flat_urls))
+            {
+                return Ok(Some(PageOutcome {
+                    work: work_from_meta(&f.rel_path, prev, true),
+                    cache_meta: None,
+                    pending: None,
+                }));
+            }
         }
     }
-    let raw = src.read_utf8(&f.rel_path, MAX_MD_BYTES).ok()?;
+    let raw = src.read_utf8(&f.rel_path, MAX_MD_BYTES)?;
     let raw_bytes = raw.as_bytes();
-    if let Some(prev) = cache.get(&f.rel_path) {
-        if prev.content_matches(raw_bytes, cfg, &base)
-            && (prev.fallback || output_present(dst, &prev.url, cfg.emit_twins, cfg.flat_urls))
-        {
-            let mut updated = prev.clone();
-            (updated.mtime_secs, updated.mtime_nanos) = (f.mtime_secs, f.mtime_nanos);
-            return Some(PageOutcome {
-                work: work_from_meta(&f.rel_path, &updated, true),
-                cache_meta: Some(updated),
-                pending: None,
-            });
+    if !force_theme {
+        if let Some(prev) = cache.get(&f.rel_path) {
+            if prev.content_matches(raw_bytes, cfg, &base)
+                && (prev.fallback || output_present(dst, &prev.url, cfg.emit_twins, cfg.flat_urls))
+            {
+                let mut updated = prev.clone();
+                (updated.mtime_secs, updated.mtime_nanos) = (f.mtime_secs, f.mtime_nanos);
+                return Ok(Some(PageOutcome {
+                    work: work_from_meta(&f.rel_path, &updated, true),
+                    cache_meta: Some(updated),
+                    pending: None,
+                }));
+            }
         }
     }
     let (meta, body) = parse_front_matter(&raw);
+    if meta.draft || !meta.published {
+        return Ok(None);
+    }
+    let fm_hdr = extract_fm_header(&raw, body);
     let (url, html_rel, twin_rel) =
         resolve_page_paths(&f.rel_path, &meta.permalink, cfg.flat_urls, cfg.shard_depth);
     let sec_src = if cfg.flat_urls && cfg.shard_depth > 0 {
@@ -56,7 +64,11 @@ pub(crate) fn process_page(
     } else {
         url.trim_start_matches('/')
     };
-    let section = sec_src.split('/').next().unwrap_or("docs").to_owned();
+    let section = sec_src
+        .split('/')
+        .find(|s| !s.is_empty())
+        .unwrap_or("docs")
+        .to_owned();
     let lang = if meta.lang.is_empty() {
         cfg.lang.clone()
     } else {
@@ -67,16 +79,18 @@ pub(crate) fn process_page(
     } else {
         meta.title.clone()
     };
-    let fallback = needs_jekyll_fallback(&meta.layout, body);
+    let sitemap = meta.sitemap && !meta.noindex;
+    let search = meta.search && !meta.noindex;
+    let fallback = needs_jekyll_fallback(&meta.layout, body) || has_dynamic_front_matter(fm_hdr);
     let (links, search_text, headings, pending) = if fallback {
         (Vec::new(), String::new(), Vec::new(), None)
     } else {
         let r = render_with_meta(&f.rel_path, body);
         let body_html = maybe_transform(r.html);
         if cfg.emit_twins {
-            write_buffered(dst, &twin_rel, raw_bytes).ok()?;
+            write_buffered(dst, &twin_rel, body.as_bytes())?;
         }
-        let toc: Vec<(u8, String, String)> = if cfg.theme_shell {
+        let toc = if cfg.theme_shell {
             r.headings
                 .iter()
                 .filter(|h| h.level == 2 || h.level == 3)
@@ -85,27 +99,19 @@ pub(crate) fn process_page(
         } else {
             Vec::new()
         };
-        let (st, hs) = search_fields(cfg.emit_search && meta.search, &body_html, r.headings);
-        let pend = if cfg.theme_shell {
-            Some(PendingThemePage {
-                html_rel,
-                twin_rel,
-                body_html,
-                headings: toc,
-            })
-        } else {
-            let twin_ref = cfg.emit_twins.then_some(twin_rel.as_str());
-            let html = render_html_shell_with_baseurl(
-                &title,
-                &meta.description,
-                &lang,
-                &body_html,
-                twin_ref,
-                &base,
-            );
-            write_buffered(dst, &html_rel, html.as_bytes()).ok()?;
-            None
-        };
+        let (st, hs) = search_fields(cfg.emit_search && search, &body_html, r.headings);
+        let pend = render_or_pend(
+            dst,
+            cfg,
+            &title,
+            &meta.description,
+            &lang,
+            &base,
+            html_rel,
+            twin_rel,
+            body_html,
+            toc,
+        )?;
         (r.links, st, hs, pend)
     };
     let entry = CachedPageMeta {
@@ -120,8 +126,8 @@ pub(crate) fn process_page(
         lastmod: meta.lastmod,
         section,
         lang,
-        sitemap: meta.sitemap,
-        search: meta.search,
+        sitemap,
+        search,
         search_text,
         headings,
         links,
@@ -133,10 +139,11 @@ pub(crate) fn process_page(
         theme_shell: cfg.theme_shell,
         preset: cfg.preset.clone(),
         baseurl: base,
+        site_url: cfg.site_url.clone(),
     };
-    Some(PageOutcome {
+    Ok(Some(PageOutcome {
         work: work_from_meta(&f.rel_path, &entry, false),
         cache_meta: Some(entry),
         pending,
-    })
+    }))
 }

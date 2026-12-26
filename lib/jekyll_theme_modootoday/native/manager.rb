@@ -2,8 +2,8 @@
 
 require "fileutils"
 require "rbconfig"
-require "yaml"
 require_relative "archive"
+require_relative "doctor"
 
 module JekyllThemeModootoday
   module Native
@@ -48,12 +48,15 @@ module JekyllThemeModootoday
         opts = {}
         argv.each do |a|
           if a == "--no-attest" then opts[:no_attest] = true
+          elsif a == "--require-attest" then opts[:require_attest] = true
           elsif a.start_with?("--") && a.include?("=")
             k, v = a.delete_prefix("--").split("=", 2)
             opts[k.to_sym] = v
           else raise ArgumentError, "unexpected option: #{a}"
           end
         end
+        raise ArgumentError, "cannot combine --no-attest and --require-attest" if opts[:no_attest] && opts[:require_attest]
+
         opts
       end
 
@@ -65,7 +68,14 @@ module JekyllThemeModootoday
         dest = opts[:dest] || default_dest(ver, target, root: root)
         raise "invalid dest: #{dest.inspect}" if dest.empty? || dest.match?(/[\x00-\x1f\x7f]/)
         spec = TARGETS.fetch(target)
-        { version: ver, target: target, dest: dest, bin: File.join(dest, "bin", spec[:bin]), lib: File.join(dest, "lib", spec[:lib]) }
+        {
+          version: ver,
+          target: target,
+          dest: dest,
+          bin: File.join(dest, "bin", spec[:bin]),
+          lib: File.join(dest, "lib", spec[:lib]),
+          css_dir: File.join(dest, "css")
+        }
       end
 
       def cmd_install(argv, out: $stdout)
@@ -85,9 +95,10 @@ module JekyllThemeModootoday
         Archive.verify_sha256!(tgz, name, sums)
         unless opts[:no_attest]
           File.binwrite(bp, Archive.fetch_https("#{base_url}/#{bundle_name}"))
-          Archive.verify_attestation!(tgz, bp, info[:version])
+          Archive.verify_attestation!(tgz, bp, info[:version], require_attest: opts[:require_attest] == true)
         end
         Archive.extract_safe(tgz, info[:dest])
+        Archive.verify_manifest!(info[:dest], expected_version: info[:version], expected_target: info[:target])
         out.puts "installed #{info[:version]} (#{info[:target]}) -> #{info[:dest]}"
         0
       ensure
@@ -99,27 +110,12 @@ module JekyllThemeModootoday
         return 1 unless File.file?(info[:bin]) && File.file?(info[:lib])
         out.puts "JEKYLL_MODOOTODAY_LIB=#{File.expand_path(info[:lib])}"
         out.puts "JEKYLL_MODOOTODAY_BIN=#{File.expand_path(info[:bin])}"
+        out.puts "JEKYLL_MODOOTODAY_CSS_DIR=#{File.expand_path(info[:css_dir])}" if Dir.exist?(info[:css_dir]) && !File.symlink?(info[:css_dir])
         0
       end
 
       def cmd_doctor(argv, out: $stdout)
-        opts = parse_opts(argv)
-        src = opts[:src] || "."
-        yjit = defined?(RubyVM::YJIT) && RubyVM::YJIT.enabled?
-        target = detect_target || "unsupported"
-        cfg_file = File.join(src, "_config.yml")
-        build_cfg = File.file?(cfg_file) ? (YAML.safe_load(File.read(cfg_file), aliases: false).dig("modootoday", "build") rescue nil) : nil
-        out.puts "ruby: #{RUBY_VERSION} (yjit: #{yjit ? 'on' : 'off'})", "target: #{target}", "modootoday.build: #{build_cfg.inspect}"
-        info = resolve_paths(opts, root: src) rescue nil
-        spec = info && TARGETS[info[:target]]
-        lib = [ENV["JEKYLL_MODOOTODAY_LIB"], info&.dig(:lib), spec && File.join(src, "crates/target/release", spec[:lib])].compact.find { |p| File.file?(p) }
-        bin = [ENV["JEKYLL_MODOOTODAY_BIN"], info&.dig(:bin), spec && File.join(src, "crates/target/release", spec[:bin])].compact.find { |p| File.file?(p) }
-        if lib
-          out.puts "lib: #{lib} (present)", "bin: #{bin ? "#{bin} (present)" : 'missing'}"
-        else
-          out.puts "lib: missing"
-        end
-        0
+        Doctor.run(parse_opts(argv), targets: TARGETS, resolve: ->(o, s) { resolve_paths(o, root: s) }, out: out)
       end
 
       def run(argv, out: $stdout, err: $stderr)

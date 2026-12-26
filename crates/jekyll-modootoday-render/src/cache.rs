@@ -1,8 +1,7 @@
 use std::collections::HashMap;
 use std::path::{Path, PathBuf};
 
-use jekyll_modootoday_core::hash::keyed_sha256;
-use jekyll_modootoday_core::{BuildConfig, Result, ENGINE_VERSION};
+use jekyll_modootoday_core::Result;
 use serde::{Deserialize, Serialize};
 
 fn default_true() -> bool {
@@ -48,31 +47,16 @@ pub struct CachedPageMeta {
     pub preset: String,
     #[serde(default)]
     pub baseurl: String,
-}
-
-impl CachedPageMeta {
-    fn cfg_ok(&self, cfg: &BuildConfig, base: &str) -> bool {
-        self.engine_version == ENGINE_VERSION
-            && (self.emit_twins, self.flat_urls) == (cfg.emit_twins, cfg.flat_urls)
-            && (self.shard_depth, self.emit_search, self.theme_shell)
-                == (cfg.shard_depth.min(2), cfg.emit_search, cfg.theme_shell)
-            && self.preset == cfg.preset
-            && self.baseurl == base
-    }
-    pub fn fast_matches(&self, stat: (u64, u32, u64), cfg: &BuildConfig, base: &str) -> bool {
-        self.cfg_ok(cfg, base) && (self.mtime_secs, self.mtime_nanos, self.size) == stat
-    }
-    pub fn content_matches(&self, bytes: &[u8], cfg: &BuildConfig, base: &str) -> bool {
-        self.cfg_ok(cfg, base)
-            && self.size == bytes.len() as u64
-            && self.sha256 == keyed_sha256(ENGINE_VERSION, bytes)
-    }
+    #[serde(default)]
+    pub site_url: String,
 }
 
 #[derive(Debug, Default, Clone, Serialize, Deserialize)]
 pub(crate) struct CacheManifest {
     #[serde(default)]
     pub(crate) global_digest: String,
+    #[serde(default)]
+    pub(crate) nav_digest: String,
     #[serde(default)]
     pub(crate) shards: [usize; 2],
     pub(crate) pages: HashMap<String, CachedPageMeta>,
@@ -91,7 +75,7 @@ impl DiskCache {
     pub fn open(dir: impl AsRef<Path>, enabled: bool) -> Self {
         let dir = dir.as_ref().to_path_buf();
         let manifest = if enabled {
-            read_manifest(&dir.join("manifest.json"))
+            crate::digest::read_manifest(&dir.join("manifest.json"))
         } else {
             CacheManifest::default()
         };
@@ -112,6 +96,18 @@ impl DiskCache {
             ("", [0, 0])
         }
     }
+    pub fn nav_digest(&self) -> &str {
+        if self.enabled {
+            &self.manifest.nav_digest
+        } else {
+            ""
+        }
+    }
+    pub fn set_nav_digest(&mut self, d: String) {
+        if self.enabled && self.manifest.nav_digest != d {
+            (self.manifest.nav_digest, self.dirty) = (d, true);
+        }
+    }
     pub fn set_global_meta(&mut self, digest: String, shards: [usize; 2]) {
         if self.enabled && (self.manifest.global_digest != digest || self.manifest.shards != shards)
         {
@@ -129,13 +125,10 @@ impl DiskCache {
         }
     }
     pub fn flush(&self) -> Result<()> {
-        if !self.enabled || !self.dirty {
-            return Ok(());
+        if self.enabled && self.dirty {
+            crate::digest::write_manifest(&self.dir, &self.manifest)
+        } else {
+            Ok(())
         }
-        crate::digest::write_manifest(&self.dir, &self.manifest)
     }
-}
-
-fn read_manifest(path: &Path) -> CacheManifest {
-    crate::digest::read_manifest(path)
 }

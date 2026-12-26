@@ -29,7 +29,11 @@ pub struct BuildConfig {
     #[serde(default)]
     pub theme_root: Option<String>,
     #[serde(default)]
+    pub css_dir: Option<String>,
+    #[serde(default)]
     pub emit_feeds: bool,
+    #[serde(default)]
+    pub emit_vectors: bool,
     #[serde(default)]
     pub preset: String,
     #[serde(default)]

@@ -62,7 +62,9 @@ fn theme_shell_emits_full_strict_csp_chrome_and_invalidates_preset() {
         emit_search: true,
         theme_shell: false,
         theme_root: None,
+        css_dir: None,
         emit_feeds: false,
+        emit_vectors: false,
         preset: String::new(),
         cache_dir: Some(cache.display().to_string()),
         llms_full_max_pages: 100,
@@ -83,11 +85,31 @@ fn theme_shell_emits_full_strict_csp_chrome_and_invalidates_preset() {
     );
 
     let root = fs::read_to_string(dst.join("index.html")).unwrap();
-    assert!(root.contains("data-theme=\"light\"") && root.contains("data-preset=\"editorial\""));
+    assert!(!root.contains("data-theme=\"light\"") && root.contains("data-preset=\"editorial\""));
+    assert!(
+        root.contains("aria-pressed=\"false\"") && root.contains("class=\"mt-doc-main mt-main\"")
+    );
     assert!(root.contains("/docs/assets/css/modootoday/presets/editorial.css"));
+    assert!(root.contains("/docs/assets/css/modootoday/docs/doc.css"));
+    assert!(root.contains("/docs/assets/css/modootoday/chrome/search.css"));
+    assert!(root.contains("/docs/assets/css/modootoday/chrome/doc-nav.css"));
+    assert!(root.contains("/docs/assets/css/modootoday/content/inline.css"));
+    assert!(root.contains("/docs/assets/css/modootoday/chrome/footer.css"));
+    assert!(root.contains("/docs/assets/css/modootoday/data/table.css"));
+    assert!(root.contains("rel=\"canonical\" href=\"https://docs.example/docs/\""));
+    assert!(root.contains("<search class=\"mt-search\" data-index=\"/docs/search.json\""));
+    assert!(root.contains("id=\"mt-search-results\""));
     assert!(root.contains("/docs/assets/js/modootoday/chrome/theme-init.js"));
-    assert!(root.contains("/docs/assets/js/modootoday/chrome/theme-toggle.js"));
-    assert!(root.contains("/docs/assets/js/modootoday/chrome/search-keys.js"));
+    assert!(
+        root.contains("type=\"module\" src=\"/docs/assets/js/modootoday/chrome/theme-toggle.js\"")
+    );
+    assert!(
+        root.contains("type=\"module\" src=\"/docs/assets/js/modootoday/chrome/search-keys.js\"")
+    );
+    assert!(
+        root.contains("type=\"module\" src=\"/docs/assets/js/modootoday/content/code-copy.js\"")
+    );
+    assert!(dst.join("search.html").is_file() && dst.join("404.html").is_file());
     assert!(root.contains("class=\"mt-theme-toggle\""));
     assert!(
         root.contains("<aside class=\"mt-sidebar\">") && root.contains("aria-current=\"page\"")

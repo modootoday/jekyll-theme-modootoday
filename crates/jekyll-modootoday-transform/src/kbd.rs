@@ -37,8 +37,14 @@ fn replace_kbd(html: &str, key: &str) -> String {
             out.push_str(b);
             continue;
         }
+        let segs: Vec<&str> = combo.split('+').filter(|s| !s.is_empty()).collect();
+        if segs.is_empty() {
+            out.push_str(key);
+            out.push_str(b);
+            continue;
+        }
         out.push_str("<kbd class=\"mt-kbd\">");
-        for (i, k) in combo.split('+').enumerate() {
+        for (i, k) in segs.into_iter().enumerate() {
             if i > 0 {
                 out.push('+');
             }

@@ -12,6 +12,9 @@ pub struct PageMeta {
     pub backlinks: bool,
     pub sitemap: bool,
     pub search: bool,
+    pub draft: bool,
+    pub published: bool,
+    pub noindex: bool,
     pub fields: BTreeMap<String, String>,
 }
 
@@ -21,6 +24,7 @@ pub fn parse_front_matter(raw: &str) -> (PageMeta, &str) {
         backlinks: true,
         sitemap: true,
         search: true,
+        published: true,
         ..PageMeta::default()
     };
     let text = raw.strip_prefix('\u{feff}').unwrap_or(raw);
@@ -67,6 +71,9 @@ pub fn parse_front_matter(raw: &str) -> (PageMeta, &str) {
             "backlinks" => meta.backlinks = val != "false",
             "sitemap" => meta.sitemap = val != "false",
             "search" => meta.search = val != "false",
+            "draft" => meta.draft = val == "true",
+            "published" => meta.published = val != "false",
+            "noindex" => meta.noindex = val == "true",
             _ => {}
         }
         meta.fields.insert(key.to_owned(), val);
@@ -75,12 +82,50 @@ pub fn parse_front_matter(raw: &str) -> (PageMeta, &str) {
 }
 
 fn unquote(val: &str) -> String {
-    if val.len() >= 2
-        && ((val.starts_with('"') && val.ends_with('"'))
-            || (val.starts_with('\'') && val.ends_with('\'')))
-    {
-        val[1..val.len() - 1].to_owned()
-    } else {
-        val.to_owned()
+    let bytes = val.as_bytes();
+    if let Some(&q) = bytes.first().filter(|&&b| b == b'"' || b == b'\'') {
+        let mut out = String::with_capacity(val.len());
+        let mut chars = val[1..].chars().peekable();
+        let mut closed = false;
+        while let Some(ch) = chars.next() {
+            if ch == '\\' {
+                match chars.peek().copied() {
+                    Some(n @ ('"' | '\'' | '\\')) => {
+                        chars.next();
+                        out.push(n);
+                    }
+                    _ => out.push(ch),
+                }
+            } else if ch == q as char {
+                if q == b'\'' && chars.peek() == Some(&'\'') {
+                    chars.next();
+                    out.push('\'');
+                } else {
+                    closed = true;
+                    break;
+                }
+            } else {
+                out.push(ch);
+            }
+        }
+        if closed {
+            let rest = chars.collect::<String>();
+            let rtrim = rest.trim();
+            if rtrim.is_empty() || rtrim.starts_with('#') {
+                return out;
+            }
+        }
     }
+    strip_inline_comment(val).trim().to_owned()
+}
+
+fn strip_inline_comment(val: &str) -> &str {
+    let mut prev_ws = true;
+    for (i, ch) in val.char_indices() {
+        if ch == '#' && prev_ws {
+            return &val[..i];
+        }
+        prev_ws = ch.is_whitespace();
+    }
+    val
 }

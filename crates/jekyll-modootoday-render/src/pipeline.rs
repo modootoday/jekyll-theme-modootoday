@@ -7,11 +7,14 @@ use jekyll_modootoday_index::{build_index, parse_front_matter, scan_markdown_fil
 use jekyll_modootoday_markdown::render_with_meta;
 use rayon::prelude::*;
 
-use crate::assets::copy_theme_and_site_assets;
+use crate::assets::{copy_css_dir, copy_theme_and_site_assets};
 use crate::cache::DiskCache;
-use crate::digest::{compute_global_digest, globals_present, PageOutcome, PageWork};
-use crate::emit::{write_feeds, write_index, write_llms, write_search, write_sitemaps};
+use crate::digest::{compute_global_digest, PageWork};
 use crate::shell::{rel_to_url, resolve_cache_dir};
+use crate::standalone::pages::write_standalone_pages;
+use crate::standalone::theme_refresh::{
+    compute_nav_digest, emit_outputs, globals_present, refresh_stale_theme_pages,
+};
 use crate::worker::{process_page, MAX_MD_BYTES};
 
 /// Precomputes `_data/build_index.json` schema v1 directly from a site source directory.
@@ -23,6 +26,9 @@ pub fn precompute_site_index(site_dir: impl AsRef<Path>) -> Result<BuildIndex> {
         .filter_map(|f| {
             let raw = safe.read_utf8(&f.rel_path, MAX_MD_BYTES).ok()?;
             let (meta, body) = parse_front_matter(&raw);
+            if meta.draft || !meta.published {
+                return None;
+            }
             let url = rel_to_url(&f.rel_path, &meta.permalink);
             let title = if meta.title.is_empty() {
                 f.rel_path.clone()
@@ -54,11 +60,11 @@ pub fn build_site(cfg: &BuildConfig) -> Result<BuildReport> {
     let (mut fallback_paths, mut rendered_pages, mut cached_pages) = (Vec::new(), 0, 0);
 
     for chunk in files.chunks(cfg.chunk_size.max(1)) {
-        let processed: Vec<PageOutcome> = chunk
+        let processed = chunk
             .par_iter()
-            .filter_map(|f| process_page(f, &src, &dst, &cache, cfg))
-            .collect();
-        for item in processed {
+            .map(|f| process_page(f, &src, &dst, &cache, cfg, false))
+            .collect::<Result<Vec<_>>>()?;
+        for item in processed.into_iter().flatten() {
             if item.work.fallback {
                 fallback_paths.push(item.work.rel.clone());
             } else if item.work.cached {
@@ -77,16 +83,30 @@ pub fn build_site(cfg: &BuildConfig) -> Result<BuildReport> {
         }
     }
     if cfg.theme_shell {
+        let nav_d = compute_nav_digest(&works);
+        if cfg.diff_cache && !cache.nav_digest().is_empty() && cache.nav_digest() != nav_d {
+            refresh_stale_theme_pages(&src, &dst, &mut cache, cfg, &files, &works, &mut pending)?;
+        }
         crate::theme_shell::flush_theme_pages(&dst, cfg, &works, &pending)?;
+        cache.set_nav_digest(nav_d);
     }
     let tr = cfg.theme_root.as_deref().map(Path::new);
     let _ = copy_theme_and_site_assets(tr, src.path(), dst.path())?;
+    if let Some(cd) = cfg.css_dir.as_deref() {
+        let _ = copy_css_dir(Path::new(cd), dst.path())?;
+    }
+    let llms_full = works.iter().filter(|w| !w.fallback).count() <= cfg.llms_full_max_pages;
     let digest = compute_global_digest(cfg, &works);
     let (prev_digest, prev_shards) = cache.global_meta();
-    let ok = cfg.diff_cache && globals_present(&dst, cfg, prev_shards) && prev_digest == digest;
+    let ok = cfg.diff_cache
+        && globals_present(&dst, cfg, prev_shards, llms_full)
+        && prev_digest == digest;
     let [sitemap_shards, llms_shards] = if ok {
         prev_shards
     } else {
+        if cfg.theme_shell {
+            write_standalone_pages(&dst, cfg, &works)?;
+        }
         let (sm, llms) = emit_outputs(&dst, cfg, &works)?;
         cache.set_global_meta(digest, [sm, llms]);
         [sm, llms]
@@ -94,56 +114,17 @@ pub fn build_site(cfg: &BuildConfig) -> Result<BuildReport> {
     cache.flush()?;
     fallback_paths.sort();
     let index_path = dst.path().join("build_index.json").display().to_string();
-    let stats = BuildStats {
-        total_pages: works.len(),
-        rendered_pages,
-        cached_pages,
-        fallback_pages: fallback_paths.len(),
-        sitemap_shards,
-        llms_shards,
-        elapsed_ms: start.elapsed().as_millis() as u64,
-    };
     Ok(BuildReport {
-        stats,
+        stats: BuildStats {
+            total_pages: works.len(),
+            rendered_pages,
+            cached_pages,
+            fallback_pages: fallback_paths.len(),
+            sitemap_shards,
+            llms_shards,
+            elapsed_ms: start.elapsed().as_millis() as u64,
+        },
         fallback_paths,
         index_path,
     })
-}
-
-fn emit_outputs(dst: &SafeRoot, cfg: &BuildConfig, works: &[PageWork]) -> Result<(usize, usize)> {
-    let ((idx_res, srch_res), ((sm_res, llms_res), feed_res)) = rayon::join(
-        || {
-            rayon::join(
-                || write_index(dst, cfg, works),
-                || {
-                    if cfg.emit_search {
-                        write_search(dst, cfg, works)
-                    } else {
-                        Ok(())
-                    }
-                },
-            )
-        },
-        || {
-            rayon::join(
-                || {
-                    rayon::join(
-                        || write_sitemaps(dst, cfg, works),
-                        || write_llms(dst, cfg, works),
-                    )
-                },
-                || {
-                    if cfg.emit_feeds {
-                        write_feeds(dst, cfg, works)
-                    } else {
-                        Ok(())
-                    }
-                },
-            )
-        },
-    );
-    idx_res?;
-    srch_res?;
-    feed_res?;
-    Ok((sm_res?, llms_res?))
 }

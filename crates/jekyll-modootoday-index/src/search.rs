@@ -77,13 +77,15 @@ pub fn emit_search_shards_from_refs(
         };
         by_lang.entry(key).or_default().push(e);
     }
-    let mut files = Vec::with_capacity(by_lang.len() + 1);
+    let mut files = Vec::with_capacity(by_lang.len().max(1));
     let def_json = by_lang
         .get(&def)
         .map_or_else(|| "[]".to_owned(), |items| serialize_group(&base, items));
     files.push(("search.json".to_owned(), def_json));
     for (lang, items) in &by_lang {
-        files.push((format!("search-{lang}.json"), serialize_group(&base, items)));
+        if lang != &def {
+            files.push((format!("{lang}/search.json"), serialize_group(&base, items)));
+        }
     }
     SearchOutput {
         shard_count: by_lang.len(),
@@ -135,7 +137,7 @@ pub fn html_to_search_text(html: &str, max_words: usize) -> String {
     iter.collect::<Vec<_>>().join(" ")
 }
 
-fn sanitize_lang(raw: &str) -> String {
+pub(crate) fn sanitize_lang(raw: &str) -> String {
     let out: String = raw
         .trim()
         .chars()
@@ -146,5 +148,14 @@ fn sanitize_lang(raw: &str) -> String {
         "en".to_owned()
     } else {
         out
+    }
+}
+
+pub(crate) fn norm_base(baseurl: &str) -> String {
+    let t = baseurl.trim().trim_matches('/');
+    if t.is_empty() {
+        String::new()
+    } else {
+        format!("/{t}")
     }
 }

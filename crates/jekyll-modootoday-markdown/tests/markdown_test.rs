@@ -37,12 +37,17 @@ $$E = mc^2$$
         .html
         .contains("class=\"language-rust highlighter-rouge\""));
     assert!(res.html.contains("&lt;ok&gt;"));
+    assert!(res.html.contains(
+        "<sup id=\"fnref:1\"><a href=\"#fn:1\" class=\"footnote\" rel=\"footnote\" role=\"doc-noteref\">1</a></sup>"
+    ));
     assert!(res
         .html
         .contains("<div class=\"footnotes\" role=\"doc-endnotes\">"));
-    assert!(res
-        .html
-        .contains("class=\"reversefootnote\" role=\"doc-backlink\""));
+    assert!(res.html.contains("<li id=\"fn:1\">"));
+    assert!(!res.html.contains("role=\"doc-endnote\""));
+    assert!(res.html.contains(
+        "class=\"reversefootnote\" role=\"doc-backlink\" aria-label=\"Back to content\""
+    ));
     assert!(res.html.contains("$$E = mc^2$$"));
     assert!(res.html.contains("<table>"));
     assert_eq!(res.links, vec!["/setup/", "https://example.org"]);

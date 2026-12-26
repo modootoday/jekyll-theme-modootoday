@@ -31,7 +31,9 @@ fn base_cfg(src: &std::path::Path, dst: &std::path::Path, cache: &std::path::Pat
         emit_search: true,
         theme_shell: false,
         theme_root: None,
+        css_dir: None,
         emit_feeds: false,
+        emit_vectors: false,
         preset: String::new(),
         cache_dir: Some(cache.display().to_string()),
         llms_full_max_pages: 100,
@@ -247,25 +249,18 @@ fn sharded_flat_urls_and_search_shards_propagate_and_invalidate_cache() {
     cfg.flat_urls = true;
     cfg.shard_depth = 2;
     assert_eq!(build_site(&cfg).unwrap().stats.rendered_pages, 3);
-    for f in [
-        "index.html",
-        "search.json",
-        "search-en.json",
-        "search-ko.json",
-    ] {
+    for f in ["index.html", "search.json", "ko/search.json"] {
         assert!(dst.join(f).is_file(), "missing {f}");
     }
+    assert!(!dst.join("en/search.json").exists());
+    assert!(!dst.join("search-en.json").exists());
+    assert!(!dst.join("search-ko.json").exists());
 
     let pfx = shard_prefix("docs/alpha.md", 2);
     assert_eq!(pfx.len(), 6);
     let expected = format!("{pfx}docs/alpha.html");
     assert!(dst.join(&expected).is_file() && dst.join(format!("{pfx}docs/alpha.md")).is_file());
-    for g in [
-        "build_index.json",
-        "sitemap.xml",
-        "llms.txt",
-        "search-en.json",
-    ] {
+    for g in ["build_index.json", "sitemap.xml", "llms.txt", "search.json"] {
         assert!(
             fs::read_to_string(dst.join(g))
                 .unwrap()

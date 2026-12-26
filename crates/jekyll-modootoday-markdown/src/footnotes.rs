@@ -4,8 +4,8 @@ use jekyll_modootoday_core::escape_html;
 pub fn render_fn_ref(label: &str, num: usize) -> String {
     let id = sanitize_fn_id(label);
     format!(
-        "<sup id=\"fnref:{id}\" role=\"doc-noteref\">\
-         <a href=\"#fn:{id}\" class=\"footnote\" rel=\"footnote\">{num}</a></sup>"
+        "<sup id=\"fnref:{id}\">\
+         <a href=\"#fn:{id}\" class=\"footnote\" rel=\"footnote\" role=\"doc-noteref\">{num}</a></sup>"
     )
 }
 
@@ -19,16 +19,12 @@ pub fn render_footnotes_block(defs: &[(String, String)]) -> String {
         let id = sanitize_fn_id(label);
         let body = html.trim();
         let back = format!(
-            "&#160;<a href=\"#fnref:{id}\" class=\"reversefootnote\" role=\"doc-backlink\">&#8617;</a>"
+            "&#160;<a href=\"#fnref:{id}\" class=\"reversefootnote\" role=\"doc-backlink\" aria-label=\"Back to content\">&#8617;</a>"
         );
         if let Some(prefix) = body.strip_suffix("</p>") {
-            out.push_str(&format!(
-                "<li id=\"fn:{id}\" role=\"doc-endnote\">{prefix}{back}</p></li>\n"
-            ));
+            out.push_str(&format!("<li id=\"fn:{id}\">{prefix}{back}</p></li>\n"));
         } else {
-            out.push_str(&format!(
-                "<li id=\"fn:{id}\" role=\"doc-endnote\"><p>{body}{back}</p></li>\n"
-            ));
+            out.push_str(&format!("<li id=\"fn:{id}\"><p>{body}{back}</p></li>\n"));
         }
     }
     out.push_str("</ol>\n</div>\n");

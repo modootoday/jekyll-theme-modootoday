@@ -13,6 +13,7 @@ pub mod llms;
 pub mod scan;
 pub mod search;
 pub mod sitemap;
+pub mod vectors;
 
 pub use diff_key::{diff_digest, DiffKey};
 pub use feeds::{emit_feeds, FeedEntry, FeedsOutput, MAX_FEED_ENTRIES};
@@ -22,3 +23,4 @@ pub use llms::{emit_llms_shards, LlmsEntry, LlmsOutput};
 pub use scan::{scan_markdown_files, ScannedFile};
 pub use search::{emit_search_shards, html_to_search_text, SearchEntry, SearchOutput};
 pub use sitemap::{emit_sitemaps, SitemapEntry, SitemapOutput, SITEMAP_MAX_URLS};
+pub use vectors::{emit_search_vectors_from_refs, VectorDocRef, VectorOutput, VECTOR_DIM};

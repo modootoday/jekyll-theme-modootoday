@@ -12,7 +12,13 @@ module JekyllThemeModootoday
     # Jekyll::Page and writable Jekyll::Document entries with atomic temp+rename writes.
     class OutputCache
       PAGES_SUBDIR = ".jekyll-cache/jekyll-theme-modootoday/v1/pages"
-      SKIP_EXTRA = %w[twin redirect error null none].freeze
+      SKIP_EXTRA = %w[
+        twin redirect error null none
+        archive author changelog events hub integrations jobs json-feed
+        portfolio roadmap sponsors team
+        agent-card api-catalog indexnow mcp-card robots rsl security-txt
+        speculation-rules tdmrep
+      ].freeze
 
       attr_reader :dir, :templates_digest, :hits, :misses
 
@@ -47,10 +53,14 @@ module JekyllThemeModootoday
         return (@misses += 1; nil) unless File.file?(path) && !File.symlink?(path)
 
         data = File.binread(path).force_encoding("UTF-8")
+        parsed = data.start_with?("{") ? JSON.parse(data) : { "o" => data }
+        return (@misses += 1; nil) unless parsed.is_a?(Hash) && parsed.key?("o")
+
         @hits += 1
-        data.start_with?("{") ? JSON.parse(data) : { "o" => data }
+        parsed
       rescue JSON::ParserError
-        { "o" => data }
+        @misses += 1
+        nil
       end
 
       def write(key, html, content = nil)
