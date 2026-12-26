@@ -35,7 +35,7 @@ last_modified_at: 2026-12-26T11:00:05+00:00
 
 ```yaml
 # _config.yml (로컬 빌드는 github-pages gem 탭 참고)
-remote_theme: modootoday/jekyll-theme-modootoday@v2.11.1
+remote_theme: modootoday/jekyll-theme-modootoday@v2.11.2
 plugins: [jekyll-remote-theme]
 ```
 
@@ -111,8 +111,8 @@ GEM_PATH="$(gem env gemdir)" ruby -S modootoday-check . _site --twins
 gem을 설치하지 않으려면 릴리스 소스에서 검사기를 실행합니다. Ruby만 있으면 됩니다.
 
 ```sh
-curl -sL https://github.com/modootoday/jekyll-theme-modootoday/archive/refs/tags/v2.11.1.tar.gz | tar xz -C /tmp
-ruby /tmp/jekyll-theme-modootoday-2.11.1/exe/modootoday-check . _site --twins
+curl -sL https://github.com/modootoday/jekyll-theme-modootoday/archive/refs/tags/v2.11.2.tar.gz | tar xz -C /tmp
+ruby /tmp/jekyll-theme-modootoday-2.11.2/exe/modootoday-check . _site --twins
 ```
 
 `remote_theme` 줄에 적은 태그를 씁니다.

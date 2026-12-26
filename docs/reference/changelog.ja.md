@@ -13,7 +13,7 @@ last_modified_at: 2026-12-26T11:00:05+00:00
 # 変更履歴
 
 <!-- docs-index:latest:begin -->
-最新リリース: [2.11.1](https://github.com/modootoday/jekyll-theme-modootoday/releases/tag/v2.11.1) – 2026-12-26
+最新リリース: [2.11.2](https://github.com/modootoday/jekyll-theme-modootoday/releases/tag/v2.11.2) – 2026-12-26
 <!-- docs-index:latest:end -->
 
 すべてのリリースを新しい順に、変更ごとの書き出しとともに示す一覧は、[英語の変更履歴ページ](changelog.md)にあります。リリースの記録は CHANGELOG.md から英語で作られるため、このページには載せません。理由や根拠となる決定まで含む完全な記録は [CHANGELOG.md](https://github.com/modootoday/jekyll-theme-modootoday/blob/main/CHANGELOG.md) にあり、各バージョンは GitHub のリリースにリンクしています。サイトを新しいリリースに移すには[移行とアップグレード](../guides/upgrade.ja.md)をお読みください。フィードリーダーでは、[リリース一覧の Atom フィード](../changelog.xml)(リリースごとに一つの項目)か [GitHub のリリースのフィード](https://github.com/modootoday/jekyll-theme-modootoday/releases.atom)を購読できます。
