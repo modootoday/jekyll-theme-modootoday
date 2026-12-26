@@ -44,6 +44,9 @@
 <% else -%>
           base="${{ steps.pages.outputs.base_path }}"
 <% end -%>
+<% if remote? -%>
+          if [ ! -w _site ]; then sudo chown -R "$(id -u):$(id -g)" _site; fi
+<% end -%>
           mkdir -p _site/pdf
           node mt-pdf-theme/script/pdf/build-pdf.mjs \
             --site _site --page / --out _site/pdf/site.pdf --base "$base"<%= mt["csp"] == "strict" ? " --strict-csp" : "" %> --check
