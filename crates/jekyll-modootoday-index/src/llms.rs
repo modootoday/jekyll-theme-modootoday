@@ -25,27 +25,26 @@ pub struct LlmsOutput {
     pub included_full: bool,
 }
 
-/// Emits section-sharded `llms-<section>.txt` plus root `llms.txt` index.
-/// Skips monolithic `llms-full.txt` whenever `entries.len() > full_max_pages`.
-pub fn emit_llms_shards(
-    site_title: &str,
-    entries: &[LlmsEntry],
-    full_max_pages: usize,
-) -> LlmsOutput {
+/// Emits section-sharded `llms-<section>.txt`, root `llms.txt`, and (when small) `llms-full.txt`.
+pub fn emit_llms_shards(t: &str, entries: &[LlmsEntry], max_pages: usize) -> LlmsOutput {
     let refs: Vec<_> = entries
         .iter()
-        .map(|e| LlmsEntryRef { title: &e.title, url: &e.url, description: &e.description, section: &e.section })
+        .map(|e| {
+            let (title, url, description, section) = (&e.title, &e.url, &e.description, &e.section);
+            LlmsEntryRef {
+                title,
+                url,
+                description,
+                section,
+            }
+        })
         .collect();
-    emit_llms_shards_from_refs(site_title, &refs, full_max_pages)
+    emit_llms_shards_from_refs(t, &refs, max_pages)
 }
 
-/// Zero-clone variant of [`emit_llms_shards`] accepting borrowed entry slices.
-pub fn emit_llms_shards_from_refs(
-    site_title: &str,
-    entries: &[LlmsEntryRef<'_>],
-    full_max_pages: usize,
-) -> LlmsOutput {
-    emit_llms_shards_with_baseurl(site_title, "", entries, full_max_pages)
+/// Zero-clone variant of [`emit_llms_shards`].
+pub fn emit_llms_shards_from_refs(t: &str, entries: &[LlmsEntryRef<'_>], max: usize) -> LlmsOutput {
+    emit_llms_shards_with_baseurl(t, "", entries, max)
 }
 
 /// Zero-clone variant prefixing generated `llms-*.txt` and entry URLs with normalized `baseurl`.

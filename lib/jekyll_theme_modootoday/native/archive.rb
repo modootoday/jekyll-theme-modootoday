@@ -106,7 +106,7 @@ module JekyllThemeModootoday
         raise "too many redirects" if limit <= 0
         uri = URI.parse(url)
         raise "only https URLs allowed: #{url}" unless uri.scheme == "https" && uri.userinfo.nil?
-        body = +""
+        body = String.new(encoding: Encoding::BINARY)
         Net::HTTP.start(uri.host, uri.port, use_ssl: true, open_timeout: 10, read_timeout: 30) do |h|
           h.request_get(uri.request_uri) do |res|
             return fetch_https(URI.join(url, res["location"]).to_s, limit: limit - 1, max_bytes: max_bytes) if res.is_a?(Net::HTTPRedirection) && res["location"]

@@ -93,11 +93,21 @@ export async function readSkillsFromAsync(readBytes) {
   return parseSkillsIndex(decodeUtf8(r.bytes));
 }
 
+function bytesToBase64(bytes) {
+  let bin = "";
+  const u8 = bytes instanceof Uint8Array ? bytes : new Uint8Array(bytes);
+  for (let i = 0; i < u8.length; i += 0x8000) {
+    bin += String.fromCharCode(...u8.subarray(i, i + 0x8000));
+  }
+  return btoa(bin);
+}
+
 export function formatSkillRead(uri, rel, r) {
   if (!r) { return null; }
   const low = rel.toLowerCase();
   if (low.endsWith(".zip")) {
-    return { contents: [{ uri, mimeType: "application/zip", blob: Buffer.from(r.bytes).toString("base64") }] };
+    if (r.truncated) { return null; }
+    return { contents: [{ uri, mimeType: "application/zip", blob: bytesToBase64(r.bytes) }] };
   }
   const mimeType = low.endsWith(".json") ? "application/json; charset=utf-8" : "text/markdown; charset=utf-8";
   return { contents: [{ uri, mimeType, text: formatCappedBytes(r.bytes, MAX_PAGE_BYTES, r.truncated) }] };

@@ -17,9 +17,12 @@
     {%- for _me in _iw.rel_me -%}
       {%- assign _meu = _me | append: "" -%}
       {%- assign _mep = _meu | slice: 0, 8 -%}
-      {%- if _mep == "https://" -%}{%- unless _meu contains " " %}
+      {%- if _mep == "https://" -%}
+        {%- assign _me_auth = _meu | remove_first: "https://" | split: "/" | first | split: "?" | first | split: "#" | first -%}
+        {%- unless _me_auth contains "@" or _meu contains " " %}
   <link rel="me" href="{{ _meu | escape }}">
-      {%- endunless -%}{%- endif -%}
+        {%- endunless -%}
+      {%- endif -%}
     {%- endfor -%}
   {%- endif -%}
   {%- if _iw.h_card == true -%}
