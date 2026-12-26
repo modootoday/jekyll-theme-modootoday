@@ -14,12 +14,19 @@ module Modootoday
         module_function
 
         def parse_location(msg)
-          if (m = msg.to_s.match(/\A([^\s:]+):(\d+):\s*(.*)\z/))
-            [m[1], m[2].to_i, m[3]]
-          elsif (m = msg.to_s.match(/\A([^\s:]+):\s*(.*)\z/))
-            [m[1], 1, m[2]]
+          s = msg.to_s
+          sep = s.index(":")
+          return [nil, 1, s] unless sep && sep.positive?
+
+          uri = s[0, sep]
+          return [nil, 1, s] if uri.match?(/\s/)
+
+          rest = s[(sep + 1)..] || ""
+          sep2 = rest.index(":")
+          if sep2 && sep2.positive? && rest[0, sep2].match?(/\A\d+\z/)
+            [uri, rest[0, sep2].to_i, rest[(sep2 + 1)..].to_s.lstrip]
           else
-            [nil, 1, msg.to_s]
+            [uri, 1, rest.lstrip]
           end
         end
 

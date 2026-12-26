@@ -10,7 +10,7 @@ class CommitCheckTest < Minitest::Test
   def check(message, files = ["_includes/modootoday/x.html"]) = Release::CommitCheck.new.problems(message, files)
 
   def test_shipped_paths_come_from_the_gemspec
-    assert_equal %w[_includes _layouts _sass assets exe i18n lib], Release::CommitCheck.shipped.sort
+    assert_equal %w[_includes _layouts _sass assets exe i18n lib schemas src/components], Release::CommitCheck.shipped.sort
   end
 
   def test_listed_types_on_shipped_paths_pass

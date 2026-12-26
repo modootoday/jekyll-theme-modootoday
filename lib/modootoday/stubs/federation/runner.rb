@@ -22,32 +22,24 @@ module Modootoday
         def safe_rel!(rel, label)
           raw = rel.to_s
           raise DataError, "unsafe #{label}: #{rel.inspect}" if raw.include?("\0") || raw.include?("\\") || raw.start_with?("/")
-
           clean = raw.chomp("/")
-          segs = clean.split("/")
-          raise DataError, "unsafe #{label}: #{rel.inspect}" if clean.empty? || segs.any? { |s| s.empty? || s == "." || s == ".." }
-
+          raise DataError, "unsafe #{label}: #{rel.inspect}" if clean.empty? || clean.split("/").any? { |s| s.empty? || s == "." || s == ".." }
           clean
         end
 
         def reject_symlinks!(root, rel)
           cur = File.expand_path(root)
-          rel.split("/").each do |seg|
-            cur = File.join(cur, seg)
-            raise DataError, "refusing symlink: #{rel}" if File.symlink?(cur)
-          end
+          rel.split("/").each { |seg| cur = File.join(cur, seg); raise DataError, "refusing symlink: #{rel}" if File.symlink?(cur) }
         end
 
         def resolve_source_dir(src, raw_path)
           p = raw_path.to_s
           raise DataError, "federation source must be a local directory: #{p.inspect}" if p.empty? || p.match?(%r{\A[a-z][a-z0-9+.-]*://}i) || p.match?(/[\x00-\x1f]/)
           raise DataError, "federation source rejects '..': #{p.inspect}" if p.split("/").include?("..")
-
           full = p.start_with?("/") ? p : File.expand_path(p, src)
           reject_symlinks!(src, p) unless p.start_with?("/")
           raise DataError, "refusing symlink source directory: #{p}" if File.symlink?(full)
           raise DataError, "federation source directory not found: #{p}" unless File.directory?(full)
-
           full
         end
 
@@ -55,34 +47,40 @@ module Modootoday
           path = File.join(src, MANIFEST)
           raise ConfigError, "#{MANIFEST}: not found" unless File.file?(path)
           raise DataError, "refusing symlink: #{MANIFEST}" if File.symlink?(path)
-
           data = YAML.safe_load(File.read(path, encoding: "UTF-8"), aliases: false)
           repos = data.is_a?(Hash) ? data["repos"] : nil
           raise ConfigError, "#{MANIFEST}: expected repos list" unless repos.is_a?(Array) && !repos.empty?
-
           repos.map do |r|
             raise ConfigError, "#{MANIFEST}: each repo must be a map" unless r.is_a?(Hash)
             id = r["id"].to_s
             raise ConfigError, "#{MANIFEST}: invalid repo id #{id.inspect}" unless id.match?(SLUG)
-
             { id: id, path: r["path"].to_s, prefix: safe_rel!(r["prefix"] || id, "prefix"), rewrite: r["rewrite_links"] != false }
           end.sort_by { |r| r[:id] }
         end
 
         def rewrite_links(text, prefix)
-          open_ch = nil
-          open_len = 0
+          open_ch, open_len = nil, 0
           text.lines.map do |line|
             if open_ch.nil? && (m = line.match(/\A\s*(`{3,}|~{3,})/))
-              open_ch = m[1][0]; open_len = m[1].length; line
+              open_ch, open_len = m[1][0], m[1].length; line
             elsif open_ch && line.match?(/\A\s*#{Regexp.escape(open_ch)}{#{open_len},}\s*\z/)
               open_ch = nil; line
-            elsif open_ch
-              line
             else
-              line.gsub(/\]\(([^)\r\n]*)\)/) { "](#{rewrite_target(Regexp.last_match(1), prefix)})" }
+              open_ch ? line : rewrite_line_links(line, prefix)
             end
           end.join
+        end
+
+        def rewrite_line_links(line, prefix)
+          out, pos = +"", 0
+          while (open = line.index("](", pos)) && (close = line.index(")", open + 2))
+            target = line[(open + 2)...close]
+            out << line[pos...(open + 2)]
+            if target.include?("\n") || target.include?("\r") then pos = open + 2
+            else out << rewrite_target(target, prefix) << ")"; pos = close + 1
+            end
+          end
+          out << line[pos..]
         end
 
         def rewrite_target(target, prefix)

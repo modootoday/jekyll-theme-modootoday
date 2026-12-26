@@ -48,6 +48,6 @@ class CheckCliTest < CheckerCase
     assert_equal 1, st.exitstatus
     assert_includes e, "SITE is missing"
     assert_includes e, "bundle exec jekyll build && bundle exec modootoday-check . _site"
-    assert_includes e, "usage: modootoday-check SRC SITE"
+    assert_includes e, "usage: modootoday-check SRC [SITE]"
   end
 end

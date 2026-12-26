@@ -31,7 +31,7 @@ module Modootoday
         def repo_root(src)
           cur = File.expand_path(src)
           loop do
-            return cur if %w[lib script _includes _layouts assets crates].any? { |p| Dir.exist?(File.join(cur, p)) }
+            return cur if %w[.git lib script crates].any? { |p| Dir.exist?(File.join(cur, p)) }
 
             parent = File.dirname(cur)
             return File.expand_path(src) if parent == cur
