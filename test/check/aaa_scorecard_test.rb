@@ -77,7 +77,7 @@ class AaaScorecardTest < Minitest::Test
     File.write(File.join(site, "assets/site.css"), "body{margin:0}")
     File.write(File.join(site, "assets/site.js"), "console.log('ok');")
     File.write(File.join(src, "README.md"), "# Harbor\n\n## Included features\n\n## Launch checklist\n\n## Customization\n\n## Local verification\n")
-    File.write(File.join(src, ".github/workflows/pages.yml"), "name: pages\n")
+    File.write(File.join(src, ".github/workflows/pages.yml"), "name: pages\ninclude-hidden-files: true\n")
     File.write(File.join(src, ".github/workflows/theme-update.yml"), "name: update\n")
     6.times do |i|
       body = "---\ntitle: Guide #{i + 1}\ndescription: Real guide page #{i + 1}\nsummary: Direct answer.\n---\n# Guide #{i + 1}\n\nSee [home](/).\n"

@@ -2,7 +2,7 @@
 lang: ja
 permalink: /ja/reference/cli/
 translation_of: true
-source_rev: sha256:2165209117e3
+source_rev: sha256:efdd89056492
 nav_order: 20
 title: コマンドライン
 description: modootoday-check、modootoday-stubs、modootoday-marketplace のすべてのオプションと各終了コードの意味をまとめます。
@@ -133,7 +133,7 @@ last_modified_at: 2026-12-26T23:22:57+00:00
 - `modootoday-check SRC SITE --code-lint`: 標準ライブラリ `JSON.parse`/`YAML.safe_load` でサイト Markdown の `json`・`yaml`・`yml` フェンスコードブロックを検証し（`_site`、`vendor`、`node_modules`、`_includes`、`_layouts`、`_data`、`.git` を除外、`invalid`/`example-error`・省略記法・プレースホルダー・Liquid タグをスキップ）、`file:line` の警告を出力します。
 - `modootoday-check SRC SITE --doc-drift[=MANIFEST]`: 文書の `--flags` とバッククォート付きリポジトリーパスを任意の JSON/YAML マニフェスト（`paths:`/`flags:`/`symbols:`、既定 `_data/doc_drift.{yml,yaml,json}`）とシンボリックリンク安全な境界検証で照合し、`--report=json|md` に `doc_drift` ブロックを追加します。
 - `modootoday-check SRC [SITE] --report=json|md|sarif [--output=PATH]`: 決定論的な JSON、Markdown、または SARIF 2.1.0 監査レポートを出力します（`--code-lint`、`--doc-drift`、`--freshness` は `SITE` なしでも実行可）。
-- `modootoday-check SRC SITE --aaa [--report=json|sarif] [--output=PATH]`: 6 柱・100 点満点の AAA スタータースコアカードと必須ゲート（`csp: strict`、`schema.strict`、`/.well-known/security.txt`、`include: [.well-known]`、`robots.txt` + `Content-Signal`、`sitemap.xml`、`og_image` 1200x630、`404.html`、`llms.txt`/`llms-full.txt`、画像あり、プレースホルダー文言なし）を評価し、スコア（`0..100`）と `PASS`/`FAIL` を返します。またビルド済みサイトに `.well-known/agent-skills/index.json` がある場合、各 `skill-md` 項目が HTML ではない実ファイルであり `sha256:` ダイジェストとバイト単位で一致するかを検証します。
+- `modootoday-check SRC SITE --aaa [--report=json|md|sarif] [--output=PATH]`: 6 柱・100 点満点の AAA スタータースコアカードと必須ゲート（`csp: strict`、`schema.strict`、`/.well-known/security.txt`、`include: [.well-known]`、`robots.txt` + `Content-Signal`、`sitemap.xml`、`og_image` 1200x630、`404.html`、`llms.txt`/`llms-full.txt`、画像あり、プレースホルダー文言なし）を評価し、スコア（`0..100`）と `PASS`/`FAIL` を返します。またビルド済みサイトに `.well-known/agent-skills/index.json` がある場合、各 `skill-md` 項目が HTML ではない実ファイルであり `sha256:` ダイジェストとバイト単位で一致するかを検証します。
 - `jekyll-modootoday-native`（gem に同梱されたネイティブバンドル導入・診断用標準ライブラリ CLI）:
 
 | コマンド | 動作 |

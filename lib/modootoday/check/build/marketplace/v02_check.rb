@@ -56,10 +56,17 @@ module Modootoday
             next unless rel
 
             file = Paths.safe_site_file(ctx.site, rel, baseurl: baseurl)
-            next ctx.errs << ".well-known/agent-skills/index.json: skill #{s['name']} file #{rel} missing or escapes site root" unless file
+            unless file
+              msg = ".well-known/agent-skills/index.json: skill #{s['name']} file #{rel} missing or escapes site root"
+              ctx.errs << msg unless ctx.errs.include?(msg)
+              next
+            end
 
             actual = "sha256:#{Digest::SHA256.file(file).hexdigest}"
-            ctx.errs << ".well-known/agent-skills/index.json: skill #{s['name']} sha256 mismatch (expected #{s['digest']}, got #{actual})" unless actual == s["digest"]
+            unless actual == s["digest"]
+              msg = ".well-known/agent-skills/index.json: skill #{s['name']} sha256 mismatch (expected #{s['digest']}, got #{actual})"
+              ctx.errs << msg unless ctx.errs.include?(msg)
+            end
           end
         end
 

@@ -19,7 +19,7 @@ module Modootoday
 
         module_function
 
-        def skill_markdown
+        def skill_markdown(version: Modootoday.version)
           <<~MD
             ---
             name: #{SKILL_NAME}
@@ -28,7 +28,7 @@ module Modootoday
 
             # jekyll-theme-modootoday
 
-            Version: #{Modootoday.version}
+            Version: #{version}
 
             ## Commands
 
@@ -49,8 +49,8 @@ module Modootoday
           "---\nlayout: null\npermalink: /#{SKILL_REL}\nsitemap: false\ntwin: false\nsearch: false\n---\n#{body}"
         end
 
-        def files_map
-          md = skill_markdown
+        def files_map(version: Modootoday.version)
+          md = skill_markdown(version: version)
           sha = Digest::SHA256.hexdigest(md)
           index = Marketplace::V02::Discovery.build_skills_index([{
             "name" => SKILL_NAME,
@@ -62,9 +62,9 @@ module Modootoday
           { SKILL_STUB_REL => skill_stub(md), INDEX_REL => "#{JSON.pretty_generate(index)}\n" }
         end
 
-        def run(src, opts)
+        def run(src, opts, version: Modootoday.version)
           mode = opts.include?("--write") ? "write" : (opts.include?("--check") ? "check" : "preview")
-          changes = sync_files(src, mode)
+          changes = sync_files(src, mode, version: version)
           prune_legacy(src, mode, changes)
           if opts.include?("--json")
             puts JSON.generate({ mode: mode, kinds: ["agent-skill"], changes: changes })
@@ -74,9 +74,9 @@ module Modootoday
           mode == "check" && !changes.empty? ? 1 : 0
         end
 
-        def sync_files(src, mode)
+        def sync_files(src, mode, version: Modootoday.version)
           changes = []
-          files_map.each do |rel, body|
+          files_map(version: version).each do |rel, body|
             dest = File.join(src, rel)
             same = File.file?(dest) && File.read(dest, encoding: "UTF-8") == body
             next if same

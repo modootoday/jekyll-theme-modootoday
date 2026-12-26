@@ -54,8 +54,8 @@ module Modootoday
           dir = Helpers.site_dir(ctx)
           return 0 unless dir
 
-          css_ok = Dir.glob("**/*.css", base: dir).all? { |r| gzip_size(File.join(dir, r)) <= MAX_CSS_GZ }
-          js_ok = Dir.glob("**/*.js", base: dir).all? { |r| gzip_size(File.join(dir, r)) <= MAX_JS_GZ }
+          css_ok = Dir.glob("**/*.css", base: dir).all? { |r| p = File.join(dir, r); !File.file?(p) || gzip_size(p) <= MAX_CSS_GZ }
+          js_ok = Dir.glob("**/*.js", base: dir).all? { |r| p = File.join(dir, r); !File.file?(p) || gzip_size(p) <= MAX_JS_GZ }
           (css_ok ? 2 : 0) + (js_ok ? 2 : 0)
         end
 

@@ -12,7 +12,8 @@ module Modootoday
         NAME = "Security, integrity & strict compliance"
         MAX = 20
         MIXED_ASSET_RE = /<(?:script|img|source|iframe)\b[^>]*\bsrc\s*=\s*["'](http:\/\/[^"']+)["']|<link\b[^>]*\bhref\s*=\s*["'](http:\/\/[^"']+)["']/i
-        UNSAFE_SINK_RE = /\b(?:eval\s*\(|new\s+Function\s*\(|document\.write\s*\()/
+        UNSAFE_SINK_RE = /\b(?:eval\s*\(|new\s+Function\s*\(|document\.write\s*\()|\.(?:innerHTML|outerHTML)\s*=|\binsertAdjacentHTML\s*\(/
+        EXT_SCRIPT_RE = /<script\b([^>]*\bsrc\s*=\s*["']https:\/\/[^"']+["'][^>]*)>/i
 
         module_function
 
@@ -34,7 +35,9 @@ module Modootoday
           checks << { "id" => "schema_strict", "score" => schema_ok ? 5 : 0, "max" => 5 }
 
           inc_ok = Array(ctx.site_cfg["include"]).map { |x| x.to_s.delete_prefix("/").chomp("/") }.include?(".well-known")
-          gates << Helpers.gate("include_well_known", ID, inc_ok, inc_ok ? "_config.yml includes .well-known" : "_config.yml: include must list .well-known")
+          wf = Helpers.src_file(ctx, ".github/workflows/pages.yml")
+          hidden_ok = !wf || Helpers.read_utf8(wf).match?(/include-hidden-files:\s*true/)
+          gates << Helpers.gate("include_well_known", ID, inc_ok && hidden_ok, inc_ok && hidden_ok ? "_config.yml includes .well-known (hidden upload enabled)" : "_config.yml must list .well-known and pages.yml must set include-hidden-files: true")
 
           sec_ok, sec_msg = check_security_txt(ctx)
           score += 4 if sec_ok && inc_ok
@@ -71,12 +74,16 @@ module Modootoday
         def check_transport_and_sinks(ctx)
           mixed = []
           ctx.site_html_files.each do |f|
-            Helpers.read_utf8(f).scan(MIXED_ASSET_RE).each do |m|
+            html = Helpers.read_utf8(f)
+            html.scan(MIXED_ASSET_RE).each do |m|
               url = m.compact.first
               next unless url
               next if url.match?(%r{\Ahttp://(?:localhost|127\.0\.0\.1)(?::|/|\z)}i)
 
               mixed << "#{f.delete_prefix("#{ctx.site}/")}: #{url}"
+            end
+            html.scan(EXT_SCRIPT_RE).each do |attrs|
+              return [false, "#{f.delete_prefix("#{ctx.site}/")}: external script missing SRI integrity attribute"] unless attrs.first.match?(/\bintegrity\s*=/i)
             end
           end
           return [false, "mixed http:// asset URL detected: #{mixed.first}"] unless mixed.empty?
