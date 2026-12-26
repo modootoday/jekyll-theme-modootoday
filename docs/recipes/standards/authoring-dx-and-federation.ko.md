@@ -6,7 +6,7 @@ translation_of: true
 nav_order: 100
 title: 스키마, 개발 오버레이, 다중 저장소 연합
 description: JSON Schema 2020-12로 설정을 검증하고 루프백 개발 오버레이, 다중 저장소 문서 연합, 버전별 문서 스냅샷 도구를 쓰는 방법입니다.
-last_modified_at: 2026-12-25T02:19:16+00:00
+last_modified_at: 2026-12-26T08:41:38+00:00
 ---
 # 스키마, 개발 오버레이, 다중 저장소 연합
 

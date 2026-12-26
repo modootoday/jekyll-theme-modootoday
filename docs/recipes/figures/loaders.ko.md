@@ -6,7 +6,7 @@ source_rev: sha256:edf1a82f2cc6
 nav_order: 20
 title: 다이어그램과 수식 로더
 description: 내장 로더나 직접 만든 로더로 Mermaid 다이어그램과 KaTeX 수식을 브라우저에서 렌더링하는 방법과 각 방법이 CSP와 개인정보에 요구하는 것을 설명합니다.
-last_modified_at: 2026-12-17T19:33:56+00:00
+last_modified_at: 2026-12-26T08:41:38+00:00
 ---
 # 다이어그램과 수식 로더
 

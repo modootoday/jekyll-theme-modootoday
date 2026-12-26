@@ -6,7 +6,7 @@ source_rev: sha256:d47deba4264e
 nav_order: 30
 title: 移行とアップグレード
 description: 別の Jekyll テーマからサイトを移す方法、既存のプロジェクトにテーマを導入する方法、バージョン間でアップグレードするときに変える点を順に説明します。
-last_modified_at: 2026-12-26T03:34:49+00:00
+last_modified_at: 2026-12-26T08:41:38+00:00
 ---
 # 移行とアップグレード
 

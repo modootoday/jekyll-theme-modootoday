@@ -5,7 +5,7 @@ status: active
 created: 2026-12-26T08:00:00Z
 updated: 2026-12-26T08:35:00Z
 rel:
-  governs: [crates, lib/jekyll_theme_modootoday/build, lib/modootoday/native, script/assets, script/release/pack-native.rb, .github/workflows/release.yml]
+  governs: [crates, lib/jekyll_theme_modootoday/build, lib/jekyll_theme_modootoday/native, script/assets, script/release/pack-native.rb, .github/workflows/release.yml]
   depends_on: [adr:modootoday/20261219133600, adr:modootoday/20261225052002, adr:modootoday/20261226032501]
 ---
 
@@ -27,7 +27,7 @@ The Domain 1 exhaustive audit (47 items) confirmed that while `v2.10.0` emits fu
 2. **Precompiled default CSS bundle**: compile theme `.scss` sheets once via Jekyll/Sass in `script/assets/css-bundle.rb` during `release.yml`'s `push` job, pass `--css-dir=` into `pack-native.rb` for all 4 native targets (recording SHA-256 entries in `manifest.json`), export `JEKYLL_MODOOTODAY_CSS_DIR` from `jekyll-modootoday-native path`, skip `.scss` in `assets.rs`, and copy precompiled `.css` via `--css-dir`.
 3. **Standalone HTML/JS/page/index parity**: emit `type="module"` scripts, `<search class="mt-search" ...><form class="mt-search-form"></form><ul id="mt-search-results" hidden></ul></search>`, `.mt-main`, extra theme CSS sheets, `canonical`/`dir="rtl"`, `search.html`, `404.html`, `llms-full.txt`, non-duplicated `/<lang>/search.json`, and deterministic Int8 `emit_search_vectors` (`index/src/vectors.rs`, `--emit-vectors`). Harden `liquid_detect.rs`, `scan.rs`, `frontmatter.rs`, `worker.rs`, `cache.rs`, `digest.rs`, `footnotes.rs`, and `transform/src/`.
 4. **Audit, `serve`, `watch` parity**: remove blind `/assets/` whitelist in `audit/src/links.rs`, decode UTF-8 percent paths, check cross-page `#id`/`#top`/`<img>`/`<script>`, upgrade `jsonld.rs`, add built-CSS, basic a11y, `--llms-budget`, `--freshness`, and `--report=sarif` checks. Expand `http_util.rs` MIME types, add SSE heartbeat/disconnect probe, serve built `404.html`, exclude nested `--dest` in `watch.rs`, and fix `args.rs` trailing value-less flags.
-5. **Ruby build-engine & native-manager hardening**: fix Windows `dll`/`.exe` discovery and default cache lookup in `native_loader.rb`, add fallback reason telemetry and ancestor symlink checks, isolate `DiffCache`/`MarkdownBridge`/`OutputCache` keys by `lang`/`print`/`zoom`/`layout`/`i18n`/gem `VERSION`, add `--require-attest` and post-extract `manifest.json`/`doctor` checks in `lib/modootoday/native/`, and run `cargo test --workspace --offline` on all 4 targets in `release.yml`.
+5. **Ruby build-engine & native-manager hardening**: fix Windows `dll`/`.exe` discovery and default cache lookup in `native_loader.rb`, add fallback reason telemetry and ancestor symlink checks, isolate `DiffCache`/`MarkdownBridge`/`OutputCache` keys by `lang`/`print`/`zoom`/`layout`/`i18n`/gem `VERSION`, add `--require-attest` and post-extract `manifest.json`/`doctor` checks in `lib/jekyll_theme_modootoday/native/`, and run `cargo test --workspace --offline` on all 4 targets in `release.yml`.
 
 ## Consequences
 
