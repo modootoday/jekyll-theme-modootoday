@@ -31,7 +31,7 @@ jekyll-theme-modootoday перетворює стандартний GitHub Flavo
 ### remote_theme
 
 ```yaml
-remote_theme: modootoday/jekyll-theme-modootoday@v2.11.0
+remote_theme: modootoday/jekyll-theme-modootoday@v2.11.1
 plugins: [jekyll-remote-theme]
 ```
 

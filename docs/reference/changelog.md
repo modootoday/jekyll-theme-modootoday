@@ -13,6 +13,11 @@ Every release, newest first, with the opening words of each change. The full ent
 <!-- spec:docs-index:begin -->
 ## 2.11
 
+### [2.11.1](https://github.com/modootoday/jekyll-theme-modootoday/releases/tag/v2.11.1) – 2026-12-26
+
+- **Fixed (1)**
+  - Fix macOS system-symlink writes and Windows unix-only tests
+
 ### [2.11.0](https://github.com/modootoday/jekyll-theme-modootoday/releases/tag/v2.11.0) – 2026-12-26
 
 2.11.0 closes gaps across the optional pure-safe Rust engine, 2026 web and agent standards, strict-CSP/Trusted Types frontend security, 30-locale i18n, and CI hardening while preserving classic GitHub Pages…
