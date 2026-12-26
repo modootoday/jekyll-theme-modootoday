@@ -51,7 +51,7 @@ pub fn emit_feeds_from_refs(
     let b = baseurl.trim().trim_matches('/').replace(['\r', '\n'], "");
     let root = site_url.trim_end_matches('/').replace(['\r', '\n'], "");
     let base = if b.is_empty() {
-        root.into()
+        root
     } else {
         format!("{root}/{b}")
     };
