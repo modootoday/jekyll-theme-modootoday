@@ -6,6 +6,10 @@ The content rules have their own version header (`md-components v1`) in [RULES.m
 
 ## [Unreleased]
 
+### Fixed
+
+- Fix macOS system-symlink writes and Windows unix-only tests
+
 ## [2.11.0] - 2026-12-26
 
 Visual: install pins update to `2.11.0` across docs home and install guides; docs `reference/changelog` gains the 2.11.0 entry; docs `configuration` grows for the `2.11` rows; no unintended visual changes to starter demos.
