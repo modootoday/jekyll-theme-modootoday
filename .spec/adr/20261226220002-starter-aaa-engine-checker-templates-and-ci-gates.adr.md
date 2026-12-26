@@ -1,7 +1,7 @@
 ---
 id: adr:modootoday/20261226220002
 title: Starter AAA scorecard engine, renderer stub sync, onboarding README, and universal QA_TT=1 gates
-status: draft
+status: active
 created: 2026-12-26T22:00:00Z
 updated: 2026-12-26T22:00:00Z
 rel:

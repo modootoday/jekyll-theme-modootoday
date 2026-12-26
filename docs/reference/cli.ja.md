@@ -124,7 +124,7 @@ last_modified_at: 2026-12-26T08:41:38+00:00
 
 - `modootoday-stubs SRC --precompute [--write | --check]`: Track A・B の両方で O(1) Liquid 参照に使える `_data/build_index.json`（スキーマ v1）を決定論的に生成します。
 - `modootoday-stubs SRC --search-vectors [--write | --check]`: `chrome/search/hybrid.js` と互換性のある決定論的 Int8 量子化 `search-vec.json`（`{dim, vocab, docs}`）を生成します。
-- `modootoday-stubs SRC --agent-skill [--write | --check]`: 公式 `jekyll-theme-modootoday` の `SKILL.md` と `.well-known/agent-skills/index.json` を公開します。
+- `modootoday-stubs SRC --agent-skill [--write | --check]`: 公式 `jekyll-theme-modootoday` のクラシック Pages 互換 `SKILL.md.txt` スタブ（`layout: null`、`/.well-known/agent-skills/jekyll-theme-modootoday/SKILL.md` で生 Markdown バイト列を出力）と一致する `sha256:` ダイジェスト付きの `.well-known/agent-skills/index.json` を公開します。
 - `modootoday-stubs SRC --eject=<ns>/<id>|list [--force] [--write | --check] [--json]`: 単一コンポーネントの投影済み `_includes/`・`_sass/`・`assets/` ファイルを `SRC` にコピーします（`--force` なしで上書きせず、パストラバーサル・シンボリックリンクを拒否）。
 - `modootoday-check SRC SITE --jobs=N`: 標準ライブラリ `Process.fork` + `IO.pipe` と HTML ファイルチャンク分割で検査を並列実行します（既定 `1`、非対応環境は順次フォールバック、`--jobs=1` と同一の決定論的出力）。
 - `modootoday-check SRC SITE --freshness[=DAYS]`: 古い `last_modified_at` ページと切れたバッククォート付きリポジトリーパス（`lib/`、`script/`、`_includes/`、`assets/`、`crates/`）を検出する決定論的監査です（既定 `180` 日、ネットワーク/LLM なし、警告・`--strict` でエラー、`--report=json|md` 対応）。
@@ -132,6 +132,7 @@ last_modified_at: 2026-12-26T08:41:38+00:00
 - `modootoday-check SRC SITE --code-lint`: 標準ライブラリ `JSON.parse`/`YAML.safe_load` でサイト Markdown の `json`・`yaml`・`yml` フェンスコードブロックを検証し（`_site`、`vendor`、`node_modules`、`_includes`、`_layouts`、`_data`、`.git` を除外、`invalid`/`example-error`・省略記法・プレースホルダー・Liquid タグをスキップ）、`file:line` の警告を出力します。
 - `modootoday-check SRC SITE --doc-drift[=MANIFEST]`: 文書の `--flags` とバッククォート付きリポジトリーパスを任意の JSON/YAML マニフェスト（`paths:`/`flags:`/`symbols:`、既定 `_data/doc_drift.{yml,yaml,json}`）とシンボリックリンク安全な境界検証で照合し、`--report=json|md` に `doc_drift` ブロックを追加します。
 - `modootoday-check SRC [SITE] --report=json|md|sarif [--output=PATH]`: 決定論的な JSON、Markdown、または SARIF 2.1.0 監査レポートを出力します（`--code-lint`、`--doc-drift`、`--freshness` は `SITE` なしでも実行可）。
+- `modootoday-check SRC SITE --aaa [--report=json|sarif] [--output=PATH]`: 6 柱・100 点満点の AAA スタータースコアカードと必須ゲート（`csp: strict`、`schema.strict`、`/.well-known/security.txt`、`include: [.well-known]`、`robots.txt` + `Content-Signal`、`sitemap.xml`、`og_image` 1200x630、`404.html`、`llms.txt`/`llms-full.txt`、画像あり、プレースホルダー文言なし）を評価し、スコア（`0..100`）と `PASS`/`FAIL` を返します。またビルド済みサイトに `.well-known/agent-skills/index.json` がある場合、各 `skill-md` 項目が HTML ではない実ファイルであり `sha256:` ダイジェストとバイト単位で一致するかを検証します。
 - `jekyll-modootoday-native`（gem に同梱されたネイティブバンドル導入・診断用標準ライブラリ CLI）:
 
 | コマンド | 動作 |

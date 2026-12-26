@@ -127,7 +127,7 @@ bundle exec modootoday-check . _site
 
 <!-- stubs:end -->
 ## AI 에이전트
-각 `guide.md`의 Markdown 버전은 `/guide/index.md`(`rel="alternate" type="text/markdown"`)에, `llms.txt`·`llms-full.txt`는 `/`와 `/<lang>/` 아래에 있으며 Jekyll 4(`plugins: [jekyll-theme-modootoday]`) 또는 GitHub Pages용 `modootoday-stubs SRC --twins --write`(`--aliases --write`)로 생성합니다. [AI 에이전트](https://modootoday.github.io/jekyll-theme-modootoday/ko/guides/agents/), [RULES.md §5a](RULES.md#5a-markdown-twins), `modootoday-marketplace`(`0.1.0-draft`), [llms.txt](https://modootoday.github.io/jekyll-theme-modootoday/llms.txt) 참고.
+각 `guide.md`의 Markdown 버전은 `/guide/index.md`(`rel="alternate" type="text/markdown"`)에, `llms.txt`·`llms-full.txt`는 `/`와 `/<lang>/` 아래에 있으며 Jekyll 4(`plugins: [jekyll-theme-modootoday]`) 또는 GitHub Pages용 `modootoday-stubs SRC --twins --write`(`--aliases`, `modootoday-check` 바이트 검증 `--agent-skill` `SKILL.md.txt`)로 생성합니다. [AI 에이전트](https://modootoday.github.io/jekyll-theme-modootoday/ko/guides/agents/), [RULES.md §5a](RULES.md#5a-markdown-twins), `modootoday-marketplace`(`0.1.0-draft`), [llms.txt](https://modootoday.github.io/jekyll-theme-modootoday/llms.txt) 참고.
 ## 가이드
 
 - **시작:** [문서 사이트](https://modootoday.github.io/jekyll-theme-modootoday/ko/) ([`docs/`](docs/)) · [설치](https://modootoday.github.io/jekyll-theme-modootoday/ko/guides/install/) · [첫 페이지](https://modootoday.github.io/jekyll-theme-modootoday/ko/guides/first-page/) · [설정](https://modootoday.github.io/jekyll-theme-modootoday/ko/guides/configuration/) · [커스터마이즈](https://modootoday.github.io/jekyll-theme-modootoday/ko/guides/customize/) · [마이그레이션과 업그레이드](https://modootoday.github.io/jekyll-theme-modootoday/ko/guides/upgrade/)
@@ -144,6 +144,6 @@ bundle exec modootoday-check . _site
 | 3 | `modootoday-stubs`: 데이터 오류(front matter, 안전하지 않은 permalink, 별칭 충돌, 키가 없거나 겹치는 레코드) |
 
 ## 기여
-이슈와 풀 리퀘스트를 환영합니다. [CONTRIBUTING.md](CONTRIBUTING.md)를 보세요. 스타터 열네 개(`docs`, `blog`, `landing`, `saas`, `help-center`, `portfolio`, `company`, `oss`, `course`, `newsroom`, `conference`, `podcast`, `marketplace`, `print`)는 라이브 데모가 딸린 템플릿 저장소이고, 목록은 `example/starters.yml`에, 저장소는 [`example/`](example/)에 git 서브모듈로 있습니다(`--recurse-submodules`로 복제합니다). `bundle exec rake starters:render`는 각 사이트를 GitHub Pages(`remote_theme`)용과 Jekyll 4용으로 만들고, `Gemfile`, `README.md`, `modootoday-check`를 실행하는 Pages 워크플로, 스텁을 함께 씁니다.
+이슈와 풀 리퀘스트를 환영합니다. [CONTRIBUTING.md](CONTRIBUTING.md)를 보세요. 스타터 열네 개(`docs`, `blog`, `landing`, `saas`, `help-center`, `portfolio`, `company`, `oss`, `course`, `newsroom`, `conference`, `podcast`, `marketplace`, `print`)는 라이브 데모가 딸린 템플릿 저장소이고, 목록은 `example/starters.yml`에, 저장소는 [`example/`](example/)에 git 서브모듈로 있습니다(`--recurse-submodules`로 복제합니다). `bundle exec rake starters:render`는 각 사이트를 GitHub Pages(`remote_theme`)용과 Jekyll 4용으로 만들고 `Gemfile`, `README.md`, Pages 워크플로, 스텁을 쓰며 `modootoday-check --aaa`(`rake starters:aaa`)로 품질을 채점합니다.
 ## 라이선스
 [MIT](LICENSE) © modootoday (모두의오늘)

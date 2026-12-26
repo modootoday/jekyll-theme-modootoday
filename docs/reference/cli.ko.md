@@ -124,7 +124,7 @@ last_modified_at: 2026-12-26T08:41:38+00:00
 
 - `modootoday-stubs SRC --precompute [--write | --check]`: Track A·B 모두에서 O(1) Liquid 조회를 쓰기 위한 `_data/build_index.json`(스키마 v1)을 결정론적으로 생성합니다.
 - `modootoday-stubs SRC --search-vectors [--write | --check]`: `chrome/search/hybrid.js`와 호환되는 결정론적 Int8 양자화 `search-vec.json`(`{dim, vocab, docs}`)을 생성합니다.
-- `modootoday-stubs SRC --agent-skill [--write | --check]`: 공식 `jekyll-theme-modootoday` `SKILL.md`와 `.well-known/agent-skills/index.json` 검색 파일을 발행합니다.
+- `modootoday-stubs SRC --agent-skill [--write | --check]`: 공식 `jekyll-theme-modootoday`의 기본 Pages 호환 `SKILL.md.txt` 스텁(`layout: null`, `/.well-known/agent-skills/jekyll-theme-modootoday/SKILL.md`에서 원문 Markdown 바이트 출력)과 일치하는 `sha256:` 해시의 `.well-known/agent-skills/index.json` 검색 파일을 발행합니다.
 - `modootoday-stubs SRC --eject=<ns>/<id>|list [--force] [--write | --check] [--json]`: 단일 컴포넌트의 투영된 `_includes/`, `_sass/`, `assets/` 파일을 `SRC`로 복사합니다(`--force` 없이는 덮어쓰지 않으며 경로 탈출·심볼릭 링크 차단).
 - `modootoday-check SRC SITE --jobs=N`: 표준 라이브러리 `Process.fork` + `IO.pipe`와 HTML 파일 청크 샤딩으로 검사를 병렬 실행합니다(기본 `1`, 미지원 환경 순차 폴백, `--jobs=1`과 동일한 결정론적 출력).
 - `modootoday-check SRC SITE --freshness[=DAYS]`: 오래된 `last_modified_at` 문서와 깨진 백틱 저장소 경로(`lib/`, `script/`, `_includes/`, `assets/`, `crates/`)를 찾는 결정론적 감사입니다(기본 `180`일, 네트워크/LLM 없음, 경고·`--strict` 오류, `--report=json|md` 포함).
@@ -132,6 +132,7 @@ last_modified_at: 2026-12-26T08:41:38+00:00
 - `modootoday-check SRC SITE --code-lint`: 표준 라이브러리 `JSON.parse`/`YAML.safe_load`로 사이트 Markdown의 `json`·`yaml`·`yml` 펜스 코드 블록을 검증하고(`_site`, `vendor`, `node_modules`, `_includes`, `_layouts`, `_data`, `.git` 제외; `invalid`/`example-error`, 말줄임표·자리 표시자, Liquid 태그 건너뜀) `file:line` 경고를 보고합니다.
 - `modootoday-check SRC SITE --doc-drift[=MANIFEST]`: 문서의 `--flags`와 백틱 저장소 경로를 선택형 JSON/YAML 매니페스트(`paths:`/`flags:`/`symbols:`, 기본 `_data/doc_drift.{yml,yaml,json}`)와 심볼릭 링크 안전 경로 검사로 비교하며 `--report=json|md`에 `doc_drift` 블록을 포함합니다.
 - `modootoday-check SRC [SITE] --report=json|md|sarif [--output=PATH]`: 결정론적 JSON, Markdown, 또는 SARIF 2.1.0 감사 리포트를 출력합니다(`--code-lint`, `--doc-drift`, `--freshness`는 `SITE` 없이도 실행 가능).
+- `modootoday-check SRC SITE --aaa [--report=json|sarif] [--output=PATH]`: 6개 영역 100점 AAA 스타터 점수표와 필수 게이트(`csp: strict`, `schema.strict`, `/.well-known/security.txt`, `include: [.well-known]`, `robots.txt` + `Content-Signal`, `sitemap.xml`, `og_image` 1200x630, `404.html`, `llms.txt`/`llms-full.txt`, 이미지 보유, 자리 표시자 문구 제거)를 평가해 점수(`0..100`)와 `PASS`/`FAIL`을 반환합니다. 또한 빌드 결과에 `.well-known/agent-skills/index.json`이 있을 때 각 `skill-md` 항목이 HTML이 아닌 실제 파일이며 `sha256:` 해시와 바이트 단위로 일치하는지 검증합니다.
 - `jekyll-modootoday-native`(gem에 포함된 네이티브 번들 설치·점검용 표준 라이브러리 CLI):
 
 | 명령 | 동작 |

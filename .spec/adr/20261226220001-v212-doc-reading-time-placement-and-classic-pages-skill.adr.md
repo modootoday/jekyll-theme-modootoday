@@ -1,7 +1,7 @@
 ---
 id: adr:modootoday/20261226220001
 title: v2.12.0 fixes for doc_reading_time placement, classic-Pages-safe SKILL.md, and Track A PDF permissions
-status: draft
+status: active
 created: 2026-12-26T22:00:00Z
 updated: 2026-12-26T22:00:00Z
 rel:
