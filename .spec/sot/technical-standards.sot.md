@@ -3,7 +3,7 @@ id: sot:modootoday/technical-standards
 title: Technical standards registry
 status: active
 created: 2026-12-21T16:35:13Z
-updated: 2026-12-26T03:24:32Z
+updated: 2026-12-26T08:00:00Z
 verify: [bundle exec rake test, npm test]
 rel:
   governs: [_layouts, _includes, _sass, assets, lib/modootoday, script]
@@ -22,7 +22,7 @@ Master authority pinning every external technical standard adopted by `jekyll-th
 - **WCAG 2.2 AA**: automated axe `wcag22aa`, contrast ratio threshold (`0.04045` sRGB linearization), keyboard flows, RTL logical properties (`dir="rtl"`), `prefers-reduced-motion`, `forced-colors`, `prefers-contrast`.
 - **CSS**: Cascade Layers (`@layer`), Custom Properties (`--mt-*`), View Transitions (`@view-transition`), `content-visibility`.
 - **Strict CSP Level 3 & SRI**: zero inline scripts/styles/handlers in strict mode (`script-src 'self'`); third-party scripts/stylesheets require matching `integrity` + `crossorigin="anonymous"` (`lib/modootoday/check/build/third_party.rb`).
-- **Trusted Types** (experimental): zero raw `innerHTML` / `outerHTML` / `insertAdjacentHTML` / `document.write` / `eval` / `new Function` / HTML `DOMParser` sinks in theme JavaScript; guarded `modootoday-mermaid` policy, `GISCUS_ORIGIN` `TrustedScriptURL` notes (`adr:modootoday/20261222021004`), and opt-in enforcing Playwright QA (`QA_TT=1`, `adr:modootoday/20261223091504`).
+- **Trusted Types** (experimental): zero raw `innerHTML` / `outerHTML` / `insertAdjacentHTML` / `document.write` / `eval` / `new Function` / HTML `DOMParser` sinks in theme JavaScript; guarded `modootoday-mermaid`, `modootoday-code-run`, and `modootoday-preview` policies, `GISCUS_ORIGIN` `TrustedScriptURL` notes (`adr:modootoday/20261222021004`), and enforcing Playwright QA (`QA_TT=1`, `adr:modootoday/20261223091504`, `adr:modootoday/20261226080003`).
 - **ES Modules & PWA**: native ESM (`modulepreload`), Web App Manifest, Service Worker, Cache API (per-page offline save/remove), and opt-in BYO W3C Push API + RFC 8292 VAPID (`adr:modootoday/20261222223502`).
 
 ### 2. Design tokens and media
@@ -36,7 +36,7 @@ Master authority pinning every external technical standard adopted by `jekyll-th
 - **Open Graph & hreflang**: `og:locale` territory form + alternates, reciprocal BCP 47 `hreflang` links.
 - **Sitemaps 0.9**: Liquid-only `layout: sitemap` with `lastmod`, reciprocal `xhtml:link`, `noindex`/`404` exclusion.
 - **Atom (RFC 4287), RSS 2.0 / Apple Podcasts, & JSON Feed 1.1**: `layout: feed`, `layout: podcast-feed`, `layout: json-feed` (`adr:modootoday/20261225185501`).
-- **Robots Exclusion Protocol (RFC 9309), RSL 1.0, IETF `aipref` / `Content-Usage`, Bing AI meta, IndexNow**: `layout: robots` (with `license:`), `layout: rsl` (`https://rslstandard.org/rsl`, `adr:modootoday/20261225185501`), `modootoday.robots` (`image_preview`, `bing_grounding`, `bing_training`), `layout: indexnow`.
+- **Robots Exclusion Protocol (RFC 9309), RSL 1.0, IETF `aipref` / `Content-Usage`, Cloudflare `Content-Signal`, W3C TDMRep, Bing AI meta, IndexNow**: `layout: robots` (with `license:` and `content_signal:`), `layout: rsl` (`https://rslstandard.org/rsl`, `adr:modootoday/20261225185501`), opt-in `layout: tdmrep` (`/.well-known/tdmrep.json`, `adr:modootoday/20261226080002`), `modootoday.robots` (`image_preview`, `bing_grounding`, `bing_training`), `layout: indexnow`.
 - **RFC 8615 (`.well-known`)**: allowlist-governed well-known paths (no ad-hoc `llms.txt` or `agent.json` under `/.well-known/`).
 - **RFC 9116 (`security.txt`)**: opt-in `layout: security-txt` with `contact:` and `expires:` validation (`adr:modootoday/20261222021003`).
 - **RFC 9727 (`api-catalog`)**: opt-in `layout: api-catalog` emitting `application/linkset+json` at `/.well-known/api-catalog` (`adr:modootoday/20261225233501`).
@@ -48,12 +48,13 @@ Master authority pinning every external technical standard adopted by `jekyll-th
 - **NLWeb (`SCHEMA_SPEC.md` v0.1)**: `layout: schemamap` and `layout: schema-feed` (`.jsonl`).
 - **Static Agent Marketplace `0.1.0-draft` (default) & opt-in `0.2.0-draft` / Agent Skills Discovery `0.2.0`**: reference implementation in `modootoday-marketplace` (`adr:modootoday/20261219135600`) with opt-in `0.2.0` helpers under `lib/modootoday/marketplace/v02/` (`adr:modootoday/20261223091504`).
 - **Model Context Protocol (MCP)** (experimental): zero-dependency stdio JSON-RPC 2.0 server (`script/mcp/docs-mcp.mjs`) reading `llms.txt` and Search v2 shards plus stateless Cloudflare Worker `/mcp` edge bridge recipe (`adr:modootoday/20261224084502`), UTF-8/resources/prompts/adapter extensions (`adr:modootoday/20261225014503`), and static server cards at both `/.well-known/mcp.json` and SEP-1649 `/.well-known/mcp/server-card.json` (with opt-in `format: sep-1649` v1 schema per `adr:modootoday/20261226032502`).
-- **Agent2Agent (A2A) Agent Card** (experimental): opt-in `layout: agent-card` at `/.well-known/agent-card.json` (`adr:modootoday/20261225233501`).
+- **Agent2Agent (A2A) Agent Card** (`0.3.0`, experimental): opt-in `layout: agent-card` at `/.well-known/agent-card.json` (`adr:modootoday/20261225233501`).
 - **JSON Schema `2020-12`** (experimental): machine-readable validation schemas for theme config, front matter, and manifest contracts (`adr:modootoday/20261225014505`).
 - **Microformats2 & Webmention** (experimental): opt-in IndieWeb `h-entry` / `h-card` semantic classes and static receive-only Webmention guidance (`adr:modootoday/20261225014506`).
 
 ### 5. Engineering and portability
-- **SemVer 2.0**, **Keep a Changelog**, **Conventional Commits** (`cliff.toml`, `script/commit-check`).
+- **SemVer 2.0**, **Keep a Changelog `1.1.0`**, **Conventional Commits `1.0.0`** (`cliff.toml`, `script/commit-check`).
+- **SARIF `2.1.0`**: static-analysis report export (`--report=sarif`, `adr:modootoday/20261226080002`) for GitHub Code Scanning and PR annotations.
 - **Dual-stack runtime**: Jekyll `>= 3.9, < 5.0` (`github-pages 232` / Jekyll 3.10 + Ruby Sass 3.7; Jekyll 3.9 + Ruby Sass 3.7; Jekyll 4.4 + Dart Sass `sass-embedded`), Liquid 4.0.x.
 - **SLSA & Sigstore build provenance**: deterministic `modootoday-cli` release tarball, `SHA256SUMS`, and offline Sigstore bundle verification (`adr:modootoday/20261221165343`).
 
