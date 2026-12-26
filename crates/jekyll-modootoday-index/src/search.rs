@@ -1,8 +1,7 @@
+use serde::Serialize;
 use std::collections::BTreeMap;
 
-use serde::Serialize;
-
-/// Entry included in generated `search.json` / `search-<lang>.json` Search v2 outputs.
+/// Entry included in generated `search.json` / `<lang>/search.json` outputs.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct SearchEntry {
     pub title: String,
@@ -40,16 +39,12 @@ struct SearchRecord<'a> {
 pub fn emit_search_shards(def_lang: &str, baseurl: &str, entries: &[SearchEntry]) -> SearchOutput {
     let refs: Vec<_> = entries
         .iter()
-        .map(|e| {
-            let (title, url, text, headings, lang) =
-                (&e.title, &e.url, &e.text, &e.headings, &e.lang);
-            SearchEntryRef {
-                title,
-                url,
-                text,
-                headings,
-                lang,
-            }
+        .map(|e| SearchEntryRef {
+            title: &e.title,
+            url: &e.url,
+            text: &e.text,
+            headings: &e.headings,
+            lang: &e.lang,
         })
         .collect();
     emit_search_shards_from_refs(def_lang, baseurl, &refs)
@@ -109,14 +104,13 @@ fn serialize_group(base: &str, items: &[SearchEntryRef<'_>]) -> String {
 pub fn html_to_search_text(html: &str, max_words: usize) -> String {
     let (mut plain, mut in_tag) = (String::with_capacity(html.len().min(4096)), false);
     for ch in html.chars() {
-        match ch {
-            '<' => {
-                in_tag = true;
-                plain.push(' ');
-            }
-            '>' => in_tag = false,
-            _ if !in_tag => plain.push(ch),
-            _ => {}
+        if ch == '<' {
+            in_tag = true;
+            plain.push(' ');
+        } else if ch == '>' {
+            in_tag = false;
+        } else if !in_tag {
+            plain.push(ch);
         }
     }
     let dec = plain
@@ -125,9 +119,11 @@ pub fn html_to_search_text(html: &str, max_words: usize) -> String {
         .replace("&gt;", ">")
         .replace("&quot;", "\"")
         .replace("&#39;", "'");
-    let it = dec.split_whitespace();
     let cap = if max_words > 0 { max_words } else { usize::MAX };
-    it.take(cap).collect::<Vec<_>>().join(" ")
+    dec.split_whitespace()
+        .take(cap)
+        .collect::<Vec<_>>()
+        .join(" ")
 }
 
 pub(crate) fn sanitize_lang(raw: &str) -> String {
