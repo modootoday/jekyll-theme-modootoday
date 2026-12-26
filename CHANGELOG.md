@@ -6,6 +6,12 @@ The content rules have their own version header (`md-components v1`) in [RULES.m
 
 ## [Unreleased]
 
+## [2.9.0] - 2026-12-26
+
+Visual: install pins update to `2.9.0` across docs home and install guides; docs `reference/changelog` gains the 2.9.0 entry; docs `configuration` grows for the `2.9` `link_preview` and `backlinks_graph` rows; no unintended visual changes to starter demos.
+
+2.9.0 completes the agent discovery triangle with opt-in `layout: api-catalog` (RFC 9727 `/.well-known/api-catalog`), `layout: agent-card` (A2A `/.well-known/agent-card.json`), and MCP SEP-1649 `/.well-known/mcp/server-card.json` support, alongside a Pages `include-hidden-files` warning guard, `modootoday-check --llms-budget[=TOKENS]`, and deployable zero-dependency edge Markdown negotiation adapters (`script/edge/`). The optional pure-safe Rust engine now reads `_config.yml` defaults (`title`, `lang`, `baseurl`, `modootoday.preset`), upgrades `--theme-shell` to full strict-CSP documentation chrome (sidebar, right TOC, breadcrumbs, prev/next pagination, footer, presets, theme toggle), and serves a loopback-only `/__mt_reload.js` auto-reload client. Documentation sites also gain opt-in `modootoday.link_preview` popovers and `modootoday.backlinks_graph` radial SVG knowledge graphs built as colocated, strict-CSP, Trusted Types-clean components.
+
 ### Added
 
 - Add opt-in link preview popover and backlinks knowledge graph
@@ -1116,7 +1122,8 @@ Internal development milestones, never released. They are all part of 1.0.0.
 - Example: `sass.silence_deprecations: [import]` for Dart Sass; `llms.txt` per language generated instead of hand-written.
 - Raw `<name>.md` copies in `_site` on GitHub Pages: caused by content files without front matter (rendered by `jekyll-optional-front-matter` and also copied). Front matter is now required and checked.
 
-[Unreleased]: https://github.com/modootoday/jekyll-theme-modootoday/compare/v2.8.1...HEAD
+[Unreleased]: https://github.com/modootoday/jekyll-theme-modootoday/compare/v2.9.0...HEAD
+[2.9.0]: https://github.com/modootoday/jekyll-theme-modootoday/releases/tag/v2.9.0
 [2.8.1]: https://github.com/modootoday/jekyll-theme-modootoday/releases/tag/v2.8.1
 [2.8.0]: https://github.com/modootoday/jekyll-theme-modootoday/releases/tag/v2.8.0
 [2.7.0]: https://github.com/modootoday/jekyll-theme-modootoday/releases/tag/v2.7.0
