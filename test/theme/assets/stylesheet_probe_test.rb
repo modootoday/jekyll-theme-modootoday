@@ -29,11 +29,11 @@ class StylesheetProbeTest < Minitest::Test
   }.freeze
 
   CONFIGS = {
-    # The docs starter opts into csp: strict; these builds probe the theme default.
-    "default" => "modootoday: {csp: false}\n",
+    # The docs starter opts into csp: strict and link_preview: true; these builds probe the theme default.
+    "default" => "modootoday: {csp: false, link_preview: false}\n",
     "subset" => "modootoday: {components: [callout, tabs, page-actions, faq], color_scheme: light, loading: true, " \
-                "lists: {link_chips: true, titled_items: true}, blog: {share: false}}\n",
-    "bundle" => "modootoday: {css: bundle, csp: false}\n",
+                "lists: {link_chips: true, titled_items: true}, blog: {share: false}, link_preview: false}\n",
+    "bundle" => "modootoday: {css: bundle, csp: false, link_preview: false}\n",
   }.freeze
 
   # "docs/doc.css structure/tabs.js" short names expand to css/modootoday/docs/doc.css and js/modootoday/structure/tabs.js.
