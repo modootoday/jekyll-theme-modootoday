@@ -1,0 +1,54 @@
+// Opt-in sandboxed JS console runner (modootoday.code_run, adr:modootoday/20261226032503).
+@include mt-layer(components) {
+  .mt-code-run {
+    margin: 1rem 0;
+    border: 1px solid mt(border);
+    border-radius: mt(radius-lg);
+    background: mt(card);
+    overflow: hidden;
+  }
+  .mt-code-run-bar {
+    display: flex;
+    gap: 0.5rem;
+    align-items: center;
+    padding: 0.45rem 0.65rem;
+    border-top: 1px solid mt(border);
+    background: mt(muted);
+  }
+  .mt-code-run-btn,
+  .mt-code-run-stop,
+  .mt-code-run-clear {
+    padding: 0.25rem 0.65rem;
+    border: 1px solid mt(border);
+    border-radius: mt(radius-md);
+    background: mt(background);
+    color: mt(foreground);
+    font-size: 0.8125rem;
+    font-weight: 500;
+    cursor: pointer;
+  }
+  .mt-code-run-btn:hover,
+  .mt-code-run-stop:hover,
+  .mt-code-run-clear:hover {
+    border-color: mt(primary);
+    color: mt(primary);
+  }
+  .mt-code-run-out {
+    margin: 0;
+    padding: 0.65rem 0.85rem;
+    border-top: 1px solid mt(border);
+    background: mt(background);
+    color: mt(foreground);
+    font-family: mt(font-mono);
+    font-size: 0.8125rem;
+    line-height: 1.5;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+  .mt-code-run-out:empty {
+    display: none;
+  }
+  .mt-code-run-frame {
+    display: none;
+  }
+}

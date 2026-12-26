@@ -33,6 +33,7 @@ widget|css|/assets/css/modootoday/media/widget.css|class="mt-widget|media/widget
 zoom|css|/assets/css/modootoday/media/zoom.css|class="mt-zoom"|/media/zoom-popover|768
 link-preview|css|/assets/css/modootoday/doc/link-preview.css|data-mt-link-preview|/doc/link-preview-popover|640
 backlinks-graph|css|/assets/css/modootoday/doc/backlinks-graph.css|data-mt-bl-graph|/doc/backlinks-graph-svg|640
+code-run|css|/assets/css/modootoday/content/code-run.css|data-code-run|/content/code-run-panel|640
 cta|section|/assets/css/modootoday/showcase/cta.css|cta||256
 card|section|/assets/css/modootoday/showcase/card.css|features||768
 linkcards|section|/assets/css/modootoday/showcase/linkcards.css|linkcards||640
@@ -63,16 +64,16 @@ accordion|module|/assets/js/modootoday/structure/accordion.js|||896
 embed|module|/assets/js/modootoday/content/embed.js|mt-embed-consent||512
 toc-spy|module|/assets/js/modootoday/structure/toc-spy.js|class="mt-toc||1792
 share|module|/assets/js/modootoday/blog/share.js|||640
-comments|module|/assets/js/modootoday/blog/comments.js|data-mt-comments-load||1152
-search-keys|module|/assets/js/modootoday/chrome/search-keys.js|||1408
+comments|module|/assets/js/modootoday/blog/comments.js|data-mt-comments-load||1280
+search-keys|module|/assets/js/modootoday/chrome/search-keys.js|||1536
 filter|module|/assets/js/modootoday/data/filter.js|<div class="mt-filter"||1152|/assets/js/modootoday/text/normalize.js /assets/js/modootoday/dom/config.js /assets/js/modootoday/data/filter-chips.js
 chart|module|/assets/js/modootoday/data/chart.js|class="mt-chart||2688|/assets/js/modootoday/data/chart-table.js /assets/js/modootoday/theme/current.js
 pwa|module|/assets/js/modootoday/pwa/register.js|||1408
-offline|module|/assets/js/modootoday/pwa/offline.js|<section data-mt-offline^data-mt-offline-act||2304
+offline|module|/assets/js/modootoday/pwa/offline.js|<section data-mt-offline^data-mt-offline-act||2560
 install|module|/assets/js/modootoday/pwa/install.js|class="mt-install||1024
 push|module|/assets/js/modootoday/pwa/push.js|class="mt-push||1664
 print|module|/assets/js/modootoday/print/print.js|type="button" data-mt-print-act||512
-openapi-try|module|/assets/js/modootoday/content/openapi-try.js|data-openapi-try||2048
+openapi-try|module|/assets/js/modootoday/content/openapi-try.js|data-openapi-try||2304
 code-preview|module|/assets/js/modootoday/content/code-preview.js|data-code-preview||1152
 invoker|module|/assets/js/modootoday/chrome/invoker.js|commandfor=||1024
 ask|module|/assets/js/modootoday/ai/ask.js|data-mt-ask||3200
@@ -82,7 +83,8 @@ slides|module|/assets/js/modootoday/doc/slides.js|data-mt-slides||1280
 chart-interactive|module|/assets/js/modootoday/data/chart-interactive.js|data-mt-chart-interactive||2048|/assets/js/modootoday/data/chart-table.js
 feedback|module|/assets/js/modootoday/doc/feedback.js|data-mt-feedback||1536
 link-preview|module|/assets/js/modootoday/doc/link-preview.js|data-mt-link-preview||1920
-backlinks-graph|module|/assets/js/modootoday/doc/backlinks-graph.js|data-mt-bl-graph||1536
+backlinks-graph|module|/assets/js/modootoday/doc/backlinks-graph.js|data-mt-bl-graph||1664
+code-run|module|/assets/js/modootoday/content/code-run.js|data-code-run||2560
 {%- endcapture -%}
 {%- capture _mta_fixed -%}
 core|sheet|/assets/css/modootoday.css|||5760
@@ -105,20 +107,21 @@ marketing|sheet|/assets/css/modootoday-marketing.css|||1920
 pages|sheet|/assets/css/modootoday-pages.css|||1792
 resume|sheet|/assets/css/modootoday-resume.css|||768
 toast|sheet|/assets/css/modootoday/chrome/toast.css|||640
-theme-init|script|/assets/js/modootoday/chrome/theme-init.js|||256
-mermaid|script|/assets/js/modootoday-mermaid.js|||1152
+theme-init|script|/assets/js/modootoday/chrome/theme-init.js|||384
+mermaid|script|/assets/js/modootoday-mermaid.js|||1280
 math|script|/assets/js/modootoday-math.js|||768
 worker|script|/assets/js/modootoday/pwa/worker.js|||2304
 push-worker|script|/assets/js/modootoday/pwa/push-worker.js|||1024
 config|import|/assets/js/modootoday/dom/config.js|||640
 normalize|import|/assets/js/modootoday/text/normalize.js|||512
-search|import|/assets/js/modootoday/chrome/search.js|||2176|/assets/js/modootoday/text/normalize.js /assets/js/modootoday/chrome/search/loader.js /assets/js/modootoday/chrome/search/query.js
+search|import|/assets/js/modootoday/chrome/search.js|||2560|/assets/js/modootoday/text/normalize.js /assets/js/modootoday/chrome/search/loader.js /assets/js/modootoday/chrome/search/query.js
 search-loader|import|/assets/js/modootoday/chrome/search/loader.js|||896|/assets/js/modootoday/text/normalize.js
 search-query|import|/assets/js/modootoday/chrome/search/query.js|||1536|/assets/js/modootoday/text/normalize.js
 search-fuzzy|import|/assets/js/modootoday/chrome/search/fuzzy.js|||896
 search-rank|import|/assets/js/modootoday/chrome/search/rank.js|||768
 search-facets|import|/assets/js/modootoday/chrome/search/facets.js|||896
-search-pagefind|import|/assets/js/modootoday/chrome/search/pagefind.js|||1280
+search-pagefind|import|/assets/js/modootoday/chrome/search/pagefind.js|||1408
+search-hybrid|import|/assets/js/modootoday/chrome/search/hybrid.js|||3200|/assets/js/modootoday/text/normalize.js /assets/js/modootoday/chrome/search/query.js
 palette|import|/assets/js/modootoday/chrome/palette.js|||2688
 webmcp|import|/assets/js/modootoday/chrome/webmcp.js|||768
 current|import|/assets/js/modootoday/theme/current.js|||640

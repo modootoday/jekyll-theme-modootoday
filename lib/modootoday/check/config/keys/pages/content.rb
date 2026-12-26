@@ -27,6 +27,7 @@ module Modootoday
         ctx.warns << "_config.yml: #{path}: true has no effect while modootoday.backlinks is not true"
       end
       Schema.register(Key.new(name: "backlinks_graph", type: :bool, check: backlinks_graph_on, message: "must be true or false"))
+      Schema.register(Key.new(name: "code_run", type: :bool, message: "must be true or false"))
       Schema.register(Key.new(name: "doc_reading_time", type: :bool, message: "must be true or false"))
       # print: true links chrome/print.css; a map {size, header, footer, pdf} also links the paged print extensions.
       print_text = lambda do |ctx, path, key, val|

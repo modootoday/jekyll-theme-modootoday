@@ -15,6 +15,7 @@ test("esm-manifest builds cleanly with zero unresolved imports and matches _data
   const search = manifest.modules["/assets/js/modootoday/chrome/search.js"];
   assert.ok(search && /^[0-9a-f]{12}$/.test(search.hash));
   assert.deepStrictEqual(search.deps, [
+    "/assets/js/modootoday/chrome/search/hybrid.js",
     "/assets/js/modootoday/chrome/search/loader.js",
     "/assets/js/modootoday/chrome/search/pagefind.js",
     "/assets/js/modootoday/chrome/search/query.js",
