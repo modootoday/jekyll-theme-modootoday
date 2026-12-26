@@ -4,7 +4,7 @@ title: Changelog
 description: Every release of the theme, newest first, with a one-line lead for each change and a link to its full notes.
 feed: /changelog.xml
 releases_feed: https://github.com/modootoday/jekyll-theme-modootoday/releases.atom
-last_modified_at: 2026-12-26T11:00:13+00:00
+last_modified_at: 2026-12-26T11:57:44+00:00
 ---
 # Changelog
 
@@ -14,6 +14,8 @@ Every release, newest first, with the opening words of each change. The full ent
 ## 2.11
 
 ### [2.11.2](https://github.com/modootoday/jekyll-theme-modootoday/releases/tag/v2.11.2) – 2026-12-26
+
+2.11.2 completes cross-OS verification across all four native release targets (`linux-x86_64`, `linux-arm64`, `macos-arm64`, `windows-x86_64`) with precompiled CSS bundles, superseding gem-only `2.11.0` and `2.11.1`.
 
 - **Fixed (1)**
   - Escape Windows paths in audit_test and add cross-OS Rust CI

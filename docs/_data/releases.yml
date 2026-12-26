@@ -2,6 +2,9 @@
 - version: 2.11.2
   date: '2026-12-26'
   url: https://github.com/modootoday/jekyll-theme-modootoday/releases/tag/v2.11.2
+  summary: 2.11.2 completes cross-OS verification across all four native release targets
+    (`linux-x86_64`, `linux-arm64`, `macos-arm64`, `windows-x86_64`) with precompiled
+    CSS bundles, superseding gem-only `2.11.0` and `2.11.1`.
   sections:
   - name: Fixed
     count: 1
