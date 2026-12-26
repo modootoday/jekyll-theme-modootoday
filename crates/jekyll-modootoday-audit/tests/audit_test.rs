@@ -44,6 +44,8 @@ fn audit_strips_baseurl_for_local_links_and_twins_without_false_positives() {
     let site = tmp_dir("baseurl");
     fs::create_dir_all(site.join("docs/intro")).unwrap();
     fs::create_dir_all(site.join("guides")).unwrap();
+    fs::create_dir_all(site.join("assets")).unwrap();
+    fs::write(site.join("assets/main.css"), "body { color: inherit; }\n").unwrap();
     fs::write(site.join("index.md"), "# Home\n").unwrap();
     fs::write(site.join("docs/intro/index.md"), "# Intro\n").unwrap();
     fs::write(
