@@ -212,4 +212,4 @@ jobs:
             gh release create "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" --title "$GITHUB_REF_NAME" \
               --notes-file "$RUNNER_TEMP/notes.md" --verify-tag
           fi
-          gh release upload "$GITHUB_REF_NAME" "$dir"/* --repo "$GITHUB_REPOSITORY" --clobber
+          gh release upload "$GITHUB_REF_NAME" "$dir"/*.tar.gz "$dir"/*.sigstore.json "$dir"/SHA256SUMS --repo "$GITHUB_REPOSITORY" --clobber
