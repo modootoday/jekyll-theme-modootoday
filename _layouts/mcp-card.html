@@ -25,7 +25,7 @@
     "type": {{ page.authentication.type | default: "none" | jsonify }}{% assign _mc_auth_url = page.authentication.authorizationUrl | default: page.authentication.authorization_url %}{% if _mc_auth_url %},
     "authorizationUrl": {{ _mc_auth_url | jsonify }}{% endif %}
   },{% endif %}
-  "capabilities": {% if page.capabilities != nil %}{% if page.capabilities.tools != nil or page.capabilities.resources != nil or page.capabilities.prompts != nil %}{{ page.capabilities | jsonify }}{% else %}{"tools": {% if page.capabilities contains "tools" %}true{% else %}false{% endif %}, "resources": {% if page.capabilities contains "resources" %}true{% else %}false{% endif %}, "prompts": {% if page.capabilities contains "prompts" %}true{% else %}false{% endif %}}{% endif %}{% else %}{"tools": true, "resources": true, "prompts": true}{% endif %},
+  "capabilities": {% if page.capabilities != nil %}{% assign _mc_cap_json = page.capabilities | jsonify %}{% assign _mc_cap_head = _mc_cap_json | slice: 0 %}{% if _mc_cap_head == "{" %}{{ _mc_cap_json }}{% else %}{"tools": {% if page.capabilities contains "tools" %}true{% else %}false{% endif %}, "resources": {% if page.capabilities contains "resources" %}true{% else %}false{% endif %}, "prompts": {% if page.capabilities contains "prompts" %}true{% else %}false{% endif %}}{% endif %}{% else %}{"tools": true, "resources": true, "prompts": true}{% endif %},
   "documentationUrl": {{ _mc_doc | jsonify }}
 }
 {%- else -%}

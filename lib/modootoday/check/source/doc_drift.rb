@@ -122,27 +122,27 @@ module Modootoday
             rel = ctx.rel(file)
             text = File.read(file, encoding: "UTF-8", invalid: :replace, undef: :replace)
             all_text << text << "\n"
-            text.scan(/`([^`\n]+)`/).flatten.each do |tok|
+            unfenced = strip_fences(text)
+            unfenced.scan(/`([^`\n]+)`/).flatten.each do |tok|
               t = tok.strip
               next if t.include?("<") || t.include?(">") || t.include?("*") || t.include?("...") || !t.match?(PATH_TOKEN) || seen_paths[t]
-
               seen_paths[t] = true
               next if safe_repo_path(root, t)
-
               missing_paths << t
               ctx.warns << "#{rel}: doc-drift missing or unsafe repo path `#{t}`"
             end
             next if allowed_flags.empty?
-
-            text.scan(FLAG_TOKEN).flatten.each do |flag|
+            unfenced.scan(FLAG_TOKEN).flatten.each do |flag|
               next if seen_flags[flag] || allowed_flags.include?(flag)
-
               seen_flags[flag] = true
               unknown_flags << "--#{flag}"
               ctx.warns << "#{rel}: doc-drift unknown flag `--#{flag}` (not in manifest)"
             end
           end
           all_text
+        end
+        def strip_fences(text)
+          in_f = false; text.lines.map { |l| l =~ /\A\s*```/ ? (in_f = !in_f; "\n") : (in_f ? "\n" : l) }.join
         end
       end
     end

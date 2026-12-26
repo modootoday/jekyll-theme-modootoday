@@ -126,8 +126,15 @@ fn copy_tree(
                 continue;
             }
             if let Some(parent) = target.parent() {
-                if fs::symlink_metadata(parent).is_ok_and(|m| m.file_type().is_symlink()) {
-                    return Err(EngineError::SymlinkRejected(parent.display().to_string()));
+                let mut cur = parent;
+                while cur.starts_with(dst_root) && cur != dst_root {
+                    if fs::symlink_metadata(cur).is_ok_and(|m| m.file_type().is_symlink()) {
+                        return Err(EngineError::SymlinkRejected(cur.display().to_string()));
+                    }
+                    match cur.parent() {
+                        Some(p) => cur = p,
+                        None => break,
+                    }
                 }
                 fs::create_dir_all(parent)?;
             }
