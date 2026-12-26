@@ -1,9 +1,9 @@
 ---
 id: adr:modootoday/20261226032503
 title: Offline hybrid search (BM25F + optional vector shard), sandboxed JS runner, and asset cap headroom
-status: draft
+status: active
 created: 2026-12-26T03:24:32Z
-updated: 2026-12-26T03:24:32Z
+updated: 2026-12-26T03:35:30Z
 rel:
   governs: [assets/js/modootoday/chrome/search, src/components/content/code-run, _includes/modootoday/assets/registry.html, lib/modootoday/check/config]
   depends_on: [adr:modootoday/20261219133600, sot:modootoday/technical-standards, sot:modootoday/modularity-and-extensibility]

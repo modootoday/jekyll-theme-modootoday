@@ -124,6 +124,9 @@
         "chart": {
           "type": "object"
         },
+        "code_run": {
+          "type": "boolean"
+        },
         "code_theme": {
           "enum": [
             "theme",

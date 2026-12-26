@@ -1,9 +1,9 @@
 ---
 id: adr:modootoday/20261226032501
 title: Rust native zero-Jekyll standalone asset copying and feed/robots emission
-status: draft
+status: active
 created: 2026-12-26T03:24:32Z
-updated: 2026-12-26T03:24:32Z
+updated: 2026-12-26T03:35:30Z
 rel:
   governs: [crates/jekyll-modootoday-core, crates/jekyll-modootoday-index, crates/jekyll-modootoday-render, crates/jekyll-modootoday-cli]
   depends_on: [adr:modootoday/20261219133600, adr:modootoday/20261225052002, adr:modootoday/20261225233502]

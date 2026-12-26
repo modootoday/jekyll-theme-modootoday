@@ -1,9 +1,9 @@
 ---
 id: plan:modootoday/20261226032500
 title: v2.10.0 zero-Jekyll native standalone, Docs-as-Tests, SEP-1649 v1, offline hybrid search, and sandboxed JS runner
-status: active
+status: archived
 created: 2026-12-26T03:24:32Z
-updated: 2026-12-26T03:24:32Z
+updated: 2026-12-26T03:35:30Z
 rel:
   governs: [crates, _layouts/mcp-card.html, lib/modootoday/check, assets/js/modootoday, src/components, _includes/modootoday/assets/registry.html]
   depends_on: [adr:modootoday/20261219133600, sot:modootoday/technical-standards, sot:modootoday/governance-and-conventions, sot:modootoday/md-components]

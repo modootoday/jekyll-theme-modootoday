@@ -1,9 +1,9 @@
 ---
 id: adr:modootoday/20261226032502
 title: Docs-as-Tests (--code-lint, --doc-drift) and opt-in SEP-1649 v1 mcp-card format
-status: draft
+status: active
 created: 2026-12-26T03:24:32Z
-updated: 2026-12-26T03:24:32Z
+updated: 2026-12-26T03:35:30Z
 rel:
   governs: [_layouts/mcp-card.html, lib/modootoday/check/layouts/well_known/mcp_card.rb, lib/modootoday/check/source]
   depends_on: [adr:modootoday/20261219133600, sot:modootoday/technical-standards, adr:modootoday/20261225233501]
