@@ -6,6 +6,15 @@ The content rules have their own version header (`md-components v1`) in [RULES.m
 
 ## [Unreleased]
 
+### Added
+
+- Add --aaa 6-pillar scorecard and rake starters:aaa
+- Add >=2.12.0 stub sync, AAA README, vector CI gate, and QA_TT
+
+### Fixed
+
+- Place doc reading time after sections and ship classic-Pages-safe SKILL.md stub
+
 ## [2.11.2] - 2026-12-26
 
 Visual: install pins update to `2.11.2` across docs home and install guides; docs `reference/changelog` gains the 2.11.2 entry; no unintended visual changes to starter demos.

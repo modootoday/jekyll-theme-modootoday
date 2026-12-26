@@ -12,7 +12,7 @@ sections:
   - llms
   - marketplace
   - edge
-last_modified_at: 2026-12-26T08:41:38+00:00
+last_modified_at: 2026-12-26T23:22:57+00:00
 ---
 # AI エージェント
 
