@@ -80,6 +80,7 @@ test("buildPdf runs 2-pass TOC injection under strict CSP and fails on pass-1/pa
         site: dir,
         page: "index.html",
         out: badOut,
+        noRetry: true,
         beforePass2: async (page) => {
           await page.evaluate(() => {
             const extra = document.createElement("div");
