@@ -28,12 +28,13 @@ modootoday:
   nav: main
 ```
 
-설명이 굵은 릴리스 번호로 시작하는 행은 그 번호의 릴리스가 추가한 키, 또는 기존 키의 새 형식(`edit_url: auto` 등)입니다. 더 오래된 gem에 고정한 사이트에는 아직 없습니다. **1.8** 표시가 있는 키는 `llms`, **1.7** 표시가 있는 키는 `heading_anchors`, `og_image`, `pwa`, `edit_url`, `feedback`, `build_link`, `banner`, `print`이고, **1.11** 표시가 있는 키는 `color`, `view_transitions`, `embed_consent`, `preset`이고, **1.13** 표시가 있는 키는 `feed`, `tabs_sync`, `zoom`, `reading_progress`, `content_visibility`이고, **1.14** 표시가 있는 키는 `robots`, `translation_lag`, `webmcp`, `marketplace`이고, **1.16** 표시가 있는 키는 `comments`, **1.20** 표시가 있는 키는 `versions`, **1.21**·**1.22**·**1.23** 확장은 `print`, **1.24** 표시가 있는 키는 `backlinks`(`search`, `marketplace` 선택형 확장 포함), **2.2** 표시가 있는 키는 `analytics`(`asset_version: hash` CSS 해싱 및 `search.engine: pagefind` 포함), **2.5** 표시가 있는 키는 `ai_search`와 `indieweb`, **2.8** 표시가 있는 키는 `doc_reading_time`(`page_actions`, `feedback` 선택형 확장 포함), **2.9** 표시가 있는 키는 `link_preview`와 `backlinks_graph`입니다. 릴리스마다 추가된 내용은 [마이그레이션과 업그레이드](upgrade.ko.md#업그레이드)에 있습니다.
+설명이 굵은 릴리스 번호로 시작하는 행은 그 번호의 릴리스가 추가한 키, 또는 기존 키의 새 형식(`edit_url: auto` 등)입니다. 더 오래된 gem에 고정한 사이트에는 아직 없습니다. **1.8** 표시가 있는 키는 `llms`, **1.7** 표시가 있는 키는 `heading_anchors`, `og_image`, `pwa`, `edit_url`, `feedback`, `build_link`, `banner`, `print`이고, **1.11** 표시가 있는 키는 `color`, `view_transitions`, `embed_consent`, `preset`이고, **1.13** 표시가 있는 키는 `feed`, `tabs_sync`, `zoom`, `reading_progress`, `content_visibility`이고, **1.14** 표시가 있는 키는 `robots`, `translation_lag`, `webmcp`, `marketplace`이고, **1.16** 표시가 있는 키는 `comments`, **1.20** 표시가 있는 키는 `versions`, **1.21**·**1.22**·**1.23** 확장은 `print`, **1.24** 표시가 있는 키는 `backlinks`(`search`, `marketplace` 선택형 확장 포함), **2.2** 표시가 있는 키는 `analytics`(`asset_version: hash` CSS 해싱 및 `search.engine: pagefind` 포함), **2.5** 표시가 있는 키는 `ai_search`와 `indieweb`, **2.8** 표시가 있는 키는 `doc_reading_time`(`page_actions`, `feedback` 선택형 확장 포함), **2.9** 표시가 있는 키는 `link_preview`와 `backlinks_graph`, **2.10** 표시가 있는 키는 `search.hybrid`와 `code_run`입니다. 릴리스마다 추가된 내용은 [마이그레이션과 업그레이드](upgrade.ko.md#업그레이드)에 있습니다.
 
 | 키 | 기본값 | 하는 일 |
 |---|---|---|
 | `badges` | `true` | 상태 코드 스팬을 배지로 보여 줍니다. `false`면 코드 그대로 둡니다. |
 | `code_theme` | `theme` | 코드 블록 색입니다. 테마 색(`theme`)이나 GitHub 색(`github`)을 고릅니다. [코드 색](customize.ko.md#코드-색) 참고. |
+| `code_run` | `false` | **2.10** 선택형 샌드박스 JavaScript 콘솔 실행기(`[data-code-run]`, `content/code-run.js`)입니다. 초기 로드 시 iframe·실행이 없으며, 실행 시 `<iframe sandbox="allow-scripts" referrerpolicy="no-referrer">`(`allow-same-origin` 없음), Trusted Types `modootoday-code-run`, `3000ms` 시간 제한, `role="status"` 내 `textContent` 전용 출력, 중지·지우기·Esc 제어를 제공합니다. |
 | `color` | 없음 | **1.11** 색 입력 세 가지입니다. `accent`(`#hex` 색), `neutral`(`neutral`, `warm`, `cool`), `contrast`(`standard`, `more`). [브랜드 토큰](../recipes/brand-tokens.ko.md#색-입력-세-가지) 참고. |
 | `color_scheme` | `auto` | 라이트·다크 모드입니다. `auto`는 기기를 따르고, `auto-dark`·`auto-light`는 시작 모드를, `light`·`dark`는 고정 모드를 정합니다. |
 | `components` | 전체 | 사이트가 내보낼 컴포넌트 CSS와 JS를 줄입니다. |
@@ -50,7 +51,7 @@ modootoday:
 | `site_css` | 없음 | `[/assets/css/site.css]`처럼 직접 만든 스타일시트를 테마 시트 뒤에 불러옵니다. [브랜드 토큰](../recipes/brand-tokens.ko.md) 참고. |
 | `preload` | 없음 | 글꼴처럼 브라우저가 먼저 받을 파일입니다. `{href, as, type}` 목록으로 적습니다. |
 | `scripts` | 없음 | 직접 만든 JavaScript 모듈입니다. `script:`로 이름을 적었거나 그 `element`(위젯)가 있는 페이지만 불러옵니다. [모듈 스크립트와 포스터](customize.ko.md#모듈-스크립트와-포스터), [위젯](../recipes/figures/widgets.ko.md) 참고. |
-| `search` | 없음 | 헤더 검색 설정입니다. 색인할 글의 양, `headings` 앵커, 언어별 샤드, 검색어를 맞추는 방식을 정합니다. [검색](../recipes/search.ko.md) 참고. |
+| `search` | 없음 | 헤더 검색 설정입니다. 색인할 글의 양, `headings` 앵커, 언어별 샤드, 검색어를 맞추는 방식을 정합니다. **2.10** `hybrid: true`(기본 `false`, `data-search-hybrid="1"` 출력)를 지정하면 `chrome/search/hybrid.js`를 지연 로드해 오프라인 BM25F(`k1=1.2`, `b=0.75`)와 선택형 `search-vec.json` 코사인 유사도를 결합합니다(파일이 없으면 BM25F + 바이그램 중첩으로 폴백). [검색](../recipes/search.ko.md) 참고. |
 | `webmcp` | `false` | **1.14** 실험적 옵트인 WebMCP(W3C WebML CG 초안, Chrome Origin Trial)입니다. `.mt-search-form`과 (**2.7**) 필터(`filter_items`)·구독(`subscribe_updates`)·API 플레이그라운드(`api_request`) 폼에 선언형 속성을 더하고 `document.modelContext`에만 읽기 전용 `search_site` 도구를 등록합니다. `Permissions-Policy: tools=()`는 순수 GitHub Pages 밖의 엣지 헤더가 필요합니다. |
 | `ai_search` | 꺼짐 | **2.5** 선택형 BYO Ask-AI 파사드입니다(`endpoint`, 선택 `max_chunks`, `model`). 기본값은 꺼짐(로드 시 0바이트·네트워크 요청 없음)이며 `endpoint`는 자격 증명과 제어 문자가 없는 `https://` URL이어야 합니다. [AI 검색과 API 플레이그라운드](../recipes/standards/ai-search-and-playground.ko.md) 참고. |
 | `twins` | 스텁 | 페이지마다 Markdown 사본을 내는 방식입니다. `source`는 front matter 없는 페이지를 씁니다. [AI 에이전트](agents.ko.md) 참고. |

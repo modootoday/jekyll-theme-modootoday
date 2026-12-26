@@ -28,12 +28,13 @@ modootoday:
   nav: main
 ```
 
-説明が太字のリリース番号で始まる行は、その番号のリリースで追加されたキー、または既存のキーの新しい形(`edit_url: auto` など)です。古い gem に固定したサイトにはまだありません。**1.8** の印が付いたキーは `llms`、**1.7** の印が付いたキーは `heading_anchors`、`og_image`、`pwa`、`edit_url`、`feedback`、`build_link`、`banner`、`print`、**1.11** の印が付いたキーは `color`、`view_transitions`、`embed_consent`、`preset`、**1.13** の印が付いたキーは `feed`、`tabs_sync`、`zoom`、`reading_progress`、`content_visibility`、**1.14** の印が付いたキーは `robots`、`translation_lag`、`webmcp`、`marketplace`、**1.16** の印が付いたキーは `comments`、**1.20** の印が付いたキーは `versions`、**1.21**・**1.22**・**1.23** の拡張は `print`、**1.24** の印が付いたキーは `backlinks`（`search`・`marketplace` の任意拡張を含む）、**2.2** の印が付いたキーは `analytics`（`asset_version: hash` の CSS ハッシュ化と `search.engine: pagefind` を含む）、**2.5** の印が付いたキーは `ai_search` と `indieweb`、**2.8** の印が付いたキーは `doc_reading_time`（`page_actions`・`feedback` の任意拡張を含む）、**2.9** の印が付いたキーは `link_preview` と `backlinks_graph` です。リリースごとの追加内容は[移行とアップグレード](upgrade.ja.md#アップグレード)にあります。
+説明が太字のリリース番号で始まる行は、その番号のリリースで追加されたキー、または既存のキーの新しい形(`edit_url: auto` など)です。古い gem に固定したサイトにはまだありません。**1.8** の印が付いたキーは `llms`、**1.7** の印が付いたキーは `heading_anchors`、`og_image`、`pwa`、`edit_url`、`feedback`、`build_link`、`banner`、`print`、**1.11** の印が付いたキーは `color`、`view_transitions`、`embed_consent`、`preset`、**1.13** の印が付いたキーは `feed`、`tabs_sync`、`zoom`、`reading_progress`、`content_visibility`、**1.14** の印が付いたキーは `robots`、`translation_lag`、`webmcp`、`marketplace`、**1.16** の印が付いたキーは `comments`、**1.20** の印が付いたキーは `versions`、**1.21**・**1.22**・**1.23** の拡張は `print`、**1.24** の印が付いたキーは `backlinks`（`search`・`marketplace` の任意拡張を含む）、**2.2** の印が付いたキーは `analytics`（`asset_version: hash` の CSS ハッシュ化と `search.engine: pagefind` を含む）、**2.5** の印が付いたキーは `ai_search` と `indieweb`、**2.8** の印が付いたキーは `doc_reading_time`（`page_actions`・`feedback` の任意拡張を含む）、**2.9** の印が付いたキーは `link_preview` と `backlinks_graph`、**2.10** の印が付いたキーは `search.hybrid` と `code_run` です。リリースごとの追加内容は[移行とアップグレード](upgrade.ja.md#アップグレード)にあります。
 
 | キー | 既定値 | 役割 |
 |---|---|---|
 | `badges` | `true` | ステータスのコードスパンをバッジで表示する。`false` ならコードのまま。 |
 | `code_theme` | `theme` | コードブロックの色。テーマの色(`theme`)か GitHub の色(`github`)を選ぶ。[コードの色](customize.ja.md#コードの色)を参照。 |
+| `code_run` | `false` | **2.10** 任意のサンドボックス JavaScript コンソール実行機能（`[data-code-run]`、`content/code-run.js`）。初回読み込み時の iframe・実行はなく、実行時に `<iframe sandbox="allow-scripts" referrerpolicy="no-referrer">`（`allow-same-origin` なし）、Trusted Types `modootoday-code-run`、`3000ms` タイムアウト、`role="status"` 内の `textContent` のみの出力、停止・消去・Esc 操作を提供する。 |
 | `color` | なし | **1.11** 三つの色の入力。`accent`(`#hex` の色)、`neutral`(`neutral`、`warm`、`cool`)、`contrast`(`standard`、`more`)。[ブランドトークン](../recipes/brand-tokens.ja.md#三つの色の入力)を参照。 |
 | `color_scheme` | `auto` | ライト・ダークの表示。`auto` は端末に合わせ、`auto-dark`・`auto-light` は開始時の表示を、`light`・`dark` は固定の表示を決める。 |
 | `components` | すべて | サイトが配信するコンポーネントの CSS と JS を絞る。 |
@@ -50,7 +51,7 @@ modootoday:
 | `site_css` | なし | `[/assets/css/site.css]` のような独自のスタイルシートを、テーマのシートの後に読み込む。[ブランドトークン](../recipes/brand-tokens.ja.md)を参照。 |
 | `preload` | なし | フォントなど、ブラウザーに先に取得させるファイル。`{href, as, type}` のリストで書く。 |
 | `scripts` | なし | 独自の JavaScript モジュール。`script:` で名前を指定したページか、その `element`（ウィジェット）があるページだけが読み込む。[モジュールスクリプトとポスター](customize.ja.md#モジュールスクリプトとポスター)と[ウィジェット](../recipes/figures/widgets.ja.md)を参照。 |
-| `search` | なし | ヘッダー検索の設定。索引する本文の量、`headings` アンカー、言語別シャード、検索語の照合方法を決める。[検索](../recipes/search.ja.md)を参照。 |
+| `search` | なし | ヘッダー検索の設定。索引する本文の量、`headings` アンカー、言語別シャード、検索語の照合方法を決める。**2.10** `hybrid: true`（既定 `false`、`data-search-hybrid="1"` 出力）を指定すると、`chrome/search/hybrid.js` を遅延読み込みしてオフライン BM25F（`k1=1.2`、`b=0.75`）と任意の `search-vec.json` コサイン類似度を組み合わせる（不在時は BM25F + バイグラム重複へフォールバック）。[検索](../recipes/search.ja.md)を参照。 |
 | `webmcp` | `false` | **1.14** 実験的なオプトイン WebMCP（W3C WebML CG ドラフト、Chrome Origin Trial）。`.mt-search-form` および（**2.7**）フィルター（`filter_items`）・購読（`subscribe_updates`）・API プレイグラウンド（`api_request`）フォームに宣言型属性を付け、`document.modelContext` のみに読み取り専用の `search_site` ツールを登録する。`Permissions-Policy: tools=()` には素の GitHub Pages 外のエッジヘッダーが必要。 |
 | `ai_search` | オフ | **2.5** 任意の BYO Ask-AI ファサードです（`endpoint`、任意の `max_chunks`・`model`）。既定はオフ（読み込み時 0 バイト・通信ゼロ）で、`endpoint` は認証情報や制御文字を含まない `https://` URL が必須です。[AI 検索と API プレイグラウンド](../recipes/standards/ai-search-and-playground.ja.md)を参照。 |
 | `twins` | スタブ | 各ページの Markdown 版の出し方。`source` は front matter のないページを使う。[AI エージェント](agents.ja.md)を参照。 |
