@@ -25,7 +25,7 @@ test("backlinks-graph renders SVG via createElementNS, keeps HTML list intact, a
 
   const svg = w.document.querySelector(".mt-bl-graph svg");
   assert.ok(svg);
-  assert.strictEqual(svg.getAttribute("role"), "img");
+  assert.strictEqual(svg.getAttribute("role"), "group");
   assert.strictEqual(svg.querySelectorAll(".mt-bl-node-link").length, 24);
   assert.strictEqual(svg.querySelectorAll(".mt-bl-edge").length, 24);
   assert.strictEqual(svg.getAttribute("style"), null);

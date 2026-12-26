@@ -30,25 +30,25 @@ test("feedback sends POST JSON on vote, keeps comment open then locks after comm
 
   w.document.querySelector('[data-mt-fb-vote="yes"]').click();
   await new Promise((r) => setTimeout(r, 20));
-  assert.strictEqual(calls.length, 1);
-  assert.strictEqual(calls[0].url, "https://fb.example/vote");
-  assert.strictEqual(calls[0].opts.method, "POST");
-  assert.strictEqual(calls[0].opts.credentials, "omit");
-  assert.deepStrictEqual(JSON.parse(calls[0].opts.body), { url: "https://docs.example/g/", title: "Guide", helpful: true });
-  assert.strictEqual(w.document.querySelector('[role="status"]').textContent, "Thanks!");
-  assert.strictEqual(w.document.querySelector('[data-mt-fb-vote="yes"]').disabled, true);
-  assert.strictEqual(w.document.querySelector('[data-mt-fb-vote="no"]').disabled, true);
+  assert.strictEqual(calls.length, 0, "no duplicate vote POST before comment submit");
 
   const input = w.document.querySelector('.mt-feedback-comment input');
   const sendBtn = w.document.querySelector('.mt-feedback-comment button');
+  assert.strictEqual(input.getAttribute("aria-label"), "Note");
   assert.strictEqual(input.disabled, false);
   input.value = "Clear example";
   sendBtn.click();
   await new Promise((r) => setTimeout(r, 20));
-  assert.strictEqual(calls.length, 2);
-  assert.deepStrictEqual(JSON.parse(calls[1].opts.body), {
+  assert.strictEqual(calls.length, 1);
+  assert.strictEqual(calls[0].url, "https://fb.example/vote");
+  assert.strictEqual(calls[0].opts.method, "POST");
+  assert.strictEqual(calls[0].opts.credentials, "omit");
+  assert.deepStrictEqual(JSON.parse(calls[0].opts.body), {
     url: "https://docs.example/g/", title: "Guide", helpful: true, comment: "Clear example"
   });
+  assert.strictEqual(w.document.querySelector('[role="status"]').textContent, "Thanks!");
+  assert.strictEqual(w.document.querySelector('[data-mt-fb-vote="yes"]').disabled, true);
+  assert.strictEqual(w.document.querySelector('[data-mt-fb-vote="no"]').disabled, true);
   assert.strictEqual(input.disabled, true);
   assert.strictEqual(sendBtn.disabled, true);
 });

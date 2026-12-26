@@ -2,21 +2,47 @@
 layout: default
 mt_main: mt-shell-wide mt-slides-page
 ---
-{%- comment -%}slides: Markdown presentation layout splitting on horizontal rules (---) with strict-CSP keyboard
-  navigation (assets/js/modootoday/doc/slides.js) and print-all handout fallback (adr:modootoday/20261225014506).{%- endcomment -%}
+{%- comment -%}slides: Markdown presentation layout splitting on top-level horizontal rules (---) with strict-CSP
+  keyboard navigation (assets/js/modootoday/doc/slides.js) and print-all handout fallback (adr:modootoday/20261225014506).
+  Marks code blocks before splitting so <hr> inside <pre><code> never fragments a slide.{%- endcomment -%}
 {% include modootoday/pages/title.html html=content %}
-{%- assign _sl_raw = content | replace: "<hr />", "<hr>" | replace: "<hr/>", "<hr>" -%}
-{%- assign _sl_parts = _sl_raw | split: "<hr>" -%}
-<div class="mt-slides" data-mt-slides>
-  <nav class="mt-slides-nav" aria-label="Slides">
+{%- assign _sl_norm = content | replace: "<hr />", "<hr>" | replace: "<hr/>", "<hr>" -%}
+{%- assign _sl_parts = "" | split: "" -%}
+{%- assign _sl_buf = "" -%}
+{%- assign _sl_pre = _sl_norm | split: "<pre" -%}
+{%- for _chunk in _sl_pre -%}
+  {%- if forloop.first -%}
+    {%- assign _segs = _chunk | split: "<hr>" -%}
+    {%- for _sg in _segs -%}
+      {%- if forloop.first -%}{%- assign _sl_buf = _sl_buf | append: _sg -%}
+      {%- else -%}{%- assign _sl_parts = _sl_parts | push: _sl_buf -%}{%- assign _sl_buf = _sg -%}{%- endif -%}
+    {%- endfor -%}
+  {%- else -%}
+    {%- assign _pclose = _chunk | split: "</pre>" -%}
+    {%- assign _sl_buf = _sl_buf | append: "<pre" | append: _pclose[0] | append: "</pre>" -%}
+    {%- assign _after = _pclose | slice: 1, 50 | join: "</pre>" -%}
+    {%- assign _segs = _after | split: "<hr>" -%}
+    {%- for _sg in _segs -%}
+      {%- if forloop.first -%}{%- assign _sl_buf = _sl_buf | append: _sg -%}
+      {%- else -%}{%- assign _sl_parts = _sl_parts | push: _sl_buf -%}{%- assign _sl_buf = _sg -%}{%- endif -%}
+    {%- endfor -%}
+  {%- endif -%}
+{%- endfor -%}
+{%- assign _sl_parts = _sl_parts | push: _sl_buf -%}
+{%- capture _sl_ov -%}{% include modootoday/t.html key="slides.overview" %}{%- endcapture -%}
+{%- capture _sl_lbl -%}{% include modootoday/t.html key="slides.label" %}{%- endcapture -%}
+{%- capture _sl_of -%}{% include modootoday/t.html key="slides.slide_of" %}{%- endcapture -%}
+<div class="mt-slides" data-mt-slides data-label-overview="{{ _sl_ov | escape }}">
+  <nav class="mt-slides-nav" aria-label="{{ _sl_lbl | escape }}">
     <button type="button" data-mt-slides-prev aria-label="{% include modootoday/t.html key='pagination.prev' %}">{% include modootoday/t.html key="pagination.prev" %}</button>
     <span class="mt-slides-status" data-mt-slides-status role="status" aria-live="polite">1 / {{ _sl_parts.size }}</span>
     <button type="button" data-mt-slides-next aria-label="{% include modootoday/t.html key='pagination.next' %}">{% include modootoday/t.html key="pagination.next" %}</button>
-    <button type="button" data-mt-slides-overview aria-pressed="false">Overview</button>
+    <button type="button" data-mt-slides-overview aria-pressed="false">{{ _sl_ov }}</button>
   </nav>
   <div class="mt-slides-deck">
   {%- for _sl in _sl_parts -%}
-    <section class="mt-slide" data-mt-slide role="region" aria-label="Slide {{ forloop.index }} of {{ _sl_parts.size }}">
+    {%- assign _sl_aria = _sl_of | replace: "[n]", forloop.index | replace: "[total]", _sl_parts.size -%}
+    <section class="mt-slide" data-mt-slide role="region" aria-label="{{ _sl_aria | escape }}">
       {{ _sl }}
     </section>
   {%- endfor -%}

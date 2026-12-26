@@ -26,54 +26,57 @@ export function init(root) {
     const url = box.dataset.mtFeedbackUrl || win.location?.href || "";
     const title = box.dataset.mtFeedbackTitle || doc.title || "";
     const votes = [...box.querySelectorAll("[data-mt-fb-vote]")];
-    let pendingVote = null, commentBox = null, sendBtn = null;
-    const lockVotes = () => {
-      votes.forEach((v) => { v.setAttribute("aria-disabled", "true"); if (v.tagName === "BUTTON") { v.disabled = true; } });
-    };
-    const lockComment = () => {
-      if (commentBox) { commentBox.disabled = true; }
-      if (sendBtn) { sendBtn.disabled = true; }
-    };
+    let pendingVote = null, voteSent = false, sending = false, commentBox = null, sendBtn = null;
+    const lockVotes = () => votes.forEach((v) => { v.setAttribute("aria-disabled", "true"); if (v.tagName === "BUTTON") { v.disabled = true; } });
+    const lockComment = () => { if (commentBox) { commentBox.disabled = true; } if (sendBtn) { sendBtn.disabled = true; } };
     const send = async (helpful, comment, hasComment) => {
+      if (sending) { return; }
+      sending = true;
+      if (sendBtn && hasComment) { sendBtn.disabled = true; }
       const payload = { url, title, helpful: Boolean(helpful) };
       if (hasComment) { payload.comment = comment.trim().slice(0, 1000); }
       try {
         const res = await win.fetch(endpoint, { method: "POST", headers: { "Content-Type": "application/json" }, credentials: "omit", body: JSON.stringify(payload) });
-        if (!res.ok) { status.textContent = errMsg; return; }
+        if (!res.ok) { status.textContent = errMsg; if (sendBtn && hasComment) { sendBtn.disabled = false; } return; }
         status.textContent = thanks;
+        voteSent = true;
         lockVotes();
-        if (hasComment) { lockComment(); }
+        if (hasComment) { lockComment(); } else if (sendBtn) { sendBtn.disabled = false; }
       } catch {
         status.textContent = errMsg;
+        if (sendBtn && hasComment) { sendBtn.disabled = false; }
+      } finally {
+        sending = false;
       }
     };
     if (box.hasAttribute("data-mt-feedback-comment")) {
       const wrap = doc.createElement("span");
       wrap.className = "mt-feedback-comment";
       wrap.hidden = true;
+      const ph = box.dataset.mtFeedbackPlaceholder || "Optional comment";
       commentBox = doc.createElement("input");
       commentBox.type = "text";
       commentBox.maxLength = 1000;
-      commentBox.placeholder = box.dataset.mtFeedbackPlaceholder || "Optional comment";
+      commentBox.placeholder = ph;
+      commentBox.setAttribute("aria-label", ph);
       sendBtn = doc.createElement("button");
       sendBtn.type = "button";
       sendBtn.textContent = box.dataset.mtFeedbackSend || "Send";
-      sendBtn.addEventListener("click", () => {
-        if (pendingVote !== null && commentBox.value.trim()) { send(pendingVote, commentBox.value, true); }
-      });
+      const submitComment = () => { if (pendingVote !== null && commentBox.value.trim()) { send(pendingVote, commentBox.value, true); } };
+      sendBtn.addEventListener("click", submitComment);
+      commentBox.addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); submitComment(); } });
       wrap.append(commentBox, sendBtn);
       box.append(wrap);
       votes.forEach((el) => el.addEventListener("click", (e) => {
-        if (el.getAttribute("aria-disabled") === "true") { e.preventDefault(); return; }
+        if (el.getAttribute("aria-disabled") === "true" || voteSent) { e.preventDefault(); return; }
         e.preventDefault();
         pendingVote = el.dataset.mtFbVote === "yes";
         wrap.hidden = false;
-        send(pendingVote, "", false);
         commentBox.focus();
       }));
     } else {
       votes.forEach((el) => el.addEventListener("click", (e) => {
-        if (el.getAttribute("aria-disabled") === "true") { e.preventDefault(); return; }
+        if (el.getAttribute("aria-disabled") === "true" || voteSent) { e.preventDefault(); return; }
         e.preventDefault();
         send(el.dataset.mtFbVote === "yes", "", false);
       }));

@@ -1,0 +1,60 @@
+// Opt-in BYO HTTPS feedback status and optional comment box (adr:modootoday/20261225185501).
+@include mt-layer(components) {
+  .mt-feedback-status {
+    margin-inline-start: 0.5rem;
+    color: mt(muted-foreground);
+    font-size: mt-size(sm);
+  }
+  .mt-feedback-status:empty {
+    display: none;
+  }
+  .mt-feedback-comment {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.4rem;
+    margin-inline-start: 0.5rem;
+    margin-block-start: 0.4rem;
+  }
+  .mt-feedback-comment[hidden] {
+    display: none;
+  }
+  .mt-feedback-comment input {
+    min-width: 12rem;
+    padding: 0.25rem 0.55rem;
+    border: 1px solid mt(border-input);
+    border-radius: mt(radius);
+    background: mt(background);
+    color: mt(foreground);
+    font-size: mt-size(sm);
+  }
+  .mt-feedback-comment button {
+    padding: 0.25rem 0.65rem;
+    border: 1px solid mt(border);
+    border-radius: mt(radius);
+    background: mt(background);
+    color: mt(foreground);
+    font-size: mt-size(sm);
+    font-weight: 500;
+    cursor: pointer;
+  }
+  .mt-feedback-comment button:hover:not(:disabled) {
+    border-color: mt(primary);
+    color: mt(primary);
+  }
+  .mt-feedback-comment input:disabled,
+  .mt-feedback-comment button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+  .mt-feedback-comment input:focus-visible,
+  .mt-feedback-comment button:focus-visible {
+    outline: 2px solid mt(ring);
+    outline-offset: 2px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .mt-feedback-comment button {
+      transition: none;
+    }
+  }
+}

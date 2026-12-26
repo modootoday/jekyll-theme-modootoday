@@ -1,0 +1,58 @@
+// Opt-in click-to-load sandboxed code preview (adr:modootoday/20261224084505).
+@include mt-layer(components) {
+  .mt-code-preview {
+    margin-block: 1rem;
+    border: 1px solid mt(border);
+    border-radius: mt(radius-lg);
+    background: mt(card);
+    overflow: hidden;
+  }
+  .mt-code-preview-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.45rem 0.65rem;
+    border-block-start: 1px solid mt(border);
+    background: mt(muted);
+  }
+  .mt-code-preview-run,
+  .mt-code-preview-close {
+    padding: 0.25rem 0.65rem;
+    border: 1px solid mt(border);
+    border-radius: mt(radius);
+    background: mt(background);
+    color: mt(foreground);
+    font-size: mt-size(sm);
+    font-weight: 500;
+    cursor: pointer;
+  }
+  .mt-code-preview-run:hover:not(:disabled),
+  .mt-code-preview-close:hover:not(:disabled) {
+    border-color: mt(primary);
+    color: mt(primary);
+  }
+  .mt-code-preview-run[hidden],
+  .mt-code-preview-close[hidden] {
+    display: none;
+  }
+  .mt-code-preview-run:focus-visible,
+  .mt-code-preview-close:focus-visible {
+    outline: 2px solid mt(ring);
+    outline-offset: 2px;
+  }
+  .mt-code-preview-frame {
+    display: block;
+    width: 100%;
+    min-height: 16rem;
+    border: 0;
+    border-block-start: 1px solid mt(border);
+    background: mt(background);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .mt-code-preview-run,
+    .mt-code-preview-close {
+      transition: none;
+    }
+  }
+}

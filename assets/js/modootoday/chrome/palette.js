@@ -19,15 +19,16 @@ export function highlightNodes(doc, text, query) {
   return frag;
 }
 
-export function discoverActions(doc) {
+export function discoverActions(doc, labels = {}) {
   const out = [], add = (sel, fallback, run) => { const el = doc.querySelector(sel); if (el) { out.push({ label: el.getAttribute("aria-label") || el.textContent.trim() || fallback, run: run || (() => el.click()) }); } };
-  add(".mt-theme-toggle", "Toggle theme");
-  add("[data-mt-act]", "Copy Markdown");
-  if (doc.querySelector("[data-mt-print-act]")) { add("[data-mt-print-act]", "Print / Save PDF"); }
-  else if (typeof doc.defaultView?.print === "function") { out.push({ label: "Print / Save PDF", run: () => doc.defaultView.print() }); }
+  add(".mt-theme-toggle", labels.theme || "Toggle theme");
+  add("[data-mt-act]", labels.copyMd || "Copy Markdown");
+  if (doc.querySelector("[data-mt-print-act]")) { add("[data-mt-print-act]", labels.print || "Print / Save PDF"); }
+  else if (typeof doc.defaultView?.print === "function") { out.push({ label: labels.print || "Print / Save PDF", run: () => doc.defaultView.print() }); }
+  const langTpl = labels.language || "Language: [name]";
   doc.querySelectorAll(".mt-lang-menu a[hreflang], nav a[hreflang]").forEach((a) => {
     const href = a.getAttribute("href");
-    if (out.length < 10 && href) { out.push({ label: `Language: ${a.textContent.trim() || a.getAttribute("hreflang")}`, href }); }
+    if (out.length < 10 && href) { out.push({ label: langTpl.replace("[name]", a.textContent.trim() || a.getAttribute("hreflang")), href }); }
   });
   return out;
 }
@@ -35,14 +36,20 @@ export function discoverActions(doc) {
 function build(doc, box) {
   const el = (t, c) => Object.assign(doc.createElement(t), { className: c || "" });
   const label = box.querySelector("input")?.getAttribute("aria-label") || "Search";
+  const ds = box.dataset;
+  const labels = { close: ds.labelClose || "Close", theme: ds.labelTheme, copyMd: ds.labelCopyMd, print: ds.labelPrint, language: ds.labelLanguage };
   const dlg = el("dialog", "mt-palette");
   dlg.setAttribute("aria-label", label);
+  const head = el("div", "mt-palette-head");
   const input = Object.assign(el("input", "mt-palette-input"), { type: "search", autocomplete: "off", placeholder: label });
   [["role", "combobox"], ["aria-autocomplete", "list"], ["aria-expanded", "false"], ["aria-controls", "mt-palette-list"], ["aria-label", label]].forEach(([k, v]) => input.setAttribute(k, v));
+  const closeBtn = Object.assign(el("button", "mt-palette-close"), { type: "button", textContent: labels.close });
+  closeBtn.setAttribute("aria-label", labels.close);
+  head.append(input, closeBtn);
   const list = Object.assign(el("ul", "mt-palette-list"), { id: "mt-palette-list" });
   list.setAttribute("role", "listbox");
   const panel = el("div", "mt-palette-panel");
-  panel.append(input, list);
+  panel.append(head, list);
   dlg.append(panel);
   doc.body.append(dlg);
   let active = -1, seq = 0;
@@ -58,12 +65,14 @@ function build(doc, box) {
     if (dlg.open) { if (dlg.close) { dlg.close(); } else { dlg.removeAttribute("open"); } }
     state?.prev?.focus?.();
   };
+  closeBtn.addEventListener("click", close);
   const addItem = (i, titleNode, snipNode, { href, onPick }) => {
-    const li = Object.assign(el("li", "mt-palette-item"), { id: `mt-palette-opt-${i}` });
-    li.setAttribute("role", "option");
-    li.setAttribute("aria-selected", "false");
-    const a = href ? el("a", "mt-palette-link") : Object.assign(el("button", "mt-palette-link"), { type: "button" });
-    if (href) { a.href = href; }
+    const li = el("li", "mt-palette-item");
+    li.setAttribute("role", "presentation");
+    const a = Object.assign(href ? el("a", "mt-palette-link") : el("button", "mt-palette-link"), { id: `mt-palette-opt-${i}` });
+    if (href) { a.href = href; } else { a.type = "button"; }
+    a.setAttribute("role", "option");
+    a.setAttribute("aria-selected", "false");
     a.tabIndex = -1;
     a.append(titleNode);
     if (snipNode) { a.append(snipNode); }
@@ -78,7 +87,7 @@ function build(doc, box) {
     if (!raw.trim() || raw.startsWith(">")) {
       list.textContent = "";
       const f = (raw.startsWith(">") ? raw.slice(1) : "").trim().toLowerCase();
-      const items = discoverActions(doc).filter((act) => !f || act.label.toLowerCase().includes(f));
+      const items = discoverActions(doc, labels).filter((act) => !f || act.label.toLowerCase().includes(f));
       items.forEach((act, i) => { const t = el("span", "mt-palette-title"); t.textContent = act.label; addItem(i, t, null, act.href ? { href: act.href } : { onPick: act.run }); });
       finish(items.length);
       return;
@@ -102,7 +111,7 @@ function build(doc, box) {
     if (e.key === "Escape") { e.preventDefault(); close(); }
     else if (e.key === "ArrowDown" && opts.length) { e.preventDefault(); setActive((active + 1) % opts.length); }
     else if (e.key === "ArrowUp" && opts.length) { e.preventDefault(); setActive((active - 1 + opts.length) % opts.length); }
-    else if (e.key === "Enter" && active >= 0 && opts[active]) { e.preventDefault(); opts[active].querySelector("a, button")?.click(); }
+    else if (e.key === "Enter" && active >= 0 && opts[active]) { e.preventDefault(); opts[active].click(); }
   });
   dlg.addEventListener("click", (e) => { if (e.target === dlg) { close(); } });
   dlg.addEventListener("cancel", (e) => { e.preventDefault(); close(); });

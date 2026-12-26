@@ -43,7 +43,7 @@ test("code-preview closes on Escape and respects template source", async () => {
   await run("content/code-preview.js", w);
   const box = w.document.querySelector("[data-code-preview]");
   box.querySelector(".mt-code-preview-run").click();
-  assert.match(box.querySelector("iframe").srcdoc, /^<!doctype html><html><body>Hi<\/body><\/html>$/);
+  assert.match(box.querySelector("iframe").srcdoc, /^<!doctype html><html><head><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'"><\/head><body>Hi<\/body><\/html>$/);
   box.dispatchEvent(new w.KeyboardEvent("keydown", { key: "Escape", bubbles: true }));
   assert.strictEqual(box.querySelector("iframe"), null);
 });

@@ -1,0 +1,121 @@
+// Opt-in Cmd/Ctrl+K command palette dialog (modootoday.search.palette). Flat surfaces.
+@include mt-layer(components) {
+  .mt-palette {
+    width: min(36rem, calc(100vw - 2rem));
+    max-height: min(32rem, calc(100dvh - 4rem));
+    margin: min(12vh, 5rem) auto auto;
+    padding: 0;
+    border: 1px solid mt(border);
+    border-radius: mt(radius-lg);
+    background: mt(card);
+    color: mt(card-foreground);
+    box-shadow: mt(shadow);
+    overflow: hidden;
+  }
+  .mt-palette::backdrop {
+    background: color-mix(in srgb, #{mt(foreground)} 35%, transparent);
+  }
+  .mt-palette-panel {
+    display: flex;
+    flex-direction: column;
+    max-height: inherit;
+  }
+  .mt-palette-head {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.5rem 0.75rem;
+    border-block-end: 1px solid mt(border);
+  }
+  .mt-palette-input {
+    width: 100%;
+    padding: 0.75rem 1rem;
+    border: 0;
+    border-block-end: 1px solid mt(border);
+    background: transparent;
+    color: mt(foreground);
+    font-family: mt(font-sans);
+    font-size: mt-size(base);
+  }
+  .mt-palette-head .mt-palette-input {
+    padding: 0.35rem 0.25rem;
+    border-block-end: 0;
+  }
+  .mt-palette-input:focus-visible {
+    outline: 2px solid mt(ring);
+    outline-offset: -2px;
+  }
+  .mt-palette-close {
+    flex-shrink: 0;
+    padding: 0.25rem 0.6rem;
+    border: 1px solid mt(border);
+    border-radius: mt(radius);
+    background: mt(muted);
+    color: mt(foreground);
+    font-size: mt-size(sm);
+    cursor: pointer;
+  }
+  .mt-palette-close:hover {
+    border-color: mt(primary);
+    color: mt(primary);
+  }
+  .mt-palette-close:focus-visible {
+    outline: 2px solid mt(ring);
+    outline-offset: 2px;
+  }
+  .mt-palette-list {
+    margin: 0;
+    padding: 0.35rem;
+    list-style: none;
+    overflow-y: auto;
+  }
+  .mt-palette-item {
+    border-radius: mt(radius);
+  }
+  .mt-palette-item[aria-selected="true"] {
+    background: mt(accent);
+    color: mt(accent-foreground);
+  }
+  .mt-palette-link {
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+    width: 100%;
+    padding: 0.55rem 0.75rem;
+    border: 0;
+    border-radius: inherit;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    text-align: start;
+    text-decoration: none;
+    cursor: pointer;
+  }
+  .mt-palette-link:focus-visible {
+    outline: 2px solid mt(ring);
+    outline-offset: -2px;
+  }
+  .mt-palette-title {
+    font-weight: 600;
+    font-size: mt-size(sm);
+    color: mt(foreground);
+  }
+  .mt-palette-snippet {
+    font-size: mt-size(xs);
+    line-height: 1.45;
+    color: mt(muted-foreground);
+  }
+  .mt-palette mark {
+    padding-inline: 0.15rem;
+    border-radius: mt(radius-mark);
+    background: color-mix(in srgb, #{mt(primary)} 18%, transparent);
+    color: mt(foreground);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .mt-palette,
+    .mt-palette-item,
+    .mt-palette-close {
+      transition: none;
+    }
+  }
+}

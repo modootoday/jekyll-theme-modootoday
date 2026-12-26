@@ -31,10 +31,13 @@ Enabled with modootoday.backlinks: true; disabled per page with backlinks: false
 {%- endfor -%}
 {%- endif -%}
 {%- if _bl_items.size > 0 -%}
+{%- capture _bl_title -%}{% include modootoday/t.html key="backlinks.title" %}{%- endcapture -%}
+{%- capture _bl_glabel -%}{% include modootoday/t.html key="backlinks.graph_label" %}{%- endcapture -%}
+{%- capture _bl_more -%}{% include modootoday/t.html key="backlinks.more" %}{%- endcapture -%}
 <nav class="mt-backlinks" aria-labelledby="mt-backlinks-title">
-<h2 id="mt-backlinks-title" class="mt-backlinks-title">Backlinks</h2>
+<h2 id="mt-backlinks-title" class="mt-backlinks-title">{{ _bl_title }}</h2>
 {%- if site.modootoday.backlinks_graph == true %}
-<div class="mt-bl-graph" data-mt-bl-graph data-mt-bl-title="{{ page.title | default: page.url | escape }}"></div>
+<div class="mt-bl-graph" data-mt-bl-graph data-mt-bl-title="{{ page.title | default: page.url | escape }}" data-label-graph="{{ _bl_glabel | escape }}" data-label-more="{{ _bl_more | escape }}"></div>
 {%- endif %}
 <ul class="mt-backlinks-list">
 {%- for _b in _bl_items %}

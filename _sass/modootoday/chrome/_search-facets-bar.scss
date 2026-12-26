@@ -1,0 +1,43 @@
+// Opt-in section/tag facet bar for header search (adr:modootoday/20261223091505).
+@include mt-layer(components) {
+  .mt-search-facets {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+    margin-block: 0.5rem;
+    padding-block-end: 0.4rem;
+    border-block-end: 1px solid mt(border);
+  }
+  .mt-search-facets[hidden] {
+    display: none;
+  }
+  .mt-search-facet {
+    padding: 0.2rem 0.6rem;
+    border: 1px solid mt(border);
+    border-radius: mt(radius-pill);
+    background: mt(muted);
+    color: mt(foreground);
+    font-size: mt-size(xs);
+    font-weight: 500;
+    line-height: 1.4;
+    cursor: pointer;
+  }
+  .mt-search-facet:hover {
+    border-color: mt(primary);
+    color: mt(primary);
+  }
+  .mt-search-facet[aria-pressed="true"] {
+    border-color: mt(primary);
+    background: mt(primary);
+    color: mt(primary-foreground);
+  }
+  .mt-search-facet:focus-visible {
+    outline: 2px solid mt(ring);
+    outline-offset: 2px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .mt-search-facet {
+      transition: none;
+    }
+  }
+}

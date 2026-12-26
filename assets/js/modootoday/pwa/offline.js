@@ -48,7 +48,7 @@ async function cacheAssets(win, scope, scopeUrl, fallback) {
   const keys = await win.caches.keys();
   const assets = keys.find((n) => n.startsWith(`mt:${scope}:assets:`)) || fallback;
   const media = keys.includes(`mt:${scope}:media`) ? `mt:${scope}:media` : fallback;
-  const seen = new Set();
+  const seen = new Set(), jobs = [];
   for (const e of win.performance?.getEntriesByType?.("resource") || []) {
     const raw = e?.name;
     if (!raw || seen.has(raw) || !raw.startsWith(scopeUrl) || (e.initiatorType && !STATIC.has(e.initiatorType))) continue;
@@ -58,7 +58,10 @@ async function cacheAssets(win, scope, scopeUrl, fallback) {
     seen.add(raw);
     const isAsset = url.pathname.startsWith(`${scope}assets/css/modootoday`) || url.pathname.startsWith(`${scope}assets/js/modootoday`);
     const target = isAsset ? assets : MEDIA.test(url.pathname) ? media : fallback;
-    await win.fetch(raw).then(async (r) => ok(r) && (await win.caches.open(target)).put(raw, r)).catch(() => {});
+    jobs.push([raw, target]);
+  }
+  for (let i = 0; i < jobs.length; i += 6) {
+    await Promise.all(jobs.slice(i, i + 6).map(([raw, target]) => win.fetch(raw).then(async (r) => ok(r) && (await win.caches.open(target)).put(raw, r)).catch(() => {})));
   }
 }
 
@@ -78,7 +81,7 @@ async function initSave(doc, btn, link, pages) {
     if (await (await open(name)).match(pageUrl)) { saved = true; break; }
   }
   setBtn(btn, saved);
-  btn.parentElement.hidden = false;
+  if (btn.parentElement) { btn.parentElement.hidden = false; } else { btn.hidden = false; }
   btn.addEventListener("click", async () => {
     btn.disabled = true;
     try {

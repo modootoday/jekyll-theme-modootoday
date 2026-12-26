@@ -56,7 +56,7 @@ test("opt-in palette opens dialog on Ctrl+K, supports ARIA combobox/listbox, sha
   assert.strictEqual(opts.length, 2);
   assert.strictEqual(opts[0].querySelector(".mt-palette-title").textContent, "Install");
   assert.strictEqual(opts[1].querySelector(".mt-palette-title").textContent, "Install · Options");
-  assert.strictEqual(opts[1].querySelector("a").getAttribute("href"), "/install/#options");
+  assert.strictEqual(opts[1].getAttribute("href"), "/install/#options");
   assert.strictEqual(input.getAttribute("aria-expanded"), "true");
   assert.strictEqual(input.getAttribute("aria-activedescendant"), opts[0].id);
 
@@ -68,7 +68,7 @@ test("opt-in palette opens dialog on Ctrl+K, supports ARIA combobox/listbox, sha
   assert.strictEqual(input.getAttribute("aria-activedescendant"), opts[0].id);
 
   let clickedHref;
-  opts[0].querySelector("a").addEventListener("click", (e) => {
+  opts[0].addEventListener("click", (e) => {
     e.preventDefault();
     clickedHref = e.currentTarget.getAttribute("href");
   });

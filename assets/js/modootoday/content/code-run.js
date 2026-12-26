@@ -1,20 +1,15 @@
 // Opt-in sandboxed JS console runner (modootoday.code_run, adr:modootoday/20261226032503).
-// Zero iframe/execution on load; sandbox="allow-scripts" (no allow-same-origin) + Trusted Types + 3000ms timeout.
+// Zero iframe/execution on load; sandbox="allow-scripts" (no allow-same-origin) + Trusted Types + timeout.
 const POLICIES = new WeakMap();
-const TIMEOUT_MS = 3000;
-const MAX_LINES = 200;
-const MAX_CHARS = 4096;
-const LEVELS = new Set(["log", "warn", "error"]);
+const TIMEOUT_MS = 3000, MAX_LINES = 200, MAX_CHARS = 4096, SETTLE_MS = 40;
+const LEVELS = new Set(["log", "info", "debug", "warn", "error", "table"]);
 let seq = 0;
 
 const toHtml = (html, win) => {
   const tt = win?.trustedTypes;
   if (!tt?.createPolicy) { return html; }
   let policy = POLICIES.get(tt);
-  if (!policy) {
-    try { policy = tt.createPolicy("modootoday-code-run", { createHTML: (h) => h }); POLICIES.set(tt, policy); }
-    catch { return html; }
-  }
+  if (!policy) { policy = tt.createPolicy("modootoday-code-run", { createHTML: (h) => h }); POLICIES.set(tt, policy); }
   return policy.createHTML(html);
 };
 
@@ -27,29 +22,26 @@ const makeToken = (win) => (win?.crypto?.randomUUID ? win.crypto.randomUUID() : 
 const buildDoc = (code, token) => {
   const safeCode = String(code).replace(/<\/(script)/gi, "<\\/$1");
   const tk = JSON.stringify(token);
-  return `<!doctype html><html><head><meta charset="utf-8">` +
-    `<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'">` +
-    `</head><body><script>` +
-    `(function(){var tk=${tk};` +
+  const shim = `(function(){var tk=${tk};` +
     `function fmt(v){if(v instanceof Error){return v.name+": "+v.message;}` +
     `if(typeof v==="string"){return v;}try{return JSON.stringify(v);}catch(e){return String(v);}}` +
     `function send(level,args){var out=[];for(var i=0;i<args.length;i++){out.push(fmt(args[i]));}` +
     `parent.postMessage({mtCodeRun:tk,level:level,args:out},"*");}` +
-    `console.log=function(){send("log",arguments);};` +
-    `console.warn=function(){send("warn",arguments);};` +
-    `console.error=function(){send("error",arguments);};` +
+    `window.__mtRunSend=send;` +
+    `["log","info","debug","warn","error","table"].forEach(function(lv){console[lv]=function(){send(lv,arguments);};});` +
     `window.addEventListener("error",function(e){send("error",[e.message||"Error"]);});` +
-    `window.addEventListener("unhandledrejection",function(e){send("error",[e.reason]);});` +
-    `try{${safeCode}\n}catch(err){send("error",[err]);}` +
-    `finally{parent.postMessage({mtCodeRun:tk,level:"done",args:[]},"*");}` +
-    `})();<\/script></body></html>`;
+    `window.addEventListener("unhandledrejection",function(e){send("error",[e.reason]);});})();`;
+  const user = `try{${safeCode}\n}catch(err){window.__mtRunSend("error",[err]);}` +
+    `finally{setTimeout(function(){parent.postMessage({mtCodeRun:${tk},level:"done",args:[]},"*");},${SETTLE_MS});}`;
+  return `<!doctype html><html><head><meta charset="utf-8">` +
+    `<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'">` +
+    `</head><body><script>${shim}<\/script><script>${user}<\/script></body></html>`;
 };
 
-const clip = (s) => (s.length > MAX_CHARS ? `${s.slice(0, MAX_CHARS)}…` : s);
+const clip = (s) => (s.length > MAX_CHARS ? { text: `${s.slice(0, MAX_CHARS)}…`, cut: true } : { text: s, cut: false });
 
 export function init(root = document) {
-  const doc = root.ownerDocument || root;
-  const win = doc.defaultView;
+  const doc = root.ownerDocument || root, win = doc.defaultView;
   const mk = (tag, cls, props) => Object.assign(doc.createElement(tag), { className: cls, ...props });
   root.querySelectorAll("[data-code-run]").forEach((box) => {
     if (box.dataset.codeRunReady) { return; }
@@ -62,33 +54,39 @@ export function init(root = document) {
     const out = box.querySelector(".mt-code-run-out") || box.appendChild(mk("pre", "mt-code-run-out"));
     out.setAttribute("role", "status");
     out.setAttribute("aria-live", "polite");
+    out.setAttribute("dir", "ltr");
     stopBtn.hidden = true;
+    const truncNote = d.labelTruncated || "Output truncated.";
+    const timeoutTpl = d.labelTimeout || "Timed out after [n]ms";
 
-    let frame = null, timer = null, token = "", lines = 0, onMsg = null;
+    let frame = null, timer = null, token = "", lines = 0, truncated = false, onMsg = null;
 
-    const appendLine = (level, text) => {
-      if (lines >= MAX_LINES) { return; }
+    const appendLine = (level, raw) => {
+      if (lines >= MAX_LINES) {
+        if (!truncated) { truncated = true; out.append("\n", doc.createTextNode(truncNote)); }
+        return;
+      }
       if (lines > 0) { out.append("\n"); }
-      const prefix = level === "warn" ? "[warn] " : level === "error" ? "[error] " : "";
-      out.append(doc.createTextNode(clip(prefix + text)));
+      const prefix = level === "log" ? "" : `[${level}] `;
+      const c = clip(prefix + raw);
+      out.append(doc.createTextNode(c.text));
       lines += 1;
+      if (c.cut && !truncated) { truncated = true; out.append("\n", doc.createTextNode(truncNote)); }
     };
 
     const stop = (note) => {
       if (timer) { win?.clearTimeout?.(timer); timer = null; }
       if (onMsg && win) { win.removeEventListener("message", onMsg); onMsg = null; }
       if (frame) { frame.remove(); frame = null; }
-      token = "";
-      stopBtn.hidden = true;
-      runBtn.disabled = false;
+      token = ""; stopBtn.hidden = true; runBtn.disabled = false;
       if (note) { appendLine("error", note); }
     };
 
     const launch = () => {
       stop();
-      out.textContent = "";
-      lines = 0;
+      out.textContent = ""; lines = 0; truncated = false;
       token = makeToken(win);
+      const html = toHtml(buildDoc(readSource(box), token), win);
       frame = mk("iframe", "mt-code-run-frame", { hidden: true, referrerPolicy: "no-referrer", title: d.title || "JavaScript runner" });
       frame.setAttribute("sandbox", "allow-scripts");
       if (win) {
@@ -101,18 +99,18 @@ export function init(root = document) {
           appendLine(msg.level, msg.args.map((a) => String(a)).join(" "));
         };
         win.addEventListener("message", onMsg);
-        const ms = Number(d.timeout) > 0 && Number(d.timeout) <= 10000 ? Number(d.timeout) : TIMEOUT_MS;
-        timer = win.setTimeout(() => stop(`Timed out after ${ms}ms`), ms);
+        const rawMs = Number(d.codeRunTimeout || d.timeout);
+        const ms = Number.isFinite(rawMs) && rawMs > 0 && rawMs <= 10000 ? rawMs : TIMEOUT_MS;
+        timer = win.setTimeout(() => stop(timeoutTpl.replace("[n]", String(ms))), ms);
       }
-      frame.srcdoc = toHtml(buildDoc(readSource(box), token), win);
-      stopBtn.hidden = false;
-      runBtn.disabled = true;
+      frame.srcdoc = html;
+      stopBtn.hidden = false; runBtn.disabled = true;
       box.append(frame);
     };
 
     runBtn.addEventListener("click", launch);
     stopBtn.addEventListener("click", () => { stop(); runBtn.focus?.(); });
-    clearBtn.addEventListener("click", () => { stop(); out.textContent = ""; lines = 0; runBtn.focus?.(); });
+    clearBtn.addEventListener("click", () => { stop(); out.textContent = ""; lines = 0; truncated = false; runBtn.focus?.(); });
     box.addEventListener("keydown", (e) => { if (e.key === "Escape" && frame) { e.preventDefault(); stop(); runBtn.focus?.(); } });
   });
 }

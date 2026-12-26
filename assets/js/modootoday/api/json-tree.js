@@ -14,25 +14,23 @@ function makeSpan(doc, cls, text) {
   return el;
 }
 
-function buildNode(doc, key, value, depth, maxDepth) {
+function buildNode(doc, key, value, depth, maxDepth, labels) {
   if (value === null || typeof value !== "object") {
     const row = doc.createElement("div");
     row.className = "mt-json-leaf";
-    if (key !== null) {
-      row.appendChild(makeSpan(doc, "mt-json-key", `${key}: `));
-    }
+    if (key !== null) { row.appendChild(makeSpan(doc, "mt-json-key", `${key}: `)); }
     const kind = value === null ? "null" : typeof value;
-    const text = kind === "string" ? JSON.stringify(value) : String(value);
-    row.appendChild(makeSpan(doc, `mt-json-${kind}`, text));
+    row.appendChild(makeSpan(doc, `mt-json-${kind}`, kind === "string" ? JSON.stringify(value) : String(value)));
     return row;
   }
   const isArr = Array.isArray(value);
-  const keys = isArr ? value.map((_, i) => String(i)) : Object.keys(value);
-  if (depth >= maxDepth || keys.length === 0) {
+  const total = isArr ? value.length : Object.keys(value).length;
+  if (depth >= maxDepth || total === 0) {
     const row = doc.createElement("div");
     row.className = "mt-json-leaf";
     if (key !== null) { row.appendChild(makeSpan(doc, "mt-json-key", `${key}: `)); }
-    const label = keys.length === 0 ? (isArr ? "[]" : "{}") : (isArr ? `[… ${keys.length} items]` : `{… ${keys.length} keys}`);
+    const tpl = isArr ? (labels.items || "[n] items") : (labels.keys || "[n] keys");
+    const label = total === 0 ? (isArr ? "[]" : "{}") : (isArr ? `[… ${tpl.replace("[n]", total)}]` : `{… ${tpl.replace("[n]", total)}}`);
     row.appendChild(makeSpan(doc, "mt-json-collapsed", label));
     return row;
   }
@@ -41,26 +39,29 @@ function buildNode(doc, key, value, depth, maxDepth) {
   if (depth < 2) { details.open = true; }
   const summary = doc.createElement("summary");
   if (key !== null) { summary.appendChild(makeSpan(doc, "mt-json-key", `${key}: `)); }
-  summary.appendChild(makeSpan(doc, "mt-json-type", isArr ? `Array(${keys.length})` : `Object(${keys.length})`));
+  summary.appendChild(makeSpan(doc, "mt-json-type", isArr ? `Array(${total})` : `Object(${total})`));
   details.appendChild(summary);
   const kids = doc.createElement("div");
   kids.className = "mt-json-children";
-  const shown = Math.min(keys.length, MAX_ITEMS);
-  for (let i = 0; i < shown; i++) {
-    const k = keys[i];
-    kids.appendChild(buildNode(doc, isArr ? k : k, isArr ? value[i] : value[k], depth + 1, maxDepth));
+  const shown = Math.min(total, MAX_ITEMS);
+  if (isArr) {
+    for (let i = 0; i < shown; i++) { kids.appendChild(buildNode(doc, String(i), value[i], depth + 1, maxDepth, labels)); }
+  } else {
+    const keys = Object.keys(value).slice(0, shown);
+    for (let i = 0; i < keys.length; i++) { kids.appendChild(buildNode(doc, keys[i], value[keys[i]], depth + 1, maxDepth, labels)); }
   }
-  if (keys.length > shown) {
-    kids.appendChild(makeSpan(doc, "mt-json-more", `… ${keys.length - shown} more`));
+  if (total > shown) {
+    const moreTpl = labels.more || "[n] more";
+    kids.appendChild(makeSpan(doc, "mt-json-more", `… ${moreTpl.replace("[n]", total - shown)}`));
   }
   details.appendChild(kids);
   return details;
 }
 
-export function renderJsonTree(doc, value, maxDepth = 6) {
+export function renderJsonTree(doc, value, maxDepth = 6, labels = {}) {
   const wrap = doc.createElement("div");
   wrap.className = "mt-json-tree";
   const depth = Number.isInteger(maxDepth) && maxDepth > 0 ? Math.min(12, maxDepth) : 6;
-  wrap.appendChild(buildNode(doc, null, value, 0, depth));
+  wrap.appendChild(buildNode(doc, null, value, 0, depth, labels));
   return wrap;
 }

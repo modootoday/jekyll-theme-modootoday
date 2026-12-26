@@ -5,7 +5,7 @@ if(!m||!me)return;
 const mq=matchMedia("(prefers-color-scheme:dark)"),s=matchMedia("(prefers-reduced-motion:reduce)").matches;
 const it=[...d.querySelectorAll(".mt-main code.language-mermaid")].map((c)=>({b:c.closest("div.highlighter-rouge")||c.closest("pre")||c,s:c.textContent}));
 if(!it.length)return;
-const B="script|iframe|object|embed",br=new RegExp("^("+B+")$","i"),kr=new RegExp("<("+B+")[\\s\\S]*?<\\/\\1>","gi");
+const B="script|iframe|object|embed|foreignObject",br=new RegExp("^("+B+")$","i"),kr=new RegExp("<("+B+")[\\s\\S]*?<\\/\\1>","gi");
 const k=(x)=>x.replace(kr,"");
 let p,t0,n=0;
 const draw=()=>{

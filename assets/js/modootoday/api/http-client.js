@@ -95,15 +95,16 @@ export function collectHeaders(headers) {
   return out;
 }
 
-export async function sendApiRequest(win, { method, url, headers = {}, body = "", timeoutMs, maxBytes } = {}) {
+export async function sendApiRequest(win, { method, url, headers = {}, body = "", timeoutMs, maxBytes, signal } = {}) {
   const tm = clampNum(timeoutMs, DEFAULT_TIMEOUT, MAX_TIMEOUT);
   const mb = clampNum(maxBytes, DEFAULT_BYTES, MAX_BYTES);
-  const ctrl = typeof AbortController === "function" ? new AbortController() : null;
+  const ctrl = !signal && typeof AbortController === "function" ? new AbortController() : null;
   const timer = ctrl ? win.setTimeout(() => ctrl.abort(), tm) : null;
+  const activeSig = signal || ctrl?.signal;
   const now = () => (win.performance?.now ? win.performance.now() : Date.now());
   const start = now();
   try {
-    const opts = { method, headers: safeHeaders(headers), credentials: "omit", signal: ctrl?.signal };
+    const opts = { method, headers: safeHeaders(headers), credentials: "omit", signal: activeSig };
     if (body && method !== "GET" && method !== "HEAD") { opts.body = body; }
     const res = await win.fetch(url, opts);
     const capped = await readCapped(res, mb);
