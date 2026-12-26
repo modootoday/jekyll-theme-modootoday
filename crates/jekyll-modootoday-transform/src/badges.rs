@@ -54,7 +54,7 @@ fn replace_tags(html: &str, key: &str) -> String {
             continue;
         };
         let val = &b[..end];
-        if val.is_empty() || val.contains('<') || val.contains(' ') {
+        if !is_valid_tag(val) {
             out.push_str(key);
             out.push_str(b);
             continue;
@@ -66,6 +66,13 @@ fn replace_tags(html: &str, key: &str) -> String {
         ));
     }
     out
+}
+
+fn is_valid_tag(val: &str) -> bool {
+    !val.is_empty()
+        && val
+            .bytes()
+            .all(|b| b.is_ascii_alphanumeric() || matches!(b, b'.' | b'_' | b'-'))
 }
 
 fn capitalize(s: &str) -> String {

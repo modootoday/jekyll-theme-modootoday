@@ -1,0 +1,149 @@
+use jekyll_modootoday_core::{escape_html, BuildConfig, Result, SafeRoot};
+use jekyll_modootoday_index::vectors::{emit_search_vectors_from_refs, VectorDocRef};
+
+use crate::digest::PageWork;
+use crate::emit::write_buffered;
+use crate::shell::norm_baseurl;
+use crate::theme_chrome::SiteNav;
+use crate::theme_shell::{render_theme_shell_full, ThemePage};
+
+/// Returns `" dir=\"rtl\""` for RTL language bases (`ar`, `he`, `fa`, `ur`, `yi`, `ps`, `sd`, `ug`).
+pub(crate) fn dir_attr(lang: &str) -> &'static str {
+    let base = lang.trim().split('-').next().unwrap_or("");
+    let rtl = ["ar", "he", "fa", "ur", "yi", "ps", "sd", "ug"];
+    if rtl.iter().any(|&c| base.eq_ignore_ascii_case(c)) {
+        " dir=\"rtl\""
+    } else {
+        ""
+    }
+}
+
+/// Renders the core standalone stylesheet links for `theme_shell` pages.
+pub(crate) fn core_css_links(b: &str) -> String {
+    const SHEETS: [&str; 8] = [
+        "modootoday.css",
+        "modootoday/docs/doc.css",
+        "modootoday/chrome/search.css",
+        "modootoday/chrome/doc-nav.css",
+        "modootoday/content/inline.css",
+        "modootoday/content/code.css",
+        "modootoday/chrome/footer.css",
+        "modootoday/data/table.css",
+    ];
+    let mut out = String::with_capacity(SHEETS.len() * 72);
+    for s in SHEETS {
+        out.push_str(&format!(
+            "<link rel=\"stylesheet\" href=\"{b}/assets/css/{s}\">"
+        ));
+    }
+    out
+}
+
+/// Renders the accessible `<search class="mt-search">` header widget.
+pub(crate) fn render_search_widget(b: &str, lang: &str) -> String {
+    format!(
+        "<search class=\"mt-search\" data-index=\"{b}/search.json\" data-lang=\"{lang}\">\
+         <form class=\"mt-search-form\" action=\"{b}/search.html\">\
+         <input type=\"search\" name=\"q\" placeholder=\"Search\" aria-label=\"Search\"></form>\
+         <ul id=\"mt-search-results\" hidden></ul></search>"
+    )
+}
+
+/// Renders canonical `<link rel="canonical">` when `site_url` is non-empty.
+pub(crate) fn canonical_link(site_url: &str, base: &str, url: &str) -> String {
+    let root = site_url.trim().trim_end_matches('/');
+    if root.is_empty() {
+        return String::new();
+    }
+    let sep = if url.starts_with('/') { "" } else { "/" };
+    let abs = escape_html(&format!("{root}{base}{sep}{url}"));
+    format!("<link rel=\"canonical\" href=\"{abs}\">")
+}
+
+/// Renders `<script type="module">` tags for standalone interactive chrome.
+pub(crate) fn module_scripts(b: &str) -> String {
+    let js = format!("{b}/assets/js/modootoday/chrome");
+    format!(
+        "<script type=\"module\" src=\"{js}/theme-toggle.js\"></script>\
+         <script type=\"module\" src=\"{js}/search-keys.js\"></script>\
+         <script type=\"module\" src=\"{b}/assets/js/modootoday/content/code-copy.js\"></script>"
+    )
+}
+
+/// Emits standalone `search.html` and `404.html` when `theme_shell` is enabled and the site
+/// does not supply its own.
+pub(crate) fn write_standalone_pages(
+    dst: &SafeRoot,
+    cfg: &BuildConfig,
+    works: &[PageWork],
+) -> Result<()> {
+    let base = norm_baseurl(&cfg.baseurl);
+    let nav = SiteNav::default();
+    let has_search = works
+        .iter()
+        .any(|w| w.url == "/search/" || w.url == "/search.html");
+    if !has_search {
+        let body = format!(
+            "<h1>Search</h1><search class=\"mt-search\" data-index=\"{}/search.json\" data-lang=\"{}\">\
+             <form class=\"mt-search-form\" action=\"{}/search.html\">\
+             <input type=\"search\" name=\"q\" placeholder=\"Search documentation\" aria-label=\"Search\" autofocus></form>\
+             <ul id=\"mt-search-results\" hidden></ul></search>",
+            escape_html(&base),
+            escape_html(&cfg.lang),
+            escape_html(&base)
+        );
+        let page = ThemePage {
+            url: "/search.html",
+            title: "Search",
+            description: "Search documentation",
+            lang: &cfg.lang,
+            body_html: &body,
+            twin_rel: None,
+            headings: &[],
+            nav: &nav,
+        };
+        let html = render_theme_shell_full(&page, &base, &cfg.title, &cfg.preset);
+        write_buffered(dst, "search.html", html.as_bytes())?;
+    }
+    let has_404 = works
+        .iter()
+        .any(|w| w.url == "/404/" || w.url == "/404.html");
+    if !has_404 {
+        let body = format!(
+            "<h1>Page not found</h1><p>The requested page could not be found.</p>\
+             <p><a href=\"{}/\">Return home</a></p>",
+            escape_html(&base)
+        );
+        let page = ThemePage {
+            url: "/404.html",
+            title: "Not Found",
+            description: "Page not found",
+            lang: &cfg.lang,
+            body_html: &body,
+            twin_rel: None,
+            headings: &[],
+            nav: &nav,
+        };
+        let html = render_theme_shell_full(&page, &base, &cfg.title, &cfg.preset);
+        write_buffered(dst, "404.html", html.as_bytes())?;
+    }
+    Ok(())
+}
+
+pub(crate) fn write_vectors(dst: &SafeRoot, cfg: &BuildConfig, works: &[PageWork]) -> Result<()> {
+    let refs: Vec<_> = works
+        .iter()
+        .filter(|w| w.search && !w.fallback && !w.title.is_empty())
+        .map(|w| VectorDocRef {
+            url: &w.url,
+            title: &w.title,
+            text: &w.search_text,
+            headings: &w.headings,
+            lang: &w.lang,
+        })
+        .collect();
+    let out = emit_search_vectors_from_refs(&cfg.lang, &cfg.baseurl, &refs);
+    out.files
+        .iter()
+        .try_for_each(|(n, body)| write_buffered(dst, n, body.as_bytes()))
+}

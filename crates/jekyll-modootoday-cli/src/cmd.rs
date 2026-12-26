@@ -7,9 +7,10 @@ use jekyll_modootoday_markdown::render_batch_json;
 use jekyll_modootoday_render::{build_site, precompute_site_index};
 use jekyll_modootoday_transform::transform_html_json;
 
-use crate::args::{err_json, take_opt};
+use crate::args::{atomic_write_file, err_json, take_opt};
 use crate::config_read::read_site_defaults;
 use crate::flags::{apply_flags, make_build_cfg, take_build_flags};
+use crate::sarif::render_sarif_basic;
 use crate::serve::cmd_serve;
 use crate::watch::cmd_watch;
 
@@ -52,18 +53,36 @@ fn cmd_batch() -> Result<String, (u8, String)> {
 }
 
 fn cmd_precompute(args: &[String]) -> Result<String, (u8, String)> {
-    let (out_path, pos) = take_opt(args, "--out");
+    let (out_path, pos) = take_opt(args, "--out")?;
     let site = pos.first().map(String::as_str).unwrap_or(".");
     let idx = precompute_site_index(site).map_err(|e| (1, err_json(e.code(), &e.to_string())))?;
     if let Some(dest) = out_path {
         let bytes = serde_json::to_vec(&idx).map_err(|e| (1, e.to_string()))?;
-        fs::write(&dest, bytes).map_err(|e| (1, e.to_string()))?;
+        atomic_write_file(&dest, &bytes)?;
     }
     serde_json::to_string(&Envelope::ok(idx)).map_err(|e| (1, e.to_string()))
 }
 
 fn cmd_audit(args: &[String]) -> Result<String, (u8, String)> {
-    let (baseurl, pos) = take_opt(args, "--baseurl");
+    let (baseurl, rest) = take_opt(args, "--baseurl")?;
+    let (budget_opt, rest) = take_opt(&rest, "--llms-budget")?;
+    let (fresh_opt, rest) = take_opt(&rest, "--freshness")?;
+    let (report_fmt, pos) = take_opt(&rest, "--report")?;
+    if let Some(b) = budget_opt {
+        b.parse::<usize>()
+            .map_err(|_| (2, err_json("invalid_input", "invalid --llms-budget")))?;
+    }
+    if let Some(d) = fresh_opt {
+        d.parse::<u64>()
+            .map_err(|_| (2, err_json("invalid_input", "invalid --freshness")))?;
+    }
+    let fmt = report_fmt.as_deref().unwrap_or("json");
+    if fmt != "json" && fmt != "sarif" {
+        return Err((
+            2,
+            err_json("invalid_input", "--report must be json or sarif"),
+        ));
+    }
     let cfg = AuditConfig {
         site_dir: pos
             .first()
@@ -74,11 +93,15 @@ fn cmd_audit(args: &[String]) -> Result<String, (u8, String)> {
     };
     let report =
         audit_site_with_config(&cfg).map_err(|e| (1, err_json(e.code(), &e.to_string())))?;
-    let json = serde_json::to_string(&Envelope::ok(&report)).map_err(|e| (1, e.to_string()))?;
-    if report.errors > 0 {
-        Err((1, json))
+    let out = if fmt == "sarif" {
+        render_sarif_basic(&report)
     } else {
-        Ok(json)
+        serde_json::to_string(&Envelope::ok(&report)).map_err(|e| (1, e.to_string()))?
+    };
+    if report.errors > 0 {
+        Err((1, out))
+    } else {
+        Ok(out)
     }
 }
 
@@ -90,7 +113,7 @@ fn cmd_transform() -> Result<String, (u8, String)> {
 
 fn cmd_build(args: &[String]) -> Result<String, (u8, String)> {
     let (flags, rest) = take_build_flags(args)?;
-    let (cfg_path, pos) = take_opt(&rest, "--config");
+    let (cfg_path, pos) = take_opt(&rest, "--config")?;
     let mut cfg: BuildConfig = if let Some(p) = cfg_path {
         let s = fs::read_to_string(p).map_err(|e| (1, e.to_string()))?;
         serde_json::from_str(&s).map_err(|e| (2, err_json("invalid_input", &e.to_string())))?

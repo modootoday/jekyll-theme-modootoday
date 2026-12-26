@@ -11,6 +11,7 @@ pub mod emit;
 pub mod liquid_detect;
 pub mod pipeline;
 pub mod shell;
+pub(crate) mod standalone;
 pub mod theme_chrome;
 mod theme_nav;
 pub mod theme_shell;

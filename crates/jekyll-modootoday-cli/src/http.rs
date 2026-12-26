@@ -1,18 +1,12 @@
-use std::fs;
-use std::io::{BufRead, BufReader, Read, Write};
+use std::io::{BufRead, BufReader, Read};
 use std::net::TcpStream;
 use std::sync::atomic::AtomicU64;
 use std::time::Duration;
 
 use jekyll_modootoday_core::{EngineError, SafeRoot};
 
-use crate::http_util::{
-    inject_reload_script, mime_type, percent_decode, resolve_rel, serve_sse, strip_baseurl,
-    RELOAD_JS,
-};
-
-const CSP: &str = "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'self'";
-const MAX_SERVE_BYTES: u64 = 16 * 1024 * 1024;
+use crate::http_resp::{fallback_html, send_file, send_resp};
+use crate::http_util::{percent_decode, resolve_rel, serve_sse, strip_baseurl, RELOAD_JS};
 
 pub(crate) fn handle_connection(
     mut stream: TcpStream,
@@ -21,11 +15,9 @@ pub(crate) fn handle_connection(
     gen: &AtomicU64,
 ) {
     let _ = stream.set_read_timeout(Some(Duration::from_secs(5)));
-    let Ok(reader_stream) = stream.try_clone() else {
-        return;
-    };
+    let Ok(rs) = stream.try_clone() else { return };
     let mut line = String::new();
-    if BufReader::new(reader_stream.take(8192))
+    if BufReader::new(rs.take(8192))
         .read_line(&mut line)
         .unwrap_or(0)
         == 0
@@ -36,28 +28,42 @@ pub(crate) fn handle_connection(
     let method = parts.next().unwrap_or("");
     let raw_target = parts.next().unwrap_or("/");
     if method != "GET" && method != "HEAD" {
-        write_err(&mut stream, "405 Method Not Allowed", "method not allowed");
-        return;
+        return send_resp(
+            &mut stream,
+            "405 Method Not Allowed",
+            "text/plain; charset=utf-8",
+            method,
+            b"method not allowed",
+        );
     }
-    let no_q = raw_target.split('#').next().unwrap_or(raw_target);
-    let path_only = no_q.split('?').next().unwrap_or(no_q);
+    let path_only = raw_target
+        .split('#')
+        .next()
+        .unwrap_or(raw_target)
+        .split('?')
+        .next()
+        .unwrap_or(raw_target);
     let stripped = strip_baseurl(path_only, baseurl);
     if stripped == "/__mt_reload" {
-        serve_sse(stream, gen);
-        return;
+        return serve_sse(stream, gen);
     }
     if stripped == "/__mt_reload.js" {
-        send_bytes(
+        return send_resp(
             &mut stream,
-            method,
+            "200 OK",
             "application/javascript; charset=utf-8",
+            method,
             RELOAD_JS.as_bytes(),
         );
-        return;
     }
     let Some(decoded) = percent_decode(stripped) else {
-        write_err(&mut stream, "400 Bad Request", "invalid path encoding");
-        return;
+        return send_resp(
+            &mut stream,
+            "400 Bad Request",
+            "text/plain; charset=utf-8",
+            method,
+            b"invalid path encoding",
+        );
     };
     let lower = stripped.to_ascii_lowercase();
     if lower.contains("%2e")
@@ -65,81 +71,36 @@ pub(crate) fn handle_connection(
         || decoded.contains("..")
         || decoded.contains(['\\', '\0'])
     {
-        write_err(&mut stream, "403 Forbidden", "forbidden");
-        return;
+        return send_resp(
+            &mut stream,
+            "403 Forbidden",
+            "text/plain; charset=utf-8",
+            method,
+            b"forbidden",
+        );
     }
     let rel = resolve_rel(&decoded);
     match root
         .resolve_existing(&rel)
         .or_else(|e| fallback_html(root, &rel, e))
     {
-        Ok(path) => send_file(&mut stream, method, &path),
-        Err(EngineError::UnsafePath(_) | EngineError::SymlinkRejected(_)) => {
-            write_err(&mut stream, "403 Forbidden", "forbidden");
-        }
-        Err(_) => write_err(&mut stream, "404 Not Found", "not found"),
+        Ok(path) => send_file(&mut stream, "200 OK", method, &path, true),
+        Err(EngineError::UnsafePath(_) | EngineError::SymlinkRejected(_)) => send_resp(
+            &mut stream,
+            "403 Forbidden",
+            "text/plain; charset=utf-8",
+            method,
+            b"forbidden",
+        ),
+        Err(_) => match root.resolve_existing("404.html") {
+            Ok(p) => send_file(&mut stream, "404 Not Found", method, &p, false),
+            Err(_) => send_resp(
+                &mut stream,
+                "404 Not Found",
+                "text/plain; charset=utf-8",
+                method,
+                b"not found",
+            ),
+        },
     }
-}
-
-fn send_file(stream: &mut TcpStream, method: &str, path: &std::path::Path) {
-    let Ok(meta) = fs::metadata(path) else {
-        write_err(stream, "404 Not Found", "not found");
-        return;
-    };
-    if meta.len() > MAX_SERVE_BYTES {
-        write_err(stream, "413 Payload Too Large", "file too large");
-        return;
-    }
-    let Ok(body) = fs::read(path) else {
-        write_err(stream, "404 Not Found", "not found");
-        return;
-    };
-    let ct = mime_type(&path.to_string_lossy());
-    let body = if ct.starts_with("text/html") {
-        inject_reload_script(body)
-    } else {
-        body
-    };
-    send_bytes(stream, method, ct, &body);
-}
-
-fn send_bytes(stream: &mut TcpStream, method: &str, ct: &str, body: &[u8]) {
-    let hdr = format!(
-        "HTTP/1.1 200 OK\r\nContent-Type: {ct}\r\nContent-Length: {}\r\n\
-         X-Content-Type-Options: nosniff\r\nContent-Security-Policy: {CSP}\r\n\
-         Cache-Control: no-store\r\nConnection: close\r\n\r\n",
-        body.len()
-    );
-    let _ = stream.write_all(hdr.as_bytes());
-    if method == "GET" {
-        let _ = stream.write_all(body);
-    }
-}
-
-fn fallback_html(
-    root: &SafeRoot,
-    rel: &str,
-    orig: EngineError,
-) -> jekyll_modootoday_core::Result<std::path::PathBuf> {
-    if matches!(
-        orig,
-        EngineError::UnsafePath(_) | EngineError::SymlinkRejected(_)
-    ) {
-        return Err(orig);
-    }
-    let stem = rel.strip_suffix("/index.html").unwrap_or(rel);
-    if stem != rel {
-        return root.resolve_existing(&format!("{stem}.html"));
-    }
-    Err(orig)
-}
-
-fn write_err(stream: &mut TcpStream, status: &str, msg: &str) {
-    let resp = format!(
-        "HTTP/1.1 {status}\r\nContent-Type: text/plain; charset=utf-8\r\n\
-         Content-Length: {}\r\nX-Content-Type-Options: nosniff\r\n\
-         Content-Security-Policy: {CSP}\r\nConnection: close\r\n\r\n{msg}",
-        msg.len()
-    );
-    let _ = stream.write_all(resp.as_bytes());
 }

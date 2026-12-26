@@ -100,21 +100,37 @@ pub fn emit_llms_shards_with_baseurl(
         sorted.sort_by(|a, b| a.url.cmp(b.url));
         write_entries(&mut root, &base, &sorted);
         files.push(("llms.txt".to_owned(), root));
+        let included_full = entries.len() <= full_max_pages;
+        if included_full {
+            let mut full = format!("# {site_title}\n\n");
+            for it in &sorted {
+                let url = resolve_url(&base, it.url);
+                full.push_str(&format!(
+                    "## {}\nURL: {url}\n\n{}\n\n",
+                    it.title, it.description
+                ));
+            }
+            files.push(("llms-full.txt".to_owned(), full));
+        }
         LlmsOutput {
             files,
             shard_count: 0,
-            included_full: entries.len() <= full_max_pages,
+            included_full,
         }
+    }
+}
+
+fn resolve_url(base: &str, url: &str) -> String {
+    if url.starts_with('/') {
+        format!("{base}{url}")
+    } else {
+        url.to_owned()
     }
 }
 
 fn write_entries(out: &mut String, base: &str, items: &[LlmsEntryRef<'_>]) {
     for it in items {
-        let url = if it.url.starts_with('/') {
-            format!("{base}{}", it.url)
-        } else {
-            it.url.to_owned()
-        };
+        let url = resolve_url(base, it.url);
         if it.description.is_empty() {
             out.push_str(&format!("- [{}]({url})\n", it.title));
         } else {

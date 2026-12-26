@@ -3,7 +3,8 @@ use std::path::Path;
 
 use jekyll_modootoday_core::{sha256_hex, BuildConfig, EngineError, Result, SafeRoot};
 
-use crate::cache::{CacheManifest, CachedPageMeta};
+pub(crate) use crate::cache::CacheManifest;
+use crate::cache::CachedPageMeta;
 use crate::shell::{norm_baseurl, url_to_out_paths_with_mode};
 
 pub(crate) struct PageWork {
@@ -82,23 +83,7 @@ pub(crate) fn search_fields(
         return (String::new(), Vec::new());
     }
     let st = jekyll_modootoday_index::html_to_search_text(body_html, 300);
-    let hs = headings.into_iter().map(|h| h.text).collect();
-    (st, hs)
-}
-
-pub(crate) fn globals_present(dst: &SafeRoot, cfg: &BuildConfig, prev_shards: [usize; 2]) -> bool {
-    let shards_ok =
-        (2..=prev_shards[0]).all(|i| dst.path().join(format!("sitemap-{i}.xml")).is_file());
-    let feeds_ok = !cfg.emit_feeds
-        || ["feed.xml", "feed.json", "robots.txt"]
-            .into_iter()
-            .all(|n| dst.path().join(n).is_file());
-    ["build_index.json", "sitemap.xml", "llms.txt"]
-        .into_iter()
-        .all(|n| dst.path().join(n).is_file())
-        && (!cfg.emit_search || dst.path().join("search.json").is_file())
-        && feeds_ok
-        && shards_ok
+    (st, headings.into_iter().map(|h| h.text).collect())
 }
 
 pub(crate) fn compute_global_digest(cfg: &BuildConfig, works: &[PageWork]) -> String {
@@ -109,11 +94,15 @@ pub(crate) fn compute_global_digest(cfg: &BuildConfig, works: &[PageWork]) -> St
         b.extend_from_slice(&(s.len() as u32).to_le_bytes());
         b.extend_from_slice(s.as_bytes());
     };
-    push_s(&mut buf, &cfg.site_url);
-    push_s(&mut buf, &norm_baseurl(&cfg.baseurl));
-    push_s(&mut buf, &cfg.title);
-    push_s(&mut buf, &cfg.lang);
-    push_s(&mut buf, &cfg.preset);
+    for s in [
+        &cfg.site_url,
+        &norm_baseurl(&cfg.baseurl),
+        &cfg.title,
+        &cfg.lang,
+        &cfg.preset,
+    ] {
+        push_s(&mut buf, s);
+    }
     buf.extend_from_slice(&cfg.llms_full_max_pages.to_le_bytes());
     buf.extend_from_slice(&[
         cfg.emit_twins as u8,
@@ -121,6 +110,7 @@ pub(crate) fn compute_global_digest(cfg: &BuildConfig, works: &[PageWork]) -> St
         cfg.shard_depth.min(2),
         cfg.emit_search as u8,
         cfg.emit_feeds as u8,
+        cfg.emit_vectors as u8,
         cfg.theme_shell as u8,
     ]);
     for i in order {
@@ -136,7 +126,7 @@ pub(crate) fn compute_global_digest(cfg: &BuildConfig, works: &[PageWork]) -> St
             push_s(&mut buf, s);
         }
         buf.extend_from_slice(&[w.sitemap as u8, w.search as u8, w.fallback as u8]);
-        if cfg.emit_search {
+        if cfg.emit_search || cfg.emit_vectors {
             push_s(&mut buf, &w.search_text);
             buf.extend_from_slice(&(w.headings.len() as u32).to_le_bytes());
             w.headings.iter().for_each(|h| push_s(&mut buf, h));

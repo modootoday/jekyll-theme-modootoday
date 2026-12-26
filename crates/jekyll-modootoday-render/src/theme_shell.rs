@@ -1,11 +1,12 @@
-use jekyll_modootoday_core::{escape_html, BuildConfig, Result, SafeRoot};
-use rayon::prelude::*;
+use jekyll_modootoday_core::escape_html;
 
-use crate::digest::{PageWork, PendingThemePage};
 use crate::shell::norm_baseurl;
+use crate::standalone::pages::{
+    canonical_link, core_css_links, dir_attr, module_scripts, render_search_widget,
+};
 use crate::theme_chrome::{
     allowlisted_preset, render_breadcrumb, render_footer, render_pagination, render_sidebar,
-    render_toc, NavEntry, SiteNav,
+    render_toc, SiteNav,
 };
 
 /// Context for rendering full strict-CSP theme chrome on a single page.
@@ -51,9 +52,22 @@ pub fn render_theme_shell_full(
     site_title: &str,
     preset: &str,
 ) -> String {
+    render_theme_shell_with_url(p, "", baseurl, site_title, preset)
+}
+
+/// Emits full strict-CSP theme chrome including `<link rel="canonical">` when `site_url` is set.
+pub fn render_theme_shell_with_url(
+    p: &ThemePage<'_>,
+    site_url: &str,
+    baseurl: &str,
+    site_title: &str,
+    preset: &str,
+) -> String {
     let (t, d) = (escape_html(p.title), escape_html(p.description));
     let l = escape_html(if p.lang.is_empty() { "en" } else { p.lang });
-    let b = escape_html(&norm_baseurl(baseurl));
+    let dir = dir_attr(&l);
+    let b_raw = norm_baseurl(baseurl);
+    let b = escape_html(&b_raw);
     let brand = escape_html(if site_title.is_empty() {
         p.title
     } else {
@@ -77,67 +91,28 @@ pub fn render_theme_shell_full(
     } else {
         format!("<meta name=\"description\" content=\"{d}\">")
     };
-    let (sidebar, crumb) = (
-        render_sidebar(p.nav, p.url, &b),
-        render_breadcrumb(p.nav, p.url, p.title, &b),
-    );
+    let canon = canonical_link(site_url, &b_raw, p.url);
+    let css = core_css_links(&b);
+    let search = render_search_widget(&b, &l);
+    let sidebar = render_sidebar(p.nav, p.url, &b);
+    let crumb = render_breadcrumb(p.nav, p.url, p.title, &b);
     let (toc, pager, footer) = (
         render_toc(p.headings),
         render_pagination(p.nav, p.url, &b),
         render_footer(&brand, &b),
     );
-    let js = format!("{b}/assets/js/modootoday/chrome");
+    let init_js = format!("{b}/assets/js/modootoday/chrome/theme-init.js");
+    let mods = module_scripts(&b);
     format!(
-        "<!doctype html><html lang=\"{l}\" data-theme=\"light\"{preset_attr}><head><meta charset=\"utf-8\">\
-         <meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><title>{t}</title>{desc}{alt}\
-         <link rel=\"stylesheet\" href=\"{b}/assets/css/modootoday.css\">\
-         <link rel=\"stylesheet\" href=\"{b}/assets/css/modootoday/content/code.css\">{preset_css}\
-         <script src=\"{js}/theme-init.js\"></script></head><body>\
-         <header class=\"mt-header\"><a class=\"mt-brand\" href=\"{b}/\">{brand}</a>\
-         <form class=\"mt-search\" action=\"{b}/search.html\" role=\"search\">\
-         <input type=\"search\" name=\"q\" placeholder=\"Search\" aria-label=\"Search\"></form>\
-         <button type=\"button\" class=\"mt-theme-toggle\" data-mt-theme-toggle aria-label=\"Toggle theme\">Theme</button></header>\
-         <div class=\"mt-layout\">{sidebar}<main id=\"mt-content\" class=\"mt-doc-main\">{crumb}\
-         <article class=\"mt-doc mt-prose\">{}</article>{pager}</main>{toc}</div>{footer}\
-         <script src=\"{js}/theme-toggle.js\" defer></script>\
-         <script src=\"{js}/search-keys.js\" defer></script></body></html>\n",
+        "<!doctype html><html lang=\"{l}\"{dir}{preset_attr}><head><meta charset=\"utf-8\">\
+         <meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><title>{t}</title>\
+         {desc}{canon}{alt}{css}{preset_css}<script src=\"{init_js}\"></script></head><body>\
+         <header class=\"mt-header\"><a class=\"mt-brand\" href=\"{b}/\">{brand}</a>{search}\
+         <button type=\"button\" class=\"mt-theme-toggle\" data-mt-theme-toggle aria-pressed=\"false\" aria-label=\"Toggle theme\">Theme</button></header>\
+         <div class=\"mt-layout\">{sidebar}<main id=\"mt-content\" class=\"mt-doc-main mt-main\">{crumb}\
+         <article class=\"mt-doc mt-prose\">{}</article>{pager}</main>{toc}</div>{footer}{mods}</body></html>\n",
         p.body_html
     )
 }
 
-pub(crate) fn flush_theme_pages(
-    dst: &SafeRoot,
-    cfg: &BuildConfig,
-    works: &[PageWork],
-    pending: &[(usize, PendingThemePage)],
-) -> Result<()> {
-    if pending.is_empty() {
-        return Ok(());
-    }
-    let nav = SiteNav::build(
-        works
-            .iter()
-            .filter(|w| !w.fallback)
-            .map(|w| NavEntry {
-                url: w.url.clone(),
-                title: w.title.clone(),
-            })
-            .collect(),
-    );
-    let base = norm_baseurl(&cfg.baseurl);
-    pending.par_iter().try_for_each(|(idx, p)| {
-        let w = &works[*idx];
-        let page = ThemePage {
-            url: &w.url,
-            title: &w.title,
-            description: &w.description,
-            lang: &w.lang,
-            body_html: &p.body_html,
-            twin_rel: cfg.emit_twins.then_some(p.twin_rel.as_str()),
-            headings: &p.headings,
-            nav: &nav,
-        };
-        let html = render_theme_shell_full(&page, &base, &cfg.title, &cfg.preset);
-        crate::emit::write_buffered(dst, &p.html_rel, html.as_bytes())
-    })
-}
+pub(crate) use crate::standalone::flush::flush_theme_pages;

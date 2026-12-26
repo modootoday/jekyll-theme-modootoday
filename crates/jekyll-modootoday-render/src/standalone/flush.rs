@@ -1,0 +1,113 @@
+use jekyll_modootoday_core::hash::keyed_sha256;
+use jekyll_modootoday_core::{BuildConfig, Result, SafeRoot, ENGINE_VERSION};
+use rayon::prelude::*;
+
+use crate::cache::CachedPageMeta;
+use crate::digest::{PageWork, PendingThemePage};
+use crate::shell::norm_baseurl;
+use crate::theme_chrome::{NavEntry, SiteNav};
+use crate::theme_shell::{render_theme_shell_with_url, ThemePage};
+
+impl CachedPageMeta {
+    pub(crate) fn cfg_ok(&self, cfg: &BuildConfig, base: &str) -> bool {
+        self.engine_version == ENGINE_VERSION
+            && (self.emit_twins, self.flat_urls) == (cfg.emit_twins, cfg.flat_urls)
+            && (self.shard_depth, self.emit_search, self.theme_shell)
+                == (cfg.shard_depth.min(2), cfg.emit_search, cfg.theme_shell)
+            && self.preset == cfg.preset
+            && self.baseurl == base
+            && (!cfg.theme_shell || self.site_url == cfg.site_url)
+    }
+    pub fn fast_matches(&self, stat: (u64, u32, u64), cfg: &BuildConfig, base: &str) -> bool {
+        self.cfg_ok(cfg, base) && (self.mtime_secs, self.mtime_nanos, self.size) == stat
+    }
+    pub fn content_matches(&self, bytes: &[u8], cfg: &BuildConfig, base: &str) -> bool {
+        self.cfg_ok(cfg, base)
+            && self.size == bytes.len() as u64
+            && self.sha256 == keyed_sha256(ENGINE_VERSION, bytes)
+    }
+}
+
+pub(crate) fn extract_fm_header<'a>(raw: &'a str, body: &str) -> &'a str {
+    let text = raw.strip_prefix('\u{feff}').unwrap_or(raw);
+    let Some(after) = text
+        .strip_prefix("---\n")
+        .or_else(|| text.strip_prefix("---\r\n"))
+    else {
+        return "";
+    };
+    let end = after.len().saturating_sub(body.len());
+    &after[..end]
+}
+
+pub(crate) fn flush_theme_pages(
+    dst: &SafeRoot,
+    cfg: &BuildConfig,
+    works: &[PageWork],
+    pending: &[(usize, PendingThemePage)],
+) -> Result<()> {
+    if pending.is_empty() {
+        return Ok(());
+    }
+    let nav = SiteNav::build(
+        works
+            .iter()
+            .filter(|w| !w.fallback)
+            .map(|w| NavEntry {
+                url: w.url.clone(),
+                title: w.title.clone(),
+            })
+            .collect(),
+    );
+    let base = norm_baseurl(&cfg.baseurl);
+    pending.par_iter().try_for_each(|(idx, p)| {
+        let w = &works[*idx];
+        let page = ThemePage {
+            url: &w.url,
+            title: &w.title,
+            description: &w.description,
+            lang: &w.lang,
+            body_html: &p.body_html,
+            twin_rel: cfg.emit_twins.then_some(p.twin_rel.as_str()),
+            headings: &p.headings,
+            nav: &nav,
+        };
+        let html =
+            render_theme_shell_with_url(&page, &cfg.site_url, &base, &cfg.title, &cfg.preset);
+        crate::emit::write_buffered(dst, &p.html_rel, html.as_bytes())
+    })
+}
+
+#[allow(clippy::too_many_arguments)]
+pub(crate) fn render_or_pend(
+    dst: &SafeRoot,
+    cfg: &BuildConfig,
+    title: &str,
+    desc: &str,
+    lang: &str,
+    base: &str,
+    html_rel: String,
+    twin_rel: String,
+    body_html: String,
+    toc: Vec<(u8, String, String)>,
+) -> Result<Option<PendingThemePage>> {
+    if cfg.theme_shell {
+        Ok(Some(PendingThemePage {
+            html_rel,
+            twin_rel,
+            body_html,
+            headings: toc,
+        }))
+    } else {
+        let html = crate::shell::render_html_shell_with_baseurl(
+            title,
+            desc,
+            lang,
+            &body_html,
+            cfg.emit_twins.then_some(twin_rel.as_str()),
+            base,
+        );
+        crate::emit::write_buffered(dst, &html_rel, html.as_bytes())?;
+        Ok(None)
+    }
+}

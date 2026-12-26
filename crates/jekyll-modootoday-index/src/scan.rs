@@ -14,9 +14,13 @@ pub struct ScannedFile {
 
 const SKIP_DIRS: &[&str] = &[
     ".git",
+    ".github",
+    ".bundle",
     ".jekyll-cache",
     "_site",
+    "_drafts",
     "node_modules",
+    "vendor",
     "crates",
     "_layouts",
     "_includes",

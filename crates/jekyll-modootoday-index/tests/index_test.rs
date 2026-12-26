@@ -99,6 +99,24 @@ fn llms_shards_and_diff_key_and_front_matter() {
     assert!(!sharded.included_full);
     assert_eq!(sharded.shard_count, 2);
     assert!(sharded.files[0].1.contains("llms-sec0.txt"));
+    assert!(!sharded.files.iter().any(|(n, _)| n == "llms-full.txt"));
+
+    let full = emit_llms_shards("Site", &entries[..2], 5);
+    assert!(full.included_full);
+    assert_eq!(full.shard_count, 0);
+    assert_eq!(
+        full.files
+            .iter()
+            .map(|(n, _)| n.as_str())
+            .collect::<Vec<_>>(),
+        vec!["llms.txt", "llms-full.txt"]
+    );
+    assert!(full.files[1]
+        .1
+        .starts_with("# Site\n\n## Doc 0\nURL: /sec0/p0/\n\nDesc\n\n"));
+    assert!(full.files[1]
+        .1
+        .contains("## Doc 1\nURL: /sec1/p1/\n\nDesc\n\n"));
 
     let key = DiffKey::compute("2.5.0", 123, b"hello");
     assert!(key.fast_matches(123, 5));
@@ -118,7 +136,18 @@ fn parallel_scan_is_deterministic_and_skips_symlinks_and_ignored_dirs() {
     let root = tmp_dir("scan");
     let outside = tmp_dir("scan-out");
     fs::write(outside.join("secret.md"), "# secret").unwrap();
-    for sub in ["a/deep", "b", "c", ".git", "_site", "node_modules"] {
+    for sub in [
+        "a/deep",
+        "b",
+        "c",
+        ".git",
+        ".github",
+        ".bundle",
+        "_site",
+        "_drafts",
+        "node_modules",
+        "vendor",
+    ] {
         fs::create_dir_all(root.join(sub)).unwrap();
     }
     fs::write(root.join("index.md"), "# root").unwrap();
@@ -127,7 +156,11 @@ fn parallel_scan_is_deterministic_and_skips_symlinks_and_ignored_dirs() {
     fs::write(root.join("b/three.md"), "# 3").unwrap();
     fs::write(root.join("c/ignore.txt"), "skip").unwrap();
     fs::write(root.join(".git/nope.md"), "skip").unwrap();
+    fs::write(root.join(".github/nope.md"), "skip").unwrap();
+    fs::write(root.join(".bundle/nope.md"), "skip").unwrap();
     fs::write(root.join("_site/nope.md"), "skip").unwrap();
+    fs::write(root.join("_drafts/nope.md"), "skip").unwrap();
+    fs::write(root.join("vendor/nope.md"), "skip").unwrap();
     symlink(outside.join("secret.md"), root.join("a/link.md")).unwrap();
     symlink(&outside, root.join("linked_dir")).unwrap();
 
@@ -209,15 +242,10 @@ fn search_shards_group_by_language_sort_deterministically_and_strip_html() {
     let out = emit_search_shards("en", "/sub/", &entries);
     assert_eq!(out.shard_count, 2);
     let names: Vec<&str> = out.files.iter().map(|(n, _)| n.as_str()).collect();
-    assert_eq!(
-        names,
-        vec!["search.json", "search-en.json", "search-ko.json"]
-    );
+    assert_eq!(names, vec!["search.json", "ko/search.json"]);
 
     let def: serde_json::Value = serde_json::from_str(&out.files[0].1).unwrap();
-    let en: serde_json::Value = serde_json::from_str(&out.files[1].1).unwrap();
-    let ko: serde_json::Value = serde_json::from_str(&out.files[2].1).unwrap();
-    assert_eq!(def, en);
+    let ko: serde_json::Value = serde_json::from_str(&out.files[1].1).unwrap();
     assert_eq!(def[0]["url"], "/sub/a/");
     assert_eq!(def[1]["url"], "/sub/z/");
     assert_eq!(def[1]["headings"][0], "H1");

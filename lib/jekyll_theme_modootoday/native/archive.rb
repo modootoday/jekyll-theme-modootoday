@@ -2,16 +2,18 @@
 
 require "digest"
 require "fileutils"
+require "json"
 require "net/http"
 require "open3"
+require "rbconfig"
 require "rubygems/package"
 require "uri"
 require "zlib"
 
 module JekyllThemeModootoday
   module Native
-    # HTTPS download, SHA-256 checksum, Sigstore attestation, and safe tar extraction
-    # for attested native FFI/CLI release bundles (adr:modootoday/20261225163502).
+    # HTTPS download, SHA-256 checksum, Sigstore attestation, safe tar extraction,
+    # and post-extract manifest verification for native bundles (adr:modootoday/20261225163502).
     module Archive
       REPO = "modootoday/jekyll-theme-modootoday"
       MAX_DOWNLOAD_BYTES = 128 * 1024 * 1024
@@ -21,8 +23,7 @@ module JekyllThemeModootoday
       def safe_entry_path!(name)
         s = name.to_s
         raise "unsafe tar entry: #{s.inspect}" if s.empty? || s.start_with?("/") || s.include?("\\") || s.include?("\0")
-        parts = s.split("/")
-        raise "unsafe tar entry: #{s.inspect}" if parts.any? { |p| p.empty? || p == "." || p == ".." }
+        raise "unsafe tar entry: #{s.inspect}" if s.split("/").any? { |p| p.empty? || p == "." || p == ".." }
 
         s
       end
@@ -31,9 +32,7 @@ module JekyllThemeModootoday
         cur = File.expand_path(base)
         loop do
           raise "refusing symlink: #{cur}" if File.symlink?(cur)
-          parent = File.dirname(cur)
-          break if parent == cur
-
+          break if (parent = File.dirname(cur)) == cur
           cur = parent
         end
       end
@@ -53,6 +52,34 @@ module JekyllThemeModootoday
         raise "SHA-256 mismatch for #{expected_name}: expected #{expected}, got #{actual}" unless actual == expected
       end
 
+      def verify_manifest!(dest_dir, expected_version: nil, expected_target: nil)
+        manifest_path = File.join(dest_dir, "manifest.json")
+        reject_symlinks!(manifest_path)
+        raise "missing manifest.json in #{dest_dir}" unless File.file?(manifest_path)
+
+        manifest = JSON.parse(File.read(manifest_path, encoding: "UTF-8"))
+        raise "invalid manifest.json: expected object" unless manifest.is_a?(Hash)
+        raise "manifest version mismatch: expected #{expected_version}, got #{manifest['version']}" if expected_version && manifest["version"] != expected_version
+        raise "manifest target mismatch: expected #{expected_target}, got #{manifest['target']}" if expected_target && manifest["target"] != expected_target
+
+        sums = manifest["sha256"]
+        raise "invalid manifest.json: missing sha256 map" unless sums.is_a?(Hash) && !sums.empty?
+
+        sums.each do |rel, expected|
+          safe_rel = safe_entry_path!(rel)
+          raise "malformed manifest checksum for #{safe_rel}" unless expected.is_a?(String) && expected.match?(/\A[0-9a-f]{64}\z/)
+
+          full = File.join(dest_dir, safe_rel)
+          reject_symlinks!(full)
+          raise "missing file listed in manifest.json: #{safe_rel}" unless File.file?(full)
+          actual = Digest::SHA256.file(full).hexdigest
+          raise "manifest SHA-256 mismatch for #{safe_rel}: expected #{expected}, got #{actual}" unless actual == expected
+        end
+        manifest
+      rescue JSON::ParserError => e
+        raise "invalid manifest.json: #{e.message}"
+      end
+
       def extract_safe(tarball_path, dest_dir)
         reject_symlinks!(dest_dir)
         FileUtils.mkdir_p(dest_dir)
@@ -64,13 +91,11 @@ module JekyllThemeModootoday
                 rel = safe_entry_path!(entry.full_name.sub(%r{\A\./}, "").chomp("/"))
                 out = File.join(dest_dir, rel)
                 reject_symlinks!(out)
-                if entry.directory?
-                  FileUtils.mkdir_p(out)
-                else
-                  FileUtils.mkdir_p(File.dirname(out))
-                  File.binwrite(out, entry.read.to_s)
-                  File.chmod(0o755, out) if rel.start_with?("bin/", "lib/") && !RbConfig::CONFIG["host_os"].match?(/mswin|mingw/i)
-                end
+                next FileUtils.mkdir_p(out) if entry.directory?
+
+                FileUtils.mkdir_p(File.dirname(out))
+                File.binwrite(out, entry.read.to_s)
+                File.chmod(0o755, out) if rel.start_with?("bin/", "lib/") && !RbConfig::CONFIG["host_os"].match?(/mswin|mingw/i)
               end
             end
           end
@@ -84,9 +109,7 @@ module JekyllThemeModootoday
         body = +""
         Net::HTTP.start(uri.host, uri.port, use_ssl: true, open_timeout: 10, read_timeout: 30) do |h|
           h.request_get(uri.request_uri) do |res|
-            if res.is_a?(Net::HTTPRedirection) && res["location"]
-              return fetch_https(URI.join(url, res["location"]).to_s, limit: limit - 1, max_bytes: max_bytes)
-            end
+            return fetch_https(URI.join(url, res["location"]).to_s, limit: limit - 1, max_bytes: max_bytes) if res.is_a?(Net::HTTPRedirection) && res["location"]
             raise "HTTP #{res.code} for #{url}" unless res.is_a?(Net::HTTPSuccess)
 
             res.read_body do |chunk|
@@ -101,17 +124,16 @@ module JekyllThemeModootoday
       def find_gh
         names = RbConfig::CONFIG["host_os"].match?(/mswin|mingw|cygwin/i) ? %w[gh.exe gh] : %w[gh]
         ENV.fetch("PATH", "").split(File::PATH_SEPARATOR).each do |dir|
-          names.each do |n|
-            p = File.join(dir, n)
-            return p if File.file?(p) && File.executable?(p)
-          end
+          names.each { |n| p = File.join(dir, n); return p if File.file?(p) && File.executable?(p) }
         end
         nil
       end
 
-      def verify_attestation!(tarball_path, bundle_path, version)
+      def verify_attestation!(tarball_path, bundle_path, version, require_attest: false)
         gh = find_gh
         unless gh
+          raise "gh CLI not found; Sigstore attestation required (--require-attest)" if require_attest
+
           warn "jekyll-modootoday-native: warning: gh CLI not found; skipping Sigstore attestation check"
           return true
         end

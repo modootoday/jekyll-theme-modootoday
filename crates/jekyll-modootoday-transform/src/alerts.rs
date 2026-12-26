@@ -3,8 +3,12 @@ use std::collections::BTreeMap;
 use jekyll_modootoday_core::escape_html;
 
 const ALERT_TYPES: &[&str] = &["note", "tip", "important", "warning", "caution"];
-const SEP_INDENTED: &str = "<blockquote>\n  <p>[!";
-const SEP_COMPACT: &str = "<blockquote>\n<p>[!";
+const SEPS: &[&str] = &[
+    "<blockquote>\r\n  <p>[!",
+    "<blockquote>\r\n<p>[!",
+    "<blockquote>\n  <p>[!",
+    "<blockquote>\n<p>[!",
+];
 
 /// Converts GitHub-style alert blockquotes (`[!NOTE|TIP|IMPORTANT|WARNING|CAUTION]`,
 /// case-insensitive) to `blockquote.mt-callout` matching `components.html`.
@@ -14,11 +18,11 @@ pub fn transform_alerts(
     labels: &BTreeMap<String, String>,
     icons: &BTreeMap<String, String>,
 ) -> String {
-    if !html.contains(SEP_INDENTED) && !html.contains(SEP_COMPACT) {
+    if !SEPS.iter().any(|s| html.contains(s)) {
         return html.to_owned();
     }
     let mut out = html.to_owned();
-    for marker_sep in [SEP_INDENTED, SEP_COMPACT] {
+    for &marker_sep in SEPS {
         if out.contains(marker_sep) {
             out = apply_sep(&out, marker_sep, labels, icons);
         }
