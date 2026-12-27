@@ -31,14 +31,14 @@ jekyll-theme-modootoday standard GitHub Flavored Markdown ko ek saaf suthri docu
 ### remote_theme
 
 ```yaml
-remote_theme: modootoday/jekyll-theme-modootoday@v2.13.0
+remote_theme: modootoday/jekyll-theme-modootoday@v2.14.0
 plugins: [jekyll-remote-theme]
 ```
 
 ### Gemfile
 
 ```ruby
-gem "jekyll-theme-modootoday", "~> 2.13"
+gem "jekyll-theme-modootoday", "~> 2.14"
 ```
 
 ### _config.yml

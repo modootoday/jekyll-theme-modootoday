@@ -6,6 +6,12 @@ The content rules have their own version header (`md-components v1`) in [RULES.m
 
 ## [Unreleased]
 
+## [2.14.0] - 2026-12-27
+
+Visual: install pins update to `2.14.0` across docs home and install guides; docs `reference/changelog` gains the 2.14.0 entry; docs `configuration` grows for the `2.14` comments, A2A, OpenAPI 3.2, and shortlink rows; no unintended visual changes to starter demos.
+
+2.14.0 closes the `2.13.0` follow-ups (localizing `backlinks-global.js` with 7 new keys across all 30 locales / 327 keys, moving `backlinks-global.test.js` into `npm test`, and hardening `math.html` and `figures.rb` backslash/code-fence handling) and wires `_data/image_dims.yml` loading plus native `c:` sections (`callout`, `cards`/`features`, `steps`, `faq`) into the optional pure-safe Rust streaming pipeline while keeping `ABI_VERSION = 1` and zero new Cargo dependencies. It adds OpenAPI 3.2 support (`QUERY` method, `itemSchema` streaming media types, cycle-safe hierarchical `tags` breadcrumbs, and schema symlink guards), additive A2A Agent Card v1.0 fields (`supportedInterfaces` and RFC 7515/8785 JWS `signatures` alongside the `0.3.0` default), and opt-in click-to-load scriptless Bluesky/Mastodon JSON comment facades under strict CSP (`textContent`-only DOM, 256 KiB cap, 8s timeout, `redirect: "error"`, with `comments.css` gzip cap aligned at `768 B`). It also ships deterministic shortlinks (`modootoday-stubs SRC --shortlinks` generating `/s/<id>/` static redirects, `_data/shortlinks.yml`, and a `page-actions` "Copy short link" button), an opt-in `maintenance.yml.erb` workflow template, and the EN/KO/JA `maintenance-workflow` recipe under `docs/recipes/system/`.
+
 ### Added
 
 - Wire Rust image dims/sections, add OpenAPI 3.2, A2A v1.0, social comments, and shortlinks
@@ -1203,7 +1209,8 @@ Internal development milestones, never released. They are all part of 1.0.0.
 - Example: `sass.silence_deprecations: [import]` for Dart Sass; `llms.txt` per language generated instead of hand-written.
 - Raw `<name>.md` copies in `_site` on GitHub Pages: caused by content files without front matter (rendered by `jekyll-optional-front-matter` and also copied). Front matter is now required and checked.
 
-[Unreleased]: https://github.com/modootoday/jekyll-theme-modootoday/compare/v2.13.0...HEAD
+[Unreleased]: https://github.com/modootoday/jekyll-theme-modootoday/compare/v2.14.0...HEAD
+[2.14.0]: https://github.com/modootoday/jekyll-theme-modootoday/releases/tag/v2.14.0
 [2.13.0]: https://github.com/modootoday/jekyll-theme-modootoday/releases/tag/v2.13.0
 [2.12.0]: https://github.com/modootoday/jekyll-theme-modootoday/releases/tag/v2.12.0
 [2.11.2]: https://github.com/modootoday/jekyll-theme-modootoday/releases/tag/v2.11.2

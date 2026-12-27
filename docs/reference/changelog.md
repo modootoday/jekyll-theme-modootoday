@@ -11,6 +11,15 @@ last_modified_at: 2026-12-27T09:53:25+00:00
 Every release, newest first, with the opening words of each change. The full entries, with the reasons and the decisions they cite, are in [CHANGELOG.md](https://github.com/modootoday/jekyll-theme-modootoday/blob/main/CHANGELOG.md); each version links its release on GitHub. To move a site to a newer release, read [Migrate and upgrade](../guides/upgrade.md). Feed readers can follow [this list as Atom](../changelog.xml), one entry per release, or [GitHub's releases feed](https://github.com/modootoday/jekyll-theme-modootoday/releases.atom).
 
 <!-- spec:docs-index:begin -->
+## 2.14
+
+### [2.14.0](https://github.com/modootoday/jekyll-theme-modootoday/releases/tag/v2.14.0) – 2026-12-27
+
+2.14.0 closes the `2.13.0` follow-ups (localizing `backlinks-global.js` with 7 new keys across all 30 locales / 327 keys, moving `backlinks-global.test.js` into `npm test`, and hardening `math.html` and `figures.rb`…
+
+- **Added (1)**
+  - Wire Rust image dims/sections, add OpenAPI 3.2, A2A v1.0, social comments, and shortlinks
+
 ## 2.13
 
 ### [2.13.0](https://github.com/modootoday/jekyll-theme-modootoday/releases/tag/v2.13.0) – 2026-12-27
