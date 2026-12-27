@@ -6,6 +6,12 @@ The content rules have their own version header (`md-components v1`) in [RULES.m
 
 ## [Unreleased]
 
+## [2.13.0] - 2026-12-27
+
+Visual: install pins update to `2.13.0` across docs home and install guides; docs `reference/changelog` gains the 2.13.0 entry; non-`doc` content layouts now render `summary:` and `sources:` blocks (expected height growth on `docs-plugins`, `docs-reference`, `docs-api`, `landing-pricing`, `landing-privacy`, and `landing-download`).
+
+2.13.0 adds build-time image dimensions (`modootoday-stubs SRC --image-dims` with shared PNG/GIF/WebP/JPEG/AVIF/SVG parsing and automatic `width`, `height`, and `decoding="async"` injection in Liquid and Rust), opt-in `modootoday.css: compact` stylesheet bundling (keeping `kind="css"` context sheets), and raised `print/paper.css` (`768 B`) and `filetree.css` (`640 B`) caps. It brings universal answer-first `summary:` and `sources:` rendering across 13 content layout families (plus directory self-details), upgrades the shared MCP bridge to `2026-07-28` stateless core with `server/discover` and SEP-2640 (`skills/list`, `skills/get`, backwards-compatible with `2025-03-26`), and dual-binds WebMCP to `document.modelContext` and `navigator.modelContext` with optional `waitForToolsUntil`. Authoring and native builds gain opt-in collapsible `c: filetree` (`collapse: true`), opt-in `backlinks_graph: global` (120-node capped dynamic import with semantic list fallback), inline static MathML (`$...$`), outer-quote stripping in `security.txt` checks, clearer empty-`url:` robots hints, and native Rust `c:` section rendering (`callout`, `cards`/`features`, `steps`, `faq`) while keeping `ABI_VERSION = 1` and zero new Cargo dependencies.
+
 ### Added
 
 - Lock in 14/14 strict AAA/TT gates and complete Wave 7 orbit cleanup
@@ -1193,7 +1199,8 @@ Internal development milestones, never released. They are all part of 1.0.0.
 - Example: `sass.silence_deprecations: [import]` for Dart Sass; `llms.txt` per language generated instead of hand-written.
 - Raw `<name>.md` copies in `_site` on GitHub Pages: caused by content files without front matter (rendered by `jekyll-optional-front-matter` and also copied). Front matter is now required and checked.
 
-[Unreleased]: https://github.com/modootoday/jekyll-theme-modootoday/compare/v2.12.0...HEAD
+[Unreleased]: https://github.com/modootoday/jekyll-theme-modootoday/compare/v2.13.0...HEAD
+[2.13.0]: https://github.com/modootoday/jekyll-theme-modootoday/releases/tag/v2.13.0
 [2.12.0]: https://github.com/modootoday/jekyll-theme-modootoday/releases/tag/v2.12.0
 [2.11.2]: https://github.com/modootoday/jekyll-theme-modootoday/releases/tag/v2.11.2
 [2.11.1]: https://github.com/modootoday/jekyll-theme-modootoday/releases/tag/v2.11.1

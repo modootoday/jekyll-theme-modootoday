@@ -11,6 +11,20 @@ last_modified_at: 2026-12-27T01:18:05+00:00
 Every release, newest first, with the opening words of each change. The full entries, with the reasons and the decisions they cite, are in [CHANGELOG.md](https://github.com/modootoday/jekyll-theme-modootoday/blob/main/CHANGELOG.md); each version links its release on GitHub. To move a site to a newer release, read [Migrate and upgrade](../guides/upgrade.md). Feed readers can follow [this list as Atom](../changelog.xml), one entry per release, or [GitHub's releases feed](https://github.com/modootoday/jekyll-theme-modootoday/releases.atom).
 
 <!-- spec:docs-index:begin -->
+## 2.13
+
+### [2.13.0](https://github.com/modootoday/jekyll-theme-modootoday/releases/tag/v2.13.0) – 2026-12-27
+
+2.13.0 adds build-time image dimensions (`modootoday-stubs SRC --image-dims` with shared PNG/GIF/WebP/JPEG/AVIF/SVG parsing and automatic `width`, `height`, and `decoding="async"` injection in Liquid and Rust),…
+
+- **Added (2)**
+  - Lock in 14/14 strict AAA/TT gates and complete Wave 7 orbit cleanup
+  - Add auto image dims, css compact, universal AEO, MCP 2026-07-28, UX, and native sections
+- **Fixed (3)**
+  - Update starter-gitlinks to PR flow, fix starters.yml checks, sync saas CLS fix
+  - Update workflow_test permissions and sync docs CLS fix
+  - Replace regex SVG tag scan and match dart-sass attribute quoting
+
 ## 2.12
 
 ### [2.12.0](https://github.com/modootoday/jekyll-theme-modootoday/releases/tag/v2.12.0) – 2026-12-27
