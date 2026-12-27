@@ -6,6 +6,7 @@ use serde::{Deserialize, Serialize};
 use crate::alerts::transform_alerts;
 use crate::badges::transform_badges;
 use crate::figures::transform_figures;
+use crate::image_dims::transform_image_dims;
 use crate::kbd::transform_kbd;
 
 #[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq)]
@@ -23,6 +24,10 @@ pub struct TransformRequest {
     pub labels: BTreeMap<String, String>,
     #[serde(default)]
     pub icons: BTreeMap<String, String>,
+    #[serde(default)]
+    pub image_dims: BTreeMap<String, [u32; 2]>,
+    #[serde(default)]
+    pub baseurl: String,
 }
 
 fn default_true() -> bool {
@@ -43,6 +48,9 @@ pub fn transform_html(req: &TransformRequest) -> TransformResult {
     }
     if req.kbd {
         out = transform_kbd(&out);
+    }
+    if !req.image_dims.is_empty() {
+        out = transform_image_dims(&out, &req.image_dims, &req.baseurl);
     }
     if req.figure {
         out = transform_figures(&out, req.paper_print, &req.labels);

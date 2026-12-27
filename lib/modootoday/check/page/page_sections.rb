@@ -83,12 +83,17 @@ module Modootoday
           params = spec["params"] || {}
           Slots.check_section(errs, r, i, s["c"], spec["slots"], sec_md[i])
           (ctx.part_uses[s["c"]] ||= []) << r if spec.is_a?(Hash) && spec["parts"].is_a?(Array)
-          (s.keys - %w[c name visual decor reveal bleed script poster filter nosnippet print]).each do |k|
+          base_keys = %w[c name visual decor reveal bleed script poster filter nosnippet print]
+          base_keys += %w[collapse open] if s["c"] == "filetree"
+          (s.keys - base_keys).each do |k|
             # with visual:, other keys are the visual include's own params (include.section.<key>)
             next if !params.key?(k) && s.key?("visual")
             next errs << "#{r}: sections[#{i}] #{s['c']}: unknown param '#{k}'" unless params.key?(k)
             allowed = params[k].is_a?(Hash) && params[k]["allowed"]
             errs << "#{r}: sections[#{i}] #{s['c']}.#{k}=#{s[k].inspect} not in #{allowed.inspect}" if allowed && !allowed.include?(s[k])
+          end
+          if s["c"] == "filetree"
+            %w[collapse open].each { |bk| errs << "#{r}: sections[#{i}] filetree.#{bk} must be true or false" if s.key?(bk) && ![true, false].include?(s[bk]) }
           end
           params.each do |k, p|
             errs << "#{r}: sections[#{i}] #{s['c']}: missing required param '#{k}'" if p.is_a?(Hash) && p["required"] && !s.key?(k)

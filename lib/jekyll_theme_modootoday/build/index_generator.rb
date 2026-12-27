@@ -37,13 +37,16 @@ module JekyllThemeModootoday
         def_lang = site.config["lang"].to_s.empty? ? "en" : site.config["lang"].to_s
         baseurl = site.config["baseurl"].to_s.chomp("/")
 
-        {
+        backlinks = builder.build_backlinks(all_docs, baseurl)
+        idx = {
           "version" => builder::SCHEMA_VERSION,
           "page_urls_bar" => page_urls.empty? ? "||" : "|#{page_urls.join('|')}|",
           "twins" => builder.build_twins(all_docs, page_urls, static_paths),
-          "backlinks" => builder.build_backlinks(all_docs, baseurl),
+          "backlinks" => backlinks,
           "crumbs" => builder.build_crumbs(all_docs, by_url, def_lang)
         }
+        idx["global_graph"] = builder.build_global_graph(backlinks, by_url) if site.config.dig("modootoday", "backlinks_graph") == "global"
+        idx
       end
 
       private

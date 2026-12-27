@@ -4,6 +4,7 @@ require_relative "i18n/lag"
 require_relative "federation/runner"
 require_relative "versions/snapshot"
 require_relative "precompute/builder"
+require_relative "precompute/image_dims"
 require_relative "eject/runner"
 require_relative "search/vectors"
 require_relative "skills/theme_skill"
@@ -45,7 +46,7 @@ module Modootoday
         ["--version", "print the gem version and the rules version, such as `modootoday-stubs 1.13.0 (rules md-components v1)`"],
       ].freeze
       KINDS = { "--twins" => :twins, "--aliases" => :aliases, "--records" => :records, "--pwa" => :pwa, "--last-modified" => :last_modified, "--source-revs" => :source_revs }.freeze
-      FLAGS = (KINDS.keys + %w[--write --check --no-prune --prune --json --quiet --samples --try-it --translation-lag --precompute --federate --noindex --force --search-vectors --agent-skill]).freeze
+      FLAGS = (KINDS.keys + %w[--write --check --no-prune --prune --json --quiet --samples --try-it --translation-lag --precompute --image-dims --federate --noindex --force --search-vectors --agent-skill]).freeze
 
       module_function
 
@@ -62,6 +63,7 @@ module Modootoday
         src = pos.first
         return I18nLag.run(src, json: opts.include?("--json"), check: opts.include?("--check")) if opts.include?("--translation-lag")
         return Precompute::Builder.run(src, opts) if opts.include?("--precompute")
+        return Precompute::ImageDims.run(src, opts) if opts.include?("--image-dims")
         return Federation::Runner.run(src, opts) if opts.include?("--federate")
         return Versions::Snapshot.run(src, v[:snap], v[:out], opts) if v[:snap]
         return Eject::Runner.run(src, v[:eject], opts) if v[:eject]

@@ -1,0 +1,8 @@
+---
+# md-components v1 — jekyll-theme-modootoday bundled component sheets (modootoday.css: compact).
+# Bundles every component row of assets/registry.html into one file; shadow this file to customise.
+---
+{%- include modootoday/css-config.html registry=true -%}
+$mt-css-layers: {{ mt_css_layers }};
+@import "modootoday/sheet";
+{% for _r in mt_asset_rows %}{% assign _c = _r | split: "|" %}{% if _c[1] == "component" %}{% assign _rn = _c[0] %}{% include modootoday/assets/imports.html row=_rn %}{% endif %}{% endfor %}

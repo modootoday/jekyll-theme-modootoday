@@ -2,11 +2,11 @@
 lang: ja
 permalink: /ja/guides/upgrade/
 translation_of: true
-source_rev: sha256:6e3a1f49287d
+source_rev: sha256:7b7971da93b5
 nav_order: 30
 title: 移行とアップグレード
 description: 別の Jekyll テーマからサイトを移す方法、既存のプロジェクトにテーマを導入する方法、バージョン間でアップグレードするときに変える点を順に説明します。
-last_modified_at: 2026-12-26T23:22:57+00:00
+last_modified_at: 2026-12-27T07:53:57+00:00
 ---
 # 移行とアップグレード
 
@@ -89,6 +89,7 @@ Markdown 版はスタブファイル、プラグイン、ソースモードの�
 | 2.9 | 2.10 | `~> 2.10` に固定する（`remote_theme` では `@v2.10.0`）。非破壊のオプトイン追加で、ページの修正は不要です。 |
 | 2.10 | 2.11 | `~> 2.11` に固定する（`remote_theme` では `@v2.11.0`）。単独実行パリティ・標準・フロントエンド強化・文書改善で、ページの修正は不要です。 |
 | 2.11 | 2.12 | `~> 2.12` に固定する（`remote_theme` では `@v2.12.0`）。非破壊の修正（`doc_reading_time` の挿入順、クラシック Pages 互換の `SKILL.md.txt`、Track A PDF 権限ガード）と AAA スタータースコアカード・テンプレート追加で、ページの修正は不要です。 |
+| 2.12 | 2.13 | `~> 2.13` に固定する（`remote_theme` では `@v2.13.0`）。非破壊の追加（`--image-dims`、`css: compact`、汎用 `summary:`/`sources:`、MCP `2026-07-28` + SEP-2640、WebMCP 二重バインディング、折りたたみ `c: filetree`、`backlinks_graph: global`、インライン静的 MathML、Rust ネイティブ `c:` セクション、`parse_security_txt` 引用符除去）で、ページの修正は不要です。 |
 
 どのアップグレードでもページの修正は不要です。各バージョンで加わったもの:
 
@@ -132,6 +133,7 @@ Markdown 版はスタブファイル、プラグイン、ソースモードの�
 - 2.10: 任意のオフラインハイブリッド検索（`modootoday.search.hybrid`、`chrome/search/hybrid.js` BM25F + 任意 `search-vec.json` コサインとバイグラムフォールバック）、任意のサンドボックス JS コンソール実行機能（`modootoday.code_run`、`src/components/content/code-run/`、Trusted Types `modootoday-code-run`、`sandbox="allow-scripts"`）、`layout: mcp-card` の `format: sep-1649`（既存のフラット JSON 互換維持）、`modootoday-check --code-lint`・`--doc-drift[=MANIFEST]`、Rust ネイティブ `--theme-root=DIR`・`--emit-feeds`・`--no-feeds`（単独 `feed.xml`/`feed.json`/`robots.txt` と増分テーマ・サイトアセットコピー）、JS アセット上限の適正化（`59` コンポーネント）を追加します。既存の `2.9` 既定値は変わりません。
 - 2.11: Cloudflare `Content-Signal`（`layout: robots` の `content_signal: {ai_train, search, ai_input}`）、任意の W3C `layout: tdmrep`（`/.well-known/tdmrep.json`）、SARIF 2.1.0 監査出力（`modootoday-check --report=sarif --output=PATH` とネイティブ `--report=sarif`）、オフライン Int8 ベクトル生成（`modootoday-stubs --search-vectors`、`jekyll-modootoday --emit-vectors`）、公式テーマスキル生成（`modootoday-stubs --agent-skill`）、事前コンパイル CSS バンドル（`script/assets/css-bundle.rb`、`--css-dir`）、ネイティブ単独パリティ（`--site-url`、`--no-twins`、`--no-diff-cache`、`--llms-budget`、`--freshness`）、CI の `QA_TT=1` 強制監査、機能別 CSS シート 9 件、30 言語 JS ラベルを追加します。既存の `2.10` 既定値は変わりません。
 - 2.12: `_layouts/doc.html` の `doc_reading_time` 挿入を `sections.html` 実行後（`.mt-summary` があればその直後、なければ `</h1>` の直後）へ移し、`.mt-hero-lead`・`.mt-hero-plain`・`<h1>` -> `.mt-summary` の隣接関係を保ちます（`adr:modootoday/20261226220001`）。`ThemeSkill`（`--agent-skill`）をクラシック Pages 互換の `SKILL.md.txt`（`layout: null`、`index.json` の SHA-256 と一致する生 Markdown バイト列）へ切り替え、`modootoday-check` のバイトダイジェスト検証と `script/release-prep` 自動同期を追加します。Track A `pages-pdf.yml.erb` の `_site/` 所有権ガードを含め、AAA スターターエンジン（`adr:modootoday/20261226220002`: `modootoday-check --aaa` のテキスト/JSON/SARIF スコアカード、既定は助言・`AAA_STRICT=1` で失敗する `rake starters:aaa`、`>= 2.12.0` ゲートのスターター `pwa`/`search-vectors`/`agent-skill` スタブ同期、AAA オンボーディング `README.md.erb` `<=150L`、`pages.yml.erb` の `search-vectors --check`、`csp: true` スターターの `QA_TT=1` 監査）を追加します。既存の `2.11` 既定値は変わりません。
+- 2.13: ビルド時 `modootoday-stubs SRC --image-dims [--write|--check]`（AVIF `ispe` ボックス解析対応の共有 `Modootoday::ImageSize`、ソート済み `_data/image_dims.yml`、Liquid・`jekyll-modootoday-transform` 自動 `width`/`height`/`decoding="async"` 注入、`ABI_VERSION = 1`）、任意の `modootoday.css: compact` モード（`modootoday-components.css` + 条件付き `modootoday-sections.css`）、`print/paper.css` gzip 上限の引き上げ（`768 B`）（`adr:modootoday/20261227073001`）；全 13 コンテンツレイアウトファイルへの汎用 `summary:`/`sources:` 描画（`detail` は `project`、`case-study`、`job`、`event`、`episode`、`record` を含み、ほかに `directory`、`reference`、`course`、`book`、`changelog`、`glossary`、`roadmap`、`feature`、`download`、`pricing`、`legal`。`answer.rb` の `SUPPORTED` は `status` も含む）と重複防止ガード（`adr:modootoday/20261227073002`）；MCP `2026-07-28` ステートレスコア（`server/discover`、`MCP-Protocol-Version` ヘッダーネゴシエーション、`2025-03-26` 互換）、SEP-2640 `skills/list`・`skills/get` RPC、`layout: mcp-card` への追加型 `protocolVersions`、WebMCP 二重バインディング（`document.modelContext ?? navigator.modelContext` + 任意 `waitForToolsUntil`、`search.js` 遅延 import ガード拡張）（`adr:modootoday/20261227073003`）；任意の JS なし折りたたみ `c: filetree`（`collapse: true`、任意 `open: true`）、任意の `modootoday.backlinks_graph: global`（上限 120 ノード、`backlinks-global.js` 動的 import、セマンティックフォールバック一覧）、`modootoday.math.mode: static` でのインライン静的 MathML（`$...$`、`kind: "inline"`、`<span class="mt-math-inline">`）（`adr:modootoday/20261227073004`）；`parse_security_txt` の外側引用符除去、空 `url:` の `robots.txt` Sitemap 案内改善、Rust ネイティブ `c:` セクション描画（`crates/jekyll-modootoday-render/src/standalone/sections.rs`: `callout`、`cards`/`features`、`steps`、`faq`）（`adr:modootoday/20261227073005`）を追加します。既存の `2.12` 既定値は変わりません。
 
 `##` 見出しより少ない `sections:` 項目を許していた 1.0 以前の草案を使っていたなら、残りの見出しごとに `notes` のような名前だけを足してください。今は数が一致する必要があり、`modootoday-check` がページと両方の数を報告します。
 

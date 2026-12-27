@@ -1,7 +1,9 @@
-// Shared MCP 2025-03-26 tool schemas, prompt templates, and linear parsers (adr:modootoday/20261225014503).
+// Shared MCP 2026-07-28 / 2025-03-26 tool schemas, prompt templates, and linear parsers (adr:modootoday/20261225014503, 20261227073003).
+import { LATEST_PROTOCOL_VERSION, SUPPORTED_PROTOCOL_VERSIONS } from "./discover.mjs";
 import { MAX_LIMIT, hasControlOrBackslash, safePath } from "./utf8.mjs";
 
-export const PROTOCOL_VERSION = "2025-03-26";
+export const PROTOCOL_VERSION = LATEST_PROTOCOL_VERSION;
+export { SUPPORTED_PROTOCOL_VERSIONS };
 export const RESOURCE_PREFIX = "modootoday://";
 export const HTTP_METHODS = ["get", "post", "put", "patch", "delete", "head", "options"];
 

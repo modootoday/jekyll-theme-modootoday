@@ -16,7 +16,7 @@ record's facts after the head and its Markdown body before the page body (modoot
 {%- assign _kbd = false -%}{%- if mt_components contains "kbd" -%}{%- assign _kbd = true -%}{%- endif -%}
 {%- capture _pkgs %}{% if page.packages %}{% include modootoday/docs-extra/packages.html items=page.packages caption=page.packages_title compact=page.packages_compact %}{% endif %}{% endcapture -%}
 <article aria-labelledby="mt-dx-title"{% if page.sidebar %} class="mt-dx-api"{% endif %}>
-{%- include modootoday/docs-extra/head.html %}
+{%- include modootoday/docs-extra/head.html %}{%- include modootoday/doc/answer-marks.html -%}{%- unless content contains mt_mark_summary -%}{%- include modootoday/doc/summary.html -%}{%- endunless -%}
 {%- if page.record %}{% include modootoday/records/lookup.html %}{% include modootoday/records/facts.html %}{% endif %}
 {%- if page.sidebar and page.members.size > 0 %}
 <nav class="mt-dx-side" aria-label="{{ mt_t_layouts_contents }}"><ul>
@@ -42,5 +42,5 @@ record's facts after the head and its Markdown body before the page body (modoot
 {%- if m.text %}{{ m.text | markdownify }}{% endif %}
 {%- if m.since or m.deprecated %}<p class="mt-dx-meta">{% if m.since %}{{ mt_t_layouts_version }} {{ m.since }}{% endif %}{% if m.deprecated %}{% if m.since %} · {% endif %}<strong class="mt-dx-warn">{{ m.deprecated }}</strong>{% endif %}</p>{% endif %}
 </section>
-{%- endfor %}
+{%- endfor %}{%- unless content contains mt_mark_sources or content contains mt_mark_news_sources -%}{%- include modootoday/doc/sources.html -%}{%- endunless %}
 </article>

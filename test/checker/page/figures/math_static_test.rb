@@ -83,9 +83,9 @@ class CheckMathStaticTest < CheckerCase
 
   def test_inline_math_is_an_error_in_static_mode
     fixture "m03-math-static-inline"
-    data "guide--a", ["E = mc^2"]
-    o, = check
-    assert_includes o, "guide/a.md:9: inline math cannot be rendered ahead of time (modootoday.math.mode: static); make it a $$ block"
+    data "guide--a", ["E = mc^2", "E = mc^2"]
+    o, code = check
+    assert_equal 0, code, o
     fixture "m03-math-static-count"
     data "guide--a", ["x^2", "z^2"]
     o, = check

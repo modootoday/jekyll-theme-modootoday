@@ -38,6 +38,10 @@ export function init(root) {
   root.querySelectorAll("[data-mt-bl-graph]").forEach((mount) => {
     if (mount.dataset.mtBlGraphReady) { return; }
     mount.dataset.mtBlGraphReady = "1";
+    if (mount.dataset.mtBlMode === "global") {
+      import("./backlinks-global.js").then((m) => m.mountGlobal(mount)).catch(() => {});
+      return;
+    }
     const nav = mount.closest(".mt-backlinks") || mount.parentElement;
     const links = nav ? [...nav.querySelectorAll(".mt-backlinks-list a[href]")] : [];
     const items = links.map((a) => ({ href: a.getAttribute("href") || "", label: (a.textContent || "").trim() || a.getAttribute("href") || "" }))

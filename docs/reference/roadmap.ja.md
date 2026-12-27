@@ -2,11 +2,11 @@
 lang: ja
 permalink: /ja/reference/roadmap/
 translation_of: true
-source_rev: sha256:b89cf7250ee4
+source_rev: sha256:f46b8cf4578f
 nav_order: 50
 title: ロードマップ
 description: テーマがいまサポートしている機能、動作する環境とバージョン、次に計画している作業のテーマをまとめます。進み具合はリポジトリの Issue で追えます。
-last_modified_at: 2026-12-26T08:41:38+00:00
+last_modified_at: 2026-12-27T07:53:57+00:00
 ---
 # ロードマップ
 
@@ -53,6 +53,8 @@ last_modified_at: 2026-12-26T08:41:38+00:00
 - `2.9.0` エージェント発見、エッジネゴシエーション、ナレッジ UX、完全 Tier-3 クローム: `layout: api-catalog`（RFC 9727 `/.well-known/api-catalog`）、`layout: agent-card`（A2A `/.well-known/agent-card.json`）、MCP SEP-1649 `/.well-known/mcp/server-card.json`、`pages.yml` `include-hidden-files: true` ガード、`modootoday-check --llms-budget[=TOKENS]`、デプロイ可能な `script/edge/markdown-negotiate.mjs` + Worker/Vercel/Deno アダプター、任意の `modootoday.link_preview`・`modootoday.backlinks_graph`、Rust ネイティブ `_config.yml` 既定値（`--title`/`--lang`/`--preset`）・完全 `--theme-shell` クローム・ループバック `/__mt_reload.js` 自動リロード。
 - `2.10.0` オフラインハイブリッド検索、サンドボックス JS 実行機能、文書テスト、SEP-1649 v1、Jekyll レス単独実行: 任意の `modootoday.search.hybrid`（`chrome/search/hybrid.js` BM25F + 任意 `search-vec.json` コサインとバイグラムフォールバック）、任意の `modootoday.code_run`（`src/components/content/code-run/`、Trusted Types `modootoday-code-run`、`sandbox="allow-scripts"`）、`layout: mcp-card` の `format: sep-1649`、`modootoday-check --code-lint`・`--doc-drift[=MANIFEST]`、Rust ネイティブ `--theme-root=DIR`・`--emit-feeds`・`--no-feeds`（単独 `feed.xml`/`feed.json`/`robots.txt` と増分テーマ・サイトアセットコピー）、JS アセット上限の適正化（`59` コンポーネント）。
 - `2.11.0` 全ギャップ解消 — 単独パリティ・標準・フロントエンド/TT セキュリティ・国際化・CI 強化: Cloudflare `Content-Signal`（`layout: robots` の `content_signal`）、任意の W3C `layout: tdmrep`（`/.well-known/tdmrep.json`）、SARIF 2.1.0（`--report=sarif --output=PATH`）、オフライン Int8 ベクトル生成（`--search-vectors`、`--emit-vectors`）、公式テーマスキル生成（`--agent-skill`、`docs/.well-known/agent-skills/` で公開）、事前コンパイル CSS バンドル（`script/assets/css-bundle.rb`、`--css-dir`）、ネイティブ単独パリティ（`--site-url`、`--no-twins`、`--no-diff-cache`、`--llms-budget`、`--freshness`）、CI の `QA_TT=1` 強制監査、機能別 CSS シート 9 件、30 言語 JS ラベル。
+- `2.12.0` テーマ堅牢化と AAA スターターエンジン: `sections.html` 実行後の `doc_reading_time` 挿入（`.mt-hero-lead`・`.mt-hero-plain`・`<h1>` -> `.mt-summary` 隣接関係保持）、クラシック Pages 互換の `SKILL.md.txt` スタブ（`layout: null`）と `modootoday-check` SHA-256 バイト検証・`script/release-prep` 同期、Track A PDF `_site/` 所有権ガード、`modootoday-check --aaa`（6 柱・100 点スコアカード、テキスト/JSON/SARIF）+ `rake starters:aaa`、`>= 2.12.0` ゲートのスタータースタブ同期（`pwa`、`search-vectors`、`agent-skill`）、AAA スターター `README.md.erb`（`<=150L`）、`search-vectors --check` ワークフローゲート、`csp: true` スターター `QA_TT=1` Trusted Types 監査。
+- `2.13.0` 自動画像寸法、汎用 AEO、MCP `2026-07-28`、執筆 UX、ネイティブ `c:` セクション: `modootoday-stubs SRC --image-dims`（共有 `Modootoday::ImageSize` + AVIF `ispe`、`_data/image_dims.yml`、Liquid/Rust `width`/`height`/`decoding="async"`）、`modootoday.css: compact` モード（`print/paper.css` 上限 `768 B`）、全 13 コンテンツレイアウトファイルへの汎用 `summary:`/`sources:`、MCP `2026-07-28` ステートレスコア（`server/discover`、`MCP-Protocol-Version`、SEP-2640 `skills/list`・`skills/get`、`layout: mcp-card` `protocolVersions`）、WebMCP 二重バインディング（`document.modelContext ?? navigator.modelContext`、`waitForToolsUntil`）、任意折りたたみ `c: filetree`、`modootoday.backlinks_graph: global`（上限 120 ノード、動的 import）、インライン静的 MathML（`$...$`）、`parse_security_txt` 引用符除去、空 `url:` の robots 案内改善、Rust ネイティブ `c:` セクション（`callout`、`cards`/`features`、`steps`、`faq`）。
 
 ## 互換性
 

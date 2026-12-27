@@ -35,11 +35,11 @@ domains:
     - { id: speculation-rules, name: Speculation Rules, version: draft, status: experimental, spec: "adr:modootoday/20261222021003", url: "https://wicg.github.io/nav-speculation/speculation-rules.html" }
   agent_protocols:
     - { id: llms-txt, name: llms.txt, version: v2, status: active, url: "https://llmstxt.org/" }
-    - { id: webmcp, name: "WebMCP (document.modelContext)", version: draft, status: experimental, spec: "adr:modootoday/20261219144501", url: "https://webmachinelearning.github.io/webmcp/" }
+    - { id: webmcp, name: "WebMCP (document.modelContext / navigator.modelContext)", version: draft, status: experimental, spec: "adr:modootoday/20261227073003", url: "https://webmachinelearning.github.io/webmcp/" }
     - { id: nlweb, name: NLWeb SchemaMap / Schema Feed, version: "0.1", status: experimental, url: "https://github.com/nlweb-ai/NLWeb" }
     - { id: sam, name: Static Agent Marketplace, version: "0.1.0-draft+0.2.0-draft", status: active, spec: "adr:modootoday/20261223091504", url: "https://static-agent-marketplace.org/spec/draft/" }
     - { id: agent-skills-discovery, name: Agent Skills Discovery, version: "0.2.0", status: experimental, spec: "adr:modootoday/20261223091504", url: "https://github.com/agentskills/agentskills" }
-    - { id: mcp, name: "Model Context Protocol (incl. SEP-1649 v1 server-card.json)", version: "2025-03-26", status: experimental, spec: "adr:modootoday/20261226032502", url: "https://modelcontextprotocol.io/specification/" }
+    - { id: mcp, name: "Model Context Protocol (incl. server/discover, SEP-2640 skills RPC, SEP-1649 server-card.json)", version: "2026-07-28+2025-03-26", status: experimental, spec: "adr:modootoday/20261227073003", url: "https://modelcontextprotocol.io/specification/" }
     - { id: a2a, name: "Agent2Agent (A2A) Agent Card", version: "0.3.0", status: experimental, spec: "adr:modootoday/20261225233501", url: "https://a2a-protocol.org/" }
     - { id: json-schema, name: JSON Schema, version: "2020-12", status: experimental, spec: "adr:modootoday/20261225014505", url: "https://json-schema.org/specification" }
     - { id: microformats2, name: Microformats2, version: living, status: experimental, spec: "adr:modootoday/20261225014506", url: "https://microformats.org/wiki/microformats2" }

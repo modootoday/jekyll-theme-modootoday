@@ -86,6 +86,7 @@ Titles/labels: modootoday/i18n.html (site _data/i18n, theme catalog, English).
     {%- endfor -%}{%- endcapture -%}
   {%- endif -%}{%- endfor -%}
 {%- endif -%}
+{%- if site.data.image_dims -%}{%- capture _c %}{% include modootoday/markdown/figures/image-dims.html html=_c %}{% endcapture -%}{%- endif -%}
 {%- assign _zm = false -%}{%- if site.modootoday.zoom == true -%}{%- assign _zm = true -%}{%- endif -%}
 {%- if page.zoom == true -%}{%- assign _zm = true -%}{%- elsif page.zoom == false -%}{%- assign _zm = false -%}{%- endif -%}
 {%- if include.figure and _c contains "<p><img " -%}

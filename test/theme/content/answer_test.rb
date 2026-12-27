@@ -21,13 +21,13 @@ class AnswerTest < Minitest::Test
     "t/badlist.md" => ["title: Bad list\nsources: \"https://example.com\"\n"],
     "t/multi.md" => ["title: Multi\nsummary: |\n  First line\n  second line.\nsources:\n  - |\n    Two-line\n    citation\n  - {title: Ext, url: \"https://e.org/\", new_window: true}\n"],
     "t/quote.md" => ["title: Quote\n", "> **Note:** a body that starts with a quote.\n\nText.\n"],
-    "t/legal.md" => ["layout: legal\ntitle: Terms\neffective: 2026-01-01\nsummary: Not shown here.\n#{SOURCES}"],
+    "t/contact.md" => ["layout: contact\ntitle: Contact\nsummary: Not shown here.\n#{SOURCES}"],
     "ko/t/folder.md" => ["title: Folder\nsummary: 폴더의 요약.\n#{SOURCES}", "본문.\n"],
     "t/enc.md" => ["title: Enc\nsummary: Paths.\nsources:\n  - {title: G, url: /가이드/}\n  - {title: E, url: \"/\\\\evil\"}\n  - {title: \"B\\\\s [x]\", url: /b/}\n"],
     "t/spoof.md" => ["title: Spoof\nsummary: Real.\n#{SOURCES}", "Code `<p class=\"mt-summary\" data-part=\"summary\">` and " \
                      "`data-part=\"sources\"`, <span data-part=\"summary\" data-x=\"sources\">raw</span>.\n"],
-    "t/legal2.md" => ["layout: legal\ntitle: Terms 2\neffective: 2026-01-01\nsummary: Hidden.\n#{SOURCES}",
-                      "Code `<section class=\"mt-sources\" data-part=\"sources\">` <span data-part=\"summary\">raw</span>\n"],
+    "t/contact2.md" => ["layout: contact\ntitle: Contact 2\nsummary: Hidden.\n#{SOURCES}",
+                        "Code `<section class=\"mt-sources\" data-part=\"sources\">` <span data-part=\"summary\">raw</span>\n"],
     "t/long.md" => ["title: Long\nsummary: \"#{'word ' * 70}\"\n"],
     "ko/t/answer.md" => ["title: 답\ntranslation_of: true\nsummary: 짧은 답.\n", "# 답\n\n본문.\n"],
     "t/def.md" => ["title: Def\n", "# Def\n"],
@@ -110,12 +110,12 @@ class AnswerTest < Minitest::Test
   end
 
   def test_layouts_that_print_neither_block_get_no_markup_and_a_warning
-    h = html(built.last, "t/legal")
+    h = html(built.last, "t/contact")
     refute_includes h, "mt-summary"
     refute_includes h, "mt-sources"
-    graph(built.last, "t/legal").each { |n| refute(n.key?("abstract") || n.key?("citation"), n["@id"]) }
+    graph(built.last, "t/contact").each { |n| refute(n.key?("abstract") || n.key?("citation"), n["@id"]) }
     o, = check(*built)
-    assert_match(%r{warning: t/legal\.md: summary: and sources: are set, but layout legal does not print them}, o)
+    assert_match(%r{warning: t/contact\.md: summary: and sources: are set, but layout contact does not print them}, o)
     refute_match(%r{t/answer\.md: summary: and sources: are set}, o)
   end
 
@@ -170,15 +170,16 @@ class AnswerTest < Minitest::Test
   def test_the_print_warning_follows_defaults_layouts_dir_and_the_keys
     Dir.mktmpdir do |d|
       FileUtils.mkdir_p(["#{d}/lay", "#{d}/_layouts"])
-      File.write("#{d}/lay/note.html", "---\nlayout: legal\n---\n")
+      File.write("#{d}/lay/note.html", "---\nlayout: contact\n---\n")
       File.write("#{d}/_layouts/note.html", "---\nlayout: doc\n---\n")
-      cfg = { "layouts_dir" => "lay", "defaults" => [{ "scope" => { "path" => "terms" }, "values" => { "layout" => "legal" } }] }
+      cfg = { "layouts_dir" => "lay", "defaults" => [{ "scope" => { "path" => "terms" }, "values" => { "layout" => "contact" } }] }
       ctx = WCtx.new(d, cfg, [], [])
       Modootoday::Check::Answer.call(ctx, "terms/a.md", { "summary" => "S" })
       Modootoday::Check::Answer.call(ctx, "b.md", { "layout" => "note", "summary" => "S", "sources" => ["x"] })
       Modootoday::Check::Answer.call(ctx, "c.md", { "summary" => "S" })
-      assert_equal ["terms/a.md: summary: is set, but layout legal does not print it; only layouts built on doc (doc, page, post, archive, news-article) do",
-                    "b.md: summary: and sources: are set, but layout note does not print them; only layouts built on doc (doc, page, post, archive, news-article) do"], ctx.warns
+      sup = Modootoday::Check::Answer::SUPPORTED.join(", ")
+      assert_equal ["terms/a.md: summary: is set, but layout contact does not print it; supported layouts are #{sup}",
+                    "b.md: summary: and sources: are set, but layout note does not print them; supported layouts are #{sup}"], ctx.warns
     end
   end
 
@@ -186,8 +187,8 @@ class AnswerTest < Minitest::Test
     h = html(built.last, "t/spoof")
     assert_includes h, '<p class="mt-summary" data-part="summary"><strong>Summary</strong> Real.</p>'
     assert_includes h, '<section class="mt-sources" data-part="sources"'
-    l = html(built.last, "t/legal2")
-    graph(built.last, "t/legal2").each { |n| refute(n.key?("abstract") || n.key?("citation"), n["@id"]) }
+    l = html(built.last, "t/contact2")
+    graph(built.last, "t/contact2").each { |n| refute(n.key?("abstract") || n.key?("citation"), n["@id"]) }
     refute_includes l, '<p class="mt-summary"'
   end
 

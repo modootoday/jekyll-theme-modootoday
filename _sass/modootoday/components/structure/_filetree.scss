@@ -7,7 +7,13 @@
   .mt-c-filetree li p { margin: 0; }
   .mt-c-filetree li::before { content: ""; display: inline-block; width: .7rem; height: .85rem; margin-inline-end: .45rem; vertical-align: -.1rem;
     border: 1.5px solid mt(muted-foreground); border-radius: 2px; }
-  .mt-c-filetree li:has(> ul)::before { width: .9rem; height: .7rem; border-radius: 2px 4px 2px 2px; background: color-mix(in srgb, #{mt(primary)} 25%, transparent); border-color: mt(primary); }
-  .mt-c-filetree li:has(> ul) { font-weight: 600; }
-  .mt-c-filetree li li:not(:has(> ul)) { font-weight: 400; }
+  .mt-c-filetree li:has(> ul)::before, .mt-c-filetree details > summary::before { width: .9rem; height: .7rem; border-radius: 2px 4px 2px 2px; background: color-mix(in srgb, #{mt(primary)} 25%, transparent); border-color: mt(primary); }
+  .mt-c-filetree li:has(> ul), .mt-c-filetree details > summary { font-weight: 600; }
+  .mt-c-filetree li li:not(:has(> ul)), .mt-c-filetree li:has(> details) { font-weight: 400; }
+  .mt-c-filetree li:has(> details)::before { display: none; }
+  .mt-c-filetree details > summary { cursor: pointer; list-style: none; }
+  .mt-c-filetree details > summary::-webkit-details-marker { display: none; }
+  .mt-c-filetree details > summary::before { content: ""; display: inline-block; margin-inline-end: .45rem; vertical-align: -.1rem; border: 1.5px solid mt(primary); }
+  .mt-c-filetree details[open] > summary::before { background: mt(primary); }
+  .mt-c-filetree details > summary:focus-visible { @include mt-focus-ring; border-radius: 2px; }
 }

@@ -12,10 +12,10 @@ mt_self_detail: detail
 {%- if mt_self_detail -%}
 {%- comment -%}The self-detail shows the breadcrumb, as the detail layout does (its JSON-LD BreadcrumbList is printed either way).{%- endcomment -%}
 {%- assign _lang = page.lang | default: site.lang | default: "en" -%}{%- include modootoday/config.html -%}{%- include modootoday/breadcrumb.html -%}
-{%- include modootoday/detail/page.html kind=mt_self_kind -%}{%- else -%}
-{{ content }}
+{%- include modootoday/detail/page.html kind=mt_self_kind -%}{%- else -%}{%- assign _dc = content -%}{%- include modootoday/doc/answer-marks.html -%}{%- unless _dc contains mt_mark_summary -%}{%- capture _sum %}{%- include modootoday/doc/summary.html -%}{%- endcapture -%}{%- assign _sum = _sum | strip -%}{%- if _sum != "" -%}{%- if _dc contains "</h1>" -%}{%- assign _sum = "</h1>" | append: _sum -%}{%- assign _dc = _dc | replace_first: "</h1>", _sum -%}{%- else -%}{%- assign _dc = _sum | append: _dc -%}{%- endif -%}{%- endif -%}{%- endunless -%}
+{{ _dc }}
 {%- include modootoday/directory/items.html page=page -%}
 {%- assign _pre = page.preset | default: layout.mt_preset | default: "cards" -%}
 {%- assign _flt = page.filter | default: layout.mt_filter -%}{%- if page.filter == false -%}{%- assign _flt = nil -%}{%- endif -%}
-{%- include modootoday/directory/list.html items=mt_items preset=_pre filter=_flt text=page.filter_text -%}
+{%- include modootoday/directory/list.html items=mt_items preset=_pre filter=_flt text=page.filter_text -%}{%- unless content contains mt_mark_sources or content contains mt_mark_news_sources -%}{%- include modootoday/doc/sources.html -%}{%- endunless -%}
 {%- endif -%}

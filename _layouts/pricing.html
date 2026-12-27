@@ -11,7 +11,7 @@ Plan cards reuse the pricing component sheet. With yearly prices a Monthly/Yearl
 {%- assign _y = page.plans | where_exp: "p", "p.yearly" | size -%}
 {%- assign _cur = page.currency | default: "" -%}
 <article aria-labelledby="mt-mk-title">
-{%- include modootoday/marketing/head.html %}
+{%- include modootoday/marketing/head.html %}{%- include modootoday/doc/answer-marks.html -%}{%- unless content contains mt_mark_summary -%}{%- include modootoday/doc/summary.html -%}{%- endunless %}
 <div class="mt-mk-pricing-box">
 {%- if _y > 0 %}
 <input class="mt-sr-only mt-bill-m" type="radio" name="mt-billing" id="mt-bill-m" checked><input class="mt-sr-only mt-bill-y" type="radio" name="mt-billing" id="mt-bill-y">
@@ -28,5 +28,5 @@ Plan cards reuse the pricing component sheet. With yearly prices a Monthly/Yearl
 </div>
 <div class="mt-mk-body">
 {{ content }}
-</div>
+</div>{%- unless content contains mt_mark_sources or content contains mt_mark_news_sources -%}{%- include modootoday/doc/sources.html -%}{%- endunless %}
 </article>

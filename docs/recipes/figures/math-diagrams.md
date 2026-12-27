@@ -5,7 +5,7 @@ title: Math and diagrams
 description: Show Mermaid diagrams and math as static SVG and MathML you commit, or render them with the built-in loaders or your own, and the cost to CSP and privacy.
 diagrams:
   - {name: recipes/flow, alt: "A Markdown page goes through the Jekyll build and becomes an HTML page, which modootoday-check then verifies", caption: "The build flow.", width: 818, height: 63, min_width: 40}
-last_modified_at: 2026-12-17T01:16:19+00:00
+last_modified_at: 2026-12-27T07:52:37+00:00
 ---
 # Math and diagrams
 
@@ -181,7 +181,7 @@ $$
 - **Where the MathML lives.** `_data/math/<key>.yml` lists one entry per block, in page order: `src` is the block's digest (the [rule of `data-mt-src`](#static-diagrams), over the TeX) and `html` its `<math>` element. `<key>` is the page's path without the extension, with `/` written as `--`: this page, `recipes/figures/math-diagrams.md`, reads `_data/math/recipes--figures--math-diagrams.yml`. A translation (`math-diagrams.ko.md`, or the same path under a language folder) reads its English page's file, so keep its blocks the same. `math_key:` in front matter picks another file.
 - **Render with one command.** `modootoday-check SRC --math` prints the files to write as JSON, like `--diagrams`, and exits with 1 when there are any, so a pre-commit hook can run it. The theme's repository renders that list with [`script/figures/math.mjs`](https://github.com/modootoday/jekyll-theme-modootoday/blob/main/script/figures/math.mjs), which runs KaTeX in Node, with no browser. Copy it with [`digest.mjs`](https://github.com/modootoday/jekyll-theme-modootoday/blob/main/script/figures/digest.mjs) into a folder Jekyll skips, such as `_scripts/`, then: `npm install --save-dev katex` and `bundle exec modootoday-check . --math | node _scripts/math.mjs .`
 - **Each formula** sits in a region that scrolls sideways when the formula is wider than the column. The region is focusable while the formula overflows, and is named "Formula 1", "Formula 2" and so on, in the page's language. MathML keeps the TeX source as an annotation.
-- **Inline math cannot be static.** `$…$`, and `$$…$$` inside a sentence, are errors in static mode: write the formula as a block. `inline: true` is an error too. Front matter `math: false` leaves a page's blocks as TeX source.
+- **Inline math in static mode (2.13+).** Single-line `$…$` expressions outside code fences, inline code, `$$` blocks, escaped `\$`, and currency (such as `$5` or `$ 10`) are supported in `mode: static`: entries are stored in `_data/math/<key>.yml` with `kind: "inline"` in document order and rendered inside `<span class="mt-math-inline">…</span>`. Inline `$$…$$` inside a sentence remains an error; `inline: true` applies to client mode only. Front matter `math: false` leaves a page's expressions as TeX source.
 - `modootoday-check` reports a page whose number of blocks differs from its number of entries, a missing file, and an entry rendered from other TeX ("stale math").
 - The theme finds a `$$` block by the `\[` that kramdown prints at the start of a line. On a page with static math, a code block line that starts with `\[` would be taken for one; indent it or move it into a sentence.
 

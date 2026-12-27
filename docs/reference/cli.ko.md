@@ -2,11 +2,11 @@
 lang: ko
 permalink: /ko/reference/cli/
 translation_of: true
-source_rev: sha256:efdd89056492
+source_rev: sha256:6962b9c5b566
 nav_order: 20
 title: 명령줄
 description: modootoday-check, modootoday-stubs, modootoday-marketplace의 모든 옵션과 각 종료 코드의 뜻을 정리합니다.
-last_modified_at: 2026-12-26T23:29:17+00:00
+last_modified_at: 2026-12-27T07:53:57+00:00
 ---
 # 명령줄
 
@@ -124,6 +124,7 @@ last_modified_at: 2026-12-26T23:29:17+00:00
 빌드 엔진 플래그, 표준 라이브러리 `jekyll-modootoday-native` 관리자, 선택형 네이티브 `jekyll-modootoday` CLI입니다([인쇄, 학술 변환, 대규모 벤치마크](../recipes/standards/print-academic-and-scale.ko.md#4-이중-트랙-빌드-엔진과-네이티브-워크스페이스) 참고).
 
 - `modootoday-stubs SRC --precompute [--write | --check]`: Track A·B 모두에서 O(1) Liquid 조회를 쓰기 위한 `_data/build_index.json`(스키마 v1)을 결정론적으로 생성합니다.
+- `modootoday-stubs SRC --image-dims [--write | --check] [--json] [--quiet]`: 공용 `Modootoday::ImageSize`(AVIF `ispe` 박스 파싱 포함)로 로컬 사이트 이미지(`.png`, `.jpg`, `.jpeg`, `.gif`, `.webp`, `.avif`, `.svg`)를 스캔해 정렬된 `_data/image_dims.yml`을 생성하며, Liquid와 `jekyll-modootoday-transform`이 `width`/`height`/`decoding="async"`를 자동 주입합니다.
 - `modootoday-stubs SRC --search-vectors [--write | --check]`: `chrome/search/hybrid.js`와 호환되는 결정론적 Int8 양자화 `search-vec.json`(`{dim, vocab, docs}`)을 생성합니다.
 - `modootoday-stubs SRC --agent-skill [--write | --check]`: 공식 `jekyll-theme-modootoday`의 기본 Pages 호환 `SKILL.md.txt` 스텁(`layout: null`, `/.well-known/agent-skills/jekyll-theme-modootoday/SKILL.md`에서 원문 Markdown 바이트 출력)과 일치하는 `sha256:` 해시의 `.well-known/agent-skills/index.json` 검색 파일을 발행합니다.
 - `modootoday-stubs SRC --eject=<ns>/<id>|list [--force] [--write | --check] [--json]`: 단일 컴포넌트의 투영된 `_includes/`, `_sass/`, `assets/` 파일을 `SRC`로 복사합니다(`--force` 없이는 덮어쓰지 않으며 경로 탈출·심볼릭 링크 차단).

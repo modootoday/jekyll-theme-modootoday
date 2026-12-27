@@ -1,3 +1,27 @@
-{%- comment -%}c: filetree — the first list gets aria-label filetree.label (folders are items with a nested list).{%- endcomment -%}
+{%- comment -%}c: filetree — the first list gets aria-label filetree.label (folders are items with a nested list).
+With collapse: true (optional open: true), folder items wrap in native <details><summary> (zero JS, strict CSP).{%- endcomment -%}
 {%- capture _ul %}<ul aria-label="{{ mt_t_filetree_label }}">{% endcapture -%}
-{{ include.html | replace_first: "<ul>", _ul }}
+{%- assign _ft_out = include.html | replace_first: "<ul>", _ul -%}
+{%- if include.s.collapse == true -%}
+{%- assign _ft_det = "<details>" -%}{%- if include.s.open == true -%}{%- assign _ft_det = "<details open>" -%}{%- endif -%}
+{%- assign _ft_end = "<!--mt-ft-end-->" -%}
+{%- assign _ft_parts = _ft_out | split: "<li>" -%}
+{%- assign _ft_stk = "" -%}
+{%- capture _ft_out -%}{{ _ft_parts[0] }}{%- for _ft_seg in _ft_parts offset: 1 -%}
+{%- assign _ft_head = _ft_seg | split: "<ul>" | first -%}
+{%- assign _ft_dir = false -%}
+{%- if _ft_seg contains "<ul>" -%}{%- unless _ft_head contains "</li>" -%}{%- assign _ft_dir = true -%}{%- endunless -%}{%- endif -%}
+{%- if _ft_dir -%}
+{%- assign _ft_lbl = _ft_head | strip -%}
+{%- if _ft_lbl contains "<p>" -%}{%- assign _ft_lbl = _ft_lbl | replace: "<p>", "" | replace: "</p>", "" | strip -%}{%- endif -%}
+{%- assign _ft_rest = _ft_seg | remove_first: _ft_head -%}
+{%- assign _ft_stk = _ft_stk | append: "D" -%}<li>{{ _ft_det }}<summary>{{ _ft_lbl }}</summary>
+{%- else -%}
+{%- assign _ft_rest = _ft_seg -%}
+{%- assign _ft_stk = _ft_stk | append: "L" -%}<li>
+{%- endif -%}
+{%- assign _ft_cs = _ft_rest | append: _ft_end | split: "</li>" -%}
+{%- for _ft_c in _ft_cs -%}{%- if forloop.last -%}{{ _ft_c | remove: _ft_end }}{%- else -%}{{ _ft_c }}{%- assign _ft_top = _ft_stk | slice: -1 -%}{%- assign _ft_len = _ft_stk.size | minus: 1 -%}{%- if _ft_len > 0 -%}{%- assign _ft_stk = _ft_stk | slice: 0, _ft_len -%}{%- else -%}{%- assign _ft_stk = "" -%}{%- endif -%}{%- if _ft_top == "D" -%}</details></li>{%- else -%}</li>{%- endif -%}{%- endif -%}{%- endfor -%}
+{%- endfor -%}{%- endcapture -%}
+{%- endif -%}
+{{ _ft_out }}

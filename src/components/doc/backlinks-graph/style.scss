@@ -54,4 +54,19 @@
     font-size: 0.8125rem;
     color: mt(muted-foreground);
   }
+  .mt-bl-filter {
+    display: block;
+    width: 100%;
+    max-width: 18rem;
+    margin: 0 auto 0.5rem;
+    padding: 0.3rem 0.6rem;
+    border: 1px solid mt(border);
+    border-radius: mt(radius);
+    background: mt(background);
+    color: mt(foreground);
+    font: 0.875rem mt(font-sans);
+  }
+  .mt-bl-filtered {
+    display: none;
+  }
 }

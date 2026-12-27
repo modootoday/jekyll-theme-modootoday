@@ -9,6 +9,7 @@ The content rules have their own version header (`md-components v1`) in [RULES.m
 ### Added
 
 - Lock in 14/14 strict AAA/TT gates and complete Wave 7 orbit cleanup
+- Add auto image dims, css compact, universal AEO, MCP 2026-07-28, UX, and native sections
 
 ### Fixed
 

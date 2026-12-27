@@ -3,7 +3,7 @@ id: sot:modootoday/technical-standards
 title: Technical standards registry
 status: active
 created: 2026-12-21T16:35:13Z
-updated: 2026-12-26T08:00:00Z
+updated: 2026-12-27T07:30:00Z
 verify: [bundle exec rake test, npm test]
 rel:
   governs: [_layouts, _includes, _sass, assets, lib/modootoday, script]
@@ -44,10 +44,10 @@ Master authority pinning every external technical standard adopted by `jekyll-th
 
 ### 4. AI agent and discovery protocols
 - **`llms.txt` v2 & Markdown twins (`text/markdown`)**: `/llms.txt`, `/llms-full.txt`, opt-in `llms-<section>.txt`, byte-identical twins with link rewriting.
-- **WebMCP (`document.modelContext`)**: read-only declarative & registered tools; `toolautosubmit` restricted to same-origin form actions (`adr:modootoday/20261221163515`).
+- **WebMCP (`document.modelContext` / `navigator.modelContext`)**: read-only declarative & registered tools with dual-binding resolution (`document.modelContext` preferred, `navigator.modelContext` fallback) and optional `waitForToolsUntil` feature detection; `toolautosubmit` restricted to same-origin form actions (`adr:modootoday/20261221163515`, `adr:modootoday/20261227073003`).
 - **NLWeb (`SCHEMA_SPEC.md` v0.1)**: `layout: schemamap` and `layout: schema-feed` (`.jsonl`).
 - **Static Agent Marketplace `0.1.0-draft` (default) & opt-in `0.2.0-draft` / Agent Skills Discovery `0.2.0`**: reference implementation in `modootoday-marketplace` (`adr:modootoday/20261219135600`) with opt-in `0.2.0` helpers under `lib/modootoday/marketplace/v02/` (`adr:modootoday/20261223091504`).
-- **Model Context Protocol (MCP)** (experimental): zero-dependency stdio JSON-RPC 2.0 server (`script/mcp/docs-mcp.mjs`) reading `llms.txt` and Search v2 shards plus stateless Cloudflare Worker `/mcp` edge bridge recipe (`adr:modootoday/20261224084502`), UTF-8/resources/prompts/adapter extensions (`adr:modootoday/20261225014503`), and static server cards at both `/.well-known/mcp.json` and SEP-1649 `/.well-known/mcp/server-card.json` (with opt-in `format: sep-1649` v1 schema per `adr:modootoday/20261226032502`).
+- **Model Context Protocol (MCP)** (experimental): zero-dependency stdio JSON-RPC 2.0 server (`script/mcp/docs-mcp.mjs`) reading `llms.txt` and Search v2 shards plus stateless edge bridges (`worker-mcp`, `deno-mcp`, `vercel-mcp`) supporting `2026-07-28` stateless core (`server/discover`, `MCP-Protocol-Version` header negotiation, `2025-03-26` compatibility), SEP-2640 `skills/list` and `skills/get` alongside `skill://` resources (`adr:modootoday/20261224084502`, `adr:modootoday/20261225014503`, `adr:modootoday/20261227073003`), and static server cards at both `/.well-known/mcp.json` and SEP-1649 `/.well-known/mcp/server-card.json` (with opt-in `format: sep-1649` v1 schema per `adr:modootoday/20261226032502` and additive `protocolVersions`).
 - **Agent2Agent (A2A) Agent Card** (`0.3.0`, experimental): opt-in `layout: agent-card` at `/.well-known/agent-card.json` (`adr:modootoday/20261225233501`).
 - **JSON Schema `2020-12`** (experimental): machine-readable validation schemas for theme config, front matter, and manifest contracts (`adr:modootoday/20261225014505`).
 - **Microformats2 & Webmention** (experimental): opt-in IndieWeb `h-entry` / `h-card` semantic classes and static receive-only Webmention guidance (`adr:modootoday/20261225014506`).

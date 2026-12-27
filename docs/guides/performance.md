@@ -2,7 +2,7 @@
 nav_order: 75
 title: Performance
 description: What each page loads, versioned asset URLs for long CDN caching, and the size budgets CI keeps.
-last_modified_at: 2026-12-26T08:41:38+00:00
+last_modified_at: 2026-12-27T07:52:37+00:00
 ---
 # Performance
 
@@ -34,7 +34,7 @@ The theme sends a page only the CSS and JavaScript it uses, and gives every them
 
 `chrome/footer` loads when `_data/nav/footer.yml` (or the page language's `footer-<lang>.yml`) has columns.
 
-Theme scripts are ES modules (`<script type="module">`): like `defer`, they run after the page is parsed, in order, and do not block the first paint. A module's imports get a `<link rel="modulepreload">`, so they download with it instead of one after another. The one classic script is the small pre-paint theme script that `csp: strict` loads from a file (`chrome/theme-init.js`), because it must run before the first paint. `modootoday.css: bundle` folds every sheet into the core sheet instead (only the PWA notice keeps its own sheet, loaded when it shows); see [Configuration](configuration.md). A bundle trades the per-sheet size caps for one request: it has no cap of its own, and its size is the sum of the components the site turns on. The caps and sizes on this page assume compressed CSS, `sass: {style: compressed}` (see [Minimal configuration](install.md#minimal-configuration)). With `modootoday.pwa`, the service worker loads `pwa/worker.js` once and keeps it with the theme files; no page loads it (see [Installable site](../recipes/pwa.md#offline-reading)).
+Theme scripts are ES modules (`<script type="module">`): like `defer`, they run after the page is parsed, in order, and do not block the first paint. A module's imports get a `<link rel="modulepreload">`, so they download with it instead of one after another. The one classic script is the small pre-paint theme script that `csp: strict` loads from a file (`chrome/theme-init.js`), because it must run before the first paint. `modootoday.css: bundle` folds every sheet into the core sheet instead (only the PWA notice keeps its own sheet, loaded when it shows); `modootoday.css: compact` keeps the core sheet small and groups component sheets into `modootoday-components.css` plus `modootoday-sections.css` only when section sheets are used (see [Configuration](configuration.md)). The `print/paper.css` gzip cap is `768 B`. A bundle trades the per-sheet size caps for one request: it has no cap of its own, and its size is the sum of the components the site turns on. The caps and sizes on this page assume compressed CSS, `sass: {style: compressed}` (see [Minimal configuration](install.md#minimal-configuration)). With `modootoday.pwa`, the service worker loads `pwa/worker.js` once and keeps it with the theme files; no page loads it (see [Installable site](../recipes/pwa.md#offline-reading)).
 
 When the stylesheets are already cached and the page itself arrives slowly, a browser can paint before the header has been read. Every page carries `<link rel="expect" href="#mt-main" blocking="render">`, so Chromium waits for the start of `main` (the header is complete by then) before its first frame; other browsers ignore it. A doc page with a sidebar also gets its width from a `body` class, not from markup further down.
 
