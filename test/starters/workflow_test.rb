@@ -86,7 +86,7 @@ class StarterWorkflowTest < Minitest::Test
       refute_match(/secrets\.(?!GITHUB_TOKEN)/, File.read(f), "#{f}: no stored token (adr:modootoday/20261109225836)")
     end
     gitlinks = YAML.safe_load(File.read(File.join(ROOT, ".github/workflows/starter-gitlinks.yml")))
-    assert_equal({ "contents" => "write" }, gitlinks.dig("jobs", "gitlinks", "permissions"))
+    assert_equal({ "contents" => "write", "pull-requests" => "write" }, gitlinks.dig("jobs", "gitlinks", "permissions"))
     assert_includes gitlinks.dig(true).keys, "workflow_dispatch"
   end
 
