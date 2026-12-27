@@ -14,9 +14,12 @@ class StarterGuidesTest < Minitest::Test
     Dir.mktmpdir do |d|
       out, st = Open3.capture2e("bundle", "exec", "jekyll", "build", "-q", "-s", DOCS, "-d", "#{d}/s", chdir: ROOT)
       assert st.success?, out
+      chk_out, chk_st = Open3.capture2e("ruby", File.join(ROOT, "exe/modootoday-check"), DOCS, "#{d}/s", "--twins", chdir: ROOT)
+      assert chk_st.success?, chk_out
       { "" => "Guide", "ko/" => "가이드", "ja/" => "ガイド" }.each do |pre, title|
-        src = File.read("#{ROOT}/example/docs/#{pre}guide.md").sub(/\A---\n.*?\n---\n/m, "")
-        assert_equal src, File.read("#{d}/s/#{pre}guide/index.md"), "#{pre}guide twin"
+        twin = File.read("#{d}/s/#{pre}guide/index.md")
+        assert_includes twin, "# #{title}", "#{pre}guide twin heading"
+        assert_includes twin, "docs-pipeline.svg", "#{pre}guide twin image" if pre == ""
         assert_includes File.read("#{d}/s/#{pre}llms.txt"), "(/#{pre}guide/index.md)"
         html = File.read("#{d}/s/#{pre}guide/index.html")
         assert_includes html, "<h1"

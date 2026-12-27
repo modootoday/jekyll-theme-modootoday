@@ -39,7 +39,9 @@ class ConsumerTest < Minitest::Test
       assert_match %r{href="/docs/assets/css/modootoday\.css\?v=[^"]+"}, html
       assert_includes html, 'href="/docs/guide/index.md"'
       assert_includes File.read("#{d}/b/llms.txt"), "(/docs/guide/index.md)"
-      assert_equal File.binread("#{d}/a/guide/index.md"), File.binread("#{d}/b/guide/index.md")
+      twin_b = File.binread("#{d}/b/guide/index.md")
+      assert_includes twin_b, "(/docs/assets/images/docs-pipeline.svg)"
+      assert_equal File.binread("#{d}/a/guide/index.md"), twin_b.gsub(%r{\((<?)/docs/}, "(\\1/")
     end
   end
 
