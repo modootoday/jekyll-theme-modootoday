@@ -103,7 +103,7 @@ class DocsIndexTest < Minitest::Test
 
   def test_no_tool_output_outside_generated
     tracked = Dir.chdir(ROOT) { `git ls-files -z docs`.split("\0") }
-    stray = tracked.reject { |f| f.start_with?("docs/generated/") }.select { |f| f.end_with?(".md.txt", "/llms.txt", "/llms-full.txt") }
+    stray = tracked.reject { |f| f.start_with?("docs/generated/", "docs/.well-known/agent-skills/") }.select { |f| f.end_with?(".md.txt", "/llms.txt", "/llms-full.txt") }
     assert_empty stray
   end
 

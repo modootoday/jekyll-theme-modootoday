@@ -40,10 +40,40 @@ module Modootoday
         end
 
         def strip_fm_and_code(text)
-          body = text.to_s.sub(/\A---\s*\n.*?\n---\s*(?:\n|\z)/m, "")
-          body = body.gsub(/^```.*?^```[ \t]*$/m, "")
-          body = body.gsub(/^~~~.*?^~~~[ \t]*$/m, "")
+          s = text.to_s
+          body = strip_front_matter(s)
+          body = strip_fences(body, "```")
+          body = strip_fences(body, "~~~")
           body.gsub(/`[^`\n]+`/, "")
+        end
+
+        def strip_front_matter(text)
+          return text unless text.start_with?("---")
+
+          first_nl = text.index("\n")
+          return text unless first_nl && text[0...first_nl].strip == "---"
+
+          close = text.index("\n---", first_nl)
+          return text unless close
+
+          after = text.index("\n", close + 4)
+          line_end = after || text.length
+          return text unless text[(close + 4)...line_end].strip.empty?
+
+          after ? text[(after + 1)..] : ""
+        end
+
+        def strip_fences(text, marker)
+          out = +""
+          inside = false
+          text.each_line do |line|
+            if line.start_with?(marker)
+              inside = !inside
+            elsif !inside
+              out << line
+            end
+          end
+          out
         end
 
         def find_placeholders(ctx)
