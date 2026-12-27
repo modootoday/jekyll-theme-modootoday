@@ -11,6 +11,18 @@ last_modified_at: 2026-12-26T11:57:51+00:00
 Every release, newest first, with the opening words of each change. The full entries, with the reasons and the decisions they cite, are in [CHANGELOG.md](https://github.com/modootoday/jekyll-theme-modootoday/blob/main/CHANGELOG.md); each version links its release on GitHub. To move a site to a newer release, read [Migrate and upgrade](../guides/upgrade.md). Feed readers can follow [this list as Atom](../changelog.xml), one entry per release, or [GitHub's releases feed](https://github.com/modootoday/jekyll-theme-modootoday/releases.atom).
 
 <!-- spec:docs-index:begin -->
+## 2.12
+
+### [2.12.0](https://github.com/modootoday/jekyll-theme-modootoday/releases/tag/v2.12.0) – 2026-12-27
+
+2.12.0 resolves the remaining `2.11.2` follow-ups and establishes the automated AAA starter quality engine ahead of the 14-starter upgrade waves.
+
+- **Added (2)**
+  - Add `--aaa` 6-pillar scorecard and rake starters:aaa
+  - Add >=2.12.0 stub sync, AAA README, vector CI gate, and QA_TT
+- **Fixed (1)**
+  - Place doc reading time after sections and ship classic-Pages-safe SKILL.md stub
+
 ## 2.11
 
 ### [2.11.2](https://github.com/modootoday/jekyll-theme-modootoday/releases/tag/v2.11.2) – 2026-12-26
