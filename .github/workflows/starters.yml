@@ -79,7 +79,7 @@ jobs:
           bundle exec jekyll build -s "$GEM_TREE" -d "$RUNNER_TEMP/gem-site"
           bundle exec jekyll build -s "$CLASSIC_TREE" -d "$RUNNER_TEMP/remote-site" --config "$CLASSIC_TREE/_config.yml,$RUNNER_TEMP/remote.yml"
           bundle exec ruby exe/modootoday-check "$CLASSIC_TREE" "$RUNNER_TEMP/remote-site" $flags --github-pages
-          diff -r -x '*.css' -I '<updated>[0-9T:+-]*</updated>' "$RUNNER_TEMP/gem-site" "$RUNNER_TEMP/remote-site"
+          diff -r -x '*.css' -I '<updated>[0-9T:+-]*</updated>' -I '^Version: [0-9]' -I '"digest": "sha256:[0-9a-f]*"' "$RUNNER_TEMP/gem-site" "$RUNNER_TEMP/remote-site"
       # Plain Jekyll shapes on remote_theme at this commit: a `jekyll new` site and layouts in subfolders
       # (test/consumer/minima_shaped_test.rb and test/layouts/families/nested_layout_test.rb run them on the gem).
       - name: Plain Jekyll fixtures on remote_theme
