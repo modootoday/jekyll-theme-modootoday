@@ -2,7 +2,7 @@
 lang: ko
 permalink: /ko/guides/customize/
 translation_of: true
-source_rev: sha256:e9f5ed667a10
+source_rev: sha256:690f04957856
 nav_order: 50
 title: 커스터마이즈
 description: 프리셋 다섯 가지 중 하나를 고르고, 토큰과 토큰 브리지로 색, 모서리, 글꼴을 바꾸고, 직접 만든 스타일시트를 더하거나 Sass 파셜을 덮어써서 테마를 사이트에 맞추는 방법을 설명합니다.
@@ -171,7 +171,7 @@ hero: {c: split, visual: orbit-stage, script: orbit, poster: {path: /assets/hero
 - 첫 장면을 그린 뒤 `[data-mt-script]` 열에 `data-mt-ready`를 붙입니다. 그러면 테마가 포스터를 숨깁니다.
 - 설정은 `readConfig`(`/assets/js/modootoday/dom/config.js`)로 `data-*` 속성에서 읽고, 라이트와 다크 전환은 `onThemeChange`(`/assets/js/modootoday/theme/current.js`, [이벤트](../reference/api.ko.md#이벤트) 참고)로 따라갑니다. `../modootoday/dom/config.js`처럼 상대 경로로 가져오세요.
 
-[히어로 모듈 데모](../layouts/demo/orbit.ko.md)는 이 계약을 따르는 40줄짜리 모듈입니다.
+[랜딩 스타터](https://modootoday.github.io/jekyll-theme-modootoday-landing-starter/) 홈 페이지는 이 계약을 따르는 40줄짜리 모듈을 실행합니다.
 
 `element: <name>`을 단 항목은 비주얼을 그리는 대신 custom element를 정의합니다. 그 요소가 있는 페이지는 `script:` 없이 모듈을 불러옵니다. [위젯](../recipes/figures/widgets.ko.md)은 그런 요소를 Markdown에서 대체 텍스트와 함께 놓습니다.
 

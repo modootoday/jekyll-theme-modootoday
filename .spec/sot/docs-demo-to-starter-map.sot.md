@@ -3,7 +3,7 @@ id: sot:modootoday/docs-demo-to-starter-map
 title: Docs demo to starter map
 status: active
 created: 2026-11-04T17:11:42Z
-updated: 2026-11-04T17:15:17Z
+updated: 2026-12-27T03:15:00Z
 verify: [manual]
 rel:
   governs: [docs/layouts, example/starters.yml]
@@ -81,7 +81,7 @@ The six group index pages (`layouts/<group>/index.md`) and `layouts/shells.md` a
 | `layouts/demo/error-rtl.md` (en) | error, Arabic, right to left | help-center | `/ar/404.html` | 3 | stub |
 | `layouts/demo/redirect.md` | redirect | docs | `/getting-started/`, the old URL of the guide | 2 | stub |
 | `layouts/demo/search.md` | search | docs | `/search/` | 2 | stub |
-| `layouts/demo/orbit.md` | hero script visual with poster | landing | `/` (product-scene layer) | 7 | stub |
+| `layouts/demo/orbit.md` | hero script visual with poster | landing | `/` | 7 | stub |
 | `layouts/demo/filter.md` | list and table filter | marketplace | `/submit/` | 8 | stub |
 | `layouts/demo/csp.md` | every core component under a strict CSP | docs | `/`, home of a site with `csp: strict` | 2 | stub to its home |
 | `layouts/demo/code-github.md` | GitHub code colors (`code_theme: github`) | docs | `/guide/` | 2 | stub |
@@ -98,7 +98,7 @@ The six group index pages (`layouts/<group>/index.md`) and `layouts/shells.md` a
 | 4 | portfolio | none ([[adr:modootoday/20261214184105]]) | 4 layout rows | done |
 | 5 | company, oss, course, newsroom | none ([[adr:modootoday/20261214213631]]) | 8 layout rows | done |
 | 6 | conference, podcast | none ([[adr:modootoday/20261214230412]]) | 3 layout rows | done |
-| 7 | landing | the `product` preset's scene layer | 1 shell row | |
+| 7 | landing | the `product` preset's scene layer | 1 shell row | done |
 | 8 | marketplace | none ([[adr:modootoday/20261215002214]]) | 1 feature row | done |
 
 Total: 32 layout rows and 14 shell, feature and record rows. The record row covers the records index and its five record pages.

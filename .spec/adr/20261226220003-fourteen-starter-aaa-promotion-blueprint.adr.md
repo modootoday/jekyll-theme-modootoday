@@ -1,9 +1,9 @@
 ---
 id: adr:modootoday/20261226220003
 title: 14-starter AAA promotion blueprint across three release waves
-status: draft
+status: active
 created: 2026-12-26T22:00:00Z
-updated: 2026-12-26T22:00:00Z
+updated: 2026-12-27T03:15:00Z
 rel:
   governs: [example/starters.yml, docs/_data/starters.yml]
   depends_on: [adr:modootoday/20261219133600, sot:modootoday/starter-aaa-standard, sot:modootoday/docs-demo-to-starter-map, adr:modootoday/20261225185503, adr:modootoday/20261226220002]

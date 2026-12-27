@@ -54,6 +54,11 @@ jobs:
         run: bundle exec rake starters:render starters:check
       - name: Build and check with the manifest flags
         run: bundle exec rake "starters:build[${{ matrix.starter }}]"
+      - name: AAA strict scorecard
+        if: matrix.stack == 'github-pages'
+        env:
+          AAA_STRICT: "1"
+        run: bundle exec rake "starters:aaa[${{ matrix.starter }}]"
       # The live demo's build: _config.demo.yml layered, at the repository's Pages base path, with its qa: pages.
       - name: Demo build (showcase overlay)
         run: bundle exec rake "starters:demo[${{ matrix.starter }},$RUNNER_TEMP/demo]"
@@ -167,6 +172,8 @@ jobs:
       - name: Install Chromium
         run: test/system/site/install-browser.sh chromium
       - name: Starter audit
+        env:
+          QA_TT: "1"
         run: node test/system/starters.mjs "$RUNNER_TEMP/demo" "qa-out/starters-${{ matrix.starter }}"
       - uses: actions/upload-artifact@v7
         if: always()

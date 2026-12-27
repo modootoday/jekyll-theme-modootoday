@@ -12,7 +12,7 @@
 "/guides/accessibility/": sha256:629abd66ec01
 "/guides/agents/": sha256:6526da182975
 "/guides/configuration/": sha256:16d6744c707a
-"/guides/customize/": sha256:e9f5ed667a10
+"/guides/customize/": sha256:690f04957856
 "/guides/first-page/": sha256:7b5c5644d682
 "/guides/install/": sha256:08e3c8ab42b0
 "/guides/performance/": sha256:e51bd4629a66
@@ -36,7 +36,7 @@
 "/layouts/demo/filter/": sha256:5fd1619f97ca
 "/layouts/demo/home/": sha256:acb55cb43ee5
 "/layouts/demo/minimal/": sha256:326ca7dcb67c
-"/layouts/demo/orbit/": sha256:04708e1542e8
+"/layouts/demo/orbit/": sha256:b38c67c287a7
 "/layouts/demo/redirect/": sha256:05fc7809676c
 "/layouts/demo/search/": sha256:31dae022a9ed
 "/layouts/demo/wide/": sha256:e1d975108b23

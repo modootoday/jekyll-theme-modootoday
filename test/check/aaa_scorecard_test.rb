@@ -240,4 +240,36 @@ class AaaScorecardTest < Minitest::Test
       assert_equal [1200, 630], Modootoday::Check::AAA::Helpers.image_dimensions(svg)
     end
   end
+
+  def test_robots_sitemap_rule_respects_empty_url_only
+    Dir.mktmpdir do |d|
+      src, site = build_passing_site(d)
+      File.write(File.join(site, "robots.txt"), "User-agent: *\nContent-Signal: ai_train=no, search=yes, ai_input=yes\n")
+      out_ok, st_ok = Open3.capture2(RbConfig.ruby, CHECK, src, site, "--aaa", "--report=json")
+      assert_equal 0, st_ok.exitstatus, out_ok
+
+      File.write(File.join(src, "_config.yml"), File.read(File.join(src, "_config.yml")) + "url: https://example.com\n")
+      out_bad, st_bad = Open3.capture2(RbConfig.ruby, CHECK, src, site, "--aaa", "--report=json")
+      assert_equal 1, st_bad.exitstatus
+      gate = JSON.parse(out_bad)["hard_gates"].find { |g| g["id"] == "robots_content_signal" }
+      refute gate["passed"]
+    end
+  end
+
+  def test_brand_links_accept_relative_md_and_reject_external_only
+    Dir.mktmpdir do |d|
+      src, site = build_passing_site(d)
+      6.times { |i| File.write(File.join(src, "guide-#{i + 1}.md"), "---\ntitle: G\ndescription: D\n---\nSee [next](guide-2.md).\n") }
+      File.write(File.join(src, "404.md"), "---\ntitle: 404\nlayout: error\n---\nSee [docs](https://example.com).\n")
+      out_ok, st_ok = Open3.capture2(RbConfig.ruby, CHECK, src, site, "--aaa", "--report=json")
+      assert_equal 0, st_ok.exitstatus, out_ok
+      cnt = JSON.parse(out_ok)["pillars"].find { |p| p["id"] == "content" }
+      assert_equal 4, cnt["checks"].find { |c| c["id"] == "brand_links" }["score"]
+
+      6.times { |i| File.write(File.join(src, "guide-#{i + 1}.md"), "---\ntitle: G\ndescription: D\n---\nSee [ext](https://example.com).\n") }
+      out_ext, _ = Open3.capture2(RbConfig.ruby, CHECK, src, site, "--aaa", "--report=json")
+      cnt_ext = JSON.parse(out_ext)["pillars"].find { |p| p["id"] == "content" }
+      assert_equal 2, cnt_ext["checks"].find { |c| c["id"] == "brand_links" }["score"]
+    end
+  end
 end

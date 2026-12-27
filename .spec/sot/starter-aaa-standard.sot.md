@@ -1,9 +1,9 @@
 ---
 id: sot:modootoday/starter-aaa-standard
 title: AAA starter quality standard and 100-point scorecard
-status: draft
+status: active
 created: 2026-12-26T22:00:00Z
-updated: 2026-12-26T22:00:00Z
+updated: 2026-12-27T03:15:00Z
 verify: [bundle exec rake starters:aaa, node test/system/starters.mjs]
 rel:
   governs: [example/starters.yml, script/starters, lib/modootoday/check, .github/workflows/starters.yml, test/system/starters.mjs]

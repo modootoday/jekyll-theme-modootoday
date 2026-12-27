@@ -167,7 +167,7 @@ Your module's side of the contract:
 - After the first frame, set `data-mt-ready` on the `[data-mt-script]` column; the theme then hides the poster.
 - Read settings from `data-*` attributes with `readConfig` (`/assets/js/modootoday/dom/config.js`) and follow light and dark with `onThemeChange` (`/assets/js/modootoday/theme/current.js`, see [Events](../reference/api.md#events)). Import them by relative path, such as `../modootoday/dom/config.js`.
 
-The [hero module demo](../layouts/demo/orbit.md) is a 40-line module that follows this contract.
+The [landing starter](https://modootoday.github.io/jekyll-theme-modootoday-landing-starter/) home page runs a 40-line module that follows this contract.
 
 An entry with `element: <name>` defines a custom element instead of drawing a visual: pages that contain that element load it, with no `script:`. [Widgets](../recipes/figures/widgets.md) places such an element from Markdown, with a text fallback.
 

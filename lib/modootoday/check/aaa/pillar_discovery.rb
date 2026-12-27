@@ -62,10 +62,29 @@ module Modootoday
           text = Helpers.read_utf8(path)
           has_cs = text.match?(/^\s*Content-Signal\s*:/i) || has_fm_content_signal?(path, text)
           return [false, "robots.txt missing Content-Signal directive"] unless has_cs
-          has_sm = text.match?(/^\s*Sitemap\s*:/i) || (text.start_with?("---") && (fm = Markdown.fm(text)).is_a?(Hash) && (fm["sitemap"] || fm["layout"] == "robots"))
+          has_sm = text.match?(/^\s*Sitemap\s*:/i) || source_declares_sitemap?(ctx, path, text)
           return [false, "robots.txt missing Sitemap: directive"] unless has_sm
 
           [true, "robots.txt declares Content-Signal and Sitemap"]
+        end
+
+        def source_declares_sitemap?(ctx, path, text)
+          return fm_has_sitemap?(text) if text.start_with?("---")
+          return false unless ctx.site_cfg["url"].to_s.strip.empty? && check_sitemap(ctx).first
+
+          src = Helpers.src_file(ctx, "robots.txt")
+          return false unless src && src != path
+
+          fm_has_sitemap?(Helpers.read_utf8(src))
+        end
+
+        def fm_has_sitemap?(text)
+          return false unless text.start_with?("---")
+
+          fm = Markdown.fm(text)
+          fm.is_a?(Hash) && (fm["sitemap"] || fm["sitemaps"] || fm["layout"] == "robots")
+        rescue StandardError
+          false
         end
 
         def has_fm_content_signal?(path, text)
