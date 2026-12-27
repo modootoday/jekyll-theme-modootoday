@@ -6,7 +6,7 @@ translation_of: true
 nav_order: 120
 title: 단축 링크와 유지보수 워크플로
 description: --shortlinks로 결정론적 /s/<id>/ 정적 리디렉션 스텁을 생성하고 이미지 크기, 수정 시각, AAA 품질 드리프트를 주간 워크플로로 점검합니다.
-last_modified_at: 2026-12-27T20:50:31+00:00
+last_modified_at: 2026-12-27T20:56:21+00:00
 ---
 # 단축 링크와 유지보수 워크플로
 
