@@ -1,6 +1,6 @@
 ---
 lang: ja
-permalink: /ja/recipes/standards/maintenance-workflow/
+permalink: /ja/recipes/system/maintenance-workflow/
 source_rev: sha256:317351b944e1
 translation_of: true
 nav_order: 120
@@ -45,3 +45,5 @@ short_id: upgrade
 3. `modootoday-check . _site --aaa` — ビルド済みサイトを 6 柱の AAA スタータースコアカードで評価します。
 
 Track A（`remote_theme`）では、`permissions: contents: read` のもとで一致する `modootoday-cli` リリースアーカイブを `SHA256SUMS` と `gh attestation verify` で検証して取得します。Track B（Bundler gem）では、`bundle exec jekyll build` のあとで同じ検査を実行します。
+
+関連ページ: [CLI リファレンス](../../reference/cli.ja.md)、[設定ガイド](../../guides/configuration.ja.md)。

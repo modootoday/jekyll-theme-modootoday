@@ -1,6 +1,6 @@
 ---
 lang: ko
-permalink: /ko/recipes/standards/maintenance-workflow/
+permalink: /ko/recipes/system/maintenance-workflow/
 source_rev: sha256:317351b944e1
 translation_of: true
 nav_order: 120
@@ -45,3 +45,5 @@ short_id: upgrade
 3. `modootoday-check . _site --aaa` — 빌드 결과를 6개 영역 AAA 스타터 점수표로 점검합니다.
 
 Track A(`remote_theme`)에서는 `permissions: contents: read` 아래에서 대응 `modootoday-cli` 릴리스 타볼을 `SHA256SUMS`와 `gh attestation verify`로 검증해 내려받습니다. Track B(Bundler gem)에서는 `bundle exec jekyll build` 뒤 같은 검사를 바로 실행합니다.
+
+관련 문서: [CLI 레퍼런스](../../reference/cli.ko.md), [설정 가이드](../../guides/configuration.ko.md).

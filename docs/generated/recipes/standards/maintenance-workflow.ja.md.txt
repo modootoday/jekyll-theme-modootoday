@@ -1,7 +1,0 @@
----
-layout: twin
-twin_of: maintenance-workflow.ja.md
-lang: ja
-path: recipes/standards/maintenance-workflow.ja.md.txt
-permalink: /ja/recipes/standards/maintenance-workflow/index.md
----
