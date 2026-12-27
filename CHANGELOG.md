@@ -6,6 +6,14 @@ The content rules have their own version header (`md-components v1`) in [RULES.m
 
 ## [Unreleased]
 
+### Added
+
+- Lock in 14/14 strict AAA/TT gates and complete Wave 7 orbit cleanup
+
+### Fixed
+
+- Update starter-gitlinks to PR flow, fix starters.yml checks, sync saas CLS fix
+
 ## [2.12.0] - 2026-12-27
 
 Visual: install pins update to `2.12.0` across docs home and install guides; docs `reference/changelog` gains the 2.12.0 entry; docs `configuration` grows for the `doc_reading_time` ordering row; no unintended visual changes to starter demos.
