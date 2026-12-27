@@ -13,6 +13,7 @@ The content rules have their own version header (`md-components v1`) in [RULES.m
 ### Fixed
 
 - Update starter-gitlinks to PR flow, fix starters.yml checks, sync saas CLS fix
+- Update workflow_test permissions and sync docs CLS fix
 
 ## [2.12.0] - 2026-12-27
 
