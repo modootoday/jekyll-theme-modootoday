@@ -12,7 +12,7 @@ description: Author, configure, audit, and maintain jekyll-theme-modootoday docu
 
 # jekyll-theme-modootoday
 
-Version: 2.12.0
+Version: 2.13.0
 
 ## Commands
 

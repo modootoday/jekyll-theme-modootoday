@@ -3,7 +3,7 @@
   "skills": [
     {
       "description": "Author, configure, and audit jekyll-theme-modootoday sites.",
-      "digest": "sha256:23880207a573eae13f05cda4e3a1b6938302ab65779c9f29f6709a2c620691ea",
+      "digest": "sha256:b5751836623ee253cde783f9c0e3fccf1f1a511fb03ea74486e9d60c5c04543d",
       "name": "jekyll-theme-modootoday",
       "type": "skill-md",
       "url": "/.well-known/agent-skills/jekyll-theme-modootoday/SKILL.md"
