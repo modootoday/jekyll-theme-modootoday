@@ -6,6 +6,12 @@ The content rules have their own version header (`md-components v1`) in [RULES.m
 
 ## [Unreleased]
 
+## [2.12.0] - 2026-12-27
+
+Visual: install pins update to `2.12.0` across docs home and install guides; docs `reference/changelog` gains the 2.12.0 entry; docs `configuration` grows for the `doc_reading_time` ordering row; no unintended visual changes to starter demos.
+
+2.12.0 resolves the remaining `2.11.2` follow-ups and establishes the automated AAA starter quality engine ahead of the 14-starter upgrade waves. `doc_reading_time` now inserts after `sections.html` and after `.mt-summary` to preserve hero sizing, lead styling, and Answer-First summary adjacency, while `modootoday-stubs --agent-skill` emits a classic-Pages-safe `SKILL.md.txt` stub (`layout: null`, verbatim raw Markdown bytes matching `index.json` SHA-256) automatically synced by `script/release-prep` and verified by `modootoday-check`. Starter tooling adds the 6-pillar, 100-point `modootoday-check --aaa` scorecard and `rake starters:aaa`, `>= 2.12.0`-gated `pwa`/`search-vectors`/`agent-skill` stub sync, an onboarding-focused `README.md.erb`, Track A/B `search-vectors --check` CI steps, `QA_TT=1` Trusted Types enforcement for CSP-strict starters, and the Track A `_site` ownership guard in `pages-pdf.yml.erb`.
+
 ### Added
 
 - Add --aaa 6-pillar scorecard and rake starters:aaa
@@ -1176,7 +1182,8 @@ Internal development milestones, never released. They are all part of 1.0.0.
 - Example: `sass.silence_deprecations: [import]` for Dart Sass; `llms.txt` per language generated instead of hand-written.
 - Raw `<name>.md` copies in `_site` on GitHub Pages: caused by content files without front matter (rendered by `jekyll-optional-front-matter` and also copied). Front matter is now required and checked.
 
-[Unreleased]: https://github.com/modootoday/jekyll-theme-modootoday/compare/v2.11.2...HEAD
+[Unreleased]: https://github.com/modootoday/jekyll-theme-modootoday/compare/v2.12.0...HEAD
+[2.12.0]: https://github.com/modootoday/jekyll-theme-modootoday/releases/tag/v2.12.0
 [2.11.2]: https://github.com/modootoday/jekyll-theme-modootoday/releases/tag/v2.11.2
 [2.11.1]: https://github.com/modootoday/jekyll-theme-modootoday/releases/tag/v2.11.1
 [2.11.0]: https://github.com/modootoday/jekyll-theme-modootoday/releases/tag/v2.11.0
