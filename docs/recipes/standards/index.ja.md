@@ -24,5 +24,4 @@ last_modified_at: 2026-12-27T20:50:31+00:00
 - [AI 検索と API プレイグラウンド](ai-search-and-playground.ja.md) — ビルド時検索チャンクを使う任意の BYO Ask-AI ファサード設定と、セッション限定認証の API プレイグラウンド v2 利用手順です。
 - [スキーマ、開発オーバーレイ、フェデレーション](authoring-dx-and-federation.ja.md) — JSON Schema 2020-12 による設定検証、ループバック開発オーバーレイ、複数リポジトリーの文書統合、バージョン別スナップショット手順です。
 - [印刷・学術変換・規模ベンチマーク](print-academic-and-scale.ja.md) — 製本余白と 2 段組み論文、標準ライブラリ SVG QR コード、Marimo ノートブック、APA/IEEE 引用、1,000 ページ規模計測の手順です。
-- [短縮リンクとメンテナンスワークフロー](maintenance-workflow.ja.md) — --shortlinks で決定論的な /s/<id>/ 静的リダイレクトスタブを生成し、画像寸法・更新日時・AAA 品質の差分を週次ワークフローで検査します。
 <!-- spec:docs-index:end -->

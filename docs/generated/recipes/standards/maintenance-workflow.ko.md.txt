@@ -1,7 +1,0 @@
----
-layout: twin
-twin_of: maintenance-workflow.ko.md
-lang: ko
-path: recipes/standards/maintenance-workflow.ko.md.txt
-permalink: /ko/recipes/standards/maintenance-workflow/index.md
----

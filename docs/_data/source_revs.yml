@@ -109,7 +109,7 @@
 "/recipes/standards/authoring-dx-and-federation/": sha256:a998be278c03
 "/recipes/standards/c2pa/": sha256:7b4b52e3f985
 "/recipes/standards/edge-headers/": sha256:e2d57b5b4c91
-"/recipes/standards/maintenance-workflow/": sha256:317351b944e1
+"/recipes/system/maintenance-workflow/": sha256:317351b944e1
 "/recipes/standards/mcp-bridge/": sha256:16d75beb1eb8
 "/recipes/standards/pagefind-and-hashing/": sha256:ec4193d352d6
 "/recipes/standards/print-academic-and-scale/": sha256:a628773fc861

@@ -108,7 +108,6 @@
         - {title: AI search and API playground, url: /recipes/standards/ai-search-and-playground/}
         - {title: "Schemas, dev overlay, and federation", url: /recipes/standards/authoring-dx-and-federation/}
         - {title: "Print, academic, and scale", url: /recipes/standards/print-academic-and-scale/}
-        - {title: Shortlinks and maintenance workflow, url: /recipes/standards/maintenance-workflow/}
     - title: Media and OpenAPI workflows
       url: /recipes/media/
       items:

@@ -41,3 +41,5 @@ Copy `script/starters/templates/maintenance.yml.erb` to `.github/workflows/maint
 3. `modootoday-check . _site --aaa` — checks the built site against the 6-pillar AAA starter scorecard.
 
 On Track A (`remote_theme`), the template fetches and verifies the matching `modootoday-cli` release tarball with `SHA256SUMS` and `gh attestation verify` under `permissions: contents: read`. On Track B (Bundler gem), it runs `bundle exec jekyll build` and the same checks directly.
+
+See also the [CLI reference](../../reference/cli.md) and [configuration guide](../../guides/configuration.md).

@@ -24,5 +24,4 @@ last_modified_at: 2026-12-27T20:50:31+00:00
 - [AI 검색과 API 플레이그라운드](ai-search-and-playground.ko.md) — 빌드 타임 검색 청크 기반의 선택형 BYO Ask-AI 파사드 설정과 세션 전용 인증을 지원하는 API 플레이그라운드 v2 사용 방법입니다.
 - [스키마, 개발 오버레이, 다중 저장소 연합](authoring-dx-and-federation.ko.md) — JSON Schema 2020-12로 설정을 검증하고 루프백 개발 오버레이, 다중 저장소 문서 연합, 버전별 문서 스냅샷 도구를 쓰는 방법입니다.
 - [인쇄, 학술 변환, 대규모 벤치마크](print-academic-and-scale.ko.md) — 제본 여백과 2단 논문 인쇄, 표준 라이브러리 SVG QR 코드, Marimo 노트북, APA/IEEE 인용, 1,000페이지 규모 벤치마크 사용 방법입니다.
-- [단축 링크와 유지보수 워크플로](maintenance-workflow.ko.md) — --shortlinks로 결정론적 /s/<id>/ 정적 리디렉션 스텁을 생성하고 이미지 크기, 수정 시각, AAA 품질 드리프트를 주간 워크플로로 점검합니다.
 <!-- spec:docs-index:end -->
