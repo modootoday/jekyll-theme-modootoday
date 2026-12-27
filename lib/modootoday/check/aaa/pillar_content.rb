@@ -55,7 +55,7 @@ module Modootoday
           pts = 0
           pts += 1 unless ctx.site_cfg["title"].to_s.strip.empty?
           pts += 1 unless ctx.site_cfg["description"].to_s.strip.empty?
-          has_link = ctx.mds.any? { |f| Helpers.strip_fm_and_code(Helpers.read_utf8(f)).match?(/\]\(\/[^)]*\)/) }
+          has_link = ctx.mds.any? { |f| Helpers.strip_fm_and_code(Helpers.read_utf8(f)).match?(/\]\((?!(?:https?:|\/\/|mailto:|tel:|javascript:|data:|#))[^)\s]+(?:\s[^)]*)?\)/i) }
           pts += 2 if has_link
           pts
         end

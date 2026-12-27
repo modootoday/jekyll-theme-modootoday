@@ -61,7 +61,7 @@ jobs:
             pages: "guides/install/ ko/ ko/components/kitchen-sink/"
           - id: s3
             shard: "3/3"
-            pages: "layouts/demo/orbit/ recipes/figures/charts/ recipes/pwa/ 404.html"
+            pages: "recipes/figures/charts/ recipes/pwa/ 404.html"
     env:
       RUNS: "3"
     steps:

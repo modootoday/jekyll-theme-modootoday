@@ -1,9 +1,9 @@
 ---
 id: adr:modootoday/20261226220004
 title: Wave 7 migration of the orbit hero visual demo to landing-starter and docs cleanup
-status: draft
+status: active
 created: 2026-12-26T22:00:00Z
-updated: 2026-12-26T22:00:00Z
+updated: 2026-12-27T03:15:00Z
 rel:
   governs: [docs/layouts/demo/orbit.md, example/starters.yml, .spec/sot/docs-demo-to-starter-map.sot.md]
   depends_on: [adr:modootoday/20261219133600, adr:modootoday/20261104171141, sot:modootoday/docs-demo-to-starter-map, adr:modootoday/20261226220003]

@@ -1,9 +1,9 @@
 ---
 id: plan:modootoday/20261226220000
 title: v2.12.0 theme hardening and 14-starter AAA promotion master plan
-status: draft
+status: archived
 created: 2026-12-26T22:00:00Z
-updated: 2026-12-26T22:00:00Z
+updated: 2026-12-27T03:15:00Z
 rel:
   governs: [_layouts, _includes, lib/modootoday, script/starters, script/release-prep, example/starters.yml, test/system, .github/workflows, docs]
   depends_on: [adr:modootoday/20261219133600, sot:modootoday/starter-aaa-standard, sot:modootoday/governance-and-conventions, sot:modootoday/docs-demo-to-starter-map, sot:modootoday/technical-standards, adr:modootoday/20261225014501, adr:modootoday/20261226220001, adr:modootoday/20261226220002, adr:modootoday/20261226220003, adr:modootoday/20261226220004]

@@ -2,7 +2,7 @@
 lang: ja
 permalink: /ja/guides/customize/
 translation_of: true
-source_rev: sha256:e9f5ed667a10
+source_rev: sha256:690f04957856
 nav_order: 50
 title: カスタマイズ
 description: 5つのプリセットから1つを選び、トークンとトークンブリッジで色、角丸、フォントを変え、独自のスタイルシートを足したり Sass パーシャルを上書きしたりして、テーマをサイトに合わせる方法を説明します。
@@ -171,7 +171,7 @@ hero: {c: split, visual: orbit-stage, script: orbit, poster: {path: /assets/hero
 - 最初の場面を描いたら `[data-mt-script]` の列に `data-mt-ready` を付けます。するとテーマがポスターを隠します。
 - 設定は `readConfig`（`/assets/js/modootoday/dom/config.js`）で `data-*` 属性から読み、ライトとダークの切り替えには `onThemeChange`（`/assets/js/modootoday/theme/current.js`、[イベント](../reference/api.ja.md#イベント)を参照）で追従します。`../modootoday/dom/config.js` のように相対パスで読み込んでください。
 
-[ヒーローモジュールのデモ](../layouts/demo/orbit.ja.md)は、この契約に従う 40行のモジュールです。
+[ランディングスターター](https://modootoday.github.io/jekyll-theme-modootoday-landing-starter/)のホームページは、この契約に従う 40行のモジュールを実行しています。
 
 `element: <name>` を付けた項目は、ビジュアルを描く代わりに custom element を定義します。その要素があるページは `script:` なしでモジュールを読み込みます。[ウィジェット](../recipes/figures/widgets.ja.md)は、そうした要素を Markdown から代替テキスト付きで置きます。
 

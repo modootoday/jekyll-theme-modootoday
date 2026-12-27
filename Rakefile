@@ -108,9 +108,13 @@ namespace :starters do
     r = starters.call
     rows = r.manifest.starters.select { |s| a[:name].to_s.empty? || s.name == a[:name] }.map do |s|
       Dir.mktmpdir do |d|
-        r.one(s, "jekyll4", "#{d}/src")
-        sh "bundle", "exec", "jekyll", "build", "-q", "-s", "#{d}/src", "-d", "#{d}/site"
-        out, _ = Open3.capture2(RbConfig.ruby, "exe/modootoday-check", "#{d}/src", "#{d}/site", "--aaa", "--report=json")
+        src = "#{d}/#{s.name}"
+        r.one(s, "jekyll4", src)
+        updater = File.join(s.dir, Starters::Render::UPDATER)
+        FileUtils.cp(updater, File.join(src, Starters::Render::UPDATER)) if s.published && File.file?(updater)
+        File.write("#{d}/url.yml", "url: https://example.com\n")
+        sh "bundle", "exec", "jekyll", "build", "-q", "-s", src, "-d", "#{d}/site", "--config", "#{src}/_config.yml,#{d}/url.yml"
+        out, _ = Open3.capture2(RbConfig.ruby, "exe/modootoday-check", src, "#{d}/site", "--aaa", "--report=json", "--config=#{src}/_config.yml,#{d}/url.yml")
         JSON.parse(out).merge("name" => s.name)
       end
     end
