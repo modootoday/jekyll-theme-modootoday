@@ -6,30 +6,20 @@ module Modootoday
   # Static figures: fences and math blocks replaced with committed renders, and the digest rule linking render to source.
   module Figures
     FENCE_OPEN = /\A {0,3}(`{3,}|~{3,})\s*(\S*)/
-    SRC_ATTR = /\A\s*(?:<\?xml[^>]*>\s*)?(?:<!--.*?-->\s*)*<svg\b[^>]*?\sdata-mt-src="([^"]*)"/m
-    VIEWBOX = /\A\s*(?:<\?xml[^>]*>\s*)?(?:<!--.*?-->\s*)*<svg\b[^>]*?\sviewBox="\s*[-\d.]+[\s,]+[-\d.]+[\s,]+([\d.]+)[\s,]+([\d.]+)\s*"/m
 
     module_function
 
     def digest(body) = "sha256-#{Digest::SHA256.hexdigest(body.gsub(/\r\n?/, "\n").sub(/\n+\z/, ''))}"
-
     def fences(text, lang)
       out, cur = [], nil
       text.each_line.with_index(1) do |l, n|
         if cur
-          if closes?(cur, l)
-            out << { line: cur[:line], body: cur[:lines].join } if cur[:lang] == lang
-            cur = nil
-          else
-            cur[:lines] << l
-          end
-        elsif (cur = opens(l, n))
-          cur
+          if closes?(cur, l) then out << { line: cur[:line], body: cur[:lines].join } if cur[:lang] == lang; cur = nil else cur[:lines] << l end
+        elsif (cur = opens(l, n)) then cur
         end
       end
       out
     end
-
     def math_blocks(text)
       out, cur = [], nil
       text.each_line.with_index(1) do |l, n|
@@ -52,7 +42,6 @@ module Modootoday
       end
       out
     end
-
     # Linear ReDoS-free scan of single-line $...$ outside fences, code, $$ blocks, \$, and currency ($5, $ 10).
     def inline_math(text, with_col: false)
       inside = math_blocks(text).each_with_object({}) { |b, h| (b[:line]..b[:last]).each { |ln| h[ln] = true } }
@@ -142,7 +131,16 @@ module Modootoday
     end
 
     def closes?(cur, l) = l.match?(/\A {0,3}#{Regexp.escape(cur[:mark][0])}{#{cur[:mark].size},}\s*\z/)
-    def src_of(svg) = svg[SRC_ATTR, 1]
-    def viewbox(svg) = (m = svg.match(VIEWBOX)) && [m[1].to_f.ceil, m[2].to_f.ceil]
+    def src_of(svg) = (tag = svg_open_tag(svg)) && tag[/\sdata-mt-src="([^"]*)"/, 1]
+    def viewbox(svg)
+      m = (tag = svg_open_tag(svg)) && tag.match(/\sviewBox="\s*[-\d.]+[\s,]+[-\d.]+[\s,]+([\d.]+)[\s,]+([\d.]+)\s*"/)
+      m && [m[1].to_f.ceil, m[2].to_f.ceil]
+    end
+    def svg_open_tag(svg)
+      i = svg.index(/[^ \t\r\n]/) || return
+      i = (svg.index("?>", i + 5) || return) + 2 if svg[i, 5] == "<?xml"
+      while (i = svg.index(/[^ \t\r\n]/, i)) && svg[i, 4] == "<!--"; i = (svg.index("-->", i + 4) || return) + 3; end
+      svg[i, 4] == "<svg" && (e = svg.index(">", i)) ? svg[i..e] : nil
+    end
   end
 end

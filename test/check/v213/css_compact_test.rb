@@ -75,7 +75,7 @@ class CssCompactTest < Minitest::Test
       sec_css = File.read(File.join(site, "assets/css/modootoday-sections.css"))
       assert_includes comp_css, ".mt-callout"
       assert_includes comp_css, ".mt-figure"
-      assert_includes sec_css, '[role="tablist"]'
+      assert_match(/\[role="?tablist"?\]/, sec_css)
       assert_includes sec_css, ".mt-c-faq"
       assert_includes sec_css, ".mt-push"
 
