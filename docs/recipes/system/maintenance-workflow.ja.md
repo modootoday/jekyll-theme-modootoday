@@ -6,7 +6,7 @@ translation_of: true
 nav_order: 120
 title: 短縮リンクとメンテナンスワークフロー
 description: --shortlinks で決定論的な /s/<id>/ 静的リダイレクトスタブを生成し、画像寸法・更新日時・AAA 品質の差分を週次ワークフローで検査します。
-last_modified_at: 2026-12-27T20:50:31+00:00
+last_modified_at: 2026-12-27T20:56:21+00:00
 ---
 # 短縮リンクとメンテナンスワークフロー
 

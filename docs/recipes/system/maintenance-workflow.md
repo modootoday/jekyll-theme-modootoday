@@ -2,7 +2,7 @@
 nav_order: 120
 title: Shortlinks and maintenance workflow
 description: Generate deterministic /s/<id>/ static redirect stubs with --shortlinks and schedule weekly drift checks for image dimensions, timestamps, and AAA quality.
-last_modified_at: 2026-12-27T20:50:31+00:00
+last_modified_at: 2026-12-27T20:56:21+00:00
 ---
 # Shortlinks and maintenance workflow
 
