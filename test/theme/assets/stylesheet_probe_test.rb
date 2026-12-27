@@ -63,8 +63,8 @@ class StylesheetProbeTest < Minitest::Test
     "pr/blog" => "css/modootoday.css chrome/doc-nav.css chrome/footer.css css/modootoday-blog.css docs/doc.css chrome/search.css #{PLAIN} blog/share.js #{SEARCH}",
     "." => "css/modootoday.css content/code.css chrome/doc-nav.css content/inline.css marketing/hero.css chrome/footer.css css/modootoday-hero.css docs/doc.css chrome/search.css structure/bleed.css showcase/cta.css showcase/card.css " \
            "structure/tabs.css structure/tabs.js #{CHROME} structure/toc-spy.js #{SEARCH}",
-    "guide" => "css/modootoday.css content/code.css chrome/doc-nav.css content/inline.css chrome/footer.css docs/doc.css chrome/search.css data/table.css data/table-stack.css " \
-               "chrome/menu.js content/scroll-region.js data/table-stack.js content/code-copy.js chrome/theme-toggle.js #{SEARCH}",
+    "guide" => "css/modootoday.css content/code.css chrome/doc-nav.css content/inline.css chrome/footer.css docs/doc.css chrome/search.css content/answer.css data/table.css data/table-stack.css " \
+               "chrome/menu.js content/scroll-region.js data/table-stack.js content/code-copy.js chrome/theme-toggle.js structure/toc-spy.js #{SEARCH}",
     "blog:." => "css/modootoday.css content/inline.css chrome/footer.css css/modootoday-blog.css chrome/search.css chrome/menu.js content/code-copy.js chrome/theme-toggle.js blog/share.js #{SEARCH}",
   }.freeze
   # components: has no code-copy, theme-toggle or search; page-actions still brings code-copy on pages with a twin.
@@ -77,7 +77,7 @@ class StylesheetProbeTest < Minitest::Test
     "pr/split" => "css/modootoday.css content/code.css marketing/hero.css docs/doc.css content/loading.css chrome/terminal.css chrome/menu.js content/scroll-region.js",
     "pr/bare" => "css/modootoday.css docs/doc.css content/loading.css",
     "pr/blog" => "css/modootoday.css css/modootoday-blog.css docs/doc.css content/loading.css chrome/menu.js",
-    "guide" => "css/modootoday.css content/code.css content/inline.css docs/doc.css content/loading.css data/table.css data/table-stack.css chrome/menu.js content/scroll-region.js data/table-stack.js content/code-copy.js",
+    "guide" => "css/modootoday.css content/code.css content/inline.css docs/doc.css content/loading.css content/answer.css data/table.css data/table-stack.css chrome/menu.js content/scroll-region.js data/table-stack.js content/code-copy.js",
     "blog:." => "css/modootoday.css content/inline.css css/modootoday-blog.css content/loading.css chrome/menu.js content/code-copy.js",
   }.freeze
   BUNDLE = {

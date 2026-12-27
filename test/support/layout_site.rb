@@ -18,8 +18,10 @@ module LayoutSite
     src = "#{dir}/src"
     FileUtils.cp_r(from || Starters::Sources.path(starter), src)
     FileUtils.rm_rf(["#{src}/_site", "#{src}/.jekyll-cache"])
-    # A starter's preset or opt-in doc_reading_time would alter base-theme markup; these tests probe the base theme (a config: may set them).
-    File.write("#{src}/_config.yml", File.read("#{src}/_config.yml").gsub(/^  # The look on top of the theme:.*\n|^  (?:preset|doc_reading_time): \S+\n/, ""))
+    # A starter's preset or opt-in keys would alter base-theme markup; these tests probe the base theme (a config: may set them).
+    cfg = YAML.safe_load(File.read("#{src}/_config.yml"), permitted_classes: [Date, Time]) || {}
+    %w[preset doc_reading_time print pwa search link_preview og_image code_run page_actions].each { |k| cfg["modootoday"]&.delete(k) }
+    File.write("#{src}/_config.yml", YAML.dump(cfg))
     pages.to_h { |n, (fm, body)| [n, "---\n#{fm}---\n#{body || "Body text.\n"}"] }.merge(files).each do |n, text|
       FileUtils.mkdir_p(File.dirname("#{src}/#{n}"))
       File.write("#{src}/#{n}", text)

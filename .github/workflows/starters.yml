@@ -79,7 +79,7 @@ jobs:
           bundle exec jekyll build -s "$GEM_TREE" -d "$RUNNER_TEMP/gem-site"
           bundle exec jekyll build -s "$CLASSIC_TREE" -d "$RUNNER_TEMP/remote-site" --config "$CLASSIC_TREE/_config.yml,$RUNNER_TEMP/remote.yml"
           bundle exec ruby exe/modootoday-check "$CLASSIC_TREE" "$RUNNER_TEMP/remote-site" $flags --github-pages
-          diff -r -x '*.css' "$RUNNER_TEMP/gem-site" "$RUNNER_TEMP/remote-site"
+          diff -r -x '*.css' -I '<updated>[0-9T:+-]*</updated>' "$RUNNER_TEMP/gem-site" "$RUNNER_TEMP/remote-site"
       # Plain Jekyll shapes on remote_theme at this commit: a `jekyll new` site and layouts in subfolders
       # (test/consumer/minima_shaped_test.rb and test/layouts/families/nested_layout_test.rb run them on the gem).
       - name: Plain Jekyll fixtures on remote_theme
@@ -126,7 +126,7 @@ jobs:
           rake starters:render
           ruby -ryaml -e 'f = ARGV[0]; c = YAML.load_file(f); c["remote_theme"] = ARGV[1]; (c["modootoday"] ||= {})["aliases"] = {"md" => true, "html" => true}; File.write(f, YAML.dump(c))' \
             "$CLASSIC_TREE/_config.yml" "$GITHUB_REPOSITORY@$GITHUB_SHA"
-          kinds="$(sed -n 's/^bundle exec modootoday-stubs \. \(.*\) --write$/\1/p' "$CLASSIC_TREE/README.md") --aliases"
+          kinds="$(sed -n 's/^bundle exec modootoday-stubs \. \(.*\) --write$/\1/p' "$CLASSIC_TREE/README.md" | head -n 1) --aliases"
           ruby exe/modootoday-stubs "$CLASSIC_TREE" $kinds --write
           ruby exe/modootoday-stubs "$CLASSIC_TREE" $kinds --check
           # remote_theme ignores the Gemfile; left in, the builder warns that the github-pages gem cannot satisfy it.
