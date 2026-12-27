@@ -1,12 +1,12 @@
 ---
 lang: ja
 permalink: /ja/recipes/standards/mcp-bridge/
-source_rev: sha256:36e7676c9197
+source_rev: sha256:16d75beb1eb8
 translation_of: true
 nav_order: 30
 title: Docs MCP ブリッジ
 description: 静的 llms.txt と検索シャードを使い、ローカル stdio JSON-RPC やステートレス Cloudflare Worker からコーディングエージェントへ文書を配信します。
-last_modified_at: 2026-12-26T08:41:38+00:00
+last_modified_at: 2026-12-27T07:53:57+00:00
 ---
 # Docs MCP ブリッジ
 
@@ -40,7 +40,7 @@ npx wrangler deploy
 
 共通エッジハンドラーが標準で提供する機能:
 
-- **`POST /mcp` Streamable HTTP MCP（`2025-03-26`）**: 公開済みの `llms.txt`、Search v2 JSON シャード、Markdown 版、`.well-known/agent-skills/index.json` を使って JSON-RPC 2.0 `initialize`、`notifications/initialized`、`tools/list`、`tools/call`（`search_docs`、`list_pages`、`get_page`、`get_outline`、`search_by_tag`、`get_api_endpoint`）、`resources/list`、`resources/read`（`skill://<name>` を含む）、`skills/list`、`prompts/list`、`prompts/get` を処理します。
+- **`POST /mcp` Streamable HTTP MCP（`2026-07-28`、`2025-03-26` フォールバック）**: `server/discover` 機能発見と `MCP-Protocol-Version` ヘッダーネゴシエーション（ステートレス要求は事前の `initialize` 不要）を備えたステートレスコアで、公開済みの `llms.txt`、Search v2 JSON シャード、Markdown 版、`.well-known/agent-skills/index.json` を使って JSON-RPC 2.0 `initialize`、`notifications/initialized`、`tools/list`、`tools/call`（`search_docs`、`list_pages`、`get_page`、`get_outline`、`search_by_tag`、`get_api_endpoint`）、`resources/list`、`resources/read`（`skill://<name>` を含む）、SEP-2640 `skills/list`・`skills/get`（`params: { name }`、`isValidSkillName` で検証）、`prompts/list`、`prompts/get` を処理します。
 - **UTF-8 安全な切り詰め**: UTF-8 `TextDecoder` でデコードし、マルチバイトの日本語・韓国語・絵文字を分割せずに UTF-8 バイト境界（`<= MAX_PAGE_BYTES`）で切り詰めます。
 - **リクエスト保護**: 許可 HTTP メソッド制限（`POST`/`OPTIONS` 以外は `405`）、`POST` に対する `ALLOWED_ORIGINS` 許可リスト（`403`、不許可オリジンを返さない）、`Content-Type: application/json`（`415`）、`16 KiB` 本文上限（`413`）、`..`・`%2e%2e`・`\`・`\0`・`//` を拒否する同一オリジンパス検証。
 - **Markdown ネゴシエーション**: `/mcp` 以外の `GET`/`HEAD` リクエストが `Accept: text/markdown` を送ると、対応する `.md` 版を `Content-Type: text/markdown; charset=utf-8`、`Vary: Accept`、RFC 8288 `Link` ヘッダー（`rel="alternate"` と `/llms.txt` への `rel="describedby"`）付きで返します。
@@ -48,7 +48,7 @@ npx wrangler deploy
 
 ## 3. 宣言型 WebMCP フォーム
 
-`modootoday.webmcp: true` を設定すると、ヘッダー検索（`search_site`）に加えて任意の宣言型 `toolname`・`tooldescription` 属性が出力されます。
+`modootoday.webmcp: true` を設定すると、二重バインディング（`document.modelContext ?? navigator.modelContext` と任意の `waitForToolsUntil`、`search.js` 遅延 import ガード拡張）で `search_site` を登録し、ヘッダー検索（`search_site`）に加えて任意の宣言型 `toolname`・`tooldescription` 属性が出力されます。
 
 - リストフィルター（`src/components/data/filter/template.html`）: `filter_items`。
 - 購読フォーム（`src/components/showcase/subscribe/template.html`）: `subscribe_updates`。

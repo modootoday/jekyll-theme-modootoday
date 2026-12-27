@@ -140,7 +140,11 @@
           "type": "boolean"
         },
         "backlinks_graph": {
-          "type": "boolean"
+          "enum": [
+            true,
+            false,
+            "global"
+          ]
         },
         "badges": {
           "type": "boolean"
@@ -345,7 +349,8 @@
         "css": {
           "enum": [
             "split",
-            "bundle"
+            "bundle",
+            "compact"
           ]
         },
         "css_layers": {

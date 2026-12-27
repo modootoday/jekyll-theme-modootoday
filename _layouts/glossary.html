@@ -9,7 +9,7 @@ mt_main: mt-dx mt-dx-glossary
 {%- assign _letters = "" -%}{%- for t in _terms -%}{%- assign _c = t.term | slice: 0 | upcase -%}{%- unless _letters contains _c -%}{%- assign _letters = _letters | append: _c | append: " " -%}{%- endunless -%}{%- endfor -%}
 {%- assign _letters = _letters | split: " " -%}
 <article aria-labelledby="mt-dx-title">
-{%- include modootoday/docs-extra/head.html %}
+{%- include modootoday/docs-extra/head.html %}{%- include modootoday/doc/answer-marks.html -%}{%- unless content contains mt_mark_summary -%}{%- include modootoday/doc/summary.html -%}{%- endunless %}
 <div class="mt-dx-body">
 {{ content }}
 </div>
@@ -20,5 +20,5 @@ mt_main: mt-dx mt-dx-glossary
 <section aria-labelledby="mt-dx-l-{{ forloop.index }}"><h2 class="mt-dx-letter" id="mt-dx-l-{{ forloop.index }}">{{ l }}</h2>
 <dl class="mt-dx-terms">{% for t in _terms %}{% assign _c = t.term | slice: 0 | upcase %}{% if _c == l %}<dt id="{{ t.id | default: t.term | slugify }}">{{ t.term }}</dt><dd>{{ t.text | markdownify | remove: "<p>" | remove: "</p>" | strip }}</dd>{% endif %}{% endfor %}</dl>
 </section>
-{%- endfor %}
+{%- endfor %}{%- unless content contains mt_mark_sources or content contains mt_mark_news_sources -%}{%- include modootoday/doc/sources.html -%}{%- endunless %}
 </article>

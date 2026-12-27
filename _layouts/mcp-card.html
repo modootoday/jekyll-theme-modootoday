@@ -2,7 +2,7 @@
   Default flat format (adr:modootoday/20261225185501); opt-in format: sep-1649 (adr:modootoday/20261226032502).
   Requires include: [.well-known] in _config.yml. All values escaped via jsonify.{%- endcomment -%}
 {%- assign _mc_name = page.server_name | default: page.title | default: site.title | default: "modootoday-docs-mcp" -%}
-{%- assign _mc_proto = page.protocol_version | default: "2025-03-26" -%}
+{%- assign _mc_proto = page.protocol_version | default: "2026-07-28" -%}
 {%- assign _mc_ep = page.endpoint | default: "/mcp" -%}
 {%- assign _mc_tr = page.transport | default: "streamable-http" -%}
 {%- assign _mc_doc_raw = page.documentationUrl | default: page.documentation_url | default: "/" -%}
@@ -17,6 +17,7 @@
   "name": {{ _mc_name | jsonify }},
   "description": {{ _mc_desc | jsonify }},
   "version": {{ _mc_ver | jsonify }},
+  "protocolVersions": {% if page.protocol_versions != nil %}{% if page.protocol_versions.first != nil or page.protocol_versions == empty %}{{ page.protocol_versions | jsonify }}{% else %}{{ page.protocol_versions | split: "," | jsonify }}{% endif %}{% else %}{{ "2026-07-28,2025-03-26" | split: "," | jsonify }}{% endif %},
   "transport": {
     "type": {{ _mc_tr | jsonify }},
     "endpoint": {{ _mc_ep | jsonify }}
@@ -32,6 +33,7 @@
 {
   "server_name": {{ _mc_name | jsonify }},
   "protocol_version": {{ _mc_proto | jsonify }},
+  "protocolVersions": {% if page.protocol_versions != nil %}{% if page.protocol_versions.first != nil or page.protocol_versions == empty %}{{ page.protocol_versions | jsonify }}{% else %}{{ page.protocol_versions | split: "," | jsonify }}{% endif %}{% else %}{{ "2026-07-28,2025-03-26" | split: "," | jsonify }}{% endif %},
   "endpoint": {{ _mc_ep | jsonify }},
   "transport": {{ _mc_tr | jsonify }},
   "capabilities": {% if page.capabilities != nil %}{% if page.capabilities.first != nil or page.capabilities == empty %}{{ page.capabilities | jsonify }}{% else %}{{ page.capabilities | split: "," | jsonify }}{% endif %}{% else %}{{ "tools,resources,prompts,skills" | split: "," | jsonify }}{% endif %},

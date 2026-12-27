@@ -11,6 +11,8 @@ fn base_req(html: &str) -> TransformRequest {
         paper_print: false,
         labels: BTreeMap::new(),
         icons: BTreeMap::new(),
+        image_dims: BTreeMap::new(),
+        baseurl: String::new(),
     }
 }
 
@@ -141,4 +143,62 @@ fn handles_crlf_alerts_strict_badges_and_empty_kbd_segments() {
         .contains("<kbd class=\"mt-kbd\"><kbd>Ctrl</kbd>+<kbd>Shift</kbd></kbd>"));
     assert!(res.html.contains("<code>kbd:++</code>"));
     assert!(res.html.contains("<code>kbd:+</code>"));
+}
+
+#[test]
+fn injects_image_dims_before_figures_and_handles_baseurl_and_skips() {
+    let mut req = base_req(
+        "<p><img src=\"/docs/assets/photo.png?v=2#hero\" alt=\"Photo\"></p>\n<p><em>Caption</em></p>\n\
+         <p><img width=\"50\" src=\"/docs/assets/photo.png\" alt=\"HasW\"></p>\n\
+         <p><img src=\"/docs/assets/photo.png\" height=\"50\" alt=\"HasH\"></p>\n\
+         <p><img src='/docs/assets/logo.svg' decoding=\"sync\" alt=\"Logo\"></p>\n\
+         <p><img data-src=\"/docs/assets/photo.png\" alt=\"DataOnly\"></p>\n\
+         <p><img src=\"/docs2/assets/photo.png\" alt=\"WrongBase\"></p>\n\
+         <p><img src=\"/docs/assets/zero.png\" alt=\"Zero\"></p>\n",
+    );
+    req.baseurl = "/docs/".into();
+    req.image_dims
+        .insert("/assets/photo.png".into(), [1200, 630]);
+    req.image_dims.insert("/assets/logo.svg".into(), [240, 60]);
+    req.image_dims.insert("/assets/zero.png".into(), [0, 100]);
+
+    let res = transform_html(&req);
+    assert!(res.changed);
+    assert!(res.html.contains(
+        "<figure class=\"mt-figure\"><img width=\"1200\" height=\"630\" decoding=\"async\" \
+         src=\"/docs/assets/photo.png?v=2#hero\" alt=\"Photo\"><figcaption>Caption</figcaption></figure>"
+    ));
+    assert!(res
+        .html
+        .contains("<img width=\"50\" src=\"/docs/assets/photo.png\" alt=\"HasW\">"));
+    assert!(res
+        .html
+        .contains("<img src=\"/docs/assets/photo.png\" height=\"50\" alt=\"HasH\">"));
+    assert!(res
+        .html
+        .contains("<img width=\"240\" height=\"60\" src='/docs/assets/logo.svg' decoding=\"sync\" alt=\"Logo\">"));
+    assert!(res
+        .html
+        .contains("<img data-src=\"/docs/assets/photo.png\" alt=\"DataOnly\">"));
+    assert!(res
+        .html
+        .contains("<img src=\"/docs2/assets/photo.png\" alt=\"WrongBase\">"));
+    assert!(res
+        .html
+        .contains("<img src=\"/docs/assets/zero.png\" alt=\"Zero\">"));
+}
+
+#[test]
+fn image_dims_json_roundtrip_and_noop_when_absent() {
+    let payload = r#"{"html":"<p><img src=\"/img/a.avif\" alt=\"A\"></p>","image_dims":{"/img/a.avif":[800,600]}}"#;
+    let res = transform_html_json(payload).unwrap();
+    assert!(res.changed);
+    assert_eq!(
+        res.html,
+        "<p><img width=\"800\" height=\"600\" decoding=\"async\" src=\"/img/a.avif\" alt=\"A\"></p>"
+    );
+
+    let noop =
+        transform_html_json(r#"{"html":"<p><img src=\"/img/a.avif\" alt=\"A\"></p>"}"#).unwrap();
+    assert!(!noop.changed);
 }

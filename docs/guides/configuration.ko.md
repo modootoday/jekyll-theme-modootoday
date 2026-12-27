@@ -2,7 +2,7 @@
 lang: ko
 permalink: /ko/guides/configuration/
 translation_of: true
-source_rev: sha256:16d6744c707a
+source_rev: sha256:51788d8b2951
 nav_order: 20
 title: 설정
 description: _config.yml의 modootoday 키 아래에 두는 사이트 전체 설정을 모두 정리하고, 각 설정의 기본값, 바뀌는 점, 자세히 설명하는 페이지를 알려 줍니다.
@@ -12,7 +12,7 @@ sections:
   - head
   - i18n
   - registry
-last_modified_at: 2026-12-26T23:22:57+00:00
+last_modified_at: 2026-12-27T07:53:57+00:00
 ---
 # 설정
 
@@ -28,7 +28,7 @@ modootoday:
   nav: main
 ```
 
-설명이 굵은 릴리스 번호로 시작하는 행은 그 번호의 릴리스가 추가한 키, 또는 기존 키의 새 형식(`edit_url: auto` 등)입니다. 더 오래된 gem에 고정한 사이트에는 아직 없습니다. **1.8** 표시가 있는 키는 `llms`, **1.7** 표시가 있는 키는 `heading_anchors`, `og_image`, `pwa`, `edit_url`, `feedback`, `build_link`, `banner`, `print`이고, **1.11** 표시가 있는 키는 `color`, `view_transitions`, `embed_consent`, `preset`이고, **1.13** 표시가 있는 키는 `feed`, `tabs_sync`, `zoom`, `reading_progress`, `content_visibility`이고, **1.14** 표시가 있는 키는 `robots`, `translation_lag`, `webmcp`, `marketplace`이고, **1.16** 표시가 있는 키는 `comments`, **1.20** 표시가 있는 키는 `versions`, **1.21**·**1.22**·**1.23** 확장은 `print`, **1.24** 표시가 있는 키는 `backlinks`(`search`, `marketplace` 선택형 확장 포함), **2.2** 표시가 있는 키는 `analytics`(`asset_version: hash` CSS 해싱 및 `search.engine: pagefind` 포함), **2.5** 표시가 있는 키는 `ai_search`와 `indieweb`, **2.8** 표시가 있는 키는 `doc_reading_time`(`page_actions`, `feedback` 선택형 확장 포함), **2.9** 표시가 있는 키는 `link_preview`와 `backlinks_graph`, **2.10** 표시가 있는 키는 `search.hybrid`와 `code_run`입니다. **2.11**은 `layout: robots`의 `content_signal`, `layout: tdmrep`, 오프라인 `search-vec.json` 생성(`--search-vectors` / `--emit-vectors`), 사전 컴파일 CSS 번들, 기능 CSS 시트 9개, 30개 언어 JS 레이블을 더합니다. **2.12**는 `sections.html` 실행 뒤(`.mt-summary`가 있으면 그 뒤)로 `doc_reading_time` 삽입 순서를 바로잡고, 기본 Pages 호환 `SKILL.md.txt`, `modootoday-check --aaa`, `>= 2.12.0` 스타터 스텁 동기화를 더합니다. 릴리스마다 추가된 내용은 [마이그레이션과 업그레이드](upgrade.ko.md#업그레이드)에 있습니다.
+설명이 굵은 릴리스 번호로 시작하는 행은 그 번호의 릴리스가 추가한 키, 또는 기존 키의 새 형식(`edit_url: auto` 등)입니다. 더 오래된 gem에 고정한 사이트에는 아직 없습니다. **1.8** 표시가 있는 키는 `llms`, **1.7** 표시가 있는 키는 `heading_anchors`, `og_image`, `pwa`, `edit_url`, `feedback`, `build_link`, `banner`, `print`이고, **1.11** 표시가 있는 키는 `color`, `view_transitions`, `embed_consent`, `preset`이고, **1.13** 표시가 있는 키는 `feed`, `tabs_sync`, `zoom`, `reading_progress`, `content_visibility`이고, **1.14** 표시가 있는 키는 `robots`, `translation_lag`, `webmcp`, `marketplace`이고, **1.16** 표시가 있는 키는 `comments`, **1.20** 표시가 있는 키는 `versions`, **1.21**·**1.22**·**1.23** 확장은 `print`, **1.24** 표시가 있는 키는 `backlinks`(`search`, `marketplace` 선택형 확장 포함), **2.2** 표시가 있는 키는 `analytics`(`asset_version: hash` CSS 해싱 및 `search.engine: pagefind` 포함), **2.5** 표시가 있는 키는 `ai_search`와 `indieweb`, **2.8** 표시가 있는 키는 `doc_reading_time`(`page_actions`, `feedback` 선택형 확장 포함), **2.9** 표시가 있는 키는 `link_preview`와 `backlinks_graph`, **2.10** 표시가 있는 키는 `search.hybrid`와 `code_run`입니다. **2.11**은 `layout: robots`의 `content_signal`, `layout: tdmrep`, 오프라인 `search-vec.json` 생성(`--search-vectors` / `--emit-vectors`), 사전 컴파일 CSS 번들, 기능 CSS 시트 9개, 30개 언어 JS 레이블을 더합니다. **2.12**는 `sections.html` 실행 뒤(`.mt-summary`가 있으면 그 뒤)로 `doc_reading_time` 삽입 순서를 바로잡고, 기본 Pages 호환 `SKILL.md.txt`, `modootoday-check --aaa`, `>= 2.12.0` 스타터 스텁 동기화를 더합니다. **2.13**은 `modootoday-stubs --image-dims`, `css: compact`, 범용 `summary:`/`sources:`, MCP `2026-07-28` + SEP-2640, WebMCP 이중 바인딩, 접이식 `c: filetree`, `backlinks_graph: global`, 인라인 정적 MathML, Rust 네이티브 `c:` 섹션을 더합니다. 릴리스마다 추가된 내용은 [마이그레이션과 업그레이드](upgrade.ko.md#업그레이드)에 있습니다.
 
 | 키 | 기본값 | 하는 일 |
 |---|---|---|
@@ -52,7 +52,7 @@ modootoday:
 | `preload` | 없음 | 글꼴처럼 브라우저가 먼저 받을 파일입니다. `{href, as, type}` 목록으로 적습니다. |
 | `scripts` | 없음 | 직접 만든 JavaScript 모듈입니다. `script:`로 이름을 적었거나 그 `element`(위젯)가 있는 페이지만 불러옵니다. [모듈 스크립트와 포스터](customize.ko.md#모듈-스크립트와-포스터), [위젯](../recipes/figures/widgets.ko.md) 참고. |
 | `search` | 없음 | 헤더 검색 설정입니다. 색인할 글의 양, `headings` 앵커, 언어별 샤드, 검색어를 맞추는 방식을 정합니다. **2.10** `hybrid: true`(기본 `false`, `data-search-hybrid="1"` 출력)를 지정하면 `chrome/search/hybrid.js`를 지연 로드해 오프라인 BM25F(`k1=1.2`, `b=0.75`)와 선택형 `search-vec.json` 코사인 유사도를 결합합니다(파일이 없으면 BM25F + 바이그램 중첩으로 폴백). [검색](../recipes/search.ko.md) 참고. |
-| `webmcp` | `false` | **1.14** 실험적 옵트인 WebMCP(W3C WebML CG 초안, Chrome Origin Trial)입니다. `.mt-search-form`과 (**2.7**) 필터(`filter_items`)·구독(`subscribe_updates`)·API 플레이그라운드(`api_request`) 폼에 선언형 속성을 더하고 `document.modelContext`에만 읽기 전용 `search_site` 도구를 등록합니다. `Permissions-Policy: tools=()`는 순수 GitHub Pages 밖의 엣지 헤더가 필요합니다. |
+| `webmcp` | `false` | **1.14** 실험적 옵트인 WebMCP(W3C WebML CG 초안, Chrome Origin Trial)입니다. `.mt-search-form`과 (**2.7**) 필터(`filter_items`)·구독(`subscribe_updates`)·API 플레이그라운드(`api_request`) 폼에 선언형 속성을 더하고 읽기 전용 `search_site` 도구를 등록합니다(**2.13** `document.modelContext ?? navigator.modelContext` 이중 바인딩과 선택형 `waitForToolsUntil`, `search.js` 지연 import 가드 확장). `Permissions-Policy: tools=()`는 순수 GitHub Pages 밖의 엣지 헤더가 필요합니다. |
 | `ai_search` | 꺼짐 | **2.5** 선택형 BYO Ask-AI 파사드입니다(`endpoint`, 선택 `max_chunks`, `model`). 기본값은 꺼짐(로드 시 0바이트·네트워크 요청 없음)이며 `endpoint`는 자격 증명과 제어 문자가 없는 `https://` URL이어야 합니다. [AI 검색과 API 플레이그라운드](../recipes/standards/ai-search-and-playground.ko.md) 참고. |
 | `twins` | 스텁 | 페이지마다 Markdown 사본을 내는 방식입니다. `source`는 front matter 없는 페이지를 씁니다. [AI 에이전트](agents.ko.md) 참고. |
 | `llms` | 기본 | **1.8** `llms.txt`, `llms-full.txt`와 (**1.14**) 섹션 샤드 설정입니다. `group_by: nav`는 메뉴 파일 기준으로 페이지를 묶고 정렬하며, `shards:`는 `## Sections` 아래에 샤드를 나열하고, `optional:`은 `## Optional` 절을 더합니다. `false`면 플러그인 생성을 끕니다. [llms.txt](agents.ko.md#llmstxt) 참고. |
@@ -96,12 +96,12 @@ modootoday:
 | `blog` | 없음 | `per_page` 같은 블로그 설정입니다. [블로그와 뉴스](../layouts/blog-news/index.ko.md#설정) 참고. |
 | `authors` | `true` | `false`면 글과 글 카드의 바이라인을 숨깁니다. 저자 데이터는 `_data/authors.yml`에 그대로 둡니다. |
 | `news` | 없음 | 첫 화면의 `sections:` 같은 뉴스 설정입니다. [블로그와 뉴스](../layouts/blog-news/index.ko.md#설정) 참고. |
-| `css` | `split` | `split`는 페이지가 쓰는 CSS만, `bundle`은 모든 것이 담긴 시트 하나를 불러옵니다. |
+| `css` | `split` | `split`는 페이지가 쓰는 CSS만, `bundle`은 모든 것이 담긴 시트 하나를 불러옵니다. (**2.13**) `compact`는 핵심 시트, `modootoday-components.css`, 선택형 레이아웃 번들, 그리고 섹션 시트를 쓸 때만 `modootoday-sections.css`를 불러옵니다. |
 | `banner` | 없음 | **1.7** `{text: "…", url: /path/, link: "더 보기"}`면 모든 페이지에 공지 막대를 표시합니다. `text`가 없을 때 `release: latest`는 빌드 시점에 `site.github`에서 저장소의 최신 릴리스 버전과 그 릴리스로 가는 "새 기능 보기" 링크를 알리고(태그 앞의 `v`는 뺍니다), GitHub Pages 밖에서는 `latest_release`가 있는 `github:` 맵에서 읽습니다(예시는 헤드와 SEO에 있습니다). `release: {version, url}`은 적은 값으로 같은 막대를 만듭니다. 맵을 따로 둔 설정 파일에 넣었다면 검사기에도 함께 넘깁니다(`modootoday-check --config=_config.yml,<파일>`). |
 | `print` | `false` | **1.7** `true`면 인쇄할 때만 불러오는 인쇄용 스타일시트를 더합니다. 머리글, 메뉴, 배너, 업데이트 알림, 설치 섹션, 페이지 아래 링크를 빼고, 흰 바탕에 검은 글자로 인쇄하며, 탭 패널을 모두 인쇄하고, 링크 뒤에 주소를 붙이고, 그림·코드·표가 페이지 사이에서 끊기지 않게 합니다. `details`, 아코디언, FAQ 항목은 독자가 먼저 열지 않으면 요약만 인쇄됩니다. **1.21** 맵 `{size: A4|Letter, footer: "..."}`(`size` 기본값 `A4`, 줄바꿈 없는 한 줄 `footer`)를 지정하면 쪽 나눔 확장을 켭니다. 페이지 `print: workbook`·`paper`(`paper`는 `author:`/`authors:`와 함께 선택형 `affiliations:`·`keywords:` 지원), 섹션 `print: false`(화면 전용)·`only`(인쇄 전용, HTML과 Markdown 사본에 남으므로 비밀 금지)·`{break: none}`·`{page: landscape}`, 펼쳐진 `details`/FAQ 인쇄, 양식 지정 페이지의 `---` 쪽 자르기를 지원하며 기존 `print: true` 출력은 바뀌지 않습니다. **1.22** `print`가 켜져 있으면(`true` 또는 맵) `page-actions` 메뉴에 "인쇄 / PDF로 저장" 버튼도 나타납니다(`print.js`, `data-mt-print-act`, Markdown 버전이 없어도 동작, JS나 `window.print`가 없으면 숨김). **1.23** 맵은 한 줄 `header: "..."`(표지에서는 숨김, `footer`와 같은 이스케이프 규칙)와 `pdf: true`(`>= 1.23.0` 스타터 워크플로 2패스 PDF 빌드 활성화)도 받으며, 페이지는 `tables: [{index, caption}]`(`mt-t` 카운터 시맨틱 `<caption>`)와 `print: workbook` 표지 메타데이터(`edition:`, `date:`, `author:`/`authors:`)를 지원합니다. [인쇄 및 PDF 마이그레이션](../recipes/print-migration.ko.md)을 참고하세요. |
 | `back_to_top` | `false` | `true`면 모든 페이지 끝에 맨 위로 링크를 더합니다. |
 | `backlinks` | `false` | **1.24** `true`면 `site.pages`와 `site.posts`에서 빌드 시점 내부 역링크 목록을 출력합니다(JS 없음, 엄격한 CSP 준수). |
-| `backlinks_graph` | `false` | **2.9** `true`면 선택형 방사형 SVG 역링크 그래프를 렌더링합니다(최대 24노드, `createElementNS`, `innerHTML`·인라인 스타일 없음, `backlinks: true` 필요). |
+| `backlinks_graph` | `false` | **2.9** `true`면 선택형 방사형 SVG 역링크 그래프를 렌더링합니다(최대 24노드, `createElementNS`, `innerHTML`·인라인 스타일 없음, `backlinks: true` 필요). **2.13** `"global"`은 동적 import `backlinks-global.js`로 상한 120노드의 전체 사이트 그래프(실시간 필터, 시맨틱 폴백 목록)를 출력합니다. |
 | `link_preview` | `false` | **2.9** `true`면 `search*.json`을 재사용해 `doc` 페이지 내부 링크의 지연 호버/포커스 팝오버를 표시합니다(네이티브 `popover="manual"`, CSS 전용 위치, `innerHTML`·인라인 스타일 없음). |
 | `doc_reading_time` | `false` | **2.8** `true`면 `doc` 페이지에 읽기 시간을 표시합니다(한국어 분당 400자 보정 포함, `post`·`news-article` 헤더와 중복 표시되지 않음). **2.12** `sections.html` 실행 뒤(`.mt-summary`가 있으면 바로 뒤, 없으면 `</h1>` 바로 뒤)에 삽입해 `.mt-hero-lead`, `.mt-hero-plain`, `<h1>` -> `.mt-summary` 인접성을 보존합니다. |
 | `reading_progress` | `false` | **1.13** `true`면 창 위쪽에 스크롤할수록 채워지는 가는 막대를 더합니다. CSS만으로 그리고 스크린 리더에는 보이지 않습니다. front matter `reading_progress: false`로 한 페이지에서 끕니다. [읽기 진행 표시](accessibility.ko.md#읽기-진행-표시)를 보세요. |
@@ -134,7 +134,7 @@ modootoday:
 - `logo`, `favicon`: `brand` 마크는 `currentColor`(`brand` 토큰이라 라이트·다크를 따라감)로 그립니다. `brand` 로고는 글자를 읽을 수 없는 48 px 미만에서 글자 없는 육각형으로 그립니다. 직접 지정한 로고 이미지는 장식용(`alt=""`)입니다. 다른 로고를 그리려면 `modootoday/brand/logo.html`을 덮어쓰세요. `brand` 파비콘은 SVG, 32px PNG, Apple 터치 아이콘을 연결합니다.
 - `header`: 화면 너비가 30rem(480px)보다 좁으면 `logo`가 있는 사이트는 헤더에 로고만 보여 줍니다. 스크린 리더는 사이트 이름을 그대로 읽습니다. `logo`가 없으면 이름이 항상 보입니다.
 - `diagrams`: 페이지는 front matter `diagrams:`에 ```` ```mermaid ```` 펜스마다 항목을 하나씩 나열합니다. `dir`는 사이트 경로입니다. `dark: false`면 다이어그램마다 SVG 하나를 쓰고 다른 `.svg` 그림처럼 어둡게 바꿉니다. `source: none`이면 펜스가 HTML에서 빠집니다.
-- `mermaid`, `math`: 설정은 `{enabled: true, src:, integrity:, theme: auto}`와 `{enabled: true, engine: katex, src:, css:, integrity: {js:, css:}, auto_render_src:, auto_render_integrity:, inline: false}`이고, 블록이 있는 페이지에서만 불러옵니다. `src`는 버전을 고정한 https URL과 SRI `integrity` 해시, 또는 사이트 안의 경로입니다. `inline: true`면 `$…$`도 렌더링합니다. `base: /assets/vendor/katex/`는 KaTeX `dist/` 폴더를 직접 호스팅할 때 `src`, `css`, `auto_render_src`를 대신합니다. `mode: static`(기본값 `client`)은 스크립트를 로드하지 않고 각 블록을 `_data/math/<key>.yml`의 n번째 항목으로 바꿉니다. 이 파일은 `modootoday-check SRC --math`가 목록을 만들고 `script/figures/math.mjs`가 씁니다. `enabled`, `src`, `integrity`가 필요 없고, `enabled: false`면 꺼집니다. CDN을 쓰면 `script-src`(수식은 `style-src`, `font-src`도)에 그 출처가 추가되고 방문자 IP 주소가 CDN에 전달됩니다.
+- `mermaid`, `math`: 설정은 `{enabled: true, src:, integrity:, theme: auto}`와 `{enabled: true, engine: katex, src:, css:, integrity: {js:, css:}, auto_render_src:, auto_render_integrity:, inline: false}`이고, 블록이 있는 페이지에서만 불러옵니다. `src`는 버전을 고정한 https URL과 SRI `integrity` 해시, 또는 사이트 안의 경로입니다. `inline: true`면 `$…$`도 렌더링합니다. `base: /assets/vendor/katex/`는 KaTeX `dist/` 폴더를 직접 호스팅할 때 `src`, `css`, `auto_render_src`를 대신합니다. `mode: static`(기본값 `client`)은 스크립트를 로드하지 않고 각 블록(**2.13**: 코드·`$$` 블록·`\$`·통화 표기 밖의 한 줄 `$…$` 인라인 수식 포함)을 `_data/math/<key>.yml`의 대응 항목으로 바꿉니다. 이 파일은 `modootoday-check SRC --math`가 목록을 만들고 `script/figures/math.mjs`가 씁니다. `enabled`, `src`, `integrity`가 필요 없고, `enabled: false`면 꺼집니다. CDN을 쓰면 `script-src`(수식은 `style-src`, `font-src`도)에 그 출처가 추가되고 방문자 IP 주소가 CDN에 전달됩니다.
 - `chart`: `src`는 Chart.js 4(`dist/chart.umd.min.js`)이고 URL과 `integrity` 규칙은 같습니다. Chart.js와 테마의 차트 모듈은 차트가 있는 페이지에서만 불러옵니다. `src`가 없으면 차트는 표로 남습니다.
 - `banner`: 막대는 건너뛰기 링크 아래에 놓입니다.
 - `loading`: Markdown에서 스피너나 스켈레톤을 쓰는 페이지는 알아서 시트를 불러옵니다.
@@ -221,7 +221,7 @@ robots: {max_snippet: 160, max_image_preview: large, unavailable_after: 2027-06-
 
 ### 요약과 출처
 
-답변 엔진과 훑어 읽는 독자를 돕는 front matter 키가 두 개 있습니다. `summary:`는 한 줄짜리 답으로, 문서 페이지나 게시물의 제목 아래에 "요약"이라는 레이블이 붙은 블록으로 나옵니다. `sources:`는 페이지가 근거로 삼은 자료 목록으로, 페이지 끝에 번호가 매겨진 출처 섹션으로 나옵니다. 항목은 `{title, url}` 맵(URL이 `http(s)` 주소나 사이트 경로이면 제목에 링크가 걸립니다)이거나 일반 문자열입니다. 둘 다 이스케이프되어 텍스트로 나옵니다. 요약은 JSON-LD의 `abstract`, 출처는 `citation`이 되고, 페이지의 Markdown 버전과 `llms-full.txt`는 요약을 인용 줄로 시작해 출처 목록으로 끝납니다. 뉴스 기사는 지금처럼 끝 메모에 `sources:`를 보여 주고, 이제 `citation`으로도 내보냅니다. `modootoday-check`는 텍스트가 아닌 요약을 보고하고(300자를 넘으면 경고), 문자열이나 올바른 `url`이 있는 맵의 목록이 아닌 출처를 보고합니다(adr:modootoday/20261217053059).
+답변 엔진과 훑어 읽는 독자를 돕는 front matter 키가 두 개 있습니다. `summary:`는 한 줄짜리 답으로, 지원하는 모든 콘텐츠 레이아웃(**2.13**: `doc`, `project`·`case-study`·`job`·`event`·`episode`·`record`를 포함하는 `detail`, `directory`, `reference`, `course`, `book`, `changelog`, `glossary`, `roadmap`, `feature`, `download`, `pricing`, `legal`; `answer.rb` `SUPPORTED`에는 `status` 포함)의 헤더 아래에 "요약"이라는 레이블이 붙은 블록으로 나옵니다. `sources:`는 페이지가 근거로 삼은 자료 목록으로, 페이지 끝(상세·기능 CTA 앞)에 번호가 매겨진 출처 섹션으로 나옵니다. 항목은 `{title, url}` 맵(URL이 `http(s)` 주소나 사이트 경로이면 제목에 링크가 걸립니다)이거나 일반 문자열입니다. 본문에 이미 `mt_mark_summary`나 `mt_mark_sources`가 있으면 중복 출력하지 않습니다. 둘 다 이스케이프되어 텍스트로 나옵니다. 요약은 JSON-LD의 `abstract`, 출처는 `citation`이 되고, 페이지의 Markdown 버전과 `llms-full.txt`는 요약을 인용 줄로 시작해 출처 목록으로 끝납니다. 뉴스 기사는 지금처럼 끝 메모에 `sources:`를 보여 주고, 이제 `citation`으로도 내보냅니다. `modootoday-check`는 텍스트가 아닌 요약을 보고하고(300자를 넘으면 경고), 문자열이나 올바른 `url`이 있는 맵의 목록이 아닌 출처를 보고합니다(adr:modootoday/20261217053059).
 
 ```yaml
 ---

@@ -5,8 +5,8 @@ require_relative "../../../figures"
 
 module Modootoday
   module Check
-    # math.mode: static: the n-th ```math fence or $$ block of a page is the n-th entry {src:, html:} of
-    # _data/math/<key>.yml (key: Figures.math_key; translations share their source's file). Inline math cannot be static.
+    # math.mode: static: the n-th ```math fence, $$ block, or single-line $...$ of a page is the n-th entry
+    # {src:, html:} of _data/math/<key>.yml (key: Figures.math_key; translations share their source's file).
     module MathStatic
       KEY = /\A[A-Za-z0-9_-]+\z/
       EXTS = %w[yml yaml json].freeze
@@ -45,13 +45,17 @@ module Modootoday
       # Only a translation or a page with its own math_key: reads a file another page may have rendered.
       def shared(rec) = rec[:shared] ? "; #{rec[:file]} is shared by the pages with key #{rec[:key]}, so render them from one source" : ""
 
-      # One page: {page:, key:, file:, blocks: [{line:, tex:, digest:}], data:, reason:, shared:}; nil with math: false.
+      # One page: {page:, key:, file:, blocks: [{line:, tex:, digest:, (kind: "inline")}], data:, reason:, shared:}; nil with math: false.
       def record(ctx, f, text)
         fm = Markdown.fm(text) rescue {}
         return nil if fm.is_a?(Hash) && fm["math"] == false
         body = Markdown.body(text)
         offset = text.lines.size - body.lines.size
-        blocks = Figures.math_blocks(body).map { |b| { line: b[:line] + offset, tex: b[:body].chomp, digest: Figures.digest(b[:body]) } }
+        blocks = Figures.math_items(body).map do |b|
+          entry = { line: b[:line] + offset, tex: b[:body].chomp, digest: Figures.digest(b[:body]) }
+          entry[:kind] = "inline" if b[:kind] == :inline
+          entry
+        end
         rel = ctx.rel(f)
         key = Figures.math_key(rel, ctx.page_lang, fm)
         path = EXTS.map { |x| File.join(ctx.src, "_data/math/#{key}.#{x}") }.find { |p| File.file?(p) }
@@ -63,14 +67,14 @@ module Modootoday
 
       def load(path) = path.end_with?(".json") ? JSON.parse(File.read(path)) : YAML.safe_load(File.read(path))
 
-      # Line of the first inline $…$ or $$…$$ (inside a sentence) outside code and math blocks, or nil.
+      # Line of the first inline $$…$$ (inside a sentence) outside code and math blocks, or nil.
       def inline(text)
         body = Markdown.body(text)
         offset = text.lines.size - body.lines.size
         inside = Figures.math_blocks(body).flat_map { |b| (b[:line]..b[:last]).to_a }
         Markdown.strip_code(body).each_line.with_index(1) do |l, n|
           next if inside.include?(n) || l =~ /\A {4}|\A\t/
-          return n + offset if l.include?("$$") || l.gsub("$$", "") =~ Renderers::DOLLAR
+          return n + offset if l.include?("$$")
         end
         nil
       end

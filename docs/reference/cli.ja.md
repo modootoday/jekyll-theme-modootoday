@@ -2,11 +2,11 @@
 lang: ja
 permalink: /ja/reference/cli/
 translation_of: true
-source_rev: sha256:efdd89056492
+source_rev: sha256:6962b9c5b566
 nav_order: 20
 title: コマンドライン
 description: modootoday-check、modootoday-stubs、modootoday-marketplace のすべてのオプションと各終了コードの意味をまとめます。
-last_modified_at: 2026-12-26T23:29:17+00:00
+last_modified_at: 2026-12-27T07:53:57+00:00
 ---
 # コマンドライン
 
@@ -124,6 +124,7 @@ last_modified_at: 2026-12-26T23:29:17+00:00
 ビルドエンジンフラグ、標準ライブラリ `jekyll-modootoday-native` マネージャー、任意のネイティブ `jekyll-modootoday` CLI です（[印刷・学術変換・規模ベンチマーク](../recipes/standards/print-academic-and-scale.ja.md#4-デュアルトラックビルドエンジンとネイティブワークスペース)を参照）。
 
 - `modootoday-stubs SRC --precompute [--write | --check]`: Track A・B の両方で O(1) Liquid 参照に使える `_data/build_index.json`（スキーマ v1）を決定論的に生成します。
+- `modootoday-stubs SRC --image-dims [--write | --check] [--json] [--quiet]`: 共有 `Modootoday::ImageSize`（AVIF `ispe` ボックス解析対応）でローカル画像（`.png`、`.jpg`、`.jpeg`、`.gif`、`.webp`、`.avif`、`.svg`）を走査し、ソート済み `_data/image_dims.yml` を生成します。Liquid と `jekyll-modootoday-transform` が `width`/`height`/`decoding="async"` を自動注入します。
 - `modootoday-stubs SRC --search-vectors [--write | --check]`: `chrome/search/hybrid.js` と互換性のある決定論的 Int8 量子化 `search-vec.json`（`{dim, vocab, docs}`）を生成します。
 - `modootoday-stubs SRC --agent-skill [--write | --check]`: 公式 `jekyll-theme-modootoday` のクラシック Pages 互換 `SKILL.md.txt` スタブ（`layout: null`、`/.well-known/agent-skills/jekyll-theme-modootoday/SKILL.md` で生 Markdown バイト列を出力）と一致する `sha256:` ダイジェスト付きの `.well-known/agent-skills/index.json` を公開します。
 - `modootoday-stubs SRC --eject=<ns>/<id>|list [--force] [--write | --check] [--json]`: 単一コンポーネントの投影済み `_includes/`・`_sass/`・`assets/` ファイルを `SRC` にコピーします（`--force` なしで上書きせず、パストラバーサル・シンボリックリンクを拒否）。

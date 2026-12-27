@@ -3,8 +3,7 @@
 require "digest"
 
 module Modootoday
-  # Static figures: the fences and math blocks a page replaces with committed renders, and the one digest rule that
-  # ties a render to its source (data-mt-src on an SVG root, src: in _data/math). Other tools must follow digest exactly.
+  # Static figures: fences and math blocks replaced with committed renders, and the digest rule linking render to source.
   module Figures
     FENCE_OPEN = /\A {0,3}(`{3,}|~{3,})\s*(\S*)/
     SRC_ATTR = /\A\s*(?:<\?xml[^>]*>\s*)?(?:<!--.*?-->\s*)*<svg\b[^>]*?\sdata-mt-src="([^"]*)"/m
@@ -12,13 +11,10 @@ module Modootoday
 
     module_function
 
-    # "sha256-<hex>" of the fence body with CRLF and CR as LF and trailing newlines removed.
     def digest(body) = "sha256-#{Digest::SHA256.hexdigest(body.gsub(/\r\n?/, "\n").sub(/\n+\z/, ''))}"
 
-    # Fences of one language in a Markdown body, in order: [{line:, body:}] (line of the opening fence, 1-based).
     def fences(text, lang)
-      out = []
-      cur = nil
+      out, cur = [], nil
       text.each_line.with_index(1) do |l, n|
         if cur
           if closes?(cur, l)
@@ -34,11 +30,8 @@ module Modootoday
       out
     end
 
-    # ```math fences and $$ blocks in document order: [{line:, last:, body:}]. A $$ block's body is the text between
-    # its delimiters, on one line or several, without blockquote markers and indentation, trimmed.
     def math_blocks(text)
-      out = []
-      cur = nil
+      out, cur = [], nil
       text.each_line.with_index(1) do |l, n|
         s = l.sub(/\A(?:[ \t]*>)*[ \t]*/, "").chomp
         if cur&.key?(:mark)
@@ -60,8 +53,82 @@ module Modootoday
       out
     end
 
-    # The _data/math file name of a page: math_key: from front matter, else the default-language source path
-    # without its extension, with / as --. page_lang is a Modootoday::I18n::PageLang.
+    # Linear ReDoS-free scan of single-line $...$ outside fences, code, $$ blocks, \$, and currency ($5, $ 10).
+    def inline_math(text, with_col: false)
+      inside = math_blocks(text).each_with_object({}) { |b, h| (b[:line]..b[:last]).each { |ln| h[ln] = true } }
+      out, fence = [], nil
+      text.each_line.with_index(1) do |l, n|
+        if fence then fence = nil if closes?(fence, l)
+        elsif (fence = opens(l, n)) then next
+        elsif !inside[n] && !l.start_with?("    ", "\t") then scan_inline_line(l, n, out, with_col)
+        end
+      end
+      out
+    end
+
+    def math_items(text)
+      blocks = math_blocks(text).map { |b| { kind: :block, line: b[:line], col: 0, body: b[:body] } }
+      inlines = inline_math(text, with_col: true).map { |x| { kind: :inline, line: x[:line], col: x[:col], body: x[:body] } }
+      (blocks + inlines).sort_by { |it| [it[:line], it[:kind] == :block ? 0 : 1, it[:col]] }.map { |it| it.slice(:kind, :line, :body) }
+    end
+
+    def scan_inline_line(line, num, out, with_col)
+      i, len = 0, line.length
+      while i < len
+        ch = line[i]
+        if ch == "\\" then i += 2
+        elsif ch == "`" then i = skip_code_span(line, i, len)
+        elsif ch == "$"
+          i = consume_dollar(line, i, len, num, out, with_col)
+          break if i.nil?
+        else i += 1
+        end
+      end
+    end
+
+    def skip_code_span(line, i, len)
+      r = 0; r += 1 while i + r < len && line[i + r] == "`"
+      j = i + r
+      while j < len
+        if line[j] == "`"
+          k = 0; k += 1 while j + k < len && line[j + k] == "`"
+          return j + k if k == r
+          j += k
+        else j += 1
+        end
+      end
+      i + r
+    end
+
+    def consume_dollar(line, i, len, num, out, with_col)
+      if i + 1 < len && line[i + 1] == "$"
+        i += 1 while i < len && line[i] == "$"
+        return i
+      end
+      prev, nxt = (i.positive? ? line[i - 1] : nil), line[i + 1]
+      return i + 1 if nxt.nil? || math_boundary?(prev) || math_space?(nxt) || (nxt >= "0" && nxt <= "9") || nxt == "$"
+      j = i + 1
+      while j < len && line[j] != "\n"
+        if line[j] == "\\" then j += 2
+        elsif line[j] == "$"
+          after = line[j + 1]
+          if !math_space?(line[j - 1]) && after != "$" && !math_word?(after)
+            item = { line: num, body: line[(i + 1)...j] }
+            item[:col] = i if with_col
+            out << item
+            return j + 1
+          end
+          return j
+        else j += 1
+        end
+      end
+      nil
+    end
+
+    def math_space?(ch) = ch == " " || ch == "\t" || ch == "\r" || ch == "\n"
+    def math_word?(ch) = ch && ((ch >= "A" && ch <= "Z") || (ch >= "a" && ch <= "z") || (ch >= "0" && ch <= "9") || ch == "_")
+    def math_boundary?(ch) = ch == "\\" || ch == "$" || math_word?(ch)
+
     def math_key(rel, page_lang, fm = {})
       given = fm.is_a?(Hash) ? fm["math_key"] : nil
       return given.to_s unless given.nil? || given.to_s.empty?
@@ -75,14 +142,7 @@ module Modootoday
     end
 
     def closes?(cur, l) = l.match?(/\A {0,3}#{Regexp.escape(cur[:mark][0])}{#{cur[:mark].size},}\s*\z/)
-
-    # The data-mt-src of an SVG's root element, or nil.
     def src_of(svg) = svg[SRC_ATTR, 1]
-
-    # [width, height] of an SVG's viewBox, rounded up to whole pixels, or nil.
-    def viewbox(svg)
-      m = svg.match(VIEWBOX)
-      m && [m[1].to_f.ceil, m[2].to_f.ceil]
-    end
+    def viewbox(svg) = (m = svg.match(VIEWBOX)) && [m[1].to_f.ceil, m[2].to_f.ceil]
   end
 end

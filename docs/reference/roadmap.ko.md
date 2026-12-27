@@ -2,11 +2,11 @@
 lang: ko
 permalink: /ko/reference/roadmap/
 translation_of: true
-source_rev: sha256:b89cf7250ee4
+source_rev: sha256:f46b8cf4578f
 nav_order: 50
 title: 로드맵
 description: 테마가 지금 지원하는 것, 동작하는 환경과 버전, 다음에 계획한 작업의 주제를 정리합니다. 작업 진행은 저장소의 이슈에서 따라갈 수 있습니다.
-last_modified_at: 2026-12-26T08:41:38+00:00
+last_modified_at: 2026-12-27T07:53:57+00:00
 ---
 # 로드맵
 
@@ -53,6 +53,8 @@ last_modified_at: 2026-12-26T08:41:38+00:00
 - `2.9.0` 에이전트 탐색, 에지 협상, 지식 UX, 전체 Tier-3 크롬: `layout: api-catalog`(RFC 9727 `/.well-known/api-catalog`), `layout: agent-card`(A2A `/.well-known/agent-card.json`), MCP SEP-1649 `/.well-known/mcp/server-card.json`, `pages.yml` `include-hidden-files: true` 가드, `modootoday-check --llms-budget[=TOKENS]`, 배포 가능한 `script/edge/markdown-negotiate.mjs` + Worker/Vercel/Deno 어댑터, 선택형 `modootoday.link_preview`·`modootoday.backlinks_graph`, Rust 네이티브 `_config.yml` 기본값(`--title`/`--lang`/`--preset`)·전체 `--theme-shell` 크롬·루프백 `/__mt_reload.js` 자동 리로드.
 - `2.10.0` 오프라인 하이브리드 검색, 샌드박스 JS 실행기, 문서 테스트, SEP-1649 v1, 무Jekyll 단독 실행: 선택형 `modootoday.search.hybrid`(`chrome/search/hybrid.js` BM25F + 선택형 `search-vec.json` 코사인 및 바이그램 폴백), 선택형 `modootoday.code_run`(`src/components/content/code-run/`, Trusted Types `modootoday-code-run`, `sandbox="allow-scripts"`), `layout: mcp-card`의 `format: sep-1649`, `modootoday-check --code-lint`·`--doc-drift[=MANIFEST]`, Rust 네이티브 `--theme-root=DIR`·`--emit-feeds`·`--no-feeds`(단독 `feed.xml`/`feed.json`/`robots.txt` + 증분 테마·사이트 자산 복사), JS 자산 상한 최적화(`59`개 컴포넌트).
 - `2.11.0` 전체 갭 해소 — 단독 패리티·표준·프런트엔드/TT 보안·현지화·CI 강화: Cloudflare `Content-Signal`(`layout: robots`의 `content_signal`), 선택형 W3C `layout: tdmrep`(`/.well-known/tdmrep.json`), SARIF 2.1.0(`--report=sarif --output=PATH`), 오프라인 Int8 벡터 생성기(`--search-vectors`, `--emit-vectors`), 공식 테마 스킬 생성기(`--agent-skill`, `docs/.well-known/agent-skills/` 발행), 사전 컴파일 CSS 번들(`script/assets/css-bundle.rb`, `--css-dir`), 네이티브 단독 패리티(`--site-url`, `--no-twins`, `--no-diff-cache`, `--llms-budget`, `--freshness`), CI `QA_TT=1` 강제 감사, 누락된 기능 CSS 시트 9개, 30개 언어 JS 레이블.
+- `2.12.0` 테마 견고화와 AAA 스타터 엔진: `sections.html` 이후 `doc_reading_time` 삽입(`.mt-hero-lead`, `.mt-hero-plain`, `<h1>` -> `.mt-summary` 인접성 보존), 기본 Pages 호환 `SKILL.md.txt` 스텁(`layout: null`)과 `modootoday-check` SHA-256 바이트 검증·`script/release-prep` 동기화, Track A PDF `_site/` 소유권 가드, `modootoday-check --aaa`(6개 영역 100점 점수표, 텍스트/JSON/SARIF) + `rake starters:aaa`, `>= 2.12.0` 조건 스타터 스텁 동기화(`pwa`, `search-vectors`, `agent-skill`), AAA 스타터 `README.md.erb`(`<=150L`), `search-vectors --check` 워크플로 게이트, `csp: true` 스타터 `QA_TT=1` Trusted Types 검사.
+- `2.13.0` 자동 이미지 크기, 범용 AEO, MCP `2026-07-28`, 저작 UX, 네이티브 `c:` 섹션: `modootoday-stubs SRC --image-dims`(공용 `Modootoday::ImageSize` + AVIF `ispe`, `_data/image_dims.yml`, Liquid/Rust `width`/`height`/`decoding="async"`), `modootoday.css: compact` 모드(`print/paper.css` 상한 `768 B`), 13개 콘텐츠 레이아웃 파일 범용 `summary:`/`sources:`, MCP `2026-07-28` 무상태 코어(`server/discover`, `MCP-Protocol-Version`, SEP-2640 `skills/list`·`skills/get`, `layout: mcp-card` `protocolVersions`), WebMCP 이중 바인딩(`document.modelContext ?? navigator.modelContext`, `waitForToolsUntil`), 선택형 접이식 `c: filetree`, `modootoday.backlinks_graph: global`(상한 120노드, 동적 import), 인라인 정적 MathML(`$...$`), `parse_security_txt` 따옴표 제거, 빈 `url:` robots 안내 개선, Rust 네이티브 `c:` 섹션(`callout`, `cards`/`features`, `steps`, `faq`).
 
 ## 호환성
 

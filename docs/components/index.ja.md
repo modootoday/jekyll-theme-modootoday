@@ -2,7 +2,7 @@
 lang: ja
 permalink: /ja/components/
 translation_of: true
-source_rev: sha256:b337434ec302
+source_rev: sha256:c3c3ca8a426e
 nav_order: 0
 layout: examples
 zoom: true
@@ -66,7 +66,7 @@ sections:
   - pagination
   - search
   - theme-toggle
-last_modified_at: 2026-12-26T08:41:38+00:00
+last_modified_at: 2026-12-27T07:53:57+00:00
 ---
 # コンポーネント
 
@@ -200,7 +200,7 @@ theme: jekyll-theme-modootoday
 
 ## ファイルツリー
 
-`status:available` `c: filetree` セクションでは、入れ子のリストがフォルダーツリーとして描かれます。入れ子のリストがある項目はフォルダーです。
+`status:available` `c: filetree` セクションでは、入れ子のリストがフォルダーツリーとして描かれます。入れ子のリストがある項目はフォルダーです。`sections:` に `collapse: true` を指定するとネイティブの `<details><summary>` でフォルダーを折りたためます（JS なし、厳格 CSP 安全）。`open: true` を添えると初期状態で開きます。
 
 - docs
   - _config.yml

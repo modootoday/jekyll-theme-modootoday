@@ -6,6 +6,7 @@
 pub mod alerts;
 pub mod badges;
 pub mod figures;
+pub mod image_dims;
 pub mod kbd;
 pub mod runner;
 

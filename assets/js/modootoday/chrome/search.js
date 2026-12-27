@@ -93,7 +93,7 @@ export function init(root) {
       pageRender(formInput.value);
     });
   }
-  if (hasWebmcp && doc.modelContext?.registerTool) {
+  if (hasWebmcp && (doc?.modelContext?.registerTool || doc?.defaultView?.navigator?.modelContext?.registerTool)) {
     import("./webmcp.js").then((m) => m.register({ doc, form, formInput, runQ })).catch(() => {});
   }
   const qParam = win?.location?.search ? new URLSearchParams(win.location.search).get("q") || "" : "";

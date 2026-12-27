@@ -2,13 +2,13 @@
 lang: ja
 permalink: /ja/recipes/figures/math-diagrams/
 translation_of: true
-source_rev: sha256:05310d0c1a7a
+source_rev: sha256:6dd5d722996d
 nav_order: 10
 title: 数式と図
 description: Mermaid の図と数式をコミットした静的な SVG と MathML として表示する方法、または組み込みのローダーや独自のローダーで図と KaTeX の数式を描画する方法と、それぞれの CSP とプライバシーへの影響です。
 diagrams:
   - {name: recipes/flow-ja, alt: "Markdown のページが Jekyll のビルドを経て HTML のページになり、modootoday-check がそれを検査します", caption: "ビルドの流れ。", width: 904, height: 63, min_width: 40}
-last_modified_at: 2026-12-17T12:23:43+00:00
+last_modified_at: 2026-12-27T07:53:57+00:00
 ---
 # 数式と図
 
@@ -184,7 +184,7 @@ $$
 - **MathML の置き場所。** `_data/math/<key>.yml` には、ブロックごとに一つの項目がページの順に並びます。`src` はブロックのダイジェスト（TeX に適用した [`data-mt-src` の規則](#静的な-mermaid-の図)）、`html` はその `<math>` 要素です。`<key>` は拡張子を除いたページのパスで、`/` を `--` と書きます。このページ `recipes/figures/math-diagrams.md` は `_data/math/recipes--figures--math-diagrams.yml` を読みます。翻訳（`math-diagrams.ja.md` や、言語フォルダーの下の同じパス）は英語ページのファイルを読むので、ブロックを同じに保ちます。別のファイルを使うには front matter に `math_key:` を書きます。
 - **一つのコマンドで描画。** `modootoday-check SRC --math` は `--diagrams` と同じく、書き出すファイルを JSON で出力し、一つでもあれば 1 で終了するので、pre-commit フックで実行できます。テーマのリポジトリーは、この一覧を [`script/figures/math.mjs`](https://github.com/modootoday/jekyll-theme-modootoday/blob/main/script/figures/math.mjs) で描画します。このスクリプトはブラウザーなしで Node 上の KaTeX を実行します。[`digest.mjs`](https://github.com/modootoday/jekyll-theme-modootoday/blob/main/script/figures/digest.mjs) と一緒に `_scripts/` など Jekyll が読み飛ばすフォルダーにコピーし、`npm install --save-dev katex` と `bundle exec modootoday-check . --math | node _scripts/math.mjs .` を実行します。
 - **各数式**は、段より広いときに横へスクロールする領域の中にあります。この領域は数式がはみ出すときにフォーカスでき、ページの言語で「数式 1」「数式 2」のように名前が付きます。MathML は TeX の原文を注釈（annotation）として保持します。
-- **インラインの数式は静的にできません。** 静的モードでは `$…$` と、文中の `$$…$$` がエラーになります。数式はブロックで書きます。`inline: true` もエラーです。front matter に `math: false` を書いたページは、ブロックを TeX の原文のまま残します。
+- **静的モードのインライン数式（2.13+）。** コードフェンス、インラインコード、`$$` ブロック、エスケープされた `\$`、通貨表記（`$5` や `$ 10` など）の外にある 1 行 `$…$` 数式は `mode: static` で対応しています。項目は文書順に `_data/math/<key>.yml` へ `kind: "inline"` として保存され、`<span class="mt-math-inline">…</span>` 内に描画されます。文中のインライン `$$…$$` は引き続きエラーで、`inline: true` はクライアントモード専用です。front matter に `math: false` を書いたページは数式を TeX の原文のまま残します。
 - `modootoday-check` は、ブロックの数と項目の数が違うページ、ないファイル、別の TeX から描画した項目（"stale math"）を報告します。
 - テーマは、kramdown が行頭に出力する `\[` で `$$` ブロックを見つけます。静的な数式を使うページでは、`\[` で始まるコードブロックの行も数式ブロックと見なされるので、インデントするか文中に移します。
 

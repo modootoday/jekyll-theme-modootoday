@@ -62,7 +62,7 @@ sections:
   - pagination
   - search
   - theme-toggle
-last_modified_at: 2026-12-26T08:41:38+00:00
+last_modified_at: 2026-12-27T07:52:37+00:00
 ---
 # Components
 
@@ -196,7 +196,7 @@ theme: jekyll-theme-modootoday
 
 ## File tree
 
-`status:available` In a `c: filetree` section, a nested list draws a folder tree. Items that hold a nested list are folders.
+`status:available` In a `c: filetree` section, a nested list draws a folder tree. Items that hold a nested list are folders. Set `collapse: true` in `sections:` to fold folders with native `<details><summary>` (zero JavaScript, strict CSP safe); add `open: true` to start them expanded.
 
 - docs
   - _config.yml

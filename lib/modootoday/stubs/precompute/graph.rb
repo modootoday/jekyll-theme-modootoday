@@ -6,6 +6,7 @@ module Modootoday
       # Graph construction helpers for _data/build_index.json schema v1 (adr:modootoday/20261225052001).
       module Graph
         SKIP_BACKLINK_LAYOUTS = %w[twin redirect error].freeze
+        MAX_GLOBAL_NODES = 120
 
         module_function
 
@@ -82,6 +83,36 @@ module Modootoday
           h = { "url" => doc[:url], "title" => doc[:title] }
           h["short_title"] = doc[:short_title] if doc[:short_title] && !doc[:short_title].to_s.empty?
           h
+        end
+
+        def build_global_graph(backlinks, by_url = {}, max_nodes: MAX_GLOBAL_NODES)
+          titles = {}
+          backlinks.each do |dst, srcs|
+            doc = by_url[dst]
+            titles[dst] ||= (doc && !doc[:title].to_s.empty? ? doc[:title].to_s : dst)
+            Array(srcs).each do |s|
+              su = s["url"].to_s
+              next if su.empty?
+
+              titles[su] = s["title"].to_s unless s["title"].to_s.empty?
+              titles[su] ||= su
+            end
+          end
+          all_urls = titles.keys.sort
+          shown = all_urls.first(max_nodes)
+          idx = shown.each_with_index.to_h
+          nodes = shown.map { |u| { "url" => u, "title" => titles[u] } }
+          edges = []
+          backlinks.each do |dst, srcs|
+            di = idx[dst]
+            next unless di
+
+            Array(srcs).each do |s|
+              si = idx[s["url"].to_s]
+              edges << [si, di] if si && si != di
+            end
+          end
+          { "nodes" => nodes, "edges" => edges.uniq.sort, "overflow" => [all_urls.size - shown.size, 0].max }
         end
       end
     end

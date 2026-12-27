@@ -7,11 +7,12 @@ module Modootoday
   module Check
     # Front matter summary: and sources: on any page (adr:modootoday/20261217053059): a short plain-text answer, and a list of
     # strings or {title, url} maps whose url is an http(s) address or a site path. A post's sources: that is no list is
-    # reported by Blog. Only layouts built on doc print them; elsewhere they are a warning.
+    # reported by Blog. Only supported content layouts (and layouts built on them) print them; elsewhere they are a warning.
     module Answer
       KEYS = %w[title url new_window target].freeze
       URL = %r{\A(?:https?://[^\s<>"]+|/(?!/)[^\s<>"]*)\z}i
       LONG = 300
+      SUPPORTED = %w[doc detail directory reference course book changelog glossary roadmap feature download pricing legal].freeze
       THEME = File.expand_path("../../../../_layouts", __dir__)
 
       module_function
@@ -21,7 +22,7 @@ module Modootoday
         layout = fm["layout"] || Stubs::Source.default_in(ctx.site_cfg, r, "layout", root: ctx.src)
         if !keys.empty? && printed?(ctx, layout) == false
           are, them = keys.size > 1 ? %w[are them] : %w[is it]
-          ctx.warns << "#{r}: #{keys.map { "#{_1}:" }.join(' and ')} #{are} set, but layout #{layout} does not print #{them}; only layouts built on doc (doc, page, post, archive, news-article) do"
+          ctx.warns << "#{r}: #{keys.map { "#{_1}:" }.join(' and ')} #{are} set, but layout #{layout} does not print #{them}; supported layouts are #{SUPPORTED.join(', ')}"
         end
         summary(ctx, r, fm["summary"]) if fm.key?("summary")
         return unless fm.key?("sources")
@@ -48,11 +49,11 @@ module Modootoday
         ctx.errs << "#{w}.url must be an http(s) URL or a site path starting with / (got #{x['url'].inspect})" if x.key?("url") && !URL.match?(x["url"].to_s)
       end
 
-      # true when the layout chain reaches doc, false when it ends elsewhere, nil for no layout or one that is not found.
+      # true when the layout chain reaches a supported content layout, false when it ends elsewhere, nil for no layout or one that is not found.
       def printed?(ctx, layout)
         seen = []
         while layout.is_a?(String) && !seen.include?(layout)
-          return true if layout == "doc"
+          return true if SUPPORTED.include?(layout)
 
           seen << layout
           f = ["#{Native::Layouts.site_dir(ctx)}/#{layout}.html", "#{THEME}/#{layout}.html"].find { |x| File.file?(x) }

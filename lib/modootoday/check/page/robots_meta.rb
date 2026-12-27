@@ -96,7 +96,7 @@ module Modootoday
         paths = maps == false ? [] : Array(maps).grep(String).reject { |m| m.include?("://") }
         return if paths.empty? || !ctx.site_cfg["url"].to_s.empty?
 
-        ctx.warns << "robots.txt: no Sitemap: line: url: is empty, so #{paths.join(', ')} cannot be written as a full URL; set url: in _config.yml"
+        ctx.warns << "robots.txt: no Sitemap: line: url: is empty, so #{paths.join(', ')} is deferred until deployment; set url: in _config.yml when publishing"
       end
 
       def layout_sitemap?(ctx)

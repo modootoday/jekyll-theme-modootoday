@@ -28,7 +28,7 @@ function makeMockAssets() {
   };
 }
 
-test("worker-mcp handles Streamable HTTP MCP 2025-03-26 methods and tools", async () => {
+test("worker-mcp handles Streamable HTTP MCP 2026-07-28 / 2025-03-26 methods and tools", async () => {
   const { default: worker } = await import(path.join(ROOT, "script/mcp/worker-mcp.mjs"));
   const env = { SITE_ORIGIN: "https://example.com", ALLOWED_ORIGINS: "https://client.example", ASSETS: makeMockAssets() };
   const post = (body, headers = {}) => worker.fetch(new Request("https://example.com/mcp", {
@@ -38,7 +38,7 @@ test("worker-mcp handles Streamable HTTP MCP 2025-03-26 methods and tools", asyn
   }), env);
 
   const init = await (await post({ jsonrpc: "2.0", id: 1, method: "initialize" })).json();
-  assert.strictEqual(init.result.protocolVersion, "2025-03-26");
+  assert.strictEqual(init.result.protocolVersion, "2026-07-28");
 
   const list = await (await post({ jsonrpc: "2.0", id: 2, method: "tools/list" })).json();
   assert.deepStrictEqual(list.result.tools.map((t) => t.name), ["search_docs", "list_pages", "get_page", "get_outline", "search_by_tag", "get_api_endpoint"]);

@@ -2,7 +2,7 @@
 nav_order: 20
 title: Command line
 description: Every option of modootoday-check, modootoday-stubs and modootoday-marketplace, and what each exit code means.
-last_modified_at: 2026-12-26T23:29:17+00:00
+last_modified_at: 2026-12-27T07:52:37+00:00
 ---
 # Command line
 
@@ -117,6 +117,7 @@ The tables come from each command's `--help=markdown`.
 Build-engine flags, the stdlib `jekyll-modootoday-native` manager, and the optional native `jekyll-modootoday` CLI (see [Print, academic, and scale](../recipes/standards/print-academic-and-scale.md#4-dual-track-build-engine-and-native-workspace)):
 
 - `modootoday-stubs SRC --precompute [--write | --check]`: deterministically writes `_data/build_index.json` (schema v1) for O(1) Liquid lookups on both Track A and Track B.
+- `modootoday-stubs SRC --image-dims [--write | --check] [--json] [--quiet]`: scans local site images (`.png`, `.jpg`, `.jpeg`, `.gif`, `.webp`, `.avif`, `.svg`) via shared `Modootoday::ImageSize` (with AVIF `ispe` box parsing) and writes deterministic sorted `_data/image_dims.yml` for automatic `width`/`height`/`decoding="async"` injection in Liquid and `jekyll-modootoday-transform`.
 - `modootoday-stubs SRC --search-vectors [--write | --check]`: deterministically generates an Int8-quantized `search-vec.json` (`{dim, vocab, docs}`) matching `chrome/search/hybrid.js`.
 - `modootoday-stubs SRC --agent-skill [--write | --check]`: publishes the official `jekyll-theme-modootoday` classic-Pages-safe `SKILL.md.txt` stub (`layout: null`, verbatim raw Markdown at `/.well-known/agent-skills/jekyll-theme-modootoday/SKILL.md`) and `.well-known/agent-skills/index.json` with a matching `sha256:` digest.
 - `modootoday-stubs SRC --eject=<ns>/<id>|list [--force] [--write | --check] [--json]`: copies projected `_includes/`, `_sass/`, and `assets/` files for a single component into `SRC` (never overwrites without `--force`, rejects traversal and symlinks).

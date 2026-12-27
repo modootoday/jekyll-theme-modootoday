@@ -4,6 +4,7 @@ use jekyll_modootoday_index::vectors::{emit_search_vectors_from_refs, VectorDocR
 use crate::digest::PageWork;
 use crate::emit::write_buffered;
 use crate::shell::norm_baseurl;
+use crate::standalone::sections::render_from_front_matter;
 use crate::theme_chrome::SiteNav;
 use crate::theme_shell::{render_theme_shell_full, ThemePage};
 
@@ -70,6 +71,11 @@ pub(crate) fn module_scripts(b: &str) -> String {
     )
 }
 
+/// Renders native `c:` sections when front matter uses supported components; otherwise returns `body_html`.
+pub fn render_page_sections(body_html: &str, yaml_header: &str) -> String {
+    render_from_front_matter(body_html, yaml_header).unwrap_or_else(|| body_html.to_owned())
+}
+
 /// Emits standalone `search.html` and `404.html` when `theme_shell` is enabled and the site
 /// does not supply its own.
 pub(crate) fn write_standalone_pages(
@@ -79,18 +85,14 @@ pub(crate) fn write_standalone_pages(
 ) -> Result<()> {
     let base = norm_baseurl(&cfg.baseurl);
     let nav = SiteNav::default();
-    let has_search = works
-        .iter()
-        .any(|w| w.url == "/search/" || w.url == "/search.html");
-    if !has_search {
+    let has = |p: &str| works.iter().any(|w| w.url == p);
+    if !has("/search/") && !has("/search.html") {
+        let (b, l) = (escape_html(&base), escape_html(&cfg.lang));
         let body = format!(
-            "<h1>Search</h1><search class=\"mt-search\" data-index=\"{}/search.json\" data-lang=\"{}\">\
-             <form class=\"mt-search-form\" action=\"{}/search.html\">\
+            "<h1>Search</h1><search class=\"mt-search\" data-index=\"{b}/search.json\" data-lang=\"{l}\">\
+             <form class=\"mt-search-form\" action=\"{b}/search.html\">\
              <input type=\"search\" name=\"q\" placeholder=\"Search documentation\" aria-label=\"Search\" autofocus></form>\
-             <ul id=\"mt-search-results\" hidden></ul></search>",
-            escape_html(&base),
-            escape_html(&cfg.lang),
-            escape_html(&base)
+             <ul id=\"mt-search-results\" hidden></ul></search>"
         );
         let page = ThemePage {
             url: "/search.html",
@@ -105,10 +107,7 @@ pub(crate) fn write_standalone_pages(
         let html = render_theme_shell_full(&page, &base, &cfg.title, &cfg.preset);
         write_buffered(dst, "search.html", html.as_bytes())?;
     }
-    let has_404 = works
-        .iter()
-        .any(|w| w.url == "/404/" || w.url == "/404.html");
-    if !has_404 {
+    if !has("/404/") && !has("/404.html") {
         let body = format!(
             "<h1>Page not found</h1><p>The requested page could not be found.</p>\
              <p><a href=\"{}/\">Return home</a></p>",

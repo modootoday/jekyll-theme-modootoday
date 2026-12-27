@@ -8,7 +8,7 @@ numbered contents list, then the body. Structured data: Book with author, isbn, 
 <article aria-labelledby="mt-dx-title" class="mt-dx-book">
 {%- if page.image %}<img class="mt-dx-cover" src="{{ page.image | relative_url }}" alt="" width="200" height="280" decoding="async">{% endif %}
 <div>
-{%- include modootoday/docs-extra/head.html kicker=page.author %}
+{%- include modootoday/docs-extra/head.html kicker=page.author %}{%- include modootoday/doc/answer-marks.html -%}{%- unless content contains mt_mark_summary -%}{%- include modootoday/doc/summary.html -%}{%- endunless -%}
 {%- if page.isbn or page.pages %}<p class="mt-dx-meta">{% if page.isbn %}ISBN {{ page.isbn }}{% endif %}{% if page.isbn and page.pages %} · {% endif %}{% if page.pages %}{{ page.pages }} p.{% endif %}</p>{% endif %}
 </div>
 {%- if page.chapters %}
@@ -17,5 +17,5 @@ numbered contents list, then the body. Structured data: Book with author, isbn, 
 {%- endif %}
 <div class="mt-dx-body">
 {{ content }}
-</div>
+</div>{%- unless content contains mt_mark_sources or content contains mt_mark_news_sources -%}{%- include modootoday/doc/sources.html -%}{%- endunless %}
 </article>

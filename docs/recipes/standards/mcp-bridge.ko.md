@@ -1,12 +1,12 @@
 ---
 lang: ko
 permalink: /ko/recipes/standards/mcp-bridge/
-source_rev: sha256:36e7676c9197
+source_rev: sha256:16d75beb1eb8
 translation_of: true
 nav_order: 30
 title: Docs MCP 브리지
 description: 정적 llms.txt와 검색 샤드를 재사용해 로컬 stdio JSON-RPC 또는 무상태 Cloudflare Worker 엔드포인트로 코딩 에이전트에 문서를 제공합니다.
-last_modified_at: 2026-12-26T08:41:38+00:00
+last_modified_at: 2026-12-27T07:53:57+00:00
 ---
 # Docs MCP 브리지
 
@@ -40,7 +40,7 @@ npx wrangler deploy
 
 공유 에지 핸들러가 기본으로 제공하는 기능:
 
-- **`POST /mcp` Streamable HTTP MCP(`2025-03-26`)**: 공개된 `llms.txt`, Search v2 JSON 샤드, Markdown 사본, `.well-known/agent-skills/index.json` 위에서 JSON-RPC 2.0 `initialize`, `notifications/initialized`, `tools/list`, `tools/call`(`search_docs`, `list_pages`, `get_page`, `get_outline`, `search_by_tag`, `get_api_endpoint`), `resources/list`, `resources/read`(`skill://<name>` 포함), `skills/list`, `prompts/list`, `prompts/get`을 처리합니다.
+- **`POST /mcp` Streamable HTTP MCP(`2026-07-28`, `2025-03-26` 폴백)**: `server/discover` 기능 탐색과 `MCP-Protocol-Version` 헤더 협상(무상태 요청은 사전 `initialize` 불필요)을 지원하는 무상태 코어로, 공개된 `llms.txt`, Search v2 JSON 샤드, Markdown 사본, `.well-known/agent-skills/index.json` 위에서 JSON-RPC 2.0 `initialize`, `notifications/initialized`, `tools/list`, `tools/call`(`search_docs`, `list_pages`, `get_page`, `get_outline`, `search_by_tag`, `get_api_endpoint`), `resources/list`, `resources/read`(`skill://<name>` 포함), SEP-2640 `skills/list`·`skills/get`(`params: { name }`, `isValidSkillName` 검증), `prompts/list`, `prompts/get`을 처리합니다.
 - **UTF-8 안전 잘라내기**: UTF-8 `TextDecoder`로 본문을 디코딩하고 멀티바이트 한글·CJK·이모지를 깨뜨리지 않도록 UTF-8 바이트 경계(`<= MAX_PAGE_BYTES`)에서만 잘라냅니다.
 - **요청 가드**: 허용 HTTP 메서드 제한(`POST`/`OPTIONS` 외 `405`), `POST` 대상 `ALLOWED_ORIGINS` 허용 목록(`403`, 미허용 출처 미반사), `Content-Type: application/json`(`415`), `16 KiB` 본문 상한(`413`), 그리고 `..`·`%2e%2e`·`\`·`\0`·`//`를 거부하는 동일 출처 경로 검증.
 - **Markdown 협상**: `/mcp` 외 `GET`/`HEAD` 요청이 `Accept: text/markdown`을 보내면 대응하는 `.md` 사본을 `Content-Type: text/markdown; charset=utf-8`, `Vary: Accept`, RFC 8288 `Link` 검색 헤더(`rel="alternate"`, `/llms.txt` 대상 `rel="describedby"`)와 함께 반환합니다.
@@ -48,7 +48,7 @@ npx wrangler deploy
 
 ## 3. 선언형 WebMCP 폼
 
-`modootoday.webmcp: true`를 설정하면 헤더 검색(`search_site`) 외에 선택형 선언형 `toolname`·`tooldescription` 속성이 추가됩니다.
+`modootoday.webmcp: true`를 설정하면 테마가 이중 바인딩(`document.modelContext ?? navigator.modelContext` 및 선택형 `waitForToolsUntil`, `search.js` 지연 import 가드 확장)으로 `search_site`를 등록하고, 헤더 검색(`search_site`) 외에 선택형 선언형 `toolname`·`tooldescription` 속성을 추가합니다.
 
 - 목록 필터(`src/components/data/filter/template.html`): `filter_items`.
 - 구독 폼(`src/components/showcase/subscribe/template.html`): `subscribe_updates`.

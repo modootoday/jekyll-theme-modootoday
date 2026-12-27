@@ -90,6 +90,13 @@ module Modootoday
           hits
         end
 
+        def strip_quotes(val)
+          s = val.strip
+          return s[1..-2].strip if s.length >= 2 && ((s.start_with?("'") && s.end_with?("'")) || (s.start_with?('"') && s.end_with?('"')))
+
+          s
+        end
+
         def parse_security_txt(text)
           contacts = []
           expires = nil
@@ -99,9 +106,10 @@ module Modootoday
             key, val = line.split(":", 2)
             next unless key && val
 
+            cleaned = strip_quotes(val)
             case key.strip.downcase
-            when "contact" then contacts << val.strip unless val.strip.empty?
-            when "expires" then expires = val.strip
+            when "contact" then contacts << cleaned unless cleaned.empty?
+            when "expires" then expires = cleaned
             end
           end
           [contacts, expires]

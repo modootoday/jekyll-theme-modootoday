@@ -1,9 +1,11 @@
-// Shared Web Fetch Streamable HTTP MCP handler for edge runtimes (adr:modootoday/20261225014503).
+// Shared Web Fetch Streamable HTTP MCP handler for edge runtimes (adr:modootoday/20261225014503, 20261227073003).
 import { createAsyncHandler } from "./protocol.mjs";
+import { MCP_PROTOCOL_HEADER, protocolHeaders } from "./discover.mjs";
 import { prefersMarkdown } from "../../edge/markdown-negotiate.mjs";
 import { MAX_PAGE_BYTES, MAX_REQ_BYTES, decodeUtf8, safeLink, safePath } from "./utf8.mjs";
 
 const ASSET_EXT = /\.(?:css|m?js|json|xml|svg|png|jpe?g|webp|avif|gif|ico|woff2?|ttf|pdf|zip|txt|webmanifest)$/i;
+const UPSTREAM_METHODS = new Set(["tools/call", "resources/list", "resources/read", "skills/list", "skills/get"]);
 const jsonResp = (body, status = 200, extra = {}) => new Response(JSON.stringify(body), { status, headers: { "content-type": "application/json; charset=utf-8", ...extra } });
 
 const allowedOrigins = (env) => String(env?.ALLOWED_ORIGINS || "").split(",").map((s) => s.trim()).filter(Boolean);
@@ -25,7 +27,8 @@ function corsHeaders(req, env) {
     "access-control-allow-origin": o,
     vary: "Origin",
     "access-control-allow-methods": "POST, OPTIONS",
-    "access-control-allow-headers": "Content-Type",
+    "access-control-allow-headers": `Content-Type, ${MCP_PROTOCOL_HEADER}`,
+    "access-control-expose-headers": MCP_PROTOCOL_HEADER,
   };
 }
 
@@ -93,26 +96,24 @@ export function createEdgeHandler({ serverName = "modootoday-edge-mcp", version 
     if (!msg || typeof msg !== "object" || msg.jsonrpc !== "2.0" || typeof msg.method !== "string") {
       return jsonResp({ jsonrpc: "2.0", id: msg?.id ?? null, error: { code: -32600, message: "Invalid Request" } }, 400, ch);
     }
-    if (msg.method === "notifications/initialized" || msg.id === undefined) { return new Response(null, { status: 202, headers: ch }); }
+    const { version: proto, headers: mh } = protocolHeaders(req, msg, ch);
+    if (msg.method === "notifications/initialized" || msg.id === undefined) { return new Response(null, { status: 202, headers: mh }); }
     const origin = baseOrigin(req, env);
-    const needsUpstream = msg.method === "tools/call" || msg.method === "resources/list" || msg.method === "resources/read" || msg.method === "skills/list";
-    if (needsUpstream && !origin) {
-      return jsonResp({ jsonrpc: "2.0", id: msg.id, error: { code: -32603, message: "Upstream unavailable" } }, 502, ch);
+    if (UPSTREAM_METHODS.has(msg.method) && !origin) {
+      return jsonResp({ jsonrpc: "2.0", id: msg.id, error: { code: -32603, message: "Upstream unavailable" } }, 502, mh);
     }
     const dispatch = createAsyncHandler({
-      serverName,
-      version,
+      serverName, version, protocolVersion: proto,
       readBytes: async (rel, maxBytes = MAX_PAGE_BYTES) => {
         const res = await fetchSite(env, origin, rel);
-        if (!res.ok) { return null; }
-        return readBoundedBytes(res, maxBytes);
+        return res.ok ? readBoundedBytes(res, maxBytes) : null;
       },
     });
     try {
       const result = await dispatch(msg);
-      return result === null ? new Response(null, { status: 202, headers: ch }) : jsonResp(result, 200, ch);
+      return result === null ? new Response(null, { status: 202, headers: mh }) : jsonResp(result, 200, mh);
     } catch {
-      return jsonResp({ jsonrpc: "2.0", id: msg.id, error: { code: -32603, message: "Upstream error" } }, 502, ch);
+      return jsonResp({ jsonrpc: "2.0", id: msg.id, error: { code: -32603, message: "Upstream error" } }, 502, mh);
     }
   }
 

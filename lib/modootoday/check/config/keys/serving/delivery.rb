@@ -52,7 +52,7 @@ module Modootoday
         end
       end
 
-      Schema.register(Key.new(name: "css", type: :enum, enum: %w[split bundle], message: "must be split or bundle"))
+      Schema.register(Key.new(name: "css", type: :enum, enum: %w[split bundle compact], message: "must be split, bundle or compact"))
       Schema.register(Key.new(name: "asset_version", type: :enum, enum: ["theme", "build", "hash", false],
                               message: "must be theme, build, hash or false (got %{got})"))
       Schema.register(Key.new(name: "site_css", type: :list,

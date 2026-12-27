@@ -1,0 +1,35 @@
+{%- comment -%}Injects width, height and decoding="async" onto <img> tags from site.data.image_dims (modootoday-stubs --image-dims).
+  No-op unless site.data.image_dims is non-empty. Skips tags already declaring width= or height=.{%- endcomment -%}
+{%- assign _idims = site.data.image_dims -%}
+{%- assign _im_h = include.html -%}
+{%- if _idims and _idims.size > 0 and _im_h contains "<img " -%}
+  {%- assign _id_base = site.baseurl | default: "" -%}
+  {%- if _id_base != "" -%}{%- assign _id_last = _id_base | slice: -1, 1 -%}{%- if _id_last == "/" -%}{%- assign _id_blen = _id_base.size | minus: 1 -%}{%- assign _id_base = _id_base | slice: 0, _id_blen -%}{%- endif -%}{%- endif -%}
+  {%- assign _id_bp = _id_base | append: "/" -%}
+  {%- assign _id_chunks = _im_h | split: "<img " -%}
+  {%- capture _im_h -%}{{ _id_chunks[0] }}{%- for _id_ch in _id_chunks offset: 1 -%}
+    {%- assign _id_tag = _id_ch | split: ">" | first -%}
+    {%- assign _id_tc = " " | append: _id_tag | downcase -%}
+    {%- assign _id_skip = false -%}
+    {%- if _id_tc contains " width=" or _id_tc contains " height=" -%}{%- assign _id_skip = true -%}{%- endif -%}
+    {%- assign _id_src = "" -%}
+    {%- unless _id_skip -%}
+      {%- if _id_tag contains ' src="' or _id_tag contains 'src="' -%}
+        {%- assign _id_pre = " " | append: _id_tag -%}
+        {%- if _id_pre contains ' src="' -%}{%- assign _id_src = _id_pre | split: ' src="' | last | split: '"' | first -%}{%- endif -%}
+      {%- endif -%}
+      {%- if _id_src == "" -%}{%- assign _id_pre = " " | append: _id_tag -%}{%- if _id_pre contains " src='" -%}{%- assign _id_src = _id_pre | split: " src='" | last | split: "'" | first -%}{%- endif -%}{%- endif -%}
+      {%- assign _id_key = _id_src | split: "?" | first | split: "#" | first -%}
+      {%- if _id_base != "" and _id_key != "" -%}
+        {%- assign _id_head = _id_key | slice: 0, _id_bp.size -%}
+        {%- if _id_head == _id_bp -%}{%- assign _id_key = _id_key | slice: _id_base.size, 10000 -%}{%- endif -%}
+      {%- endif -%}
+      {%- assign _id_wh = _idims[_id_key] -%}
+      {%- if _id_wh and _id_wh.w and _id_wh.h -%}
+        {%- assign _id_dec = "" -%}{%- unless _id_tc contains " decoding=" -%}{%- assign _id_dec = ' decoding="async"' -%}{%- endunless -%}
+<img width="{{ _id_wh.w }}" height="{{ _id_wh.h }}"{{ _id_dec }} {{ _id_ch }}
+      {%- else -%}<img {{ _id_ch }}{%- endif -%}
+    {%- else -%}<img {{ _id_ch }}{%- endunless -%}
+  {%- endfor -%}{%- endcapture -%}
+{%- endif -%}
+{{ _im_h }}

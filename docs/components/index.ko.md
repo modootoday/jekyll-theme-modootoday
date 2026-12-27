@@ -2,7 +2,7 @@
 lang: ko
 permalink: /ko/components/
 translation_of: true
-source_rev: sha256:b337434ec302
+source_rev: sha256:c3c3ca8a426e
 nav_order: 0
 layout: examples
 zoom: true
@@ -66,7 +66,7 @@ sections:
   - pagination
   - search
   - theme-toggle
-last_modified_at: 2026-12-26T08:41:38+00:00
+last_modified_at: 2026-12-27T07:53:57+00:00
 ---
 # 컴포넌트
 
@@ -200,7 +200,7 @@ theme: jekyll-theme-modootoday
 
 ## 파일 트리
 
-`status:available` `c: filetree` 섹션에서는 중첩 목록이 폴더 트리로 그려집니다. 하위 목록이 있는 항목은 폴더입니다.
+`status:available` `c: filetree` 섹션에서는 중첩 목록이 폴더 트리로 그려집니다. 하위 목록이 있는 항목은 폴더입니다. `sections:`에 `collapse: true`를 지정하면 네이티브 `<details><summary>`로 폴더를 접고 펼 수 있으며(JS 없음, 엄격한 CSP 안전), `open: true`를 추가하면 처음부터 펼쳐 둡니다.
 
 - docs
   - _config.yml

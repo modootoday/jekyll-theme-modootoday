@@ -14,7 +14,7 @@ per include.kind), the body, then one call to action. A record page (record: set
 {%- if page.description %}
 <p class="mt-detail-lead">{{ page.description }}</p>
 {%- endif %}
-</header>
+</header>{%- include modootoday/doc/answer-marks.html -%}{%- unless content contains mt_mark_summary -%}{%- include modootoday/doc/summary.html -%}{%- endunless -%}
 {%- include modootoday/detail/cover.html %}
 {%- if _k == "event" %}{% include modootoday/detail/tickets.html %}{% endif %}
 {%- include modootoday/detail/facts.html kind=_k %}
@@ -24,6 +24,6 @@ per include.kind), the body, then one call to action. A record page (record: set
 {%- endif %}
 <div class="mt-detail-body">{%- if page.record %}{% include modootoday/records/body.html %}{% endif %}
 {{ content }}
-</div>
+</div>{%- unless content contains mt_mark_sources or content contains mt_mark_news_sources -%}{%- include modootoday/doc/sources.html -%}{%- endunless -%}
 {%- include modootoday/detail/cta.html kind=_k %}
 </article>

@@ -19,3 +19,7 @@ mod worker;
 
 pub use liquid_detect::needs_jekyll_fallback;
 pub use pipeline::{build_site, precompute_site_index};
+pub use standalone::pages::render_page_sections;
+pub use standalone::sections::{
+    is_supported_component, parse_sections_yaml, render_sections, SectionSpec,
+};

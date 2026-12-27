@@ -7,7 +7,7 @@ mt_main: mt-mk mt-mk-download
 {%- comment -%}download: version and date, then downloads: [{label, url, size, checksum}] as a table, then the body (install notes).{%- endcomment -%}
 {%- assign _df = mt_t_post_date_format | default: "%Y-%m-%d" -%}
 <article aria-labelledby="mt-mk-title">
-{%- include modootoday/marketing/head.html %}
+{%- include modootoday/marketing/head.html %}{%- include modootoday/doc/answer-marks.html -%}{%- unless content contains mt_mark_summary -%}{%- include modootoday/doc/summary.html -%}{%- endunless -%}
 {%- if page.version %}<p class="mt-mk-meta">{{ mt_t_layouts_version }} <strong>{{ page.version }}</strong>{% if page.date %} · <time datetime="{{ page.date | date: '%Y-%m-%d' }}">{{ page.date | date: _df }}</time>{% endif %}</p>{% endif %}
 {%- if page.downloads %}
 <table class="mt-mk-table">
@@ -17,5 +17,5 @@ mt_main: mt-mk mt-mk-download
 {%- endif %}
 <div class="mt-mk-body">
 {{ content }}
-</div>
+</div>{%- unless content contains mt_mark_sources or content contains mt_mark_news_sources -%}{%- include modootoday/doc/sources.html -%}{%- endunless %}
 </article>

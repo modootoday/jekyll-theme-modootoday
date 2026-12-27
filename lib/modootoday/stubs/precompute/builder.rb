@@ -22,6 +22,7 @@ module Modootoday
         def build_twins(docs, page_urls, static_paths) = Graph.build_twins(docs, page_urls, static_paths)
         def build_backlinks(docs, baseurl) = Graph.build_backlinks(docs, baseurl)
         def build_crumbs(docs, by_url, def_lang) = Graph.build_crumbs(docs, by_url, def_lang)
+        def build_global_graph(backlinks, by_url = {}) = Graph.build_global_graph(backlinks, by_url)
 
         def build(src)
           source = Source.new(src)
@@ -33,14 +34,16 @@ module Modootoday
           all_docs.each { |d| by_url[d[:url]] ||= d }
           def_lang = source.config["lang"].to_s.empty? ? "en" : source.config["lang"].to_s
           baseurl = source.config["baseurl"].to_s.chomp("/")
-
-          {
+          backlinks = Graph.build_backlinks(all_docs, baseurl)
+          idx = {
             "version" => SCHEMA_VERSION,
             "page_urls_bar" => page_urls.empty? ? "||" : "|#{page_urls.join('|')}|",
             "twins" => Graph.build_twins(all_docs, page_urls, static_paths),
-            "backlinks" => Graph.build_backlinks(all_docs, baseurl),
+            "backlinks" => backlinks,
             "crumbs" => Graph.build_crumbs(all_docs, by_url, def_lang)
           }
+          idx["global_graph"] = Graph.build_global_graph(backlinks, by_url) if source.config.dig("modootoday", "backlinks_graph") == "global"
+          idx
         end
 
         def collect_pages(source)

@@ -176,8 +176,8 @@ test("docs-mcp supports resources/*, prompts/*, get_outline, search_by_tag, and 
   try {
     const handle = createServer(site);
     const init = handle({ jsonrpc: "2.0", id: 1, method: "initialize" });
-    assert.strictEqual(init.result.protocolVersion, "2025-03-26");
-    assert.deepStrictEqual(Object.keys(init.result.capabilities).sort(), ["prompts", "resources", "tools"]);
+    assert.strictEqual(init.result.protocolVersion, "2026-07-28");
+    assert.deepStrictEqual(Object.keys(init.result.capabilities).sort(), ["prompts", "resources", "skills", "tools"]);
 
     const rList = handle({ jsonrpc: "2.0", id: 2, method: "resources/list" }).result.resources;
     const uris = rList.map((r) => r.uri);
@@ -259,7 +259,7 @@ test("deno-mcp and vercel-mcp reuse shared HTTP handler with Origin, resources, 
     // Vercel reads process.env automatically.
     const vInit = await (await call(vercel.default, { jsonrpc: "2.0", id: 1, method: "initialize" }, { origin: "https://allowed.example" })).json();
     assert.strictEqual(vInit.result.serverInfo.name, "modootoday-vercel-mcp");
-    assert.strictEqual(vInit.result.protocolVersion, "2025-03-26");
+    assert.strictEqual(vInit.result.protocolVersion, "2026-07-28");
 
     const vBad = await call(vercel.default, { jsonrpc: "2.0", id: 2, method: "initialize" }, { origin: "https://evil.example" });
     assert.strictEqual(vBad.status, 403);

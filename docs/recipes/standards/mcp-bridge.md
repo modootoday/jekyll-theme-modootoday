@@ -2,7 +2,7 @@
 nav_order: 30
 title: Docs MCP bridge
 description: Serve theme documentation to coding agents over local stdio JSON-RPC or a stateless Cloudflare Worker MCP endpoint using static llms.txt and search shards.
-last_modified_at: 2026-12-25T16:38:50+00:00
+last_modified_at: 2026-12-27T07:52:37+00:00
 ---
 # Docs MCP bridge
 
@@ -36,7 +36,7 @@ Thin adapters reusing the same Streamable HTTP handler and request guards are al
 
 What the shared edge handler provides out of the box:
 
-- **Streamable HTTP MCP (`2025-03-26`) on `POST /mcp`**: JSON-RPC 2.0 `initialize`, `notifications/initialized`, `tools/list`, `tools/call` (`search_docs`, `list_pages`, `get_page`, `get_outline`, `search_by_tag`, `get_api_endpoint`), `resources/list`, `resources/read` (including `skill://<name>`), `skills/list`, `prompts/list`, and `prompts/get` over published `llms.txt`, Search v2 JSON shards, Markdown twins, and `.well-known/agent-skills/index.json`.
+- **Streamable HTTP MCP (`2026-07-28`, fallback `2025-03-26`) on `POST /mcp`**: stateless core with `server/discover` capability discovery, `MCP-Protocol-Version` header negotiation (no prior `initialize` required for stateless requests), JSON-RPC 2.0 `initialize`, `notifications/initialized`, `tools/list`, `tools/call` (`search_docs`, `list_pages`, `get_page`, `get_outline`, `search_by_tag`, `get_api_endpoint`), `resources/list`, `resources/read` (including `skill://<name>`), SEP-2640 `skills/list` and `skills/get` (`params: { name }`, validated by `isValidSkillName`), `prompts/list`, and `prompts/get` over published `llms.txt`, Search v2 JSON shards, Markdown twins, and `.well-known/agent-skills/index.json`.
 - **UTF-8 safe truncation**: decodes payloads with UTF-8 `TextDecoder` and truncates strictly on UTF-8 byte boundaries (`<= MAX_PAGE_BYTES`) without splitting multi-byte CJK, Hangul, or emoji characters.
 - **Request guards**: strict HTTP method filtering (`POST`/`OPTIONS` -> `405`), optional `ALLOWED_ORIGINS` allowlist on `POST` (`403`, never reflecting disallowed origins), `Content-Type: application/json` (`415`), `16 KiB` body cap (`413`), and same-origin path containment rejecting `..`, `%2e%2e`, `\`, `\0`, and `//`.
 - **Markdown negotiation**: for non-`/mcp` `GET`/`HEAD` requests sending `Accept: text/markdown`, serves the matching `.md` twin with `Content-Type: text/markdown; charset=utf-8`, `Vary: Accept`, and RFC 8288 `Link` discovery headers (`rel="alternate"` and `rel="describedby"` to `/llms.txt`).
@@ -44,7 +44,7 @@ What the shared edge handler provides out of the box:
 
 ## 3. Declarative WebMCP forms
 
-When `modootoday.webmcp: true` is set, the theme adds opt-in declarative `toolname` and `tooldescription` attributes beyond header search (`search_site`):
+When `modootoday.webmcp: true` is set, the theme registers `search_site` using dual-binding (`document.modelContext ?? navigator.modelContext`, plus optional `waitForToolsUntil`; `search.js` lazy-import guard widened) and adds opt-in declarative `toolname` and `tooldescription` attributes beyond header search (`search_site`):
 
 - List filter (`src/components/data/filter/template.html`): `filter_items`.
 - Subscribe form (`src/components/showcase/subscribe/template.html`): `subscribe_updates`.

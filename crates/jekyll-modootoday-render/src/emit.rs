@@ -36,6 +36,8 @@ pub(crate) fn maybe_transform(html: String) -> String {
         paper_print: false,
         labels: Default::default(),
         icons: Default::default(),
+        image_dims: Default::default(),
+        baseurl: String::new(),
     };
     transform_html(&req).html
 }

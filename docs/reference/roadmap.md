@@ -2,7 +2,7 @@
 nav_order: 50
 title: Roadmap
 description: What the theme supports today, which stacks it runs on, and the themes of the work planned next.
-last_modified_at: 2026-12-26T23:18:00+00:00
+last_modified_at: 2026-12-27T07:52:37+00:00
 ---
 # Roadmap
 
@@ -51,6 +51,7 @@ last_modified_at: 2026-12-26T23:18:00+00:00
 - `2.10.0` offline hybrid search, sandboxed JS runner, docs-as-tests, SEP-1649 v1, and Zero-Jekyll standalone: opt-in `modootoday.search.hybrid` (`chrome/search/hybrid.js` BM25F + optional `search-vec.json` cosine with bigram fallback), opt-in `modootoday.code_run` (`src/components/content/code-run/`, Trusted Types `modootoday-code-run`, `sandbox="allow-scripts"`), `format: sep-1649` on `layout: mcp-card`, `modootoday-check --code-lint` and `--doc-drift[=MANIFEST]`, Rust native `--theme-root=DIR`, `--emit-feeds`, and `--no-feeds` (standalone `feed.xml`/`feed.json`/`robots.txt` + incremental theme/site asset copy), and right-sized JS asset caps (`59` components).
 - `2.11.0` full gap remediation — standalone parity, standards, frontend/TT security, i18n, and CI hardening: Cloudflare `Content-Signal` (`content_signal` on `layout: robots`), opt-in W3C `layout: tdmrep` (`/.well-known/tdmrep.json`), SARIF 2.1.0 (`--report=sarif --output=PATH`), offline Int8 vector generators (`--search-vectors`, `--emit-vectors`), official theme skill generator (`--agent-skill` published under `docs/.well-known/agent-skills/`), precompiled CSS bundle (`script/assets/css-bundle.rb`, `--css-dir`), native standalone parity (`--site-url`, `--no-twins`, `--no-diff-cache`, `--llms-budget`, `--freshness`), enforcing `QA_TT=1` in CI, 9 missing feature CSS sheets, and 30-locale JS labels.
 - `2.12.0` theme hardening and AAA starter engine: `doc_reading_time` sequencing after `sections.html` (preserving `.mt-hero-lead`, `.mt-hero-plain`, and `<h1>` -> `.mt-summary` adjacency), classic-Pages-safe `SKILL.md.txt` stub (`layout: null`) with `modootoday-check` SHA-256 byte verification and `script/release-prep` sync, Track A PDF `_site/` ownership guard, `modootoday-check --aaa` (6-pillar, 100-point scorecard, text/JSON/SARIF) + `rake starters:aaa`, `>= 2.12.0`-gated starter stub sync (`pwa`, `search-vectors`, `agent-skill`), AAA starter `README.md.erb` (`<=150L`), `search-vectors --check` workflow gate, and `QA_TT=1` Trusted Types checks on `csp: true` starters.
+- `2.13.0` auto image dimensions, universal AEO, MCP `2026-07-28`, authoring UX, and native `c:` sections: `modootoday-stubs SRC --image-dims` (shared `Modootoday::ImageSize` + AVIF `ispe`, `_data/image_dims.yml`, Liquid/Rust `width`/`height`/`decoding="async"`), `modootoday.css: compact` mode (`print/paper.css` cap `768 B`), universal `summary:`/`sources:` across all 13 content layout files, MCP `2026-07-28` stateless core (`server/discover`, `MCP-Protocol-Version`, SEP-2640 `skills/list` & `skills/get`, `layout: mcp-card` `protocolVersions`), WebMCP dual-binding (`document.modelContext ?? navigator.modelContext`, `waitForToolsUntil`), opt-in collapsible `c: filetree`, `modootoday.backlinks_graph: global` (120-node cap, dynamic import), inline static MathML (`$...$`), `parse_security_txt` quote stripping, clearer empty-`url:` robots hint, and Rust native `c:` sections (`callout`, `cards`/`features`, `steps`, `faq`).
 
 ## Compatibility
 

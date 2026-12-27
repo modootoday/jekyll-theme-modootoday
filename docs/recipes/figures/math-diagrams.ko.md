@@ -2,13 +2,13 @@
 lang: ko
 permalink: /ko/recipes/figures/math-diagrams/
 translation_of: true
-source_rev: sha256:05310d0c1a7a
+source_rev: sha256:6dd5d722996d
 nav_order: 10
 title: 수식과 다이어그램
 description: Mermaid 다이어그램과 수식을 커밋한 정적 SVG와 MathML로 보여 주거나, 내장 로더나 직접 만든 로더로 다이어그램과 KaTeX 수식을 렌더링하는 방법과 각 방법이 CSP와 개인정보에 미치는 영향.
 diagrams:
   - {name: recipes/flow-ko, alt: "Markdown 페이지가 Jekyll 빌드를 거쳐 HTML 페이지가 되고, modootoday-check가 이를 검사합니다", caption: "빌드 흐름.", width: 840, height: 63, min_width: 40}
-last_modified_at: 2026-12-17T12:23:43+00:00
+last_modified_at: 2026-12-27T07:53:57+00:00
 ---
 # 수식과 다이어그램
 
@@ -184,7 +184,7 @@ $$
 - **MathML이 있는 곳.** `_data/math/<key>.yml`에는 블록마다 항목이 하나씩 페이지 순서대로 있습니다. `src`는 블록의 다이제스트(TeX에 적용한 [`data-mt-src` 규칙](#정적-다이어그램))이고 `html`은 블록의 `<math>` 요소입니다. `<key>`는 확장자를 뺀 페이지 경로에서 `/`를 `--`로 쓴 것입니다. 이 페이지 `recipes/figures/math-diagrams.md`는 `_data/math/recipes--figures--math-diagrams.yml`을 읽습니다. 번역(`math-diagrams.ko.md`나 언어 폴더 아래의 같은 경로)은 영어 페이지의 파일을 읽으므로 블록을 똑같이 유지하세요. 다른 파일을 쓰려면 front matter에 `math_key:`를 지정합니다.
 - **명령 하나로 렌더링.** `modootoday-check SRC --math`는 `--diagrams`처럼 써야 할 파일을 JSON으로 출력하고, 하나라도 있으면 1로 종료하므로 pre-commit 훅에서 실행할 수 있습니다. 테마 저장소는 이 목록을 [`script/figures/math.mjs`](https://github.com/modootoday/jekyll-theme-modootoday/blob/main/script/figures/math.mjs)로 렌더링합니다. 이 스크립트는 브라우저 없이 Node에서 KaTeX를 실행합니다. [`digest.mjs`](https://github.com/modootoday/jekyll-theme-modootoday/blob/main/script/figures/digest.mjs)와 함께 `_scripts/`처럼 Jekyll이 건너뛰는 폴더에 복사한 뒤 `npm install --save-dev katex`, `bundle exec modootoday-check . --math | node _scripts/math.mjs .`를 실행합니다.
 - **각 수식**은 단보다 넓으면 가로로 스크롤되는 영역 안에 있습니다. 이 영역은 수식이 넘칠 때 포커스할 수 있고 페이지 언어로 "수식 1", "수식 2"처럼 이름이 붙습니다. MathML은 TeX 원문을 주석(annotation)으로 함께 담습니다.
-- **인라인 수식은 정적으로 만들 수 없습니다.** 정적 모드에서는 `$…$`와 문장 안의 `$$…$$`가 오류입니다. 수식을 블록으로 쓰세요. `inline: true`도 오류입니다. front matter `math: false`를 지정한 페이지는 블록을 TeX 원문 그대로 둡니다.
+- **정적 모드의 인라인 수식(2.13+).** 코드 펜스, 인라인 코드, `$$` 블록, 이스케이프된 `\$`, 통화 표기(`$5`, `$ 10` 등) 밖의 한 줄 `$…$` 수식은 `mode: static`에서 지원됩니다. 항목은 문서 순서대로 `_data/math/<key>.yml`에 `kind: "inline"`으로 저장되며 `<span class="mt-math-inline">…</span>` 안에 렌더링됩니다. 문장 안의 인라인 `$$…$$`는 계속 오류이며 `inline: true`는 클라이언트 모드 전용입니다. front matter `math: false`를 지정한 페이지는 수식을 TeX 원문 그대로 둡니다.
 - `modootoday-check`는 블록 수와 항목 수가 다른 페이지, 없는 파일, 다른 TeX로 렌더링한 항목("stale math")을 보고합니다.
 - 테마는 kramdown이 줄 맨 앞에 출력하는 `\[`로 `$$` 블록을 찾습니다. 정적 수식을 쓰는 페이지에서는 `\[`로 시작하는 코드 블록 줄도 수식 블록으로 잘못 인식되므로, 들여쓰거나 문장 안으로 옮기세요.
 

@@ -2,7 +2,7 @@
 lang: ja
 permalink: /ja/guides/configuration/
 translation_of: true
-source_rev: sha256:16d6744c707a
+source_rev: sha256:51788d8b2951
 nav_order: 20
 title: 設定
 description: _config.yml の modootoday キーに書くサイト全体の設定をすべてまとめ、それぞれの既定値、変わる点、詳しく説明しているページを示します。
@@ -12,7 +12,7 @@ sections:
   - head
   - i18n
   - registry
-last_modified_at: 2026-12-26T23:22:57+00:00
+last_modified_at: 2026-12-27T07:53:57+00:00
 ---
 # 設定
 
@@ -28,7 +28,7 @@ modootoday:
   nav: main
 ```
 
-説明が太字のリリース番号で始まる行は、その番号のリリースで追加されたキー、または既存のキーの新しい形(`edit_url: auto` など)です。古い gem に固定したサイトにはまだありません。**1.8** の印が付いたキーは `llms`、**1.7** の印が付いたキーは `heading_anchors`、`og_image`、`pwa`、`edit_url`、`feedback`、`build_link`、`banner`、`print`、**1.11** の印が付いたキーは `color`、`view_transitions`、`embed_consent`、`preset`、**1.13** の印が付いたキーは `feed`、`tabs_sync`、`zoom`、`reading_progress`、`content_visibility`、**1.14** の印が付いたキーは `robots`、`translation_lag`、`webmcp`、`marketplace`、**1.16** の印が付いたキーは `comments`、**1.20** の印が付いたキーは `versions`、**1.21**・**1.22**・**1.23** の拡張は `print`、**1.24** の印が付いたキーは `backlinks`（`search`・`marketplace` の任意拡張を含む）、**2.2** の印が付いたキーは `analytics`（`asset_version: hash` の CSS ハッシュ化と `search.engine: pagefind` を含む）、**2.5** の印が付いたキーは `ai_search` と `indieweb`、**2.8** の印が付いたキーは `doc_reading_time`（`page_actions`・`feedback` の任意拡張を含む）、**2.9** の印が付いたキーは `link_preview` と `backlinks_graph`、**2.10** の印が付いたキーは `search.hybrid` と `code_run` です。**2.11** では `layout: robots` の `content_signal`、`layout: tdmrep`、オフライン `search-vec.json` 生成（`--search-vectors` / `--emit-vectors`）、事前コンパイル CSS バンドル、機能別 CSS シート 9 件、30 言語 JS ラベルが加わります。**2.12** では `sections.html` 実行後（`.mt-summary` があればその直後）への `doc_reading_time` 挿入順の修正、クラシック Pages 互換の `SKILL.md.txt`、`modootoday-check --aaa`、`>= 2.12.0` スタータースタブ同期が加わります。リリースごとの追加内容は[移行とアップグレード](upgrade.ja.md#アップグレード)にあります。
+説明が太字のリリース番号で始まる行は、その番号のリリースで追加されたキー、または既存のキーの新しい形(`edit_url: auto` など)です。古い gem に固定したサイトにはまだありません。**1.8** の印が付いたキーは `llms`、**1.7** の印が付いたキーは `heading_anchors`、`og_image`、`pwa`、`edit_url`、`feedback`、`build_link`、`banner`、`print`、**1.11** の印が付いたキーは `color`、`view_transitions`、`embed_consent`、`preset`、**1.13** の印が付いたキーは `feed`、`tabs_sync`、`zoom`、`reading_progress`、`content_visibility`、**1.14** の印が付いたキーは `robots`、`translation_lag`、`webmcp`、`marketplace`、**1.16** の印が付いたキーは `comments`、**1.20** の印が付いたキーは `versions`、**1.21**・**1.22**・**1.23** の拡張は `print`、**1.24** の印が付いたキーは `backlinks`（`search`・`marketplace` の任意拡張を含む）、**2.2** の印が付いたキーは `analytics`（`asset_version: hash` の CSS ハッシュ化と `search.engine: pagefind` を含む）、**2.5** の印が付いたキーは `ai_search` と `indieweb`、**2.8** の印が付いたキーは `doc_reading_time`（`page_actions`・`feedback` の任意拡張を含む）、**2.9** の印が付いたキーは `link_preview` と `backlinks_graph`、**2.10** の印が付いたキーは `search.hybrid` と `code_run` です。**2.11** では `layout: robots` の `content_signal`、`layout: tdmrep`、オフライン `search-vec.json` 生成（`--search-vectors` / `--emit-vectors`）、事前コンパイル CSS バンドル、機能別 CSS シート 9 件、30 言語 JS ラベルが加わります。**2.12** では `sections.html` 実行後（`.mt-summary` があればその直後）への `doc_reading_time` 挿入順の修正、クラシック Pages 互換の `SKILL.md.txt`、`modootoday-check --aaa`、`>= 2.12.0` スタータースタブ同期が加わります。**2.13** では `modootoday-stubs --image-dims`、`css: compact`、汎用 `summary:`/`sources:`、MCP `2026-07-28` + SEP-2640、WebMCP 二重バインディング、折りたたみ `c: filetree`、`backlinks_graph: global`、インライン静的 MathML、Rust ネイティブ `c:` セクションが加わります。リリースごとの追加内容は[移行とアップグレード](upgrade.ja.md#アップグレード)にあります。
 
 | キー | 既定値 | 役割 |
 |---|---|---|
@@ -52,7 +52,7 @@ modootoday:
 | `preload` | なし | フォントなど、ブラウザーに先に取得させるファイル。`{href, as, type}` のリストで書く。 |
 | `scripts` | なし | 独自の JavaScript モジュール。`script:` で名前を指定したページか、その `element`（ウィジェット）があるページだけが読み込む。[モジュールスクリプトとポスター](customize.ja.md#モジュールスクリプトとポスター)と[ウィジェット](../recipes/figures/widgets.ja.md)を参照。 |
 | `search` | なし | ヘッダー検索の設定。索引する本文の量、`headings` アンカー、言語別シャード、検索語の照合方法を決める。**2.10** `hybrid: true`（既定 `false`、`data-search-hybrid="1"` 出力）を指定すると、`chrome/search/hybrid.js` を遅延読み込みしてオフライン BM25F（`k1=1.2`、`b=0.75`）と任意の `search-vec.json` コサイン類似度を組み合わせる（不在時は BM25F + バイグラム重複へフォールバック）。[検索](../recipes/search.ja.md)を参照。 |
-| `webmcp` | `false` | **1.14** 実験的なオプトイン WebMCP（W3C WebML CG ドラフト、Chrome Origin Trial）。`.mt-search-form` および（**2.7**）フィルター（`filter_items`）・購読（`subscribe_updates`）・API プレイグラウンド（`api_request`）フォームに宣言型属性を付け、`document.modelContext` のみに読み取り専用の `search_site` ツールを登録する。`Permissions-Policy: tools=()` には素の GitHub Pages 外のエッジヘッダーが必要。 |
+| `webmcp` | `false` | **1.14** 実験的なオプトイン WebMCP（W3C WebML CG ドラフト、Chrome Origin Trial）。`.mt-search-form` および（**2.7**）フィルター（`filter_items`）・購読（`subscribe_updates`）・API プレイグラウンド（`api_request`）フォームに宣言型属性を付け、読み取り専用の `search_site` ツールを登録する（**2.13** `document.modelContext ?? navigator.modelContext` 二重バインディングと任意の `waitForToolsUntil`、`search.js` 遅延 import ガード拡張）。`Permissions-Policy: tools=()` には素の GitHub Pages 外のエッジヘッダーが必要。 |
 | `ai_search` | オフ | **2.5** 任意の BYO Ask-AI ファサードです（`endpoint`、任意の `max_chunks`・`model`）。既定はオフ（読み込み時 0 バイト・通信ゼロ）で、`endpoint` は認証情報や制御文字を含まない `https://` URL が必須です。[AI 検索と API プレイグラウンド](../recipes/standards/ai-search-and-playground.ja.md)を参照。 |
 | `twins` | スタブ | 各ページの Markdown 版の出し方。`source` は front matter のないページを使う。[AI エージェント](agents.ja.md)を参照。 |
 | `llms` | 既定 | **1.8** `llms.txt`、`llms-full.txt` と (**1.14**) セクションシャードの設定。`group_by: nav` はメニューファイルに沿ってグループ化と並べ替えを行い、`shards:` は `## Sections` の下にシャードを並べ、`optional:` は `## Optional` 節を加える。`false` でプラグイン生成を止める。[llms.txt](agents.ja.md#llmstxt)を参照。 |
@@ -96,12 +96,12 @@ modootoday:
 | `blog` | なし | `per_page` などのブログ設定。[ブログとニュース](../layouts/blog-news/index.ja.md#設定)を参照。 |
 | `authors` | `true` | `false` で記事と記事カードの署名を隠す。著者のデータは `_data/authors.yml` に残す。 |
 | `news` | なし | トップページの `sections:` などのニュース設定。[ブログとニュース](../layouts/blog-news/index.ja.md#設定)を参照。 |
-| `css` | `split` | `split` はページが使う CSS だけを、`bundle` はすべてを含むシート 1 つを読み込む。 |
+| `css` | `split` | `split` はページが使う CSS だけを、`bundle` はすべてを含むシート 1 つを読み込む。（**2.13**）`compact` はコア、`modootoday-components.css`、任意のレイアウトバンドル、およびセクションシートを使うときだけ `modootoday-sections.css` を読み込む。 |
 | `banner` | なし | **1.7** `{text: "…", url: /path/, link: "詳しく"}` で、すべてのページにお知らせバーを表示する。`text` がないとき、`release: latest` はビルド時に `site.github` からリポジトリーの最新リリースを知らせ(バージョンを入れた「X.Y.Z を公開しました。」と「新機能」リンク。タグの先頭の `v` は除く)、GitHub Pages の外では `latest_release` がある `github:` マップから読む(例は head と SEO にある)。`release: {version, url}` は指定した値で同じバーを作る。マップを別の設定ファイルに置いたときは、チェッカーにも一緒に渡す(`modootoday-check --config=_config.yml,<ファイル>`)。 |
 | `print` | `false` | **1.7** `true` で、印刷のときだけ読み込む印刷用スタイルシートを加える。ヘッダー、メニュー、バナー、更新のお知らせ、インストールのセクション、ページ下のリンクを除き、白地に黒で印刷し、タブのパネルをすべて印刷し、リンクの後にアドレスを付け、図・コード・表をページの境目で分けない。`details`、アコーディオン、FAQ の項目は、読者が先に開かなければ要約だけを印刷する。**1.21** マップ `{size: A4|Letter, footer: "..."}`（`size` 既定 `A4`、改行のない 1 行 `footer`）を指定するとページ分割拡張が有効になる。ページの `print: workbook`・`paper`（`paper` は `author:`/`authors:` と任意の `affiliations:`・`keywords:` に対応）、セクションの `print: false`（画面のみ）・`only`（印刷のみ。HTML と Markdown 版に残るため機密は不可）・`{break: none}`・`{page: landscape}`、`details`/FAQ の展開印刷、スタイル指定ページの `---` 改ページを扱い、既存の `print: true` の出力は変わらない。**1.22** `print` が有効なとき（`true` またはマップ）、`page-actions` メニューに「印刷 / PDF で保存」ボタンも出る（`print.js`、`data-mt-print-act`、Markdown 版がなくても動作、JS や `window.print` がなければ非表示）。**1.23** マップは 1行の `header: "..."`（表紙では非表示、`footer` と同じエスケープ規則）と `pdf: true`（`>= 1.23.0` スターターワークフローの 2パス PDF ビルドを有効化）も受け付け、ページは `tables: [{index, caption}]`（`mt-t` カウンターのセマンティック `<caption>`）と `print: workbook` の表紙メタデータ（`edition:`、`date:`、`author:`/`authors:`）に対応します。[印刷と PDF の移行](../recipes/print-migration.ja.md)を参照してください。 |
 | `back_to_top` | `false` | `true` ですべてのページの末尾に「先頭へ戻る」リンクを追加する。 |
 | `backlinks` | `false` | **1.24** `true` で `site.pages` と `site.posts` のビルド時バックリンク一覧を出力する（JS なし、厳格な CSP 準拠）。 |
-| `backlinks_graph` | `false` | **2.9** `true` で任意の放射状 SVG バックリンクグラフを描画する（最大 24 ノード、`createElementNS`、`innerHTML`・インラインスタイルなし、`backlinks: true` 必須）。 |
+| `backlinks_graph` | `false` | **2.9** `true` で任意の放射状 SVG バックリンクグラフを描画する（最大 24 ノード、`createElementNS`、`innerHTML`・インラインスタイルなし、`backlinks: true` 必須）。**2.13** `"global"` は動的 import の `backlinks-global.js` で上限 120 ノードのサイト全体グラフ（ライブフィルター、セマンティックフォールバック一覧）を出力する。 |
 | `link_preview` | `false` | **2.9** `true` で `search*.json` を再利用した `doc` ページ内部リンクの遅延ホバー/フォーカスポップオーバーを表示する（ネイティブ `popover="manual"`、CSS のみで配置、`innerHTML`・インラインスタイルなし）。 |
 | `doc_reading_time` | `false` | **2.8** `true` で `doc` ページに読了時間を表示します（韓国語 400 文字/分の補正に対応し、`post`・`news-article` のヘッダーとは重複しません）。**2.12** `sections.html` 実行後（`.mt-summary` があればその直後、なければ `</h1>` の直後）に挿入し、`.mt-hero-lead`・`.mt-hero-plain`・`<h1>` -> `.mt-summary` の隣接関係を保ちます。 |
 | `reading_progress` | `false` | **1.13** `true` にすると、スクロールに合わせて伸びる細いバーをウィンドウ上端に加えます。CSS だけで描き、スクリーンリーダーには見えません。front matterの `reading_progress: false` で 1ページだけ止められます。[読み進み表示](accessibility.ja.md#読み進み表示)を参照。 |
@@ -134,7 +134,7 @@ modootoday:
 - `logo`, `favicon`: `brand` のマークは `currentColor`(`brand` トークンなのでライト・ダークに追従)で描きます。`brand` のロゴは、文字が読めない 48 px 未満では文字のない六角形で描きます。独自のロゴ画像は装飾扱い(`alt=""`)です。別のロゴを描くには `modootoday/brand/logo.html` を上書きします。`brand` のファビコンは SVG、32px PNG、Apple タッチアイコンをリンクします。
 - `header`: 画面の幅が 30rem(480px)より狭いと、`logo` のあるサイトはヘッダーにロゴだけを表示します。スクリーンリーダーはサイト名をそのまま読み上げます。`logo` がなければ名前は常に表示されます。
 - `diagrams`: ページは front matter の `diagrams:` に、```` ```mermaid ```` フェンスごとに項目を一つずつ並べます。`dir` はサイトのパスです。`dark: false` なら図ごとに SVG を一つ使い、ほかの `.svg` の図と同じように暗くします。`source: none` ならフェンスは HTML から外れます。
-- `mermaid`, `math`: 設定は `{enabled: true, src:, integrity:, theme: auto}` と `{enabled: true, engine: katex, src:, css:, integrity: {js:, css:}, auto_render_src:, auto_render_integrity:, inline: false}` で、ブロックのあるページでだけ読み込みます。`src` はバージョンを固定した https URL と SRI の `integrity` ハッシュ、またはサイト内のパスです。`inline: true` なら `$…$` も描画します。`base: /assets/vendor/katex/` は、KaTeX の `dist/` フォルダーを自分でホストするときに `src`、`css`、`auto_render_src` の代わりになります。`mode: static`（既定は `client`）はスクリプトを読み込まず、各ブロックを `_data/math/<key>.yml` の n 番目の項目に置き換えます。このファイルは `modootoday-check SRC --math` が一覧にし、`script/figures/math.mjs` が書き出します。`enabled`、`src`、`integrity` は不要で、`enabled: false` で無効になります。CDN を使うと `script-src`(数式は `style-src` と `font-src` も)にそのオリジンが加わり、訪問者の IP アドレスが CDN に送られます。
+- `mermaid`, `math`: 設定は `{enabled: true, src:, integrity:, theme: auto}` と `{enabled: true, engine: katex, src:, css:, integrity: {js:, css:}, auto_render_src:, auto_render_integrity:, inline: false}` で、ブロックのあるページでだけ読み込みます。`src` はバージョンを固定した https URL と SRI の `integrity` ハッシュ、またはサイト内のパスです。`inline: true` なら `$…$` も描画します。`base: /assets/vendor/katex/` は、KaTeX の `dist/` フォルダーを自分でホストするときに `src`、`css`、`auto_render_src` の代わりになります。`mode: static`（既定は `client`）はスクリプトを読み込まず、各ブロック（**2.13**: コード・`$$` ブロック・`\$`・通貨表記の外にある 1 行 `$…$` インライン数式を含む）を `_data/math/<key>.yml` の対応項目に置き換えます。このファイルは `modootoday-check SRC --math` が一覧にし、`script/figures/math.mjs` が書き出します。`enabled`、`src`、`integrity` は不要で、`enabled: false` で無効になります。CDN を使うと `script-src`(数式は `style-src` と `font-src` も)にそのオリジンが加わり、訪問者の IP アドレスが CDN に送られます。
 - `chart`: `src` は Chart.js 4(`dist/chart.umd.min.js`)で、URL と `integrity` の規則は同じです。Chart.js とテーマのグラフモジュールはグラフのあるページでだけ読み込みます。`src` がなければグラフは表のままです。
 - `banner`: バーはスキップリンクの下に表示されます。
 - `loading`: Markdown でスピナーやスケルトンを使うページは、シートを自動で読み込みます。
@@ -221,7 +221,7 @@ robots: {max_snippet: 160, max_image_preview: large, unavailable_after: 2027-06-
 
 ### 要約と出典
 
-回答エンジンと、ざっと読む読者を助ける front matter のキーが二つあります。`summary:` は一行の答えで、ドキュメントのページや投稿のタイトルの下に「要約」というラベルの付いたブロックとして表示されます。`sources:` はページが根拠にした資料の一覧で、ページの末尾に番号付きの出典セクションとして表示されます。各項目は `{title, url}` のマップ（URL が `http(s)` のアドレスかサイトのパスならタイトルにリンクが付きます）か、ただの文字列です。どちらもエスケープされ、テキストとして表示されます。要約は JSON-LD の `abstract`、出典は `citation` にもなり、ページの Markdown 版と `llms-full.txt` は要約の引用行で始まり、出典の一覧で終わります。ニュース記事はこれまでどおり末尾の注記に `sources:` を表示し、`citation` としても出力するようになりました。`modootoday-check` はテキストでない要約を報告し（300 文字を超えると警告）、文字列か正しい `url` のあるマップの一覧でない出典を報告します（adr:modootoday/20261217053059）。
+回答エンジンと、ざっと読む読者を助ける front matter のキーが二つあります。`summary:` は一行の答えで、対応するすべてのコンテンツレイアウト（**2.13**: `doc`、`project`・`case-study`・`job`・`event`・`episode`・`record` を含む `detail`、`directory`、`reference`、`course`、`book`、`changelog`、`glossary`、`roadmap`、`feature`、`download`、`pricing`、`legal`。`answer.rb` の `SUPPORTED` は `status` も含む）のヘッダーの下に「要約」というラベルの付いたブロックとして表示されます。`sources:` はページが根拠にした資料の一覧で、ページの末尾（詳細・機能 CTA の前）に番号付きの出典セクションとして表示されます。各項目は `{title, url}` のマップ（URL が `http(s)` のアドレスかサイトのパスならタイトルにリンクが付きます）か、ただの文字列です。本文にすでに `mt_mark_summary` や `mt_mark_sources` がある場合は重複出力しません。どちらもエスケープされ、テキストとして表示されます。要約は JSON-LD の `abstract`、出典は `citation` にもなり、ページの Markdown 版と `llms-full.txt` は要約の引用行で始まり、出典の一覧で終わります。ニュース記事はこれまでどおり末尾の注記に `sources:` を表示し、`citation` としても出力するようになりました。`modootoday-check` はテキストでない要約を報告し（300 文字を超えると警告）、文字列か正しい `url` のあるマップの一覧でない出典を報告します（adr:modootoday/20261217053059）。
 
 ```yaml
 ---
