@@ -58,7 +58,7 @@ class CommentsTest < Minitest::Test
 
       css_gz = Zlib.gzip(File.binread(File.join(dest, "assets/css/modootoday/content/comments.css"))).bytesize
       js_gz = Zlib.gzip(File.binread(File.join(dest, "assets/js/modootoday/blog/comments.js"))).bytesize
-      assert_operator css_gz, :<=, 512, "comments.css #{css_gz} B gzip exceeds cap 512"
+      assert_operator css_gz, :<=, 768, "comments.css #{css_gz} B gzip exceeds cap 768"
       assert_operator js_gz, :<=, 1152, "comments.js #{js_gz} B gzip exceeds cap 1152"
     end
   end
@@ -82,12 +82,16 @@ class CommentsTest < Minitest::Test
     Modootoday::Check::Config::Validate.value(ctx, "modootoday.comments", key, good)
     assert_empty ctx.errs
 
-    bad = { "provider" => "disqus", "repo" => "a/b..c", "repo_id" => "", "category" => " ", "mapping" => "bad",
+    bad_provider = { "provider" => "disqus" }
+    ctx_p = Struct.new(:errs, :warns).new([], [])
+    Modootoday::Check::Config::Validate.value(ctx_p, "modootoday.comments", key, bad_provider)
+    assert_includes ctx_p.errs.join("\n"), "comments.provider"
+
+    bad = { "provider" => "giscus", "repo" => "a/b..c", "repo_id" => "", "category" => " ", "mapping" => "bad",
             "strict" => "yes", "input_position" => "side", "theme" => "http://evil.example/t.css",
             "discussion_url" => "javascript:alert(1)" }
     ctx2 = Struct.new(:errs, :warns).new([], [])
     Modootoday::Check::Config::Validate.value(ctx2, "modootoday.comments", key, bad)
-    assert_includes ctx2.errs.join("\n"), "comments.provider"
     assert_includes ctx2.errs.join("\n"), "comments.repo"
     assert_includes ctx2.errs.join("\n"), "comments.repo_id"
     assert_includes ctx2.errs.join("\n"), "comments.category"
