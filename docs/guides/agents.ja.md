@@ -2,7 +2,7 @@
 lang: ja
 permalink: /ja/guides/agents/
 translation_of: true
-source_rev: sha256:4aee89c45e89
+source_rev: sha256:89a0917ea724
 nav_order: 60
 title: AI エージェント
 description: ページごとの Markdown 版、URL エイリアス、llms.txt、llms-full.txt を公開し、AI エージェントがサイトを書いたとおりに読めるようにします。
@@ -12,7 +12,7 @@ sections:
   - llms
   - marketplace
   - edge
-last_modified_at: 2026-12-27T09:26:18+00:00
+last_modified_at: 2026-12-27T20:48:45+00:00
 ---
 # AI エージェント
 
@@ -177,6 +177,6 @@ RFC 9116 の脆弱性報告メタデータは、`include: [.well-known]` のう�
 - **RSL 1.0（`layout: rsl`）**: `xmlns="https://rslstandard.org/rsl"` 準拠の `rsl.xml` を出力し、`contents:`、`permits:`/`prohibits:`（`ai-train`、`ai-input`、`ai-index`、`search`、`ai-all`）、`payment:`、`copyright:`、`terms:` に対応します。`layout: robots` は `layout: rsl` ページを自動検出し、`License: <https://...>` を出力します（`license:` で上書き、`false` で省略）。
 - **MCP サーバーカード（`layout: mcp-card`）**: `include: [.well-known]` のもとで、`protocol_version`（既定 `"2026-07-28"`）、`protocolVersions`（既定 `["2026-07-28", "2025-03-26"]`）、`server_name`、`endpoint`、`transport`、`capabilities`、`resources`、`skills_url`、`documentation_url` を含む静的 `.well-known/mcp.json` または SEP-1649 `.well-known/mcp/server-card.json` を公開します。既定の出力は後方互換のフラット JSON を維持し、front matter に `format: sep-1649` を指定すると入れ子型の SEP-1649 v1 形式（`$schema`、`server_name`/`title`/`site.title` 由来の `name`、`description`、`version` 既定 `1.0.0`、入れ子 `transport: {type, endpoint}`、任意の `authentication: {type, authorizationUrl}`、真偽値 `capabilities` マップ、`documentationUrl`）を出力します。`modootoday-check` は両形式を検証します（認証情報・制御文字なしの `https://` または `/...` URL、オブジェクト `capabilities`、`sep-1649` の必須 `$schema`/`name`/`transport.endpoint`）。
 - **API カタログ（`layout: api-catalog`、RFC 9727）**: front matter の `anchor:` と `apis:` から `/.well-known/api-catalog`（`application/linkset+json`）を公開します（`include: [.well-known]`）。
-- **A2A エージェントカード（`layout: agent-card`）**: `agent_name:`（または `title:`。Jekyll が `page.name` をファイル名で上書きするため）、`description:`、`url:`、`version:`、任意の `skills:` で `/.well-known/agent-card.json` を公開します（`include: [.well-known]`）。
+- **A2A エージェントカード（`layout: agent-card`）**: `agent_name:`（または `title:`。Jekyll が `page.name` をファイル名で上書きするため）、`description:`、`url:`、`version:`、`protocolVersion:`（既定 `"0.3.0"`、`"1.0"` 対応）、任意の `skills:` で `/.well-known/agent-card.json` を公開します（`include: [.well-known]`）。**2.14** front matter で指定すると、`supportedInterfaces`（`supportedInterfaces:` または `supported_interfaces:`、検証済み `url`・空でない `protocolBinding`・任意 `protocolVersion`）と RFC 7515/8785 JWS `signatures`（パディングなし base64url の `protected`・`signature`、任意 `header` マップ）を `jsonify` で安全に追加出力します。
 - **Pages 隠しファイル警告とトークン予算**: `modootoday-check` は `.well-known/` スタブが `include-hidden-files: true` のない `actions/upload-pages-artifact@` と併用されている場合に警告し、`--llms-budget[=TOKENS]`（既定 `100000`）でビルド済み `llms*.txt` のトークン見積もり（`ceil(ascii/4 + non_ascii/1.5)`）を検証します。
 - **Content-Signal と公式テーマスキル**: `layout: robots` は Cloudflare `content_signal: {ai_train, search, ai_input}`（`yes`/`no`）を受け付けます。`modootoday-stubs SRC --agent-skill --write` で `.well-known/agent-skills/index.json` とクラシック Pages 互換の `jekyll-theme-modootoday/SKILL.md.txt` スタブ（`layout: null`、`/.well-known/agent-skills/jekyll-theme-modootoday/SKILL.md` で生 Markdown バイト列を提供）を生成できます。`modootoday-check` はビルド済み `SKILL.md` が HTML ではなく、`index.json` の `sha256:` ダイジェストとバイト単位で一致するかを検証します。

@@ -11,7 +11,7 @@ toc: {label: Is safhe par}
 anchor: {label: "Hisse ka link: [name]"}
 theme: {toggle: Dark mode}
 sidebar: {label: "Dastavezat"}
-page_actions: {label: "Safhe ke iqdamat", copy: "Safha copy karein", copy_ai: "AI ke liye copy karein", view: "Markdown mein dekhein", source: "Maakhaz", offline_save: "Offline dastiyab karein", offline_saved: "Offline parhne ke liye mehfooz ho gaya", offline_remove: "Offline copy hatayein", offline_removed: "Offline copy hata di gayi", print: "Print / PDF ke tor par mehfooz karein", open_claude: "Claude mein kholein", open_chatgpt: "ChatGPT mein kholein", open_perplexity: "Perplexity mein kholein"}
+page_actions: {label: "Safhe ke iqdamat", copy: "Safha copy karein", copy_ai: "AI ke liye copy karein", view: "Markdown mein dekhein", source: "Maakhaz", offline_save: "Offline dastiyab karein", offline_saved: "Offline parhne ke liye mehfooz ho gaya", offline_remove: "Offline copy hatayein", offline_removed: "Offline copy hata di gayi", print: "Print / PDF ke tor par mehfooz karein", open_claude: "Claude mein kholein", open_chatgpt: "ChatGPT mein kholein", open_perplexity: "Perplexity mein kholein", copy_short: "Chhota link copy karein"}
 breadcrumb: {label: Raasta}
 nav: {label: Main menu, back_to_top: Upar jaayein, menu: Menu}
 pagination: {label: Safhaat, prev: Pichla, next: Agla}
@@ -210,7 +210,7 @@ translation:
   original: "original page"
   outdated: "Yeh tarjuma purana ho sakta hai; naye version ke liye [original] dekhein."
 repo: {stars: "Stars", forks: "Forks", license: "License", release: "Release", contributors: "Contributors"}
-comments: {label: "Tabsare", load: "Tabsare load karein", notice: "Tabsare giscus.app se load hote hain. Click karne se pehle koi bahri request nahi bheji jati."}
+comments: {label: "Tabsare", load: "Tabsare load karein", notice: "Tabsare giscus.app se load hote hain. Click karne se pehle koi bahri request nahi bheji jati.", social_notice: "Jawab sirf click karne par load hote hain. Us se pehle koi bahri request nahi bheji jati.", reply_on: "Jawab dein:", empty: "Abhi koi jawab nahi hai.", error: "Jawab load nahi ho sake."}
 versions:
   label: "Version"
   older: "Aap [version] ki documentation dekh rahe hain. Maujooda release ke liye [latest] dekhein."
@@ -233,6 +233,8 @@ backlinks:
   title: "Backlinks"
   graph_label: "[name] ka backlinks graph"
   more: "+[n] mazeed"
+  filter_placeholder: "Safhaat filter karein…"
+  filter_label: "Graph safhaat filter karein"
 slides:
   label: "Slides"
   overview: "Jaiza"

@@ -108,6 +108,7 @@
         - {title: AI 検索と API プレイグラウンド, url: /ja/recipes/standards/ai-search-and-playground/}
         - {title: スキーマ、開発オーバーレイ、フェデレーション, url: /ja/recipes/standards/authoring-dx-and-federation/}
         - {title: 印刷・学術変換・規模ベンチマーク, url: /ja/recipes/standards/print-academic-and-scale/}
+        - {title: 短縮リンクとメンテナンスワークフロー, url: /ja/recipes/standards/maintenance-workflow/}
     - title: メディアと OpenAPI ワークフロー
       url: /ja/recipes/media/
       items:

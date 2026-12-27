@@ -1,5 +1,7 @@
+use std::collections::BTreeMap;
+
 use jekyll_modootoday_core::hash::keyed_sha256;
-use jekyll_modootoday_core::{BuildConfig, Result, SafeRoot, ENGINE_VERSION};
+use jekyll_modootoday_core::{BuildConfig, RenderedHeading, Result, SafeRoot, ENGINE_VERSION};
 use rayon::prelude::*;
 
 use crate::cache::CachedPageMeta;
@@ -9,23 +11,54 @@ use crate::theme_chrome::{NavEntry, SiteNav};
 use crate::theme_shell::{render_theme_shell_with_url, ThemePage};
 
 impl CachedPageMeta {
-    pub(crate) fn cfg_ok(&self, cfg: &BuildConfig, base: &str) -> bool {
+    pub(crate) fn cfg_ok(&self, cfg: &BuildConfig, base: &str, dims_digest: &str) -> bool {
         self.engine_version == ENGINE_VERSION
             && (self.emit_twins, self.flat_urls) == (cfg.emit_twins, cfg.flat_urls)
             && (self.shard_depth, self.emit_search, self.theme_shell)
                 == (cfg.shard_depth.min(2), cfg.emit_search, cfg.theme_shell)
             && self.preset == cfg.preset
             && self.baseurl == base
+            && self.image_dims_digest == dims_digest
             && (!cfg.theme_shell || self.site_url == cfg.site_url)
     }
-    pub fn fast_matches(&self, stat: (u64, u32, u64), cfg: &BuildConfig, base: &str) -> bool {
-        self.cfg_ok(cfg, base) && (self.mtime_secs, self.mtime_nanos, self.size) == stat
+    pub fn fast_matches(
+        &self,
+        stat: (u64, u32, u64),
+        cfg: &BuildConfig,
+        base: &str,
+        dims_digest: &str,
+    ) -> bool {
+        self.cfg_ok(cfg, base, dims_digest)
+            && (self.mtime_secs, self.mtime_nanos, self.size) == stat
     }
-    pub fn content_matches(&self, bytes: &[u8], cfg: &BuildConfig, base: &str) -> bool {
-        self.cfg_ok(cfg, base)
+    pub fn content_matches(
+        &self,
+        bytes: &[u8],
+        cfg: &BuildConfig,
+        base: &str,
+        dims_digest: &str,
+    ) -> bool {
+        self.cfg_ok(cfg, base, dims_digest)
             && self.size == bytes.len() as u64
             && self.sha256 == keyed_sha256(ENGINE_VERSION, bytes)
     }
+}
+
+pub(crate) fn render_native_body(
+    rel_path: &str,
+    body: &str,
+    fm_hdr: &str,
+    image_dims: &BTreeMap<String, [u32; 2]>,
+    baseurl: &str,
+) -> (String, Vec<String>, Vec<RenderedHeading>) {
+    let r = jekyll_modootoday_markdown::render_with_meta(rel_path, body);
+    let html = crate::emit::maybe_transform(r.html, image_dims, baseurl);
+    let body_html = if fm_hdr.contains("sections:") {
+        crate::standalone::pages::render_page_sections(&html, fm_hdr)
+    } else {
+        html
+    };
+    (body_html, r.links, r.headings)
 }
 
 pub(crate) fn extract_fm_header<'a>(raw: &'a str, body: &str) -> &'a str {

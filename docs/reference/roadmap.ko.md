@@ -2,11 +2,11 @@
 lang: ko
 permalink: /ko/reference/roadmap/
 translation_of: true
-source_rev: sha256:f46b8cf4578f
+source_rev: sha256:58bf854b82cf
 nav_order: 50
 title: 로드맵
 description: 테마가 지금 지원하는 것, 동작하는 환경과 버전, 다음에 계획한 작업의 주제를 정리합니다. 작업 진행은 저장소의 이슈에서 따라갈 수 있습니다.
-last_modified_at: 2026-12-27T09:26:18+00:00
+last_modified_at: 2026-12-27T20:48:45+00:00
 ---
 # 로드맵
 
@@ -55,6 +55,7 @@ last_modified_at: 2026-12-27T09:26:18+00:00
 - `2.11.0` 전체 갭 해소 — 단독 패리티·표준·프런트엔드/TT 보안·현지화·CI 강화: Cloudflare `Content-Signal`(`layout: robots`의 `content_signal`), 선택형 W3C `layout: tdmrep`(`/.well-known/tdmrep.json`), SARIF 2.1.0(`--report=sarif --output=PATH`), 오프라인 Int8 벡터 생성기(`--search-vectors`, `--emit-vectors`), 공식 테마 스킬 생성기(`--agent-skill`, `docs/.well-known/agent-skills/` 발행), 사전 컴파일 CSS 번들(`script/assets/css-bundle.rb`, `--css-dir`), 네이티브 단독 패리티(`--site-url`, `--no-twins`, `--no-diff-cache`, `--llms-budget`, `--freshness`), CI `QA_TT=1` 강제 감사, 누락된 기능 CSS 시트 9개, 30개 언어 JS 레이블.
 - `2.12.0` 테마 견고화와 AAA 스타터 엔진: `sections.html` 이후 `doc_reading_time` 삽입(`.mt-hero-lead`, `.mt-hero-plain`, `<h1>` -> `.mt-summary` 인접성 보존), 기본 Pages 호환 `SKILL.md.txt` 스텁(`layout: null`)과 `modootoday-check` SHA-256 바이트 검증·`script/release-prep` 동기화, Track A PDF `_site/` 소유권 가드, `modootoday-check --aaa`(6개 영역 100점 점수표, 텍스트/JSON/SARIF) + `rake starters:aaa`, `>= 2.12.0` 조건 스타터 스텁 동기화(`pwa`, `search-vectors`, `agent-skill`), AAA 스타터 `README.md.erb`(`<=150L`), `search-vectors --check` 워크플로 게이트, `csp: true` 스타터 `QA_TT=1` Trusted Types 검사.
 - `2.13.0` 자동 이미지 크기, 범용 AEO, MCP `2026-07-28`, 저작 UX, 네이티브 `c:` 섹션: `modootoday-stubs SRC --image-dims`(공용 `Modootoday::ImageSize` + AVIF `ispe`, `_data/image_dims.yml`, Liquid/Rust `width`/`height`/`decoding="async"`), `modootoday.css: compact` 모드(`print/paper.css` 상한 `768 B`), 13개 콘텐츠 레이아웃 파일 범용 `summary:`/`sources:`, MCP `2026-07-28` 무상태 코어(`server/discover`, `MCP-Protocol-Version`, SEP-2640 `skills/list`·`skills/get`, `layout: mcp-card` `protocolVersions`), WebMCP 이중 바인딩(`document.modelContext ?? navigator.modelContext`, `waitForToolsUntil`), 선택형 접이식 `c: filetree`, `modootoday.backlinks_graph: global`(상한 120노드, 동적 import), 인라인 정적 MathML(`$...$`), `parse_security_txt` 따옴표 제거, 빈 `url:` robots 안내 개선, Rust 네이티브 `c:` 섹션(`callout`, `cards`/`features`, `steps`, `faq`).
+- `2.14.0` v2.13 마감, OpenAPI 3.2, A2A v1.0, 무스크립트 소셜 댓글, 단축 링크: CI JS 테스트 글롭(`test/js/doc/backlinks-global.test.js`), 32개 로캘 `backlinks-global` i18n, `math.html`/`figures.rb` 보강, Rust `_data/image_dims.yml` 및 네이티브 `c:` 섹션 연결, OpenAPI 3.2 `QUERY`/`itemSchema`/계층형 `tags`, A2A Agent Card v1.0 `supportedInterfaces`·JWS `signatures`, 무스크립트 클릭-투-로드 Bluesky/Mastodon 댓글(`provider: bluesky | mastodon`), 결정론적 `modootoday-stubs SRC --shortlinks`(`s/<id>/index.html` + `_data/shortlinks.yml` + "단축 링크 복사"), 주간 `maintenance.yml.erb` 워크플로 레시피.
 
 ## 호환성
 

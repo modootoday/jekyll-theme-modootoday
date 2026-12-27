@@ -2,7 +2,7 @@
 lang: ko
 permalink: /ko/guides/agents/
 translation_of: true
-source_rev: sha256:4aee89c45e89
+source_rev: sha256:89a0917ea724
 nav_order: 60
 title: AI 에이전트
 description: 페이지마다 Markdown 버전, URL 별칭, llms.txt, llms-full.txt를 게시해 AI 에이전트가 사이트를 쓴 그대로 읽게 합니다.
@@ -12,7 +12,7 @@ sections:
   - llms
   - marketplace
   - edge
-last_modified_at: 2026-12-27T09:26:18+00:00
+last_modified_at: 2026-12-27T20:48:45+00:00
 ---
 # AI 에이전트
 
@@ -177,6 +177,6 @@ RFC 9116 취약점 제보 메타데이터는 `include: [.well-known]`과 함께 
 - **RSL 1.0(`layout: rsl`)**: `xmlns="https://rslstandard.org/rsl"` 기반 `rsl.xml`을 생성하며 `contents:`, `permits:`/`prohibits:`(`ai-train`, `ai-input`, `ai-index`, `search`, `ai-all`), `payment:`, `copyright:`, `terms:`를 지원합니다. `layout: robots`는 `layout: rsl` 페이지를 자동 감지해 `License: <https://...>`를 출력합니다(`license:`로 재정의하거나 `false`로 비활성화).
 - **MCP 서버 카드(`layout: mcp-card`)**: `include: [.well-known]`과 함께 정적 `.well-known/mcp.json` 또는 SEP-1649 `.well-known/mcp/server-card.json` 검색 문서(`protocol_version` 기본 `"2026-07-28"`, `protocolVersions` 기본 `["2026-07-28", "2025-03-26"]`, `server_name`, `endpoint`, `transport`, `capabilities`, `resources`, `skills_url`, `documentation_url`)를 발행합니다. 기본 출력은 기존 평면 JSON 호환을 유지하며, front matter에 `format: sep-1649`를 지정하면 중첩 SEP-1649 v1 형식(`$schema`, `server_name`/`title`/`site.title` 기반 `name`, `description`, `version` 기본 `1.0.0`, 중첩 `transport: {type, endpoint}`, 선택형 `authentication: {type, authorizationUrl}`, 불리언 `capabilities` 맵, `documentationUrl`)을 생성합니다. `modootoday-check`는 두 형식을 모두 검증합니다(자격 증명·제어 문자 없는 `https://` 또는 `/...` URL, 객체형 `capabilities`, `sep-1649`의 필수 `$schema`/`name`/`transport.endpoint`).
 - **API 카탈로그(`layout: api-catalog`, RFC 9727)**: front matter `anchor:`와 `apis:`로 `/.well-known/api-catalog`(`application/linkset+json`)을 발행합니다(`include: [.well-known]`).
-- **A2A 에이전트 카드(`layout: agent-card`)**: `agent_name:`(또는 `title:`, Jekyll이 `page.name`을 파일명으로 덮어씀), `description:`, `url:`, `version:`, 선택형 `skills:`로 `/.well-known/agent-card.json`을 발행합니다(`include: [.well-known]`).
+- **A2A 에이전트 카드(`layout: agent-card`)**: `agent_name:`(또는 `title:`, Jekyll이 `page.name`을 파일명으로 덮어씀), `description:`, `url:`, `version:`, `protocolVersion:`(기본 `"0.3.0"`, `"1.0"` 지원), 선택형 `skills:`로 `/.well-known/agent-card.json`을 발행합니다(`include: [.well-known]`). **2.14** front matter에 지정하면 `supportedInterfaces`(`supportedInterfaces:` 또는 `supported_interfaces:`, 검증된 `url`·비어 있지 않은 `protocolBinding`·선택형 `protocolVersion`)와 RFC 7515/8785 JWS `signatures`(패딩 없는 base64url `protected`·`signature`, 선택형 `header` 맵)를 `jsonify`로 안전하게 추가 출력합니다.
 - **Pages 숨김 파일 가드와 토큰 예산**: `modootoday-check`는 `.well-known/` 스텁이 `include-hidden-files: true` 없는 `actions/upload-pages-artifact@`와 함께 있으면 경고하며, `--llms-budget[=TOKENS]`(기본 `100000`)로 빌드된 `llms*.txt`의 토큰 추정치(`ceil(ascii/4 + non_ascii/1.5)`)를 점검합니다.
 - **Content-Signal과 공식 테마 스킬**: `layout: robots`는 Cloudflare `content_signal: {ai_train, search, ai_input}`(`yes`/`no`)를 지원합니다. `modootoday-stubs SRC --agent-skill --write`를 실행하면 `.well-known/agent-skills/index.json`과 기본 Pages 호환 `jekyll-theme-modootoday/SKILL.md.txt` 스텁(`layout: null`, `/.well-known/agent-skills/jekyll-theme-modootoday/SKILL.md`에서 원문 Markdown 바이트 제공)을 생성합니다. `modootoday-check`는 빌드된 `SKILL.md`가 HTML이 아니며 `index.json`의 `sha256:` 해시와 바이트 단위로 일치하는지 검증합니다.

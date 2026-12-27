@@ -92,7 +92,11 @@ pub(crate) fn search_fields(
     (st, headings.into_iter().map(|h| h.text).collect())
 }
 
-pub(crate) fn compute_global_digest(cfg: &BuildConfig, works: &[PageWork]) -> String {
+pub(crate) fn compute_global_digest(
+    cfg: &BuildConfig,
+    works: &[PageWork],
+    dims_digest: &str,
+) -> String {
     let mut order: Vec<usize> = (0..works.len()).collect();
     order.sort_by(|&a, &b| (&works[a].url, &works[a].rel).cmp(&(&works[b].url, &works[b].rel)));
     let mut buf = Vec::with_capacity(works.len().saturating_mul(64));
@@ -101,11 +105,12 @@ pub(crate) fn compute_global_digest(cfg: &BuildConfig, works: &[PageWork]) -> St
         b.extend_from_slice(s.as_bytes());
     };
     for s in [
-        &cfg.site_url,
+        cfg.site_url.as_str(),
         &norm_baseurl(&cfg.baseurl),
-        &cfg.title,
-        &cfg.lang,
-        &cfg.preset,
+        cfg.title.as_str(),
+        cfg.lang.as_str(),
+        cfg.preset.as_str(),
+        dims_digest,
     ] {
         push_s(&mut buf, s);
     }

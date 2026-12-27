@@ -11,7 +11,7 @@ toc: {label: Nesta página}
 anchor: {label: "Link para a seção: [name]"}
 theme: {toggle: Modo escuro}
 sidebar: {label: "Documentação"}
-page_actions: {label: "Ações da página", copy: "Copiar página", copy_ai: "Copiar para IA", view: "Ver como Markdown", source: "Fonte", offline_save: "Disponibilizar offline", offline_saved: "Salvo para leitura offline", offline_remove: "Remover cópia offline", offline_removed: "Cópia offline removida", print: "Imprimir / Salvar como PDF", open_claude: "Abrir no Claude", open_chatgpt: "Abrir no ChatGPT", open_perplexity: "Abrir no Perplexity"}
+page_actions: {label: "Ações da página", copy: "Copiar página", copy_ai: "Copiar para IA", view: "Ver como Markdown", source: "Fonte", offline_save: "Disponibilizar offline", offline_saved: "Salvo para leitura offline", offline_remove: "Remover cópia offline", offline_removed: "Cópia offline removida", print: "Imprimir / Salvar como PDF", open_claude: "Abrir no Claude", open_chatgpt: "Abrir no ChatGPT", open_perplexity: "Abrir no Perplexity", copy_short: "Copiar link curto"}
 breadcrumb: {label: Trilha de navegação}
 nav: {label: Menu principal, back_to_top: Voltar ao topo, menu: Menu}
 pagination: {label: Páginas, prev: Anterior, next: Próxima}
@@ -210,7 +210,7 @@ translation:
   original: "original"
   outdated: "Esta tradução pode estar desatualizada; consulte o [original] para a versão mais recente."
 repo: {stars: "Estrelas", forks: "Forks", license: "Licença", release: "Lançamento", contributors: "Colaboradores"}
-comments: {label: "Comentários", load: "Carregar comentários", notice: "Os comentários são carregados do giscus.app. Nenhuma solicitação externa é feita antes de você clicar."}
+comments: {label: "Comentários", load: "Carregar comentários", notice: "Os comentários são carregados do giscus.app. Nenhuma solicitação externa é feita antes de você clicar.", social_notice: "As respostas só são carregadas quando você clicar. Nenhuma solicitação externa é feita antes disso.", reply_on: "Responder no", empty: "Ainda não há respostas.", error: "Não foi possível carregar as respostas."}
 versions:
   label: "Versão"
   older: "Você está vendo a documentação da versão [version]. Veja a [latest] para a versão atual."
@@ -233,6 +233,8 @@ backlinks:
   title: "Links de retorno"
   graph_label: "Grafo de links de retorno de [name]"
   more: "+[n] mais"
+  filter_placeholder: "Filtrar páginas…"
+  filter_label: "Filtrar páginas do grafo"
 slides:
   label: "Slides"
   overview: "Visão geral"

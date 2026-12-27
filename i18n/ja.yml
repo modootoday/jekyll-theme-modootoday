@@ -11,7 +11,7 @@ toc: {label: このページの内容}
 anchor: {label: "セクション「[name]」へのリンク"}
 theme: {toggle: ダークモード}
 sidebar: {label: "ドキュメント"}
-page_actions: {label: "ページの操作", copy: "ページをコピー", copy_ai: "AI 向けにコピー", view: "Markdown で表示", source: "出典", offline_save: "オフラインで読めるようにする", offline_saved: "オフライン用に保存しました", offline_remove: "オフライン保存を削除", offline_removed: "オフライン保存を削除しました", print: "印刷 / PDF として保存", open_claude: "Claude で開く", open_chatgpt: "ChatGPT で開く", open_perplexity: "Perplexity で開く"}
+page_actions: {label: "ページの操作", copy: "ページをコピー", copy_ai: "AI 向けにコピー", view: "Markdown で表示", source: "出典", offline_save: "オフラインで読めるようにする", offline_saved: "オフライン用に保存しました", offline_remove: "オフライン保存を削除", offline_removed: "オフライン保存を削除しました", print: "印刷 / PDF として保存", open_claude: "Claude で開く", open_chatgpt: "ChatGPT で開く", open_perplexity: "Perplexity で開く", copy_short: "短縮リンクをコピー"}
 breadcrumb: {label: パンくずリスト}
 nav: {label: メインメニュー, back_to_top: ページの先頭へ, menu: メニュー}
 pagination: {label: ページ送り, prev: 前へ, next: 次へ}
@@ -210,7 +210,7 @@ translation:
   original: "原文"
   outdated: "この翻訳は古い可能性があります。最新の内容は[original]を確認してください。"
 repo: {stars: "スター", forks: "フォーク", license: "ライセンス", release: "リリース", contributors: "コントリビューター"}
-comments: {label: "コメント", load: "コメントを読み込む", notice: "コメントは giscus.app から読み込まれます。クリックするまで外部リクエストは送信されません。"}
+comments: {label: "コメント", load: "コメントを読み込む", notice: "コメントは giscus.app から読み込まれます。クリックするまで外部リクエストは送信されません。", social_notice: "ボタンをクリックすると公開返信を読み込みます。それまで外部リクエストは送信されません。", reply_on: "返信する", empty: "返信はまだありません。", error: "返信を読み込めませんでした。"}
 versions:
   label: "バージョン"
   older: "現在は [version] のドキュメントを表示しています。最新の内容は[latest]をご覧ください。"
@@ -233,6 +233,8 @@ backlinks:
   title: "バックリンク"
   graph_label: "[name] のバックリンクグラフ"
   more: "+[n] 件"
+  filter_placeholder: "ページを絞り込み…"
+  filter_label: "グラフのページを絞り込み"
 slides:
   label: "スライド"
   overview: "一覧"

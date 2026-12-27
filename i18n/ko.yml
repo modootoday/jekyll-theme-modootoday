@@ -11,7 +11,7 @@ toc: {label: 이 페이지의 내용}
 anchor: {label: "섹션 링크: [name]"}
 theme: {toggle: 다크 모드}
 sidebar: {label: "문서"}
-page_actions: {label: "페이지 도구", copy: "페이지 복사", copy_ai: "AI용으로 복사", view: "Markdown으로 보기", source: "출처", offline_save: "오프라인에서 보기", offline_saved: "오프라인 읽기로 저장했어요", offline_remove: "오프라인 저장 삭제", offline_removed: "오프라인 저장을 삭제했어요", print: "인쇄 / PDF로 저장", open_claude: "Claude에서 열기", open_chatgpt: "ChatGPT에서 열기", open_perplexity: "Perplexity에서 열기"}
+page_actions: {label: "페이지 도구", copy: "페이지 복사", copy_ai: "AI용으로 복사", view: "Markdown으로 보기", source: "출처", offline_save: "오프라인에서 보기", offline_saved: "오프라인 읽기로 저장했어요", offline_remove: "오프라인 저장 삭제", offline_removed: "오프라인 저장을 삭제했어요", print: "인쇄 / PDF로 저장", open_claude: "Claude에서 열기", open_chatgpt: "ChatGPT에서 열기", open_perplexity: "Perplexity에서 열기", copy_short: "짧은 링크 복사"}
 breadcrumb: {label: 이동 경로}
 nav: {label: 메인 메뉴, back_to_top: 맨 위로, menu: 메뉴}
 pagination: {label: 페이지 이동, prev: 이전, next: 다음}
@@ -210,7 +210,7 @@ translation:
   original: "원문"
   outdated: "이 번역은 오래됐을 수 있어요. 최신 내용은 [original]에서 확인해 주세요."
 repo: {stars: "스타", forks: "포크", license: "라이선스", release: "릴리스", contributors: "기여자"}
-comments: {label: "댓글", load: "댓글 불러오기", notice: "giscus.app에서 댓글을 불러와요. 버튼을 누르기 전에는 외부 요청을 보내지 않아요."}
+comments: {label: "댓글", load: "댓글 불러오기", notice: "giscus.app에서 댓글을 불러와요. 버튼을 누르기 전에는 외부 요청을 보내지 않아요.", social_notice: "버튼을 누르기 전에는 외부 요청을 보내지 않아요. 클릭하면 공개 답글을 불러와요.", reply_on: "답글 달기", empty: "아직 답글이 없어요.", error: "답글을 불러오지 못했어요."}
 versions:
   label: "버전"
   older: "현재 [version] 문서를 보고 있어요. 최신 내용은 [latest]에서 확인해 주세요."
@@ -233,6 +233,8 @@ backlinks:
   title: "백링크"
   graph_label: "[name]의 백링크 그래프"
   more: "+[n]개 더"
+  filter_placeholder: "페이지 필터…"
+  filter_label: "그래프 페이지 필터"
 slides:
   label: "슬라이드"
   overview: "개요"

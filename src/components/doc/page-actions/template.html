@@ -20,6 +20,10 @@ page_actions: false. Labels: i18n keys page_actions.*.{%- endcomment -%}
 <li hidden><button type="button" data-mt-offline-act aria-pressed="false" data-mt-offline-save="{{ mt_t_page_actions_offline_save | escape }}" data-mt-offline-saved="{{ mt_t_page_actions_offline_saved | escape }}" data-mt-offline-remove="{{ mt_t_page_actions_offline_remove | escape }}" data-mt-offline-removed="{{ mt_t_page_actions_offline_removed | escape }}"><span data-nosnippet>{{ mt_t_page_actions_offline_save }}</span></button></li>
 {%- endif -%}
 {%- endif -%}
+{%- assign _pa_short = site.data.shortlinks[page.url] -%}
+{%- if _pa_short %}
+<li hidden><button type="button" data-mt-act="short" data-mt-short-url="{{ _pa_short | absolute_url }}"><span data-nosnippet>{{ mt_t_page_actions_copy_short | default: "Copy short link" }}</span></button></li>
+{%- endif -%}
 {%- if _mt_print_on %}
 <li hidden><button type="button" data-mt-print-act><span data-nosnippet>{{ mt_t_page_actions_print }}</span></button></li>
 {%- endif -%}

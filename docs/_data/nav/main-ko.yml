@@ -108,6 +108,7 @@
         - {title: AI 검색과 API 플레이그라운드, url: /ko/recipes/standards/ai-search-and-playground/}
         - {title: "스키마, 개발 오버레이, 다중 저장소 연합", url: /ko/recipes/standards/authoring-dx-and-federation/}
         - {title: "인쇄, 학술 변환, 대규모 벤치마크", url: /ko/recipes/standards/print-academic-and-scale/}
+        - {title: 단축 링크와 유지보수 워크플로, url: /ko/recipes/standards/maintenance-workflow/}
     - title: 미디어와 OpenAPI 워크플로
       url: /ko/recipes/media/
       items:

@@ -11,7 +11,7 @@ toc: {label: Na této stránce}
 anchor: {label: "Odkaz na sekci: [name]"}
 theme: {toggle: Tmavý režim}
 sidebar: {label: "Dokumentace"}
-page_actions: {label: "Akce stránky", copy: "Kopírovat stránku", copy_ai: "Kopírovat pro AI", view: "Zobrazit jako Markdown", source: "Zdroj", offline_save: "Zpřístupnit offline", offline_saved: "Uloženo pro offline čtení", offline_remove: "Odebrat offline kopii", offline_removed: "Offline kopie odebrána", print: "Tisk / Uložit jako PDF", open_claude: "Otevřít v Claude", open_chatgpt: "Otevřít v ChatGPT", open_perplexity: "Otevřít v Perplexity"}
+page_actions: {label: "Akce stránky", copy: "Kopírovat stránku", copy_ai: "Kopírovat pro AI", view: "Zobrazit jako Markdown", source: "Zdroj", offline_save: "Zpřístupnit offline", offline_saved: "Uloženo pro offline čtení", offline_remove: "Odebrat offline kopii", offline_removed: "Offline kopie odebrána", print: "Tisk / Uložit jako PDF", open_claude: "Otevřít v Claude", open_chatgpt: "Otevřít v ChatGPT", open_perplexity: "Otevřít v Perplexity", copy_short: "Kopírovat krátký odkaz"}
 breadcrumb: {label: Drobečková navigace}
 nav: {label: Hlavní navigace, back_to_top: Nahoru, menu: Menu}
 pagination: {label: Stránky, prev: Předchozí, next: Další}
@@ -210,7 +210,7 @@ translation:
   original: "původní stránky"
   outdated: "Tento překlad může být zastaralý; nejnovější verzi najdete na [original]."
 repo: {stars: "Hvězdy", forks: "Forky", license: "Licence", release: "Vydání", contributors: "Přispěvatelé"}
-comments: {label: "Komentáře", load: "Načíst komentáře", notice: "Komentáře se načítají z giscus.app. Do kliknutí neproběhnou žádné externí požadavky."}
+comments: {label: "Komentáře", load: "Načíst komentáře", notice: "Komentáře se načítají z giscus.app. Do kliknutí neproběhnou žádné externí požadavky.", social_notice: "Odpovědi se načtou až po kliknutí. Do té doby neproběhnou žádné externí požadavky.", reply_on: "Odpovědět na", empty: "Zatím žádné odpovědi.", error: "Odpovědi se nepodařilo načíst."}
 versions:
   label: "Verze"
   older: "Prohlížíte dokumentaci pro [version]. Aktuální vydání najdete na [latest]."
@@ -233,6 +233,8 @@ backlinks:
   title: "Zpětné odkazy"
   graph_label: "Graf zpětných odkazů pro [name]"
   more: "+[n] dalších"
+  filter_placeholder: "Filtrovat stránky…"
+  filter_label: "Filtrovat stránky grafu"
 slides:
   label: "Snímky"
   overview: "Přehled"

@@ -11,6 +11,7 @@ use crate::assets::{copy_css_dir, copy_theme_and_site_assets};
 use crate::cache::DiskCache;
 use crate::digest::{compute_global_digest, PageWork};
 use crate::shell::{rel_to_url, resolve_cache_dir};
+use crate::standalone::image_dims::load_image_dims;
 use crate::standalone::pages::write_standalone_pages;
 use crate::standalone::theme_refresh::{
     compute_nav_digest, emit_outputs, globals_present, refresh_stale_theme_pages,
@@ -54,6 +55,7 @@ pub fn build_site(cfg: &BuildConfig) -> Result<BuildReport> {
     fs::create_dir_all(&cfg.destination)?;
     let dst = SafeRoot::open(&cfg.destination)?;
     let mut cache = DiskCache::open(resolve_cache_dir(&src, cfg)?, cfg.diff_cache);
+    let image_dims = load_image_dims(&src)?;
     let files = scan_markdown_files(src.path())?;
     let mut works: Vec<PageWork> = Vec::with_capacity(files.len());
     let mut pending = Vec::new();
@@ -62,7 +64,7 @@ pub fn build_site(cfg: &BuildConfig) -> Result<BuildReport> {
     for chunk in files.chunks(cfg.chunk_size.max(1)) {
         let processed = chunk
             .par_iter()
-            .map(|f| process_page(f, &src, &dst, &cache, cfg, false))
+            .map(|f| process_page(f, &src, &dst, &cache, cfg, &image_dims, false))
             .collect::<Result<Vec<_>>>()?;
         for item in processed.into_iter().flatten() {
             if item.work.fallback {
@@ -85,7 +87,16 @@ pub fn build_site(cfg: &BuildConfig) -> Result<BuildReport> {
     if cfg.theme_shell {
         let nav_d = compute_nav_digest(&works);
         if cfg.diff_cache && !cache.nav_digest().is_empty() && cache.nav_digest() != nav_d {
-            refresh_stale_theme_pages(&src, &dst, &mut cache, cfg, &files, &works, &mut pending)?;
+            refresh_stale_theme_pages(
+                &src,
+                &dst,
+                &mut cache,
+                cfg,
+                &image_dims,
+                &files,
+                &works,
+                &mut pending,
+            )?;
         }
         crate::theme_shell::flush_theme_pages(&dst, cfg, &works, &pending)?;
         cache.set_nav_digest(nav_d);
@@ -96,7 +107,7 @@ pub fn build_site(cfg: &BuildConfig) -> Result<BuildReport> {
         let _ = copy_css_dir(Path::new(cd), dst.path())?;
     }
     let llms_full = works.iter().filter(|w| !w.fallback).count() <= cfg.llms_full_max_pages;
-    let digest = compute_global_digest(cfg, &works);
+    let digest = compute_global_digest(cfg, &works, &image_dims.digest);
     let (prev_digest, prev_shards) = cache.global_meta();
     let ok = cfg.diff_cache
         && globals_present(&dst, cfg, prev_shards, llms_full)

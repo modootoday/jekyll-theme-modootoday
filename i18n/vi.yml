@@ -11,7 +11,7 @@ toc: {label: Trên trang này}
 anchor: {label: "Liên kết đến mục: [name]"}
 theme: {toggle: Chế độ tối}
 sidebar: {label: "Tài liệu"}
-page_actions: {label: "Thao tác trang", copy: "Sao chép trang", copy_ai: "Sao chép cho AI", view: "Xem dạng Markdown", source: "Nguồn", offline_save: "Lưu để đọc ngoại tuyến", offline_saved: "Đã lưu để đọc ngoại tuyến", offline_remove: "Xóa bản ngoại tuyến", offline_removed: "Đã xóa bản ngoại tuyến", print: "In / Lưu dưới dạng PDF", open_claude: "Mở trong Claude", open_chatgpt: "Mở trong ChatGPT", open_perplexity: "Mở trong Perplexity"}
+page_actions: {label: "Thao tác trang", copy: "Sao chép trang", copy_ai: "Sao chép cho AI", view: "Xem dạng Markdown", source: "Nguồn", offline_save: "Lưu để đọc ngoại tuyến", offline_saved: "Đã lưu để đọc ngoại tuyến", offline_remove: "Xóa bản ngoại tuyến", offline_removed: "Đã xóa bản ngoại tuyến", print: "In / Lưu dưới dạng PDF", open_claude: "Mở trong Claude", open_chatgpt: "Mở trong ChatGPT", open_perplexity: "Mở trong Perplexity", copy_short: "Sao chép liên kết ngắn"}
 breadcrumb: {label: Đường dẫn}
 nav: {label: Menu chính, back_to_top: Lên đầu trang, menu: Menu}
 pagination: {label: Trang, prev: Trước, next: Tiếp}
@@ -210,7 +210,7 @@ translation:
   original: "bản gốc"
   outdated: "Bản dịch này có thể đã cũ; xem [original] để đọc phiên bản mới nhất."
 repo: {stars: "Sao", forks: "Fork", license: "Giấy phép", release: "Bản phát hành", contributors: "Người đóng góp"}
-comments: {label: "Bình luận", load: "Tải bình luận", notice: "Bình luận được tải từ giscus.app. Không có yêu cầu bên ngoài nào được gửi cho đến khi bạn nhấp."}
+comments: {label: "Bình luận", load: "Tải bình luận", notice: "Bình luận được tải từ giscus.app. Không có yêu cầu bên ngoài nào được gửi cho đến khi bạn nhấp.", social_notice: "Phản hồi chỉ được tải khi bạn nhấp. Không có yêu cầu bên ngoài nào được gửi trước đó.", reply_on: "Trả lời trên", empty: "Chưa có phản hồi nào.", error: "Không thể tải phản hồi."}
 versions:
   label: "Phiên bản"
   older: "Bạn đang xem tài liệu cho [version]. Xem [latest] để biết bản phát hành hiện tại."
@@ -233,6 +233,8 @@ backlinks:
   title: "Liên kết ngược"
   graph_label: "Biểu đồ liên kết ngược cho [name]"
   more: "+[n] khác"
+  filter_placeholder: "Lọc trang…"
+  filter_label: "Lọc trang trong đồ thị"
 slides:
   label: "Trang trình chiếu"
   overview: "Tổng quan"

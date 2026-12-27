@@ -11,7 +11,7 @@ toc: {label: इस पृष्ठ पर}
 anchor: {label: "अनुभाग लिंक: [name]"}
 theme: {toggle: डार्क मोड}
 sidebar: {label: "दस्तावेज़"}
-page_actions: {label: "पृष्ठ क्रियाएं", copy: "पृष्ठ कॉपी करें", copy_ai: "AI के लिए कॉपी करें", view: "Markdown के रूप में देखें", source: "स्रोत", offline_save: "ऑफ़लाइन उपलब्ध कराएं", offline_saved: "ऑफ़लाइन पढ़ने के लिए सहेजा गया", offline_remove: "ऑफ़लाइन प्रति हटाएं", offline_removed: "ऑफ़लाइन प्रति हटाई गई", print: "प्रिंट / PDF सहेजें", open_claude: "Claude में खोलें", open_chatgpt: "ChatGPT में खोलें", open_perplexity: "Perplexity में खोलें"}
+page_actions: {label: "पृष्ठ क्रियाएं", copy: "पृष्ठ कॉपी करें", copy_ai: "AI के लिए कॉपी करें", view: "Markdown के रूप में देखें", source: "स्रोत", offline_save: "ऑफ़लाइन उपलब्ध कराएं", offline_saved: "ऑफ़लाइन पढ़ने के लिए सहेजा गया", offline_remove: "ऑफ़लाइन प्रति हटाएं", offline_removed: "ऑफ़लाइन प्रति हटाई गई", print: "प्रिंट / PDF सहेजें", open_claude: "Claude में खोलें", open_chatgpt: "ChatGPT में खोलें", open_perplexity: "Perplexity में खोलें", copy_short: "छोटा लिंक कॉपी करें"}
 breadcrumb: {label: ब्रेडक्रंब}
 nav: {label: मुख्य, back_to_top: ऊपर वापस जाएं, menu: मेनू}
 pagination: {label: पृष्ठ, prev: पिछला, next: अगला}
@@ -210,7 +210,7 @@ translation:
   original: "मूल पृष्ठ"
   outdated: "यह अनुवाद पुराना हो सकता है; नवीनतम संस्करण के लिए [original] देखें।"
 repo: {stars: "स्टार", forks: "फ़ोर्क", license: "लाइसेंस", release: "रिलीज़", contributors: "योगदानकर्ता"}
-comments: {label: "टिप्पणियाँ", load: "टिप्पणियाँ लोड करें", notice: "टिप्पणियाँ giscus.app से लोड होती हैं। क्लिक करने से पहले कोई बाहरी अनुरोध नहीं भेजा जाता।"}
+comments: {label: "टिप्पणियाँ", load: "टिप्पणियाँ लोड करें", notice: "टिप्पणियाँ giscus.app से लोड होती हैं। क्लिक करने से पहले कोई बाहरी अनुरोध नहीं भेजा जाता।", social_notice: "जवाब केवल क्लिक करने पर ही लोड होते हैं। तब तक कोई बाहरी अनुरोध नहीं भेजा जाता।", reply_on: "जवाब दें:", empty: "अभी कोई जवाब नहीं है।", error: "जवाब लोड नहीं हो सके।"}
 versions:
   label: "संस्करण"
   older: "आप [version] संस्करण के दस्तावेज़ देख रहे हैं। वर्तमान रिलीज़ के लिए [latest] देखें।"
@@ -233,6 +233,8 @@ backlinks:
   title: "बैकलिंक्स"
   graph_label: "[name] के लिए बैकलिंक्स ग्राफ़"
   more: "+[n] और"
+  filter_placeholder: "पृष्ठ फ़िल्टर करें…"
+  filter_label: "ग्राफ़ पृष्ठ फ़िल्टर करें"
 slides:
   label: "स्लाइड"
   overview: "अवलोकन"

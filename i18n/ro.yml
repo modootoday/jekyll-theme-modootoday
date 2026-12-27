@@ -11,7 +11,7 @@ toc: {label: Pe această pagină}
 anchor: {label: "Link către secțiune: [name]"}
 theme: {toggle: Mod întunecat}
 sidebar: {label: "Documentație"}
-page_actions: {label: "Acțiuni pentru pagină", copy: "Copiază pagina", copy_ai: "Copiază pentru AI", view: "Vezi ca Markdown", source: "Sursă", offline_save: "Disponibil offline", offline_saved: "Salvată pentru citire offline", offline_remove: "Elimină copia offline", offline_removed: "Copia offline a fost eliminată", print: "Tipărește / Salvează ca PDF", open_claude: "Deschide în Claude", open_chatgpt: "Deschide în ChatGPT", open_perplexity: "Deschide în Perplexity"}
+page_actions: {label: "Acțiuni pentru pagină", copy: "Copiază pagina", copy_ai: "Copiază pentru AI", view: "Vezi ca Markdown", source: "Sursă", offline_save: "Disponibil offline", offline_saved: "Salvată pentru citire offline", offline_remove: "Elimină copia offline", offline_removed: "Copia offline a fost eliminată", print: "Tipărește / Salvează ca PDF", open_claude: "Deschide în Claude", open_chatgpt: "Deschide în ChatGPT", open_perplexity: "Deschide în Perplexity", copy_short: "Copiază linkul scurt"}
 breadcrumb: {label: Traseu de navigare}
 nav: {label: Meniu principal, back_to_top: Înapoi sus, menu: Meniu}
 pagination: {label: Pagini, prev: Anterioara, next: Următoarea}
@@ -210,7 +210,7 @@ translation:
   original: "originalului"
   outdated: "Această traducere poate fi depășită; consultați ultima versiune a [original]."
 repo: {stars: "Stele", forks: "Forkuri", license: "Licență", release: "Lansare", contributors: "Contribuitori"}
-comments: {label: "Comentarii", load: "Încarcă comentariile", notice: "Comentariile sunt încărcate din giscus.app. Nu se trimit cereri externe înainte de a face clic."}
+comments: {label: "Comentarii", load: "Încarcă comentariile", notice: "Comentariile sunt încărcate din giscus.app. Nu se trimit cereri externe înainte de a face clic.", social_notice: "Răspunsurile se încarcă doar când faci clic. Nu se trimit cereri externe până atunci.", reply_on: "Răspunde pe", empty: "Nu există răspunsuri încă.", error: "Răspunsurile nu au putut fi încărcate."}
 versions:
   label: "Versiune"
   older: "Vizualizați documentația pentru [version]. Consultați [latest] pentru versiunea curentă."
@@ -233,6 +233,8 @@ backlinks:
   title: "Legături inverse"
   graph_label: "Graficul legăturilor inverse pentru [name]"
   more: "+[n] în plus"
+  filter_placeholder: "Filtrează paginile…"
+  filter_label: "Filtrează paginile din grafic"
 slides:
   label: "Diapozitive"
   overview: "Prezentare generală"

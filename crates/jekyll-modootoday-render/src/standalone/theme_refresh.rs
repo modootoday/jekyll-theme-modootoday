@@ -7,6 +7,7 @@ use rayon::prelude::*;
 use crate::cache::DiskCache;
 use crate::digest::{PageWork, PendingThemePage};
 use crate::emit::{write_feeds, write_index, write_llms, write_search, write_sitemaps};
+use crate::standalone::image_dims::ImageDims;
 use crate::standalone::pages::write_vectors;
 use crate::worker::process_page;
 
@@ -52,11 +53,13 @@ pub(crate) fn globals_present(
         && shards_ok
 }
 
+#[allow(clippy::too_many_arguments)]
 pub(crate) fn refresh_stale_theme_pages(
     src: &SafeRoot,
     dst: &SafeRoot,
     cache: &mut DiskCache,
     cfg: &BuildConfig,
+    dims: &ImageDims,
     files: &[ScannedFile],
     works: &[PageWork],
     pending: &mut Vec<(usize, PendingThemePage)>,
@@ -72,7 +75,7 @@ pub(crate) fn refresh_stale_theme_pages(
     let rebuilt = stale
         .par_iter()
         .filter_map(|&i| by_rel.get(works[i].rel.as_str()).map(|f| (i, *f)))
-        .map(|(i, f)| process_page(f, src, dst, cache, cfg, true).map(|o| (i, o)))
+        .map(|(i, f)| process_page(f, src, dst, cache, cfg, dims, true).map(|o| (i, o)))
         .collect::<Result<Vec<_>>>()?;
     for (i, opt) in rebuilt {
         if let Some(item) = opt {

@@ -23,13 +23,13 @@
 {%- unless _mfm_x contains _mfm_f -%}{%- assign _mfm_f = '<pre><code class="language-math">' -%}{%- assign _mfm_fe = "</code></pre>" -%}{%- endunless -%}
 {%- assign _mfm_bits = _mfm_x | prepend: _mfm_nl | replace: _mfm_f, "<!--mt-math-F-->" | replace: _mfm_t, _mfm_tn | replace: "\(", "<!--mt-math-I-->" | split: "<!--mt-math-" -%}
 {%- assign _mfm_idx = 0 -%}{%- assign _mfm_cd = 0 -%}{%- assign _mfm_pd = 0 -%}
-{%- assign _mfm_head = _mfm_bits[0] | remove_first: _mfm_nl -%}
-{%- assign _mfm_dco = _mfm_head | split: "<code" | size | minus: 1 -%}{%- assign _mfm_dcc = _mfm_head | split: "</code>" | size | minus: 1 -%}{%- assign _mfm_cd = _mfm_cd | plus: _mfm_dco | minus: _mfm_dcc -%}
-{%- assign _mfm_dpo = _mfm_head | split: "<pre" | size | minus: 1 -%}{%- assign _mfm_dpc = _mfm_head | split: "</pre>" | size | minus: 1 -%}{%- assign _mfm_pd = _mfm_pd | plus: _mfm_dpo | minus: _mfm_dpc -%}
+{%- assign _mfm_head = _mfm_bits[0] | remove_first: _mfm_nl -%}{%- assign _mfm_s = _mfm_head | append: "." -%}
+{%- assign _mfm_dco = _mfm_s | split: "<code>" | size | minus: 1 -%}{%- assign _mfm_dca = _mfm_s | split: "<code " | size | minus: 1 -%}{%- assign _mfm_dcc = _mfm_s | split: "</code>" | size | minus: 1 -%}{%- assign _mfm_cd = _mfm_cd | plus: _mfm_dco | plus: _mfm_dca | minus: _mfm_dcc | at_least: 0 -%}
+{%- assign _mfm_dpo = _mfm_s | split: "<pre>" | size | minus: 1 -%}{%- assign _mfm_dpa = _mfm_s | split: "<pre " | size | minus: 1 -%}{%- assign _mfm_dpc = _mfm_s | split: "</pre>" | size | minus: 1 -%}{%- assign _mfm_pd = _mfm_pd | plus: _mfm_dpo | plus: _mfm_dpa | minus: _mfm_dpc | at_least: 0 -%}
 {%- capture _mfm_x -%}{{ _mfm_head }}{%- for _mfm_raw in _mfm_bits offset: 1 -%}
 {%- assign _mfm_kind = _mfm_raw | slice: 0 -%}{%- assign _mfm_seg = _mfm_raw | slice: 4, _mfm_raw.size -%}
 {%- if _mfm_kind == "F" -%}{%- assign _mfm_end = _mfm_fe -%}{%- assign _mfm_open = _mfm_f -%}{%- elsif _mfm_kind == "I" -%}{%- assign _mfm_end = "\)" -%}{%- assign _mfm_open = "\(" -%}{%- else -%}{%- assign _mfm_end = "\]" -%}{%- assign _mfm_open = "\[" -%}{%- endif -%}
-{%- assign _mfm_skip = false -%}{%- if _mfm_kind == "I" -%}{%- if _mfm_cd > 0 or _mfm_pd > 0 -%}{%- assign _mfm_skip = true -%}{%- endif -%}{%- endif -%}
+{%- assign _mfm_skip = false -%}{%- if _mfm_kind == "I" or _mfm_kind == "T" -%}{%- if _mfm_cd > 0 or _mfm_pd > 0 -%}{%- assign _mfm_skip = true -%}{%- endif -%}{%- endif -%}
 {%- assign _mfm_e = _mfm_data[_mfm_idx] -%}
 {%- if _mfm_skip == false and _mfm_e.html and _mfm_seg contains _mfm_end -%}
 {%- assign _mfm_src = _mfm_seg | split: _mfm_end | first -%}{%- assign _mfm_rest = _mfm_seg | remove_first: _mfm_src | remove_first: _mfm_end -%}
@@ -37,9 +37,9 @@
 {%- if _mfm_e.html contains "katex-html" -%}{%- assign mt_math_html = true -%}{%- endif -%}
 {%- if _mfm_kind == "I" -%}<span class="mt-math-inline">{{ _mfm_e.html }}</span>{{ _mfm_rest }}{%- else -%}<figure class="mt-figure mt-math"><div class="mt-figure-scroll" tabindex="0" role="region" aria-label="{{ mt_t_math_label | replace: '[n]', _mfm_n }}">{{ _mfm_e.html }}</div></figure>{{ _mfm_rest }}{%- endif -%}
 {%- assign _mfm_chk = _mfm_rest -%}
-{%- else -%}{{ _mfm_open }}{{ _mfm_seg }}{%- assign _mfm_chk = _mfm_seg -%}{%- endif -%}
-{%- assign _mfm_dco = _mfm_chk | split: "<code" | size | minus: 1 -%}{%- assign _mfm_dcc = _mfm_chk | split: "</code>" | size | minus: 1 -%}{%- assign _mfm_cd = _mfm_cd | plus: _mfm_dco | minus: _mfm_dcc -%}
-{%- assign _mfm_dpo = _mfm_chk | split: "<pre" | size | minus: 1 -%}{%- assign _mfm_dpc = _mfm_chk | split: "</pre>" | size | minus: 1 -%}{%- assign _mfm_pd = _mfm_pd | plus: _mfm_dpo | minus: _mfm_dpc -%}
+{%- else -%}{{ _mfm_open }}{{ _mfm_seg }}{%- assign _mfm_chk = _mfm_seg -%}{%- endif -%}{%- assign _mfm_s = _mfm_chk | append: "." -%}
+{%- assign _mfm_dco = _mfm_s | split: "<code>" | size | minus: 1 -%}{%- assign _mfm_dca = _mfm_s | split: "<code " | size | minus: 1 -%}{%- assign _mfm_dcc = _mfm_s | split: "</code>" | size | minus: 1 -%}{%- assign _mfm_cd = _mfm_cd | plus: _mfm_dco | plus: _mfm_dca | minus: _mfm_dcc | at_least: 0 -%}
+{%- assign _mfm_dpo = _mfm_s | split: "<pre>" | size | minus: 1 -%}{%- assign _mfm_dpa = _mfm_s | split: "<pre " | size | minus: 1 -%}{%- assign _mfm_dpc = _mfm_s | split: "</pre>" | size | minus: 1 -%}{%- assign _mfm_pd = _mfm_pd | plus: _mfm_dpo | plus: _mfm_dpa | minus: _mfm_dpc | at_least: 0 -%}
 {%- endfor -%}{%- endcapture -%}
 {%- endif -%}
 {{ _mfm_x }}

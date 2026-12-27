@@ -1,3 +1,5 @@
+use crate::standalone::section_parse::sections_are_native;
+
 /// Theme layouts natively rendered by the streaming pipeline without Jekyll fallback.
 const THEME_LAYOUTS: &[&str] = &[
     "",
@@ -41,20 +43,25 @@ const DYNAMIC_FM_KEYS: &[&str] = &[
 
 /// Returns `true` when raw YAML front matter declares keys needing Jekyll fallback rendering.
 pub fn has_dynamic_front_matter(yaml_header: &str) -> bool {
+    let mut has_sections = false;
     for line in yaml_header.lines() {
-        let trimmed = line.trim();
-        if trimmed.is_empty() || trimmed.starts_with('#') || line.starts_with([' ', '\t']) {
+        let t = line.trim();
+        if t.is_empty() || t.starts_with('#') || line.starts_with([' ', '\t']) {
             continue;
         }
-        if let Some((key, val)) = trimmed.split_once(':') {
-            let k = key.trim();
-            let v = val.trim().trim_matches(['"', '\'']);
-            if DYNAMIC_FM_KEYS.contains(&k) && !v.eq_ignore_ascii_case("false") {
+        let Some((key, val)) = t.split_once(':') else {
+            continue;
+        };
+        let (k, v) = (key.trim(), val.trim().trim_matches(['"', '\'']));
+        if DYNAMIC_FM_KEYS.contains(&k) && !v.eq_ignore_ascii_case("false") {
+            if k == "sections" && !has_sections {
+                has_sections = true;
+            } else {
                 return true;
             }
         }
     }
-    false
+    has_sections && !sections_are_native(yaml_header)
 }
 
 /// Returns `true` when a page uses custom Liquid tags/expressions outside code/`{% raw %}`,
@@ -68,8 +75,7 @@ pub fn needs_jekyll_fallback(layout: &str, body: &str) -> bool {
 }
 
 fn contains_liquid_outside_code(body: &str) -> bool {
-    let mut fence: Option<(char, usize)> = None;
-    let mut in_raw = false;
+    let (mut fence, mut in_raw) = (None::<(char, usize)>, false);
     for line in body.lines() {
         let trimmed = line.trim_start();
         if let Some((ch, min_len)) = fence {
@@ -91,36 +97,27 @@ fn contains_liquid_outside_code(body: &str) -> bool {
 }
 
 fn scan_line_liquid(line: &str, in_raw: &mut bool) -> bool {
-    let bytes = line.as_bytes();
-    let mut i = 0;
-    let mut inline_ticks: usize = 0;
+    let (bytes, mut i, mut inline_ticks) = (line.as_bytes(), 0, 0usize);
     while i < bytes.len() {
         if bytes[i] == b'`' {
-            let mut n = 0;
-            while i + n < bytes.len() && bytes[i + n] == b'`' {
-                n += 1;
-            }
-            if inline_ticks == 0 {
-                inline_ticks = n;
-            } else if n == inline_ticks {
-                inline_ticks = 0;
-            }
+            let n = bytes[i..].iter().take_while(|&&b| b == b'`').count();
+            inline_ticks = match inline_ticks {
+                0 => n,
+                k if k == n => 0,
+                k => k,
+            };
             i += n;
             continue;
         }
         if inline_ticks == 0 && i + 1 < bytes.len() && bytes[i] == b'{' {
             let rest = &line[i..];
-            if *in_raw {
-                if let Some(end) = find_raw_tag(rest, "endraw") {
-                    *in_raw = false;
-                    i += end;
-                    continue;
-                }
-            } else if let Some(end) = find_raw_tag(rest, "raw") {
-                *in_raw = true;
+            let raw_tag = find_raw_tag(rest, if *in_raw { "endraw" } else { "raw" });
+            if let Some(end) = raw_tag {
+                *in_raw = !*in_raw;
                 i += end;
                 continue;
-            } else if bytes[i + 1] == b'%' || bytes[i + 1] == b'{' {
+            }
+            if !*in_raw && matches!(bytes[i + 1], b'%' | b'{') {
                 return true;
             }
         }
@@ -131,15 +128,11 @@ fn scan_line_liquid(line: &str, in_raw: &mut bool) -> bool {
 
 fn find_raw_tag(s: &str, name: &str) -> Option<usize> {
     let close = s.strip_prefix("{%")?.find("%}")?;
-    let inner = s[2..close + 2].trim().trim_matches('-').trim();
-    (inner == name).then_some(close + 4)
+    (s[2..close + 2].trim().trim_matches('-').trim() == name).then_some(close + 4)
 }
 
 fn parse_fence(trimmed: &str) -> Option<(char, usize)> {
     let first = trimmed.chars().next()?;
-    if first != '`' && first != '~' {
-        return None;
-    }
     let count = trimmed.chars().take_while(|&c| c == first).count();
-    (count >= 3).then_some((first, count))
+    (matches!(first, '`' | '~') && count >= 3).then_some((first, count))
 }

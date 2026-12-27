@@ -11,7 +11,7 @@ toc: {label: এই পৃষ্ঠায়}
 anchor: {label: "অংশের লিঙ্ক: [name]"}
 theme: {toggle: ডার্ক মোড}
 sidebar: {label: "ডক্স"}
-page_actions: {label: "পৃষ্ঠার কাজ", copy: "পৃষ্ঠা কপি করুন", copy_ai: "AI-এর জন্য কপি করুন", view: "Markdown হিসেবে দেখুন", source: "উৎস", offline_save: "অফলাইনে সংরক্ষণ করুন", offline_saved: "অফলাইন পড়ার জন্য সংরক্ষিত", offline_remove: "অফলাইন কপি সরান", offline_removed: "অফলাইন কপি সরানো হয়েছে", print: "প্রিন্ট / PDF সংরক্ষণ", open_claude: "Claude-এ খুলুন", open_chatgpt: "ChatGPT-এ খুলুন", open_perplexity: "Perplexity-এ খুলুন"}
+page_actions: {label: "পৃষ্ঠার কাজ", copy: "পৃষ্ঠা কপি করুন", copy_ai: "AI-এর জন্য কপি করুন", view: "Markdown হিসেবে দেখুন", source: "উৎস", offline_save: "অফলাইনে সংরক্ষণ করুন", offline_saved: "অফলাইন পড়ার জন্য সংরক্ষিত", offline_remove: "অফলাইন কপি সরান", offline_removed: "অফলাইন কপি সরানো হয়েছে", print: "প্রিন্ট / PDF সংরক্ষণ", open_claude: "Claude-এ খুলুন", open_chatgpt: "ChatGPT-এ খুলুন", open_perplexity: "Perplexity-এ খুলুন", copy_short: "সংক্ষিপ্ত লিংক কপি করুন"}
 breadcrumb: {label: ব্রেডক্রাম্ব}
 nav: {label: প্রধান, back_to_top: উপরে ফিরুন, menu: মেনু}
 pagination: {label: পৃষ্ঠা, prev: পূর্ববর্তী, next: পরবর্তী}
@@ -210,7 +210,7 @@ translation:
   original: "মূল পৃষ্ঠা"
   outdated: "এই অনুবাদটি পুরোনো হতে পারে; সর্বশেষ সংস্করণের জন্য [original] দেখুন।"
 repo: {stars: "স্টার", forks: "ফর্ক", license: "লাইসেন্স", release: "রিলিজ", contributors: "অবদানকারী"}
-comments: {label: "মন্তব্য", load: "মন্তব্য লোড করুন", notice: "মন্তব্য giscus.app থেকে লোড হয়। ক্লিক না করা পর্যন্ত কোনো বাহ্যিক অনুরোধ পাঠানো হয় না।"}
+comments: {label: "মন্তব্য", load: "মন্তব্য লোড করুন", notice: "মন্তব্য giscus.app থেকে লোড হয়। ক্লিক না করা পর্যন্ত কোনো বাহ্যিক অনুরোধ পাঠানো হয় না।", social_notice: "ক্লিক করলেই কেবল উত্তর লোড হয়। এর আগে কোনো বাহ্যিক অনুরোধ পাঠানো হয় না।", reply_on: "উত্তর দিন:", empty: "এখনও কোনো উত্তর নেই।", error: "উত্তর লোড করা যায়নি।"}
 versions:
   label: "সংস্করণ"
   older: "আপনি [version] সংস্করণের ডকুমেন্টেশন দেখছেন। বর্তমান প্রকাশের জন্য [latest] দেখুন।"
@@ -233,6 +233,8 @@ backlinks:
   title: "ব্যাকলিঙ্ক"
   graph_label: "[name]-এর ব্যাকলিঙ্ক গ্রাফ"
   more: "আরও +[n]"
+  filter_placeholder: "পৃষ্ঠা ফিল্টার করুন…"
+  filter_label: "গ্রাফ পৃষ্ঠা ফিল্টার করুন"
 slides:
   label: "স্লাইড"
   overview: "সংক্ষিপ্ত বিবরণ"

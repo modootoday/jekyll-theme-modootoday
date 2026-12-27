@@ -1,3 +1,4 @@
+use std::collections::BTreeMap;
 use std::fs;
 use std::io::Write;
 
@@ -23,9 +24,14 @@ pub(crate) fn write_buffered(dst: &SafeRoot, rel: &str, bytes: &[u8]) -> Result<
     Ok(())
 }
 
-pub(crate) fn maybe_transform(html: String) -> String {
+pub(crate) fn maybe_transform(
+    html: String,
+    image_dims: &BTreeMap<String, [u32; 2]>,
+    baseurl: &str,
+) -> String {
     const MARKERS: [&str; 5] = ["[!", "status:", "tag:", "kbd:", "<p><img "];
-    if !MARKERS.iter().any(|m| html.contains(m)) {
+    let has_img = !image_dims.is_empty() && html.contains("<img ");
+    if !has_img && !MARKERS.iter().any(|m| html.contains(m)) {
         return html;
     }
     let req = TransformRequest {
@@ -36,8 +42,8 @@ pub(crate) fn maybe_transform(html: String) -> String {
         paper_print: false,
         labels: Default::default(),
         icons: Default::default(),
-        image_dims: Default::default(),
-        baseurl: String::new(),
+        image_dims: image_dims.clone(),
+        baseurl: baseurl.to_owned(),
     };
     transform_html(&req).html
 }

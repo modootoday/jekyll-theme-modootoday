@@ -1,14 +1,44 @@
-{%- comment -%}Click-to-load comment facade (giscus): static HTML only with zero third-party script or iframe requests on initial load.
+{%- comment -%}Click-to-load comment facade (giscus, Bluesky, or Mastodon): static HTML only with zero third-party script or API requests on initial load.
   Renders on post/news-article pages unless page.comments is false, or on any doc page with page.comments: true.{%- endcomment -%}
 {%- assign _cm = site.modootoday.comments -%}
+{%- assign _cm_p = _cm.provider | default: "" -%}
+{%- if _cm_p == "" and _cm.repo and _cm.repo != "" -%}{%- assign _cm_p = "giscus" -%}{%- endif -%}
+{%- assign _cm_page_on = false -%}
+{%- if page.comments == true -%}{%- assign _cm_page_on = true -%}
+{%- elsif page.layout == "post" or page.layout == "news-article" -%}{%- if page.comments != false -%}{%- assign _cm_page_on = true -%}{%- endif -%}{%- endif -%}
 {%- assign _cm_on = false -%}
-{%- if _cm.provider == "giscus" and _cm.repo and _cm.repo != "" -%}
-  {%- if page.comments == true -%}{%- assign _cm_on = true -%}
-  {%- elsif page.layout == "post" or page.layout == "news-article" -%}{%- if page.comments != false -%}{%- assign _cm_on = true -%}{%- endif -%}{%- endif -%}
+{%- assign _cm_src = "" -%}
+{%- assign _cm_reply_href = "" -%}
+{%- if _cm_page_on -%}
+  {%- if _cm_p == "giscus" and _cm.repo and _cm.repo != "" -%}
+    {%- assign _cm_on = true -%}
+  {%- elsif _cm_p == "bluesky" -%}
+    {%- assign _cm_src = page.bluesky_uri | default: page.comments_url | default: "" | append: "" | strip -%}
+    {%- assign _s8 = _cm_src | slice: 0, 8 -%}{%- assign _s5 = _cm_src | slice: 0, 5 -%}
+    {%- if _s8 == "https://" -%}
+      {%- assign _cm_on = true -%}{%- assign _cm_reply_href = _cm_src -%}
+    {%- elsif _s5 == "at://" -%}
+      {%- assign _cm_on = true -%}
+      {%- assign _at_parts = _cm_src | split: "/" -%}
+      {%- if _at_parts.size == 5 and _at_parts[3] == "app.bsky.feed.post" and _at_parts[2] != "" and _at_parts[4] != "" -%}
+        {%- assign _cm_reply_href = "https://bsky.app/profile/" | append: _at_parts[2] | append: "/post/" | append: _at_parts[4] -%}
+      {%- elsif _cm.bluesky_handle and _cm.bluesky_handle != "" -%}
+        {%- assign _bh = _cm.bluesky_handle | remove_first: "@" -%}
+        {%- assign _cm_reply_href = "https://bsky.app/profile/" | append: _bh -%}
+      {%- endif -%}
+    {%- endif -%}
+  {%- elsif _cm_p == "mastodon" -%}
+    {%- assign _cm_src = page.mastodon_url | default: page.comments_url | default: "" | append: "" | strip -%}
+    {%- assign _s8 = _cm_src | slice: 0, 8 -%}
+    {%- if _s8 == "https://" -%}
+      {%- assign _cm_on = true -%}{%- assign _cm_reply_href = _cm_src -%}
+    {%- endif -%}
+  {%- endif -%}
 {%- endif -%}
 {%- if _cm_on -%}
 {%- assign _lang = page.lang | default: site.lang | default: "en" -%}{%- if _lang == "all" -%}{%- assign _lang = site.lang | default: "en" -%}{%- endif -%}
 {%- include modootoday/i18n.html lang=_lang -%}
+{%- if _cm_p == "giscus" -%}
 {%- assign _cm_strict = "0" -%}{%- if _cm.strict == true or _cm.strict == "1" or _cm.strict == 1 -%}{%- assign _cm_strict = "1" -%}{%- endif -%}
 {%- assign _cm_react = "1" -%}{%- if _cm.reactions_enabled == false or _cm.reactions_enabled == "0" or _cm.reactions_enabled == 0 -%}{%- assign _cm_react = "0" -%}{%- endif -%}
 {%- assign _cm_meta = "0" -%}{%- if _cm.emit_metadata == true or _cm.emit_metadata == "1" or _cm.emit_metadata == 1 -%}{%- assign _cm_meta = "1" -%}{%- endif -%}
@@ -36,4 +66,25 @@
   data-theme="{{ _cm.theme | default: 'preferred_color_scheme' | escape }}">{{ mt_t_comments_load }}</button>
 </div>
 </section>
+{%- else -%}
+{%- assign _cm_pname = "Bluesky" -%}{%- if _cm_p == "mastodon" -%}{%- assign _cm_pname = "Mastodon" -%}{%- endif -%}
+{%- assign _lbl_empty = mt_t_comments_empty | default: "No replies yet." -%}
+{%- assign _lbl_error = mt_t_comments_error | default: "Could not load replies." -%}
+{%- assign _lbl_reply_on = mt_t_comments_reply_on | default: "Reply on" -%}
+{%- assign _lbl_notice = mt_t_comments_social_notice | default: "Replies are loaded from the social network only when you click." %}
+<section class="mt-comments" data-nosnippet aria-labelledby="mt-comments-title"
+  data-mt-social-comments
+  data-provider="{{ _cm_p | escape }}"
+  data-source-url="{{ _cm_src | escape }}"
+  data-label-empty="{{ _lbl_empty | escape }}"
+  data-label-error="{{ _lbl_error | escape }}"
+  data-label-reply-on="{{ _lbl_reply_on | escape }}"
+  data-label-social-notice="{{ _lbl_notice | escape }}">
+<h2 id="mt-comments-title">{{ mt_t_comments_label | default: "Comments" }}</h2>
+<p class="mt-comments-notice">{{ _lbl_notice }}{% if _cm_reply_href != "" %} <a href="{{ _cm_reply_href | escape }}" rel="noopener noreferrer">{{ _lbl_reply_on }} {{ _cm_pname }}</a>{% endif %}</p>
+<div class="mt-comments-mount">
+<button type="button" class="mt-comments-load" data-mt-social-load hidden>{{ mt_t_comments_load | default: "Load comments" }}</button>
+</div>
+</section>
+{%- endif -%}
 {%- endif -%}

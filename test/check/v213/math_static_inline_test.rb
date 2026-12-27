@@ -41,6 +41,18 @@ class MathStaticInlineTest < Minitest::Test
     ], items
   end
 
+  def test_inline_math_backslash_parity
+    md = <<~MD
+      Escaped \\$a$ and triple \\\\\\$b$, even \\\\$c$ and quad \\\\\\\\$d$, inline \\\\$e$ next.
+    MD
+    items = F.math_items(md)
+    assert_equal [
+      { kind: :inline, line: 1, body: "c" },
+      { kind: :inline, line: 1, body: "d" },
+      { kind: :inline, line: 1, body: "e" },
+    ], items
+  end
+
   def test_inline_scanner_is_linear_on_adversarial_input
     t0 = Process.clock_gettime(Process::CLOCK_MONOTONIC)
     res = F.inline_math("$a" + (" " * 50_000) + "b\n" + ("$x " * 10_000))
@@ -64,6 +76,22 @@ class MathStaticInlineTest < Minitest::Test
     assert_includes out, "<code>\\(x\\)</code> stays."
     assert_includes out, "<figure class=\"mt-figure mt-math\"><div class=\"mt-figure-scroll\" tabindex=\"0\" role=\"region\" aria-label=\"Formula 1\"><math display=\"block\"><mi>a</mi></math></div></figure>"
     assert_includes out, "<span class=\"mt-math-inline\"><math><mi>b</mi></math></span>"
+  end
+  def test_liquid_template_skips_display_math_in_code_and_ignores_non_code_tags
+    html = "<p><codec>x</codec> \\(a^2\\)</p>\n<pre><code>\n\\[b^2\\]\n</code></pre>\n\\[c^2\\]"
+    tpl = Liquid::Template.parse(MATH_TPL)
+    out = tpl.render(
+      "include" => { "html" => html },
+      "page" => { "path" => "guide/a.md", "math_key" => "a" },
+      "site" => { "data" => { "math" => { "a" => [
+        { "html" => "<math><mi>a</mi></math>" },
+        { "html" => "<math display=\"block\"><mi>c</mi></math>" },
+      ] } } },
+      "mt_t_math_label" => "Formula [n]",
+    )
+    assert_includes out, "<span class=\"mt-math-inline\"><math><mi>a</mi></math></span>"
+    assert_includes out, "<pre><code>\n\\[b^2\\]\n</code></pre>"
+    assert_includes out, "<figure class=\"mt-figure mt-math\"><div class=\"mt-figure-scroll\" tabindex=\"0\" role=\"region\" aria-label=\"Formula 2\"><math display=\"block\"><mi>c</mi></math></div></figure>"
   end
 end
 
