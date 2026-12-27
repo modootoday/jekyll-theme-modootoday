@@ -206,6 +206,15 @@
         "comments": {
           "type": "object",
           "properties": {
+            "bluesky_handle": {
+              "type": [
+                "boolean",
+                "string",
+                "number",
+                "object",
+                "array"
+              ]
+            },
             "category": {
               "type": [
                 "boolean",
@@ -261,6 +270,15 @@
               ]
             },
             "mapping": {
+              "type": [
+                "boolean",
+                "string",
+                "number",
+                "object",
+                "array"
+              ]
+            },
+            "mastodon_host": {
               "type": [
                 "boolean",
                 "string",

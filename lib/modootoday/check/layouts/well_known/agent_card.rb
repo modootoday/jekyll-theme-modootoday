@@ -7,10 +7,11 @@ require_relative "../../build/marketplace/paths"
 module Modootoday
   module Check
     module WellKnown
-      # Validates opt-in A2A Agent Card stubs (`layout: agent-card`, adr:modootoday/20261225233501).
+      # Validates opt-in A2A Agent Card stubs (`layout: agent-card`, adr:modootoday/20261225233501, adr:modootoday/20261227203503).
       module AgentCard
         SKIP = %r{(^|/)(_site|_includes|_layouts|_data|vendor|node_modules)/}
         URL_KEYS = %w[url agent_url documentationUrl documentation_url].freeze
+        BASE64URL = /\A[A-Za-z0-9_-]+\z/
 
         module_function
 
@@ -68,9 +69,12 @@ module Modootoday
 
             ctx.errs << "#{where}: #{k} must be a site path starting with / or https:// URL without userinfo or control chars (got #{fm[k].inspect})" unless valid_url?(fm[k])
           end
-          return unless fm.key?("skills") && !fm["skills"].nil? && !fm["skills"].is_a?(Array)
-
-          ctx.errs << "#{where}: skills must be an array"
+          ctx.errs << "#{where}: skills must be an array" if fm.key?("skills") && !fm["skills"].nil? && !fm["skills"].is_a?(Array)
+          %w[protocolVersion protocol_version].each do |k|
+            ctx.errs << "#{where}: #{k} must be a non-empty string" if fm.key?(k) && !fm[k].nil? && !non_empty_str?(fm[k])
+          end
+          %w[supportedInterfaces supported_interfaces].each { |k| validate_interfaces(ctx, where, fm[k], k) if fm.key?(k) && !fm[k].nil? }
+          validate_signatures(ctx, where, fm["signatures"]) if fm.key?("signatures") && !fm["signatures"].nil?
         end
 
         def validate_built(ctx, rel, fm)
@@ -81,12 +85,44 @@ module Modootoday
           doc = JSON.parse(File.read(file, encoding: "UTF-8"))
           return ctx.errs << "#{target}: agent card must be a JSON object" unless doc.is_a?(Hash)
 
-          ctx.errs << "#{target}: agent card missing required name" unless doc["name"].is_a?(String) && !doc["name"].strip.empty?
+          ctx.errs << "#{target}: agent card missing required name" unless non_empty_str?(doc["name"])
           ctx.errs << "#{target}: agent card missing valid url" unless valid_url?(doc["url"])
-          ctx.errs << "#{target}: agent card missing required version" unless doc["version"].is_a?(String) && !doc["version"].strip.empty?
+          ctx.errs << "#{target}: agent card missing required version" unless non_empty_str?(doc["version"])
           ctx.errs << "#{target}: agent card skills must be an array" if doc.key?("skills") && !doc["skills"].is_a?(Array)
+          ctx.errs << "#{target}: agent card protocolVersion must be a non-empty string" if doc.key?("protocolVersion") && !non_empty_str?(doc["protocolVersion"])
+          validate_interfaces(ctx, target, doc["supportedInterfaces"], "supportedInterfaces") if doc.key?("supportedInterfaces")
+          validate_signatures(ctx, target, doc["signatures"]) if doc.key?("signatures")
         rescue JSON::ParserError => e
           ctx.errs << "#{target}: invalid agent card JSON (#{e.message.lines.first.to_s.strip})"
+        end
+
+        def non_empty_str?(val) = val.is_a?(String) && !val.strip.empty?
+        def valid_b64url?(val) = val.is_a?(String) && !val.empty? && val.match?(BASE64URL)
+
+        def validate_interfaces(ctx, where, list, key = "supportedInterfaces")
+          return ctx.errs << "#{where}: #{key} must be an array" unless list.is_a?(Array)
+
+          list.each_with_index do |entry, i|
+            loc = "#{where}: #{key}[#{i}]"
+            next ctx.errs << "#{loc} must be a mapping" unless entry.is_a?(Hash)
+
+            ctx.errs << "#{loc}.url must be a valid site path or https:// URL" unless valid_url?(entry["url"])
+            ctx.errs << "#{loc}.protocolBinding must be a non-empty string" unless non_empty_str?(entry["protocolBinding"])
+            ctx.errs << "#{loc}.protocolVersion must be a non-empty string" if entry.key?("protocolVersion") && !entry["protocolVersion"].nil? && !non_empty_str?(entry["protocolVersion"])
+          end
+        end
+
+        def validate_signatures(ctx, where, list)
+          return ctx.errs << "#{where}: signatures must be an array" unless list.is_a?(Array)
+
+          list.each_with_index do |entry, i|
+            loc = "#{where}: signatures[#{i}]"
+            next ctx.errs << "#{loc} must be a mapping" unless entry.is_a?(Hash)
+
+            ctx.errs << "#{loc}.protected must be a non-empty base64url string" unless valid_b64url?(entry["protected"])
+            ctx.errs << "#{loc}.signature must be a non-empty base64url string" unless valid_b64url?(entry["signature"])
+            ctx.errs << "#{loc}.header must be a mapping" if entry.key?("header") && !entry["header"].nil? && !entry["header"].is_a?(Hash)
+          end
         end
       end
     end

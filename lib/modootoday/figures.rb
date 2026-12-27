@@ -62,15 +62,16 @@ module Modootoday
     end
 
     def scan_inline_line(line, num, out, with_col)
-      i, len = 0, line.length
+      i, len, bs = 0, line.length, 0
       while i < len
         ch = line[i]
-        if ch == "\\" then i += 2
-        elsif ch == "`" then i = skip_code_span(line, i, len)
-        elsif ch == "$"
-          i = consume_dollar(line, i, len, num, out, with_col)
+        if ch == "\\" then i += 1; bs += 1
+        elsif ch == "`" && bs.even? then bs = 0; i = skip_code_span(line, i, len)
+        elsif ch == "$" && bs.even?
+          i = consume_dollar(line, i, len, num, out, with_col, bs)
           break if i.nil?
-        else i += 1
+          bs = 0
+        else bs = 0; i += 1
         end
       end
     end
@@ -89,12 +90,14 @@ module Modootoday
       i + r
     end
 
-    def consume_dollar(line, i, len, num, out, with_col)
+    def consume_dollar(line, i, len, num, out, with_col, bs = nil)
       if i + 1 < len && line[i + 1] == "$"
         i += 1 while i < len && line[i] == "$"
         return i
       end
-      prev, nxt = (i.positive? ? line[i - 1] : nil), line[i + 1]
+      if bs.nil? then bs = 0; bs += 1 while i - 1 - bs >= 0 && line[i - 1 - bs] == "\\" end
+      return i + 1 if bs.odd?
+      prev, nxt = (i.positive? && bs.zero? ? line[i - 1] : nil), line[i + 1]
       return i + 1 if nxt.nil? || math_boundary?(prev) || math_space?(nxt) || (nxt >= "0" && nxt <= "9") || nxt == "$"
       j = i + 1
       while j < len && line[j] != "\n"
@@ -116,7 +119,7 @@ module Modootoday
 
     def math_space?(ch) = ch == " " || ch == "\t" || ch == "\r" || ch == "\n"
     def math_word?(ch) = ch && ((ch >= "A" && ch <= "Z") || (ch >= "a" && ch <= "z") || (ch >= "0" && ch <= "9") || ch == "_")
-    def math_boundary?(ch) = ch == "\\" || ch == "$" || math_word?(ch)
+    def math_boundary?(ch) = ch == "$" || math_word?(ch)
 
     def math_key(rel, page_lang, fm = {})
       given = fm.is_a?(Hash) ? fm["math_key"] : nil

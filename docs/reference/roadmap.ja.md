@@ -2,11 +2,11 @@
 lang: ja
 permalink: /ja/reference/roadmap/
 translation_of: true
-source_rev: sha256:f46b8cf4578f
+source_rev: sha256:58bf854b82cf
 nav_order: 50
 title: ロードマップ
 description: テーマがいまサポートしている機能、動作する環境とバージョン、次に計画している作業のテーマをまとめます。進み具合はリポジトリの Issue で追えます。
-last_modified_at: 2026-12-27T09:26:18+00:00
+last_modified_at: 2026-12-27T20:48:45+00:00
 ---
 # ロードマップ
 
@@ -55,6 +55,7 @@ last_modified_at: 2026-12-27T09:26:18+00:00
 - `2.11.0` 全ギャップ解消 — 単独パリティ・標準・フロントエンド/TT セキュリティ・国際化・CI 強化: Cloudflare `Content-Signal`（`layout: robots` の `content_signal`）、任意の W3C `layout: tdmrep`（`/.well-known/tdmrep.json`）、SARIF 2.1.0（`--report=sarif --output=PATH`）、オフライン Int8 ベクトル生成（`--search-vectors`、`--emit-vectors`）、公式テーマスキル生成（`--agent-skill`、`docs/.well-known/agent-skills/` で公開）、事前コンパイル CSS バンドル（`script/assets/css-bundle.rb`、`--css-dir`）、ネイティブ単独パリティ（`--site-url`、`--no-twins`、`--no-diff-cache`、`--llms-budget`、`--freshness`）、CI の `QA_TT=1` 強制監査、機能別 CSS シート 9 件、30 言語 JS ラベル。
 - `2.12.0` テーマ堅牢化と AAA スターターエンジン: `sections.html` 実行後の `doc_reading_time` 挿入（`.mt-hero-lead`・`.mt-hero-plain`・`<h1>` -> `.mt-summary` 隣接関係保持）、クラシック Pages 互換の `SKILL.md.txt` スタブ（`layout: null`）と `modootoday-check` SHA-256 バイト検証・`script/release-prep` 同期、Track A PDF `_site/` 所有権ガード、`modootoday-check --aaa`（6 柱・100 点スコアカード、テキスト/JSON/SARIF）+ `rake starters:aaa`、`>= 2.12.0` ゲートのスタータースタブ同期（`pwa`、`search-vectors`、`agent-skill`）、AAA スターター `README.md.erb`（`<=150L`）、`search-vectors --check` ワークフローゲート、`csp: true` スターター `QA_TT=1` Trusted Types 監査。
 - `2.13.0` 自動画像寸法、汎用 AEO、MCP `2026-07-28`、執筆 UX、ネイティブ `c:` セクション: `modootoday-stubs SRC --image-dims`（共有 `Modootoday::ImageSize` + AVIF `ispe`、`_data/image_dims.yml`、Liquid/Rust `width`/`height`/`decoding="async"`）、`modootoday.css: compact` モード（`print/paper.css` 上限 `768 B`）、全 13 コンテンツレイアウトファイルへの汎用 `summary:`/`sources:`、MCP `2026-07-28` ステートレスコア（`server/discover`、`MCP-Protocol-Version`、SEP-2640 `skills/list`・`skills/get`、`layout: mcp-card` `protocolVersions`）、WebMCP 二重バインディング（`document.modelContext ?? navigator.modelContext`、`waitForToolsUntil`）、任意折りたたみ `c: filetree`、`modootoday.backlinks_graph: global`（上限 120 ノード、動的 import）、インライン静的 MathML（`$...$`）、`parse_security_txt` 引用符除去、空 `url:` の robots 案内改善、Rust ネイティブ `c:` セクション（`callout`、`cards`/`features`、`steps`、`faq`）。
+- `2.14.0` v2.13 完了、OpenAPI 3.2、A2A v1.0、スクリプトなしソーシャルコメント、短縮リンク: CI JS テストグロブ（`test/js/doc/backlinks-global.test.js`）、32 ロケール `backlinks-global` i18n、`math.html`/`figures.rb` 強化、Rust `_data/image_dims.yml` およびネイティブ `c:` セクション連携、OpenAPI 3.2 `QUERY`/`itemSchema`/階層型 `tags`、A2A Agent Card v1.0 `supportedInterfaces`・JWS `signatures`、スクリプトなしクリック読み込み Bluesky/Mastodon コメント（`provider: bluesky | mastodon`）、決定論的 `modootoday-stubs SRC --shortlinks`（`s/<id>/index.html` + `_data/shortlinks.yml` +「短縮リンクをコピー」）、週次 `maintenance.yml.erb` ワークフローレシピ。
 
 ## 互換性
 

@@ -11,7 +11,7 @@ toc: {label: در این صفحه}
 anchor: {label: "پیوند به بخش: [name]"}
 theme: {toggle: حالت تاریک}
 sidebar: {label: "مستندات"}
-page_actions: {label: "کارهای صفحه", copy: "کپی صفحه", copy_ai: "کپی برای هوش مصنوعی", view: "نمایش به‌صورت Markdown", source: "منبع", offline_save: "در دسترس بدون اینترنت", offline_saved: "برای خواندن آفلاین ذخیره شد", offline_remove: "حذف نسخه آفلاین", offline_removed: "نسخه آفلاین حذف شد", print: "چاپ / ذخیره به‌صورت PDF", open_claude: "باز کردن در Claude", open_chatgpt: "باز کردن در ChatGPT", open_perplexity: "باز کردن در Perplexity"}
+page_actions: {label: "کارهای صفحه", copy: "کپی صفحه", copy_ai: "کپی برای هوش مصنوعی", view: "نمایش به‌صورت Markdown", source: "منبع", offline_save: "در دسترس بدون اینترنت", offline_saved: "برای خواندن آفلاین ذخیره شد", offline_remove: "حذف نسخه آفلاین", offline_removed: "نسخه آفلاین حذف شد", print: "چاپ / ذخیره به‌صورت PDF", open_claude: "باز کردن در Claude", open_chatgpt: "باز کردن در ChatGPT", open_perplexity: "باز کردن در Perplexity", copy_short: "کپی پیوند کوتاه"}
 breadcrumb: {label: مسیر راهنما}
 nav: {label: منوی اصلی, back_to_top: بازگشت به بالا, menu: منو}
 pagination: {label: صفحه‌ها, prev: قبلی, next: بعدی}
@@ -210,7 +210,7 @@ translation:
   original: "متن اصلی"
   outdated: "ممکن است این ترجمه قدیمی باشد؛ برای جدیدترین نسخه، [original] را ببینید."
 repo: {stars: "ستاره‌ها", forks: "انشعاب‌ها", license: "مجوز", release: "انتشار", contributors: "مشارکت‌کنندگان"}
-comments: {label: "دیدگاه‌ها", load: "بارگذاری دیدگاه‌ها", notice: "دیدگاه‌ها از giscus.app بارگذاری می‌شوند. تا پیش از کلیک هیچ درخواست خارجی ارسال نمی‌شود."}
+comments: {label: "دیدگاه‌ها", load: "بارگذاری دیدگاه‌ها", notice: "دیدگاه‌ها از giscus.app بارگذاری می‌شوند. تا پیش از کلیک هیچ درخواست خارجی ارسال نمی‌شود.", social_notice: "پاسخ‌ها فقط هنگام کلیک بارگذاری می‌شوند. تا پیش از آن هیچ درخواست خارجی ارسال نمی‌شود.", reply_on: "پاسخ در", empty: "هنوز پاسخی ثبت نشده است.", error: "بارگذاری پاسخ‌ها ممکن نشد."}
 versions:
   label: "نسخه"
   older: "در حال مشاهده مستندات [version] هستید. برای نسخه کنونی به [latest] مراجعه کنید."
@@ -233,6 +233,8 @@ backlinks:
   title: "پیوندهای برگشتی"
   graph_label: "نمودار پیوندهای برگشتی برای [name]"
   more: "+[n] مورد دیگر"
+  filter_placeholder: "فیلتر صفحه‌ها…"
+  filter_label: "فیلتر صفحه‌های نمودار"
 slides:
   label: "اسلایدها"
   overview: "نمای کلی"

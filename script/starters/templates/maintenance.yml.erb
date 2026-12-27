@@ -1,0 +1,65 @@
+# Opt-in weekly static maintenance workflow: checks image dimensions, last-modified / source revisions,
+# and AAA accessibility/quality checks on the built site. Copy to .github/workflows/maintenance.yml to enable.
+name: Maintenance
+
+on:
+  schedule:
+    - cron: "41 4 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: maintenance-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  drift-check:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: "3.3"
+          bundler-cache: true
+<% if remote? -%>
+      - uses: actions/jekyll-build-pages@v1
+        with:
+          source: .
+          destination: ./_site
+      - name: Fetch and verify CLI tarball
+        shell: bash
+        run: |
+          set -euo pipefail
+          tag=$(sed -nE "s/^remote_theme:[[:space:]]*['\"]?[^'\"@]+@(v[0-9]+\.[0-9]+\.[0-9]+)['\"]?$/\1/p" _config.yml)
+          [[ "$tag" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]] || { echo "invalid or missing remote_theme tag"; exit 1; }
+          tarball="modootoday-cli-${tag}.tar.gz" bundle="modootoday-cli-${tag}.sigstore.json"
+          base="https://github.com/<%= theme.repo %>/releases/download/${tag}"
+          dl="$RUNNER_TEMP/mt-cli-dl" cli="$RUNNER_TEMP/mt-cli"
+          rm -rf "$dl" "$cli" && mkdir -p "$dl" "$cli"
+          for f in "$tarball" SHA256SUMS "$bundle"; do curl -fsSL --retry 3 "$base/$f" -o "$dl/$f"; done
+          (cd "$dl" && test "$(grep -Ec "^[0-9a-f]{64}  ${tarball//./\\.}$" SHA256SUMS)" -eq 1 && grep -E "^[0-9a-f]{64}  ${tarball//./\\.}$" SHA256SUMS | sha256sum -c -)
+          gh attestation verify "$dl/$tarball" --bundle "$dl/$bundle" --repo <%= theme.repo %> --signer-workflow <%= theme.repo %>/.github/workflows/release.yml --source-ref "refs/tags/${tag}"
+          tar -xzf "$dl/$tarball" -C "$cli"
+      - name: Check image dimensions drift
+        run: ruby "$RUNNER_TEMP/mt-cli/exe/modootoday-stubs" . --image-dims --check
+      - name: Check timestamps and source revisions
+        run: ruby "$RUNNER_TEMP/mt-cli/exe/modootoday-stubs" . --last-modified --source-revs --check
+      - name: Check built site (AAA)
+        run: ruby "$RUNNER_TEMP/mt-cli/exe/modootoday-check" . _site --aaa
+<% else -%>
+      - name: Build
+        run: bundle exec jekyll build
+        env:
+          JEKYLL_ENV: production
+      - name: Check image dimensions drift
+        run: bundle exec modootoday-stubs . --image-dims --check
+      - name: Check timestamps and source revisions
+        run: bundle exec modootoday-stubs . --last-modified --source-revs --check
+      - name: Check built site (AAA)
+        run: bundle exec modootoday-check . _site --aaa
+<% end -%>

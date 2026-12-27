@@ -11,7 +11,7 @@ toc: {label: في هذه الصفحة}
 anchor: {label: "رابط إلى القسم: [name]"}
 theme: {toggle: الوضع الداكن}
 sidebar: {label: "المستندات"}
-page_actions: {label: "إجراءات الصفحة", copy: "نسخ الصفحة", copy_ai: "نسخ للذكاء الاصطناعي", view: "عرض بصيغة Markdown", source: "المصدر", offline_save: "إتاحة دون اتصال", offline_saved: "حُفظت للقراءة دون اتصال", offline_remove: "إزالة النسخة المحفوظة", offline_removed: "أُزيلت النسخة المحفوظة", print: "طباعة / حفظ بصيغة PDF", open_claude: "افتح في Claude", open_chatgpt: "افتح في ChatGPT", open_perplexity: "افتح في Perplexity"}
+page_actions: {label: "إجراءات الصفحة", copy: "نسخ الصفحة", copy_ai: "نسخ للذكاء الاصطناعي", view: "عرض بصيغة Markdown", source: "المصدر", offline_save: "إتاحة دون اتصال", offline_saved: "حُفظت للقراءة دون اتصال", offline_remove: "إزالة النسخة المحفوظة", offline_removed: "أُزيلت النسخة المحفوظة", print: "طباعة / حفظ بصيغة PDF", open_claude: "افتح في Claude", open_chatgpt: "افتح في ChatGPT", open_perplexity: "افتح في Perplexity", copy_short: "نسخ الرابط المختصر"}
 breadcrumb: {label: مسار التنقل}
 nav: {label: القائمة الرئيسية, back_to_top: العودة إلى الأعلى, menu: القائمة}
 pagination: {label: الصفحات, prev: السابق, next: التالي}
@@ -210,7 +210,7 @@ translation:
   original: "الصفحة الأصلية"
   outdated: "قد تكون هذه الترجمة قديمة؛ راجع [original] للاطلاع على أحدث نسخة."
 repo: {stars: "النجوم", forks: "التفريعات", license: "الترخيص", release: "الإصدار", contributors: "المساهمون"}
-comments: {label: "التعليقات", load: "تحميل التعليقات", notice: "تُحمّل التعليقات من giscus.app. لا تُرسل أي طلبات خارجية قبل النقر."}
+comments: {label: "التعليقات", load: "تحميل التعليقات", notice: "تُحمّل التعليقات من giscus.app. لا تُرسل أي طلبات خارجية قبل النقر.", social_notice: "تُحمّل الردود فقط عند النقر. لا تُرسل أي طلبات خارجية قبل ذلك.", reply_on: "الرد عبر", empty: "لا توجد ردود بعد.", error: "تعذّر تحميل الردود."}
 versions:
   label: "الإصدار"
   older: "أنت تتصفح وثائق [version]. راجع [latest] للاطلاع على الإصدار الحالي."
@@ -233,6 +233,8 @@ backlinks:
   title: "الروابط الخلفية"
   graph_label: "مخطط الروابط الخلفية لصفحة [name]"
   more: "+[n] إضافية"
+  filter_placeholder: "تصفية الصفحات…"
+  filter_label: "تصفية صفحات المخطط"
 slides:
   label: "الشرائح"
   overview: "نظرة عامة"

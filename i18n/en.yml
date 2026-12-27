@@ -12,7 +12,7 @@ toc: {label: On this page}
 anchor: {label: "Link to section: [name]"}
 theme: {toggle: Dark mode}
 sidebar: {label: "Docs"}
-page_actions: {label: "Page actions", copy: "Copy page", copy_ai: "Copy for AI", view: "View as Markdown", source: "Source", offline_save: "Make available offline", offline_saved: "Saved for offline reading", offline_remove: "Remove offline copy", offline_removed: "Removed offline copy", print: "Print / Save as PDF", open_claude: "Open in Claude", open_chatgpt: "Open in ChatGPT", open_perplexity: "Open in Perplexity"}
+page_actions: {label: "Page actions", copy: "Copy page", copy_ai: "Copy for AI", view: "View as Markdown", source: "Source", offline_save: "Make available offline", offline_saved: "Saved for offline reading", offline_remove: "Remove offline copy", offline_removed: "Removed offline copy", print: "Print / Save as PDF", open_claude: "Open in Claude", open_chatgpt: "Open in ChatGPT", open_perplexity: "Open in Perplexity", copy_short: "Copy short link"}
 breadcrumb: {label: Breadcrumb}
 nav: {label: Main, back_to_top: Back to top, menu: Menu}
 pagination: {label: Pages, prev: Previous, next: Next}
@@ -211,7 +211,7 @@ translation:
   original: "original page"
   outdated: "This translation may be out of date; see the [original] for the latest version."
 repo: {stars: "Stars", forks: "Forks", license: "License", release: "Release", contributors: "Contributors"}
-comments: {label: "Comments", load: "Load comments", notice: "Comments are loaded from giscus.app. No external requests are made until you click."}
+comments: {label: "Comments", load: "Load comments", notice: "Comments are loaded from giscus.app. No external requests are made until you click.", social_notice: "Replies load only when you click. No external requests are made until then.", reply_on: "Reply on", empty: "No replies yet.", error: "Could not load replies."}
 versions:
   label: "Version"
   older: "You are viewing documentation for [version]. See the [latest] for the current release."
@@ -234,6 +234,8 @@ backlinks:
   title: "Backlinks"
   graph_label: "Backlinks graph for [name]"
   more: "+[n] more"
+  filter_placeholder: "Filter pages…"
+  filter_label: "Filter graph pages"
 slides:
   label: "Slides"
   overview: "Overview"

@@ -1,14 +1,14 @@
 use jekyll_modootoday_core::hash::keyed_sha256;
 use jekyll_modootoday_core::{BuildConfig, Result, SafeRoot, ENGINE_VERSION};
 use jekyll_modootoday_index::{parse_front_matter, ScannedFile};
-use jekyll_modootoday_markdown::render_with_meta;
 
 use crate::cache::{CachedPageMeta, DiskCache};
 use crate::digest::{output_present, search_fields, PageOutcome};
-use crate::emit::{maybe_transform, write_buffered};
+use crate::emit::write_buffered;
 use crate::liquid_detect::{has_dynamic_front_matter, needs_jekyll_fallback};
 use crate::shell::{norm_baseurl, resolve_page_paths, work_from_meta};
-use crate::standalone::flush::{extract_fm_header, render_or_pend};
+use crate::standalone::flush::{extract_fm_header, render_native_body, render_or_pend};
+use crate::standalone::image_dims::ImageDims;
 
 pub(crate) const MAX_MD_BYTES: u64 = 4 * 1024 * 1024;
 
@@ -18,13 +18,14 @@ pub(crate) fn process_page(
     dst: &SafeRoot,
     cache: &DiskCache,
     cfg: &BuildConfig,
+    dims: &ImageDims,
     force_theme: bool,
 ) -> Result<Option<PageOutcome>> {
     let base = norm_baseurl(&cfg.baseurl);
     let stat = (f.mtime_secs, f.mtime_nanos, f.size);
     if !force_theme {
         if let Some(prev) = cache.get(&f.rel_path) {
-            if prev.fast_matches(stat, cfg, &base)
+            if prev.fast_matches(stat, cfg, &base, &dims.digest)
                 && (prev.fallback || output_present(dst, &prev.url, cfg.emit_twins, cfg.flat_urls))
             {
                 return Ok(Some(PageOutcome {
@@ -39,7 +40,7 @@ pub(crate) fn process_page(
     let raw_bytes = raw.as_bytes();
     if !force_theme {
         if let Some(prev) = cache.get(&f.rel_path) {
-            if prev.content_matches(raw_bytes, cfg, &base)
+            if prev.content_matches(raw_bytes, cfg, &base, &dims.digest)
                 && (prev.fallback || output_present(dst, &prev.url, cfg.emit_twins, cfg.flat_urls))
             {
                 let mut updated = prev.clone();
@@ -79,19 +80,18 @@ pub(crate) fn process_page(
     } else {
         meta.title.clone()
     };
-    let sitemap = meta.sitemap && !meta.noindex;
-    let search = meta.search && !meta.noindex;
+    let (sitemap, search) = (meta.sitemap && !meta.noindex, meta.search && !meta.noindex);
     let fallback = needs_jekyll_fallback(&meta.layout, body) || has_dynamic_front_matter(fm_hdr);
     let (links, search_text, headings, pending) = if fallback {
         (Vec::new(), String::new(), Vec::new(), None)
     } else {
-        let r = render_with_meta(&f.rel_path, body);
-        let body_html = maybe_transform(r.html);
+        let (body_html, links, r_headings) =
+            render_native_body(&f.rel_path, body, fm_hdr, &dims.map, &base);
         if cfg.emit_twins {
             write_buffered(dst, &twin_rel, body.as_bytes())?;
         }
         let toc = if cfg.theme_shell {
-            r.headings
+            r_headings
                 .iter()
                 .filter(|h| h.level == 2 || h.level == 3)
                 .map(|h| (h.level, h.id.clone(), h.text.clone()))
@@ -99,7 +99,7 @@ pub(crate) fn process_page(
         } else {
             Vec::new()
         };
-        let (st, hs) = search_fields(cfg.emit_search && search, &body_html, r.headings);
+        let (st, hs) = search_fields(cfg.emit_search && search, &body_html, r_headings);
         let pend = render_or_pend(
             dst,
             cfg,
@@ -112,7 +112,7 @@ pub(crate) fn process_page(
             body_html,
             toc,
         )?;
-        (r.links, st, hs, pend)
+        (links, st, hs, pend)
     };
     let entry = CachedPageMeta {
         engine_version: ENGINE_VERSION.to_owned(),
@@ -140,6 +140,7 @@ pub(crate) fn process_page(
         preset: cfg.preset.clone(),
         baseurl: base,
         site_url: cfg.site_url.clone(),
+        image_dims_digest: dims.digest.clone(),
     };
     Ok(Some(PageOutcome {
         work: work_from_meta(&f.rel_path, &entry, false),

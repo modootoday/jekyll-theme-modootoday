@@ -82,8 +82,8 @@ export function mountGlobal(mount) {
   const filter = doc.createElement("input");
   filter.type = "search";
   filter.className = "mt-bl-filter";
-  filter.placeholder = "Filter pages…";
-  filter.setAttribute("aria-label", "Filter graph pages");
+  filter.placeholder = mount.dataset.labelFilterPlaceholder || "Filter pages…";
+  filter.setAttribute("aria-label", mount.dataset.labelFilterAria || "Filter graph pages");
 
   const svg = svgEl(doc, "svg", {
     viewBox: "0 0 640 400", class: "mt-bl-svg mt-bl-svg-global",

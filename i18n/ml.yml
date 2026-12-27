@@ -11,7 +11,7 @@ toc: {label: ഈ പേജിൽ}
 anchor: {label: "വിഭാഗത്തിലേക്കുള്ള ലിങ്ക്: [name]"}
 theme: {toggle: ഡാർക്ക് മോഡ്}
 sidebar: {label: "ഡോക്യുമെന്റേഷൻ"}
-page_actions: {label: "പേജ് പ്രവർത്തനങ്ങൾ", copy: "പേജ് പകർത്തുക", copy_ai: "AI-ക്കായി പകർത്തുക", view: "Markdown ആയി കാണുക", source: "ഉറവിടം", offline_save: "ഓഫ്‌ലൈനായി ലഭ്യമാക്കുക", offline_saved: "ഓഫ്‌ലൈൻ വായനയ്ക്കായി സംരക്ഷിച്ചു", offline_remove: "ഓഫ്‌ലൈൻ പകർപ്പ് നീക്കുക", offline_removed: "ഓഫ്‌ലൈൻ പകർപ്പ് നീക്കി", print: "പ്രിന്റ് ചെയ്യുക / PDF ആയി സംരക്ഷിക്കുക", open_claude: "Claude-ൽ തുറക്കുക", open_chatgpt: "ChatGPT-ൽ തുറക്കുക", open_perplexity: "Perplexity-ൽ തുറക്കുക"}
+page_actions: {label: "പേജ് പ്രവർത്തനങ്ങൾ", copy: "പേജ് പകർത്തുക", copy_ai: "AI-ക്കായി പകർത്തുക", view: "Markdown ആയി കാണുക", source: "ഉറവിടം", offline_save: "ഓഫ്‌ലൈനായി ലഭ്യമാക്കുക", offline_saved: "ഓഫ്‌ലൈൻ വായനയ്ക്കായി സംരക്ഷിച്ചു", offline_remove: "ഓഫ്‌ലൈൻ പകർപ്പ് നീക്കുക", offline_removed: "ഓഫ്‌ലൈൻ പകർപ്പ് നീക്കി", print: "പ്രിന്റ് ചെയ്യുക / PDF ആയി സംരക്ഷിക്കുക", open_claude: "Claude-ൽ തുറക്കുക", open_chatgpt: "ChatGPT-ൽ തുറക്കുക", open_perplexity: "Perplexity-ൽ തുറക്കുക", copy_short: "ചെറിയ ലിങ്ക് പകർത്തുക"}
 breadcrumb: {label: നാവിഗേഷൻ പാത}
 nav: {label: പ്രധാന മെനു, back_to_top: മുകളിലേക്ക്, menu: മെനു}
 pagination: {label: പേജുകൾ, prev: മുമ്പത്തേത്, next: അടുത്തത്}
@@ -210,7 +210,7 @@ translation:
   original: "മൂലരൂപത്തിൽ"
   outdated: "ഈ വിവർത്തനം പഴയതായിരിക്കാം; ഏറ്റവും പുതിയ പതിപ്പ് [original] കാണുക."
 repo: {stars: "നക്ഷത്രങ്ങൾ", forks: "ഫോർക്കുകൾ", license: "ലൈസൻസ്", release: "റിലീസ്", contributors: "സംഭാവകർ"}
-comments: {label: "അഭിപ്രായങ്ങൾ", load: "അഭിപ്രായങ്ങൾ ലോഡ് ചെയ്യുക", notice: "അഭിപ്രായങ്ങൾ giscus.app-ൽ നിന്നാണ് ലോഡ് ചെയ്യുന്നത്. ക്ലിക്ക് ചെയ്യും മുമ്പ് ബാഹ്യ അഭ്യർത്ഥനകൾ അയയ്ക്കില്ല."}
+comments: {label: "അഭിപ്രായങ്ങൾ", load: "അഭിപ്രായങ്ങൾ ലോഡ് ചെയ്യുക", notice: "അഭിപ്രായങ്ങൾ giscus.app-ൽ നിന്നാണ് ലോഡ് ചെയ്യുന്നത്. ക്ലിക്ക് ചെയ്യും മുമ്പ് ബാഹ്യ അഭ്യർത്ഥനകൾ അയയ്ക്കില്ല.", social_notice: "ക്ലിക്ക് ചെയ്യുമ്പോൾ മാത്രമേ മറുപടികൾ ലോഡ് ചെയ്യൂ. അതിനുമുമ്പ് ബാഹ്യ അഭ്യർത്ഥനകൾ അയയ്ക്കില്ല.", reply_on: "മറുപടി നൽകുക:", empty: "ഇതുവരെ മറുപടികളില്ല.", error: "മറുപടികൾ ലോഡ് ചെയ്യാനായില്ല."}
 versions:
   label: "പതിപ്പ്"
   older: "നിങ്ങൾ [version] ഡോക്യുമെന്റേഷനാണ് കാണുന്നത്. നിലവിലെ റിലീസിനായി [latest] കാണുക."
@@ -233,6 +233,8 @@ backlinks:
   title: "ബാക്ക്ലിങ്കുകൾ"
   graph_label: "[name]-നുള്ള ബാക്ക്ലിങ്ക് ഗ്രാഫ്"
   more: "+[n] കൂടുതൽ"
+  filter_placeholder: "പേജുകൾ ഫിൽട്ടർ ചെയ്യുക…"
+  filter_label: "ഗ്രാഫ് പേജുകൾ ഫിൽട്ടർ ചെയ്യുക"
 slides:
   label: "സ്ലൈഡുകൾ"
   overview: "അവലോകനം"

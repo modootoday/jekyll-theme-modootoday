@@ -11,7 +11,7 @@ toc: {label: Na tej stronie}
 anchor: {label: "Link do sekcji: [name]"}
 theme: {toggle: Tryb ciemny}
 sidebar: {label: "Dokumentacja"}
-page_actions: {label: "Działania na stronie", copy: "Kopiuj stronę", copy_ai: "Kopiuj dla AI", view: "Pokaż jako Markdown", source: "Źródło", offline_save: "Udostępnij offline", offline_saved: "Zapisano do czytania offline", offline_remove: "Usuń kopię offline", offline_removed: "Usunięto kopię offline", print: "Drukuj / Zapisz jako PDF", open_claude: "Otwórz w Claude", open_chatgpt: "Otwórz w ChatGPT", open_perplexity: "Otwórz w Perplexity"}
+page_actions: {label: "Działania na stronie", copy: "Kopiuj stronę", copy_ai: "Kopiuj dla AI", view: "Pokaż jako Markdown", source: "Źródło", offline_save: "Udostępnij offline", offline_saved: "Zapisano do czytania offline", offline_remove: "Usuń kopię offline", offline_removed: "Usunięto kopię offline", print: "Drukuj / Zapisz jako PDF", open_claude: "Otwórz w Claude", open_chatgpt: "Otwórz w ChatGPT", open_perplexity: "Otwórz w Perplexity", copy_short: "Kopiuj krótki link"}
 breadcrumb: {label: Ścieżka nawigacji}
 nav: {label: Menu główne, back_to_top: Do góry, menu: Menu}
 pagination: {label: Strony, prev: Poprzednia, next: Następna}
@@ -210,7 +210,7 @@ translation:
   original: "oryginału"
   outdated: "To tłumaczenie może być nieaktualne; najnowszą wersję znajdziesz w treści [original]."
 repo: {stars: "Gwiazdki", forks: "Forki", license: "Licencja", release: "Wydanie", contributors: "Współautorzy"}
-comments: {label: "Komentarze", load: "Załaduj komentarze", notice: "Komentarze są ładowane z giscus.app. Do czasu kliknięcia nie są wysyłane żadne zewnętrzne żądania."}
+comments: {label: "Komentarze", load: "Załaduj komentarze", notice: "Komentarze są ładowane z giscus.app. Do czasu kliknięcia nie są wysyłane żadne zewnętrzne żądania.", social_notice: "Odpowiedzi są ładowane dopiero po kliknięciu. Do tego czasu nie są wysyłane żadne zewnętrzne żądania.", reply_on: "Odpowiedz na", empty: "Brak odpowiedzi.", error: "Nie udało się załadować odpowiedzi."}
 versions:
   label: "Wersja"
   older: "Przeglądasz dokumentację dla wersji [version]. Aktualne wydanie znajdziesz w [latest]."
@@ -233,6 +233,8 @@ backlinks:
   title: "Linki zwrotne"
   graph_label: "Graf linków zwrotnych dla [name]"
   more: "+[n] więcej"
+  filter_placeholder: "Filtruj strony…"
+  filter_label: "Filtruj strony grafu"
 slides:
   label: "Slajdy"
   overview: "Przegląd"

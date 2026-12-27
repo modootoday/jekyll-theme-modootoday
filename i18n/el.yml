@@ -11,7 +11,7 @@ toc: {label: Σε αυτή τη σελίδα}
 anchor: {label: "Σύνδεσμος στην ενότητα: [name]"}
 theme: {toggle: Σκούρο θέμα}
 sidebar: {label: "Τεκμηρίωση"}
-page_actions: {label: "Ενέργειες σελίδας", copy: "Αντιγραφή σελίδας", copy_ai: "Αντιγραφή για ΤΝ", view: "Προβολή ως Markdown", source: "Πηγή", offline_save: "Διαθεσιμότητα εκτός σύνδεσης", offline_saved: "Αποθηκεύτηκε εκτός σύνδεσης", offline_remove: "Αφαίρεση αντιγράφου", offline_removed: "Το αντίγραφο αφαιρέθηκε", print: "Εκτύπωση / Αποθήκευση ως PDF", open_claude: "Άνοιγμα στο Claude", open_chatgpt: "Άνοιγμα στο ChatGPT", open_perplexity: "Άνοιγμα στο Perplexity"}
+page_actions: {label: "Ενέργειες σελίδας", copy: "Αντιγραφή σελίδας", copy_ai: "Αντιγραφή για ΤΝ", view: "Προβολή ως Markdown", source: "Πηγή", offline_save: "Διαθεσιμότητα εκτός σύνδεσης", offline_saved: "Αποθηκεύτηκε εκτός σύνδεσης", offline_remove: "Αφαίρεση αντιγράφου", offline_removed: "Το αντίγραφο αφαιρέθηκε", print: "Εκτύπωση / Αποθήκευση ως PDF", open_claude: "Άνοιγμα στο Claude", open_chatgpt: "Άνοιγμα στο ChatGPT", open_perplexity: "Άνοιγμα στο Perplexity", copy_short: "Αντιγραφή σύντομου συνδέσμου"}
 breadcrumb: {label: Διαδρομή πλοήγησης}
 nav: {label: Κύριο μενού, back_to_top: Επιστροφή στην κορυφή, menu: Μενού}
 pagination: {label: Σελίδες, prev: Προηγούμενη, next: Επόμενη}
@@ -210,7 +210,7 @@ translation:
   original: "πρωτοτύπου"
   outdated: "Αυτή η μετάφραση ενδέχεται να είναι παρωχημένη· δείτε την τελευταία έκδοση του [original]."
 repo: {stars: "Αστέρια", forks: "Forks", license: "Άδεια", release: "Έκδοση", contributors: "Συνεισφέροντες"}
-comments: {label: "Σχόλια", load: "Φόρτωση σχολίων", notice: "Τα σχόλια φορτώνονται από το giscus.app. Δεν αποστέλλονται εξωτερικά αιτήματα πριν πατήσετε."}
+comments: {label: "Σχόλια", load: "Φόρτωση σχολίων", notice: "Τα σχόλια φορτώνονται από το giscus.app. Δεν αποστέλλονται εξωτερικά αιτήματα πριν πατήσετε.", social_notice: "Οι απαντήσεις φορτώνονται μόνο όταν πατήσετε. Δεν αποστέλλονται εξωτερικά αιτήματα πριν από αυτό.", reply_on: "Απάντηση στο", empty: "Δεν υπάρχουν απαντήσεις ακόμη.", error: "Δεν ήταν δυνατή η φόρτωση των απαντήσεων."}
 versions:
   label: "Έκδοση"
   older: "Βλέπετε τεκμηρίωση για την έκδοση [version]. Δείτε την [latest] για την τρέχουσα έκδοση."
@@ -233,6 +233,8 @@ backlinks:
   title: "Εισερχόμενοι σύνδεσμοι"
   graph_label: "Γράφημα εισερχόμενων συνδέσμων για [name]"
   more: "+[n] ακόμη"
+  filter_placeholder: "Φιλτράρισμα σελίδων…"
+  filter_label: "Φιλτράρισμα σελίδων γραφήματος"
 slides:
   label: "Διαφάνειες"
   overview: "Επισκόπηση"

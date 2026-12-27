@@ -11,7 +11,7 @@ toc: {label: בעמוד זה}
 anchor: {label: "קישור למקטע: [name]"}
 theme: {toggle: מצב כהה}
 sidebar: {label: "תיעוד"}
-page_actions: {label: "פעולות עמוד", copy: "העתק עמוד", copy_ai: "העתק ל-AI", view: "הצג כ-Markdown", source: "מקור", offline_save: "שמור לקריאה לא מקוונת", offline_saved: "נשמר לקריאה לא מקוונת", offline_remove: "הסר עותק לא מקוון", offline_removed: "העותק הלא מקוון הוסר", print: "הדפסה / שמירה כ-PDF", open_claude: "פתח ב-Claude", open_chatgpt: "פתח ב-ChatGPT", open_perplexity: "פתח ב-Perplexity"}
+page_actions: {label: "פעולות עמוד", copy: "העתק עמוד", copy_ai: "העתק ל-AI", view: "הצג כ-Markdown", source: "מקור", offline_save: "שמור לקריאה לא מקוונת", offline_saved: "נשמר לקריאה לא מקוונת", offline_remove: "הסר עותק לא מקוון", offline_removed: "העותק הלא מקוון הוסר", print: "הדפסה / שמירה כ-PDF", open_claude: "פתח ב-Claude", open_chatgpt: "פתח ב-ChatGPT", open_perplexity: "פתח ב-Perplexity", copy_short: "העתק קישור קצר"}
 breadcrumb: {label: פירורי לחם}
 nav: {label: ראשי, back_to_top: חזרה למעלה, menu: תפריט}
 pagination: {label: עמודים, prev: הקודם, next: הבא}
@@ -210,7 +210,7 @@ translation:
   original: "העמוד המקורי"
   outdated: "תרגום זה עשוי להיות מיושן; עיין ב-[original] לגרסה העדכנית."
 repo: {stars: "כוכבים", forks: "התפצלויות", license: "רישיון", release: "גרסה", contributors: "תורמים"}
-comments: {label: "תגובות", load: "טען תגובות", notice: "תגובות נטענות מ-giscus.app. לא נשלחות בקשות חיצוניות עד ללחיצה."}
+comments: {label: "תגובות", load: "טען תגובות", notice: "תגובות נטענות מ-giscus.app. לא נשלחות בקשות חיצוניות עד ללחיצה.", social_notice: "תגובות נטענות רק לאחר לחיצה. לא נשלחות בקשות חיצוניות עד אז.", reply_on: "להגיב ב-", empty: "אין תגובות עדיין.", error: "לא ניתן היה לטעון את התגובות."}
 versions:
   label: "גרסה"
   older: "אתה צופה בתיעוד עבור [version]. עיין ב-[latest] לגרסה הנוכחית."
@@ -233,6 +233,8 @@ backlinks:
   title: "קישורים נכנסים"
   graph_label: "גרף קישורים נכנסים עבור [name]"
   more: "+[n] נוספים"
+  filter_placeholder: "סינון דפים…"
+  filter_label: "סינון דפי גרף"
 slides:
   label: "שקופיות"
   overview: "סקירה"

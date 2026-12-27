@@ -6,6 +6,10 @@ The content rules have their own version header (`md-components v1`) in [RULES.m
 
 ## [Unreleased]
 
+### Added
+
+- Wire Rust image dims/sections, add OpenAPI 3.2, A2A v1.0, social comments, and shortlinks
+
 ## [2.13.0] - 2026-12-27
 
 Visual: install pins update to `2.13.0` across docs home and install guides; docs `reference/changelog` gains the 2.13.0 entry; non-`doc` content layouts now render `summary:` and `sources:` blocks (expected height growth on `docs-plugins`, `docs-reference`, `docs-api`, `landing-pricing`, `landing-privacy`, and `landing-download`).

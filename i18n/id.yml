@@ -11,7 +11,7 @@ toc: {label: Di halaman ini}
 anchor: {label: "Tautan ke bagian: [name]"}
 theme: {toggle: Mode gelap}
 sidebar: {label: "Dokumentasi"}
-page_actions: {label: "Tindakan halaman", copy: "Salin halaman", copy_ai: "Salin untuk AI", view: "Lihat sebagai Markdown", source: "Sumber", offline_save: "Sediakan offline", offline_saved: "Disimpan untuk dibaca offline", offline_remove: "Hapus salinan offline", offline_removed: "Salinan offline dihapus", print: "Cetak / Simpan sebagai PDF", open_claude: "Buka di Claude", open_chatgpt: "Buka di ChatGPT", open_perplexity: "Buka di Perplexity"}
+page_actions: {label: "Tindakan halaman", copy: "Salin halaman", copy_ai: "Salin untuk AI", view: "Lihat sebagai Markdown", source: "Sumber", offline_save: "Sediakan offline", offline_saved: "Disimpan untuk dibaca offline", offline_remove: "Hapus salinan offline", offline_removed: "Salinan offline dihapus", print: "Cetak / Simpan sebagai PDF", open_claude: "Buka di Claude", open_chatgpt: "Buka di ChatGPT", open_perplexity: "Buka di Perplexity", copy_short: "Salin tautan pendek"}
 breadcrumb: {label: Jejak navigasi}
 nav: {label: Menu utama, back_to_top: Kembali ke atas, menu: Menu}
 pagination: {label: Halaman, prev: Sebelumnya, next: Berikutnya}
@@ -210,7 +210,7 @@ translation:
   original: "naskah asli"
   outdated: "Terjemahan ini mungkin sudah kedaluwarsa; lihat [original] untuk versi terbaru."
 repo: {stars: "Bintang", forks: "Fork", license: "Lisensi", release: "Rilis", contributors: "Kontributor"}
-comments: {label: "Komentar", load: "Muat komentar", notice: "Komentar dimuat dari giscus.app. Tidak ada permintaan eksternal yang dikirim sebelum Anda mengklik."}
+comments: {label: "Komentar", load: "Muat komentar", notice: "Komentar dimuat dari giscus.app. Tidak ada permintaan eksternal yang dikirim sebelum Anda mengklik.", social_notice: "Balasan hanya dimuat saat Anda mengklik. Tidak ada permintaan eksternal yang dikirim sebelum itu.", reply_on: "Balas di", empty: "Belum ada balasan.", error: "Tidak dapat memuat balasan."}
 versions:
   label: "Versi"
   older: "Anda sedang melihat dokumentasi untuk [version]. Lihat [latest] untuk rilis saat ini."
@@ -233,6 +233,8 @@ backlinks:
   title: "Tautan balik"
   graph_label: "Grafik tautan balik untuk [name]"
   more: "+[n] lainnya"
+  filter_placeholder: "Filter halaman…"
+  filter_label: "Filter halaman grafik"
 slides:
   label: "Slide"
   overview: "Ikhtisar"

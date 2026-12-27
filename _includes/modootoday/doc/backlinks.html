@@ -62,7 +62,9 @@ Enabled with modootoday.backlinks: true; disabled per page with backlinks: false
 <nav class="mt-backlinks" aria-labelledby="mt-backlinks-title">
 <h2 id="mt-backlinks-title" class="mt-backlinks-title">{{ _bl_title }}</h2>
 {%- if _bl_mode == "global" %}
-<div class="mt-bl-graph" data-mt-bl-graph data-mt-bl-mode="global"{% if _bl_gjson != "" %} data-mt-bl-global="{{ _bl_gjson | escape }}"{% endif %} data-mt-bl-title="{{ page.title | default: page.url | escape }}" data-label-graph="{{ _bl_glabel | escape }}" data-label-more="{{ _bl_more | escape }}"></div>
+{%- capture _bl_fph -%}{% include modootoday/t.html key="backlinks.filter_placeholder" %}{%- endcapture -%}
+{%- capture _bl_flabel -%}{% include modootoday/t.html key="backlinks.filter_label" %}{%- endcapture -%}
+<div class="mt-bl-graph" data-mt-bl-graph data-mt-bl-mode="global"{% if _bl_gjson != "" %} data-mt-bl-global="{{ _bl_gjson | escape }}"{% endif %} data-mt-bl-title="{{ page.title | default: page.url | escape }}" data-label-graph="{{ _bl_glabel | escape }}" data-label-more="{{ _bl_more | escape }}" data-label-filter-placeholder="{{ _bl_fph | escape }}" data-label-filter-aria="{{ _bl_flabel | escape }}"></div>
 {%- elsif _bl_mode == true %}
 <div class="mt-bl-graph" data-mt-bl-graph data-mt-bl-title="{{ page.title | default: page.url | escape }}" data-label-graph="{{ _bl_glabel | escape }}" data-label-more="{{ _bl_more | escape }}"></div>
 {%- endif %}

@@ -3,11 +3,12 @@
 require "date"
 require "json"
 require "yaml"
+require_relative "v32"
 
 module Modootoday
   module Stubs
     module OpenAPI
-      METHODS = %w[get post put patch delete head options trace].freeze
+      METHODS = V32::METHODS
       MAX_REF_DEPTH = 16
 
       # Parses an OpenAPI 3.x JSON or YAML document using Ruby stdlib only (no aliases, safe load).
@@ -38,6 +39,7 @@ module Modootoday
             version: info["version"].to_s,
             description: info["description"].to_s.strip,
             servers: Array(doc["servers"]).select { |s| s.is_a?(Hash) && s["url"] }.map { |s| { url: s["url"].to_s, description: s["description"].to_s } },
+            tags: V32.parse_tags(doc),
             operations: collect_operations(doc)
           }
         end
@@ -101,15 +103,13 @@ module Modootoday
         def format_body(doc, raw)
           body = resolve(doc, raw)
           return nil unless body.is_a?(Hash) && body["content"].is_a?(Hash)
+          return nil unless (ctype = body["content"].keys.sort.first)
 
-          content = body["content"]
-          ctype = content.keys.sort.first
-          return nil unless ctype
-
-          media = resolve(doc, content[ctype])
+          media = resolve(doc, body["content"][ctype])
           schema = media.is_a?(Hash) ? resolve(doc, media["schema"]) : nil
-          { content_type: ctype, required: body["required"] == true, description: body["description"].to_s.strip,
-            schema: schema.is_a?(Hash) ? schema_summary(doc, schema) : nil }
+          out = { content_type: ctype, required: body["required"] == true, description: body["description"].to_s.strip,
+                  schema: schema.is_a?(Hash) ? schema_summary(doc, schema) : nil }
+          V32.attach_streams(out, doc, body["content"])
         end
 
         def format_responses(doc, raw)
@@ -118,7 +118,7 @@ module Modootoday
           raw.keys.map(&:to_s).sort.map do |code|
             r = resolve(doc, raw[code] || raw[code.to_i])
             desc = r.is_a?(Hash) ? r["description"].to_s.gsub(/\s+/, " ").strip : ""
-            { code: code, description: desc }
+            V32.attach_streams({ code: code, description: desc }, doc, r.is_a?(Hash) ? r["content"] : nil)
           end
         end
 

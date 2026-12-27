@@ -52,33 +52,27 @@ module Modootoday
 
         def index_md(spec, groups, base, hooks: [])
           desc = spec[:description].empty? ? "#{spec[:title]} OpenAPI #{spec[:openapi]} reference." : first_line(spec[:description])
+          tags_by = V32.index_tags(spec[:tags])
           lines = [front_matter(spec[:title], desc, "/#{base}/"), "# #{spec[:title]}", ""]
           lines << spec[:description] << "" unless spec[:description].empty?
           lines << "OpenAPI `#{spec[:openapi]}`" + (spec[:version].empty? ? "." : " | API version `#{spec[:version]}`.") << ""
-          unless spec[:servers].empty?
-            lines << "## Servers" << "" << "| URL | Description |" << "| --- | --- |"
-            spec[:servers].each { |s| lines << "| `#{cell(s[:url])}` | #{cell(s[:description])} |" }
-            lines << ""
-          end
+          lines.push("## Servers", "", "| URL | Description |", "| --- | --- |", *spec[:servers].map { |s| "| `#{cell(s[:url])}` | #{cell(s[:description])} |" }, "") unless spec[:servers].empty?
+          V32.append_tag_table(lines, spec[:tags], tags_by, method(:cell))
           lines << "## Endpoints" << "" << "| Group | Method | Path | Summary |" << "| --- | --- | --- | --- |"
           groups.keys.sort.each do |tag|
-            slug = slugify(tag)
-            groups[tag].each { |op| lines << "| [#{cell(tag)}](#{slug}/) | `#{op[:method]}` | `#{cell(op[:path])}` | #{cell(op[:summary])} |" }
+            label = cell(V32.tag_breadcrumb(tag, tags_by))
+            groups[tag].each { |op| lines << "| [#{label}](#{slugify(tag)}/) | `#{op[:method]}` | `#{cell(op[:path])}` | #{cell(op[:summary])} |" }
           end
-          unless hooks.empty?
-            lines << "" << "## Webhooks" << "" << "| Name | Method | Summary |" << "| --- | --- | --- |"
-            hooks.each { |h| lines << "| [#{cell(h[:name])}](webhooks/) | `#{h[:method]}` | #{cell(h[:summary])} |" }
-          end
+          lines.push("", "## Webhooks", "", "| Name | Method | Summary |", "| --- | --- | --- |", *hooks.map { |h| "| [#{cell(h[:name])}](webhooks/) | `#{h[:method]}` | #{cell(h[:summary])} |" }) unless hooks.empty?
           lines.join("\n") + "\n"
         end
 
         def group_md(spec, tag, ops, base, slug, samples: false, try_it: false, raw_doc: nil)
-          title = "#{tag} API"
-          desc = "#{spec[:title]} #{tag} endpoints."
           extra = {}
           extra["sections"] = Samples.section_defs(ops, method(:slugify)) if samples
           extra["openapi_try"] = ops.map { |op| Samples.try_entry(spec, op) } if try_it
-          lines = [front_matter(title, desc, "/#{base}/#{slug}/", extra), "# #{title}", ""]
+          lines = [front_matter("#{tag} API", "#{spec[:title]} #{tag} endpoints.", "/#{base}/#{slug}/", extra), "# #{tag} API", ""]
+          V32.append_group_header(lines, tag, V32.index_tags(spec[:tags]))
           ops.each do |op|
             lines << "## #{op[:method]} #{op[:path]}" << ""
             lines << op[:summary] << "" unless op[:summary].empty?
@@ -118,6 +112,7 @@ module Modootoday
           lines << "### Request body" << "" << "Content type: `#{cell(body[:content_type])}`#{body[:required] ? ' (required)' : ''}" << ""
           lines << body[:description] << "" unless body[:description].empty?
           lines << "```json" << JSON.pretty_generate(body[:schema]) << "```" << "" if body[:schema]
+          V32.append_streams(lines, body[:streams])
         end
 
         def append_responses(lines, responses, examples = {})
@@ -127,6 +122,7 @@ module Modootoday
           responses.each { |r| lines << "| `#{cell(r[:code])}` | #{cell(r[:description])} |" }
           lines << ""
           responses.each do |r|
+            V32.append_streams(lines, r[:streams], heading: "Stream item schema #{r[:code]}")
             Array(examples[r[:code]]).each { |ex| lines << "#### Example #{r[:code]} (#{ex[:name]})" << "" << "```json" << JSON.pretty_generate(ex[:value]) << "```" << "" }
           end
         end

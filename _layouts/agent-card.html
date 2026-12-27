@@ -1,7 +1,8 @@
 {%- comment -%}A2A Agent Card (/.well-known/agent-card.json, adr:modootoday/20261225233501).
   Stub .well-known/agent-card.json with layout: agent-card. Requires include: [.well-known] in _config.yml.
   Front matter: agent_name:/title: (Jekyll shadows page.name with filename), description:, agent_url:/url:, version:,
-  protocolVersion:, capabilities:, defaultInputModes:, defaultOutputModes:, skills:, documentationUrl:. All values escaped via jsonify.{%- endcomment -%}
+  protocolVersion:, capabilities:, defaultInputModes:, defaultOutputModes:, skills:, documentationUrl:,
+  supportedInterfaces: (or supported_interfaces:), signatures:. All values escaped via jsonify.{%- endcomment -%}
 {%- assign _a2a_name = page.agent_name | default: page.title | default: site.title | default: "" -%}
 {%- assign _a2a_desc = page.description | default: site.description | default: "" -%}
 {%- assign _a2a_raw_url = page.agent_url | default: page.url | default: "/" -%}
@@ -12,6 +13,7 @@
 {%- if _a2a_doc_raw contains "://" -%}{%- assign _a2a_doc = _a2a_doc_raw -%}{%- else -%}{%- assign _a2a_doc = _a2a_doc_raw | absolute_url -%}{%- endif -%}
 {%- assign _a2a_in = page.defaultInputModes | default: page.default_input_modes -%}
 {%- assign _a2a_out = page.defaultOutputModes | default: page.default_output_modes -%}
+{%- if page.supportedInterfaces != nil -%}{%- assign _a2a_ifaces = page.supportedInterfaces -%}{%- else -%}{%- assign _a2a_ifaces = page.supported_interfaces -%}{%- endif -%}
 {
   "name": {{ _a2a_name | jsonify }},
   "description": {{ _a2a_desc | jsonify }},
@@ -22,5 +24,7 @@
   "defaultInputModes": {% if _a2a_in != nil %}{{ _a2a_in | jsonify }}{% else %}["text/plain"]{% endif %},
   "defaultOutputModes": {% if _a2a_out != nil %}{{ _a2a_out | jsonify }}{% else %}["text/plain"]{% endif %},
   "skills": {% if page.skills != nil %}{{ page.skills | jsonify }}{% else %}[]{% endif %},
-  "documentationUrl": {{ _a2a_doc | jsonify }}
+  "documentationUrl": {{ _a2a_doc | jsonify }}{% if _a2a_ifaces != nil %},
+  "supportedInterfaces": {{ _a2a_ifaces | jsonify }}{% endif %}{% if page.signatures != nil %},
+  "signatures": {{ page.signatures | jsonify }}{% endif %}
 }

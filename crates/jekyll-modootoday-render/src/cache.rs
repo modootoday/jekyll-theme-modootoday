@@ -49,6 +49,8 @@ pub struct CachedPageMeta {
     pub baseurl: String,
     #[serde(default)]
     pub site_url: String,
+    #[serde(default)]
+    pub image_dims_digest: String,
 }
 
 #[derive(Debug, Default, Clone, Serialize, Deserialize)]

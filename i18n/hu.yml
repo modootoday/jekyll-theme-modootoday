@@ -11,7 +11,7 @@ toc: {label: Ezen az oldalon}
 anchor: {label: "Hivatkozás a szakaszra: [name]"}
 theme: {toggle: Sötét mód}
 sidebar: {label: "Dokumentáció"}
-page_actions: {label: "Oldalműveletek", copy: "Oldal másolása", copy_ai: "Másolás AI-hoz", view: "Megtekintés Markdownként", source: "Forrás", offline_save: "Elérhetővé tétel offline", offline_saved: "Mentve offline olvasáshoz", offline_remove: "Offline másolat törlése", offline_removed: "Offline másolat törölve", print: "Nyomtatás / Mentés PDF-ként", open_claude: "Megnyitás itt: Claude", open_chatgpt: "Megnyitás itt: ChatGPT", open_perplexity: "Megnyitás itt: Perplexity"}
+page_actions: {label: "Oldalműveletek", copy: "Oldal másolása", copy_ai: "Másolás AI-hoz", view: "Megtekintés Markdownként", source: "Forrás", offline_save: "Elérhetővé tétel offline", offline_saved: "Mentve offline olvasáshoz", offline_remove: "Offline másolat törlése", offline_removed: "Offline másolat törölve", print: "Nyomtatás / Mentés PDF-ként", open_claude: "Megnyitás itt: Claude", open_chatgpt: "Megnyitás itt: ChatGPT", open_perplexity: "Megnyitás itt: Perplexity", copy_short: "Rövid hivatkozás másolása"}
 breadcrumb: {label: Morzsamorzsák}
 nav: {label: Főmenü, back_to_top: Vissza a tetejére, menu: Menü}
 pagination: {label: Oldalak, prev: Előző, next: Következő}
@@ -210,7 +210,7 @@ translation:
   original: "eredeti oldal"
   outdated: "Ez a fordítás elavult lehet; a legfrissebb verzióhoz nézd meg: [original]."
 repo: {stars: "Csillagok", forks: "Forkok", license: "Licenc", release: "Kiadás", contributors: "Közreműködők"}
-comments: {label: "Hozzászólások", load: "Hozzászólások betöltése", notice: "A hozzászólások a giscus.app oldalról töltődnek be. Kattintásig nem történik külső kérés."}
+comments: {label: "Hozzászólások", load: "Hozzászólások betöltése", notice: "A hozzászólások a giscus.app oldalról töltődnek be. Kattintásig nem történik külső kérés.", social_notice: "A válaszok csak kattintáskor töltődnek be. Addig nem történik külső kérés.", reply_on: "Válasz itt:", empty: "Még nincsenek válaszok.", error: "Nem sikerült betölteni a válaszokat."}
 versions:
   label: "Verzió"
   older: "A következő verzió dokumentációját látod: [version]. A jelenlegi kiadáshoz lásd: [latest]."
@@ -233,6 +233,8 @@ backlinks:
   title: "Visszamutató hivatkozások"
   graph_label: "[name] visszamutató hivatkozásainak gráfja"
   more: "+[n] további"
+  filter_placeholder: "Oldalak szűrése…"
+  filter_label: "Gráf oldalainak szűrése"
 slides:
   label: "Diák"
   overview: "Áttekintés"

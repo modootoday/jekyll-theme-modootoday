@@ -2,11 +2,11 @@
 lang: ko
 permalink: /ko/reference/cli/
 translation_of: true
-source_rev: sha256:6962b9c5b566
+source_rev: sha256:7fa618ec60f9
 nav_order: 20
 title: 명령줄
 description: modootoday-check, modootoday-stubs, modootoday-marketplace의 모든 옵션과 각 종료 코드의 뜻을 정리합니다.
-last_modified_at: 2026-12-27T09:26:18+00:00
+last_modified_at: 2026-12-27T20:48:45+00:00
 ---
 # 명령줄
 
@@ -125,6 +125,8 @@ last_modified_at: 2026-12-27T09:26:18+00:00
 
 - `modootoday-stubs SRC --precompute [--write | --check]`: Track A·B 모두에서 O(1) Liquid 조회를 쓰기 위한 `_data/build_index.json`(스키마 v1)을 결정론적으로 생성합니다.
 - `modootoday-stubs SRC --image-dims [--write | --check] [--json] [--quiet]`: 공용 `Modootoday::ImageSize`(AVIF `ispe` 박스 파싱 포함)로 로컬 사이트 이미지(`.png`, `.jpg`, `.jpeg`, `.gif`, `.webp`, `.avif`, `.svg`)를 스캔해 정렬된 `_data/image_dims.yml`을 생성하며, Liquid와 `jekyll-modootoday-transform`이 `width`/`height`/`decoding="async"`를 자동 주입합니다.
+- `modootoday-stubs SRC --shortlinks [--write | --check] [--json] [--quiet]`: 공개된 Markdown 페이지를 스캔(`published: false`, `sitemap: false`, `redirect`/`error`/`twin` 레이아웃, `.well-known`/`_site`/`vendor`/`node_modules`/`.git` 제외)해 front matter `short_id:`(`/^[a-z0-9][a-z0-9-]{1,31}$/`) 또는 `SHA256(canonical_url)` 앞 8자리 16진수로 ID를 만들고, 충돌(종료 `2`)·심볼릭 링크(종료 `3`)를 차단하며 정적 `s/<id>/index.html` 리디렉션 스텁과 `_data/shortlinks.yml`을 생성합니다([단축 링크와 유지보수 워크플로](../recipes/standards/maintenance-workflow.ko.md)).
+- `modootoday-stubs SRC --openapi=SPEC` OpenAPI 3.2 지원(**2.14**): `QUERY` HTTP 메서드, 스트리밍 미디어 유형(`text/event-stream`, `application/x-ndjson`, `application/jsonl`, `application/json-seq`)의 `itemSchema` 블록, 최상위 `tags`가 있을 때 순환 안전 계층형 이동 경로(`parent`, `kind`, `summary`)와 `## Tags` 표를 출력합니다(없으면 기존 3.0/3.1 출력 유지).
 - `modootoday-stubs SRC --search-vectors [--write | --check]`: `chrome/search/hybrid.js`와 호환되는 결정론적 Int8 양자화 `search-vec.json`(`{dim, vocab, docs}`)을 생성합니다.
 - `modootoday-stubs SRC --agent-skill [--write | --check]`: 공식 `jekyll-theme-modootoday`의 기본 Pages 호환 `SKILL.md.txt` 스텁(`layout: null`, `/.well-known/agent-skills/jekyll-theme-modootoday/SKILL.md`에서 원문 Markdown 바이트 출력)과 일치하는 `sha256:` 해시의 `.well-known/agent-skills/index.json` 검색 파일을 발행합니다.
 - `modootoday-stubs SRC --eject=<ns>/<id>|list [--force] [--write | --check] [--json]`: 단일 컴포넌트의 투영된 `_includes/`, `_sass/`, `assets/` 파일을 `SRC`로 복사합니다(`--force` 없이는 덮어쓰지 않으며 경로 탈출·심볼릭 링크 차단).

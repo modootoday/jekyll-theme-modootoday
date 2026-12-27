@@ -91,7 +91,7 @@ class StarterWorkflowTest < Minitest::Test
   end
 
   def test_action_versions_match_the_theme_ci
-    starter = uses(%w[pages pages-pdf pages-pagefind theme-update].map { |t| File.read(File.join(ROOT, "script/starters/templates/#{t}.yml.erb")) }.join("\n"))
+    starter = uses(%w[pages pages-pdf pages-pagefind theme-update maintenance].map { |t| File.read(File.join(ROOT, "script/starters/templates/#{t}.yml.erb")) }.join("\n"))
     theme = uses(Dir[File.join(ROOT, ".github/workflows/*.yml")].map { |f| File.read(f) }.join("\n"))
     shared = starter.keys & theme.keys
     assert_includes shared, "actions/checkout"

@@ -11,7 +11,7 @@ toc: {label: Sur cette page}
 anchor: {label: "Lien vers la section : [name]"}
 theme: {toggle: Mode sombre}
 sidebar: {label: "Documentation"}
-page_actions: {label: "Actions de la page", copy: "Copier la page", copy_ai: "Copier pour l’IA", view: "Afficher en Markdown", source: "Source", offline_save: "Rendre disponible hors ligne", offline_saved: "Enregistrée hors ligne", offline_remove: "Supprimer la copie hors ligne", offline_removed: "Copie hors ligne supprimée", print: "Imprimer / Enregistrer en PDF", open_claude: "Ouvrir dans Claude", open_chatgpt: "Ouvrir dans ChatGPT", open_perplexity: "Ouvrir dans Perplexity"}
+page_actions: {label: "Actions de la page", copy: "Copier la page", copy_ai: "Copier pour l’IA", view: "Afficher en Markdown", source: "Source", offline_save: "Rendre disponible hors ligne", offline_saved: "Enregistrée hors ligne", offline_remove: "Supprimer la copie hors ligne", offline_removed: "Copie hors ligne supprimée", print: "Imprimer / Enregistrer en PDF", open_claude: "Ouvrir dans Claude", open_chatgpt: "Ouvrir dans ChatGPT", open_perplexity: "Ouvrir dans Perplexity", copy_short: "Copier le lien court"}
 breadcrumb: {label: Fil d’Ariane}
 nav: {label: Menu principal, back_to_top: Haut de page, menu: Menu}
 pagination: {label: Pages, prev: Précédent, next: Suivant}
@@ -210,7 +210,7 @@ translation:
   original: "original"
   outdated: "Cette traduction peut ne pas être à jour ; consultez l’[original] pour la dernière version."
 repo: {stars: "Étoiles", forks: "Forks", license: "Licence", release: "Version", contributors: "Contributeurs"}
-comments: {label: "Commentaires", load: "Charger les commentaires", notice: "Les commentaires sont chargés depuis giscus.app. Aucune requête externe n’est envoyée avant le clic."}
+comments: {label: "Commentaires", load: "Charger les commentaires", notice: "Les commentaires sont chargés depuis giscus.app. Aucune requête externe n’est envoyée avant le clic.", social_notice: "Les réponses se chargent uniquement au clic. Aucune requête externe n’est envoyée avant cela.", reply_on: "Répondre sur", empty: "Aucune réponse pour le moment.", error: "Impossible de charger les réponses."}
 versions:
   label: "Version"
   older: "Vous consultez la documentation de [version]. Consultez la [latest] pour la version actuelle."
@@ -233,6 +233,8 @@ backlinks:
   title: "Rétroliens"
   graph_label: "Graphe de rétroliens pour [name]"
   more: "+[n] de plus"
+  filter_placeholder: "Filtrer les pages…"
+  filter_label: "Filtrer les pages du graphe"
 slides:
   label: "Diapositives"
   overview: "Aperçu"

@@ -1,16 +1,11 @@
-import test from "node:test";
-import assert from "node:assert/strict";
-import { createRequire } from "node:module";
-import path from "node:path";
-import { fileURLToPath, pathToFileURL } from "node:url";
-
-const require = createRequire(import.meta.url);
+// jsdom tests for assets/js/modootoday/doc/backlinks-global.js (adr:modootoday/20261227203501).
+const test = require("node:test");
+const assert = require("node:assert/strict");
 const { JSDOM } = require("jsdom");
-const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const GLOBAL_URL = pathToFileURL(path.join(__dirname, "../../assets/js/modootoday/doc/backlinks-global.js")).href;
-const { MAX_GLOBAL_NODES, parseGlobalPayload, layoutGlobalNodes, mountGlobal } = await import(GLOBAL_URL);
+const { load } = require("../support/module.js");
 
-test("backlinks-global caps nodes at 120, drops unsafe URLs, and computes overflow", () => {
+test("backlinks-global caps nodes at 120, drops unsafe URLs, and computes overflow", async () => {
+  const { MAX_GLOBAL_NODES, parseGlobalPayload } = await load("doc/backlinks-global.js");
   const nodes = Array.from({ length: 125 }, (_, i) => ({ url: `/p/${i}/`, title: `Page ${i}` }));
   nodes.push({ url: "javascript:alert(1)", title: "Bad" });
   const dom = new JSDOM(`<div data-mt-bl-global='${JSON.stringify({ nodes, edges: [[0, 1], [1, 124]] })}'></div>`);
@@ -22,7 +17,8 @@ test("backlinks-global caps nodes at 120, drops unsafe URLs, and computes overfl
   assert.deepEqual(parsed.edges, [[0, 1]]);
 });
 
-test("backlinks-global renders SVG via createElementNS, fallback list, and live filter with zero inline styles", () => {
+test("backlinks-global renders SVG via createElementNS, fallback list, and live filter with zero inline styles", async () => {
+  const { mountGlobal } = await load("doc/backlinks-global.js");
   const payload = {
     nodes: [
       { url: "/alpha/", title: "Alpha Guide" },
@@ -46,6 +42,8 @@ test("backlinks-global renders SVG via createElementNS, fallback list, and live 
   assert.equal(mount.querySelector(".mt-bl-more").textContent, "+2 more");
 
   const filter = mount.querySelector("input.mt-bl-filter");
+  assert.equal(filter.placeholder, "Filter pages…");
+  assert.equal(filter.getAttribute("aria-label"), "Filter graph pages");
   filter.value = "alpha";
   filter.dispatchEvent(new dom.window.Event("input"));
   const nodes = [...svg.querySelectorAll(".mt-bl-node-link")];
@@ -57,7 +55,20 @@ test("backlinks-global renders SVG via createElementNS, fallback list, and live 
   assert.equal(svg.querySelectorAll(".mt-bl-edge")[0].classList.contains("mt-bl-filtered"), true);
 });
 
-test("layoutGlobalNodes is deterministic", () => {
+test("backlinks-global reads localized filter placeholder and aria-label", async () => {
+  const { mountGlobal } = await load("doc/backlinks-global.js");
+  const payload = { nodes: [{ url: "/a/", title: "Alpha" }], edges: [] };
+  const dom = new JSDOM(`<!doctype html><html><body><div class="mt-bl-graph" data-mt-bl-graph data-mt-bl-mode="global" data-mt-bl-title="사이트" data-label-filter-placeholder="페이지 필터…" data-label-filter-aria="그래프 페이지 필터" data-mt-bl-global='${JSON.stringify(payload)}'></div></body></html>`);
+  const mount = dom.window.document.querySelector(".mt-bl-graph");
+  mountGlobal(mount);
+
+  const filter = mount.querySelector("input.mt-bl-filter");
+  assert.equal(filter.placeholder, "페이지 필터…");
+  assert.equal(filter.getAttribute("aria-label"), "그래프 페이지 필터");
+});
+
+test("layoutGlobalNodes is deterministic", async () => {
+  const { layoutGlobalNodes } = await load("doc/backlinks-global.js");
   const input = [{ url: "/a/", title: "A" }, { url: "/b/", title: "B" }];
   assert.deepEqual(layoutGlobalNodes(input), layoutGlobalNodes(input));
 });

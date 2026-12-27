@@ -7,5 +7,14 @@
   .mt-comments-load:hover { border-color: mt(primary); }
   .mt-comments-load:focus-visible { @include mt-focus-ring; }
   .mt-comments-load[disabled] { opacity: .6; cursor: default; }
+  .mt-comments-status { margin: .75rem 0 0; color: mt(muted-foreground); font-size: .9375rem; }
+  .mt-social-replies { list-style: none; margin: 1rem 0 0; padding: 0; display: grid; gap: .75rem; }
+  .mt-social-reply { padding: .75rem 1rem; border: 1px solid mt(border); border-radius: mt(radius); background: mt(muted); }
+  .mt-social-reply[data-depth="1"] { margin-inline-start: 1.5rem; }
+  .mt-social-reply[data-depth="2"] { margin-inline-start: 2.5rem; }
+  .mt-social-reply-meta { display: flex; flex-wrap: wrap; gap: .375rem .75rem; margin-bottom: .375rem; font-size: .875rem; color: mt(muted-foreground); }
+  .mt-social-reply-meta strong { color: mt(foreground); }
+  .mt-social-reply-meta a { margin-inline-start: auto; color: inherit; }
+  .mt-social-reply-body { margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; font-size: .9375rem; }
   @media (forced-colors: active) { .mt-comments-load { border-color: ButtonText; } }
 }

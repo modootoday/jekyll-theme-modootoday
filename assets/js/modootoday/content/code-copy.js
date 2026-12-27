@@ -58,10 +58,10 @@ export function init(root) {
     box.append(b, w);
   });
   root.querySelectorAll("[data-mt-act]").forEach((b) => {
-    const d = b.closest("details").dataset;
+    const d = b.closest("details").dataset, a = b.dataset;
     b.parentNode.hidden = false;
-    const head = b.dataset.mtAct > "b" ? "" : `${d.mtSource}: ${d.mtUrl}\n\n`;
-    b.onclick = () => win.fetch(d.mtTwin).then((r) => r.text()).then((m) => clip.writeText(head + m)).then(() => { b.textContent = done; live.textContent = done; });
+    const head = a.mtAct > "b" ? "" : `${d.mtSource}: ${d.mtUrl}\n\n`;
+    b.onclick = () => (a.mtAct === "short" ? clip.writeText(a.mtShortUrl) : win.fetch(d.mtTwin).then((r) => r.text()).then((m) => clip.writeText(head + m))).then(() => { b.textContent = done; live.textContent = done; });
   });
 }
 

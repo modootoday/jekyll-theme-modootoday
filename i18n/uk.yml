@@ -11,7 +11,7 @@ toc: {label: На цій сторінці}
 anchor: {label: "Посилання на розділ: [name]"}
 theme: {toggle: Темний режим}
 sidebar: {label: "Документація"}
-page_actions: {label: "Дії зі сторінкою", copy: "Копіювати сторінку", copy_ai: "Копіювати для ШІ", view: "Переглянути як Markdown", source: "Джерело", offline_save: "Зробити доступною офлайн", offline_saved: "Збережено для читання офлайн", offline_remove: "Видалити офлайн-копію", offline_removed: "Офлайн-копію видалено", print: "Друк / Зберегти як PDF", open_claude: "Відкрити в Claude", open_chatgpt: "Відкрити в ChatGPT", open_perplexity: "Відкрити в Perplexity"}
+page_actions: {label: "Дії зі сторінкою", copy: "Копіювати сторінку", copy_ai: "Копіювати для ШІ", view: "Переглянути як Markdown", source: "Джерело", offline_save: "Зробити доступною офлайн", offline_saved: "Збережено для читання офлайн", offline_remove: "Видалити офлайн-копію", offline_removed: "Офлайн-копію видалено", print: "Друк / Зберегти як PDF", open_claude: "Відкрити в Claude", open_chatgpt: "Відкрити в ChatGPT", open_perplexity: "Відкрити в Perplexity", copy_short: "Копіювати коротке посилання"}
 breadcrumb: {label: Навігаційний ланцюжок}
 nav: {label: Головне меню, back_to_top: Угору, menu: Меню}
 pagination: {label: Сторінки, prev: Назад, next: Далі}
@@ -210,7 +210,7 @@ translation:
   original: "оригіналу"
   outdated: "Цей переклад міг застаріти; найновіша версія доступна в тексті [original]."
 repo: {stars: "Зірки", forks: "Форки", license: "Ліцензія", release: "Реліз", contributors: "Учасники"}
-comments: {label: "Коментарі", load: "Завантажити коментарі", notice: "Коментарі завантажуються з giscus.app. До натискання зовнішні запити не надсилаються."}
+comments: {label: "Коментарі", load: "Завантажити коментарі", notice: "Коментарі завантажуються з giscus.app. До натискання зовнішні запити не надсилаються.", social_notice: "Відповіді завантажуються лише після натискання. До цього зовнішні запити не надсилаються.", reply_on: "Відповісти у", empty: "Відповідей ще немає.", error: "Не вдалося завантажити відповіді."}
 versions:
   label: "Версія"
   older: "Ви переглядаєте документацію для [version]. Актуальний випуск дивіться в [latest]."
@@ -233,6 +233,8 @@ backlinks:
   title: "Зворотні посилання"
   graph_label: "Граф зворотних посилань для [name]"
   more: "ще +[n]"
+  filter_placeholder: "Фільтр сторінок…"
+  filter_label: "Фільтр сторінок графа"
 slides:
   label: "Слайди"
   overview: "Огляд"

@@ -10,8 +10,8 @@
 "/components/kitchen-sink/": sha256:79eb95c4c4d9
 "/guides/": sha256:757c59e09039
 "/guides/accessibility/": sha256:629abd66ec01
-"/guides/agents/": sha256:4aee89c45e89
-"/guides/configuration/": sha256:51788d8b2951
+"/guides/agents/": sha256:89a0917ea724
+"/guides/configuration/": sha256:2ab459bafc94
 "/guides/customize/": sha256:690f04957856
 "/guides/first-page/": sha256:7b5c5644d682
 "/guides/install/": sha256:bf931fb96f4e
@@ -21,7 +21,7 @@
 "/guides/tools/theme-customizer/": sha256:f747622182f0
 "/guides/translate-site/": sha256:44b297db3891
 "/guides/translation/": sha256:b9e722e19688
-"/guides/upgrade/": sha256:7b7971da93b5
+"/guides/upgrade/": sha256:3012395681c4
 "/layouts/": sha256:fa8836cac047
 "/layouts/blog-news/": sha256:50a072721d9f
 "/layouts/blog-news/archive/": sha256:0dd9a86de101
@@ -109,6 +109,7 @@
 "/recipes/standards/authoring-dx-and-federation/": sha256:a998be278c03
 "/recipes/standards/c2pa/": sha256:7b4b52e3f985
 "/recipes/standards/edge-headers/": sha256:e2d57b5b4c91
+"/recipes/standards/maintenance-workflow/": sha256:317351b944e1
 "/recipes/standards/mcp-bridge/": sha256:16d75beb1eb8
 "/recipes/standards/pagefind-and-hashing/": sha256:ec4193d352d6
 "/recipes/standards/print-academic-and-scale/": sha256:a628773fc861
@@ -119,8 +120,8 @@
 "/reference/": sha256:76c84548b8d9
 "/reference/api/": sha256:ed7ea4f598ce
 "/reference/changelog/": sha256:a6ae06fb7d25
-"/reference/cli/": sha256:6962b9c5b566
-"/reference/roadmap/": sha256:f46b8cf4578f
+"/reference/cli/": sha256:7fa618ec60f9
+"/reference/roadmap/": sha256:58bf854b82cf
 "/reference/rules/": sha256:141e47eea414
 "/reference/showcase/": sha256:fd1e8c876d6c
 "/tags/": sha256:abbfd196c0da
