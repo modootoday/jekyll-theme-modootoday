@@ -74,6 +74,7 @@ test("isValidUiUri enforces strict ui:// shape and rejects traversal, backslashe
     "ui://a/b%5cc",
     "ui://a%2fb",
     "ui://a%2Fb",
+    "ui://a%252fb",
     "ui://a/b?foo=bar",
     "ui://a/b#section",
     "ui://a/b\r\nc",
