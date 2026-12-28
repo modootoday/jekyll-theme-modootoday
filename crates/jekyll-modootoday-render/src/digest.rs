@@ -96,6 +96,7 @@ pub(crate) fn compute_global_digest(
     cfg: &BuildConfig,
     works: &[PageWork],
     dims_digest: &str,
+    shortlinks_digest: &str,
 ) -> String {
     let mut order: Vec<usize> = (0..works.len()).collect();
     order.sort_by(|&a, &b| (&works[a].url, &works[a].rel).cmp(&(&works[b].url, &works[b].rel)));
@@ -111,6 +112,7 @@ pub(crate) fn compute_global_digest(
         cfg.lang.as_str(),
         cfg.preset.as_str(),
         dims_digest,
+        shortlinks_digest,
     ] {
         push_s(&mut buf, s);
     }
@@ -126,16 +128,10 @@ pub(crate) fn compute_global_digest(
     ]);
     for i in order {
         let w = &works[i];
-        for s in [
-            &w.url,
-            &w.title,
-            &w.description,
-            &w.lastmod,
-            &w.section,
-            &w.lang,
-        ] {
-            push_s(&mut buf, s);
-        }
+        let f = [&w.url, &w.title, &w.description, &w.lastmod, &w.section];
+        f.into_iter()
+            .chain([&w.lang])
+            .for_each(|s| push_s(&mut buf, s));
         buf.extend_from_slice(&[w.sitemap as u8, w.search as u8, w.fallback as u8]);
         if cfg.emit_search || cfg.emit_vectors {
             push_s(&mut buf, &w.search_text);

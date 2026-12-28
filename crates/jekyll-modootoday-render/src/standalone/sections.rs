@@ -1,7 +1,7 @@
 use jekyll_modootoday_core::escape_html;
 
-use crate::standalone::section_parse::exclusive_attr;
 pub use crate::standalone::section_parse::parse_sections_yaml;
+use crate::standalone::sections_extra::{is_extra_component, transform_details, transform_extra};
 
 /// Parsed entry from a page's front matter `sections:` list.
 #[derive(Debug, Clone, Default, PartialEq, Eq)]
@@ -11,11 +11,13 @@ pub struct SectionSpec {
     pub cols: Option<u8>,
     pub exclusive: Option<String>,
     pub badge: Option<String>,
+    pub collapse: bool,
+    pub open: bool,
 }
 
 /// Returns `true` when a `c:` component is rendered natively with Liquid parity.
 pub fn is_supported_component(c: &str) -> bool {
-    matches!(c, "callout" | "cards" | "features" | "steps" | "faq")
+    matches!(c, "callout" | "cards" | "features" | "steps" | "faq") || is_extra_component(c)
 }
 
 /// Renders HTML body sections matching `_includes/modootoday/markdown/sections.html`.
@@ -33,12 +35,16 @@ pub fn render_sections(content: &str, sections: &[SectionSpec]) -> String {
         let cc = raw_c.map(|c| if c == "cards" { "features" } else { c });
         let body = match cc {
             Some("features") => strip_feature_separators(part),
-            Some("faq") => transform_faq_details(part, s.unwrap(), i + 1),
+            Some("faq") => transform_details(part, s.unwrap(), i + 1),
+            Some(c) if is_extra_component(c) => transform_extra(c, part, s.unwrap(), i + 1),
             _ => part.to_owned(),
         };
         let mut cls = String::from("mt-section");
         if let Some(c) = cc {
             cls.push_str(&format!(" mt-c-{c}"));
+        }
+        if cc == Some("cta") && !body.contains("data-mt-result") {
+            cls.push_str(" mt-cta");
         }
         if let Some(c) = s.and_then(|x| x.cols) {
             cls.push_str(&format!(" mt-cols-{c}"));
@@ -122,23 +128,6 @@ fn strip_feature_separators(body: &str) -> String {
             }
         }
         out.push_str(seg);
-    }
-    out
-}
-
-fn transform_faq_details(body: &str, spec: &SectionSpec, idx1: usize) -> String {
-    let dn = exclusive_attr(spec, idx1);
-    let mut parts = body.split("\n<h3 ");
-    let mut out = String::with_capacity(body.len() + 64);
-    out.push_str(parts.next().unwrap_or(""));
-    for q in parts {
-        if let Some((qh, rest)) = q.split_once("</h3>") {
-            out.push_str(&format!(
-                "\n<details class=\"mt-details\"{dn}><summary><h3 {qh}</h3></summary>{rest}</details>"
-            ));
-        } else {
-            out.push_str(&format!("\n<h3 {q}"));
-        }
     }
     out
 }

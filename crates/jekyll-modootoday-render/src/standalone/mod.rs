@@ -4,4 +4,6 @@ pub mod image_dims;
 pub mod pages;
 pub mod section_parse;
 pub mod sections;
+pub mod sections_extra;
+pub mod shortlinks;
 pub mod theme_refresh;

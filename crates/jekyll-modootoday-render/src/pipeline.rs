@@ -13,6 +13,7 @@ use crate::digest::{compute_global_digest, PageWork};
 use crate::shell::{rel_to_url, resolve_cache_dir};
 use crate::standalone::image_dims::load_image_dims;
 use crate::standalone::pages::write_standalone_pages;
+use crate::standalone::shortlinks::{load_shortlinks, write_shortlinks};
 use crate::standalone::theme_refresh::{
     compute_nav_digest, emit_outputs, globals_present, refresh_stale_theme_pages,
 };
@@ -56,6 +57,7 @@ pub fn build_site(cfg: &BuildConfig) -> Result<BuildReport> {
     let dst = SafeRoot::open(&cfg.destination)?;
     let mut cache = DiskCache::open(resolve_cache_dir(&src, cfg)?, cfg.diff_cache);
     let image_dims = load_image_dims(&src)?;
+    let shortlinks = load_shortlinks(&src)?;
     let files = scan_markdown_files(src.path())?;
     let mut works: Vec<PageWork> = Vec::with_capacity(files.len());
     let mut pending = Vec::new();
@@ -107,10 +109,10 @@ pub fn build_site(cfg: &BuildConfig) -> Result<BuildReport> {
         let _ = copy_css_dir(Path::new(cd), dst.path())?;
     }
     let llms_full = works.iter().filter(|w| !w.fallback).count() <= cfg.llms_full_max_pages;
-    let digest = compute_global_digest(cfg, &works, &image_dims.digest);
+    let digest = compute_global_digest(cfg, &works, &image_dims.digest, &shortlinks.digest);
     let (prev_digest, prev_shards) = cache.global_meta();
     let ok = cfg.diff_cache
-        && globals_present(&dst, cfg, prev_shards, llms_full)
+        && globals_present(&dst, cfg, prev_shards, llms_full, &shortlinks.entries)
         && prev_digest == digest;
     let [sitemap_shards, llms_shards] = if ok {
         prev_shards
@@ -118,6 +120,7 @@ pub fn build_site(cfg: &BuildConfig) -> Result<BuildReport> {
         if cfg.theme_shell {
             write_standalone_pages(&dst, cfg, &works)?;
         }
+        write_shortlinks(&dst, cfg, &shortlinks)?;
         let (sm, llms) = emit_outputs(&dst, cfg, &works)?;
         cache.set_global_meta(digest, [sm, llms]);
         [sm, llms]
