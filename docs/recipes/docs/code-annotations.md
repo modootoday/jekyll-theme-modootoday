@@ -2,7 +2,7 @@
 nav_order: 130
 title: Code annotations
 description: Highlight, focus, and mark added or removed lines in syntax-highlighted code blocks using standard trailing comments with zero JavaScript.
-last_modified_at: 2026-12-28T19:50:00+00:00
+last_modified_at: 2026-12-28T19:51:55+00:00
 ---
 # Code annotations
 
@@ -54,8 +54,8 @@ With `[!code focus]`, non-focused lines dim to lower opacity until the reader ho
 
 ## 4. Liquid and Rust parity
 
-- **Track A (pure Liquid)**: `_includes/modootoday/markdown/code-annotations.html` performs a single linear scan wired into `_includes/modootoday/markdown/code.html`.
-- **Track B (native transform)**: `TransformBridge` (`lib/jekyll_theme_modootoday/build/transform_bridge.rb`) forwards `"code_annotations": true` to `jekyll-modootoday-transform` (`crates/jekyll-modootoday-transform/src/code_annotations.rs`).
+- **Track A (pure Liquid)**: `_includes/modootoday/markdown/code/annotations.html` performs a single linear scan wired into `_includes/modootoday/markdown/code.html`.
+- **Track B (native transform)**: `TransformBridge` (`lib/jekyll_theme_modootoday/build/transform_bridge.rb`) forwards `"code_annotations": true` to `jekyll-modootoday-transform` (`crates/jekyll-modootoday-transform/src/code_annotations.rs`). Standalone `jekyll-modootoday build` keeps `code_annotations` disabled in v2.15.0.
 - **Styling**: `src/components/content/code/style.scss` (projected to `_sass/modootoday/components/content/_code.scss`) handles light, dark, and `forced-colors: active` modes with zero inline scripts or styles.
 
 See also the [configuration guide](../../guides/configuration.md) and [Public API](../../reference/api.md).

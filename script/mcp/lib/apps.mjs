@@ -11,6 +11,7 @@ const TOOL_RE = /^[A-Za-z0-9._-]+$/;
 export function isValidUiUri(uri) {
   if (typeof uri !== "string" || !uri.startsWith(UI_PREFIX) || uri.length > 256) { return false; }
   if (hasControlOrBackslash(uri) || /\s/.test(uri) || uri.includes("?") || uri.includes("#")) { return false; }
+  if (/%2f/i.test(uri)) { return false; }
   const rest = uri.slice(UI_PREFIX.length);
   if (!rest || rest.startsWith("/") || rest.includes("//") || rest.includes("://")) { return false; }
   let decoded = rest;
@@ -69,7 +70,7 @@ export function parseAppsManifest(raw) {
 export function readAppsFromSync(readBytes) {
   for (const rel of APP_MANIFEST_CANDIDATES) {
     let r;
-    try { r = readBytes(rel, MAX_INDEX_BYTES); } catch { return []; }
+    try { r = readBytes(rel, MAX_INDEX_BYTES); } catch { continue; }
     if (!r || r.truncated) { continue; }
     const apps = parseAppsManifest(decodeUtf8(r.bytes));
     if (apps.length) { return apps; }
@@ -80,7 +81,7 @@ export function readAppsFromSync(readBytes) {
 export async function readAppsFromAsync(readBytes) {
   for (const rel of APP_MANIFEST_CANDIDATES) {
     let r;
-    try { r = await readBytes(rel, MAX_INDEX_BYTES); } catch { return []; }
+    try { r = await readBytes(rel, MAX_INDEX_BYTES); } catch { continue; }
     if (!r || r.truncated) { continue; }
     const apps = parseAppsManifest(decodeUtf8(r.bytes));
     if (apps.length) { return apps; }

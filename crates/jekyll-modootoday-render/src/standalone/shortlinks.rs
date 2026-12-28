@@ -127,6 +127,7 @@ fn validate_target(t: &str) -> Result<()> {
         || t.starts_with("//")
         || has_ctrl(t)
         || t.contains('\\')
+        || path.to_ascii_lowercase().contains("%2e%2e")
         || path.split('/').any(|s| s == "..");
     (!bad)
         .then_some(())

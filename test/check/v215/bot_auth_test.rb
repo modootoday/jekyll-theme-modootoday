@@ -6,6 +6,7 @@ require "liquid"
 require "minitest/autorun"
 require "tmpdir"
 require_relative "../../../lib/modootoday/check"
+require_relative "../../../lib/jekyll_theme_modootoday/build/output_cache"
 
 # Tests for Web Bot Auth JWKS layout, ALLOWED_WK registration, and private-key rejection
 # (adr:modootoday/20261228194504).
@@ -103,7 +104,7 @@ class BotAuthTest < Minitest::Test
   end
 
   def test_checker_hard_fails_on_every_private_key_member
-    %w[d p q dp dq qi oth].each do |priv|
+    %w[d p q dp dq qi oth k].each do |priv|
       leaked_key = RSA_KEY.merge(priv => "SECRET_VALUE")
       src = { WK_PATH => stub_doc([leaked_key]) }
       built = { WK_PATH => JSON.generate("keys" => [leaked_key]) }
@@ -115,6 +116,25 @@ class BotAuthTest < Minitest::Test
                "expected built error for private member #{priv}"
       end
     end
+  end
+
+  def test_checker_rejects_nested_private_pem_and_bad_url_and_strips_bom
+    nested = OKP_KEY.merge("meta" => { "nested" => [{ "d" => "SECRET" }] })
+    pem = OKP_KEY.merge("note" => "-----BEGIN PRIVATE KEY-----\nMII...\n-----END PRIVATE KEY-----")
+    bad_jku = OKP_KEY.merge("jku" => "http://insecure.example/jwks.json")
+    bad_x5u = OKP_KEY.merge("x5u" => "https://user:pass@example.org/cert.pem")
+    with_site("include: [.well-known]\n", { WK_PATH => "\uFEFF" + stub_doc([nested, pem, bad_jku, bad_x5u]) }) do |ctx|
+      Modootoday::Check::WellKnown::BotAuth.call(ctx)
+      assert ctx.errs.any? { |e| e.include?("private key member 'd' is forbidden") }
+      assert ctx.errs.any? { |e| e.include?("PEM private key material is forbidden") }
+      assert ctx.errs.any? { |e| e.include?("jku must be an https URL") }
+      assert ctx.errs.any? { |e| e.include?("x5u must be an https URL") }
+    end
+  end
+
+  def test_bot_auth_registered_in_pages_hidden_and_output_cache
+    assert_includes Modootoday::Check::WellKnown::PagesHidden::WK_LAYOUTS, "bot-auth"
+    assert_includes JekyllThemeModootoday::Build::OutputCache::SKIP_EXTRA, "bot-auth"
   end
 
   def test_checker_rejects_empty_missing_invalid_kty_and_missing_public_params

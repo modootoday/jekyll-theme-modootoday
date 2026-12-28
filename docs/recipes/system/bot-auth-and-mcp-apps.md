@@ -2,7 +2,7 @@
 nav_order: 130
 title: Web Bot Auth, edge headers, and MCP Apps
 description: Publish an RFC 9421 public-only JWKS directory, attach declarative edge response headers, and expose optional MCP Apps ui:// resources.
-last_modified_at: 2026-12-28T19:50:00+00:00
+last_modified_at: 2026-12-28T19:51:55+00:00
 ---
 # Web Bot Auth, edge headers, and MCP Apps
 

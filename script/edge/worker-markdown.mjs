@@ -2,10 +2,22 @@
 import { applyEdgeHeaders } from "./headers.mjs";
 import { negotiateMarkdown, withVaryAccept } from "./markdown-negotiate.mjs";
 
+function parseEdgeHeaders(raw) {
+  if (!raw) { return null; }
+  if (typeof raw === "object") { return raw; }
+  if (typeof raw === "string") {
+    try {
+      const parsed = JSON.parse(raw);
+      return parsed && typeof parsed === "object" && !Array.isArray(parsed) ? parsed : null;
+    } catch { return null; }
+  }
+  return null;
+}
+
 export default {
   async fetch(request, env) {
     const base = new URL(request.url);
-    const headers = env?.EDGE_HEADERS;
+    const headers = parseEdgeHeaders(env?.EDGE_HEADERS);
     const md = await negotiateMarkdown(
       request,
       (path) => {

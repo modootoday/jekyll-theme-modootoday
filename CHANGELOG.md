@@ -6,6 +6,20 @@ The content rules have their own version header (`md-components v1`) in [RULES.m
 
 ## [Unreleased]
 
+### Added
+
+- Add extra c: section renderers and shortlink redirect parity
+- Add opt-in syntax-preserving code annotations
+- Add declarative headers, bot-auth JWKS, and MCP Apps ui:// metadata
+
+### Changed
+
+- Update EN/KO/JA guides, add recipes, promote 4 ADRs to active
+
+### Fixed
+
+- Forward image_dims in TransformBridge and right-size 8 JS caps
+
 ## [2.14.1] - 2026-12-28
 
 Visual: install pins update to `2.14.1` across docs home and install guides; docs `reference/changelog` gains the 2.14.1 entry; no unintended visual changes to starter demos.

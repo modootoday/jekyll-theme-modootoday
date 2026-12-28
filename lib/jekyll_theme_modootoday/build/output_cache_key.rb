@@ -50,7 +50,7 @@ module JekyllThemeModootoday
 
       def templates_digest(site)
         src = site.source
-        globs = %w[_layouts/**/* _includes/**/* _data/nav* _data/nav/**/* _data/i18n* _data/i18n/**/*]
+        globs = %w[_layouts/**/* _includes/**/* _data/nav* _data/nav/**/* _data/i18n* _data/i18n/**/* _data/image_dims*]
         files = globs.flat_map { |g| Dir.glob(File.join(src, g)) }.select { |f| File.file?(f) && !File.symlink?(f) }.uniq.sort
         cfg_file = File.join(src, "_config.yml")
         files << cfg_file if File.file?(cfg_file) && !File.symlink?(cfg_file)
