@@ -1,9 +1,9 @@
 ---
 id: adr:modootoday/20261228194502
-title: Expand Rust standalone engine with extra c: sections and deterministic shortlink redirects
-status: draft
+title: "Expand Rust standalone engine with extra c: sections and deterministic shortlink redirects"
+status: active
 created: 2026-12-28T19:45:00Z
-updated: 2026-12-28T19:45:00Z
+updated: 2026-12-28T19:50:00Z
 rel:
   governs: [crates/jekyll-modootoday-render]
   depends_on: [adr:modootoday/20261219133600, adr:modootoday/20261227203501, adr:modootoday/20261227203505]
