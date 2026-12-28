@@ -1,0 +1,7 @@
+---
+layout: twin
+twin_of: code-annotations.ko.md
+lang: ko
+path: recipes/docs/code-annotations.ko.md.txt
+permalink: /ko/recipes/docs/code-annotations/index.md
+---

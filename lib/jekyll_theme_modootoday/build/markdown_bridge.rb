@@ -72,7 +72,10 @@ module JekyllThemeModootoday
         cfg_parts = {
           "kramdown" => site.config["kramdown"] || {},
           "lang" => site.config["lang"].to_s,
+          "baseurl" => site.config["baseurl"].to_s,
           "zoom" => site.config.dig("modootoday", "zoom") == true,
+          "code_annotations" => site.config.dig("modootoday", "code_annotations") == true,
+          "image_dims" => site.data["image_dims"],
           "i18n" => site.data["i18n"]
         }
         cfg_digest = Digest::SHA256.hexdigest(OutputCacheKey.canonical_json(cfg_parts))[0, 16]

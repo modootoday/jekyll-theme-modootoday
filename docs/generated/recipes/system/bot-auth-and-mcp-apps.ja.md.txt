@@ -1,0 +1,7 @@
+---
+layout: twin
+twin_of: bot-auth-and-mcp-apps.ja.md
+lang: ja
+path: recipes/system/bot-auth-and-mcp-apps.ja.md.txt
+permalink: /ja/recipes/system/bot-auth-and-mcp-apps/index.md
+---

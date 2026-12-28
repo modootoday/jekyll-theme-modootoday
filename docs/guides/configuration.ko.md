@@ -12,7 +12,7 @@ sections:
   - head
   - i18n
   - registry
-last_modified_at: 2026-12-27T20:50:31+00:00
+last_modified_at: 2026-12-28T19:51:55+00:00
 ---
 # 설정
 
@@ -34,7 +34,7 @@ modootoday:
 |---|---|---|
 | `badges` | `true` | 상태 코드 스팬을 배지로 보여 줍니다. `false`면 코드 그대로 둡니다. |
 | `code_theme` | `theme` | 코드 블록 색입니다. 테마 색(`theme`)이나 GitHub 색(`github`)을 고릅니다. [코드 색](customize.ko.md#코드-색) 참고. |
-| `code_annotations` | `false` | **2.15** JavaScript 없이 구문을 보존하는 선택형 코드 줄 주석입니다(`_includes/modootoday/markdown/code-annotations.html`, Rust `TransformRequest` 패리티). `<pre class="highlight"><code>...</code></pre>` 안의 후행 주석(`//`, `#`, `--`, `/* ... */`, `<!-- ... -->`, 평문 또는 Rouge `<span class="c...">`)에서 `[!code ++]`, `[!code --]`, `[!code highlight]`, `[!code focus]`를 스캔합니다. [코드 주석](../recipes/docs/code-annotations.ko.md) 참고. |
+| `code_annotations` | `false` | **2.15** JavaScript 없이 구문을 보존하는 선택형 코드 줄 주석입니다(`_includes/modootoday/markdown/code/annotations.html`, Rust `TransformRequest` 패리티). `<pre class="highlight"><code>...</code></pre>` 안의 후행 주석(`//`, `#`, `--`, `/* ... */`, `<!-- ... -->`, 평문 또는 Rouge `<span class="c...">`)에서 `[!code ++]`, `[!code --]`, `[!code highlight]`, `[!code focus]`를 스캔합니다. [코드 주석](../recipes/docs/code-annotations.ko.md) 참고. |
 | `code_run` | `false` | **2.10** 선택형 샌드박스 JavaScript 콘솔 실행기(`[data-code-run]`, `content/code-run.js`)입니다. 초기 로드 시 iframe·실행이 없으며, 실행 시 `<iframe sandbox="allow-scripts" referrerpolicy="no-referrer">`(`allow-same-origin` 없음), Trusted Types `modootoday-code-run`, `3000ms` 시간 제한, `role="status"` 내 `textContent` 전용 출력, 중지·지우기·Esc 제어를 제공합니다. |
 | `color` | 없음 | **1.11** 색 입력 세 가지입니다. `accent`(`#hex` 색), `neutral`(`neutral`, `warm`, `cool`), `contrast`(`standard`, `more`). [브랜드 토큰](../recipes/brand-tokens.ko.md#색-입력-세-가지) 참고. |
 | `color_scheme` | `auto` | 라이트·다크 모드입니다. `auto`는 기기를 따르고, `auto-dark`·`auto-light`는 시작 모드를, `light`·`dark`는 고정 모드를 정합니다. |

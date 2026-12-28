@@ -72,6 +72,8 @@ test("isValidUiUri enforces strict ui:// shape and rejects traversal, backslashe
     "ui://a/%252e%252e/b",
     "ui://a\\b",
     "ui://a/b%5cc",
+    "ui://a%2fb",
+    "ui://a%2Fb",
     "ui://a/b?foo=bar",
     "ui://a/b#section",
     "ui://a/b\r\nc",
@@ -182,4 +184,20 @@ test("worker-mcp serves ui:// resources and tool _meta.ui asynchronously", async
 
   const bad = await post({ jsonrpc: "2.0", id: 5, method: "resources/read", params: { uri: "ui://a/b?x=1" } });
   assert.equal(bad.error.code, -32602);
+});
+
+test("readAppsFromSync and readAppsFromAsync fall back to /_data/mcp_apps.json if primary read throws", async () => {
+  const { readAppsFromSync, readAppsFromAsync } = await import(path.join(ROOT, "script/mcp/lib/apps.mjs"));
+  const encoded = new TextEncoder().encode(APPS_MANIFEST);
+  const syncApps = readAppsFromSync((rel) => {
+    if (rel === "/mcp-apps.json") { throw new Error("boom"); }
+    return { bytes: encoded, truncated: false };
+  });
+  assert.equal(syncApps.length, 2);
+
+  const asyncApps = await readAppsFromAsync(async (rel) => {
+    if (rel === "/mcp-apps.json") { throw new Error("boom"); }
+    return { bytes: encoded, truncated: false };
+  });
+  assert.equal(asyncApps.length, 2);
 });

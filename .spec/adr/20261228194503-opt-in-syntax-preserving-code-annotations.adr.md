@@ -24,8 +24,8 @@ Inside trailing comments (`//`, `#`, `--`, `/* ... */`, `<!-- ... -->`) in `<pre
 ## Parity & Safety
 
 - Disabled by default: zero output change and zero runtime JS when `modootoday.code_annotations` is unset or `false`.
-- Pure Liquid linear line pass (`_includes/modootoday/markdown/code-annotations.html`) wired into `code.html`.
-- Rust parity in `crates/jekyll-modootoday-transform/src/code_annotations.rs` gated by `#[serde(default)] pub code_annotations: bool` in `TransformRequest` (`ABI_VERSION = 1`, `#![forbid(unsafe_code)]`).
+- Pure Liquid linear line pass (`_includes/modootoday/markdown/code/annotations.html`) wired into `code.html`.
+- Rust parity in `crates/jekyll-modootoday-transform/src/code_annotations.rs` gated by `#[serde(default)] pub code_annotations: bool` in `TransformRequest` (`ABI_VERSION = 1`, `#![forbid(unsafe_code)]`). Track A (Liquid) and Track B (`TransformBridge`) apply `code_annotations: true`; standalone `jekyll-modootoday build` keeps it disabled in v2.15.0.
 - Light, dark, and `forced-colors: active` safe styling in `src/components/content/code/style.scss`, projected with `components-build --write` and verified against `code.css` gzip cap.
 
 ## Consequences

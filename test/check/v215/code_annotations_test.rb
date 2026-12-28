@@ -43,7 +43,7 @@ class CodeAnnotationsTest < Minitest::Test
   end
 
   def render_annot(html)
-    tpl = Liquid::Template.parse(File.read(File.join(ROOT, "_includes/modootoday/markdown/code-annotations.html"), encoding: "UTF-8"))
+    tpl = Liquid::Template.parse(File.read(File.join(ROOT, "_includes/modootoday/markdown/code/annotations.html"), encoding: "UTF-8"))
     tpl.render({ "include" => { "html" => html } }, registers: { file_system: LocalFS.new(File.join(ROOT, "_includes")) })
   end
 
@@ -155,6 +155,15 @@ class CodeAnnotationsTest < Minitest::Test
 
     other = %(<pre class="highlighter"><code>a = 1 // [!code ++]</code></pre>)
     assert_equal other, render_annot(other)
+  end
+
+  def test_track_b_pre_focus_keeps_tabindex_and_data_mt_line
+    pre = %(<pre class="highlight mt-code-focus"><code><span class="mt-cl mt-cl-focus">const x = 1;</span></code></pre>)
+    out = render_code(pre, enabled: true)
+    assert_includes out, %(<pre class="highlight mt-code-focus" tabindex="0" data-mt-line=")
+    other = %(<pre class="highlighter"><code>const y = 2;</code></pre>)
+    assert_equal "#{other}\n", render_code(other, enabled: true)
+    assert_equal render_code(other, enabled: false), render_code(other, enabled: true)
   end
 
   def test_multiple_blocks_newlines_crlf_and_unicode

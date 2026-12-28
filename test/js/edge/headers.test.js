@@ -59,6 +59,14 @@ test("buildEdgeHeaders and assertSafeHeader reject CRLF, control chars, and unsa
   assert.throws(() => buildEdgeHeaders({ links: [{ href: "/ok", rel: 'bad"rel' }] }), TypeError);
   assert.throws(() => buildEdgeHeaders({ links: [{ href: "/ok", rel: "alternate", type: 'text/html"' }] }), TypeError);
   assert.throws(() => buildEdgeHeaders({ links: [{ href: "/ok", rel: "alternate", title: "bad\\title" }] }), TypeError);
+  assert.throws(() => assertSafeHeader("X-Test", "caf\u0100"), TypeError);
+});
+
+test("mergeLinkHeaders preserves commas inside quoted params and angle-bracket URLs", async () => {
+  const { mergeLinkHeaders } = await loadMod("headers.mjs");
+  const a = '<https://example.org/a,b>; rel="docs"; title="Docs, v2"';
+  const b = '</llms.txt>; rel="describedby"';
+  assert.equal(mergeLinkHeaders(a, `${a}, ${b}`), `${a}, ${b}`);
 });
 
 test("applyEdgeHeaders preserves response when unset and merges Link cleanly when set", async () => {
@@ -136,6 +144,16 @@ test("negotiateMarkdown and edge adapters apply opt-in headers with zero change 
   });
   assert.equal(wHeaders.headers.get("content-usage"), "ai-train=n");
   assert.equal(wHeaders.headers.get("link"), '</llms.txt>; rel="describedby"');
+
+  const wJsonHeaders = await worker.default.fetch(htmlReq, {
+    ...mockEnvBase,
+    EDGE_HEADERS: JSON.stringify({ contentSignal: "ai-train=no", describedby: "/llms.txt" }),
+  });
+  assert.equal(wJsonHeaders.headers.get("content-signal"), "ai-train=no");
+  assert.equal(wJsonHeaders.headers.get("link"), '</llms.txt>; rel="describedby"');
+
+  const wBadJson = await worker.default.fetch(htmlReq, { ...mockEnvBase, EDGE_HEADERS: "{invalid" });
+  assert.equal(wBadJson.headers.get("content-signal"), null);
 
   // Deno and Vercel adapters on fallback HTML.
   const origFetch = globalThis.fetch;

@@ -92,7 +92,7 @@ export function withVaryAccept(response) {
 }
 
 function safeLinkPath(pathname) {
-  return String(pathname || "/").replace(/[\r\n\x00-\x1f<>"]/g, "");
+  return String(pathname || "/").replace(/[\r\n\x00-\x1f\x7f\s<>"]/g, "");
 }
 
 function rawPathname(rawUrl) {

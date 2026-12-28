@@ -8,7 +8,7 @@ sections:
   - head
   - i18n
   - registry
-last_modified_at: 2026-12-27T20:50:31+00:00
+last_modified_at: 2026-12-28T19:51:55+00:00
 ---
 # Configuration
 
@@ -30,7 +30,7 @@ A description that starts with a release number in bold marks a key, or the newe
 |---|---|---|
 | `badges` | `true` | Shows status code spans as badges. `false` keeps them as code. |
 | `code_theme` | `theme` | Code block colors: the theme's (`theme`) or GitHub's (`github`). See [Code colors](customize.md#code-colors). |
-| `code_annotations` | `false` | **2.15** Opt-in syntax-preserving code line annotations with zero JavaScript (`_includes/modootoday/markdown/code-annotations.html`, Rust `TransformRequest` parity). Scans trailing comments (`//`, `#`, `--`, `/* ... */`, `<!-- ... -->`, plain or Rouge `<span class="c...">`) inside `<pre class="highlight"><code>...</code></pre>` for `[!code ++]`, `[!code --]`, `[!code highlight]`, and `[!code focus]`. See [Code annotations](../recipes/docs/code-annotations.md). |
+| `code_annotations` | `false` | **2.15** Opt-in syntax-preserving code line annotations with zero JavaScript (`_includes/modootoday/markdown/code/annotations.html`, Rust `TransformRequest` parity). Scans trailing comments (`//`, `#`, `--`, `/* ... */`, `<!-- ... -->`, plain or Rouge `<span class="c...">`) inside `<pre class="highlight"><code>...</code></pre>` for `[!code ++]`, `[!code --]`, `[!code highlight]`, and `[!code focus]`. See [Code annotations](../recipes/docs/code-annotations.md). |
 | `code_run` | `false` | **2.10** Opt-in sandboxed JavaScript console runner (`[data-code-run]`, `content/code-run.js`). Zero iframe or execution on load; Run creates `<iframe sandbox="allow-scripts" referrerpolicy="no-referrer">` (no `allow-same-origin`) with Trusted Types `modootoday-code-run`, `3000ms` timeout, `textContent`-only output inside `role="status"`, and Stop/Clear/Escape controls. |
 | `color` | none | **1.11** Three color inputs: `accent` (a `#hex` color), `neutral` (`neutral`, `warm` or `cool`) and `contrast` (`standard` or `more`). See [Brand tokens](../recipes/brand-tokens.md#three-color-inputs). |
 | `color_scheme` | `auto` | Light or dark mode. `auto` follows the device; `auto-dark` and `auto-light` pick a start; `light` and `dark` fix one. |
