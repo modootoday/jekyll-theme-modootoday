@@ -2,7 +2,7 @@
 nav_order: 130
 title: Code annotations
 description: Highlight, focus, and mark added or removed lines in syntax-highlighted code blocks using standard trailing comments with zero JavaScript.
-last_modified_at: 2026-12-28T19:51:55+00:00
+last_modified_at: 2026-12-28T20:22:48+00:00
 ---
 # Code annotations
 

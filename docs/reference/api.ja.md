@@ -6,7 +6,7 @@ source_rev: sha256:e92eb2424db5
 nav_order: 10
 title: 公開 API
 description: このテーマがサイト向けに文書化している名前、クラス、include、ファイルをまとめます。メジャーバージョンの中では変わらず、変わるときの決まりも説明します。
-last_modified_at: 2026-12-28T19:51:55+00:00
+last_modified_at: 2026-12-28T20:38:04+00:00
 ---
 # 公開 API
 

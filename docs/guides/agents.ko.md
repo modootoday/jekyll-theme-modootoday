@@ -12,7 +12,7 @@ sections:
   - llms
   - marketplace
   - edge
-last_modified_at: 2026-12-28T19:51:55+00:00
+last_modified_at: 2026-12-28T20:38:04+00:00
 ---
 # AI 에이전트
 
