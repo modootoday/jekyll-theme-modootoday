@@ -44,10 +44,8 @@ fn parse_sections_impl(yaml: &str, strict: bool) -> Option<Vec<SectionSpec>> {
         if inner.is_empty() {
             return Some(Vec::new());
         }
-        return split_top_level(inner)
-            .into_iter()
-            .map(|r| parse_item(r, strict))
-            .collect();
+        let f = |r| parse_item(r, strict);
+        return split_top_level(inner).into_iter().map(f).collect();
     }
     let mut out = Vec::new();
     for line in lines {
@@ -118,6 +116,8 @@ fn apply_kv(spec: &mut SectionSpec, pair: &str) -> bool {
         "cols" => return val.parse().map(|n| spec.cols = Some(n)).is_ok(),
         "exclusive" => spec.exclusive = opt,
         "badge" => spec.badge = opt,
+        "collapse" => return val.parse().map(|b| spec.collapse = b).is_ok(),
+        "open" => return val.parse().map(|b| spec.open = b).is_ok(),
         _ => return false,
     }
     true
@@ -142,8 +142,6 @@ fn split_top_level(s: &str) -> Vec<&str> {
         }
     }
     let tail = s[start..].trim();
-    if !tail.is_empty() {
-        out.push(tail);
-    }
+    out.extend((!tail.is_empty()).then_some(tail));
     out
 }
