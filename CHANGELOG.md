@@ -6,6 +6,10 @@ The content rules have their own version header (`md-components v1`) in [RULES.m
 
 ## [Unreleased]
 
+### Fixed
+
+- Resolve filetree target-size, inline math, and relative image dims
+
 ## [2.14.0] - 2026-12-27
 
 Visual: install pins update to `2.14.0` across docs home and install guides; docs `reference/changelog` gains the 2.14.0 entry; docs `configuration` grows for the `2.14` comments, A2A, OpenAPI 3.2, and shortlink rows; no unintended visual changes to starter demos.
