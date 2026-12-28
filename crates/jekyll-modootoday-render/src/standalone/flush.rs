@@ -46,13 +46,14 @@ impl CachedPageMeta {
 
 pub(crate) fn render_native_body(
     rel_path: &str,
+    page_url: &str,
     body: &str,
     fm_hdr: &str,
     image_dims: &BTreeMap<String, [u32; 2]>,
     baseurl: &str,
 ) -> (String, Vec<String>, Vec<RenderedHeading>) {
     let r = jekyll_modootoday_markdown::render_with_meta(rel_path, body);
-    let html = crate::emit::maybe_transform(r.html, image_dims, baseurl);
+    let html = crate::emit::maybe_transform(r.html, image_dims, baseurl, page_url);
     let body_html = if fm_hdr.contains("sections:") {
         crate::standalone::pages::render_page_sections(&html, fm_hdr)
     } else {

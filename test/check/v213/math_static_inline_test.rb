@@ -93,6 +93,26 @@ class MathStaticInlineTest < Minitest::Test
     assert_includes out, "<pre><code>\n\\[b^2\\]\n</code></pre>"
     assert_includes out, "<figure class=\"mt-figure mt-math\"><div class=\"mt-figure-scroll\" tabindex=\"0\" role=\"region\" aria-label=\"Formula 2\"><math display=\"block\"><mi>c</mi></math></div></figure>"
   end
+
+  def test_liquid_template_renders_kramdown_single_dollar_inline_math
+    html = "<p>Inline $E = mc^2$, cost $5 and $ 10, code <code>$y$</code>, pre <pre>$z$</pre>, attr <a title=\"$a$\">t</a>.</p>\n\\[a^2\\]"
+    tpl = Liquid::Template.parse(MATH_TPL)
+    out = tpl.render(
+      "include" => { "html" => html },
+      "page" => { "path" => "papers/a.md", "math_key" => "a" },
+      "site" => { "data" => { "math" => { "a" => [
+        { "html" => "<math><mi>E</mi></math>" },
+        { "html" => "<math display=\"block\"><mi>a</mi></math>" },
+      ] } } },
+      "mt_t_math_label" => "Formula [n]",
+    )
+    assert_includes out, "<span class=\"mt-math-inline\"><math><mi>E</mi></math></span>"
+    assert_includes out, "cost $5 and $ 10"
+    assert_includes out, "<code>$y$</code>"
+    assert_includes out, "<pre>$z$</pre>"
+    assert_includes out, "<a title=\"$a$\">t</a>"
+    assert_includes out, "<figure class=\"mt-figure mt-math\"><div class=\"mt-figure-scroll\" tabindex=\"0\" role=\"region\" aria-label=\"Formula 2\"><math display=\"block\"><mi>a</mi></math></div></figure>"
+  end
 end
 
 class MathStaticInlineCheckerTest < CheckerCase

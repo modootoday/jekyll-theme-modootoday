@@ -28,6 +28,7 @@ pub(crate) fn maybe_transform(
     html: String,
     image_dims: &BTreeMap<String, [u32; 2]>,
     baseurl: &str,
+    page_url: &str,
 ) -> String {
     const MARKERS: [&str; 5] = ["[!", "status:", "tag:", "kbd:", "<p><img "];
     let has_img = !image_dims.is_empty() && html.contains("<img ");
@@ -44,6 +45,7 @@ pub(crate) fn maybe_transform(
         icons: Default::default(),
         image_dims: image_dims.clone(),
         baseurl: baseurl.to_owned(),
+        page_url: page_url.to_owned(),
     };
     transform_html(&req).html
 }

@@ -125,5 +125,22 @@ class ImageDimsTest < StubsCase
     assert_includes out, '<img data-src="/docs/assets/images/foo.png" alt="Data src">'
     assert_includes out, '<img src="/docs2/assets/images/foo.png" alt="Wrong base">'
     assert_includes out, '<img src="/docs/assets/missing.png" alt="Missing">'
+
+    rel_dims = {
+      "/assets/images/docs-pipeline.svg" => { "w" => 960, "h" => 360 },
+      "/assets/images/diagram.svg" => { "w" => 800, "h" => 400 }
+    }
+    rel_html = <<~HTML
+      <p><img src="../assets/images/docs-pipeline.svg" alt="Pipe"></p>
+      <p><img src="https://cdn.example/x.png" alt="Ext"></p>
+      <p><img src="data:image/png;base64,AA==" alt="Data"></p>
+    HTML
+    guide_out = tpl.render({ "site" => { "data" => { "image_dims" => rel_dims } }, "page" => { "url" => "/guide/" }, "include" => { "html" => rel_html } })
+    assert_includes guide_out, '<img width="960" height="360" decoding="async" src="../assets/images/docs-pipeline.svg" alt="Pipe">'
+    assert_includes guide_out, '<img src="https://cdn.example/x.png" alt="Ext">'
+    assert_includes guide_out, '<img src="data:image/png;base64,AA==" alt="Data">'
+
+    paper_out = tpl.render({ "site" => { "data" => { "image_dims" => rel_dims } }, "page" => { "url" => "/papers/reading-on-paper/" }, "include" => { "html" => '<p><img src="../../assets/images/diagram.svg" alt="Diag"></p>' } })
+    assert_includes paper_out, '<img width="800" height="400" decoding="async" src="../../assets/images/diagram.svg" alt="Diag">'
   end
 end

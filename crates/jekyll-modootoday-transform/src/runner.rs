@@ -28,6 +28,8 @@ pub struct TransformRequest {
     pub image_dims: BTreeMap<String, [u32; 2]>,
     #[serde(default)]
     pub baseurl: String,
+    #[serde(default)]
+    pub page_url: String,
 }
 
 fn default_true() -> bool {
@@ -50,7 +52,7 @@ pub fn transform_html(req: &TransformRequest) -> TransformResult {
         out = transform_kbd(&out);
     }
     if !req.image_dims.is_empty() {
-        out = transform_image_dims(&out, &req.image_dims, &req.baseurl);
+        out = transform_image_dims(&out, &req.image_dims, &req.baseurl, &req.page_url);
     }
     if req.figure {
         out = transform_figures(&out, req.paper_print, &req.labels);

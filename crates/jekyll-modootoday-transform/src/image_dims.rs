@@ -5,11 +5,13 @@ const MARKER: &str = "<img ";
 /// Injects `width="W" height="H" decoding="async"` onto `<img>` tags matching `image_dims`.
 ///
 /// No-op when `image_dims` is empty. Skips tags with `width=` or `height=`,
-/// strips `?query`, `#hash`, and matching `baseurl` prefix before lookup.
+/// strips `?query`/`#hash`, resolves relative paths against `page_url`, and strips
+/// matching `baseurl` prefix before lookup.
 pub fn transform_image_dims(
     html: &str,
     image_dims: &BTreeMap<String, [u32; 2]>,
     baseurl: &str,
+    page_url: &str,
 ) -> String {
     if image_dims.is_empty() || !html.contains(MARKER) {
         return html.to_owned();
@@ -32,7 +34,7 @@ pub fn transform_image_dims(
             None
         } else {
             attr_value(tag, "src")
-                .and_then(|src| image_dims.get(normalize_key(src, base)))
+                .and_then(|src| image_dims.get(normalize_key(src, base, page_url).as_str()))
                 .filter(|[w, h]| *w > 0 && *h > 0)
         };
         let Some(&[w, h]) = dims else {
@@ -52,17 +54,51 @@ pub fn transform_image_dims(
     out
 }
 
-fn normalize_key<'a>(src: &'a str, base: &str) -> &'a str {
+fn normalize_key(src: &str, base: &str, page_url: &str) -> String {
     let no_q = src.split('?').next().unwrap_or(src);
     let clean = no_q.split('#').next().unwrap_or(no_q);
-    if !base.is_empty()
-        && clean.starts_with(base)
-        && clean.as_bytes().get(base.len()) == Some(&b'/')
+    let resolved = if !clean.is_empty()
+        && !clean.starts_with('/')
+        && !clean.contains("://")
+        && !clean
+            .get(..5)
+            .is_some_and(|p| p.eq_ignore_ascii_case("data:"))
     {
-        &clean[base.len()..]
+        resolve_relative(clean, page_url)
     } else {
-        clean
+        clean.to_owned()
+    };
+    if !base.is_empty()
+        && resolved.starts_with(base)
+        && resolved.as_bytes().get(base.len()) == Some(&b'/')
+    {
+        resolved[base.len()..].to_owned()
+    } else {
+        resolved
     }
+}
+
+fn resolve_relative(rel: &str, page_url: &str) -> String {
+    let p = if page_url.is_empty() { "/" } else { page_url };
+    let dir = if p.ends_with('/') {
+        p
+    } else {
+        match p.rfind('/') {
+            Some(i) => &p[..=i],
+            None => "/",
+        }
+    };
+    let mut stack: Vec<&str> = Vec::new();
+    for seg in dir.split('/').chain(rel.split('/')) {
+        match seg {
+            "" | "." => {}
+            ".." => {
+                stack.pop();
+            }
+            s => stack.push(s),
+        }
+    }
+    format!("/{}", stack.join("/"))
 }
 
 fn find_attr_val<'a>(tag: &'a str, name: &str) -> Option<&'a str> {

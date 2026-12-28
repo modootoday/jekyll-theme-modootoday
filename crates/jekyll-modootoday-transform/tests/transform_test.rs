@@ -13,6 +13,7 @@ fn base_req(html: &str) -> TransformRequest {
         icons: BTreeMap::new(),
         image_dims: BTreeMap::new(),
         baseurl: String::new(),
+        page_url: String::new(),
     }
 }
 
@@ -201,4 +202,42 @@ fn image_dims_json_roundtrip_and_noop_when_absent() {
     let noop =
         transform_html_json(r#"{"html":"<p><img src=\"/img/a.avif\" alt=\"A\"></p>"}"#).unwrap();
     assert!(!noop.changed);
+}
+
+#[test]
+fn resolves_relative_image_dims_against_page_url_and_skips_external() {
+    let mut req = base_req(
+        "<p><img src=\"../assets/images/docs-pipeline.svg\" alt=\"Pipe\"></p>\n\
+         <p><img src=\"../../assets/images/diagram.svg\" alt=\"Diag\"></p>\n\
+         <p><img src=\"../../../../../assets/images/diagram.svg\" alt=\"Clamp\"></p>\n\
+         <p><img src=\"https://cdn.example/a.png\" alt=\"Ext\"></p>\n\
+         <p><img src=\"data:image/png;base64,AA==\" alt=\"Data\"></p>\n",
+    );
+    req.page_url = "/papers/reading-on-paper/".into();
+    req.image_dims
+        .insert("/assets/images/docs-pipeline.svg".into(), [960, 360]);
+    req.image_dims
+        .insert("/assets/images/diagram.svg".into(), [800, 400]);
+
+    let res = transform_html(&req);
+    assert!(res.html.contains(
+        "<img width=\"800\" height=\"400\" decoding=\"async\" src=\"../../assets/images/diagram.svg\" alt=\"Diag\">"
+    ));
+    assert!(res.html.contains(
+        "<img width=\"800\" height=\"400\" decoding=\"async\" src=\"../../../../../assets/images/diagram.svg\" alt=\"Clamp\">"
+    ));
+    assert!(res
+        .html
+        .contains("<img src=\"https://cdn.example/a.png\" alt=\"Ext\">"));
+    assert!(res
+        .html
+        .contains("<img src=\"data:image/png;base64,AA==\" alt=\"Data\">"));
+
+    let mut guide_req =
+        base_req("<p><img src=\"../assets/images/docs-pipeline.svg\" alt=\"Pipe\"></p>");
+    guide_req.page_url = "/guide/".into();
+    guide_req.image_dims = req.image_dims.clone();
+    assert!(transform_html(&guide_req).html.contains(
+        "<img width=\"960\" height=\"360\" decoding=\"async\" src=\"../assets/images/docs-pipeline.svg\" alt=\"Pipe\">"
+    ));
 }
