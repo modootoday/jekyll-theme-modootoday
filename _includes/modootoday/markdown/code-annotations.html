@@ -1,0 +1,123 @@
+{%- comment -%}md-components v1 — opt-in syntax-preserving code annotations (modootoday.code_annotations: true).
+  Linear single-pass scan over lines inside <pre class="highlight"><code>...</code></pre>.
+  Supports trailing //, #, --, /* ... */, <!-- ... --> (plain or Rouge <span class="c...">...</span>) markers:
+  [!code ++], [!code --], [!code highlight], [!code focus].{%- endcomment -%}
+{%- assign _ca_h = include.html -%}
+{%- if _ca_h contains "[!code " and _ca_h contains '<pre class="highlight' -%}
+{%- assign _ca_nl = "
+" -%}
+{%- assign _ca_sent = "@@MT_CA_END@@" -%}
+{%- assign _ca_bits = _ca_h | split: '<pre class="highlight' -%}
+{%- capture _ca_h -%}{{ _ca_bits[0] }}{%- for _ca_b in _ca_bits offset: 1 -%}
+{%- assign _ca_lead = _ca_b | slice: 0, 1 -%}
+{%- assign _ca_pre_close = _ca_b | split: ">" | first -%}
+{%- assign _ca_pfx_len = _ca_pre_close.size | plus: 7 -%}
+{%- assign _ca_pfx = _ca_b | slice: 0, _ca_pfx_len -%}
+{%- assign _ca_expect = _ca_pre_close | append: "><code>" -%}
+{%- if _ca_lead != '"' and _ca_lead != " " -%}<pre class="highlight{{ _ca_b }}
+{%- elsif _ca_pfx != _ca_expect -%}<pre class="highlight{{ _ca_b }}
+{%- else -%}
+{%- assign _ca_after = _ca_b | slice: _ca_pfx_len, _ca_b.size -%}
+{%- unless _ca_after contains "</code></pre>" -%}<pre class="highlight{{ _ca_b }}
+{%- else -%}
+{%- assign _ca_body = _ca_after | split: "</code></pre>" | first -%}
+{%- unless _ca_body contains "[!code " -%}<pre class="highlight{{ _ca_b }}
+{%- else -%}
+{%- assign _ca_tail_start = _ca_body.size | plus: 13 -%}
+{%- assign _ca_tail = _ca_after | slice: _ca_tail_start, _ca_after.size -%}
+{%- assign _ca_end_nl = false -%}
+{%- assign _ca_last_ch = _ca_body | slice: -1, 1 -%}
+{%- if _ca_last_ch == _ca_nl -%}{%- assign _ca_end_nl = true -%}{%- endif -%}
+{%- assign _ca_lines = _ca_body | append: _ca_sent | split: _ca_nl -%}
+{%- assign _ca_any = false -%}{%- assign _ca_focus = false -%}
+{%- capture _ca_out -%}{%- for _ca_raw in _ca_lines -%}
+{%- assign _ca_is_sent = false -%}{%- assign _ca_l = _ca_raw -%}
+{%- if forloop.last -%}
+  {%- if _ca_raw == _ca_sent -%}{%- assign _ca_is_sent = true -%}
+  {%- else -%}{%- assign _ca_slen = _ca_raw.size | minus: _ca_sent.size -%}{%- assign _ca_l = _ca_raw | slice: 0, _ca_slen -%}
+  {%- endif -%}
+{%- endif -%}
+{%- unless _ca_is_sent -%}
+{%- assign _ca_cls = "" -%}{%- assign _ca_clean = _ca_l -%}
+{%- if _ca_l contains "[!code " -%}
+  {%- assign _ca_t = _ca_l | rstrip -%}{%- assign _ca_matched = false -%}
+  {%- assign _ca_end7 = _ca_t | slice: -7, 7 -%}
+  {%- if _ca_end7 == "</span>" and _ca_t contains '<span class="c' -%}
+    {%- assign _ca_lc = _ca_t | split: '<span class="c' | last -%}
+    {%- assign _ca_c0 = _ca_lc | slice: 0, 2 -%}{%- assign _ca_c1 = _ca_lc | slice: 0, 3 -%}
+    {%- assign _ca_coff = 0 -%}
+    {%- if _ca_c0 == '">' -%}{%- assign _ca_coff = 2 -%}
+    {%- elsif _ca_c1 == '1">' or _ca_c1 == 'm">' or _ca_c1 == 's">' or _ca_c1 == 'd">' or _ca_c1 == 'p">' or _ca_c1 == 'h">' -%}{%- assign _ca_coff = 3 -%}
+    {%- endif -%}
+    {%- if _ca_coff > 0 -%}
+      {%- assign _ca_ilen = _ca_lc.size | minus: _ca_coff | minus: 7 -%}
+      {%- assign _ca_in = _ca_lc | slice: _ca_coff, _ca_ilen | strip -%}
+      {%- unless _ca_in contains "</span>" -%}
+        {%- assign _ca_core = "" -%}
+        {%- assign _ca_p1 = _ca_in | slice: 0, 1 -%}{%- assign _ca_p2 = _ca_in | slice: 0, 2 -%}
+        {%- assign _ca_p4 = _ca_in | slice: 0, 4 -%}{%- assign _ca_p7 = _ca_in | slice: 0, 7 -%}
+        {%- assign _ca_s2 = _ca_in | slice: -2, 2 -%}{%- assign _ca_s3 = _ca_in | slice: -3, 3 -%}{%- assign _ca_s6 = _ca_in | slice: -6, 6 -%}
+        {%- if _ca_p2 == "//" or _ca_p2 == "--" -%}{%- assign _ca_core = _ca_in | slice: 2, _ca_in.size | strip -%}
+        {%- elsif _ca_p1 == "#" -%}{%- assign _ca_core = _ca_in | slice: 1, _ca_in.size | strip -%}
+        {%- elsif _ca_in.size >= 4 and _ca_p2 == "/*" and _ca_s2 == "*/" -%}{%- assign _ca_cl = _ca_in.size | minus: 4 -%}{%- assign _ca_core = _ca_in | slice: 2, _ca_cl | strip -%}
+        {%- elsif _ca_in.size >= 13 and _ca_p7 == "&lt;!--" and _ca_s6 == "--&gt;" -%}{%- assign _ca_cl = _ca_in.size | minus: 13 -%}{%- assign _ca_core = _ca_in | slice: 7, _ca_cl | strip -%}
+        {%- elsif _ca_in.size >= 7 and _ca_p4 == "<!--" and _ca_s3 == "-->" -%}{%- assign _ca_cl = _ca_in.size | minus: 7 -%}{%- assign _ca_core = _ca_in | slice: 4, _ca_cl | strip -%}
+        {%- endif -%}
+        {%- case _ca_core -%}
+          {%- when "[!code ++]" -%}{%- assign _ca_cls = " mt-cl-add" -%}{%- assign _ca_matched = true -%}
+          {%- when "[!code --]" -%}{%- assign _ca_cls = " mt-cl-del" -%}{%- assign _ca_matched = true -%}
+          {%- when "[!code highlight]" -%}{%- assign _ca_cls = " mt-cl-hl" -%}{%- assign _ca_matched = true -%}
+          {%- when "[!code focus]" -%}{%- assign _ca_cls = " mt-cl-focus" -%}{%- assign _ca_matched = true -%}{%- assign _ca_focus = true -%}
+        {%- endcase -%}
+        {%- if _ca_matched -%}
+          {%- assign _ca_plen = _ca_t.size | minus: _ca_lc.size | minus: 14 -%}
+          {%- assign _ca_clean = _ca_t | slice: 0, _ca_plen | rstrip -%}
+        {%- endif -%}
+      {%- endunless -%}
+    {%- endif -%}
+  {%- endif -%}
+  {%- unless _ca_matched -%}
+    {%- assign _ca_am = _ca_t | split: "[!code " | last -%}
+    {%- assign _ca_tok = _ca_am | split: "]" | first -%}
+    {%- if _ca_am contains "]" -%}
+      {%- if _ca_tok == "++" or _ca_tok == "--" or _ca_tok == "highlight" or _ca_tok == "focus" -%}
+        {%- assign _ca_ts = _ca_tok.size | plus: 1 -%}
+        {%- assign _ca_after_m = _ca_am | slice: _ca_ts, _ca_am.size | strip -%}
+        {%- assign _ca_blen = _ca_t.size | minus: _ca_am.size | minus: 7 -%}
+        {%- assign _ca_bef = _ca_t | slice: 0, _ca_blen | rstrip -%}
+        {%- assign _ca_cs = 0 -%}
+        {%- assign _ca_b1 = _ca_bef | slice: -1, 1 -%}{%- assign _ca_b2 = _ca_bef | slice: -2, 2 -%}
+        {%- assign _ca_b4 = _ca_bef | slice: -4, 4 -%}{%- assign _ca_b7 = _ca_bef | slice: -7, 7 -%}
+        {%- if _ca_after_m == "" -%}
+          {%- if _ca_b2 == "//" or _ca_b2 == "--" -%}{%- assign _ca_cs = 2 -%}
+          {%- elsif _ca_b1 == "#" -%}{%- assign _ca_cs = 1 -%}{%- endif -%}
+        {%- elsif _ca_after_m == "*/" and _ca_b2 == "/*" -%}{%- assign _ca_cs = 2 -%}
+        {%- elsif _ca_after_m == "--&gt;" and _ca_b7 == "&lt;!--" -%}{%- assign _ca_cs = 7 -%}
+        {%- elsif _ca_after_m == "-->" and _ca_b4 == "<!--" -%}{%- assign _ca_cs = 4 -%}
+        {%- endif -%}
+        {%- if _ca_cs > 0 -%}
+          {%- assign _ca_ml = _ca_bef.size | minus: _ca_cs -%}
+          {%- assign _ca_clean = _ca_bef | slice: 0, _ca_ml | rstrip -%}
+          {%- case _ca_tok -%}
+            {%- when "++" -%}{%- assign _ca_cls = " mt-cl-add" -%}
+            {%- when "--" -%}{%- assign _ca_cls = " mt-cl-del" -%}
+            {%- when "highlight" -%}{%- assign _ca_cls = " mt-cl-hl" -%}
+            {%- when "focus" -%}{%- assign _ca_cls = " mt-cl-focus" -%}{%- assign _ca_focus = true -%}
+          {%- endcase -%}
+          {%- assign _ca_matched = true -%}
+        {%- endif -%}
+      {%- endif -%}
+    {%- endif -%}
+  {%- endunless -%}
+  {%- if _ca_matched -%}{%- assign _ca_any = true -%}{%- endif -%}
+{%- endif -%}
+<span class="mt-cl{{ _ca_cls }}">{{ _ca_clean }}</span>{%- if _ca_end_nl or forloop.last == false -%}{{ _ca_nl }}{%- endif -%}
+{%- endunless -%}
+{%- endfor -%}{%- endcapture -%}
+{%- if _ca_any -%}
+<pre class="highlight{% if _ca_focus %} mt-code-focus{% endif %}{{ _ca_pre_close }}><code>{{ _ca_out }}</code></pre>{{ _ca_tail }}
+{%- else -%}<pre class="highlight{{ _ca_b }}{%- endif -%}
+{%- endunless -%}{%- endunless -%}{%- endif -%}
+{%- endfor -%}{%- endcapture -%}
+{%- endif -%}
+{{ _ca_h }}{%- comment -%}{%- endcomment -%}

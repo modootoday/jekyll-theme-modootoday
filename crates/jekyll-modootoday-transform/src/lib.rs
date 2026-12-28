@@ -5,6 +5,7 @@
 
 pub mod alerts;
 pub mod badges;
+pub mod code_annotations;
 pub mod figures;
 pub mod image_dims;
 pub mod kbd;

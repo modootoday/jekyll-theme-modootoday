@@ -16,4 +16,7 @@
 <pre class="highlight" tabindex="0" data-mt-line="{{ _k }}">{{ _b }}
 {%- endfor -%}{%- endcapture -%}
 {%- endif -%}
+{%- if site.modootoday.code_annotations == true and _x contains "[!code " and _x contains '<pre class="highlight' -%}
+{%- capture _x %}{% include modootoday/markdown/code-annotations.html html=_x %}{% endcapture -%}
+{%- endif -%}
 {{ _x }}
