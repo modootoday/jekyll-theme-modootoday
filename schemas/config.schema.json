@@ -176,6 +176,9 @@
         "chart": {
           "type": "object"
         },
+        "code_annotations": {
+          "type": "boolean"
+        },
         "code_run": {
           "type": "boolean"
         },

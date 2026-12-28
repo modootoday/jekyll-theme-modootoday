@@ -29,6 +29,7 @@ module Modootoday
       Schema.register(Key.new(name: "backlinks_graph", type: :enum, enum: [true, false, "global"],
                               check: backlinks_graph_on, message: "must be true, false, or global"))
       Schema.register(Key.new(name: "code_run", type: :bool, message: "must be true or false"))
+      Schema.register(Key.new(name: "code_annotations", type: :bool, message: "must be true or false"))
       Schema.register(Key.new(name: "doc_reading_time", type: :bool, message: "must be true or false"))
       # print: true links chrome/print.css; a map {size, header, footer, pdf} also links the paged print extensions.
       print_text = lambda do |ctx, path, key, val|

@@ -40,6 +40,7 @@ pub(crate) fn maybe_transform(
         badges: true,
         kbd: true,
         figure: true,
+        code_annotations: false,
         paper_print: false,
         labels: Default::default(),
         icons: Default::default(),
