@@ -2,7 +2,7 @@
 lang: ko
 permalink: /ko/reference/api/
 translation_of: true
-source_rev: sha256:ed7ea4f598ce
+source_rev: sha256:e92eb2424db5
 nav_order: 10
 title: 공개 API
 description: 이 테마가 사이트용으로 문서화한 이름, 클래스, include, 파일을 정리합니다. 이들은 메이저 버전 안에서 그대로 유지되며, 바뀌는 방식도 설명합니다.

@@ -1,10 +1,11 @@
 ---
 lang: ko
 permalink: /ko/recipes/docs/code-annotations/
+source_rev: sha256:c15c36560cd0
 translation_of: true
 nav_order: 130
 title: 코드 주석
-description: JavaScript 없이 표준 후행 주석만으로 구문 강조된 코드 블록의 추가·삭제·강조·포커스 줄을 표시합니다.
+description: JavaScript 없이 표준 후행 주석만으로 구문 강조된 코드 블록의 추가·삭제·강조·포커스 줄을 표시하고 Rouge 토큰을 그대로 보존하는 선택형 설정입니다.
 last_modified_at: 2026-12-28T19:51:55+00:00
 ---
 # 코드 주석

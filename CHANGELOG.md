@@ -20,6 +20,9 @@ The content rules have their own version header (`md-components v1`) in [RULES.m
 
 - Forward image_dims in TransformBridge and right-size 8 JS caps
 - Resolve verifier P1/P2 audit findings and refresh generated manifests
+
+### Security
+
 - Tighten double-encoded %2f and top-level JWKS secret checks
 
 ## [2.14.1] - 2026-12-28
