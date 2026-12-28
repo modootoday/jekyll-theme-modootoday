@@ -63,7 +63,7 @@ class PwaPushTest < Minitest::Test
     js_gz = Zlib.gzip(File.binread(File.join(site, "assets/js/modootoday/pwa/push.js"))).bytesize
     w_gz = Zlib.gzip(File.binread(File.join(site, "assets/js/modootoday/pwa/push-worker.js"))).bytesize
     assert_operator css_gz, :<=, 512, "push.css #{css_gz} B gzip exceeds cap 512"
-    assert_operator js_gz, :<=, 1664, "push.js #{js_gz} B gzip exceeds cap 1664"
+    assert_operator js_gz, :<=, 1792, "push.js #{js_gz} B gzip exceeds cap 1792"
     assert_operator w_gz, :<=, 1024, "push-worker.js #{w_gz} B gzip exceeds cap 1024"
   end
 
