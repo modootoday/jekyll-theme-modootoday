@@ -11,7 +11,7 @@ module Modootoday
       # (adr:modootoday/20261225233501).
       module PagesHidden
         SKIP_DIRS = %w[_site _includes _layouts _data vendor node_modules .git].freeze
-        WK_LAYOUTS = %w[mcp-card api-catalog agent-card security-txt speculation-rules tdmrep rsl].freeze
+        WK_LAYOUTS = %w[mcp-card api-catalog agent-card security-txt speculation-rules tdmrep rsl bot-auth].freeze
         EXTS = %w[.json .md .txt .xml .linkset].freeze
 
         module_function

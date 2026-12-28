@@ -16,7 +16,7 @@ module JekyllThemeModootoday
         twin redirect error null none
         archive author changelog events hub integrations jobs json-feed
         portfolio roadmap sponsors team
-        agent-card api-catalog indexnow mcp-card robots rsl security-txt
+        agent-card api-catalog bot-auth indexnow mcp-card robots rsl security-txt
         speculation-rules tdmrep
       ].freeze
 

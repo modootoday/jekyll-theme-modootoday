@@ -2,21 +2,32 @@
   Each highlighted pre is focusable (it scrolls) and carries data-mt-line: its first line's width in 8ch steps
   (1-16, x beyond; non-ASCII counts 2ch), so the copy button's strip appears only where that line reaches it.{%- endcomment -%}
 {%- assign _x = include.html -%}
-{%- assign _key = '<pre class="highlight">' -%}
+{%- assign _key = '<pre class="highlight' -%}
 {%- if _x contains _key -%}
 {%- assign _nl = "
 " -%}
 {%- assign _bits = _x | split: _key -%}
 {%- capture _x -%}{{ _bits[0] }}{%- for _b in _bits offset: 1 -%}
-{%- assign _l = _b | split: _nl | first | strip_html | replace: "&lt;", "<" | replace: "&gt;", ">" | replace: "&quot;", '"' | replace: "&#39;", "'" | replace: "&amp;", "&" -%}
+{%- assign _c0 = _b | slice: 0, 1 -%}
+{%- if _c0 == '"' or _c0 == ' ' -%}
+{%- if _b contains '>' -%}
+{%- assign _head = _b | split: '>' | first -%}
+{%- assign _rest = _b | remove_first: _head | remove_first: '>' -%}
+{%- if _head contains 'data-mt-line=' -%}
+<pre class="highlight{{ _b }}
+{%- else -%}
+{%- assign _l = _rest | split: _nl | first | strip_html | replace: "&lt;", "<" | replace: "&gt;", ">" | replace: "&quot;", '"' | replace: "&#39;", "'" | replace: "&amp;", "&" -%}
 {%- assign _w = 0 -%}
 {%- assign _cs = _l | split: "" -%}
 {%- for _ch in _cs limit: 130 -%}{%- if _ch > "~" -%}{%- assign _w = _w | plus: 2 -%}{%- else -%}{%- assign _w = _w | plus: 1 -%}{%- endif -%}{%- endfor -%}
 {%- assign _k = _w | plus: 7 | divided_by: 8 -%}{%- if _k > 16 -%}{%- assign _k = "x" -%}{%- endif -%}
-<pre class="highlight" tabindex="0" data-mt-line="{{ _k }}">{{ _b }}
+<pre class="highlight{{ _head }} tabindex="0" data-mt-line="{{ _k }}">{{ _rest }}
+{%- endif -%}
+{%- else -%}<pre class="highlight{{ _b }}{%- endif -%}
+{%- else -%}<pre class="highlight{{ _b }}{%- endif -%}
 {%- endfor -%}{%- endcapture -%}
 {%- endif -%}
 {%- if site.modootoday.code_annotations == true and _x contains "[!code " and _x contains '<pre class="highlight' -%}
-{%- capture _x %}{% include modootoday/markdown/code-annotations.html html=_x %}{% endcapture -%}
+{%- capture _x %}{% include modootoday/markdown/code/annotations.html html=_x %}{% endcapture -%}
 {%- endif -%}
 {{ _x }}

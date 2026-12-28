@@ -5,7 +5,7 @@ translation_of: true
 nav_order: 130
 title: コード注釈
 description: JavaScript なしで標準の末尾コメントだけを使い、構文ハイライトされたコードブロックの追加・削除・強調・フォーカス行を表示します。
-last_modified_at: 2026-12-28T19:50:00+00:00
+last_modified_at: 2026-12-28T19:51:55+00:00
 ---
 # コード注釈
 
@@ -57,8 +57,8 @@ modootoday:
 
 ## 4. Liquid と Rust のパリティ
 
-- **Track A（純粋 Liquid）**: `_includes/modootoday/markdown/code-annotations.html` が `_includes/modootoday/markdown/code.html` に接続され、単一の線形走査を行います。
-- **Track B（ネイティブ変換）**: `TransformBridge`（`lib/jekyll_theme_modootoday/build/transform_bridge.rb`）が `"code_annotations": true` を `jekyll-modootoday-transform`（`crates/jekyll-modootoday-transform/src/code_annotations.rs`）へ転送します。
+- **Track A（純粋 Liquid）**: `_includes/modootoday/markdown/code/annotations.html` が `_includes/modootoday/markdown/code.html` に接続され、単一の線形走査を行います。
+- **Track B（ネイティブ変換）**: `TransformBridge`（`lib/jekyll_theme_modootoday/build/transform_bridge.rb`）が `"code_annotations": true` を `jekyll-modootoday-transform`（`crates/jekyll-modootoday-transform/src/code_annotations.rs`）へ転送します。単独の `jekyll-modootoday build` は v2.15.0 では `code_annotations` を無効のまま維持します。
 - **スタイル**: `src/components/content/code/style.scss`（`_sass/modootoday/components/content/_code.scss` に投影）がインラインスクリプト・スタイルなしでライト・ダーク・`forced-colors: active` モードに対応します。
 
 関連ページ: [設定ガイド](../../guides/configuration.ja.md)、[公開 API](../../reference/api.ja.md)。

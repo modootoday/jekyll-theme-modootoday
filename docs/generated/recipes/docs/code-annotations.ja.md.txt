@@ -1,0 +1,7 @@
+---
+layout: twin
+twin_of: code-annotations.ja.md
+lang: ja
+path: recipes/docs/code-annotations.ja.md.txt
+permalink: /ja/recipes/docs/code-annotations/index.md
+---

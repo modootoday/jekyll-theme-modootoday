@@ -1,6 +1,7 @@
 # frozen_string_literal: true
 
 require "json"
+require "uri"
 require_relative "../../build/marketplace/paths"
 
 module Modootoday
@@ -10,7 +11,8 @@ module Modootoday
       module BotAuth
         SKIP = %r{(^|/)(_site|_includes|_layouts|_data|vendor|node_modules)/}
         VALID_KTY = %w[OKP EC RSA].freeze
-        PRIVATE_MEMBERS = %w[d p q dp dq qi oth].freeze
+        PRIVATE_MEMBERS = %w[d p q dp dq qi oth k].freeze
+        PEM_PRIVATE_RE = /-----BEGIN [A-Z0-9 ]*PRIVATE KEY-----/
         CTRL_RE = /[\x00-\x1f\x7f]/
 
         module_function
@@ -41,10 +43,13 @@ module Modootoday
         end
 
         def read_fm(path)
-          head = File.read(path, 4096, encoding: "UTF-8")
-          return nil unless head&.start_with?("---")
+          raw = File.binread(path).force_encoding("UTF-8")
+          return nil unless raw.valid_encoding?
 
-          Markdown.fm(File.read(path, encoding: "UTF-8"))
+          clean = raw.delete_prefix("\uFEFF")
+          return nil unless clean.start_with?("---")
+
+          Markdown.fm(clean)
         rescue StandardError
           nil
         end
@@ -53,27 +58,51 @@ module Modootoday
           val.is_a?(String) && !val.strip.empty? && !val.match?(CTRL_RE)
         end
 
+        def safe_https_url?(val)
+          return false unless safe_nonempty?(val)
+
+          u = URI.parse(val)
+          u.is_a?(URI::HTTPS) && u.host && !u.host.empty? && u.userinfo.nil?
+        rescue URI::InvalidURIError
+          false
+        end
+
+        def scan_secrets(ctx, where, node)
+          case node
+          when Hash
+            node.each do |k, v|
+              ks = k.to_s
+              ctx.errs << "#{where}: private key member '#{ks}' is forbidden in public bot-auth JWKS" if PRIVATE_MEMBERS.include?(ks)
+              scan_secrets(ctx, "#{where}.#{ks}", v)
+            end
+          when Array
+            node.each_with_index { |v, i| scan_secrets(ctx, "#{where}[#{i}]", v) }
+          when String
+            ctx.errs << "#{where}: PEM private key material is forbidden in public bot-auth JWKS" if node.match?(PEM_PRIVATE_RE)
+          end
+        end
+
         def validate_jwk(ctx, where, key)
           return ctx.errs << "#{where}: JWK entry must be a mapping" unless key.is_a?(Hash)
 
-          str_keys = key.keys.map(&:to_s)
-          PRIVATE_MEMBERS.each do |priv|
-            if str_keys.include?(priv)
-              ctx.errs << "#{where}: private key member '#{priv}' is forbidden in public bot-auth JWKS"
-            end
-          end
-
-          kty = key["kty"]
+          scan_secrets(ctx, where, key)
+          norm = key.transform_keys(&:to_s)
+          kty = norm["kty"]
           unless safe_nonempty?(kty) && VALID_KTY.include?(kty)
             return ctx.errs << "#{where}: kty must be one of #{VALID_KTY.join(', ')} (got #{kty.inspect})"
           end
 
           required = kty == "RSA" ? %w[n e] : %w[crv x]
           required.each do |field|
-            ctx.errs << "#{where}: #{kty} JWK requires non-empty #{field}" unless safe_nonempty?(key[field])
+            ctx.errs << "#{where}: #{kty} JWK requires non-empty #{field}" unless safe_nonempty?(norm[field])
           end
-          ctx.errs << "#{where}: EC JWK y must be a non-empty string" if kty == "EC" && key.key?("y") && !safe_nonempty?(key["y"])
-          ctx.errs << "#{where}: kid must be a non-empty string without control chars" if key.key?("kid") && !safe_nonempty?(key["kid"])
+          ctx.errs << "#{where}: EC JWK y must be a non-empty string" if kty == "EC" && norm.key?("y") && !safe_nonempty?(norm["y"])
+          ctx.errs << "#{where}: kid must be a non-empty string without control chars" if norm.key?("kid") && !safe_nonempty?(norm["kid"])
+          %w[jku x5u].each do |url_field|
+            if norm.key?(url_field) && !safe_https_url?(norm[url_field])
+              ctx.errs << "#{where}: #{url_field} must be an https URL without userinfo or control chars"
+            end
+          end
         end
 
         def validate_keys(ctx, where, keys)

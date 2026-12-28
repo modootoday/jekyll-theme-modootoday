@@ -12,7 +12,7 @@ sections:
   - head
   - i18n
   - registry
-last_modified_at: 2026-12-27T20:50:31+00:00
+last_modified_at: 2026-12-28T19:51:55+00:00
 ---
 # 設定
 
@@ -34,7 +34,7 @@ modootoday:
 |---|---|---|
 | `badges` | `true` | ステータスのコードスパンをバッジで表示する。`false` ならコードのまま。 |
 | `code_theme` | `theme` | コードブロックの色。テーマの色(`theme`)か GitHub の色(`github`)を選ぶ。[コードの色](customize.ja.md#コードの色)を参照。 |
-| `code_annotations` | `false` | **2.15** JavaScript なし・構文保持の任意のコード行注釈（`_includes/modootoday/markdown/code-annotations.html`、Rust `TransformRequest` パリティ）。`<pre class="highlight"><code>...</code></pre>` 内の末尾コメント（`//`、`#`、`--`、`/* ... */`、`<!-- ... -->`、平文または Rouge `<span class="c...">`）から `[!code ++]`、`[!code --]`、`[!code highlight]`、`[!code focus]` を走査する。[コード注釈](../recipes/docs/code-annotations.ja.md)を参照。 |
+| `code_annotations` | `false` | **2.15** JavaScript なし・構文保持の任意のコード行注釈（`_includes/modootoday/markdown/code/annotations.html`、Rust `TransformRequest` パリティ）。`<pre class="highlight"><code>...</code></pre>` 内の末尾コメント（`//`、`#`、`--`、`/* ... */`、`<!-- ... -->`、平文または Rouge `<span class="c...">`）から `[!code ++]`、`[!code --]`、`[!code highlight]`、`[!code focus]` を走査する。[コード注釈](../recipes/docs/code-annotations.ja.md)を参照。 |
 | `code_run` | `false` | **2.10** 任意のサンドボックス JavaScript コンソール実行機能（`[data-code-run]`、`content/code-run.js`）。初回読み込み時の iframe・実行はなく、実行時に `<iframe sandbox="allow-scripts" referrerpolicy="no-referrer">`（`allow-same-origin` なし）、Trusted Types `modootoday-code-run`、`3000ms` タイムアウト、`role="status"` 内の `textContent` のみの出力、停止・消去・Esc 操作を提供する。 |
 | `color` | なし | **1.11** 三つの色の入力。`accent`(`#hex` の色)、`neutral`(`neutral`、`warm`、`cool`)、`contrast`(`standard`、`more`)。[ブランドトークン](../recipes/brand-tokens.ja.md#三つの色の入力)を参照。 |
 | `color_scheme` | `auto` | ライト・ダークの表示。`auto` は端末に合わせ、`auto-dark`・`auto-light` は開始時の表示を、`light`・`dark` は固定の表示を決める。 |

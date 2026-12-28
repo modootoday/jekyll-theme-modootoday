@@ -5,7 +5,7 @@ translation_of: true
 nav_order: 130
 title: 코드 주석
 description: JavaScript 없이 표준 후행 주석만으로 구문 강조된 코드 블록의 추가·삭제·강조·포커스 줄을 표시합니다.
-last_modified_at: 2026-12-28T19:50:00+00:00
+last_modified_at: 2026-12-28T19:51:55+00:00
 ---
 # 코드 주석
 
@@ -57,8 +57,8 @@ modootoday:
 
 ## 4. Liquid와 Rust 패리티
 
-- **Track A(순수 Liquid)**: `_includes/modootoday/markdown/code-annotations.html`이 `_includes/modootoday/markdown/code.html`에 연결되어 단일 선형 스캔을 수행합니다.
-- **Track B(네이티브 변환)**: `TransformBridge`(`lib/jekyll_theme_modootoday/build/transform_bridge.rb`)가 `"code_annotations": true`를 `jekyll-modootoday-transform`(`crates/jekyll-modootoday-transform/src/code_annotations.rs`)에 전달합니다.
+- **Track A(순수 Liquid)**: `_includes/modootoday/markdown/code/annotations.html`이 `_includes/modootoday/markdown/code.html`에 연결되어 단일 선형 스캔을 수행합니다.
+- **Track B(네이티브 변환)**: `TransformBridge`(`lib/jekyll_theme_modootoday/build/transform_bridge.rb`)가 `"code_annotations": true`를 `jekyll-modootoday-transform`(`crates/jekyll-modootoday-transform/src/code_annotations.rs`)에 전달합니다. 단독 `jekyll-modootoday build`는 v2.15.0에서 `code_annotations`를 비활성 상태로 유지합니다.
 - **스타일**: `src/components/content/code/style.scss`(`_sass/modootoday/components/content/_code.scss`로 투영)가 인라인 스크립트·스타일 없이 라이트, 다크, `forced-colors: active` 모드를 처리합니다.
 
 관련 문서: [설정 가이드](../../guides/configuration.ko.md), [공개 API](../../reference/api.ko.md).

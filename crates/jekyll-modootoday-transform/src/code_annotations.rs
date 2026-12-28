@@ -1,4 +1,4 @@
-//! Opt-in syntax-preserving code annotations matching `_includes/modootoday/markdown/code-annotations.html`.
+//! Opt-in syntax-preserving code annotations matching `_includes/modootoday/markdown/code/annotations.html`.
 //! Linear single-pass scan over lines inside `<pre class="highlight"><code>...</code></pre>`.
 
 const PRE_OPEN: &str = "<pre class=\"highlight";
