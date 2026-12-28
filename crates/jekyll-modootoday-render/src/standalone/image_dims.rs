@@ -40,7 +40,7 @@ pub(crate) fn parse_image_dims_yaml(yaml: &str) -> BTreeMap<String, [u32; 2]> {
         .map(str::trim)
         .filter(|l| !l.is_empty() && !l.starts_with('#') && *l != "{}")
         .filter_map(|l| {
-            let (k, r) = parse_key(l)?;
+            let (k, r) = parse_yaml_scalar(l, true)?;
             Some((k, parse_wh(r.trim()).filter(|[w, h]| *w > 0 && *h > 0)?))
         })
         .collect()
@@ -61,20 +61,38 @@ pub(crate) fn digest_image_dims(map: &BTreeMap<String, [u32; 2]>) -> String {
     sha256_hex(&buf)
 }
 
-fn parse_key(s: &str) -> Option<(String, &str)> {
+pub(crate) fn parse_yaml_scalar(s: &str, expect_colon: bool) -> Option<(String, &str)> {
     let (bytes, q) = (s.as_bytes(), *s.as_bytes().first()?);
     if q != b'"' && q != b'\'' {
-        let (k, r) = s.split_once(':')?;
-        return (!k.trim().is_empty()).then(|| (k.trim().to_owned(), r));
+        return if expect_colon {
+            let (k, r) = s.split_once(':')?;
+            (!k.trim().is_empty()).then(|| (k.trim().to_owned(), r))
+        } else {
+            Some((s.trim().to_owned(), ""))
+        };
     }
     let (mut out, mut i) = (String::new(), 1);
     while i < bytes.len() {
         let b = bytes[i];
-        if q == b'"' && b == b'\\' && matches!(bytes.get(i + 1), Some(b'"' | b'\\' | b'/')) {
-            out.push(bytes[i + 1] as char);
+        if q == b'"' && b == b'\\' {
+            let ch = match *bytes.get(i + 1)? {
+                b'"' => '"',
+                b'\\' => '\\',
+                b'/' => '/',
+                b'n' => '\n',
+                b'r' => '\r',
+                b't' => '\t',
+                _ => return None,
+            };
+            out.push(ch);
             i += 2;
         } else if b == q {
-            let r = s[i + 1..].trim_start().strip_prefix(':')?;
+            let tail = &s[i + 1..];
+            let r = if expect_colon {
+                tail.trim_start().strip_prefix(':')?
+            } else {
+                tail
+            };
             return (!out.is_empty()).then_some((out, r));
         } else {
             let c = s[i..].chars().next()?;

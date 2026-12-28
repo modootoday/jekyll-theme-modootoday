@@ -33,8 +33,12 @@ pub(crate) fn globals_present(
     cfg: &BuildConfig,
     prev_shards: [usize; 2],
     llms_full: bool,
+    shortlinks: &std::collections::BTreeMap<String, String>,
 ) -> bool {
     let p = dst.path();
+    let sl_ok = shortlinks
+        .keys()
+        .all(|id| p.join(format!("s/{id}/index.html")).is_file());
     let shards_ok = (2..=prev_shards[0]).all(|i| p.join(format!("sitemap-{i}.xml")).is_file());
     let feeds_ok = !cfg.emit_feeds
         || ["feed.xml", "feed.json", "robots.txt"]
@@ -51,6 +55,7 @@ pub(crate) fn globals_present(
         && feeds_ok
         && stand_ok
         && shards_ok
+        && sl_ok
 }
 
 #[allow(clippy::too_many_arguments)]
