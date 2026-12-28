@@ -13,6 +13,13 @@ Every release, newest first, with the opening words of each change. The full ent
 <!-- spec:docs-index:begin -->
 ## 2.14
 
+### [2.14.1](https://github.com/modootoday/jekyll-theme-modootoday/releases/tag/v2.14.1) – 2026-12-28
+
+2.14.1 fixes three issues discovered while dogfooding `2.14.0` across starter sites.
+
+- **Fixed (1)**
+  - Resolve filetree target-size, inline math, and relative image dims
+
 ### [2.14.0](https://github.com/modootoday/jekyll-theme-modootoday/releases/tag/v2.14.0) – 2026-12-27
 
 2.14.0 closes the `2.13.0` follow-ups (localizing `backlinks-global.js` with 7 new keys across all 30 locales / 327 keys, moving `backlinks-global.test.js` into `npm test`, and hardening `math.html` and `figures.rb`…

@@ -6,6 +6,12 @@ The content rules have their own version header (`md-components v1`) in [RULES.m
 
 ## [Unreleased]
 
+## [2.14.1] - 2026-12-28
+
+Visual: install pins update to `2.14.1` across docs home and install guides; docs `reference/changelog` gains the 2.14.1 entry; no unintended visual changes to starter demos.
+
+2.14.1 fixes three issues discovered while dogfooding `2.14.0` across starter sites. Collapsible `c: filetree` `<details><summary>` rows now enforce `min-block-size: 1.5rem` and `line-height: 1.75` to meet WCAG 2.2 2.5.8 target size (`>= 24px`). Static math (`modootoday.math.mode: static`) now renders single-line inline `$...$` expressions from Kramdown HTML via a linear pure-Liquid pre-pass (skipping code spans/blocks, HTML tags, currency, and `$$`), and both Liquid `image-dims.html` and Rust `transform_image_dims` resolve relative `../` image paths against `page.url` before matching `_data/image_dims.yml`.
+
 ### Fixed
 
 - Resolve filetree target-size, inline math, and relative image dims
@@ -1213,7 +1219,8 @@ Internal development milestones, never released. They are all part of 1.0.0.
 - Example: `sass.silence_deprecations: [import]` for Dart Sass; `llms.txt` per language generated instead of hand-written.
 - Raw `<name>.md` copies in `_site` on GitHub Pages: caused by content files without front matter (rendered by `jekyll-optional-front-matter` and also copied). Front matter is now required and checked.
 
-[Unreleased]: https://github.com/modootoday/jekyll-theme-modootoday/compare/v2.14.0...HEAD
+[Unreleased]: https://github.com/modootoday/jekyll-theme-modootoday/compare/v2.14.1...HEAD
+[2.14.1]: https://github.com/modootoday/jekyll-theme-modootoday/releases/tag/v2.14.1
 [2.14.0]: https://github.com/modootoday/jekyll-theme-modootoday/releases/tag/v2.14.0
 [2.13.0]: https://github.com/modootoday/jekyll-theme-modootoday/releases/tag/v2.13.0
 [2.12.0]: https://github.com/modootoday/jekyll-theme-modootoday/releases/tag/v2.12.0

@@ -30,7 +30,7 @@ Gemfile 없는 GitHub Pages(`remote_theme:`, 태그/커밋 고정, 자세한 내
 
 ```yaml
 # _config.yml
-remote_theme: modootoday/jekyll-theme-modootoday@v2.14.0
+remote_theme: modootoday/jekyll-theme-modootoday@v2.14.1
 plugins: [jekyll-remote-theme]
 ```
 
