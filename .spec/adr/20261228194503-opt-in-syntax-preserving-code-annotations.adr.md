@@ -1,9 +1,9 @@
 ---
 id: adr:modootoday/20261228194503
 title: Opt-in syntax-preserving code block annotations via trailing comment markers
-status: draft
+status: active
 created: 2026-12-28T19:45:00Z
-updated: 2026-12-28T19:45:00Z
+updated: 2026-12-28T19:50:00Z
 rel:
   governs: [_includes/modootoday/markdown, src/components/content/code, _sass/modootoday/components/content, lib/modootoday/check/config, crates/jekyll-modootoday-transform]
   depends_on: [adr:modootoday/20261219133600, sot:modootoday/md-components, adr:modootoday/20261216141824]
