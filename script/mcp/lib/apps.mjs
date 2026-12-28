@@ -16,6 +16,7 @@ export function isValidUiUri(uri) {
   if (!rest || rest.startsWith("/") || rest.includes("//") || rest.includes("://")) { return false; }
   let decoded = rest;
   for (let i = 0; i < 3; i += 1) {
+    if (/%2f/i.test(decoded)) { return false; }
     let next;
     try { next = decodeURIComponent(decoded); } catch { return false; }
     if (next === decoded) { break; }

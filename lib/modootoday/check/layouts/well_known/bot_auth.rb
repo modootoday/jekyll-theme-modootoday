@@ -123,6 +123,7 @@ module Modootoday
           doc = JSON.parse(File.read(file, encoding: "UTF-8"))
           return ctx.errs << "#{target}: bot-auth JWKS must be a JSON object" unless doc.is_a?(Hash)
 
+          scan_secrets(ctx, target, doc.reject { |k, _| k.to_s == "keys" })
           validate_keys(ctx, target, doc["keys"])
         rescue JSON::ParserError => e
           ctx.errs << "#{target}: invalid bot-auth JWKS JSON (#{e.message.lines.first.to_s.strip})"
