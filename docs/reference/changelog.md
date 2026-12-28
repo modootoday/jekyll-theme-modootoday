@@ -4,7 +4,7 @@ title: Changelog
 description: Every release of the theme, newest first, with a one-line lead for each change and a link to its full notes.
 feed: /changelog.xml
 releases_feed: https://github.com/modootoday/jekyll-theme-modootoday/releases.atom
-last_modified_at: 2026-12-27T21:23:01+00:00
+last_modified_at: 2026-12-28T00:23:49+00:00
 ---
 # Changelog
 
