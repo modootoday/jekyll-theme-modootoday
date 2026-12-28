@@ -1,9 +1,9 @@
 ---
 id: adr:modootoday/20261228194504
 title: Declarative edge response headers, opt-in Web Bot Auth directory, and MCP Apps ui:// metadata
-status: draft
+status: active
 created: 2026-12-28T19:45:00Z
-updated: 2026-12-28T19:45:00Z
+updated: 2026-12-28T19:50:00Z
 rel:
   governs: [_layouts/bot-auth.html, lib/modootoday/check/layouts/well_known, lib/modootoday/check/build/marketplace/paths.rb, script/edge, script/mcp/lib, lib/modootoday/schema/standards.yml, .spec/sot/technical-standards.sot.md]
   depends_on: [adr:modootoday/20261219133600, sot:modootoday/technical-standards]

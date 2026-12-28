@@ -1,9 +1,9 @@
 ---
 id: adr:modootoday/20261228194501
 title: Forward image_dims, baseurl, and page_url in Track B TransformBridge and right-size near-cap JS budgets
-status: draft
+status: active
 created: 2026-12-28T19:45:00Z
-updated: 2026-12-28T19:45:00Z
+updated: 2026-12-28T19:50:00Z
 rel:
   governs: [lib/jekyll_theme_modootoday/build/transform_bridge.rb, _includes/modootoday/assets/registry.html, test/check/v215]
   depends_on: [adr:modootoday/20261219133600, sot:modootoday/governance-and-conventions]

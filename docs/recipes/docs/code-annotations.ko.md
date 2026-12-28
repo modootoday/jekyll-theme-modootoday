@@ -1,0 +1,64 @@
+---
+lang: ko
+permalink: /ko/recipes/docs/code-annotations/
+translation_of: true
+nav_order: 130
+title: 코드 주석
+description: JavaScript 없이 표준 후행 주석만으로 구문 강조된 코드 블록의 추가·삭제·강조·포커스 줄을 표시합니다.
+last_modified_at: 2026-12-28T19:50:00+00:00
+---
+# 코드 주석
+
+`v2.15.0`은 `md-components v1` 펜스 문법을 바꾸지 않고 클라이언트 JavaScript 없이 코드 블록의 구문 강조를 보존하는 선택형 줄 주석을 추가합니다.
+
+## 1. 설정 활성화
+
+`_config.yml`에서 `modootoday.code_annotations`를 켭니다.
+
+```yaml
+modootoday:
+  code_annotations: true
+```
+
+기본값은 `false`입니다. 미설정이거나 `false`이면 HTML 출력이 바뀌지 않고 주석 변환 패스가 실행되지 않습니다.
+
+## 2. 지원하는 후행 마커
+
+펜스 코드 블록(`<pre class="highlight"><code>...</code></pre>`)의 줄 끝 주석 안에 아래 네 가지 마커 중 하나를 적습니다.
+
+| 마커 | 줄 클래스 | 효과 |
+|---|---|---|
+| `[!code ++]` | `mt-cl mt-cl-add` | 추가 줄 배경과 시작 쪽 강조 테두리 |
+| `[!code --]` | `mt-cl mt-cl-del` | 삭제 줄 배경과 시작 쪽 강조 테두리 |
+| `[!code highlight]` | `mt-cl mt-cl-hl` | 기본 강조 색 줄 밴드 |
+| `[!code focus]` | `mt-cl mt-cl-focus` | 포커스 줄 표시 및 `<pre>`에 `mt-code-focus` 추가로 나머지 줄 흐리게 처리 |
+
+지원하는 주석 형식(평문 또는 Rouge `<span class="c...">...</span>` 토큰)은 다음과 같습니다.
+
+- `// [!code ...]`
+- `# [!code ...]`
+- `-- [!code ...]`
+- `/* [!code ...] */`
+- `<!-- [!code ...] -->`
+
+일치한 후행 주석 마커만 렌더링된 줄에서 제거되며, 같은 줄의 기존 구문 강조 토큰은 그대로 유지됩니다. 일반 GitHub Markdown 뷰어에서도 유효한 주석으로 깔끔하게 보입니다.
+
+## 3. 예시
+
+```yaml
+modootoday:
+  code_theme: github # [!code --]
+  code_annotations: true # [!code ++]
+  search:
+    palette: true # [!code highlight]
+```
+
+`[!code focus]`를 쓰면 마우스를 올리거나 코드 블록 안에 포커스가 들어오기 전(`:hover`, `:focus-within`)까지 포커스되지 않은 줄의 투명도가 낮아집니다. `@media (forced-colors: active)`에서는 강조 테두리가 `Highlight` 색으로 바뀌고 흐려진 줄도 투명도 `1`을 유지합니다.
+
+## 4. Liquid와 Rust 패리티
+
+- **Track A(순수 Liquid)**: `_includes/modootoday/markdown/code-annotations.html`이 `_includes/modootoday/markdown/code.html`에 연결되어 단일 선형 스캔을 수행합니다.
+- **Track B(네이티브 변환)**: `TransformBridge`(`lib/jekyll_theme_modootoday/build/transform_bridge.rb`)가 `"code_annotations": true`를 `jekyll-modootoday-transform`(`crates/jekyll-modootoday-transform/src/code_annotations.rs`)에 전달합니다.
+- **스타일**: `src/components/content/code/style.scss`(`_sass/modootoday/components/content/_code.scss`로 투영)가 인라인 스크립트·스타일 없이 라이트, 다크, `forced-colors: active` 모드를 처리합니다.
+
+관련 문서: [설정 가이드](../../guides/configuration.ko.md), [공개 API](../../reference/api.ko.md).
