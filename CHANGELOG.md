@@ -6,6 +6,12 @@ The content rules have their own version header (`md-components v1`) in [RULES.m
 
 ## [Unreleased]
 
+## [2.15.0] - 2026-12-28
+
+Visual: install pins update to `2.15.0` across docs home and install guides; docs `reference/changelog` gains the 2.15.0 entry; docs `guides/configuration` grows for the `2.15` `code_annotations` and `build` rows; no unintended visual changes to starter demos.
+
+2.15.0 adds opt-in syntax-preserving code line annotations (`modootoday.code_annotations: true`, default `false`) with zero JavaScript across Track A Liquid and Track B `TransformBridge` (`[!code ++]`, `[!code --]`, `[!code highlight]`, `[!code focus]`), while preserving `tabindex="0"` and `data-mt-line` on highlighted focus blocks. It fixes Track B `TransformBridge` to trigger on `<img ` and forward `image_dims`, `baseurl`, `page_url`, and `code_annotations` (with matching `DiffCache` and `OutputCacheKey` digests), right-sizes 8 JS asset gzip caps, and adds 5 native standalone Rust `c:` section renderers (`filetree`, `details`, `quote`, `cta`, `timeline`) plus deterministic `/s/<id>/` shortlink redirects with `global_digest` invalidation and `%2e%2e` path guards. For 2026 web and agent standards, it ships declarative edge response headers (`script/edge/headers.mjs` for `Content-Usage`, `Content-Signal`, `Speculation-Rules`, and RFC 8288 `Link` with quote/angle-bracket-aware merging), opt-in `layout: bot-auth` (RFC 9421 `/.well-known/http-message-signatures-directory` with strict private-key/PEM/URL validation), opt-in MCP Apps `ui://` metadata (`script/mcp/lib/apps.mjs`), synchronized EN/KO/JA guides and two new recipe sets (`code-annotations`, `bot-auth-and-mcp-apps`).
+
 ### Added
 
 - Add extra c: section renderers and shortlink redirect parity
@@ -1239,7 +1245,8 @@ Internal development milestones, never released. They are all part of 1.0.0.
 - Example: `sass.silence_deprecations: [import]` for Dart Sass; `llms.txt` per language generated instead of hand-written.
 - Raw `<name>.md` copies in `_site` on GitHub Pages: caused by content files without front matter (rendered by `jekyll-optional-front-matter` and also copied). Front matter is now required and checked.
 
-[Unreleased]: https://github.com/modootoday/jekyll-theme-modootoday/compare/v2.14.1...HEAD
+[Unreleased]: https://github.com/modootoday/jekyll-theme-modootoday/compare/v2.15.0...HEAD
+[2.15.0]: https://github.com/modootoday/jekyll-theme-modootoday/releases/tag/v2.15.0
 [2.14.1]: https://github.com/modootoday/jekyll-theme-modootoday/releases/tag/v2.14.1
 [2.14.0]: https://github.com/modootoday/jekyll-theme-modootoday/releases/tag/v2.14.0
 [2.13.0]: https://github.com/modootoday/jekyll-theme-modootoday/releases/tag/v2.13.0

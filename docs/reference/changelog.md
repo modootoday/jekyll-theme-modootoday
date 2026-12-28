@@ -11,6 +11,25 @@ last_modified_at: 2026-12-28T00:23:49+00:00
 Every release, newest first, with the opening words of each change. The full entries, with the reasons and the decisions they cite, are in [CHANGELOG.md](https://github.com/modootoday/jekyll-theme-modootoday/blob/main/CHANGELOG.md); each version links its release on GitHub. To move a site to a newer release, read [Migrate and upgrade](../guides/upgrade.md). Feed readers can follow [this list as Atom](../changelog.xml), one entry per release, or [GitHub's releases feed](https://github.com/modootoday/jekyll-theme-modootoday/releases.atom).
 
 <!-- spec:docs-index:begin -->
+## 2.15
+
+### [2.15.0](https://github.com/modootoday/jekyll-theme-modootoday/releases/tag/v2.15.0) – 2026-12-28
+
+2.15.0 adds opt-in syntax-preserving code line annotations (`modootoday.code_annotations: true`, default `false`) with zero JavaScript across Track A Liquid and Track B `TransformBridge` (`[!code ++]`, `[!code --]`,…
+
+- **Added (3)**
+  - Add extra c: section renderers and shortlink redirect parity
+  - Add opt-in syntax-preserving code annotations
+  - Add declarative headers, bot-auth JWKS, and MCP Apps ui:// metadata
+- **Changed (1)**
+  - Update EN/KO/JA guides, add recipes, promote 4 ADRs to active
+- **Fixed (3)**
+  - Forward image_dims in TransformBridge and right-size 8 JS caps
+  - Resolve verifier P1/P2 audit findings and refresh generated manifests
+  - Register bot-auth in layout map, stamp source_revs, and fix R3 descriptions
+- **Security (1)**
+  - Tighten double-encoded %2f and top-level JWKS secret checks
+
 ## 2.14
 
 ### [2.14.1](https://github.com/modootoday/jekyll-theme-modootoday/releases/tag/v2.14.1) – 2026-12-28
