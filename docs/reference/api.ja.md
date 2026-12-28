@@ -2,7 +2,7 @@
 lang: ja
 permalink: /ja/reference/api/
 translation_of: true
-source_rev: sha256:ed7ea4f598ce
+source_rev: sha256:e92eb2424db5
 nav_order: 10
 title: 公開 API
 description: このテーマがサイト向けに文書化している名前、クラス、include、ファイルをまとめます。メジャーバージョンの中では変わらず、変わるときの決まりも説明します。

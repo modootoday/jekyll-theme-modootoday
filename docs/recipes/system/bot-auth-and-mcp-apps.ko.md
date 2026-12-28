@@ -1,6 +1,7 @@
 ---
 lang: ko
 permalink: /ko/recipes/system/bot-auth-and-mcp-apps/
+source_rev: sha256:5f8688a509f7
 translation_of: true
 nav_order: 130
 title: Web Bot Auth, 에지 헤더, MCP Apps

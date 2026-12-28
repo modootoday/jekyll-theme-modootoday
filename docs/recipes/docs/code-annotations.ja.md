@@ -1,10 +1,11 @@
 ---
 lang: ja
 permalink: /ja/recipes/docs/code-annotations/
+source_rev: sha256:c15c36560cd0
 translation_of: true
 nav_order: 130
 title: コード注釈
-description: JavaScript なしで標準の末尾コメントだけを使い、構文ハイライトされたコードブロックの追加・削除・強調・フォーカス行を表示します。
+description: JavaScript なしで標準の末尾コメントだけを使い、構文ハイライトされたコードブロックの追加・削除・強調・フォーカス行を Rouge トークンごと保持して表示します。
 last_modified_at: 2026-12-28T19:51:55+00:00
 ---
 # コード注釈

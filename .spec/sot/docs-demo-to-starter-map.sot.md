@@ -139,6 +139,7 @@ Starters per layout. "+" lists further starters that also show it.
 | mcp-card | docs (opt-in static `/.well-known/mcp.json` and `/.well-known/mcp/server-card.json` discovery card, `adr:modootoday/20261225185501`, `adr:modootoday/20261225233501`) |
 | api-catalog | docs (opt-in RFC 9727 `/.well-known/api-catalog` linkset, `adr:modootoday/20261225233501`; documented in the Agents and API guides) |
 | agent-card | docs (opt-in A2A `/.well-known/agent-card.json` descriptor, `adr:modootoday/20261225233501`; documented in the Agents and API guides) |
+| bot-auth | docs (opt-in RFC 9421 `/.well-known/http-message-signatures-directory` JWKS stub, `adr:modootoday/20261228194504`; documented in the Agents and API guides) |
 | speculation-rules | docs (opt-in WICG JSON edge header recipe; documented in the CSP and API guides) |
 | search-chunks | docs (opt-in JSON chunk index for BYO Ask-AI; documented in the AI search and playground recipe) |
 | slides | docs (opt-in Markdown presentation layout splitting on `---`; documented in the IndieWeb, slides, and charts recipe) |
