@@ -1,5 +1,7 @@
 // Zero-dependency edge Markdown negotiation core (adr:modootoday/20261225233501).
 // Serves pre-built .md twins when Accept prefers text/markdown over text/html.
+import { buildEdgeHeaders, mergeLinkHeaders } from "./headers.mjs";
+
 export function estimateMarkdownTokens(text) {
   let ascii = 0;
   let nonAscii = 0;
@@ -119,9 +121,17 @@ export async function negotiateMarkdown(request, fetchAsset, options = {}) {
     const headers = new Headers();
     headers.set("Content-Type", "text/markdown; charset=utf-8");
     headers.set("Vary", mergeVary(res.headers?.get("vary")));
-    headers.set("Link", `<${safeLinkPath(url.pathname)}>; rel="alternate"; type="text/html"`);
-    if (options.contentUsage) { headers.set("Content-Usage", String(options.contentUsage).replace(/[\r\n]+/g, " ").trim()); }
-    if (options.contentSignal) { headers.set("Content-Signal", String(options.contentSignal).replace(/[\r\n]+/g, " ").trim()); }
+    const altLink = `<${safeLinkPath(url.pathname)}>; rel="alternate"; type="text/html"`;
+    const baseOpts = options.headers && typeof options.headers === "object" ? options.headers : {};
+    const extra = buildEdgeHeaders({
+      ...baseOpts,
+      contentUsage: baseOpts.contentUsage ?? options.contentUsage,
+      contentSignal: baseOpts.contentSignal ?? options.contentSignal,
+    });
+    headers.set("Link", extra.Link ? mergeLinkHeaders(altLink, extra.Link) : altLink);
+    for (const [k, v] of Object.entries(extra)) {
+      if (k !== "Link") { headers.set(k, v); }
+    }
     const body = await res.text();
     headers.set("x-markdown-tokens", String(estimateMarkdownTokens(body)));
     return new Response(method === "HEAD" ? null : body, { status: 200, headers });
