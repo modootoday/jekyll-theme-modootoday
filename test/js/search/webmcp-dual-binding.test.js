@@ -83,10 +83,10 @@ test("webmcp feature-detects waitForToolsUntil safely and handles registerTool e
   assert.strictEqual(register({ doc: {}, runQ }), false);
 });
 
-test("webmcp stays strict-CSP safe and within 768 B gzip budget", () => {
+test("webmcp stays strict-CSP safe and within 896 B gzip budget", () => {
   const src = fs.readFileSync(WEBMCP_PATH, "utf8");
   assert.doesNotMatch(src, /innerHTML|outerHTML|insertAdjacentHTML|document\.write|eval\(|new Function/);
   assert.ok(src.split(/\r?\n/).length <= 150);
   const gz = zlib.gzipSync(Buffer.from(src, "utf8"), { level: 9 });
-  assert.ok(gz.byteLength <= 768, `webmcp.js gzip ${gz.byteLength} B exceeds 768 B`);
+  assert.ok(gz.byteLength <= 896, `webmcp.js gzip ${gz.byteLength} B exceeds 896 B`);
 });

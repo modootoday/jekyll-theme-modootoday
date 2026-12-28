@@ -66,9 +66,28 @@ module JekyllThemeModootoday
         !DiffCache::SKIP_LAYOUTS.include?(layout)
       end
 
-      def needs_transform?(html)
+      def needs_transform?(html, image_dims = nil)
         s = html.to_s
-        MARKERS.any? { |m| s.include?(m) }
+        return true if MARKERS.any? { |m| s.include?(m) }
+
+        image_dims.is_a?(Hash) && !image_dims.empty? && s.include?("<img ")
+      end
+
+      def normalize_image_dims(site)
+        raw = site&.data.is_a?(Hash) ? site.data["image_dims"] : nil
+        return {} unless raw.is_a?(Hash)
+
+        raw.each_with_object({}) do |(k, v), acc|
+          w, h = if v.is_a?(Hash)
+                   [v["w"] || v[:w], v["h"] || v[:h]]
+                 elsif v.is_a?(Array) && v.length >= 2
+                   [v[0], v[1]]
+                 end
+          wi = w.respond_to?(:to_i) ? w.to_i : 0
+          hi = h.respond_to?(:to_i) ? h.to_i : 0
+          key = k.to_s
+          acc[key] = [wi, hi] if !key.empty? && wi.positive? && hi.positive?
+        end
       end
 
       def labels_for(site, doc)
@@ -86,7 +105,9 @@ module JekyllThemeModootoday
 
       def apply(site, doc, html, loader)
         return [html, false] unless loader&.available? && eligible?(site, doc)
-        return [html, true] unless needs_transform?(html)
+
+        dims = normalize_image_dims(site)
+        return [html, true] unless needs_transform?(html, dims)
 
         req = {
           "html" => html.to_s,
@@ -95,7 +116,11 @@ module JekyllThemeModootoday
           "figure" => true,
           "paper_print" => doc.data["print"].to_s == "paper",
           "labels" => labels_for(site, doc),
-          "icons" => icon_map
+          "icons" => icon_map,
+          "image_dims" => dims,
+          "baseurl" => site.config["baseurl"].to_s,
+          "page_url" => doc.respond_to?(:url) ? doc.url.to_s : "",
+          "code_annotations" => site.config.dig("modootoday", "code_annotations") == true
         }
         res = loader.transform_html(req)
         return [html, false] unless res.is_a?(Hash) && res["html"].is_a?(String)
