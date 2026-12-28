@@ -21,6 +21,37 @@
 {% endcapture -%}{%- assign _mfm_t = _mfm_nl | append: "\[" -%}{%- assign _mfm_tn = _mfm_nl | append: "<!--mt-math-T-->" -%}
 {%- assign _mfm_f = '<div class="language-math highlighter-rouge">' -%}{%- assign _mfm_fe = "</pre></div></div>" -%}
 {%- unless _mfm_x contains _mfm_f -%}{%- assign _mfm_f = '<pre><code class="language-math">' -%}{%- assign _mfm_fe = "</code></pre>" -%}{%- endunless -%}
+{%- if _mfm_x contains "$" -%}
+{%- assign _mfm_w = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789_" -%}
+{%- assign _mfm_dig = "0123456789" -%}
+{%- assign _mfm_dc = _mfm_x | split: "$" -%}
+{%- assign _mfm_dlast = _mfm_dc.size | minus: 1 -%}
+{%- assign _mfm_dcd = 0 -%}{%- assign _mfm_dpd = 0 -%}{%- assign _mfm_dtag = false -%}{%- assign _mfm_dskip = false -%}
+{%- capture _mfm_x -%}{%- for _mfm_di in (0.._mfm_dlast) -%}
+{%- assign _mfm_part = _mfm_dc[_mfm_di] -%}
+{%- if _mfm_dskip -%}{%- assign _mfm_dskip = false -%}
+{%- else -%}
+{{ _mfm_part }}
+{%- assign _mfm_s = _mfm_part | append: "." -%}
+{%- assign _mfm_dco = _mfm_s | split: "<code>" | size | minus: 1 -%}{%- assign _mfm_dca = _mfm_s | split: "<code " | size | minus: 1 -%}{%- assign _mfm_dcc = _mfm_s | split: "</code>" | size | minus: 1 -%}{%- assign _mfm_dcd = _mfm_dcd | plus: _mfm_dco | plus: _mfm_dca | minus: _mfm_dcc | at_least: 0 -%}
+{%- assign _mfm_dpo = _mfm_s | split: "<pre>" | size | minus: 1 -%}{%- assign _mfm_dpa = _mfm_s | split: "<pre " | size | minus: 1 -%}{%- assign _mfm_dpc = _mfm_s | split: "</pre>" | size | minus: 1 -%}{%- assign _mfm_dpd = _mfm_dpd | plus: _mfm_dpo | plus: _mfm_dpa | minus: _mfm_dpc | at_least: 0 -%}
+{%- if _mfm_part contains "<" -%}{%- assign _mfm_alt = _mfm_part | split: "<" | last -%}{%- if _mfm_alt contains ">" -%}{%- assign _mfm_dtag = false -%}{%- else -%}{%- assign _mfm_dtag = true -%}{%- endif -%}{%- elsif _mfm_part contains ">" -%}{%- assign _mfm_dtag = false -%}{%- endif -%}
+{%- if _mfm_di < _mfm_dlast -%}
+{%- assign _mfm_ni = _mfm_di | plus: 1 -%}{%- assign _mfm_cand = _mfm_dc[_mfm_ni] -%}{%- assign _mfm_ai = _mfm_di | plus: 2 -%}
+{%- assign _mfm_ok = false -%}
+{%- if _mfm_dcd == 0 and _mfm_dpd == 0 and _mfm_dtag == false and _mfm_ai <= _mfm_dlast and _mfm_part != "" and _mfm_cand != "" -%}
+{%- assign _mfm_pv = _mfm_part | slice: -1, 1 -%}{%- assign _mfm_nx = _mfm_dc[_mfm_ai] -%}
+{%- assign _mfm_cf = _mfm_cand | slice: 0, 1 -%}{%- assign _mfm_cl = _mfm_cand | slice: -1, 1 -%}
+{%- assign _mfm_af = _mfm_nx | slice: 0, 1 -%}
+{%- unless _mfm_w contains _mfm_pv or _mfm_cand contains _mfm_nl or _mfm_cand contains "<" or _mfm_cand contains ">" or _mfm_cf == " " or _mfm_cf == "	" or _mfm_dig contains _mfm_cf or _mfm_cl == " " or _mfm_cl == "	" or _mfm_nx == "" -%}
+{%- unless _mfm_w contains _mfm_af -%}{%- assign _mfm_ok = true -%}{%- endunless -%}
+{%- endunless -%}
+{%- endif -%}
+{%- if _mfm_ok -%}<!--mt-math-I-->{{ _mfm_cand }}\){%- assign _mfm_dskip = true -%}{%- else -%}${%- endif -%}
+{%- endif -%}
+{%- endif -%}
+{%- endfor -%}{%- endcapture -%}
+{%- endif -%}
 {%- assign _mfm_bits = _mfm_x | prepend: _mfm_nl | replace: _mfm_f, "<!--mt-math-F-->" | replace: _mfm_t, _mfm_tn | replace: "\(", "<!--mt-math-I-->" | split: "<!--mt-math-" -%}
 {%- assign _mfm_idx = 0 -%}{%- assign _mfm_cd = 0 -%}{%- assign _mfm_pd = 0 -%}
 {%- assign _mfm_head = _mfm_bits[0] | remove_first: _mfm_nl -%}{%- assign _mfm_s = _mfm_head | append: "." -%}

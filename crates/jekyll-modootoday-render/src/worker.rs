@@ -86,7 +86,7 @@ pub(crate) fn process_page(
         (Vec::new(), String::new(), Vec::new(), None)
     } else {
         let (body_html, links, r_headings) =
-            render_native_body(&f.rel_path, body, fm_hdr, &dims.map, &base);
+            render_native_body(&f.rel_path, &url, body, fm_hdr, &dims.map, &base);
         if cfg.emit_twins {
             write_buffered(dst, &twin_rel, body.as_bytes())?;
         }

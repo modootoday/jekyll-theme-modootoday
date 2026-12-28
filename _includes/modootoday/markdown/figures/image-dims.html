@@ -20,6 +20,29 @@
       {%- endif -%}
       {%- if _id_src == "" -%}{%- assign _id_pre = " " | append: _id_tag -%}{%- if _id_pre contains " src='" -%}{%- assign _id_src = _id_pre | split: " src='" | last | split: "'" | first -%}{%- endif -%}{%- endif -%}
       {%- assign _id_key = _id_src | split: "?" | first | split: "#" | first -%}
+      {%- assign _id_k0 = _id_key | slice: 0, 1 -%}{%- assign _id_d5 = _id_key | slice: 0, 5 | downcase -%}
+      {%- if _id_key != "" and _id_k0 != "/" and _id_d5 != "data:" -%}
+        {%- unless _id_key contains "://" -%}
+          {%- assign _id_purl = page.url | default: "/" -%}
+          {%- assign _id_plast = _id_purl | slice: -1, 1 -%}
+          {%- if _id_plast == "/" -%}{%- assign _id_pdir = _id_purl -%}
+          {%- else -%}
+            {%- assign _id_pseg = _id_purl | split: "/" -%}
+            {%- assign _id_pdir = _id_pseg | pop | join: "/" | append: "/" -%}
+          {%- endif -%}
+          {%- assign _id_raw = _id_pdir | append: _id_key | split: "/" -%}
+          {%- assign _id_norm = "" -%}
+          {%- for _id_seg in _id_raw -%}
+            {%- if _id_seg == "" or _id_seg == "." -%}{%- continue -%}
+            {%- elsif _id_seg == ".." -%}
+              {%- assign _id_nseg = _id_norm | split: "/" | pop -%}
+              {%- assign _id_norm = _id_nseg | join: "/" -%}
+            {%- elsif _id_norm == "" -%}{%- assign _id_norm = _id_seg -%}
+            {%- else -%}{%- assign _id_norm = _id_norm | append: "/" | append: _id_seg -%}{%- endif -%}
+          {%- endfor -%}
+          {%- assign _id_key = "/" | append: _id_norm -%}
+        {%- endunless -%}
+      {%- endif -%}
       {%- if _id_base != "" and _id_key != "" -%}
         {%- assign _id_head = _id_key | slice: 0, _id_bp.size -%}
         {%- if _id_head == _id_bp -%}{%- assign _id_key = _id_key | slice: _id_base.size, 10000 -%}{%- endif -%}

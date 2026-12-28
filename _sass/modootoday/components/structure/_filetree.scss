@@ -11,7 +11,7 @@
   .mt-c-filetree li:has(> ul), .mt-c-filetree details > summary { font-weight: 600; }
   .mt-c-filetree li li:not(:has(> ul)), .mt-c-filetree li:has(> details) { font-weight: 400; }
   .mt-c-filetree li:has(> details)::before { display: none; }
-  .mt-c-filetree details > summary { cursor: pointer; list-style: none; }
+  .mt-c-filetree details > summary { cursor: pointer; list-style: none; min-block-size: 1.5rem; line-height: 1.75; }
   .mt-c-filetree details > summary::-webkit-details-marker { display: none; }
   .mt-c-filetree details > summary::before { content: ""; display: inline-block; margin-inline-end: .45rem; vertical-align: -.1rem; border: 1.5px solid mt(primary); }
   .mt-c-filetree details[open] > summary::before { background: mt(primary); }
