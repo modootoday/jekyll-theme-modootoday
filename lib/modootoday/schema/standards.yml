@@ -34,6 +34,7 @@ domains:
     - { id: rfc-9727, name: API Catalog (/.well-known/api-catalog), version: RFC-9727, status: active, spec: "adr:modootoday/20261225233501", url: "https://www.rfc-editor.org/rfc/rfc9727" }
     - { id: openapi, name: "OpenAPI Specification (incl. QUERY, itemSchema streaming, hierarchical tags)", version: "3.2+3.1+3.0", status: active, spec: "adr:modootoday/20261227203502", url: "https://spec.openapis.org/oas/latest.html" }
     - { id: speculation-rules, name: Speculation Rules, version: draft, status: experimental, spec: "adr:modootoday/20261222021003", url: "https://wicg.github.io/nav-speculation/speculation-rules.html" }
+    - { id: web-bot-auth, name: Web Bot Auth (RFC 9421 / HTTP Message Signatures Directory), version: draft, status: experimental, spec: "adr:modootoday/20261228194504", url: "https://datatracker.ietf.org/wg/webbotauth/about/" }
   agent_protocols:
     - { id: llms-txt, name: llms.txt, version: v2, status: active, url: "https://llmstxt.org/" }
     - { id: webmcp, name: "WebMCP (document.modelContext / navigator.modelContext)", version: draft, status: experimental, spec: "adr:modootoday/20261227073003", url: "https://webmachinelearning.github.io/webmcp/" }
@@ -41,6 +42,7 @@ domains:
     - { id: sam, name: Static Agent Marketplace, version: "0.1.0-draft+0.2.0-draft", status: active, spec: "adr:modootoday/20261223091504", url: "https://static-agent-marketplace.org/spec/draft/" }
     - { id: agent-skills-discovery, name: Agent Skills Discovery, version: "0.2.0", status: experimental, spec: "adr:modootoday/20261223091504", url: "https://github.com/agentskills/agentskills" }
     - { id: mcp, name: "Model Context Protocol (incl. server/discover, SEP-2640 skills RPC, SEP-1649 server-card.json)", version: "2026-07-28+2025-03-26", status: experimental, spec: "adr:modootoday/20261227073003", url: "https://modelcontextprotocol.io/specification/" }
+    - { id: mcp-apps, name: "MCP Apps (ui:// resources and tool _meta.ui metadata)", version: draft, status: experimental, spec: "adr:modootoday/20261228194504", url: "https://modelcontextprotocol.io/specification/" }
     - { id: a2a, name: "Agent2Agent (A2A) Agent Card (incl. supportedInterfaces, JWS signatures)", version: "1.0+0.3.0", status: experimental, spec: "adr:modootoday/20261227203503", url: "https://a2a-protocol.org/" }
     - { id: json-schema, name: JSON Schema, version: "2020-12", status: experimental, spec: "adr:modootoday/20261225014505", url: "https://json-schema.org/specification" }
     - { id: microformats2, name: Microformats2, version: living, status: experimental, spec: "adr:modootoday/20261225014506", url: "https://microformats.org/wiki/microformats2" }

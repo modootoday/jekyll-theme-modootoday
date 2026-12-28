@@ -31,6 +31,7 @@ export function buildDiscoverResult(serverInfo, opts = {}) {
     prompts: {},
     skills: {},
     stateless: true,
+    ...(Array.isArray(opts.apps) && opts.apps.length > 0 ? { ui: {} } : {}),
     ...(opts.capabilities && typeof opts.capabilities === "object" ? opts.capabilities : {}),
   };
   return {

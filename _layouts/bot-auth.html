@@ -1,0 +1,8 @@
+{%- comment -%}Web Bot Auth key directory (/.well-known/http-message-signatures-directory, RFC 9421 / IETF webbotauth, adr:modootoday/20261228194504).
+  Stub .well-known/http-message-signatures-directory with layout: bot-auth and front matter keys: (PUBLIC JWKs only; never include private key members).
+  Requires include: [.well-known] in _config.yml. All values escaped via jsonify.{%- endcomment -%}
+{%- assign _ba_keys = page.keys -%}
+{%- unless _ba_keys -%}{%- assign _ba_keys = "" | split: "" -%}{%- endunless -%}
+{
+  "keys": {{ _ba_keys | jsonify }}
+}
