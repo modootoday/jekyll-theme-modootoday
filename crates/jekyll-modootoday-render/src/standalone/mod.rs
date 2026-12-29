@@ -5,5 +5,7 @@ pub mod pages;
 pub mod section_parse;
 pub mod sections;
 pub mod sections_extra;
+pub mod sections_showcase;
 pub mod shortlinks;
+pub mod shortlinks_ops;
 pub mod theme_refresh;

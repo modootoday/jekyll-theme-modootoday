@@ -1,7 +1,9 @@
 use jekyll_modootoday_core::escape_html;
 
 pub use crate::standalone::section_parse::parse_sections_yaml;
+use crate::standalone::section_parse::sections_are_native;
 use crate::standalone::sections_extra::{is_extra_component, transform_details, transform_extra};
+use crate::standalone::sections_showcase::{is_showcase_component, transform_showcase};
 
 /// Parsed entry from a page's front matter `sections:` list.
 #[derive(Debug, Clone, Default, PartialEq, Eq)]
@@ -13,11 +15,14 @@ pub struct SectionSpec {
     pub badge: Option<String>,
     pub collapse: bool,
     pub open: bool,
+    pub recommended: Option<usize>,
 }
 
 /// Returns `true` when a `c:` component is rendered natively with Liquid parity.
 pub fn is_supported_component(c: &str) -> bool {
-    matches!(c, "callout" | "cards" | "features" | "steps" | "faq") || is_extra_component(c)
+    matches!(c, "callout" | "cards" | "features" | "steps" | "faq")
+        || is_extra_component(c)
+        || is_showcase_component(c)
 }
 
 /// Renders HTML body sections matching `_includes/modootoday/markdown/sections.html`.
@@ -37,6 +42,7 @@ pub fn render_sections(content: &str, sections: &[SectionSpec]) -> String {
             Some("features") => strip_feature_separators(part),
             Some("faq") => transform_details(part, s.unwrap(), i + 1),
             Some(c) if is_extra_component(c) => transform_extra(c, part, s.unwrap(), i + 1),
+            Some(c) if is_showcase_component(c) => transform_showcase(c, part, s.unwrap()),
             _ => part.to_owned(),
         };
         let mut cls = String::from("mt-section");
@@ -68,6 +74,9 @@ pub fn render_sections(content: &str, sections: &[SectionSpec]) -> String {
 /// Renders native `sections:` from raw YAML front matter, returning `None` if absent,
 /// mismatched with top-level `<h2>` count, or using unsupported components.
 pub fn render_from_front_matter(content: &str, yaml_header: &str) -> Option<String> {
+    if !sections_are_native(yaml_header) {
+        return None;
+    }
     let specs = parse_sections_yaml(yaml_header)?;
     let supported = |s: &SectionSpec| s.component.as_deref().is_none_or(is_supported_component);
     let main = split_footnotes(content).0;

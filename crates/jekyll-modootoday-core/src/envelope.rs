@@ -40,6 +40,10 @@ pub struct BuildConfig {
     pub cache_dir: Option<String>,
     #[serde(default = "default_llms_full_limit")]
     pub llms_full_max_pages: usize,
+    #[serde(default)]
+    pub code_annotations: bool,
+    #[serde(default)]
+    pub code_line_numbers: bool,
 }
 
 fn default_site_url() -> String {

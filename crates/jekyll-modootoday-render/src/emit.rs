@@ -15,10 +15,8 @@ use crate::shell::norm_baseurl;
 
 pub(crate) fn write_buffered(dst: &SafeRoot, rel: &str, bytes: &[u8]) -> Result<()> {
     let target = dst.prepare_output(rel)?;
-    if let Some(parent) = target.parent() {
-        if !parent.is_dir() {
-            fs::create_dir_all(parent)?;
-        }
+    if let Some(p) = target.parent().filter(|p| !p.is_dir()) {
+        fs::create_dir_all(p)?;
     }
     fs::File::create(target)?.write_all(bytes)?;
     Ok(())
@@ -27,25 +25,29 @@ pub(crate) fn write_buffered(dst: &SafeRoot, rel: &str, bytes: &[u8]) -> Result<
 pub(crate) fn maybe_transform(
     html: String,
     image_dims: &BTreeMap<String, [u32; 2]>,
-    baseurl: &str,
     page_url: &str,
+    base: &str,
+    code_flags: (bool, bool),
 ) -> String {
     const MARKERS: [&str; 5] = ["[!", "status:", "tag:", "kbd:", "<p><img "];
+    let (ca, cl) = code_flags;
     let has_img = !image_dims.is_empty() && html.contains("<img ");
-    if !has_img && !MARKERS.iter().any(|m| html.contains(m)) {
+    let has_lines = cl && html.contains("<pre class=\"highlight");
+    if !has_img && !has_lines && !MARKERS.iter().any(|m| html.contains(m)) {
         return html;
     }
+    // WP2 adds `code_line_numbers` to TransformRequest; coordinator wires it on merge.
     let req = TransformRequest {
         html,
         badges: true,
         kbd: true,
         figure: true,
-        code_annotations: false,
+        code_annotations: ca,
         paper_print: false,
         labels: Default::default(),
         icons: Default::default(),
         image_dims: image_dims.clone(),
-        baseurl: baseurl.to_owned(),
+        baseurl: base.to_owned(),
         page_url: page_url.to_owned(),
     };
     transform_html(&req).html
