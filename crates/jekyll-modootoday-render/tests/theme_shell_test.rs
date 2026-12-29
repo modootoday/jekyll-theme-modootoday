@@ -70,6 +70,10 @@ fn theme_shell_emits_full_strict_csp_chrome_and_invalidates_preset() {
         llms_full_max_pages: 100,
         code_annotations: false,
         code_line_numbers: false,
+        subscribe_action: None,
+        subscribe_method: None,
+        subscribe_field: None,
+        tabs_sync: None,
     };
 
     // Bare shell remains default.

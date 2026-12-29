@@ -65,6 +65,10 @@ pub(crate) fn make_build_cfg(
         llms_full_max_pages: 2000,
         code_annotations: defs.code_annotations.unwrap_or(false),
         code_line_numbers: defs.code_line_numbers.unwrap_or(false),
+        subscribe_action: defs.subscribe_action,
+        subscribe_method: defs.subscribe_method,
+        subscribe_field: defs.subscribe_field,
+        tabs_sync: defs.tabs_sync,
     }
 }
 

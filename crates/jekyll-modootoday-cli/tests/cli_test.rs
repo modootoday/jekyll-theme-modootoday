@@ -258,3 +258,33 @@ fn cli_serve_loopback_headers_traversal_rejection_and_sse() {
         fs::remove_dir_all(outside),
     );
 }
+
+#[test]
+fn cli_reads_subscribe_and_tabs_sync_from_config_yml() {
+    let (src, dst) = (tmp_dir("cfg-s"), tmp_dir("cfg-d"));
+    fs::write(
+        src.join("_config.yml"),
+        "title: Site\nbaseurl: /docs\nmodootoday:\n  tabs_sync: true\n  subscribe:\n    action: https://forms.example.org/sub\n    method: post\n    field: addr\n",
+    )
+    .unwrap();
+    fs::write(
+        src.join("index.md"),
+        "---\ntitle: Home\nsections:\n  - {c: tabs, name: t}\n  - {c: subscribe, name: s}\n---\n# Home\n\n## Tabs\n\nBody.\n\n## Sub\n\nJoin.\n",
+    )
+    .unwrap();
+    let out = Command::new(bin())
+        .args(["build", src.to_str().unwrap(), dst.to_str().unwrap()])
+        .output()
+        .unwrap();
+    assert!(
+        out.status.success(),
+        "{}",
+        String::from_utf8_lossy(&out.stderr)
+    );
+    let html = fs::read_to_string(dst.join("index.html")).unwrap();
+    assert!(html.contains("data-tabs-sync=\"true\" data-tabs-scope=\"/docs\""));
+    assert!(
+        html.contains("action=\"https://forms.example.org/sub\"") && html.contains("name=\"addr\"")
+    );
+    let _ = (fs::remove_dir_all(src), fs::remove_dir_all(dst));
+}

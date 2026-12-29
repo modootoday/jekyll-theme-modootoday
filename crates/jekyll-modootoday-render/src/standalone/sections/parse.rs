@@ -1,7 +1,7 @@
 use jekyll_modootoday_core::escape_html;
 
-use crate::standalone::sections::{is_supported_component, SectionSpec};
-use crate::standalone::sections_showcase::slugify;
+use super::showcase::slugify;
+use super::{is_supported_component, SectionSpec};
 
 pub(crate) fn exclusive_attr(spec: &SectionSpec, idx1: usize) -> String {
     match spec.exclusive.as_deref() {
@@ -29,9 +29,10 @@ pub fn parse_sections_yaml(yaml: &str) -> Option<Vec<SectionSpec>> {
 /// Returns `true` when `sections:` parses cleanly with only natively supported components/keys.
 pub(crate) fn sections_are_native(yaml: &str) -> bool {
     parse_sections_impl(yaml, true).is_some_and(|specs| {
-        specs
-            .iter()
-            .all(|s| s.component.as_deref().is_none_or(is_supported_component))
+        specs.iter().all(|s| {
+            s.component.as_deref().is_none_or(is_supported_component)
+                && (s.visual.as_deref() != Some("code") || s.component.as_deref() == Some("split"))
+        })
     })
 }
 
@@ -64,7 +65,7 @@ fn parse_sections_impl(yaml: &str, strict: bool) -> Option<Vec<SectionSpec>> {
         {
             out.push(parse_item(r.trim(), strict)?);
         } else if line.starts_with([' ', '\t']) {
-            if out.last_mut().is_none_or(|l| !apply_kv(l, t)) && strict {
+            if out.last_mut().is_none_or(|l| !apply_kv(l, t, strict)) && strict {
                 return None;
             }
         } else {
@@ -79,11 +80,11 @@ fn parse_item(raw: &str, strict: bool) -> Option<SectionSpec> {
     if let Some(inner) = raw.strip_prefix('{').and_then(|r| r.strip_suffix('}')) {
         return split_top_level(inner)
             .into_iter()
-            .all(|p| apply_kv(&mut spec, p) || !strict)
+            .all(|p| apply_kv(&mut spec, p, strict) || !strict)
             .then_some(spec);
     }
     if raw.contains(':') {
-        return (apply_kv(&mut spec, raw) || !strict).then_some(spec);
+        return (apply_kv(&mut spec, raw, strict) || !strict).then_some(spec);
     }
     if strict && raw.contains(['{', '}']) {
         return None;
@@ -93,7 +94,7 @@ fn parse_item(raw: &str, strict: bool) -> Option<SectionSpec> {
     Some(spec)
 }
 
-fn apply_kv(spec: &mut SectionSpec, pair: &str) -> bool {
+fn apply_kv(spec: &mut SectionSpec, pair: &str, strict: bool) -> bool {
     let Some((k, v)) = pair.split_once(':') else {
         return false;
     };
@@ -104,6 +105,11 @@ fn apply_kv(spec: &mut SectionSpec, pair: &str) -> bool {
         "name" => spec.name = opt,
         "exclusive" => spec.exclusive = opt,
         "badge" => spec.badge = opt,
+        "group" => spec.group = opt,
+        "side" if !strict || matches!(val, "start" | "end") => spec.side = opt,
+        "ratio" if !strict || matches!(val, "1:1" | "5:7") => spec.ratio = opt,
+        "visual" if !strict || val == "code" => spec.visual = opt,
+        "chrome" if !strict || val == "terminal" => spec.chrome = opt,
         "cols" => return val.parse().map(|n| spec.cols = Some(n)).is_ok(),
         "collapse" => return val.parse().map(|b| spec.collapse = b).is_ok(),
         "open" => return val.parse().map(|b| spec.open = b).is_ok(),

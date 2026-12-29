@@ -44,6 +44,14 @@ pub struct BuildConfig {
     pub code_annotations: bool,
     #[serde(default)]
     pub code_line_numbers: bool,
+    #[serde(default)]
+    pub subscribe_action: Option<String>,
+    #[serde(default)]
+    pub subscribe_method: Option<String>,
+    #[serde(default)]
+    pub subscribe_field: Option<String>,
+    #[serde(default)]
+    pub tabs_sync: Option<String>,
 }
 
 fn default_site_url() -> String {

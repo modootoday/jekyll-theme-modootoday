@@ -55,6 +55,8 @@ pub struct CachedPageMeta {
     pub code_annotations: bool,
     #[serde(default)]
     pub code_line_numbers: bool,
+    #[serde(default)]
+    pub layout_digest: String,
 }
 
 #[derive(Debug, Default, Clone, Serialize, Deserialize)]
