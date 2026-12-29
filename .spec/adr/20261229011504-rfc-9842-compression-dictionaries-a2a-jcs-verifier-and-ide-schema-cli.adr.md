@@ -1,9 +1,9 @@
 ---
 id: adr:modootoday/20261229011504
 title: RFC 9842 Compression Dictionary headers, A2A v1.0 RFC 8785 JCS verifier, and IDE schema CLI
-status: draft
+status: active
 created: 2026-12-29T01:15:00Z
-updated: 2026-12-29T01:15:00Z
+updated: 2026-12-29T01:25:00Z
 rel:
   governs: [script/edge, lib/modootoday/check/layouts/well_known, lib/modootoday/stubs, lib/modootoday/schema/standards.yml, .spec/sot/technical-standards.sot.md, test/check/v216, test/js/edge]
   depends_on: [adr:modootoday/20261219133600, adr:modootoday/20261228194504, sot:modootoday/technical-standards]
@@ -15,7 +15,7 @@ Adopt RFC 9842 Compression Dictionary Transport at the edge, add deterministic o
 
 ## Changes
 
-1. **RFC 9842 `Use-As-Dictionary` (`script/edge/headers.mjs` & adapters):**
+1. **RFC 9842 `Use-As-Dictionary` (`script/edge/dictionary.mjs`, `script/edge/headers.mjs` & adapters):**
    - Accept opt-in `useAsDictionary` string or `{ match, id, ttl, type }` object, serialize compliant Structured Field values (`match="/..."`), reject control chars, non-Latin-1, `//`, `\`, and `..` traversal in `match`.
    - Pass through Cloudflare Workers, Deno, and Vercel adapters with zero change when unset.
 2. **A2A v1.0 RFC 8785 JCS/JWS verifier (`agent_card_jcs.rb`):**

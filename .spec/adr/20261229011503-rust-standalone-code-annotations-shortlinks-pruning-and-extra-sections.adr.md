@@ -1,9 +1,9 @@
 ---
 id: adr:modootoday/20261229011503
-title: Rust standalone code annotations, shortlink pruning/i18n/recursive guard, and showcase c: section parity
-status: draft
+title: "Rust standalone code annotations, shortlink pruning/i18n/recursive guard, and showcase c: section parity"
+status: active
 created: 2026-12-29T01:15:00Z
-updated: 2026-12-29T01:15:00Z
+updated: 2026-12-29T01:25:00Z
 rel:
   governs: [crates/jekyll-modootoday-core, crates/jekyll-modootoday-render, crates/jekyll-modootoday-cli]
   depends_on: [adr:modootoday/20261219133600, adr:modootoday/20261228194502, adr:modootoday/20261229011502]
@@ -22,7 +22,7 @@ Expand standalone `jekyll-modootoday` Rust parity without changing `ABI_VERSION 
    - Recursively percent-decode targets (up to 3 passes) in `validate_target` to reject nested `%252e%252e` traversal.
    - Localize redirect heading and fallback link copy across core locales (`en`, `ko`, `ja`, `es`, `fr`, `de`, `zh-CN`, `zh-TW`, `ar`, fallback `en`).
 3. **Additional native `c:` renderers (`standalone/sections_showcase.rs`):**
-   - Implement `stats`, `compare`, `pricing`, and `logos` matching Liquid section markup and CSS classes verbatim, falling back to Jekyll for unsupported options.
+   - Implement `pricing`, `linkcards`, `params`, and `gallery` matching Liquid section markup and CSS classes verbatim, falling back to Jekyll for unsupported options.
 
 ## Consequences
 

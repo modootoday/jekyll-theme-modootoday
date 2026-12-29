@@ -71,6 +71,7 @@ last_modified_at: 2026-12-27T20:56:21+00:00
 | `--source-revs` | write `_data/source_revs.yml` mapping each translated default-language page URL to its current `source_rev` hash for opt-in `modootoday.translation_lag: true` notices |
 | `--translation-lag` | report missing translations, missing `source_rev`, and stale `source_rev` entries per configured language (pair with `--json`) |
 | `--precompute` | write deterministic `_data/build_index.json` (schema v1) for O(1) Liquid lookups on Track A and Track B |
+| `--ide` | non-destructively merge `yaml.schemas` mappings for `_config.yml` and front matter into `.vscode/settings.json` |
 | `--federate` | sync local multi-repo docs listed in `_data/federation.yml` with link rewrites and `source_rev` manifest tracking |
 | `--snapshot-version=VER` | snapshot current Markdown docs under a version prefix (`--noindex`, `--force`, `--out=DIR`) |
 | `--eject=NS/ID|list` | copy projected `_includes/`, `_sass/`, and optional `assets/` files for a colocated component into `SRC` (or list all components) |
@@ -78,8 +79,8 @@ last_modified_at: 2026-12-27T20:56:21+00:00
 | `--samples` | with `--openapi=SPEC`, emit multi-language `c: tabs` request samples (`cURL`, `JavaScript`, `Python`, `Go`, `Ruby`, `HTTPie`) |
 | `--try-it` | with `--openapi=SPEC`, emit `openapi_try:` front matter payloads for the opt-in `openapi-try` click-to-run facade |
 | `--spec=KIND:PATH` | generate deterministic `md-components v1` reference pages from `graphql:PATH` (SDL) or `asyncapi:PATH` (2.x/3.x JSON/YAML) |
-| `--academic=KIND:PATH` | convert `bib:FILE` (BibTeX/CSL-JSON, optional `--csl=apa\|ieee`), `ipynb:PATH` (nbformat v4), or `marimo:PATH` (`.py`) into static `md-components v1` files |
-| `--csl=STYLE` | with `--academic=bib:FILE`, format citations using `apa` (APA 7th) or `ieee` preset |
+| `--academic=KIND:PATH` | convert `bib:FILE` (BibTeX/CSL-JSON, optional `--csl=apa\|ieee\|chicago`), `ipynb:PATH` (nbformat v4 with `text/markdown`, `text/latex`, sanitized static `image/svg+xml`), or `marimo:PATH` (`.py`) into static `md-components v1` files |
+| `--csl=STYLE` | with `--academic=bib:FILE`, format citations using `apa` (APA 7th), `ieee`, or `chicago` (Chicago 17th author-date) preset |
 | `--cms=sveltia` | generate deterministic Sveltia CMS `config.yml` and `index.html` from site contracts (default output: `SRC/admin`) |
 | `--out=DIR` | output directory relative to `SRC` for `--openapi`, `--spec`, `--academic`, `--snapshot-version`, or `--cms` |
 | `--write` | write the planned stubs; files whose content is already right are not touched |
@@ -124,6 +125,7 @@ last_modified_at: 2026-12-27T20:56:21+00:00
 ビルドエンジンフラグ、標準ライブラリ `jekyll-modootoday-native` マネージャー、任意のネイティブ `jekyll-modootoday` CLI です（[印刷・学術変換・規模ベンチマーク](../recipes/standards/print-academic-and-scale.ja.md#4-デュアルトラックビルドエンジンとネイティブワークスペース)を参照）。
 
 - `modootoday-stubs SRC --precompute [--write | --check]`: Track A・B の両方で O(1) Liquid 参照に使える `_data/build_index.json`（スキーマ v1）を決定論的に生成します。
+- `modootoday-stubs SRC --ide [--write | --check | --json | --quiet]`: `_config.yml` と Markdown front matter 用の `yaml.schemas` マッピングを `.vscode/settings.json` に非破壊でマージします。ローカル `./schemas/*`（または `.git` を持つ親ディレクトリーの `../schemas/*`）を優先し、GitHub raw URL にフォールバックし、シンボリックリンクを拒否します（[圧縮辞書と IDE スキーマ](../recipes/system/compression-dictionaries-and-ide.ja.md)）。
 - `modootoday-stubs SRC --image-dims [--write | --check] [--json] [--quiet]`: 共有 `Modootoday::ImageSize`（AVIF `ispe` ボックス解析対応）でローカル画像（`.png`、`.jpg`、`.jpeg`、`.gif`、`.webp`、`.avif`、`.svg`）を走査し、ソート済み `_data/image_dims.yml` を生成します。Liquid と `jekyll-modootoday-transform` が `width`/`height`/`decoding="async"` を自動注入します。
 - `modootoday-stubs SRC --shortlinks [--write | --check] [--json] [--quiet]`: 公開 Markdown ページを走査（`published: false`、`sitemap: false`、`redirect`/`error`/`twin` レイアウト、`.well-known`/`_site`/`vendor`/`node_modules`/`.git` を除外）し、front matter の `short_id:`（`/^[a-z0-9][a-z0-9-]{1,31}$/`）または `SHA256(canonical_url)` 先頭 8 桁の 16 進数から ID を導出し、衝突（終了 `2`）やシンボリックリンク（終了 `3`）を拒否して静的 `s/<id>/index.html` リダイレクトスタブと `_data/shortlinks.yml` を生成します（[短縮リンクとメンテナンスワークフロー](../recipes/system/maintenance-workflow.ja.md)）。
 - `modootoday-stubs SRC --openapi=SPEC` の OpenAPI 3.2 対応（**2.14**）: `QUERY` HTTP メソッド、ストリーミングメディア型（`text/event-stream`、`application/x-ndjson`、`application/jsonl`、`application/json-seq`）の `itemSchema` ブロック、トップレベル `tags` 指定時の循環安全な階層パンくず（`parent`、`kind`、`summary`）と `## Tags` 表を出力します（未指定時は従来の 3.0/3.1 出力を維持）。
