@@ -12,7 +12,7 @@ toc: {label: On this page}
 anchor: {label: "Link to section: [name]"}
 theme: {toggle: Dark mode}
 sidebar: {label: "Docs"}
-page_actions: {label: "Page actions", copy: "Copy page", copy_ai: "Copy for AI", view: "View as Markdown", source: "Source", offline_save: "Make available offline", offline_saved: "Saved for offline reading", offline_remove: "Remove offline copy", offline_removed: "Removed offline copy", print: "Print / Save as PDF", open_claude: "Open in Claude", open_chatgpt: "Open in ChatGPT", open_perplexity: "Open in Perplexity", copy_short: "Copy short link"}
+page_actions: {label: "Page actions", copy: "Copy page", copy_ai: "Copy for AI", view: "View as Markdown", source: "Source", offline_save: "Make available offline", offline_saved: "Saved for offline reading", offline_remove: "Remove offline copy", offline_removed: "Removed offline copy", print: "Print / Save as PDF", open_claude: "Open in Claude", open_chatgpt: "Open in ChatGPT", open_perplexity: "Open in Perplexity", open_gemini: "Open in Gemini", open_grok: "Open in Grok", copy_short: "Copy short link"}
 breadcrumb: {label: Breadcrumb}
 nav: {label: Main, back_to_top: Back to top, menu: Menu}
 pagination: {label: Pages, prev: Previous, next: Next}
@@ -274,3 +274,4 @@ json_tree:
   items: "[n] items"
   keys: "[n] keys"
   more: "[n] more"
+feedback: {prompt: "Was this page helpful?", "yes": "Yes", "no": "No"}

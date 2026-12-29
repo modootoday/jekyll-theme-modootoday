@@ -11,7 +11,7 @@ toc: {label: इस पृष्ठ पर}
 anchor: {label: "अनुभाग लिंक: [name]"}
 theme: {toggle: डार्क मोड}
 sidebar: {label: "दस्तावेज़"}
-page_actions: {label: "पृष्ठ क्रियाएं", copy: "पृष्ठ कॉपी करें", copy_ai: "AI के लिए कॉपी करें", view: "Markdown के रूप में देखें", source: "स्रोत", offline_save: "ऑफ़लाइन उपलब्ध कराएं", offline_saved: "ऑफ़लाइन पढ़ने के लिए सहेजा गया", offline_remove: "ऑफ़लाइन प्रति हटाएं", offline_removed: "ऑफ़लाइन प्रति हटाई गई", print: "प्रिंट / PDF सहेजें", open_claude: "Claude में खोलें", open_chatgpt: "ChatGPT में खोलें", open_perplexity: "Perplexity में खोलें", copy_short: "छोटा लिंक कॉपी करें"}
+page_actions: {label: "पृष्ठ क्रियाएं", copy: "पृष्ठ कॉपी करें", copy_ai: "AI के लिए कॉपी करें", view: "Markdown के रूप में देखें", source: "स्रोत", offline_save: "ऑफ़लाइन उपलब्ध कराएं", offline_saved: "ऑफ़लाइन पढ़ने के लिए सहेजा गया", offline_remove: "ऑफ़लाइन प्रति हटाएं", offline_removed: "ऑफ़लाइन प्रति हटाई गई", print: "प्रिंट / PDF सहेजें", open_claude: "Claude में खोलें", open_chatgpt: "ChatGPT में खोलें", open_perplexity: "Perplexity में खोलें", open_gemini: "Gemini में खोलें", open_grok: "Grok में खोलें", copy_short: "छोटा लिंक कॉपी करें"}
 breadcrumb: {label: ब्रेडक्रंब}
 nav: {label: मुख्य, back_to_top: ऊपर वापस जाएं, menu: मेनू}
 pagination: {label: पृष्ठ, prev: पिछला, next: अगला}
@@ -273,3 +273,4 @@ json_tree:
   items: "[n] आइटम"
   keys: "[n] कुंजियां"
   more: "[n] और"
+feedback: {prompt: "क्या यह पृष्ठ उपयोगी था?", "yes": "हाँ", "no": "नहीं"}

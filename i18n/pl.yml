@@ -11,7 +11,7 @@ toc: {label: Na tej stronie}
 anchor: {label: "Link do sekcji: [name]"}
 theme: {toggle: Tryb ciemny}
 sidebar: {label: "Dokumentacja"}
-page_actions: {label: "Działania na stronie", copy: "Kopiuj stronę", copy_ai: "Kopiuj dla AI", view: "Pokaż jako Markdown", source: "Źródło", offline_save: "Udostępnij offline", offline_saved: "Zapisano do czytania offline", offline_remove: "Usuń kopię offline", offline_removed: "Usunięto kopię offline", print: "Drukuj / Zapisz jako PDF", open_claude: "Otwórz w Claude", open_chatgpt: "Otwórz w ChatGPT", open_perplexity: "Otwórz w Perplexity", copy_short: "Kopiuj krótki link"}
+page_actions: {label: "Działania na stronie", copy: "Kopiuj stronę", copy_ai: "Kopiuj dla AI", view: "Pokaż jako Markdown", source: "Źródło", offline_save: "Udostępnij offline", offline_saved: "Zapisano do czytania offline", offline_remove: "Usuń kopię offline", offline_removed: "Usunięto kopię offline", print: "Drukuj / Zapisz jako PDF", open_claude: "Otwórz w Claude", open_chatgpt: "Otwórz w ChatGPT", open_perplexity: "Otwórz w Perplexity", open_gemini: "Otwórz w Gemini", open_grok: "Otwórz w Grok", copy_short: "Kopiuj krótki link"}
 breadcrumb: {label: Ścieżka nawigacji}
 nav: {label: Menu główne, back_to_top: Do góry, menu: Menu}
 pagination: {label: Strony, prev: Poprzednia, next: Następna}
@@ -273,3 +273,4 @@ json_tree:
   items: "elementy: [n]"
   keys: "klucze: [n]"
   more: "jeszcze [n]"
+feedback: {prompt: "Czy ta strona była pomocna?", "yes": "Tak", "no": "Nie"}

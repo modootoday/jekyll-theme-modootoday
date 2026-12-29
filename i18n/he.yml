@@ -11,7 +11,7 @@ toc: {label: בעמוד זה}
 anchor: {label: "קישור למקטע: [name]"}
 theme: {toggle: מצב כהה}
 sidebar: {label: "תיעוד"}
-page_actions: {label: "פעולות עמוד", copy: "העתק עמוד", copy_ai: "העתק ל-AI", view: "הצג כ-Markdown", source: "מקור", offline_save: "שמור לקריאה לא מקוונת", offline_saved: "נשמר לקריאה לא מקוונת", offline_remove: "הסר עותק לא מקוון", offline_removed: "העותק הלא מקוון הוסר", print: "הדפסה / שמירה כ-PDF", open_claude: "פתח ב-Claude", open_chatgpt: "פתח ב-ChatGPT", open_perplexity: "פתח ב-Perplexity", copy_short: "העתק קישור קצר"}
+page_actions: {label: "פעולות עמוד", copy: "העתק עמוד", copy_ai: "העתק ל-AI", view: "הצג כ-Markdown", source: "מקור", offline_save: "שמור לקריאה לא מקוונת", offline_saved: "נשמר לקריאה לא מקוונת", offline_remove: "הסר עותק לא מקוון", offline_removed: "העותק הלא מקוון הוסר", print: "הדפסה / שמירה כ-PDF", open_claude: "פתח ב-Claude", open_chatgpt: "פתח ב-ChatGPT", open_perplexity: "פתח ב-Perplexity", open_gemini: "פתח ב-Gemini", open_grok: "פתח ב-Grok", copy_short: "העתק קישור קצר"}
 breadcrumb: {label: פירורי לחם}
 nav: {label: ראשי, back_to_top: חזרה למעלה, menu: תפריט}
 pagination: {label: עמודים, prev: הקודם, next: הבא}
@@ -273,3 +273,4 @@ json_tree:
   items: "[n] פריטים"
   keys: "[n] מפתחות"
   more: "[n] נוספים"
+feedback: {prompt: "האם עמוד זה עזר?", "yes": "כן", "no": "לא"}

@@ -11,7 +11,7 @@ toc: {label: На этой странице}
 anchor: {label: "Ссылка на раздел: [name]"}
 theme: {toggle: Тёмная тема}
 sidebar: {label: "Документация"}
-page_actions: {label: "Действия со страницей", copy: "Копировать страницу", copy_ai: "Копировать для ИИ", view: "Открыть как Markdown", source: "Источник", offline_save: "Сделать доступной офлайн", offline_saved: "Сохранено для чтения офлайн", offline_remove: "Удалить офлайн-копию", offline_removed: "Офлайн-копия удалена", print: "Печать / Сохранить как PDF", open_claude: "Открыть в Claude", open_chatgpt: "Открыть в ChatGPT", open_perplexity: "Открыть в Perplexity", copy_short: "Копировать короткую ссылку"}
+page_actions: {label: "Действия со страницей", copy: "Копировать страницу", copy_ai: "Копировать для ИИ", view: "Открыть как Markdown", source: "Источник", offline_save: "Сделать доступной офлайн", offline_saved: "Сохранено для чтения офлайн", offline_remove: "Удалить офлайн-копию", offline_removed: "Офлайн-копия удалена", print: "Печать / Сохранить как PDF", open_claude: "Открыть в Claude", open_chatgpt: "Открыть в ChatGPT", open_perplexity: "Открыть в Perplexity", open_gemini: "Открыть в Gemini", open_grok: "Открыть в Grok", copy_short: "Копировать короткую ссылку"}
 breadcrumb: {label: Навигационная цепочка}
 nav: {label: Главное меню, back_to_top: Наверх, menu: Меню}
 pagination: {label: Страницы, prev: Назад, next: Далее}
@@ -273,3 +273,4 @@ json_tree:
   items: "элементов: [n]"
   keys: "ключей: [n]"
   more: "ещё [n]"
+feedback: {prompt: "Была ли эта страница полезной?", "yes": "Да", "no": "Нет"}

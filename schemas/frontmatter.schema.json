@@ -38,6 +38,9 @@
         "type": "object"
       }
     },
+    "doc_feedback": {
+      "type": "boolean"
+    },
     "format": {
       "type": "string"
     },

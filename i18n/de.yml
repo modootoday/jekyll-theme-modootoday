@@ -11,7 +11,7 @@ toc: {label: Auf dieser Seite}
 anchor: {label: "Link zum Abschnitt: [name]"}
 theme: {toggle: Dunkelmodus}
 sidebar: {label: "Dokumentation"}
-page_actions: {label: "Seitenaktionen", copy: "Seite kopieren", copy_ai: "Für KI kopieren", view: "Als Markdown anzeigen", source: "Quelle", offline_save: "Offline verfügbar machen", offline_saved: "Für offline gespeichert", offline_remove: "Offline-Kopie entfernen", offline_removed: "Offline-Kopie entfernt", print: "Drucken / Als PDF speichern", open_claude: "In Claude öffnen", open_chatgpt: "In ChatGPT öffnen", open_perplexity: "In Perplexity öffnen", copy_short: "Kurzlink kopieren"}
+page_actions: {label: "Seitenaktionen", copy: "Seite kopieren", copy_ai: "Für KI kopieren", view: "Als Markdown anzeigen", source: "Quelle", offline_save: "Offline verfügbar machen", offline_saved: "Für offline gespeichert", offline_remove: "Offline-Kopie entfernen", offline_removed: "Offline-Kopie entfernt", print: "Drucken / Als PDF speichern", open_claude: "In Claude öffnen", open_chatgpt: "In ChatGPT öffnen", open_perplexity: "In Perplexity öffnen", open_gemini: "In Gemini öffnen", open_grok: "In Grok öffnen", copy_short: "Kurzlink kopieren"}
 breadcrumb: {label: Brotkrümelnavigation}
 nav: {label: Hauptmenü, back_to_top: Nach oben, menu: Menü}
 pagination: {label: Seiten, prev: Zurück, next: Weiter}
@@ -273,3 +273,4 @@ json_tree:
   items: "[n] Einträge"
   keys: "[n] Schlüssel"
   more: "[n] weitere"
+feedback: {prompt: "War diese Seite hilfreich?", "yes": "Ja", "no": "Nein"}

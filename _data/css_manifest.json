@@ -234,7 +234,7 @@
       ]
     },
     "/assets/css/modootoday/chrome/doc-nav.css": {
-      "hash": "74736151344c",
+      "hash": "781b51f7de3f",
       "bytes": 447,
       "deps": [
         "_sass/modootoday/_settings.scss",

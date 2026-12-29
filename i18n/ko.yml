@@ -11,7 +11,7 @@ toc: {label: 이 페이지의 내용}
 anchor: {label: "섹션 링크: [name]"}
 theme: {toggle: 다크 모드}
 sidebar: {label: "문서"}
-page_actions: {label: "페이지 도구", copy: "페이지 복사", copy_ai: "AI용으로 복사", view: "Markdown으로 보기", source: "출처", offline_save: "오프라인에서 보기", offline_saved: "오프라인 읽기로 저장했어요", offline_remove: "오프라인 저장 삭제", offline_removed: "오프라인 저장을 삭제했어요", print: "인쇄 / PDF로 저장", open_claude: "Claude에서 열기", open_chatgpt: "ChatGPT에서 열기", open_perplexity: "Perplexity에서 열기", copy_short: "짧은 링크 복사"}
+page_actions: {label: "페이지 도구", copy: "페이지 복사", copy_ai: "AI용으로 복사", view: "Markdown으로 보기", source: "출처", offline_save: "오프라인에서 보기", offline_saved: "오프라인 읽기로 저장했어요", offline_remove: "오프라인 저장 삭제", offline_removed: "오프라인 저장을 삭제했어요", print: "인쇄 / PDF로 저장", open_claude: "Claude에서 열기", open_chatgpt: "ChatGPT에서 열기", open_perplexity: "Perplexity에서 열기", open_gemini: "Gemini에서 열기", open_grok: "Grok에서 열기", copy_short: "짧은 링크 복사"}
 breadcrumb: {label: 이동 경로}
 nav: {label: 메인 메뉴, back_to_top: 맨 위로, menu: 메뉴}
 pagination: {label: 페이지 이동, prev: 이전, next: 다음}
@@ -273,3 +273,4 @@ json_tree:
   items: "[n]개 항목"
   keys: "[n]개 키"
   more: "[n]개 더"
+feedback: {prompt: "이 페이지가 도움이 되었나요?", "yes": "예", "no": "아니요"}

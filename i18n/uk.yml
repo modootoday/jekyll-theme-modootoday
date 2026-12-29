@@ -11,7 +11,7 @@ toc: {label: На цій сторінці}
 anchor: {label: "Посилання на розділ: [name]"}
 theme: {toggle: Темний режим}
 sidebar: {label: "Документація"}
-page_actions: {label: "Дії зі сторінкою", copy: "Копіювати сторінку", copy_ai: "Копіювати для ШІ", view: "Переглянути як Markdown", source: "Джерело", offline_save: "Зробити доступною офлайн", offline_saved: "Збережено для читання офлайн", offline_remove: "Видалити офлайн-копію", offline_removed: "Офлайн-копію видалено", print: "Друк / Зберегти як PDF", open_claude: "Відкрити в Claude", open_chatgpt: "Відкрити в ChatGPT", open_perplexity: "Відкрити в Perplexity", copy_short: "Копіювати коротке посилання"}
+page_actions: {label: "Дії зі сторінкою", copy: "Копіювати сторінку", copy_ai: "Копіювати для ШІ", view: "Переглянути як Markdown", source: "Джерело", offline_save: "Зробити доступною офлайн", offline_saved: "Збережено для читання офлайн", offline_remove: "Видалити офлайн-копію", offline_removed: "Офлайн-копію видалено", print: "Друк / Зберегти як PDF", open_claude: "Відкрити в Claude", open_chatgpt: "Відкрити в ChatGPT", open_perplexity: "Відкрити в Perplexity", open_gemini: "Відкрити в Gemini", open_grok: "Відкрити в Grok", copy_short: "Копіювати коротке посилання"}
 breadcrumb: {label: Навігаційний ланцюжок}
 nav: {label: Головне меню, back_to_top: Угору, menu: Меню}
 pagination: {label: Сторінки, prev: Назад, next: Далі}
@@ -273,3 +273,4 @@ json_tree:
   items: "елементів: [n]"
   keys: "ключів: [n]"
   more: "ще [n]"
+feedback: {prompt: "Чи була ця сторінка корисною?", "yes": "Так", "no": "Ні"}

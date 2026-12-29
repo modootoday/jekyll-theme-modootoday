@@ -11,7 +11,7 @@ toc: {label: Ezen az oldalon}
 anchor: {label: "Hivatkozás a szakaszra: [name]"}
 theme: {toggle: Sötét mód}
 sidebar: {label: "Dokumentáció"}
-page_actions: {label: "Oldalműveletek", copy: "Oldal másolása", copy_ai: "Másolás AI-hoz", view: "Megtekintés Markdownként", source: "Forrás", offline_save: "Elérhetővé tétel offline", offline_saved: "Mentve offline olvasáshoz", offline_remove: "Offline másolat törlése", offline_removed: "Offline másolat törölve", print: "Nyomtatás / Mentés PDF-ként", open_claude: "Megnyitás itt: Claude", open_chatgpt: "Megnyitás itt: ChatGPT", open_perplexity: "Megnyitás itt: Perplexity", copy_short: "Rövid hivatkozás másolása"}
+page_actions: {label: "Oldalműveletek", copy: "Oldal másolása", copy_ai: "Másolás AI-hoz", view: "Megtekintés Markdownként", source: "Forrás", offline_save: "Elérhetővé tétel offline", offline_saved: "Mentve offline olvasáshoz", offline_remove: "Offline másolat törlése", offline_removed: "Offline másolat törölve", print: "Nyomtatás / Mentés PDF-ként", open_claude: "Megnyitás itt: Claude", open_chatgpt: "Megnyitás itt: ChatGPT", open_perplexity: "Megnyitás itt: Perplexity", open_gemini: "Megnyitás itt: Gemini", open_grok: "Megnyitás itt: Grok", copy_short: "Rövid hivatkozás másolása"}
 breadcrumb: {label: Morzsamorzsák}
 nav: {label: Főmenü, back_to_top: Vissza a tetejére, menu: Menü}
 pagination: {label: Oldalak, prev: Előző, next: Következő}
@@ -273,3 +273,4 @@ json_tree:
   items: "[n] elem"
   keys: "[n] kulcs"
   more: "[n] további"
+feedback: {prompt: "Hasznos volt ez az oldal?", "yes": "Igen", "no": "Nem"}

@@ -11,7 +11,7 @@ toc: {label: Nesta página}
 anchor: {label: "Link para a seção: [name]"}
 theme: {toggle: Modo escuro}
 sidebar: {label: "Documentação"}
-page_actions: {label: "Ações da página", copy: "Copiar página", copy_ai: "Copiar para IA", view: "Ver como Markdown", source: "Fonte", offline_save: "Disponibilizar offline", offline_saved: "Salvo para leitura offline", offline_remove: "Remover cópia offline", offline_removed: "Cópia offline removida", print: "Imprimir / Salvar como PDF", open_claude: "Abrir no Claude", open_chatgpt: "Abrir no ChatGPT", open_perplexity: "Abrir no Perplexity", copy_short: "Copiar link curto"}
+page_actions: {label: "Ações da página", copy: "Copiar página", copy_ai: "Copiar para IA", view: "Ver como Markdown", source: "Fonte", offline_save: "Disponibilizar offline", offline_saved: "Salvo para leitura offline", offline_remove: "Remover cópia offline", offline_removed: "Cópia offline removida", print: "Imprimir / Salvar como PDF", open_claude: "Abrir no Claude", open_chatgpt: "Abrir no ChatGPT", open_perplexity: "Abrir no Perplexity", open_gemini: "Abrir no Gemini", open_grok: "Abrir no Grok", copy_short: "Copiar link curto"}
 breadcrumb: {label: Trilha de navegação}
 nav: {label: Menu principal, back_to_top: Voltar ao topo, menu: Menu}
 pagination: {label: Páginas, prev: Anterior, next: Próxima}
@@ -273,3 +273,4 @@ json_tree:
   items: "[n] itens"
   keys: "[n] chaves"
   more: "mais [n]"
+feedback: {prompt: "Esta página foi útil?", "yes": "Sim", "no": "Não"}
