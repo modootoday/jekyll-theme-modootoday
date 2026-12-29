@@ -11,6 +11,21 @@ last_modified_at: 2026-12-29T04:32:29+00:00
 Every release, newest first, with the opening words of each change. The full entries, with the reasons and the decisions they cite, are in [CHANGELOG.md](https://github.com/modootoday/jekyll-theme-modootoday/blob/main/CHANGELOG.md); each version links its release on GitHub. To move a site to a newer release, read [Migrate and upgrade](../guides/upgrade.md). Feed readers can follow [this list as Atom](../changelog.xml), one entry per release, or [GitHub's releases feed](https://github.com/modootoday/jekyll-theme-modootoday/releases.atom).
 
 <!-- spec:docs-index:begin -->
+## 2.17
+
+### [2.17.0](https://github.com/modootoday/jekyll-theme-modootoday/releases/tag/v2.17.0) – 2026-12-29
+
+2.17.0 improves code authoring by making `tabs.js` compatible with `.mt-code-title` blocks via DOM-only wrapping, adding zero-JS strict-CSP `[!code start:N]` (`1..999999`, `data-mt-ln` + CSS `attr(data-mt-ln)`)…
+
+- **Added (5)**
+  - Support code titles in tabs, [!code start:N], and compact registry
+  - Add standalone install, subscribe, tabs, accordion, and split c
+  - Add offline A2A OpenSSL JWS verification and MCP edge hardening
+  - Add gemini and grok open_in plus opt-in doc_feedback bar
+  - Document v2.17.0 features and promote ADRs
+- **Security (1)**
+  - Harden JWS, Origin, code directive, and inline config parsing
+
 ## 2.16
 
 ### [2.16.0](https://github.com/modootoday/jekyll-theme-modootoday/releases/tag/v2.16.0) – 2026-12-29

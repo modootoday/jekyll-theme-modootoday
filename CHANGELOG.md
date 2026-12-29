@@ -6,6 +6,12 @@ The content rules have their own version header (`md-components v1`) in [RULES.m
 
 ## [Unreleased]
 
+## [2.17.0] - 2026-12-29
+
+Visual: install pins update to `2.17.0` across docs home and install guides; docs `reference/changelog` gains the 2.17.0 entry; docs `configuration` gains the 2.17 option rows (`[!code start:N]`, `open_in` `gemini`/`grok`, `doc_feedback`); no unintended visual changes to existing starter demos.
+
+2.17.0 improves code authoring by making `tabs.js` compatible with `.mt-code-title` blocks via DOM-only wrapping, adding zero-JS strict-CSP `[!code start:N]` (`1..999999`, `data-mt-ln` + CSS `attr(data-mt-ln)`) across Liquid and the Rust transform crate, and compacting `_includes/modootoday/assets/registry.html` to 143 lines. It expands `page_actions.open_in` with `gemini` and `grok`, introduces an opt-in zero-JS and zero-tracking `modootoday.doc_feedback` bar (default `false`, `{repo, labels, url}`, per-page `doc_feedback: false`) with 30-locale i18n and schema updates, and completes standalone Rust static `c:` parity by adding `install`, `subscribe`, `tabs`, `accordion`, and `split` (`visual: code`, `chrome: terminal`, `side: start`, `ratio: 5:7`) with `BuildConfig`, cache invalidation, and quote-aware CLI config parsing. For security and agent standards, it adds offline Ruby stdlib `OpenSSL` cryptographic JWS verification for A2A Agent Cards (`EdDSA`, `ES256`, `ES384`, `RS256`, and `PS256` with strict base64url round-trip checks, 2048-bit RSA minimums, `use`/`key_ops` checks, and duplicate `kid` rejection, zero `base64` require) and hardens the MCP Streamable HTTP edge handler via `script/mcp/lib/origin.mjs` with strict DNS-rebinding `Origin`, `Sec-Fetch-Site: cross-site`, `MCP-Protocol-Version`, and `MCP-Session-Id` validation.
+
 ### Added
 
 - Support code titles in tabs, [!code start:N], and compact registry
@@ -1278,7 +1284,8 @@ Internal development milestones, never released. They are all part of 1.0.0.
 - Example: `sass.silence_deprecations: [import]` for Dart Sass; `llms.txt` per language generated instead of hand-written.
 - Raw `<name>.md` copies in `_site` on GitHub Pages: caused by content files without front matter (rendered by `jekyll-optional-front-matter` and also copied). Front matter is now required and checked.
 
-[Unreleased]: https://github.com/modootoday/jekyll-theme-modootoday/compare/v2.16.0...HEAD
+[Unreleased]: https://github.com/modootoday/jekyll-theme-modootoday/compare/v2.17.0...HEAD
+[2.17.0]: https://github.com/modootoday/jekyll-theme-modootoday/releases/tag/v2.17.0
 [2.16.0]: https://github.com/modootoday/jekyll-theme-modootoday/releases/tag/v2.16.0
 [2.15.0]: https://github.com/modootoday/jekyll-theme-modootoday/releases/tag/v2.15.0
 [2.14.1]: https://github.com/modootoday/jekyll-theme-modootoday/releases/tag/v2.14.1
