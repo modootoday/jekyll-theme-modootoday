@@ -6,6 +6,7 @@ require_relative "versions/snapshot"
 require_relative "precompute/builder"
 require_relative "precompute/image_dims"
 require_relative "precompute/shortlinks"
+require_relative "precompute/ide"
 require_relative "eject/runner"
 require_relative "search/vectors"
 require_relative "skills/theme_skill"
@@ -15,7 +16,7 @@ module Modootoday
   module Stubs
     # Command line: options, modes (preview by default, --write, --check) and exit codes.
     module CLI
-      USAGE = "usage: modootoday-stubs SRC [--twins] [--aliases] [--records[=SET,...]] [--pwa] [--last-modified] [--source-revs] [--translation-lag] [--precompute] [--federate] [--snapshot-version=VER [--noindex] [--force]] [--eject=NS/ID|list [--force]] [--openapi=SPEC [--samples] [--try-it] [--out=DIR]] [--spec=KIND:PATH [--out=DIR]] [--academic=KIND:PATH [--csl=apa|ieee] [--out=DIR]] [--cms=sveltia [--out=DIR]] [--write | --check] [--no-prune] [--json] [--quiet]"
+      USAGE = "usage: modootoday-stubs SRC [--twins] [--aliases] [--records[=SET,...]] [--pwa] [--last-modified] [--source-revs] [--translation-lag] [--precompute] [--ide] [--federate] [--snapshot-version=VER [--noindex] [--force]] [--eject=NS/ID|list [--force]] [--openapi=SPEC [--samples] [--try-it] [--out=DIR]] [--spec=KIND:PATH [--out=DIR]] [--academic=KIND:PATH [--csl=apa|ieee] [--out=DIR]] [--cms=sveltia [--out=DIR]] [--write | --check] [--no-prune] [--json] [--quiet]"
       # Single source for --help and the README "Commands" table (script/readme-commands).
       OPTIONS = [
         ["SRC", "the site source; without `--write` or `--check` nothing is written and the planned creates, updates and deletes are listed"],
@@ -27,6 +28,7 @@ module Modootoday
         ["--source-revs", "write `_data/source_revs.yml` mapping each translated default-language page URL to its current `source_rev` hash for opt-in `modootoday.translation_lag: true` notices"],
         ["--translation-lag", "report missing translations, missing `source_rev`, and stale `source_rev` entries per configured language (pair with `--json`)"],
         ["--precompute", "write deterministic `_data/build_index.json` (schema v1) for O(1) Liquid lookups on Track A and Track B"],
+        ["--ide", "non-destructively merge `yaml.schemas` mappings for `_config.yml` and front matter into `.vscode/settings.json`"],
         ["--federate", "sync local multi-repo docs listed in `_data/federation.yml` with link rewrites and `source_rev` manifest tracking"],
         ["--snapshot-version=VER", "snapshot current Markdown docs under a version prefix (`--noindex`, `--force`, `--out=DIR`)"],
         ["--eject=NS/ID|list", "copy projected `_includes/`, `_sass/`, and optional `assets/` files for a colocated component into `SRC` (or list all components)"],
@@ -47,7 +49,7 @@ module Modootoday
         ["--version", "print the gem version and the rules version, such as `modootoday-stubs 1.13.0 (rules md-components v1)`"],
       ].freeze
       KINDS = { "--twins" => :twins, "--aliases" => :aliases, "--records" => :records, "--pwa" => :pwa, "--last-modified" => :last_modified, "--source-revs" => :source_revs }.freeze
-      FLAGS = (KINDS.keys + %w[--write --check --no-prune --prune --json --quiet --samples --try-it --translation-lag --precompute --image-dims --shortlinks --federate --noindex --force --search-vectors --agent-skill]).freeze
+      FLAGS = (KINDS.keys + %w[--write --check --no-prune --prune --json --quiet --samples --try-it --translation-lag --precompute --image-dims --shortlinks --ide --federate --noindex --force --search-vectors --agent-skill]).freeze
 
       module_function
 
@@ -66,6 +68,7 @@ module Modootoday
         return Precompute::Builder.run(src, opts) if opts.include?("--precompute")
         return Precompute::ImageDims.run(src, opts) if opts.include?("--image-dims")
         return Precompute::Shortlinks.run(src, opts) if opts.include?("--shortlinks")
+        return Precompute::IDE.run(src, opts) if opts.include?("--ide")
         return Federation::Runner.run(src, opts) if opts.include?("--federate")
         return Versions::Snapshot.run(src, v[:snap], v[:out], opts) if v[:snap]
         return Eject::Runner.run(src, v[:eject], opts) if v[:eject]

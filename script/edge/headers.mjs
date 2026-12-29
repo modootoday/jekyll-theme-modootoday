@@ -1,5 +1,6 @@
-// Zero-dependency declarative edge response header helper (adr:modootoday/20261228194504).
-// Emits Content-Usage, Content-Signal, Speculation-Rules, and RFC 8288 Link headers with CRLF/control-char guards.
+// Zero-dependency declarative edge response header helper (adr:modootoday/20261228194504, adr:modootoday/20261229011504).
+// Emits Content-Usage, Content-Signal, Speculation-Rules, Use-As-Dictionary, and RFC 8288 Link headers with CRLF/control-char guards.
+import { buildUseAsDictionaryHeader } from "./dictionary.mjs";
 
 const HEADER_NAME_RE = /^[!#$%&'*+\-.^_`|~0-9A-Za-z]+$/;
 const CTRL_RE = /[\r\n\x00-\x1f\x7f]/;
@@ -78,6 +79,8 @@ export function buildEdgeHeaders(opts = {}) {
     assertSafeHeader(headerName, raw);
     if (raw.trim()) { out[headerName] = raw.trim(); }
   }
+  const dict = buildUseAsDictionaryHeader(opts.useAsDictionary);
+  if (dict) { assertSafeHeader("Use-As-Dictionary", dict); out["Use-As-Dictionary"] = dict; }
   const link = buildLinkHeader(opts);
   if (link) { assertSafeHeader("Link", link); out.Link = link; }
   return out;
