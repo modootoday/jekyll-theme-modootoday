@@ -6,6 +6,14 @@ The content rules have their own version header (`md-components v1`) in [RULES.m
 
 ## [Unreleased]
 
+### Added
+
+- Support code titles in tabs, [!code start:N], and compact registry
+- Add standalone install, subscribe, tabs, accordion, and split c: sections
+- Add offline A2A OpenSSL JWS verification and MCP edge hardening
+- Add gemini and grok open_in plus opt-in doc_feedback bar
+- Document v2.17.0 features and promote ADRs
+
 ## [2.16.0] - 2026-12-29
 
 Visual: install pins update to `2.16.0` across docs home and install guides; docs `reference/changelog` gains the 2.16.0 entry; `c: gallery` and `layout: slides` adopt progressive CSS Carousel styling where supported; no unintended visual changes to existing starter demos.

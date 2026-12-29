@@ -1,7 +1,7 @@
 ---
 lang: ja
 permalink: /ja/recipes/docs/code-annotations/
-source_rev: sha256:5169e0ec8057
+source_rev: sha256:f83ae898b2ff
 translation_of: true
 nav_order: 130
 title: コード注釈

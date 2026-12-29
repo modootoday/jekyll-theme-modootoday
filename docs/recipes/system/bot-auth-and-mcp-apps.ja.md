@@ -1,7 +1,7 @@
 ---
 lang: ja
 permalink: /ja/recipes/system/bot-auth-and-mcp-apps/
-source_rev: sha256:5f8688a509f7
+source_rev: sha256:def38091da04
 translation_of: true
 nav_order: 130
 title: Web Bot Auth、エッジヘッダー、MCP Apps
