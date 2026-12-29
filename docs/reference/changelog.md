@@ -11,6 +11,22 @@ last_modified_at: 2026-12-28T20:54:53+00:00
 Every release, newest first, with the opening words of each change. The full entries, with the reasons and the decisions they cite, are in [CHANGELOG.md](https://github.com/modootoday/jekyll-theme-modootoday/blob/main/CHANGELOG.md); each version links its release on GitHub. To move a site to a newer release, read [Migrate and upgrade](../guides/upgrade.md). Feed readers can follow [this list as Atom](../changelog.xml), one entry per release, or [GitHub's releases feed](https://github.com/modootoday/jekyll-theme-modootoday/releases.atom).
 
 <!-- spec:docs-index:begin -->
+## 2.16
+
+### [2.16.0](https://github.com/modootoday/jekyll-theme-modootoday/releases/tag/v2.16.0) – 2026-12-29
+
+2.16.0 closes all remaining 2.15 follow-ups across MCP Apps hardening (`initialize` `capabilities.ui: {}`, strict `mimeType` allowlist, default `_meta.ui.csp` on HTML and SVG payloads, and wildcard/control…
+
+- **Added (4)**
+  - Add RFC 9842 dictionary headers, A2A JCS verifier, and IDE schema CLI
+  - Add standalone code_annotations, shortlink pruning, and showcase c
+  - Add zero-JS line numbers, code titles, and word highlights
+  - Add progressive CSS Carousel and academic Chicago/ipynb parity
+- **Changed (1)**
+  - Update EN/KO/JA guides, add RFC 9842/IDE recipe, promote 5 ADRs
+- **Fixed (1)**
+  - Close v2.15 P2 gaps across MCP Apps, css-manifest, registry, and AAA
+
 ## 2.15
 
 ### [2.15.0](https://github.com/modootoday/jekyll-theme-modootoday/releases/tag/v2.15.0) – 2026-12-28

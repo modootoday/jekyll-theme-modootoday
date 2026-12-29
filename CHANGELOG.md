@@ -6,6 +6,12 @@ The content rules have their own version header (`md-components v1`) in [RULES.m
 
 ## [Unreleased]
 
+## [2.16.0] - 2026-12-29
+
+Visual: install pins update to `2.16.0` across docs home and install guides; docs `reference/changelog` gains the 2.16.0 entry; `c: gallery` and `layout: slides` adopt progressive CSS Carousel styling where supported; no unintended visual changes to existing starter demos.
+
+2.16.0 closes all remaining 2.15 follow-ups across MCP Apps hardening (`initialize` `capabilities.ui: {}`, strict `mimeType` allowlist, default `_meta.ui.csp` on HTML and SVG payloads, and wildcard/control rejection), `css-manifest.mjs` Liquid partial hashing, `registry.html` line-cap cleanup, and AAA discovery checks for `http-message-signatures-directory` and `mcp-apps.json`. It adds opt-in zero-JS Expressive Code authoring features (`modootoday.code_line_numbers: true`, `[!code title:<label>]`, and text-node-safe `[!code word:<term>]`) across Liquid, CSS, and the Rust transform crate; expands standalone Rust parity with `code_annotations`/`code_line_numbers` config and cache invalidation, `prune_shortlinks`, strict recursive percent-decoding guards, 9-locale shortlink redirect copy, and native `pricing`/`linkcards`/`params`/`gallery` `c:` sections; and removes the `base64` stdlib require for Ruby 3.4/4.0 compatibility. For web and agent standards, it ships RFC 9842 `Use-As-Dictionary` edge header helpers (`script/edge/dictionary.mjs`), offline A2A v1.0 RFC 8785 JCS/JWS validation (with duplicate-key and `jku`/`x5u` HTTPS checks), `modootoday-stubs SRC --ide`, progressive CSS Carousel styling (`@supports (scroll-marker-group: after)`, zero `@supports selector(`, full keyboard focus rings), `--csl=chicago`, safer `ipynb` output rendering (`text/markdown`, `text/latex`, REXML-sanitized static `image/svg+xml`), and synchronized EN/KO/JA guides including the new compression-dictionaries-and-IDE recipe.
+
 ### Added
 
 - Add RFC 9842 dictionary headers, A2A JCS verifier, and IDE schema CLI
@@ -1260,7 +1266,8 @@ Internal development milestones, never released. They are all part of 1.0.0.
 - Example: `sass.silence_deprecations: [import]` for Dart Sass; `llms.txt` per language generated instead of hand-written.
 - Raw `<name>.md` copies in `_site` on GitHub Pages: caused by content files without front matter (rendered by `jekyll-optional-front-matter` and also copied). Front matter is now required and checked.
 
-[Unreleased]: https://github.com/modootoday/jekyll-theme-modootoday/compare/v2.15.0...HEAD
+[Unreleased]: https://github.com/modootoday/jekyll-theme-modootoday/compare/v2.16.0...HEAD
+[2.16.0]: https://github.com/modootoday/jekyll-theme-modootoday/releases/tag/v2.16.0
 [2.15.0]: https://github.com/modootoday/jekyll-theme-modootoday/releases/tag/v2.15.0
 [2.14.1]: https://github.com/modootoday/jekyll-theme-modootoday/releases/tag/v2.14.1
 [2.14.0]: https://github.com/modootoday/jekyll-theme-modootoday/releases/tag/v2.14.0
