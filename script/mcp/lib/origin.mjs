@@ -25,7 +25,7 @@ export function parseAllowedOrigins(env) {
   for (const part of raw.split(",")) {
     const entry = part.trim();
     if (!entry || entry === "*") { continue; }
-    const parsed = parseStrictOrigin(entry);
+    const parsed = parseStrictOrigin(entry.toLowerCase());
     if (parsed) { origins.push(parsed); }
   }
   return { configured: true, origins };
@@ -33,7 +33,7 @@ export function parseAllowedOrigins(env) {
 
 export function originOk(req, env) {
   const o = req.headers.get("origin");
-  if (o == null) { return true; }
+  if (o == null) { return req.headers.get("sec-fetch-site")?.toLowerCase() !== "cross-site"; }
   const parsed = parseStrictOrigin(o);
   if (!parsed) { return false; }
   const allow = parseAllowedOrigins(env);

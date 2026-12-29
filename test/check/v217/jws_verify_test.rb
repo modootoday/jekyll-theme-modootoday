@@ -262,4 +262,29 @@ class JWSVerifyTest < Minitest::Test
       assert_empty ctx.errs, "symlinked outside JWKS must be ignored safely: #{ctx.errs.inspect}"
     end
   end
+
+  def test_strict_b64url_rsa_bounds_use_and_dup_kid
+    assert_nil Verify.b64url_decode("AB")
+    assert_nil JCS.decode_protected_header("AB")
+    assert_nil Verify.b64url_decode(b64u("\x00".b)[0] + "B")
+    r1024 = OpenSSL::PKey::RSA.generate(1024)
+    j1024 = { "kty" => "RSA", "n" => b64u(r1024.n.to_s(2)), "e" => b64u(r1024.e.to_s(2)) }
+    ok, msg = Verify.verify_signature("RS256", j1024, "a.b", b64u(r1024.sign("SHA256", "a.b")))
+    refute ok; assert_match(/out of bounds|2048/, msg)
+    pkey, rjwk = generate_keypair("RS256")
+    padded = rjwk.merge("n" => b64u("\x00".b + pkey.n.to_s(2)))
+    ok, _msg = Verify.verify_signature("RS256", padded, "a.b", b64u(pkey.sign("SHA256", "a.b")))
+    refute ok
+    ekey, ejwk = generate_keypair("EdDSA")
+    ok, msg = Verify.verify_signature("EdDSA", ejwk.merge("use" => "enc"), "a.b", b64u(ekey.sign(nil, "a.b")))
+    refute ok; assert_includes msg, "use must be sig"
+    ok, msg = Verify.verify_signature("EdDSA", ejwk.merge("key_ops" => ["encrypt"]), "a.b", b64u(ekey.sign(nil, "a.b")))
+    refute ok; assert_includes msg, "key_ops"
+    card = base_card
+    card["signatures"] = [sign_card(card, "EdDSA", ekey, "kid" => "dup")]
+    with_site(card, jwks: { "keys" => [ejwk.merge("kid" => "dup"), ejwk.merge("kid" => "dup")] }) do |ctx|
+      Modootoday::Check::WellKnown::AgentCard.call(ctx)
+      assert ctx.errs.any? { |e| e.include?("duplicate JWK kid") }, ctx.errs.inspect
+    end
+  end
 end

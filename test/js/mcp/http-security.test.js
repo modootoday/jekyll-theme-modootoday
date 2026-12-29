@@ -188,3 +188,17 @@ test("edge HTTP handler validates optional MCP-Session-Id against length, contro
     assert.strictEqual((await res.json()).error.code, -32600);
   }
 });
+
+test("mixed-case ALLOWED_ORIGINS normalized and cross-site Sec-Fetch-Site rejected without Origin", async () => {
+  const { default: worker } = await import(path.join(ROOT, "script/mcp/worker-mcp.mjs"));
+  const env = { SITE_ORIGIN: "https://docs.example", ALLOWED_ORIGINS: "https://Docs.Example", ASSETS: makeAssets() };
+  const ok = await postMcp(worker, env, { jsonrpc: "2.0", id: 1, method: "server/discover" }, {
+    origin: "https://docs.example",
+  });
+  assert.strictEqual(ok.status, 200);
+
+  const cross = await postMcp(worker, env, { jsonrpc: "2.0", id: 1, method: "server/discover" }, {
+    "sec-fetch-site": "cross-site",
+  });
+  assert.strictEqual(cross.status, 403);
+});

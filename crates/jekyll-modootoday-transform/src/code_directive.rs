@@ -107,7 +107,7 @@ pub(crate) fn unwrap_cl(line: &str) -> (&str, &str) {
         return ("", line);
     }
     (
-        rest[..gt].strip_suffix('"').unwrap_or(&rest[..gt]),
+        rest[..gt].split('"').next().unwrap_or(""),
         &stripped[start..],
     )
 }

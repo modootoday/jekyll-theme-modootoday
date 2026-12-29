@@ -117,3 +117,23 @@ pub(crate) fn apply_flags(cfg: &mut BuildConfig, f: BuildFlags) {
         cfg.theme_root = detect_theme_root(cfg.theme_shell, Path::new(&cfg.source));
     }
 }
+
+pub(crate) fn split_inline_csv(inner: &str) -> Vec<&str> {
+    let (mut out, mut start, mut q, mut esc) = (Vec::new(), 0, None::<char>, false);
+    for (i, ch) in inner.char_indices() {
+        if esc {
+            esc = false;
+        } else if q == Some('"') && ch == '\\' {
+            esc = true;
+        } else if q.is_some() {
+            q = q.filter(|&c| c != ch);
+        } else if matches!(ch, '"' | '\'') {
+            q = Some(ch);
+        } else if ch == ',' {
+            out.push(&inner[start..i]);
+            start = i + 1;
+        }
+    }
+    out.push(&inner[start..]);
+    out
+}

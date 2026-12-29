@@ -264,7 +264,7 @@ fn cli_reads_subscribe_and_tabs_sync_from_config_yml() {
     let (src, dst) = (tmp_dir("cfg-s"), tmp_dir("cfg-d"));
     fs::write(
         src.join("_config.yml"),
-        "title: Site\nbaseurl: /docs\nmodootoday:\n  tabs_sync: true\n  subscribe:\n    action: https://forms.example.org/sub\n    method: post\n    field: addr\n",
+        "title: Site\nbaseurl: /docs\nmodootoday:\n  tabs_sync: true\n  subscribe: { action: \"https://forms.example.org/sub?a=1,2\", method: post, field: addr }\n",
     )
     .unwrap();
     fs::write(
@@ -284,7 +284,8 @@ fn cli_reads_subscribe_and_tabs_sync_from_config_yml() {
     let html = fs::read_to_string(dst.join("index.html")).unwrap();
     assert!(html.contains("data-tabs-sync=\"true\" data-tabs-scope=\"/docs\""));
     assert!(
-        html.contains("action=\"https://forms.example.org/sub\"") && html.contains("name=\"addr\"")
+        html.contains("action=\"https://forms.example.org/sub?a=1,2\"")
+            && html.contains("name=\"addr\"")
     );
     let _ = (fs::remove_dir_all(src), fs::remove_dir_all(dst));
 }

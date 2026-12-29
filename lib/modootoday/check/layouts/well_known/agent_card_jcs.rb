@@ -82,7 +82,9 @@ module Modootoday
 
         def decode_protected_header(raw)
           padded = raw + ("=" * ((4 - (raw.length % 4)) % 4))
-          bytes = padded.tr("-_", "+/").unpack1("m0").force_encoding(Encoding::UTF_8)
+          raw_bytes = padded.tr("-_", "+/").unpack1("m0")
+          return nil unless [raw_bytes].pack("m0").tr("+/", "-_").delete("=") == raw
+          bytes = raw_bytes.force_encoding(Encoding::UTF_8)
           return nil unless bytes.valid_encoding? && AgentCardJCSJson.no_dup_keys?(bytes)
 
           parsed = JSON.parse(bytes)

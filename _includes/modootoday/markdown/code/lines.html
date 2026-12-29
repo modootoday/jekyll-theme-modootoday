@@ -35,7 +35,7 @@
       {%- assign _cl_h0 = _cl_l | slice: 0, 18 -%}{%- assign _cl_he = _cl_l | slice: -7, 7 -%}
       {%- if _cl_h0 == '<span class="mt-cl' and _cl_he == "</span>" -%}
         {%- assign _cl_ho = _cl_l | split: ">" | first -%}{%- assign _cl_ol = _cl_ho.size | minus: 19 -%}
-        {%- if _cl_ol >= 0 -%}{%- assign _cl_lcls = _cl_ho | slice: 18, _cl_ol -%}{%- endif -%}
+        {%- if _cl_ol >= 0 -%}{%- assign _cl_lcls = _cl_ho | slice: 18, _cl_ol | split: '"' | first -%}{%- endif -%}
         {%- assign _cl_il = _cl_l.size | minus: _cl_ho.size | minus: 8 -%}{%- assign _cl_ist = _cl_ho.size | plus: 1 -%}{%- assign _cl_inner = _cl_l | slice: _cl_ist, _cl_il -%}
       {%- endif -%}
       {%- assign _cl_mt = false -%}{%- assign _cl_clean = _cl_inner -%}
