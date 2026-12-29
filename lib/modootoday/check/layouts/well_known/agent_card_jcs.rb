@@ -1,6 +1,5 @@
 # frozen_string_literal: true
 
-require "base64"
 require "json"
 require_relative "bot_auth"
 require_relative "agent_card_jcs_json"
@@ -83,7 +82,7 @@ module Modootoday
 
         def decode_protected_header(raw)
           padded = raw + ("=" * ((4 - (raw.length % 4)) % 4))
-          bytes = Base64.urlsafe_decode64(padded).force_encoding(Encoding::UTF_8)
+          bytes = padded.tr("-_", "+/").unpack1("m0").force_encoding(Encoding::UTF_8)
           return nil unless bytes.valid_encoding? && AgentCardJCSJson.no_dup_keys?(bytes)
 
           parsed = JSON.parse(bytes)

@@ -99,6 +99,7 @@
   // Progressive CSS Carousel (adr:modootoday/20261229011505); older browsers keep the layout above.
   @supports (scroll-marker-group: after) {
     .mt-slides:not([data-mt-slides-mode="overview"]) .mt-slides-deck { flex-direction: row; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; scroll-marker-group: after; }
+    .mt-slides-deck:focus-visible { @include mt-focus-ring; }
     .mt-slides:not([data-mt-slides-mode="overview"]) .mt-slide { flex: 0 0 100%; scroll-snap-align: start; }
     .mt-slides-deck::scroll-marker-group { display: flex; justify-content: center; gap: .25rem; margin-top: .5rem; }
     .mt-slide::scroll-marker { content: ""; box-sizing: border-box; width: 1.5rem; height: 1.5rem; padding: .45rem; border: 0; border-radius: 999px; background: mt(muted-foreground); background-clip: content-box; opacity: .5; cursor: pointer; }
