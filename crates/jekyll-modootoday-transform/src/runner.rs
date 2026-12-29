@@ -5,7 +5,7 @@ use serde::{Deserialize, Serialize};
 
 use crate::alerts::transform_alerts;
 use crate::badges::transform_badges;
-use crate::code_annotations::transform_code_annotations;
+use crate::code_annotations::transform_code_dx;
 use crate::figures::transform_figures;
 use crate::image_dims::transform_image_dims;
 use crate::kbd::transform_kbd;
@@ -21,6 +21,8 @@ pub struct TransformRequest {
     pub figure: bool,
     #[serde(default)]
     pub code_annotations: bool,
+    #[serde(default)]
+    pub code_line_numbers: bool,
     #[serde(default)]
     pub paper_print: bool,
     #[serde(default)]
@@ -60,8 +62,8 @@ pub fn transform_html(req: &TransformRequest) -> TransformResult {
     if req.figure {
         out = transform_figures(&out, req.paper_print, &req.labels);
     }
-    if req.code_annotations {
-        out = transform_code_annotations(&out);
+    if req.code_annotations || req.code_line_numbers {
+        out = transform_code_dx(&out, req.code_annotations, req.code_line_numbers);
     }
     let changed = out != req.html;
     TransformResult { html: out, changed }

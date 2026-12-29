@@ -179,6 +179,9 @@
         "code_annotations": {
           "type": "boolean"
         },
+        "code_line_numbers": {
+          "type": "boolean"
+        },
         "code_run": {
           "type": "boolean"
         },

@@ -1,0 +1,100 @@
+{%- comment -%}md-components v1 — opt-in [!code title:<label>] frame header (modootoday.code_annotations: true).
+  Recognizes trailing or comment-only directives on the first line (plain or Rouge <span class="c...">).{%- endcomment -%}
+{%- assign _ct_h = include.html -%}
+{%- assign _ct_nl = "
+" -%}
+{%- assign _ct_bits = _ct_h | split: '<pre class="highlight' -%}
+{%- capture _ct_out -%}{{ _ct_bits[0] }}{%- for _ct_b in _ct_bits offset: 1 -%}
+{%- assign _ct_lead = _ct_b | slice: 0, 1 -%}
+{%- assign _ct_pc = _ct_b | split: ">" | first -%}
+{%- assign _ct_plen = _ct_pc.size | plus: 7 -%}
+{%- assign _ct_pfx = _ct_b | slice: 0, _ct_plen -%}
+{%- assign _ct_exp = _ct_pc | append: "><code>" -%}
+{%- if _ct_lead != '"' and _ct_lead != " " -%}<pre class="highlight{{ _ct_b }}
+{%- elsif _ct_pfx != _ct_exp -%}<pre class="highlight{{ _ct_b }}
+{%- else -%}
+{%- assign _ct_after = _ct_b | slice: _ct_plen, _ct_b.size -%}
+{%- unless _ct_after contains "</code></pre>" -%}<pre class="highlight{{ _ct_b }}
+{%- else -%}
+{%- assign _ct_body = _ct_after | split: "</code></pre>" | first -%}
+{%- assign _ct_tail_at = _ct_body.size | plus: 13 -%}
+{%- assign _ct_tail = _ct_after | slice: _ct_tail_at, _ct_after.size -%}
+{%- assign _ct_l0 = _ct_body | split: _ct_nl | first -%}
+{%- unless _ct_l0 contains "[!code title:" -%}<pre class="highlight{{ _ct_b }}
+{%- else -%}
+{%- assign _ct_t = _ct_l0 | rstrip -%}
+{%- assign _ct_lbl = "" -%}{%- assign _ct_clean = _ct_l0 -%}{%- assign _ct_ok = false -%}
+{%- assign _ct_end7 = _ct_t | slice: -7, 7 -%}
+{%- if _ct_end7 == "</span>" and _ct_t contains '<span class="c' -%}
+  {%- assign _ct_lc = _ct_t | split: '<span class="c' | last -%}
+  {%- assign _ct_c0 = _ct_lc | slice: 0, 2 -%}{%- assign _ct_c1 = _ct_lc | slice: 0, 3 -%}
+  {%- assign _ct_coff = 0 -%}
+  {%- if _ct_c0 == '">' -%}{%- assign _ct_coff = 2 -%}
+  {%- elsif _ct_c1 == '1">' or _ct_c1 == 'm">' or _ct_c1 == 's">' or _ct_c1 == 'd">' or _ct_c1 == 'p">' or _ct_c1 == 'h">' -%}{%- assign _ct_coff = 3 -%}
+  {%- endif -%}
+  {%- if _ct_coff > 0 -%}
+    {%- assign _ct_ilen = _ct_lc.size | minus: _ct_coff | minus: 7 -%}
+    {%- assign _ct_in = _ct_lc | slice: _ct_coff, _ct_ilen | strip -%}
+    {%- unless _ct_in contains "</span>" -%}
+      {%- assign _ct_core = "" -%}
+      {%- assign _ct_p1 = _ct_in | slice: 0, 1 -%}{%- assign _ct_p2 = _ct_in | slice: 0, 2 -%}
+      {%- assign _ct_p4 = _ct_in | slice: 0, 4 -%}{%- assign _ct_p7 = _ct_in | slice: 0, 7 -%}
+      {%- assign _ct_s2 = _ct_in | slice: -2, 2 -%}{%- assign _ct_s3 = _ct_in | slice: -3, 3 -%}{%- assign _ct_s6 = _ct_in | slice: -6, 6 -%}
+      {%- if _ct_p2 == "//" or _ct_p2 == "--" -%}{%- assign _ct_core = _ct_in | slice: 2, _ct_in.size | strip -%}
+      {%- elsif _ct_p1 == "#" -%}{%- assign _ct_core = _ct_in | slice: 1, _ct_in.size | strip -%}
+      {%- elsif _ct_in.size >= 4 and _ct_p2 == "/*" and _ct_s2 == "*/" -%}{%- assign _ct_cl = _ct_in.size | minus: 4 -%}{%- assign _ct_core = _ct_in | slice: 2, _ct_cl | strip -%}
+      {%- elsif _ct_in.size >= 13 and _ct_p7 == "&lt;!--" and _ct_s6 == "--&gt;" -%}{%- assign _ct_cl = _ct_in.size | minus: 13 -%}{%- assign _ct_core = _ct_in | slice: 7, _ct_cl | strip -%}
+      {%- elsif _ct_in.size >= 7 and _ct_p4 == "<!--" and _ct_s3 == "-->" -%}{%- assign _ct_cl = _ct_in.size | minus: 7 -%}{%- assign _ct_core = _ct_in | slice: 4, _ct_cl | strip -%}
+      {%- endif -%}
+      {%- assign _ct_cp = _ct_core | slice: 0, 13 -%}{%- assign _ct_cs1 = _ct_core | slice: -1, 1 -%}
+      {%- if _ct_cp == "[!code title:" and _ct_cs1 == "]" -%}
+        {%- assign _ct_ll = _ct_core.size | minus: 14 -%}
+        {%- assign _ct_lbl = _ct_core | slice: 13, _ct_ll | strip -%}
+        {%- if _ct_lbl != "" -%}
+          {%- assign _ct_pos = _ct_t.size | minus: _ct_lc.size | minus: 14 -%}
+          {%- assign _ct_clean = _ct_t | slice: 0, _ct_pos | rstrip -%}
+          {%- assign _ct_ok = true -%}
+        {%- endif -%}
+      {%- endif -%}
+    {%- endunless -%}
+  {%- endif -%}
+{%- endif -%}
+{%- unless _ct_ok -%}
+  {%- assign _ct_am = _ct_t | split: "[!code title:" | last -%}
+  {%- assign _ct_blen = _ct_t.size | minus: _ct_am.size | minus: 13 -%}
+  {%- assign _ct_bef = _ct_t | slice: 0, _ct_blen | rstrip -%}
+  {%- assign _ct_core = "" -%}{%- assign _ct_csz = 0 -%}
+  {%- assign _ct_e2 = _ct_am | slice: -2, 2 -%}{%- assign _ct_e3 = _ct_am | slice: -3, 3 -%}{%- assign _ct_e6 = _ct_am | slice: -6, 6 -%}
+  {%- assign _ct_b1 = _ct_bef | slice: -1, 1 -%}{%- assign _ct_b2 = _ct_bef | slice: -2, 2 -%}
+  {%- assign _ct_b4 = _ct_bef | slice: -4, 4 -%}{%- assign _ct_b7 = _ct_bef | slice: -7, 7 -%}
+  {%- if _ct_e2 == "*/" and _ct_b2 == "/*" -%}{%- assign _ct_sl = _ct_am.size | minus: 2 -%}{%- assign _ct_core = _ct_am | slice: 0, _ct_sl | rstrip -%}{%- assign _ct_csz = 2 -%}
+  {%- elsif _ct_e6 == "--&gt;" and _ct_b7 == "&lt;!--" -%}{%- assign _ct_sl = _ct_am.size | minus: 6 -%}{%- assign _ct_core = _ct_am | slice: 0, _ct_sl | rstrip -%}{%- assign _ct_csz = 7 -%}
+  {%- elsif _ct_e3 == "-->" and _ct_b4 == "<!--" -%}{%- assign _ct_sl = _ct_am.size | minus: 3 -%}{%- assign _ct_core = _ct_am | slice: 0, _ct_sl | rstrip -%}{%- assign _ct_csz = 4 -%}
+  {%- elsif _ct_b2 == "//" or _ct_b2 == "--" -%}{%- assign _ct_core = _ct_am -%}{%- assign _ct_csz = 2 -%}
+  {%- elsif _ct_b1 == "#" -%}{%- assign _ct_core = _ct_am -%}{%- assign _ct_csz = 1 -%}
+  {%- endif -%}
+  {%- assign _ct_cs1 = _ct_core | slice: -1, 1 -%}
+  {%- if _ct_csz > 0 and _ct_cs1 == "]" -%}
+    {%- assign _ct_ll = _ct_core.size | minus: 1 -%}
+    {%- assign _ct_lbl = _ct_core | slice: 0, _ct_ll | strip -%}
+    {%- if _ct_lbl != "" -%}
+      {%- assign _ct_ml = _ct_bef.size | minus: _ct_csz -%}
+      {%- assign _ct_clean = _ct_bef | slice: 0, _ct_ml | rstrip -%}
+      {%- assign _ct_ok = true -%}
+    {%- endif -%}
+  {%- endif -%}
+{%- endunless -%}
+{%- if _ct_ok -%}
+  {%- assign _ct_rest_body = _ct_body | remove_first: _ct_l0 -%}
+  {%- assign _ct_cl_strip = _ct_clean | strip -%}
+  {%- if _ct_cl_strip == "" -%}
+    {%- assign _ct_r0 = _ct_rest_body | slice: 0, 1 -%}
+    {%- if _ct_r0 == _ct_nl -%}{%- assign _ct_rest_body = _ct_rest_body | slice: 1, _ct_rest_body.size -%}{%- endif -%}
+    {%- assign _ct_new_body = _ct_rest_body -%}
+  {%- else -%}{%- assign _ct_new_body = _ct_clean | append: _ct_rest_body -%}
+  {%- endif -%}
+<div class="mt-code-title" role="presentation">{{ _ct_lbl | escape_once }}</div><pre class="highlight{{ _ct_pc }}><code>{{ _ct_new_body }}</code></pre>{{ _ct_tail }}
+{%- else -%}<pre class="highlight{{ _ct_b }}{%- endif -%}
+{%- endunless -%}{%- endunless -%}{%- endif -%}
+{%- endfor -%}{%- endcapture -%}
+{{ _ct_out }}

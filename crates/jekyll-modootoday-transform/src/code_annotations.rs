@@ -1,15 +1,22 @@
-//! Opt-in syntax-preserving code annotations matching `_includes/modootoday/markdown/code/annotations.html`.
-//! Linear single-pass scan over lines inside `<pre class="highlight"><code>...</code></pre>`.
+//! Opt-in syntax-preserving code annotations matching `_includes/modootoday/markdown/code/*.html`.
+//! Supports `++`, `--`, `highlight`, `focus`, `title:<label>`, `word:<term>`, and `code_line_numbers`.
+
+use crate::code_directive::{match_line, render_entries, Directive};
+use crate::code_word::escape_once;
 
 const PRE_OPEN: &str = "<pre class=\"highlight";
 const CODE_CLOSE: &str = "</code></pre>";
-const ROUGE_C: &str = "<span class=\"c";
 
-/// Wraps lines in `<pre class="highlight"><code>...</code></pre>` blocks containing valid
-/// trailing markers (`[!code ++]`, `[!code --]`, `[!code highlight]`, `[!code focus]`)
-/// and strips only the marker comment while preserving syntax tokens on the line.
+/// Applies code annotations only (backwards-compatible v2.15 entry point).
 pub fn transform_code_annotations(html: &str) -> String {
-    if !html.contains("[!code ") || !html.contains(PRE_OPEN) {
+    transform_code_dx(html, true, false)
+}
+
+/// Applies opt-in code annotations (`title:`, `word:`, `++`, `--`, `highlight`, `focus`)
+/// and/or `mt-code-lines` line-number wrappers inside `<pre class="highlight"><code>...</code></pre>`.
+pub fn transform_code_dx(html: &str, annotations: bool, line_numbers: bool) -> String {
+    let want_annot = annotations && html.contains("[!code ");
+    if (!want_annot && !line_numbers) || !html.contains(PRE_OPEN) {
         return html.to_owned();
     }
     let mut parts = html.split(PRE_OPEN);
@@ -18,7 +25,7 @@ pub fn transform_code_annotations(html: &str) -> String {
         out.push_str(first);
     }
     for chunk in parts {
-        match transform_block(chunk) {
+        match transform_block(chunk, want_annot, line_numbers) {
             Some(t) => out.push_str(&t),
             None => {
                 out.push_str(PRE_OPEN);
@@ -29,7 +36,7 @@ pub fn transform_code_annotations(html: &str) -> String {
     out
 }
 
-fn transform_block(chunk: &str) -> Option<String> {
+fn transform_block(chunk: &str, want_annot: bool, line_numbers: bool) -> Option<String> {
     let lead = *chunk.as_bytes().first()?;
     if lead != b'"' && lead != b' ' {
         return None;
@@ -37,107 +44,102 @@ fn transform_block(chunk: &str) -> Option<String> {
     let gt = chunk.find('>')?;
     let (pre_close, after_code) = (&chunk[..gt], chunk[gt + 1..].strip_prefix("<code>")?);
     let close_idx = after_code.find(CODE_CLOSE)?;
-    let body = &after_code[..close_idx];
-    if !body.contains("[!code ") {
+    let (body, tail) = (
+        &after_code[..close_idx],
+        &after_code[close_idx + CODE_CLOSE.len()..],
+    );
+    let (has_lines, has_focus) = (
+        pre_close.contains("mt-code-lines"),
+        pre_close.contains("mt-code-focus"),
+    );
+    let wrapped = body.contains("<span class=\"mt-cl");
+    if want_annot && body.contains("[!code ") {
+        if let Some(res) = apply_annot(pre_close, body, tail, line_numbers, has_lines, has_focus) {
+            return Some(res);
+        }
+    }
+    if !line_numbers || (has_lines && wrapped) {
         return None;
     }
-    let tail = &after_code[close_idx + CODE_CLOSE.len()..];
-    let end_nl = body.ends_with('\n');
+    let extra = if has_lines { "" } else { " mt-code-lines" };
+    let out_body = if wrapped || body.is_empty() {
+        body.to_owned()
+    } else {
+        let lines: Vec<(&str, &str)> = body
+            .strip_suffix('\n')
+            .unwrap_or(body)
+            .split('\n')
+            .map(|s| (s, ""))
+            .collect();
+        render_entries(&lines, &[], true, body.ends_with('\n'))
+    };
+    Some(format!(
+        "{PRE_OPEN}{extra}{pre_close}><code>{out_body}{CODE_CLOSE}{tail}"
+    ))
+}
+
+fn apply_annot(
+    pre_close: &str,
+    body: &str,
+    tail: &str,
+    line_numbers: bool,
+    has_lines: bool,
+    has_focus: bool,
+) -> Option<String> {
     let lines_src = body.strip_suffix('\n').unwrap_or(body);
-    let (mut any_match, mut any_focus) = (false, false);
-    let mut out_body = String::with_capacity(body.len() + 64);
+    let (mut any_match, mut any_line, mut any_focus) = (false, false, false);
+    let (mut title, mut words, mut entries) = (None, Vec::<String>::new(), Vec::new());
     for (i, line) in lines_src.split('\n').enumerate() {
-        if i > 0 {
-            out_body.push('\n');
+        let (clean, dir) = match_line(line, i == 0);
+        match dir {
+            Directive::Title(lbl) => {
+                (any_match, title) = (true, Some(escape_once(lbl)));
+                if !clean.trim().is_empty() {
+                    entries.push((clean, ""));
+                }
+            }
+            Directive::Word(w) => {
+                any_match = true;
+                let ew = escape_once(w);
+                if !words.contains(&ew) {
+                    words.push(ew);
+                }
+                if !clean.trim().is_empty() {
+                    entries.push((clean, ""));
+                }
+            }
+            Directive::Line(cls, focus) => {
+                (any_match, any_line) = (true, true);
+                any_focus |= focus;
+                entries.push((clean, cls));
+            }
+            Directive::None => entries.push((line, "")),
         }
-        let (clean, cls, is_focus) = match_line(line);
-        any_match |= !cls.is_empty();
-        any_focus |= is_focus;
-        out_body.push_str("<span class=\"mt-cl");
-        out_body.push_str(cls);
-        out_body.push_str("\">");
-        out_body.push_str(clean);
-        out_body.push_str("</span>");
     }
     if !any_match {
         return None;
     }
-    if end_nl {
-        out_body.push('\n');
-    }
-    let focus_cls = if any_focus { " mt-code-focus" } else { "" };
-    Some(format!(
-        "{PRE_OPEN}{focus_cls}{pre_close}><code>{out_body}{CODE_CLOSE}{tail}"
-    ))
-}
-
-fn match_line(line: &str) -> (&str, &'static str, bool) {
-    if !line.contains("[!code ") {
-        return (line, "", false);
-    }
-    let t = line.trim_end();
-    match_rouge_comment(t)
-        .or_else(|| match_plain_comment(t))
-        .unwrap_or((line, "", false))
-}
-
-fn marker_class(tok: &str) -> Option<(&'static str, bool)> {
-    match tok {
-        "++" => Some((" mt-cl-add", false)),
-        "--" => Some((" mt-cl-del", false)),
-        "highlight" => Some((" mt-cl-hl", false)),
-        "focus" => Some((" mt-cl-focus", true)),
-        _ => None,
-    }
-}
-
-fn match_rouge_comment(t: &str) -> Option<(&str, &'static str, bool)> {
-    let without_end = t.strip_suffix("</span>")?;
-    let idx = without_end.rfind(ROUGE_C)?;
-    let rest = &without_end[idx + ROUGE_C.len()..];
-    let inner = rest.strip_prefix("\">").or_else(|| {
-        ["1\">", "m\">", "s\">", "d\">", "p\">", "h\">"]
-            .iter()
-            .any(|p| rest.starts_with(p))
-            .then(|| &rest[3..])
-    })?;
-    if inner.contains("</span>") {
-        return None;
-    }
-    let core = strip_delims(inner.trim())?;
-    let tok = core.strip_prefix("[!code ")?.strip_suffix(']')?;
-    let (cls, is_focus) = marker_class(tok)?;
-    Some((t[..idx].trim_end(), cls, is_focus))
-}
-
-fn strip_delims(s: &str) -> Option<&str> {
-    let inner = s
-        .strip_prefix("//")
-        .or_else(|| s.strip_prefix("--"))
-        .or_else(|| s.strip_prefix('#'))
-        .or_else(|| s.strip_prefix("/*").and_then(|x| x.strip_suffix("*/")))
-        .or_else(|| {
-            s.strip_prefix("&lt;!--")
-                .and_then(|x| x.strip_suffix("--&gt;"))
-        })
-        .or_else(|| s.strip_prefix("<!--").and_then(|x| x.strip_suffix("-->")))?;
-    Some(inner.trim())
-}
-
-fn match_plain_comment(t: &str) -> Option<(&str, &'static str, bool)> {
-    let idx = t.rfind("[!code ")?;
-    let am = &t[idx + 7..];
-    let end_b = am.find(']')?;
-    let (cls, is_focus) = marker_class(&am[..end_b])?;
-    let after = am[end_b + 1..].trim();
-    let bef = t[..idx].trim_end();
-    let pfx = match after {
-        "" if bef.ends_with("//") || bef.ends_with("--") => 2,
-        "" if bef.ends_with('#') => 1,
-        "*/" if bef.ends_with("/*") => 2,
-        "--&gt;" if bef.ends_with("&lt;!--") => 7,
-        "-->" if bef.ends_with("<!--") => 4,
-        _ => return None,
+    words.sort_by_key(|w| std::cmp::Reverse(w.len()));
+    let f = if any_focus && !has_focus {
+        " mt-code-focus"
+    } else {
+        ""
     };
-    Some((bef[..bef.len() - pfx].trim_end(), cls, is_focus))
+    let l = if line_numbers && !has_lines {
+        " mt-code-lines"
+    } else {
+        ""
+    };
+    let title_html = title
+        .map(|t| format!("<div class=\"mt-code-title\" role=\"presentation\">{t}</div>"))
+        .unwrap_or_default();
+    let out_body = render_entries(
+        &entries,
+        &words,
+        any_line || line_numbers,
+        body.ends_with('\n'),
+    );
+    Some(format!(
+        "{title_html}{PRE_OPEN}{l}{f}{pre_close}><code>{out_body}{CODE_CLOSE}{tail}"
+    ))
 }

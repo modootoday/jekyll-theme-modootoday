@@ -10,6 +10,7 @@ fn req_with(html: &str, code_annotations: bool) -> TransformRequest {
         kbd: false,
         figure: false,
         code_annotations,
+        code_line_numbers: false,
         paper_print: false,
         labels: BTreeMap::new(),
         icons: BTreeMap::new(),
