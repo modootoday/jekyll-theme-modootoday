@@ -1,5 +1,5 @@
-use crate::standalone::sections::SectionSpec;
-use crate::standalone::sections_extra::mark_action_paragraphs;
+use super::extra::mark_action_paragraphs;
+use super::SectionSpec;
 
 pub(crate) fn slugify(s: &str) -> String {
     let (mut out, mut dash) = (String::with_capacity(s.len()), false);

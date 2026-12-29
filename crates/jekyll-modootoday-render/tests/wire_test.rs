@@ -39,6 +39,10 @@ fn cfg_for(src: &std::path::Path, dst: &std::path::Path, cache: &std::path::Path
         llms_full_max_pages: 100,
         code_annotations: false,
         code_line_numbers: false,
+        subscribe_action: None,
+        subscribe_method: None,
+        subscribe_field: None,
+        tabs_sync: None,
     }
 }
 
@@ -131,7 +135,12 @@ fn dynamic_front_matter_allows_only_native_sections() {
         "sections: [{c: features, name: f}, intro]\n"
     ));
     assert!(!has_dynamic_front_matter("sections: []\n"));
-    assert!(has_dynamic_front_matter("sections: [{c: tabs, name: t}]\n"));
+    assert!(!has_dynamic_front_matter(
+        "sections: [{c: tabs, name: t}]\n"
+    ));
+    assert!(has_dynamic_front_matter(
+        "sections: [{c: chart, name: c}]\n"
+    ));
     assert!(has_dynamic_front_matter(
         "sections: [{c: callout, name: n, visual: custom}]\n"
     ));
@@ -167,8 +176,8 @@ fn build_site_renders_native_sections_and_falls_back_on_unsupported() {
     )
     .unwrap();
     fs::write(
-        src.join("tabs.md"),
-        "---\ntitle: Tabs\nlayout: doc\nsections:\n  - c: tabs\n    name: code\n---\n# Tabs\n\n## Code\n\nBody.\n",
+        src.join("chart.md"),
+        "---\ntitle: Chart\nlayout: doc\nsections:\n  - c: chart\n    name: data\n---\n# Chart\n\n## Data\n\nBody.\n",
     )
     .unwrap();
     fs::write(
@@ -179,7 +188,7 @@ fn build_site_renders_native_sections_and_falls_back_on_unsupported() {
 
     let cfg = cfg_for(&src, &dst, &cache);
     let report = build_site(&cfg).unwrap();
-    assert_eq!(report.fallback_paths, vec!["tabs.md", "visual.md"]);
+    assert_eq!(report.fallback_paths, vec!["chart.md", "visual.md"]);
     assert_eq!(report.stats.rendered_pages, 1);
     assert_eq!(report.stats.fallback_pages, 2);
 
@@ -199,7 +208,7 @@ fn build_site_renders_native_sections_and_falls_back_on_unsupported() {
     );
     assert!(html.contains("class=\"mt-section mt-c-faq\" data-section=\"faq\" data-c=\"faq\""));
     assert!(html.contains("<details class=\"mt-details\" name=\"mt-x-faq\"><summary><h3 id=\"fast\">Fast?</h3></summary>"));
-    assert!(!dst.join("tabs/index.html").exists());
+    assert!(!dst.join("chart/index.html").exists());
     assert!(!dst.join("visual/index.html").exists());
 
     cleanup([&src, &dst, &cache]);

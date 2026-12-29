@@ -82,9 +82,8 @@ pub(crate) fn process_page(
     let (links, search_text, headings, pending) = if fallback {
         (Vec::new(), String::new(), Vec::new(), None)
     } else {
-        let flags = (cfg.code_annotations, cfg.code_line_numbers);
         let (body_html, links, r_headings) =
-            render_native_body(&f.rel_path, &url, body, fm_hdr, &dims.map, &base, flags);
+            render_native_body(&f.rel_path, &url, body, fm_hdr, &dims.map, &base, cfg);
         if cfg.emit_twins {
             write_buffered(dst, &twin_rel, body.as_bytes())?;
         }
@@ -141,6 +140,7 @@ pub(crate) fn process_page(
         image_dims_digest: dims.digest.clone(),
         code_annotations: cfg.code_annotations,
         code_line_numbers: cfg.code_line_numbers,
+        layout_digest: crate::standalone::sections::layout_cfg_digest(cfg),
     };
     Ok(Some(PageOutcome {
         work: work_from_meta(&f.rel_path, &entry, false),

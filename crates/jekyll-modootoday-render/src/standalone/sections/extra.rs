@@ -1,5 +1,5 @@
-use crate::standalone::section_parse::exclusive_attr;
-use crate::standalone::sections::SectionSpec;
+use super::parse::exclusive_attr;
+use super::SectionSpec;
 
 const FILETREE_LABEL: &str = "File tree";
 

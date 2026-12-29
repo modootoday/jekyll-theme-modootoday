@@ -1,4 +1,4 @@
-use crate::standalone::section_parse::sections_are_native;
+use crate::standalone::sections::sections_are_native;
 
 /// Theme layouts natively rendered by the streaming pipeline without Jekyll fallback.
 const THEME_LAYOUTS: &[&str] = &[

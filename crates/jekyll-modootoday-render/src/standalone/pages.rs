@@ -4,7 +4,9 @@ use jekyll_modootoday_index::vectors::{emit_search_vectors_from_refs, VectorDocR
 use crate::digest::PageWork;
 use crate::emit::write_buffered;
 use crate::shell::norm_baseurl;
-use crate::standalone::sections::render_from_front_matter;
+use crate::standalone::sections::{
+    render_from_front_matter, render_from_front_matter_with_ctx, SectionCtx,
+};
 use crate::theme_chrome::SiteNav;
 use crate::theme_shell::{render_theme_shell_full, ThemePage};
 
@@ -71,13 +73,17 @@ pub(crate) fn module_scripts(b: &str) -> String {
     )
 }
 
-/// Renders native `c:` sections when front matter uses supported components; otherwise returns `body_html`.
+/// Renders native `c:` sections when front matter uses supported components.
 pub fn render_page_sections(body_html: &str, yaml_header: &str) -> String {
     render_from_front_matter(body_html, yaml_header).unwrap_or_else(|| body_html.to_owned())
 }
 
-/// Emits standalone `search.html` and `404.html` when `theme_shell` is enabled and the site
-/// does not supply its own.
+/// Renders native `c:` sections using site-level context.
+pub fn render_page_sections_with_ctx(html: &str, yaml: &str, ctx: &SectionCtx) -> String {
+    render_from_front_matter_with_ctx(html, yaml, ctx).unwrap_or_else(|| html.to_owned())
+}
+
+/// Emits standalone `search.html` and `404.html` when `theme_shell` is enabled.
 pub(crate) fn write_standalone_pages(
     dst: &SafeRoot,
     cfg: &BuildConfig,
@@ -86,6 +92,20 @@ pub(crate) fn write_standalone_pages(
     let base = norm_baseurl(&cfg.baseurl);
     let nav = SiteNav::default();
     let has = |p: &str| works.iter().any(|w| w.url == p);
+    let write_stub = |rel: &str, url: &str, title: &str, desc: &str, body: &str| -> Result<()> {
+        let p = ThemePage {
+            url,
+            title,
+            description: desc,
+            lang: &cfg.lang,
+            body_html: body,
+            twin_rel: None,
+            headings: &[],
+            nav: &nav,
+        };
+        let html = render_theme_shell_full(&p, &base, &cfg.title, &cfg.preset);
+        write_buffered(dst, rel, html.as_bytes())
+    };
     if !has("/search/") && !has("/search.html") {
         let (b, l) = (escape_html(&base), escape_html(&cfg.lang));
         let body = format!(
@@ -94,37 +114,17 @@ pub(crate) fn write_standalone_pages(
              <input type=\"search\" name=\"q\" placeholder=\"Search documentation\" aria-label=\"Search\" autofocus></form>\
              <ul id=\"mt-search-results\" hidden></ul></search>"
         );
-        let page = ThemePage {
-            url: "/search.html",
-            title: "Search",
-            description: "Search documentation",
-            lang: &cfg.lang,
-            body_html: &body,
-            twin_rel: None,
-            headings: &[],
-            nav: &nav,
-        };
-        let html = render_theme_shell_full(&page, &base, &cfg.title, &cfg.preset);
-        write_buffered(dst, "search.html", html.as_bytes())?;
+        let (u, t, d) = ("/search.html", "Search", "Search documentation");
+        write_stub("search.html", u, t, d, &body)?;
     }
     if !has("/404/") && !has("/404.html") {
+        let b = escape_html(&base);
         let body = format!(
             "<h1>Page not found</h1><p>The requested page could not be found.</p>\
-             <p><a href=\"{}/\">Return home</a></p>",
-            escape_html(&base)
+             <p><a href=\"{b}/\">Return home</a></p>"
         );
-        let page = ThemePage {
-            url: "/404.html",
-            title: "Not Found",
-            description: "Page not found",
-            lang: &cfg.lang,
-            body_html: &body,
-            twin_rel: None,
-            headings: &[],
-            nav: &nav,
-        };
-        let html = render_theme_shell_full(&page, &base, &cfg.title, &cfg.preset);
-        write_buffered(dst, "404.html", html.as_bytes())?;
+        let (u, t, d) = ("/404.html", "Not Found", "Page not found");
+        write_stub("404.html", u, t, d, &body)?;
     }
     Ok(())
 }

@@ -75,21 +75,21 @@ pub(crate) fn read_manifest(path: &Path) -> CacheManifest {
         .unwrap_or_default()
 }
 
-pub(crate) fn output_present(dst: &SafeRoot, url: &str, emit_twins: bool, flat_urls: bool) -> bool {
-    let (h, t) = url_to_out_paths_with_mode(url, flat_urls);
-    dst.path().join(h).is_file() && (!emit_twins || dst.path().join(t).is_file())
+pub(crate) fn output_present(dst: &SafeRoot, url: &str, twins: bool, flat: bool) -> bool {
+    let (h, t) = url_to_out_paths_with_mode(url, flat);
+    dst.path().join(h).is_file() && (!twins || dst.path().join(t).is_file())
 }
 
 pub(crate) fn search_fields(
     want: bool,
-    body_html: &str,
-    headings: Vec<jekyll_modootoday_core::RenderedHeading>,
+    html: &str,
+    hs: Vec<jekyll_modootoday_core::RenderedHeading>,
 ) -> (String, Vec<String>) {
     if !want {
         return (String::new(), Vec::new());
     }
-    let st = jekyll_modootoday_index::html_to_search_text(body_html, 300);
-    (st, headings.into_iter().map(|h| h.text).collect())
+    let st = jekyll_modootoday_index::html_to_search_text(html, 300);
+    (st, hs.into_iter().map(|h| h.text).collect())
 }
 
 pub(crate) fn compute_global_digest(
@@ -100,24 +100,28 @@ pub(crate) fn compute_global_digest(
 ) -> String {
     let mut order: Vec<usize> = (0..works.len()).collect();
     order.sort_by(|&a, &b| (&works[a].url, &works[a].rel).cmp(&(&works[b].url, &works[b].rel)));
-    let mut buf = Vec::with_capacity(works.len().saturating_mul(64));
-    let push_s = |b: &mut Vec<u8>, s: &str| {
+    let mut b = Vec::with_capacity(works.len().saturating_mul(64));
+    let ps = |b: &mut Vec<u8>, s: &str| {
         b.extend_from_slice(&(s.len() as u32).to_le_bytes());
         b.extend_from_slice(s.as_bytes());
     };
-    for s in [
-        cfg.site_url.as_str(),
-        &norm_baseurl(&cfg.baseurl),
-        cfg.title.as_str(),
-        cfg.lang.as_str(),
-        cfg.preset.as_str(),
+    let (base, lay) = (
+        norm_baseurl(&cfg.baseurl),
+        crate::standalone::sections::layout_cfg_digest(cfg),
+    );
+    let hdr: [&str; 8] = [
+        &cfg.site_url,
+        &base,
+        &cfg.title,
+        &cfg.lang,
+        &cfg.preset,
         dims_digest,
         shortlinks_digest,
-    ] {
-        push_s(&mut buf, s);
-    }
-    buf.extend_from_slice(&cfg.llms_full_max_pages.to_le_bytes());
-    buf.extend_from_slice(&[
+        &lay,
+    ];
+    hdr.into_iter().for_each(|s| ps(&mut b, s));
+    b.extend_from_slice(&cfg.llms_full_max_pages.to_le_bytes());
+    b.extend_from_slice(&[
         cfg.emit_twins as u8,
         cfg.flat_urls as u8,
         cfg.shard_depth.min(2),
@@ -130,18 +134,16 @@ pub(crate) fn compute_global_digest(
     ]);
     for i in order {
         let w = &works[i];
-        let f = [&w.url, &w.title, &w.description, &w.lastmod, &w.section];
-        f.into_iter()
-            .chain([&w.lang])
-            .for_each(|s| push_s(&mut buf, s));
-        buf.extend_from_slice(&[w.sitemap as u8, w.search as u8, w.fallback as u8]);
+        let wf = [&w.url, &w.title, &w.description, &w.lastmod, &w.section];
+        wf.into_iter().chain([&w.lang]).for_each(|x| ps(&mut b, x));
+        b.extend_from_slice(&[w.sitemap as u8, w.search as u8, w.fallback as u8]);
         if cfg.emit_search || cfg.emit_vectors {
-            push_s(&mut buf, &w.search_text);
-            buf.extend_from_slice(&(w.headings.len() as u32).to_le_bytes());
-            w.headings.iter().for_each(|h| push_s(&mut buf, h));
+            ps(&mut b, &w.search_text);
+            b.extend_from_slice(&(w.headings.len() as u32).to_le_bytes());
+            w.headings.iter().for_each(|h| ps(&mut b, h));
         }
-        buf.extend_from_slice(&(w.links.len() as u32).to_le_bytes());
-        w.links.iter().for_each(|l| push_s(&mut buf, l));
+        b.extend_from_slice(&(w.links.len() as u32).to_le_bytes());
+        w.links.iter().for_each(|l| ps(&mut b, l));
     }
-    sha256_hex(&buf)
+    sha256_hex(&b)
 }
