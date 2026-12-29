@@ -8,6 +8,28 @@ import { pathToFileURL } from "node:url";
 
 const DEFAULT_ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), "../..");
 const IMPORT_RE = /^\s*@import\s+["']([^"']+)["']/gm;
+const INCLUDE_ROW_RE = /\{%-?\s*include\s+modootoday\/assets\/imports\.html\s+row=["']([^"']+)["']\s*-?%\}/g;
+
+function loadRegistry(root) {
+  const file = path.join(root, "_includes/modootoday/assets/registry.html");
+  const map = new Map();
+  if (!fs.existsSync(file)) { return map; }
+  const m = fs.readFileSync(file, "utf8").match(/capture _mta_rows -%\}\r?\n([\s\S]*?)\{%- endcapture/);
+  if (!m) { return map; }
+  for (const line of m[1].split(/\r?\n/)) {
+    const [name, kind, , , parts = ""] = line.split("|");
+    if (name && (kind === "component" || kind === "css") && parts.trim()) {
+      map.set(name.trim(), parts.trim().split(/\s+/).filter(Boolean));
+    }
+  }
+  return map;
+}
+
+function partSpec(row, part) {
+  if (!part || part.includes("..") || part.includes("\\")) { return null; }
+  if (part.startsWith("/")) { return `modootoday${part}`; }
+  return part.includes("/") ? `modootoday/components/${part}` : `modootoday/components/${row}/${part}`;
+}
 
 function walkScss(dir, out = []) {
   if (!fs.existsSync(dir)) { return out; }
@@ -36,15 +58,21 @@ function resolveImport(spec, fromFile, sassRoot, root) {
   return null;
 }
 
-function collectTree(entry, sassRoot, root, visited = new Set(), ordered = []) {
+function collectTree(entry, sassRoot, root, registry, visited = new Set(), ordered = []) {
   if (visited.has(entry)) { return ordered; }
   visited.add(entry);
   const src = fs.readFileSync(entry, "utf8");
+  const specs = [];
   IMPORT_RE.lastIndex = 0;
   let m;
-  while ((m = IMPORT_RE.exec(src))) {
-    const target = resolveImport(m[1], entry, sassRoot, root);
-    if (target) { collectTree(target, sassRoot, root, visited, ordered); }
+  while ((m = IMPORT_RE.exec(src))) { specs.push(m[1]); }
+  INCLUDE_ROW_RE.lastIndex = 0;
+  while ((m = INCLUDE_ROW_RE.exec(src))) {
+    for (const part of registry.get(m[1]) || []) { specs.push(partSpec(m[1], part)); }
+  }
+  for (const spec of specs) {
+    const target = spec && resolveImport(spec, entry, sassRoot, root);
+    if (target) { collectTree(target, sassRoot, root, registry, visited, ordered); }
   }
   ordered.push(entry);
   return ordered;
@@ -52,31 +80,20 @@ function collectTree(entry, sassRoot, root, visited = new Set(), ordered = []) {
 
 function sha12(files) {
   const h = crypto.createHash("sha256");
-  for (const f of files) {
-    h.update(path.basename(f));
-    h.update("\0");
-    h.update(fs.readFileSync(f));
-    h.update("\0");
-  }
+  for (const f of files) { h.update(path.basename(f)).update("\0").update(fs.readFileSync(f)).update("\0"); }
   return h.digest("hex").slice(0, 12);
 }
 
 export function buildCssManifest(root = DEFAULT_ROOT) {
-  const cssRoot = path.join(root, "assets/css");
-  const sassRoot = path.join(root, "_sass");
-  const top = fs.existsSync(cssRoot)
-    ? fs.readdirSync(cssRoot).filter((f) => /^modootoday.*\.scss$/.test(f)).map((f) => path.join(cssRoot, f))
-    : [];
-  const sub = walkScss(path.join(cssRoot, "modootoday"));
-  const entries = [...new Set([...top, ...sub])].sort();
+  const cssRoot = path.join(root, "assets/css"), sassRoot = path.join(root, "_sass"), registry = loadRegistry(root);
+  const top = fs.existsSync(cssRoot) ? fs.readdirSync(cssRoot).filter((f) => /^modootoday.*\.scss$/.test(f)).map((f) => path.join(cssRoot, f)) : [];
+  const entries = [...new Set([...top, ...walkScss(path.join(cssRoot, "modootoday"))])].sort();
   const stylesheets = {};
   for (const entry of entries) {
-    const rel = path.relative(root, entry).split(path.sep).join("/");
-    const webPath = `/${rel.replace(/\.scss$/, ".css")}`;
-    const tree = collectTree(entry, sassRoot, root);
+    const webPath = `/${path.relative(root, entry).split(path.sep).join("/").replace(/\.scss$/, ".css")}`;
+    const tree = collectTree(entry, sassRoot, root, registry);
     const deps = tree.slice(0, -1).map((f) => path.relative(root, f).split(path.sep).join("/")).sort();
-    const rawBytes = fs.statSync(entry).size;
-    stylesheets[webPath] = { hash: sha12(tree), bytes: rawBytes, ...(deps.length ? { deps } : {}) };
+    stylesheets[webPath] = { hash: sha12(tree), bytes: fs.statSync(entry).size, ...(deps.length ? { deps } : {}) };
   }
   return { schema: 1, stylesheets };
 }

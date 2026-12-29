@@ -3,10 +3,30 @@ import { decodeUtf8, hasControlOrBackslash, MAX_INDEX_BYTES, MAX_PAGE_BYTES, tru
 
 export const UI_PREFIX = "ui://";
 export const APP_MANIFEST_CANDIDATES = ["/mcp-apps.json", "/_data/mcp_apps.json"];
+export const DEFAULT_UI_CSP = "default-src 'none'; style-src 'unsafe-inline'; img-src data: https:";
 const DEFAULT_MIME = "text/html; charset=utf-8";
+const ALLOWED_MIME_TYPES = new Set(["text/html", "text/plain", "application/json", "image/svg+xml"]);
+const MIME_PARAM_RE = /^[A-Za-z0-9!#$&^_.+-]+=[A-Za-z0-9!#$&^_.+-]+$/;
 const MAX_APPS = 100;
 const SEG_RE = /^[A-Za-z0-9._-]+$/;
 const TOOL_RE = /^[A-Za-z0-9._-]+$/;
+
+function isHtmlMime(mimeType) {
+  return typeof mimeType === "string" && mimeType.split(";")[0].trim().toLowerCase() === "text/html";
+}
+
+export function sanitizeMimeType(raw) {
+  if (raw === undefined || raw === null) { return DEFAULT_MIME; }
+  const cleaned = cleanTextField(raw);
+  if (!cleaned) { return null; }
+  const [base, ...params] = cleaned.split(";");
+  if (!ALLOWED_MIME_TYPES.has(base.trim().toLowerCase())) { return null; }
+  for (const param of params) {
+    const p = param.trim();
+    if (!p || !MIME_PARAM_RE.test(p)) { return null; }
+  }
+  return cleaned;
+}
 
 export function isValidUiUri(uri) {
   if (typeof uri !== "string" || !uri.startsWith(UI_PREFIX) || uri.length > 256) { return false; }
@@ -50,17 +70,17 @@ export function parseAppsManifest(raw) {
     const hasText = typeof item.text === "string";
     if (!hasHtml && !hasText) { continue; }
     const description = typeof item.description === "string" && !hasControlOrBackslash(item.description) ? item.description.trim() : "";
-    const mimeRaw = typeof item.mimeType === "string" ? cleanTextField(item.mimeType) : null;
+    const mimeType = sanitizeMimeType(item.mimeType);
+    if (!mimeType) { continue; }
+    const csp = cleanTextField(item._meta?.ui?.csp);
     const toolRaw = typeof item.tool === "string" ? item.tool.trim() : "";
     const tool = toolRaw && TOOL_RE.test(toolRaw) ? toolRaw : null;
     const body = truncateUtf8(hasHtml ? item.html : item.text, MAX_PAGE_BYTES).text;
     seen.add(uri);
     out.push({
-      uri,
-      name,
-      description,
-      mimeType: mimeRaw || DEFAULT_MIME,
+      uri, name, description, mimeType,
       ...(tool ? { tool } : {}),
+      ...(csp ? { csp } : {}),
       text: body,
     });
     if (out.length >= MAX_APPS) { break; }
@@ -99,7 +119,8 @@ export function readAppResource(apps, uri) {
   if (!isValidUiUri(uri)) { return { code: -32602, message: "Invalid UI resource URI" }; }
   const hit = (Array.isArray(apps) ? apps : []).find((a) => a.uri === uri);
   if (!hit) { return { code: -32002, message: "UI resource not found" }; }
-  return { result: { contents: [{ uri: hit.uri, mimeType: hit.mimeType, text: hit.text }] } };
+  const csp = hit.csp || (isHtmlMime(hit.mimeType) ? DEFAULT_UI_CSP : null);
+  return { result: { contents: [{ uri: hit.uri, mimeType: hit.mimeType, text: hit.text, ...(csp ? { _meta: { ui: { csp } } } : {}) }] } };
 }
 
 export function decorateToolsWithApps(tools, apps) {

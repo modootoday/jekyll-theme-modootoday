@@ -1,5 +1,5 @@
 // Shared JSON-RPC 2.0 dispatcher for sync (stdio) and async (edge) MCP servers (adr:modootoday/20261225014503, 20261227073003).
-import { PROMPTS, TOOLS, fromResourceUri, mimeForPath, parseLlms, renderPrompt, textResult } from "./capabilities.mjs";
+import { PROMPTS, TOOLS, buildCapabilities, fromResourceUri, mimeForPath, parseLlms, renderPrompt, textResult } from "./capabilities.mjs";
 import { buildDiscoverResult, handleSkillsGet, handleSkillsList, negotiateProtocol } from "./discover.mjs";
 import { API_SPEC_CANDIDATES, buildResourceList, pageCandidates, runGetApiEndpoint, runGetOutline, runListPages, runSearchByTag, runSearchDocs, shardCandidates } from "./tools.mjs";
 import { buildSkillResources, isValidSkillName, readSkillAsync, readSkillSync, readSkillsFromAsync, readSkillsFromSync, SKILL_PREFIX } from "./skills.mjs";
@@ -13,11 +13,7 @@ const validateMsg = (m) => (!m || typeof m !== "object" || m.jsonrpc !== "2.0" |
 const parseJsonResult = (r) => { if (!r || r.truncated) { return null; } try { return JSON.parse(decodeUtf8(r.bytes)); } catch { return null; } };
 const resourceReadResult = (id, uri, rel, body) => (body === null ? errResp(id, -32002, "Resource not found") : okResp(id, { contents: [{ uri, mimeType: mimeForPath(rel), text: body }] }));
 
-function handleStatic(msg, serverName, version, protoHint) {
-  const reqProto = msg.params?.protocolVersion ?? protoHint;
-  if (msg.method === "initialize") {
-    return okResp(msg.id, { protocolVersion: negotiateProtocol(reqProto), capabilities: { tools: {}, resources: {}, prompts: {}, skills: {} }, serverInfo: { name: serverName, version } });
-  }
+function handleStatic(msg) {
   if (msg.method === "prompts/list") { return okResp(msg.id, { prompts: PROMPTS }); }
   if (msg.method === "prompts/get") {
     const p = msg.params || {};
@@ -50,7 +46,8 @@ export function createSyncHandler({ serverName, version = "1.0.0", readBytes, pr
   return function handle(msg) {
     const invalid = validateMsg(msg); if (invalid) { return invalid; }
     if (msg.method === "notifications/initialized" || msg.id === undefined) { return null; }
-    const stat = handleStatic(msg, serverName, version, protocolVersion); if (stat !== undefined) { return stat; }
+    const stat = handleStatic(msg); if (stat !== undefined) { return stat; }
+    if (msg.method === "initialize") { return okResp(msg.id, { protocolVersion: negotiateProtocol(msg.params?.protocolVersion ?? protocolVersion), capabilities: buildCapabilities(readAppsFromSync(readBytes)), serverInfo: { name: serverName, version } }); }
     if (msg.method === "server/discover") { return okResp(msg.id, buildDiscoverResult({ name: serverName, version }, { protocolVersion: msg.params?.protocolVersion ?? protocolVersion, apps: readAppsFromSync(readBytes) })); }
     if (msg.method === "tools/list") { return okResp(msg.id, { tools: decorateToolsWithApps(TOOLS, readAppsFromSync(readBytes)) }); }
     if (msg.method === "skills/list") { return wrapRes(msg.id, handleSkillsList(readSkillsFromSync(readBytes))); }
@@ -93,7 +90,8 @@ export function createAsyncHandler({ serverName, version = "1.0.0", readBytes, p
   return async function handle(msg) {
     const invalid = validateMsg(msg); if (invalid) { return invalid; }
     if (msg.method === "notifications/initialized" || msg.id === undefined) { return null; }
-    const stat = handleStatic(msg, serverName, version, protocolVersion); if (stat !== undefined) { return stat; }
+    const stat = handleStatic(msg); if (stat !== undefined) { return stat; }
+    if (msg.method === "initialize") { return okResp(msg.id, { protocolVersion: negotiateProtocol(msg.params?.protocolVersion ?? protocolVersion), capabilities: buildCapabilities(await readAppsFromAsync(readBytes)), serverInfo: { name: serverName, version } }); }
     if (msg.method === "server/discover") { return okResp(msg.id, buildDiscoverResult({ name: serverName, version }, { protocolVersion: msg.params?.protocolVersion ?? protocolVersion, apps: await readAppsFromAsync(readBytes) })); }
     if (msg.method === "tools/list") { return okResp(msg.id, { tools: decorateToolsWithApps(TOOLS, await readAppsFromAsync(readBytes)) }); }
     if (msg.method === "skills/list") { return wrapRes(msg.id, handleSkillsList(await readSkillsFromAsync(readBytes))); }

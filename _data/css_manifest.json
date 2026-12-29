@@ -192,12 +192,13 @@
       ]
     },
     "/assets/css/modootoday/ai/ask.css": {
-      "hash": "db2ea9ca93d0",
+      "hash": "5eb92f86e385",
       "bytes": 303,
       "deps": [
         "_sass/modootoday/_settings.scss",
         "_sass/modootoday/_sheet.scss",
         "_sass/modootoday/_site.scss",
+        "_sass/modootoday/ai/_ask-panel.scss",
         "_sass/modootoday/registry/_hooks.scss",
         "_sass/modootoday/tokens/_scale.scss",
         "_sass/modootoday/tools/_functions.scss",
@@ -205,12 +206,13 @@
       ]
     },
     "/assets/css/modootoday/api/playground.css": {
-      "hash": "c565897300d2",
+      "hash": "c0f231aec272",
       "bytes": 316,
       "deps": [
         "_sass/modootoday/_settings.scss",
         "_sass/modootoday/_sheet.scss",
         "_sass/modootoday/_site.scss",
+        "_sass/modootoday/api/_playground-ui.scss",
         "_sass/modootoday/registry/_hooks.scss",
         "_sass/modootoday/tokens/_scale.scss",
         "_sass/modootoday/tools/_functions.scss",
@@ -218,12 +220,13 @@
       ]
     },
     "/assets/css/modootoday/chrome/banner.css": {
-      "hash": "ac886354b1db",
+      "hash": "38701557f66c",
       "bytes": 455,
       "deps": [
         "_sass/modootoday/_settings.scss",
         "_sass/modootoday/_sheet.scss",
         "_sass/modootoday/_site.scss",
+        "_sass/modootoday/components/chrome/_banner.scss",
         "_sass/modootoday/registry/_hooks.scss",
         "_sass/modootoday/tokens/_scale.scss",
         "_sass/modootoday/tools/_functions.scss",
@@ -231,12 +234,15 @@
       ]
     },
     "/assets/css/modootoday/chrome/doc-nav.css": {
-      "hash": "3f80a6befac7",
+      "hash": "74736151344c",
       "bytes": 447,
       "deps": [
         "_sass/modootoday/_settings.scss",
         "_sass/modootoday/_sheet.scss",
         "_sass/modootoday/_site.scss",
+        "_sass/modootoday/components/chrome/_breadcrumb.scss",
+        "_sass/modootoday/components/chrome/_pagination.scss",
+        "_sass/modootoday/layout/_page-meta.scss",
         "_sass/modootoday/registry/_hooks.scss",
         "_sass/modootoday/tokens/_scale.scss",
         "_sass/modootoday/tools/_functions.scss",
@@ -244,12 +250,13 @@
       ]
     },
     "/assets/css/modootoday/chrome/footer.css": {
-      "hash": "a0e1dae89e43",
+      "hash": "2328df67e3b6",
       "bytes": 435,
       "deps": [
         "_sass/modootoday/_settings.scss",
         "_sass/modootoday/_sheet.scss",
         "_sass/modootoday/_site.scss",
+        "_sass/modootoday/components/footer/_footer.scss",
         "_sass/modootoday/registry/_hooks.scss",
         "_sass/modootoday/tokens/_scale.scss",
         "_sass/modootoday/tools/_functions.scss",
@@ -257,12 +264,13 @@
       ]
     },
     "/assets/css/modootoday/chrome/palette.css": {
-      "hash": "7cdacb566623",
+      "hash": "fd594d2c25b4",
       "bytes": 303,
       "deps": [
         "_sass/modootoday/_settings.scss",
         "_sass/modootoday/_sheet.scss",
         "_sass/modootoday/_site.scss",
+        "_sass/modootoday/chrome/_palette-dialog.scss",
         "_sass/modootoday/registry/_hooks.scss",
         "_sass/modootoday/tokens/_scale.scss",
         "_sass/modootoday/tools/_functions.scss",
@@ -277,12 +285,13 @@
       ]
     },
     "/assets/css/modootoday/chrome/search-facets.css": {
-      "hash": "44f9bdde87ee",
+      "hash": "118085d238f0",
       "bytes": 304,
       "deps": [
         "_sass/modootoday/_settings.scss",
         "_sass/modootoday/_sheet.scss",
         "_sass/modootoday/_site.scss",
+        "_sass/modootoday/chrome/_search-facets-bar.scss",
         "_sass/modootoday/registry/_hooks.scss",
         "_sass/modootoday/tokens/_scale.scss",
         "_sass/modootoday/tools/_functions.scss",
@@ -290,12 +299,13 @@
       ]
     },
     "/assets/css/modootoday/chrome/search.css": {
-      "hash": "cb8f2a0d758a",
+      "hash": "10e8301cca5d",
       "bytes": 299,
       "deps": [
         "_sass/modootoday/_settings.scss",
         "_sass/modootoday/_sheet.scss",
         "_sass/modootoday/_site.scss",
+        "_sass/modootoday/components/search/_search.scss",
         "_sass/modootoday/registry/_hooks.scss",
         "_sass/modootoday/tokens/_scale.scss",
         "_sass/modootoday/tools/_functions.scss",
@@ -303,12 +313,13 @@
       ]
     },
     "/assets/css/modootoday/chrome/showcase.css": {
-      "hash": "3d310738b4f6",
+      "hash": "03d2ed3ef6d5",
       "bytes": 454,
       "deps": [
         "_sass/modootoday/_settings.scss",
         "_sass/modootoday/_sheet.scss",
         "_sass/modootoday/_site.scss",
+        "_sass/modootoday/components/chrome/_showcase.scss",
         "_sass/modootoday/registry/_hooks.scss",
         "_sass/modootoday/tokens/_scale.scss",
         "_sass/modootoday/tools/_functions.scss",
@@ -316,12 +327,13 @@
       ]
     },
     "/assets/css/modootoday/chrome/terminal.css": {
-      "hash": "fd14be810e5c",
+      "hash": "86f80611a39e",
       "bytes": 330,
       "deps": [
         "_sass/modootoday/_settings.scss",
         "_sass/modootoday/_sheet.scss",
         "_sass/modootoday/_site.scss",
+        "_sass/modootoday/components/terminal/_terminal.scss",
         "_sass/modootoday/registry/_hooks.scss",
         "_sass/modootoday/tokens/_scale.scss",
         "_sass/modootoday/tools/_functions.scss",
@@ -343,12 +355,13 @@
       ]
     },
     "/assets/css/modootoday/content/anchor.css": {
-      "hash": "c6aec7d02acc",
+      "hash": "875924736913",
       "bytes": 308,
       "deps": [
         "_sass/modootoday/_settings.scss",
         "_sass/modootoday/_sheet.scss",
         "_sass/modootoday/_site.scss",
+        "_sass/modootoday/components/content/_anchor.scss",
         "_sass/modootoday/registry/_hooks.scss",
         "_sass/modootoday/tokens/_scale.scss",
         "_sass/modootoday/tools/_functions.scss",
@@ -356,12 +369,13 @@
       ]
     },
     "/assets/css/modootoday/content/answer.css": {
-      "hash": "ce290ca85bed",
+      "hash": "4b1b32d1dbaa",
       "bytes": 320,
       "deps": [
         "_sass/modootoday/_settings.scss",
         "_sass/modootoday/_sheet.scss",
         "_sass/modootoday/_site.scss",
+        "_sass/modootoday/content/_answer-blocks.scss",
         "_sass/modootoday/registry/_hooks.scss",
         "_sass/modootoday/tokens/_scale.scss",
         "_sass/modootoday/tools/_functions.scss",
@@ -369,12 +383,13 @@
       ]
     },
     "/assets/css/modootoday/content/code-preview.css": {
-      "hash": "a2fef27fdb7d",
+      "hash": "27988e300765",
       "bytes": 314,
       "deps": [
         "_sass/modootoday/_settings.scss",
         "_sass/modootoday/_sheet.scss",
         "_sass/modootoday/_site.scss",
+        "_sass/modootoday/content/_code-preview-panel.scss",
         "_sass/modootoday/registry/_hooks.scss",
         "_sass/modootoday/tokens/_scale.scss",
         "_sass/modootoday/tools/_functions.scss",
@@ -382,12 +397,13 @@
       ]
     },
     "/assets/css/modootoday/content/code-run.css": {
-      "hash": "2f8d0e2f2757",
+      "hash": "1e0c2f78776d",
       "bytes": 301,
       "deps": [
         "_sass/modootoday/_settings.scss",
         "_sass/modootoday/_sheet.scss",
         "_sass/modootoday/_site.scss",
+        "_sass/modootoday/content/_code-run-panel.scss",
         "_sass/modootoday/registry/_hooks.scss",
         "_sass/modootoday/tokens/_scale.scss",
         "_sass/modootoday/tools/_functions.scss",
@@ -395,12 +411,15 @@
       ]
     },
     "/assets/css/modootoday/content/code.css": {
-      "hash": "39a8ae4f59ae",
+      "hash": "4259059d89b0",
       "bytes": 453,
       "deps": [
         "_sass/modootoday/_settings.scss",
         "_sass/modootoday/_sheet.scss",
         "_sass/modootoday/_site.scss",
+        "_sass/modootoday/base/_code.scss",
+        "_sass/modootoday/components/content/_code-copy.scss",
+        "_sass/modootoday/components/content/_code.scss",
         "_sass/modootoday/registry/_hooks.scss",
         "_sass/modootoday/tokens/_scale.scss",
         "_sass/modootoday/tools/_functions.scss",
@@ -408,12 +427,13 @@
       ]
     },
     "/assets/css/modootoday/content/comments.css": {
-      "hash": "196e8a070ecd",
+      "hash": "ef054d274f13",
       "bytes": 318,
       "deps": [
         "_sass/modootoday/_settings.scss",
         "_sass/modootoday/_sheet.scss",
         "_sass/modootoday/_site.scss",
+        "_sass/modootoday/content/_comment-facade.scss",
         "_sass/modootoday/registry/_hooks.scss",
         "_sass/modootoday/tokens/_scale.scss",
         "_sass/modootoday/tools/_functions.scss",
@@ -421,12 +441,15 @@
       ]
     },
     "/assets/css/modootoday/content/extras.css": {
-      "hash": "e33ec3ec3f5a",
+      "hash": "41871e6a3c31",
       "bytes": 476,
       "deps": [
         "_sass/modootoday/_settings.scss",
         "_sass/modootoday/_sheet.scss",
         "_sass/modootoday/_site.scss",
+        "_sass/modootoday/components/content/_footnotes.scss",
+        "_sass/modootoday/components/content/_progress.scss",
+        "_sass/modootoday/components/content/_reveal.scss",
         "_sass/modootoday/registry/_hooks.scss",
         "_sass/modootoday/tokens/_scale.scss",
         "_sass/modootoday/tools/_functions.scss",
@@ -434,12 +457,13 @@
       ]
     },
     "/assets/css/modootoday/content/feedback-comment.css": {
-      "hash": "05e4d3d53966",
+      "hash": "bd91de8909ba",
       "bytes": 321,
       "deps": [
         "_sass/modootoday/_settings.scss",
         "_sass/modootoday/_sheet.scss",
         "_sass/modootoday/_site.scss",
+        "_sass/modootoday/content/_feedback-comment-box.scss",
         "_sass/modootoday/registry/_hooks.scss",
         "_sass/modootoday/tokens/_scale.scss",
         "_sass/modootoday/tools/_functions.scss",
@@ -447,12 +471,15 @@
       ]
     },
     "/assets/css/modootoday/content/inline.css": {
-      "hash": "9de757c40b65",
+      "hash": "3aab15a15cd9",
       "bytes": 478,
       "deps": [
         "_sass/modootoday/_settings.scss",
         "_sass/modootoday/_sheet.scss",
         "_sass/modootoday/_site.scss",
+        "_sass/modootoday/components/content/_badge.scss",
+        "_sass/modootoday/components/content/_callout.scss",
+        "_sass/modootoday/components/content/_kbd.scss",
         "_sass/modootoday/registry/_hooks.scss",
         "_sass/modootoday/tokens/_scale.scss",
         "_sass/modootoday/tools/_functions.scss",
@@ -460,12 +487,13 @@
       ]
     },
     "/assets/css/modootoday/content/lists.css": {
-      "hash": "026fb9e0100b",
+      "hash": "a925299ae757",
       "bytes": 327,
       "deps": [
         "_sass/modootoday/_settings.scss",
         "_sass/modootoday/_sheet.scss",
         "_sass/modootoday/_site.scss",
+        "_sass/modootoday/components/lists/_lists.scss",
         "_sass/modootoday/registry/_hooks.scss",
         "_sass/modootoday/tokens/_scale.scss",
         "_sass/modootoday/tools/_functions.scss",
@@ -473,12 +501,13 @@
       ]
     },
     "/assets/css/modootoday/content/loading.css": {
-      "hash": "b6a9fac40805",
+      "hash": "6ba74cc341ed",
       "bytes": 312,
       "deps": [
         "_sass/modootoday/_settings.scss",
         "_sass/modootoday/_sheet.scss",
         "_sass/modootoday/_site.scss",
+        "_sass/modootoday/components/loading/_loading.scss",
         "_sass/modootoday/registry/_hooks.scss",
         "_sass/modootoday/tokens/_scale.scss",
         "_sass/modootoday/tools/_functions.scss",
@@ -486,12 +515,13 @@
       ]
     },
     "/assets/css/modootoday/data/chart-interactive.css": {
-      "hash": "0be79f24718b",
+      "hash": "f5abc88c56b9",
       "bytes": 319,
       "deps": [
         "_sass/modootoday/_settings.scss",
         "_sass/modootoday/_sheet.scss",
         "_sass/modootoday/_site.scss",
+        "_sass/modootoday/data/_chart-interactive-ui.scss",
         "_sass/modootoday/registry/_hooks.scss",
         "_sass/modootoday/tokens/_scale.scss",
         "_sass/modootoday/tools/_functions.scss",
@@ -499,12 +529,13 @@
       ]
     },
     "/assets/css/modootoday/data/chart.css": {
-      "hash": "b2b74eb4b774",
+      "hash": "d55e0275dc66",
       "bytes": 367,
       "deps": [
         "_sass/modootoday/_settings.scss",
         "_sass/modootoday/_sheet.scss",
         "_sass/modootoday/_site.scss",
+        "_sass/modootoday/components/data/_chart.scss",
         "_sass/modootoday/registry/_hooks.scss",
         "_sass/modootoday/tokens/_scale.scss",
         "_sass/modootoday/tools/_functions.scss",
@@ -512,12 +543,13 @@
       ]
     },
     "/assets/css/modootoday/data/filter.css": {
-      "hash": "3bbf605fc92c",
+      "hash": "3650cc74342d",
       "bytes": 345,
       "deps": [
         "_sass/modootoday/_settings.scss",
         "_sass/modootoday/_sheet.scss",
         "_sass/modootoday/_site.scss",
+        "_sass/modootoday/components/filter/_filter.scss",
         "_sass/modootoday/registry/_hooks.scss",
         "_sass/modootoday/tokens/_scale.scss",
         "_sass/modootoday/tools/_functions.scss",
@@ -525,12 +557,13 @@
       ]
     },
     "/assets/css/modootoday/data/table-stack.css": {
-      "hash": "ecf75fc39421",
+      "hash": "18fd878a2f78",
       "bytes": 342,
       "deps": [
         "_sass/modootoday/_settings.scss",
         "_sass/modootoday/_sheet.scss",
         "_sass/modootoday/_site.scss",
+        "_sass/modootoday/components/table-stack/_table-stack.scss",
         "_sass/modootoday/registry/_hooks.scss",
         "_sass/modootoday/tokens/_scale.scss",
         "_sass/modootoday/tools/_functions.scss",
@@ -538,12 +571,14 @@
       ]
     },
     "/assets/css/modootoday/data/table.css": {
-      "hash": "d085674ebc98",
+      "hash": "fd37395df8dd",
       "bytes": 349,
       "deps": [
         "_sass/modootoday/_settings.scss",
         "_sass/modootoday/_sheet.scss",
         "_sass/modootoday/_site.scss",
+        "_sass/modootoday/base/_table.scss",
+        "_sass/modootoday/components/table/_table.scss",
         "_sass/modootoday/registry/_hooks.scss",
         "_sass/modootoday/tokens/_scale.scss",
         "_sass/modootoday/tools/_functions.scss",
@@ -551,12 +586,13 @@
       ]
     },
     "/assets/css/modootoday/doc/backlinks-graph.css": {
-      "hash": "213dedaeb3f5",
+      "hash": "2836e5326e30",
       "bytes": 314,
       "deps": [
         "_sass/modootoday/_settings.scss",
         "_sass/modootoday/_sheet.scss",
         "_sass/modootoday/_site.scss",
+        "_sass/modootoday/doc/_backlinks-graph-svg.scss",
         "_sass/modootoday/registry/_hooks.scss",
         "_sass/modootoday/tokens/_scale.scss",
         "_sass/modootoday/tools/_functions.scss",
@@ -564,12 +600,13 @@
       ]
     },
     "/assets/css/modootoday/doc/link-preview.css": {
-      "hash": "08d4a3ad4d37",
+      "hash": "869d234161a6",
       "bytes": 306,
       "deps": [
         "_sass/modootoday/_settings.scss",
         "_sass/modootoday/_sheet.scss",
         "_sass/modootoday/_site.scss",
+        "_sass/modootoday/doc/_link-preview-popover.scss",
         "_sass/modootoday/registry/_hooks.scss",
         "_sass/modootoday/tokens/_scale.scss",
         "_sass/modootoday/tools/_functions.scss",
@@ -577,12 +614,13 @@
       ]
     },
     "/assets/css/modootoday/doc/slides.css": {
-      "hash": "28c8609aae19",
+      "hash": "fd2870ecbc0c",
       "bytes": 297,
       "deps": [
         "_sass/modootoday/_settings.scss",
         "_sass/modootoday/_sheet.scss",
         "_sass/modootoday/_site.scss",
+        "_sass/modootoday/doc/_slides-deck.scss",
         "_sass/modootoday/registry/_hooks.scss",
         "_sass/modootoday/tokens/_scale.scss",
         "_sass/modootoday/tools/_functions.scss",
@@ -590,12 +628,15 @@
       ]
     },
     "/assets/css/modootoday/docs/doc.css": {
-      "hash": "947279dc44fd",
+      "hash": "26aed9e5da63",
       "bytes": 295,
       "deps": [
         "_sass/modootoday/_settings.scss",
         "_sass/modootoday/_sheet.scss",
         "_sass/modootoday/_site.scss",
+        "_sass/modootoday/components/doc/_page-actions.scss",
+        "_sass/modootoday/components/doc/_sidebar.scss",
+        "_sass/modootoday/components/doc/_toc.scss",
         "_sass/modootoday/registry/_hooks.scss",
         "_sass/modootoday/tokens/_scale.scss",
         "_sass/modootoday/tools/_functions.scss",
@@ -603,12 +644,14 @@
       ]
     },
     "/assets/css/modootoday/marketing/hero.css": {
-      "hash": "d78619ccc3c4",
+      "hash": "7fa3fe75b2fd",
       "bytes": 421,
       "deps": [
         "_sass/modootoday/_settings.scss",
         "_sass/modootoday/_sheet.scss",
         "_sass/modootoday/_site.scss",
+        "_sass/modootoday/components/marketing/_cta.scss",
+        "_sass/modootoday/components/marketing/_hero.scss",
         "_sass/modootoday/registry/_hooks.scss",
         "_sass/modootoday/tokens/_scale.scss",
         "_sass/modootoday/tools/_functions.scss",
@@ -616,12 +659,16 @@
       ]
     },
     "/assets/css/modootoday/media/figure.css": {
-      "hash": "f3e0e85c46bf",
+      "hash": "edc844725ed2",
       "bytes": 487,
       "deps": [
         "_sass/modootoday/_settings.scss",
         "_sass/modootoday/_sheet.scss",
         "_sass/modootoday/_site.scss",
+        "_sass/modootoday/components/figure/_figure-svg.scss",
+        "_sass/modootoday/components/media/_diagram.scss",
+        "_sass/modootoday/components/media/_embed.scss",
+        "_sass/modootoday/components/media/_figure.scss",
         "_sass/modootoday/registry/_hooks.scss",
         "_sass/modootoday/tokens/_scale.scss",
         "_sass/modootoday/tools/_functions.scss",
@@ -629,12 +676,13 @@
       ]
     },
     "/assets/css/modootoday/media/visual.css": {
-      "hash": "b6da7e8653c2",
+      "hash": "ecf61f8fa47e",
       "bytes": 342,
       "deps": [
         "_sass/modootoday/_settings.scss",
         "_sass/modootoday/_sheet.scss",
         "_sass/modootoday/_site.scss",
+        "_sass/modootoday/components/visual/_visual.scss",
         "_sass/modootoday/registry/_hooks.scss",
         "_sass/modootoday/tokens/_scale.scss",
         "_sass/modootoday/tools/_functions.scss",
@@ -642,12 +690,13 @@
       ]
     },
     "/assets/css/modootoday/media/widget.css": {
-      "hash": "828eff015841",
+      "hash": "aa288027079b",
       "bytes": 345,
       "deps": [
         "_sass/modootoday/_settings.scss",
         "_sass/modootoday/_sheet.scss",
         "_sass/modootoday/_site.scss",
+        "_sass/modootoday/components/media/_widget.scss",
         "_sass/modootoday/registry/_hooks.scss",
         "_sass/modootoday/tokens/_scale.scss",
         "_sass/modootoday/tools/_functions.scss",
@@ -655,12 +704,13 @@
       ]
     },
     "/assets/css/modootoday/media/zoom.css": {
-      "hash": "df94a33f5998",
+      "hash": "e42a83bf0a39",
       "bytes": 338,
       "deps": [
         "_sass/modootoday/_settings.scss",
         "_sass/modootoday/_sheet.scss",
         "_sass/modootoday/_site.scss",
+        "_sass/modootoday/media/_zoom-popover.scss",
         "_sass/modootoday/registry/_hooks.scss",
         "_sass/modootoday/tokens/_scale.scss",
         "_sass/modootoday/tools/_functions.scss",
@@ -924,12 +974,13 @@
       ]
     },
     "/assets/css/modootoday/structure/bleed.css": {
-      "hash": "b012018e1de6",
+      "hash": "1b11ab9a7f97",
       "bytes": 318,
       "deps": [
         "_sass/modootoday/_settings.scss",
         "_sass/modootoday/_sheet.scss",
         "_sass/modootoday/_site.scss",
+        "_sass/modootoday/components/bleed/_bleed.scss",
         "_sass/modootoday/registry/_hooks.scss",
         "_sass/modootoday/tokens/_scale.scss",
         "_sass/modootoday/tools/_functions.scss",

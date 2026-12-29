@@ -49,3 +49,44 @@ test("css-manifest ignores @import traversal outside root", async () => {
     fs.rmSync(parent, { recursive: true, force: true });
   }
 });
+
+test("css-manifest resolves Liquid imports.html row partials recursively and invalidates hash on edit", async () => {
+  const { buildCssManifest } = await import(path.join(ROOT, "script/assets/css-manifest.mjs"));
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "mt-cssm-liq-"));
+  try {
+    const put = (rel, body) => {
+      const dest = path.join(tmp, rel);
+      fs.mkdirSync(path.dirname(dest), { recursive: true });
+      fs.writeFileSync(dest, body);
+    };
+    put("_includes/modootoday/assets/registry.html", [
+      "{%- capture _mta_rows -%}",
+      "demo|css|/assets/css/modootoday/demo.css||/base/root sub/card leaf /../../secret|512",
+      "{%- endcapture -%}",
+    ].join("\n"));
+    put("assets/css/modootoday/demo.scss", '{% include modootoday/assets/imports.html row="demo" %}\n');
+    put("_sass/modootoday/base/_root.scss", "r{margin:0}\n");
+    put("_sass/modootoday/components/sub/card.scss", '@import "nested";\n');
+    put("_sass/modootoday/components/sub/_nested.scss", "n{padding:0}\n");
+    put("_sass/modootoday/components/demo/_leaf.scss", "l{color:red}\n");
+    put("secret.scss", "s{color:black}\n");
+
+    const e1 = buildCssManifest(tmp).stylesheets["/assets/css/modootoday/demo.css"];
+    assert.deepStrictEqual(e1.deps, [
+      "_sass/modootoday/base/_root.scss",
+      "_sass/modootoday/components/demo/_leaf.scss",
+      "_sass/modootoday/components/sub/_nested.scss",
+      "_sass/modootoday/components/sub/card.scss",
+    ]);
+
+    put("_sass/modootoday/components/demo/_leaf.scss", "l{color:green}\n");
+    const h2 = buildCssManifest(tmp).stylesheets["/assets/css/modootoday/demo.css"].hash;
+    assert.notStrictEqual(e1.hash, h2);
+
+    put("_sass/modootoday/components/sub/_nested.scss", "n{padding:1px}\n");
+    const h3 = buildCssManifest(tmp).stylesheets["/assets/css/modootoday/demo.css"].hash;
+    assert.notStrictEqual(h2, h3);
+  } finally {
+    fs.rmSync(tmp, { recursive: true, force: true });
+  }
+});
