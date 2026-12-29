@@ -36,13 +36,13 @@ pub(crate) fn maybe_transform(
     if !has_img && !has_lines && !MARKERS.iter().any(|m| html.contains(m)) {
         return html;
     }
-    // WP2 adds `code_line_numbers` to TransformRequest; coordinator wires it on merge.
     let req = TransformRequest {
         html,
         badges: true,
         kbd: true,
         figure: true,
         code_annotations: ca,
+        code_line_numbers: cl,
         paper_print: false,
         labels: Default::default(),
         icons: Default::default(),
