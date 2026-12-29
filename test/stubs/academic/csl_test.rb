@@ -55,7 +55,7 @@ class CslStubTest < Minitest::Test
       assert st.success?, out
       assert_includes File.read(File.join(d, "publications/index.md")), "csl: ieee"
 
-      _o, bad_st = Open3.capture2e(RbConfig.ruby, exe, d, "--academic=bib:#{bib_path}", "--csl=chicago")
+      _o, bad_st = Open3.capture2e(RbConfig.ruby, exe, d, "--academic=bib:#{bib_path}", "--csl=mla")
       assert_equal 3, bad_st.exitstatus
     end
   end

@@ -7,14 +7,15 @@ require_relative "bibtex"
 module Modootoday
   module Stubs
     module Academic
-      # APA 7th and IEEE citation formatting presets for --academic=bib:FILE --csl=apa|ieee.
+      # APA 7th, IEEE, and Chicago 17th author-date presets for --academic=bib:FILE --csl=apa|ieee|chicago.
       module Csl
-        STYLES = %w[apa ieee].freeze
+        STYLES = %w[apa ieee chicago].freeze
 
         module_function
 
         def clean_md(str) = str.to_s.gsub(/[<>]/, "").gsub(/\s+/, " ").strip
         def safe_link(url) = url.to_s.gsub("(", "%28").gsub(")", "%29")
+        def end_dot(str) = str.empty? || str.match?(/[.?!]\z/) ? str : "#{str}."
 
         def split_name(raw)
           s = clean_md(raw)
@@ -40,6 +41,12 @@ module Modootoday
             return fmt.first if fmt.size == 1
             return "#{fmt[0]} & #{fmt[1]}" if fmt.size == 2
             "#{fmt[0...-1].join(', ')}, & #{fmt.last}"
+          elsif style == "chicago"
+            first = list[0][0].empty? ? list[0][1] : "#{list[0][1]}, #{list[0][0]}"
+            rest = list[1..].map { |giv, fam| giv.empty? ? fam : "#{giv} #{fam}" }
+            return first if rest.empty?
+            return "#{first}, and #{rest[0]}" if rest.size == 1
+            "#{first}, #{rest[0...-1].join(', ')}, and #{rest.last}"
           else
             fmt = list.map { |giv, fam| giv.empty? ? fam : "#{initials(giv)} #{fam}" }
             return fmt.first if fmt.size == 1
@@ -49,21 +56,29 @@ module Modootoday
         end
 
         def format_entry(entry, style, index: 1)
-          raise DataError, "unsupported --csl=#{style.inspect} (expected apa or ieee)" unless STYLES.include?(style)
+          raise DataError, "unsupported --csl=#{style.inspect} (expected apa, ieee, or chicago)" unless STYLES.include?(style)
           auth = format_authors(entry["authors"], style)
           yr = entry["year"]
-          title = clean_md(entry["title"])
-          venue = clean_md(entry["venue"])
-          doi = entry["doi"].to_s
-          url = entry["url"].to_s
+          title, venue = clean_md(entry["title"]), clean_md(entry["venue"])
+          doi, url = entry["doi"].to_s, entry["url"].to_s
           if style == "apa"
             parts = []
             parts << auth unless auth.empty?
             parts << (yr ? "(#{yr})." : "(n.d.).")
-            parts << "#{title}." unless title.empty?
+            parts << "#{end_dot(title)}" unless title.empty?
             parts << "*#{venue}*." unless venue.empty?
             parts << "[https://doi.org/#{doi}](https://doi.org/#{safe_link(doi)})" unless doi.empty?
             parts << "[#{url}](#{safe_link(url)})" if doi.empty? && !url.empty?
+            "- #{parts.join(' ')}"
+          elsif style == "chicago"
+            is_book = entry["type"] == "book"
+            parts = []
+            parts << end_dot(auth) unless auth.empty?
+            parts << (yr ? "#{yr}." : "n.d.")
+            parts << (is_book ? "*#{end_dot(title)}*" : "\"#{end_dot(title)}\"") unless title.empty?
+            parts << (is_book ? end_dot(venue) : "*#{venue}*.") unless venue.empty?
+            parts << "[https://doi.org/#{doi}](https://doi.org/#{safe_link(doi)})." unless doi.empty?
+            parts << "[#{url}](#{safe_link(url)})." if doi.empty? && !url.empty?
             "- #{parts.join(' ')}"
           else
             body = []
@@ -78,8 +93,8 @@ module Modootoday
         end
 
         def sort_entries(entries, style)
-          if style == "apa"
-            entries.sort_by { |e| [format_authors(e["authors"], "apa").downcase, e["year"] || 0, e["id"].to_s] }
+          if style == "apa" || style == "chicago"
+            entries.sort_by { |e| [format_authors(e["authors"], style).downcase, e["year"] || 0, e["id"].to_s] }
           else
             entries.sort_by { |e| [-(e["year"] || 0), e["id"].to_s] }
           end
@@ -95,7 +110,7 @@ module Modootoday
 
         def plan(src, input_path, out_dir: "publications", style: nil)
           return Bibtex.plan(src, input_path, out_dir: out_dir) if style.nil? || style.empty?
-          raise DataError, "unsupported --csl=#{style.inspect} (expected apa or ieee)" unless STYLES.include?(style)
+          raise DataError, "unsupported --csl=#{style.inspect} (expected apa, ieee, or chicago)" unless STYLES.include?(style)
           out_base, raw = Bibtex.safe_out!(out_dir), Bibtex.read_input!(input_path)
           entries = input_path.to_s.downcase.end_with?(".json") ? Bibtex.parse_csl(raw) : Bibtex.parse_bibtex(raw)
           sorted = sort_entries(entries, style)
