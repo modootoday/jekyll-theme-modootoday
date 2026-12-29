@@ -4,6 +4,7 @@ require "fileutils"
 require "json"
 require "yaml"
 require_relative "bibtex"
+require_relative "notebook_outputs"
 
 module Modootoday
   module Stubs
@@ -16,7 +17,7 @@ module Modootoday
         MAX_IMAGE_BYTES = 512 * 1024
         RAW_HTML_LINE = /\A\s*<\/?[a-zA-Z!][^\n]*>\s*\z/
         RAW_HTML_INLINE = /<\/?(?:script|iframe|style|object|embed|svg|div|span|a|img|form|input|button|link|meta|base|audio|video)\b|<!--/i
-        IMAGE_TYPES = { "image/png" => "png", "image/jpeg" => "jpg" }.freeze
+        IMAGE_TYPES = NotebookOutputs::IMAGE_TYPES
 
         module_function
 
@@ -82,30 +83,7 @@ module Modootoday
         end
 
         def format_outputs(outputs, stem, out_base, assets)
-          Array(outputs).each_with_object([]) do |out, blocks|
-            next unless out.is_a?(Hash)
-            case out["output_type"]
-            when "stream"
-              blk = fenced_text(join_src(out["text"]))
-              blocks << blk if blk
-            when "error"
-              blk = fenced_text("#{out['ename']}: #{out['evalue']}")
-              blocks << blk if blk
-            when "execute_result", "display_data"
-              data = out["data"].is_a?(Hash) ? out["data"] : {}
-              img_mime = IMAGE_TYPES.keys.find { |m| data.key?(m) }
-              if img_mime && (bytes = decode_image(join_src(data[img_mime])))
-                rel = "#{out_base}/assets/#{stem}-#{assets.size + 1}.#{IMAGE_TYPES[img_mime]}"
-                assets[rel] = bytes
-                blocks << "![Cell output](assets/#{File.basename(rel)})"
-              elsif data.key?("text/plain")
-                blk = fenced_text(join_src(data["text/plain"]))
-                blocks << blk if blk
-              elsif data.key?("text/html") || data.key?("application/javascript")
-                blocks << "[rich output omitted]"
-              end
-            end
-          end
+          NotebookOutputs.format_outputs(outputs, stem, out_base, assets)
         end
 
         def plan(src, input_path, out_dir: "notebooks")

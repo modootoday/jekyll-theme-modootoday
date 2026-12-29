@@ -11,4 +11,28 @@
   .mt-lightbox img { max-width: 100%; max-height: 80vh; border-radius: mt(radius); }
   .mt-lightbox-close { display: inline-flex; align-items: center; min-height: 2.5rem; padding: 0 1rem; border-radius: 999px; background: #fff; color: #111; font-weight: 600; text-decoration: none; }
   @media (prefers-reduced-motion: reduce) { .mt-gallery-thumb img { transition: none; } }
+  // Progressive CSS Carousel (adr:modootoday/20261229011505); older browsers keep the grid above.
+  @supports #{unquote("selector(::scroll-marker)")} {
+    .mt-c-gallery > ul { grid-auto-flow: column; grid-template-columns: none; grid-auto-columns: minmax(12rem, 1fr); overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; scroll-marker-group: after; }
+    .mt-c-gallery > ul > li { scroll-snap-align: start; }
+    .mt-c-gallery > ul::scroll-marker-group { display: flex; justify-content: center; gap: .25rem; margin-top: .5rem; }
+    .mt-c-gallery > ul > li::scroll-marker { content: ""; box-sizing: border-box; width: 1.5rem; height: 1.5rem; padding: .45rem; border: 0; border-radius: 999px; background: mt(muted-foreground); background-clip: content-box; opacity: .5; cursor: pointer; }
+    .mt-c-gallery > ul > li::scroll-marker:target-current { background-color: mt(primary); opacity: 1; }
+    .mt-c-gallery > ul > li::scroll-marker:focus-visible,
+    .mt-c-gallery > ul::scroll-button(left):focus-visible,
+    .mt-c-gallery > ul::scroll-button(right):focus-visible { outline: 2px solid mt(ring); outline-offset: 2px; }
+    .mt-c-gallery > ul::scroll-button(left),
+    .mt-c-gallery > ul::scroll-button(right) { display: inline-flex; align-items: center; justify-content: center; min-width: 1.5rem; min-height: 1.5rem; padding: 0 .45rem; border: 1px solid mt(border); border-radius: mt(radius); background: mt(background); color: mt(foreground); cursor: pointer; }
+    .mt-c-gallery > ul::scroll-button(left) { content: "‹" / "Previous"; }
+    .mt-c-gallery > ul::scroll-button(right) { content: "›" / "Next"; }
+    .mt-c-gallery > ul::scroll-button(left):disabled,
+    .mt-c-gallery > ul::scroll-button(right):disabled { opacity: .4; cursor: default; }
+    @media (prefers-reduced-motion: reduce) { .mt-c-gallery > ul { scroll-behavior: auto; } }
+    @media (forced-colors: active) {
+      .mt-c-gallery > ul > li::scroll-marker { background-color: ButtonText; opacity: 1; forced-color-adjust: none; }
+      .mt-c-gallery > ul > li::scroll-marker:target-current { background-color: Highlight; }
+      .mt-c-gallery > ul::scroll-button(left),
+      .mt-c-gallery > ul::scroll-button(right) { border-color: ButtonText; color: ButtonText; background: ButtonFace; }
+    }
+  }
 }

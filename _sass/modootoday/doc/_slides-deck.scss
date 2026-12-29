@@ -96,4 +96,35 @@
       page-break-after: auto;
     }
   }
+  // Progressive CSS Carousel (adr:modootoday/20261229011505); older browsers keep the layout above.
+  @supports #{unquote("selector(::scroll-marker)")} {
+    .mt-slides:not([data-mt-slides-mode="overview"]) .mt-slides-deck { flex-direction: row; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; scroll-marker-group: after; }
+    .mt-slides:not([data-mt-slides-mode="overview"]) .mt-slide { flex: 0 0 100%; scroll-snap-align: start; }
+    .mt-slides-deck::scroll-marker-group { display: flex; justify-content: center; gap: .25rem; margin-top: .5rem; }
+    .mt-slide::scroll-marker { content: ""; box-sizing: border-box; width: 1.5rem; height: 1.5rem; padding: .45rem; border: 0; border-radius: 999px; background: mt(muted-foreground); background-clip: content-box; opacity: .5; cursor: pointer; }
+    .mt-slide::scroll-marker:target-current { background-color: mt(primary); opacity: 1; }
+    .mt-slide::scroll-marker:focus-visible,
+    .mt-slides-deck::scroll-button(left):focus-visible,
+    .mt-slides-deck::scroll-button(right):focus-visible { outline: 2px solid mt(ring); outline-offset: 2px; }
+    .mt-slides-deck::scroll-button(left),
+    .mt-slides-deck::scroll-button(right) { display: inline-flex; align-items: center; justify-content: center; min-width: 1.5rem; min-height: 1.5rem; padding: 0 .45rem; border: 1px solid mt(border); border-radius: mt(radius); background: mt(background); color: mt(foreground); cursor: pointer; }
+    .mt-slides-deck::scroll-button(left) { content: "‹" / "Previous"; }
+    .mt-slides-deck::scroll-button(right) { content: "›" / "Next"; }
+    .mt-slides-deck::scroll-button(left):disabled,
+    .mt-slides-deck::scroll-button(right):disabled { opacity: .4; cursor: default; }
+    @media (prefers-reduced-motion: reduce) { .mt-slides-deck { scroll-behavior: auto; } }
+    @media (forced-colors: active) {
+      .mt-slide::scroll-marker { background-color: ButtonText; opacity: 1; forced-color-adjust: none; }
+      .mt-slide::scroll-marker:target-current { background-color: Highlight; }
+      .mt-slides-deck::scroll-button(left),
+      .mt-slides-deck::scroll-button(right) { border-color: ButtonText; color: ButtonText; background: ButtonFace; }
+    }
+    @media print {
+      .mt-slides:not([data-mt-slides-mode="overview"]) .mt-slides-deck { display: block; overflow: visible; scroll-marker-group: none; }
+      .mt-slides-deck::scroll-marker-group,
+      .mt-slides-deck::scroll-button(left),
+      .mt-slides-deck::scroll-button(right),
+      .mt-slide::scroll-marker { display: none; }
+    }
+  }
 }
