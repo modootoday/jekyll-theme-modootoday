@@ -18,7 +18,6 @@
 - **23 言語・エージェント・アクセシビリティ・任意機能。** 23 言語（LTR/RTL・`hreflang`）、Markdown 版・`llms.txt`・`llms-full.txt`、`modootoday-check`、キーボード・フォーカス・セーフエリア・44 px タッチターゲット・ハイコントラスト・視差効果削減、検索・ライト/ダーク切替・Mermaid/KaTeX（利用ページのみ読込）・静的 SVG/MathML・schema.org JSON-LD を備えます。
 
 ## インストール
-
 gem として（`_config.yml` に `theme: jekyll-theme-modootoday`）:
 
 ```ruby
@@ -107,6 +106,7 @@ bundle exec modootoday-check . _site
 | `--source-revs` | write `_data/source_revs.yml` mapping each translated default-language page URL to its current `source_rev` hash for opt-in `modootoday.translation_lag: true` notices |
 | `--translation-lag` | report missing translations, missing `source_rev`, and stale `source_rev` entries per configured language (pair with `--json`) |
 | `--precompute` | write deterministic `_data/build_index.json` (schema v1) for O(1) Liquid lookups on Track A and Track B |
+| `--ide` | non-destructively merge `yaml.schemas` mappings for `_config.yml` and front matter into `.vscode/settings.json` |
 | `--federate` | sync local multi-repo docs listed in `_data/federation.yml` with link rewrites and `source_rev` manifest tracking |
 | `--snapshot-version=VER` | snapshot current Markdown docs under a version prefix (`--noindex`, `--force`, `--out=DIR`) |
 | `--eject=NS/ID|list` | copy projected `_includes/`, `_sass/`, and optional `assets/` files for a colocated component into `SRC` (or list all components) |
@@ -114,8 +114,8 @@ bundle exec modootoday-check . _site
 | `--samples` | with `--openapi=SPEC`, emit multi-language `c: tabs` request samples (`cURL`, `JavaScript`, `Python`, `Go`, `Ruby`, `HTTPie`) |
 | `--try-it` | with `--openapi=SPEC`, emit `openapi_try:` front matter payloads for the opt-in `openapi-try` click-to-run facade |
 | `--spec=KIND:PATH` | generate deterministic `md-components v1` reference pages from `graphql:PATH` (SDL) or `asyncapi:PATH` (2.x/3.x JSON/YAML) |
-| `--academic=KIND:PATH` | convert `bib:FILE` (BibTeX/CSL-JSON, optional `--csl=apa\|ieee`), `ipynb:PATH` (nbformat v4), or `marimo:PATH` (`.py`) into static `md-components v1` files |
-| `--csl=STYLE` | with `--academic=bib:FILE`, format citations using `apa` (APA 7th) or `ieee` preset |
+| `--academic=KIND:PATH` | convert `bib:FILE` (BibTeX/CSL-JSON, optional `--csl=apa\|ieee\|chicago`), `ipynb:PATH` (nbformat v4, safe `text/markdown`, `text/latex`, and sanitized static `image/svg+xml` outputs), or `marimo:PATH` (`.py`) into static `md-components v1` files |
+| `--csl=STYLE` | with `--academic=bib:FILE`, format citations using `apa` (APA 7th), `ieee`, or `chicago` (Chicago 17th author-date) preset |
 | `--cms=sveltia` | generate deterministic Sveltia CMS `config.yml` and `index.html` from site contracts (default output: `SRC/admin`) |
 | `--out=DIR` | output directory relative to `SRC` for `--openapi`, `--spec`, `--academic`, `--snapshot-version`, or `--cms` |
 | `--write` | write the planned stubs; files whose content is already right are not touched |

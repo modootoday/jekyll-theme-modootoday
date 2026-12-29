@@ -14,8 +14,9 @@ module Modootoday
           svg g path circle ellipse rect line polyline polygon text tspan
           title desc defs clippath lineargradient radialgradient stop pattern marker symbol use
         ].freeze
-        BAD_URI_RE = /(?:javascript|vbscript|data)\s*:/i
-        DANGEROUS_TAG_RE = /<\/?(?:script|iframe|style|object|embed|svg|form|input|button|link|meta|base|img|a|div|span)\b|<!--/i
+        BAD_URI_RE = /(?:javascript|vbscript|data):/i
+        EXTERNAL_URL_FN_RE = /url\s*\(\s*['"]?(?!#)/i
+        UNSAFE_LATEX_DELIM_RE = /(?<!\\)\$\$|(?<!\\)\\[\[\]]/
 
         module_function
 
@@ -30,8 +31,9 @@ module Modootoday
           el.attributes.to_a.each do |attr|
             exp, loc = attr.expanded_name.downcase, attr.name.downcase
             val = attr.value.to_s
-            drop = exp.start_with?("on") || loc.start_with?("on") || loc == "style" || val.match?(BAD_URI_RE)
-            drop ||= loc == "href" && !val.strip.start_with?("#")
+            norm_val = val.gsub(/[\x00-\x20\x7f]+/, "")
+            drop = exp.start_with?("on") || loc.start_with?("on") || loc == "style" || norm_val.match?(BAD_URI_RE)
+            drop ||= loc == "href" ? !val.strip.start_with?("#") : val.match?(EXTERNAL_URL_FN_RE)
             el.delete_attribute(attr.expanded_name) if drop
           end
           el.children.to_a.each do |node|
@@ -62,10 +64,16 @@ module Modootoday
           txt = Notebook.cap_output(raw).strip
           return nil if txt.empty?
 
-          inner = txt.sub(/\A\s*\$\$(.*)\$\$\s*\z/m, "\\1").sub(/\A\s*\\\[(.*)\\\]\s*\z/m, "\\1").strip
-          return nil if inner.empty?
+          inner = if txt.match?(/\A\$\$.*\$\$\z/m)
+                    txt[2...-2]
+                  elsif txt.match?(/\A\\\[.*\\\]\z/m)
+                    txt[2...-2]
+                  else
+                    txt
+                  end.strip
+          return nil if inner.empty? || inner.match?(UNSAFE_LATEX_DELIM_RE)
 
-          safe = inner.gsub(DANGEROUS_TAG_RE) { |m| m.gsub("<", "&lt;") }
+          safe = inner.gsub(/<(?=[a-zA-Z\/!?])/, "&lt;")
           "$$\n#{safe}\n$$"
         end
 

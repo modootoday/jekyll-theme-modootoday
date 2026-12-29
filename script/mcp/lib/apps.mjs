@@ -6,13 +6,23 @@ export const APP_MANIFEST_CANDIDATES = ["/mcp-apps.json", "/_data/mcp_apps.json"
 export const DEFAULT_UI_CSP = "default-src 'none'; style-src 'unsafe-inline'; img-src data: https:";
 const DEFAULT_MIME = "text/html; charset=utf-8";
 const ALLOWED_MIME_TYPES = new Set(["text/html", "text/plain", "application/json", "image/svg+xml"]);
+const NON_ASCII_PRINT_RE = /[^\x20-\x7e]/;
 const MIME_PARAM_RE = /^[A-Za-z0-9!#$&^_.+-]+=[A-Za-z0-9!#$&^_.+-]+$/;
 const MAX_APPS = 100;
 const SEG_RE = /^[A-Za-z0-9._-]+$/;
 const TOOL_RE = /^[A-Za-z0-9._-]+$/;
 
-function isHtmlMime(mimeType) {
-  return typeof mimeType === "string" && mimeType.split(";")[0].trim().toLowerCase() === "text/html";
+function isCspMime(mimeType) {
+  if (typeof mimeType !== "string") { return false; }
+  const base = mimeType.split(";")[0].trim().toLowerCase();
+  return base === "text/html" || base === "image/svg+xml";
+}
+
+function cleanCspField(val) {
+  if (typeof val !== "string" || NON_ASCII_PRINT_RE.test(val)) { return null; }
+  const cleaned = cleanTextField(val);
+  if (!cleaned) { return null; }
+  return /(?:^|[\s;])\*(?:$|[\s;])/.test(cleaned) ? null : cleaned;
 }
 
 export function sanitizeMimeType(raw) {
@@ -72,7 +82,7 @@ export function parseAppsManifest(raw) {
     const description = typeof item.description === "string" && !hasControlOrBackslash(item.description) ? item.description.trim() : "";
     const mimeType = sanitizeMimeType(item.mimeType);
     if (!mimeType) { continue; }
-    const csp = cleanTextField(item._meta?.ui?.csp);
+    const csp = cleanCspField(item._meta?.ui?.csp);
     const toolRaw = typeof item.tool === "string" ? item.tool.trim() : "";
     const tool = toolRaw && TOOL_RE.test(toolRaw) ? toolRaw : null;
     const body = truncateUtf8(hasHtml ? item.html : item.text, MAX_PAGE_BYTES).text;
@@ -119,7 +129,7 @@ export function readAppResource(apps, uri) {
   if (!isValidUiUri(uri)) { return { code: -32602, message: "Invalid UI resource URI" }; }
   const hit = (Array.isArray(apps) ? apps : []).find((a) => a.uri === uri);
   if (!hit) { return { code: -32002, message: "UI resource not found" }; }
-  const csp = hit.csp || (isHtmlMime(hit.mimeType) ? DEFAULT_UI_CSP : null);
+  const csp = hit.csp || (isCspMime(hit.mimeType) ? DEFAULT_UI_CSP : null);
   return { result: { contents: [{ uri: hit.uri, mimeType: hit.mimeType, text: hit.text, ...(csp ? { _meta: { ui: { csp } } } : {}) }] } };
 }
 

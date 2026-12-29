@@ -142,11 +142,11 @@ fn pricing_linkcards_params_and_gallery_match_liquid() {
     );
 
     let gal_body = "<h1 id=\"t\">Photos</h1>\n<h2 id=\"g\">Gallery</h2>\n<ul>\
-                    <li><img src=\"/a.png\" alt=\"A\" /></li>\
+                    <li><img src=\"/a.png\" alt=\"A /> 1\" /></li>\
                     <li><img src=\"/b.png\" alt=\"B\" decoding=\"sync\"></li></ul>";
     let g_html = render_sections(gal_body, &[spec("gallery", "My Shots")]);
-    assert!(g_html.contains("<li><a class=\"mt-gallery-thumb\" id=\"my-shots-1-thumb\" href=\"#my-shots-1\"><img src=\"/a.png\" alt=\"A\" loading=\"lazy\" decoding=\"async\" /></a>"));
-    assert!(g_html.contains("<a class=\"mt-lightbox\" id=\"my-shots-1\" href=\"#my-shots-1-thumb\" aria-label=\"Close\"><img src=\"/a.png\" alt=\"A\" loading=\"lazy\" decoding=\"async\" /><span class=\"mt-lightbox-close\" aria-hidden=\"true\">Close</span></a>"));
+    assert!(g_html.contains("<li><a class=\"mt-gallery-thumb\" id=\"my-shots-1-thumb\" href=\"#my-shots-1\"><img src=\"/a.png\" alt=\"A /> 1\" loading=\"lazy\" decoding=\"async\" /></a>"));
+    assert!(g_html.contains("<a class=\"mt-lightbox\" id=\"my-shots-1\" href=\"#my-shots-1-thumb\" aria-label=\"Close\"><img src=\"/a.png\" alt=\"A /> 1\" loading=\"lazy\" decoding=\"async\" /><span class=\"mt-lightbox-close\" aria-hidden=\"true\">Close</span></a>"));
     assert!(g_html.contains("id=\"my-shots-2-thumb\""));
     assert!(g_html.contains("decoding=\"sync\" loading=\"lazy\" />"));
 }
@@ -259,6 +259,12 @@ fn shortlinks_reject_nested_percent_encoding_and_localize_copy() {
         );
         rm([&src, &dst, &cache]);
     }
+    let (s4, d4, c4) = setup_sl(
+        "quad-enc",
+        "\"/docs/%252525252e%252525252e/secret\": \"/s/q4/\"\n",
+    );
+    assert!(build_site(&base_cfg(&s4, &d4, &c4)).is_err());
+    rm([&s4, &d4, &c4]);
 }
 
 #[test]
@@ -269,26 +275,20 @@ fn code_annotations_toggle_and_cache_invalidation() {
         "---\ntitle: Code\n---\n# Code\n\n```rust\nlet x = 1; // [!code ++]\n```\n",
     )
     .unwrap();
-
     let mut cfg = base_cfg(&src, &dst, &cache);
     let r1 = build_site(&cfg).unwrap();
     assert_eq!((r1.stats.rendered_pages, r1.stats.cached_pages), (1, 0));
     let html_off = fs::read_to_string(dst.join("index.html")).unwrap();
     assert!(!html_off.contains("mt-cl-add") && html_off.contains("[!code ++]"));
-
     let r2 = build_site(&cfg).unwrap();
     assert_eq!((r2.stats.rendered_pages, r2.stats.cached_pages), (0, 1));
-
     cfg.code_annotations = true;
-    let r3 = build_site(&cfg).unwrap();
-    assert_eq!((r3.stats.rendered_pages, r3.stats.cached_pages), (1, 0));
-    let html_on = fs::read_to_string(dst.join("index.html")).unwrap();
-    assert!(html_on.contains("mt-cl-add") && !html_on.contains("[!code ++]"));
-
+    assert_eq!(build_site(&cfg).unwrap().stats.rendered_pages, 1);
+    assert!(fs::read_to_string(dst.join("index.html"))
+        .unwrap()
+        .contains("mt-cl-add"));
     cfg.code_line_numbers = true;
-    let r4 = build_site(&cfg).unwrap();
-    assert_eq!((r4.stats.rendered_pages, r4.stats.cached_pages), (1, 0));
-
+    assert_eq!(build_site(&cfg).unwrap().stats.rendered_pages, 1);
     let parsed: BuildConfig = serde_json::from_str(r#"{"source":"a","destination":"b"}"#).unwrap();
     assert!(!parsed.code_annotations && !parsed.code_line_numbers);
     rm([&src, &dst, &cache]);

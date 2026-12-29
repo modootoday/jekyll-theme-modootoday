@@ -84,9 +84,9 @@
       {%- assign _cw_cs = _cw_clean | strip -%}
       {%- if _cw_cs != "" -%}
         {%- if _cw_wrap != "" -%}{%- assign _cw_line_out = _cw_wrap | append: _cw_clean | append: "</span>" -%}{%- else -%}{%- assign _cw_line_out = _cw_clean -%}{%- endif -%}
-        {%- assign _cw_kept = _cw_kept | append: _cw_line_out | append: "@@MT_CWL@@" -%}
+        {%- assign _cw_kept = _cw_kept | append: _cw_line_out | append: _cw_nl -%}
       {%- endif -%}
-    {%- else -%}{%- assign _cw_kept = _cw_kept | append: _cw_l | append: "@@MT_CWL@@" -%}{%- endif -%}
+    {%- else -%}{%- assign _cw_kept = _cw_kept | append: _cw_l | append: _cw_nl -%}{%- endif -%}
   {%- endunless -%}
 {%- endfor -%}
 {%- if _cw_any -%}
@@ -101,7 +101,7 @@
     {%- endfor -%}
     {%- if _cw_best != "" -%}{%- assign _cw_sorted = _cw_sorted | append: _cw_best | append: _cw_nl -%}{%- endif -%}
   {%- endfor -%}
-  {%- assign _cw_karr = _cw_kept | split: "@@MT_CWL@@" -%}{%- assign _cw_sarr = _cw_sorted | split: _cw_nl -%}
+  {%- assign _cw_karr = _cw_kept | split: _cw_nl -%}{%- assign _cw_sarr = _cw_sorted | split: _cw_nl -%}
   {%- capture _cw_res -%}{%- for _cw_kl in _cw_karr -%}
     {%- unless forloop.last and _cw_kl == "" -%}
       {%- assign _cw_cur = _cw_kl -%}

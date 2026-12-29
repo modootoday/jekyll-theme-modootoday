@@ -85,6 +85,22 @@ pub(crate) fn transform_params(body: &str) -> String {
         .replace("<code>required</code>", &rq)
 }
 
+fn find_tag_end(s: &str) -> Option<usize> {
+    let (mut quote, bytes) = (0u8, s.as_bytes());
+    for (i, &b) in bytes.iter().enumerate() {
+        if quote != 0 {
+            if b == quote {
+                quote = 0;
+            }
+        } else if b == b'"' || b == b'\'' {
+            quote = b;
+        } else if b == b'>' {
+            return Some(i);
+        }
+    }
+    None
+}
+
 /// Transforms `c: gallery` matching `_includes/modootoday/markdown/c/gallery.html`.
 pub(crate) fn transform_gallery(body: &str, section_name: Option<&str>) -> String {
     let mut parts = body.split("<li><img ");
@@ -95,11 +111,12 @@ pub(crate) fn transform_gallery(body: &str, section_name: Option<&str>) -> Strin
     let mut out = String::with_capacity(body.len() + 128);
     out.push_str(first);
     for (i, g) in parts.enumerate() {
-        let Some((im_raw, rest)) = g.split_once(" />").or_else(|| g.split_once('>')) else {
+        let Some(gt) = find_tag_end(g) else {
             out.push_str("<li><img ");
             out.push_str(g);
             continue;
         };
+        let (im_raw, rest) = (&g[..gt], &g[gt + 1..]);
         let im = im_raw.trim_end().trim_end_matches('/').trim_end();
         let mut attrs = im.to_owned();
         if !attrs.contains("loading=") {

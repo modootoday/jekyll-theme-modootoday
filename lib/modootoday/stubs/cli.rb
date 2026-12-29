@@ -16,7 +16,7 @@ module Modootoday
   module Stubs
     # Command line: options, modes (preview by default, --write, --check) and exit codes.
     module CLI
-      USAGE = "usage: modootoday-stubs SRC [--twins] [--aliases] [--records[=SET,...]] [--pwa] [--last-modified] [--source-revs] [--translation-lag] [--precompute] [--ide] [--federate] [--snapshot-version=VER [--noindex] [--force]] [--eject=NS/ID|list [--force]] [--openapi=SPEC [--samples] [--try-it] [--out=DIR]] [--spec=KIND:PATH [--out=DIR]] [--academic=KIND:PATH [--csl=apa|ieee] [--out=DIR]] [--cms=sveltia [--out=DIR]] [--write | --check] [--no-prune] [--json] [--quiet]"
+      USAGE = "usage: modootoday-stubs SRC [--twins] [--aliases] [--records[=SET,...]] [--pwa] [--last-modified] [--source-revs] [--translation-lag] [--precompute] [--ide] [--federate] [--snapshot-version=VER [--noindex] [--force]] [--eject=NS/ID|list [--force]] [--openapi=SPEC [--samples] [--try-it] [--out=DIR]] [--spec=KIND:PATH [--out=DIR]] [--academic=KIND:PATH [--csl=apa|ieee|chicago] [--out=DIR]] [--cms=sveltia [--out=DIR]] [--write | --check] [--no-prune] [--json] [--quiet]"
       # Single source for --help and the README "Commands" table (script/readme-commands).
       OPTIONS = [
         ["SRC", "the site source; without `--write` or `--check` nothing is written and the planned creates, updates and deletes are listed"],
@@ -36,8 +36,8 @@ module Modootoday
         ["--samples", "with `--openapi=SPEC`, emit multi-language `c: tabs` request samples (`cURL`, `JavaScript`, `Python`, `Go`, `Ruby`, `HTTPie`)"],
         ["--try-it", "with `--openapi=SPEC`, emit `openapi_try:` front matter payloads for the opt-in `openapi-try` click-to-run facade"],
         ["--spec=KIND:PATH", "generate deterministic `md-components v1` reference pages from `graphql:PATH` (SDL) or `asyncapi:PATH` (2.x/3.x JSON/YAML)"],
-        ["--academic=KIND:PATH", "convert `bib:FILE` (BibTeX/CSL-JSON, optional `--csl=apa|ieee`), `ipynb:PATH` (nbformat v4), or `marimo:PATH` (`.py`) into static `md-components v1` files"],
-        ["--csl=STYLE", "with `--academic=bib:FILE`, format citations using `apa` (APA 7th) or `ieee` preset"],
+        ["--academic=KIND:PATH", "convert `bib:FILE` (BibTeX/CSL-JSON, optional `--csl=apa|ieee|chicago`), `ipynb:PATH` (nbformat v4, safe `text/markdown`, `text/latex`, and sanitized static `image/svg+xml` outputs), or `marimo:PATH` (`.py`) into static `md-components v1` files"],
+        ["--csl=STYLE", "with `--academic=bib:FILE`, format citations using `apa` (APA 7th), `ieee`, or `chicago` (Chicago 17th author-date) preset"],
         ["--cms=sveltia", "generate deterministic Sveltia CMS `config.yml` and `index.html` from site contracts (default output: `SRC/admin`)"],
         ["--out=DIR", "output directory relative to `SRC` for `--openapi`, `--spec`, `--academic`, `--snapshot-version`, or `--cms`"],
         ["--write", "write the planned stubs; files whose content is already right are not touched"],

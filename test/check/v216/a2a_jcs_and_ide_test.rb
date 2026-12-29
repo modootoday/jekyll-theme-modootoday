@@ -185,4 +185,31 @@ class A2AJCSAndIDETest < Minitest::Test
     assert_equal 0, st.exitstatus, err
     assert_equal "preview", JSON.parse(out)["mode"]
   end
+
+  def test_jws_rejects_bad_jku_x5u_and_dup_keys_and_ide_parent_schema_symlink
+    dup_prot = Base64.urlsafe_encode64('{"alg":"none","alg":"EdDSA"}', padding: false)
+    ctx_dup = Struct.new(:errs).new([])
+    JCS.validate_signatures(ctx_dup, "card", [{ "protected" => dup_prot, "signature" => "AAAA" }])
+    assert ctx_dup.errs.any? { |e| e.include?("valid JSON object") }, ctx_dup.errs.inspect
+
+    bad_url_prot = Base64.urlsafe_encode64('{"alg":"EdDSA","jku":"http://evil.example/k","x5u":"https://u:p@evil.example/c"}', padding: false)
+    ctx_url = Struct.new(:errs).new([])
+    JCS.validate_signatures(ctx_url, "card", [{ "protected" => bad_url_prot, "signature" => "AAAA" }])
+    assert ctx_url.errs.any? { |e| e.include?("jku must be an https URL") }, ctx_url.errs.inspect
+    assert ctx_url.errs.any? { |e| e.include?("x5u must be an https URL") }, ctx_url.errs.inspect
+
+    Dir.mktmpdir do |dir|
+      FileUtils.mkdir_p(File.join(dir, ".git"))
+      FileUtils.mkdir_p(File.join(dir, "ext"))
+      File.write(File.join(dir, "ext/config.schema.json"), "{}")
+      File.write(File.join(dir, "ext/frontmatter.schema.json"), "{}")
+      File.symlink(File.join(dir, "ext"), File.join(dir, "schemas"))
+      site = File.join(dir, "site")
+      FileUtils.mkdir_p(site)
+      out, err, st = Open3.capture3(RbConfig.ruby, EXE, site, "--ide", "--write")
+      assert_equal 0, st.exitstatus, err
+      settings = JSON.parse(File.read(File.join(site, ".vscode/settings.json")))
+      refute settings["yaml.schemas"].key?("../schemas/config.schema.json")
+    end
+  end
 end

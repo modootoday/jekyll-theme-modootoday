@@ -2,32 +2,48 @@
 // Validates match patterns, id strings, integer ttl, and token type against injection and traversal.
 
 const CTRL_RE = /[\r\n\x00-\x1f\x7f]/;
-const NON_LATIN1_RE = /[^\x00-\xff]/;
+const NON_ASCII_PRINT_RE = /[^\x20-\x7e]/;
 const SF_TOKEN_RE = /^[A-Za-z*][!#$%&'*+\-.^_`|~0-9A-Za-z:/]*$/;
 const ENCODED_DOTDOT_RE = /%2e%2e/i;
 
-function assertLatin1Safe(label, value) {
-  if (typeof value !== "string" || CTRL_RE.test(value) || NON_LATIN1_RE.test(value)) {
+function assertSfStringSafe(label, value) {
+  if (typeof value !== "string" || CTRL_RE.test(value) || NON_ASCII_PRINT_RE.test(value)) {
     throw new TypeError(`Invalid Use-As-Dictionary ${label}`);
   }
 }
 
+function assertSafeMatchPass(raw, cur) {
+  if (CTRL_RE.test(cur) || NON_ASCII_PRINT_RE.test(cur) || cur.includes("//") || cur.includes("\\") || cur.includes('"') || cur.includes("..") || ENCODED_DOTDOT_RE.test(cur)) {
+    throw new TypeError(`Unsafe Use-As-Dictionary match: ${JSON.stringify(raw)}`);
+  }
+}
+
 export function validateDictionaryMatch(raw) {
-  assertLatin1Safe("match", raw);
+  assertSfStringSafe("match", raw);
   if (!raw || !raw.startsWith("/")) {
     throw new TypeError(`Use-As-Dictionary match must start with '/': ${JSON.stringify(raw)}`);
   }
-  if (raw.includes("//") || raw.includes("\\") || raw.includes('"') || raw.includes("..") || ENCODED_DOTDOT_RE.test(raw)) {
-    throw new TypeError(`Unsafe Use-As-Dictionary match: ${JSON.stringify(raw)}`);
+  assertSafeMatchPass(raw, raw);
+  let cur = raw;
+  for (let pass = 0; pass < 3; pass += 1) {
+    let next;
+    try {
+      next = decodeURIComponent(cur);
+    } catch {
+      throw new TypeError(`Malformed percent-encoding in Use-As-Dictionary match: ${JSON.stringify(raw)}`);
+    }
+    if (next === cur) { return raw; }
+    assertSafeMatchPass(raw, next);
+    cur = next;
   }
-  let decoded;
+  let extra;
   try {
-    decoded = decodeURIComponent(raw);
+    extra = decodeURIComponent(cur);
   } catch {
     throw new TypeError(`Malformed percent-encoding in Use-As-Dictionary match: ${JSON.stringify(raw)}`);
   }
-  if (CTRL_RE.test(decoded) || NON_LATIN1_RE.test(decoded) || decoded.includes("//") || decoded.includes("\\") || decoded.includes('"') || decoded.includes("..")) {
-    throw new TypeError(`Unsafe decoded Use-As-Dictionary match: ${JSON.stringify(raw)}`);
+  if (extra !== cur) {
+    throw new TypeError(`Excessive percent-encoding in Use-As-Dictionary match: ${JSON.stringify(raw)}`);
   }
   return raw;
 }
@@ -42,7 +58,7 @@ export function buildUseAsDictionaryHeader(opt) {
   const parts = [`match="${match}"`];
 
   if (spec.id !== undefined && spec.id !== null) {
-    assertLatin1Safe("id", spec.id);
+    assertSfStringSafe("id", spec.id);
     if (!spec.id.trim() || spec.id.includes('"') || spec.id.includes("\\")) {
       throw new TypeError(`Invalid Use-As-Dictionary id: ${JSON.stringify(spec.id)}`);
     }
@@ -57,7 +73,7 @@ export function buildUseAsDictionaryHeader(opt) {
   }
 
   if (spec.type !== undefined && spec.type !== null) {
-    assertLatin1Safe("type", spec.type);
+    assertSfStringSafe("type", spec.type);
     if (!SF_TOKEN_RE.test(spec.type)) {
       throw new TypeError(`Invalid Use-As-Dictionary type: ${JSON.stringify(spec.type)}`);
     }

@@ -1,7 +1,7 @@
 ---
 lang: ko
 permalink: /ko/recipes/standards/print-academic-and-scale/
-source_rev: sha256:a628773fc861
+source_rev: sha256:c2815b3ce12a
 translation_of: true
 nav_order: 110
 title: 인쇄, 학술 변환, 대규모 벤치마크
@@ -29,7 +29,7 @@ modootoday-stubs . --academic=bib:refs.bib --csl=ieee --out=docs/papers --write
 ```
 
 - `lib/modootoday/stubs/academic/marimo.rb`는 Marimo `.py` 셀을 정적으로 파싱하며 Python 코드를 절대 실행하지 않습니다.
-- `--csl=apa|ieee`는 `_data/publications.yml` 항목을 APA·IEEE 인용 형식으로 출력합니다.
+- `--csl=apa|ieee|chicago`는 `_data/publications.yml` 항목을 APA·IEEE·Chicago 인용 형식으로 출력합니다.
 - `script/figures/`의 인라인 `$...$` 정적 MathML 도우미와 함께 쓰면 JS 없이 수식을 렌더링할 수 있습니다.
 
 ## 3. 대규모 사이트 벤치마크

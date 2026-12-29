@@ -96,6 +96,22 @@ fn match_plain(t: &str, is_first: bool) -> Option<(&str, Directive<'_>)> {
     ))
 }
 
+pub(crate) fn unwrap_cl(line: &str) -> (&str, &str) {
+    if let (Some(rest), Some(stripped)) = (
+        line.strip_prefix("<span class=\"mt-cl"),
+        line.strip_suffix("</span>"),
+    ) {
+        if let Some(gt) = rest.find('>') {
+            let start = line.len() - rest.len() + gt + 1;
+            if start <= stripped.len() {
+                let cls = rest[..gt].strip_suffix('"').unwrap_or(&rest[..gt]);
+                return (cls, &stripped[start..]);
+            }
+        }
+    }
+    ("", line)
+}
+
 pub(crate) fn render_entries(
     entries: &[(&str, &str)],
     words: &[String],

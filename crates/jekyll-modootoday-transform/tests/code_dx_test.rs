@@ -151,3 +151,14 @@ fn all_comment_syntaxes_and_unicode_word_highlight() {
         assert!(!out.contains("[!code "));
     }
 }
+
+#[test]
+fn prewrapped_mt_cl_with_word_directive_does_not_double_wrap() {
+    let raw = "<pre class=\"highlight mt-code-lines\"><code><span class=\"mt-cl\">// [!code word:tok]</span>\n<span class=\"mt-cl mt-cl-add\">let tok = 1;</span></code></pre>";
+    let out = transform_code_dx(raw, true, true);
+    assert!(out.contains(
+        "<span class=\"mt-cl mt-cl-add\">let <mark class=\"mt-cw\">tok</mark> = 1;</span>"
+    ));
+    assert!(!out.contains("<span class=\"mt-cl\"><span class=\"mt-cl"));
+    assert!(!out.contains("[!code "));
+}
