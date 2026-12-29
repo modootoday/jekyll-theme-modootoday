@@ -6,7 +6,7 @@ translation_of: true
 nav_order: 130
 title: Web Bot Auth、エッジヘッダー、MCP Apps
 description: RFC 9421 の公開鍵専用 JWKS ディレクトリーを公開し、宣言型エッジ応答ヘッダーと任意の MCP Apps ui:// リソースを提供します。
-last_modified_at: 2026-12-28T20:38:04+00:00
+last_modified_at: 2026-12-29T11:17:56+00:00
 ---
 # Web Bot Auth、エッジヘッダー、MCP Apps
 
