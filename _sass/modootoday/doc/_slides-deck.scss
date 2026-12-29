@@ -105,7 +105,7 @@
     .mt-slide::scroll-marker:target-current { background-color: mt(primary); opacity: 1; }
     .mt-slide::scroll-marker:focus-visible,
     .mt-slides-deck::scroll-button(left):focus-visible,
-    .mt-slides-deck::scroll-button(right):focus-visible { outline: 2px solid mt(ring); outline-offset: 2px; }
+    .mt-slides-deck::scroll-button(right):focus-visible { @include mt-focus-ring; }
     .mt-slides-deck::scroll-button(left),
     .mt-slides-deck::scroll-button(right) { display: inline-flex; align-items: center; justify-content: center; min-width: 1.5rem; min-height: 1.5rem; padding: 0 .45rem; border: 1px solid mt(border); border-radius: mt(radius); background: mt(background); color: mt(foreground); cursor: pointer; }
     .mt-slides-deck::scroll-button(left) { content: "‹" / "Previous"; }

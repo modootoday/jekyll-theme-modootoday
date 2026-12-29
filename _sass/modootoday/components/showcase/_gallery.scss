@@ -20,7 +20,7 @@
     .mt-c-gallery > ul > li::scroll-marker:target-current { background-color: mt(primary); opacity: 1; }
     .mt-c-gallery > ul > li::scroll-marker:focus-visible,
     .mt-c-gallery > ul::scroll-button(left):focus-visible,
-    .mt-c-gallery > ul::scroll-button(right):focus-visible { outline: 2px solid mt(ring); outline-offset: 2px; }
+    .mt-c-gallery > ul::scroll-button(right):focus-visible { @include mt-focus-ring; }
     .mt-c-gallery > ul::scroll-button(left),
     .mt-c-gallery > ul::scroll-button(right) { display: inline-flex; align-items: center; justify-content: center; min-width: 1.5rem; min-height: 1.5rem; padding: 0 .45rem; border: 1px solid mt(border); border-radius: mt(radius); background: mt(background); color: mt(foreground); cursor: pointer; }
     .mt-c-gallery > ul::scroll-button(left) { content: "‹" / "Previous"; }
