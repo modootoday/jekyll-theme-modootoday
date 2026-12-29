@@ -127,6 +127,7 @@ export async function negotiateMarkdown(request, fetchAsset, options = {}) {
       ...baseOpts,
       contentUsage: baseOpts.contentUsage ?? options.contentUsage,
       contentSignal: baseOpts.contentSignal ?? options.contentSignal,
+      useAsDictionary: baseOpts.useAsDictionary ?? options.useAsDictionary,
     });
     headers.set("Link", extra.Link ? mergeLinkHeaders(altLink, extra.Link) : altLink);
     for (const [k, v] of Object.entries(extra)) {

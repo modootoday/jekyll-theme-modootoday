@@ -12,6 +12,7 @@ domains:
     - { id: web-app-manifest, name: Web App Manifest & Service Workers, version: living, status: active, url: "https://www.w3.org/TR/appmanifest/" }
     - { id: w3c-push-api, name: W3C Push API & RFC 8292 VAPID, version: living, status: active, spec: "adr:modootoday/20261222223502", url: "https://www.w3.org/TR/push-api/" }
     - { id: trusted-types, name: Trusted Types, version: draft, status: experimental, spec: "adr:modootoday/20261223091504", url: "https://www.w3.org/TR/trusted-types/" }
+    - { id: rfc-9842, name: Compression Dictionary Transport, version: RFC-9842, status: active, spec: "adr:modootoday/20261229011504", url: "https://www.rfc-editor.org/rfc/rfc9842" }
   tokens_and_media:
     - { id: dtcg, name: Design Tokens Format Module, version: "2025.10+legacy", status: active, spec: "adr:modootoday/20261223091506", url: "https://www.designtokens.org/tr/2025.10/format/" }
     - { id: gfm, name: "GitHub Flavored Markdown (+ Alerts)", version: "0.29-gfm", status: active, spec: "sot:modootoday/md-components", url: "https://github.github.com/gfm/" }
@@ -44,6 +45,7 @@ domains:
     - { id: mcp, name: "Model Context Protocol (incl. server/discover, SEP-2640 skills RPC, SEP-1649 server-card.json)", version: "2026-07-28+2025-03-26", status: experimental, spec: "adr:modootoday/20261227073003", url: "https://modelcontextprotocol.io/specification/" }
     - { id: mcp-apps, name: "MCP Apps (ui:// resources and tool _meta.ui metadata)", version: draft, status: experimental, spec: "adr:modootoday/20261228194504", url: "https://modelcontextprotocol.io/specification/" }
     - { id: a2a, name: "Agent2Agent (A2A) Agent Card (incl. supportedInterfaces, JWS signatures)", version: "1.0+0.3.0", status: experimental, spec: "adr:modootoday/20261227203503", url: "https://a2a-protocol.org/" }
+    - { id: rfc-8785, name: JSON Canonicalization Scheme (JCS), version: RFC-8785, status: active, spec: "adr:modootoday/20261229011504", url: "https://www.rfc-editor.org/rfc/rfc8785" }
     - { id: json-schema, name: JSON Schema, version: "2020-12", status: experimental, spec: "adr:modootoday/20261225014505", url: "https://json-schema.org/specification" }
     - { id: microformats2, name: Microformats2, version: living, status: experimental, spec: "adr:modootoday/20261225014506", url: "https://microformats.org/wiki/microformats2" }
     - { id: webmention, name: Webmention, version: rec, status: experimental, spec: "adr:modootoday/20261225014506", url: "https://www.w3.org/TR/webmention/" }

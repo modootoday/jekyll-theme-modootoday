@@ -3,6 +3,7 @@
 require "json"
 require "uri"
 require_relative "../../build/marketplace/paths"
+require_relative "agent_card_jcs"
 
 module Modootoday
   module Check
@@ -11,7 +12,6 @@ module Modootoday
       module AgentCard
         SKIP = %r{(^|/)(_site|_includes|_layouts|_data|vendor|node_modules)/}
         URL_KEYS = %w[url agent_url documentationUrl documentation_url].freeze
-        BASE64URL = /\A[A-Za-z0-9_-]+\z/
 
         module_function
 
@@ -97,7 +97,6 @@ module Modootoday
         end
 
         def non_empty_str?(val) = val.is_a?(String) && !val.strip.empty?
-        def valid_b64url?(val) = val.is_a?(String) && !val.empty? && val.match?(BASE64URL)
 
         def validate_interfaces(ctx, where, list, key = "supportedInterfaces")
           return ctx.errs << "#{where}: #{key} must be an array" unless list.is_a?(Array)
@@ -113,16 +112,7 @@ module Modootoday
         end
 
         def validate_signatures(ctx, where, list)
-          return ctx.errs << "#{where}: signatures must be an array" unless list.is_a?(Array)
-
-          list.each_with_index do |entry, i|
-            loc = "#{where}: signatures[#{i}]"
-            next ctx.errs << "#{loc} must be a mapping" unless entry.is_a?(Hash)
-
-            ctx.errs << "#{loc}.protected must be a non-empty base64url string" unless valid_b64url?(entry["protected"])
-            ctx.errs << "#{loc}.signature must be a non-empty base64url string" unless valid_b64url?(entry["signature"])
-            ctx.errs << "#{loc}.header must be a mapping" if entry.key?("header") && !entry["header"].nil? && !entry["header"].is_a?(Hash)
-          end
+          AgentCardJCS.validate_signatures(ctx, where, list)
         end
       end
     end
