@@ -1,9 +1,9 @@
 ---
 id: adr:modootoday/20261229011502
 title: Opt-in zero-JS Expressive Code DX with line numbers, file titles, and word highlights
-status: draft
+status: active
 created: 2026-12-29T01:15:00Z
-updated: 2026-12-29T01:15:00Z
+updated: 2026-12-29T01:25:00Z
 rel:
   governs: [lib/modootoday/check/config/keys/pages/content.rb, schemas/config.schema.json, _includes/modootoday/markdown/code.html, _includes/modootoday/markdown/code, src/components/content/code, lib/jekyll_theme_modootoday/build/transform_bridge.rb, lib/jekyll_theme_modootoday/build/markdown_bridge.rb, crates/jekyll-modootoday-transform, test/check/v216]
   depends_on: [adr:modootoday/20261219133600, adr:modootoday/20261228194503, sot:modootoday/md-components]

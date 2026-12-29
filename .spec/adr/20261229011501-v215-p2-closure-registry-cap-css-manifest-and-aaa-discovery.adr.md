@@ -1,9 +1,9 @@
 ---
 id: adr:modootoday/20261229011501
 title: Close v2.15 P2 gaps across MCP Apps, CSS manifest partial hashing, registry line cap, and AAA discovery
-status: draft
+status: active
 created: 2026-12-29T01:15:00Z
-updated: 2026-12-29T01:15:00Z
+updated: 2026-12-29T01:25:00Z
 rel:
   governs: [script/mcp/lib/apps.mjs, script/mcp/lib/capabilities.mjs, script/mcp/lib/protocol.mjs, script/assets/css-manifest.mjs, _includes/modootoday/assets/registry.html, lib/modootoday/check/aaa/pillar_discovery.rb, test/check/v216]
   depends_on: [adr:modootoday/20261219133600, sot:modootoday/governance-and-conventions]

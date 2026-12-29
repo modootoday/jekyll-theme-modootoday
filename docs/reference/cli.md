@@ -64,6 +64,7 @@ The tables come from each command's `--help=markdown`.
 | `--source-revs` | write `_data/source_revs.yml` mapping each translated default-language page URL to its current `source_rev` hash for opt-in `modootoday.translation_lag: true` notices |
 | `--translation-lag` | report missing translations, missing `source_rev`, and stale `source_rev` entries per configured language (pair with `--json`) |
 | `--precompute` | write deterministic `_data/build_index.json` (schema v1) for O(1) Liquid lookups on Track A and Track B |
+| `--ide` | non-destructively merge `yaml.schemas` mappings for `_config.yml` and front matter into `.vscode/settings.json` |
 | `--federate` | sync local multi-repo docs listed in `_data/federation.yml` with link rewrites and `source_rev` manifest tracking |
 | `--snapshot-version=VER` | snapshot current Markdown docs under a version prefix (`--noindex`, `--force`, `--out=DIR`) |
 | `--eject=NS/ID|list` | copy projected `_includes/`, `_sass/`, and optional `assets/` files for a colocated component into `SRC` (or list all components) |
@@ -71,8 +72,8 @@ The tables come from each command's `--help=markdown`.
 | `--samples` | with `--openapi=SPEC`, emit multi-language `c: tabs` request samples (`cURL`, `JavaScript`, `Python`, `Go`, `Ruby`, `HTTPie`) |
 | `--try-it` | with `--openapi=SPEC`, emit `openapi_try:` front matter payloads for the opt-in `openapi-try` click-to-run facade |
 | `--spec=KIND:PATH` | generate deterministic `md-components v1` reference pages from `graphql:PATH` (SDL) or `asyncapi:PATH` (2.x/3.x JSON/YAML) |
-| `--academic=KIND:PATH` | convert `bib:FILE` (BibTeX/CSL-JSON, optional `--csl=apa\|ieee`), `ipynb:PATH` (nbformat v4), or `marimo:PATH` (`.py`) into static `md-components v1` files |
-| `--csl=STYLE` | with `--academic=bib:FILE`, format citations using `apa` (APA 7th) or `ieee` preset |
+| `--academic=KIND:PATH` | convert `bib:FILE` (BibTeX/CSL-JSON, optional `--csl=apa\|ieee\|chicago`), `ipynb:PATH` (nbformat v4 with `text/markdown`, `text/latex`, sanitized static `image/svg+xml`), or `marimo:PATH` (`.py`) into static `md-components v1` files |
+| `--csl=STYLE` | with `--academic=bib:FILE`, format citations using `apa` (APA 7th), `ieee`, or `chicago` (Chicago 17th author-date) preset |
 | `--cms=sveltia` | generate deterministic Sveltia CMS `config.yml` and `index.html` from site contracts (default output: `SRC/admin`) |
 | `--out=DIR` | output directory relative to `SRC` for `--openapi`, `--spec`, `--academic`, `--snapshot-version`, or `--cms` |
 | `--write` | write the planned stubs; files whose content is already right are not touched |
@@ -117,6 +118,7 @@ The tables come from each command's `--help=markdown`.
 Build-engine flags, the stdlib `jekyll-modootoday-native` manager, and the optional native `jekyll-modootoday` CLI (see [Print, academic, and scale](../recipes/standards/print-academic-and-scale.md#4-dual-track-build-engine-and-native-workspace)):
 
 - `modootoday-stubs SRC --precompute [--write | --check]`: deterministically writes `_data/build_index.json` (schema v1) for O(1) Liquid lookups on both Track A and Track B.
+- `modootoday-stubs SRC --ide [--write | --check | --json | --quiet]`: non-destructively merges `yaml.schemas` mappings for `_config.yml` and Markdown front matter into `.vscode/settings.json`, resolving relative `./schemas/*` (or `../schemas/*` inside a repo parent with `.git`) with GitHub raw URL fallback and symlink safety ([Compression dictionaries and IDE schemas](../recipes/system/compression-dictionaries-and-ide.md)).
 - `modootoday-stubs SRC --image-dims [--write | --check] [--json] [--quiet]`: scans local site images (`.png`, `.jpg`, `.jpeg`, `.gif`, `.webp`, `.avif`, `.svg`) via shared `Modootoday::ImageSize` (with AVIF `ispe` box parsing) and writes deterministic sorted `_data/image_dims.yml` for automatic `width`/`height`/`decoding="async"` injection in Liquid and `jekyll-modootoday-transform`.
 - `modootoday-stubs SRC --shortlinks [--write | --check] [--json] [--quiet]`: scans published Markdown pages (skipping `published: false`, `sitemap: false`, `redirect`/`error`/`twin` layouts, and `.well-known`/`_site`/`vendor`/`node_modules`/`.git`), derives each ID from front matter `short_id:` (`/^[a-z0-9][a-z0-9-]{1,31}$/`) or the first 8 hex chars of `SHA256(canonical_url)`, fails on collisions (exit `2`) or symlinks (exit `3`), and writes static `s/<id>/index.html` redirect stubs plus `_data/shortlinks.yml` ([Shortlinks and maintenance workflow](../recipes/system/maintenance-workflow.md)).
 - `modootoday-stubs SRC --openapi=SPEC` OpenAPI 3.2 support (**2.14**): supports the `QUERY` HTTP method, renders `itemSchema` blocks for streaming media types (`text/event-stream`, `application/x-ndjson`, `application/jsonl`, `application/json-seq`), and emits cycle-safe hierarchical `tags` breadcrumbs (`parent`, `kind`, `summary`) and a `## Tags` table when top-level `tags` are present (3.0/3.1 output stays unchanged otherwise).

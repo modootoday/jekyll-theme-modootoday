@@ -1,34 +1,37 @@
 ---
 nav_order: 130
 title: Code annotations
-description: Highlight, focus, and mark added or removed lines in syntax-highlighted code blocks using standard trailing comments with zero JavaScript.
+description: Highlight, focus, number lines, add frame titles, and mark words in code blocks with standard comments and zero JS.
 last_modified_at: 2026-12-28T20:22:48+00:00
 ---
 # Code annotations
 
-`v2.15.0` adds opt-in, syntax-preserving line annotations for fenced code blocks without changing `md-components v1` fence grammar or shipping client-side JavaScript.
+`v2.15.0` adds opt-in, syntax-preserving line annotations for fenced code blocks without changing `md-components v1` fence grammar or shipping client-side JavaScript. `v2.16.0` expands this with zero-JS line numbers (`modootoday.code_line_numbers`), frame titles (`[!code title:...]`), word highlights (`[!code word:...]`), and standalone Rust support.
 
-## 1. Enable the setting
+## 1. Enable the settings
 
-Turn on `modootoday.code_annotations` in `_config.yml`:
+Turn on `modootoday.code_annotations` and optionally `modootoday.code_line_numbers` in `_config.yml`:
 
 ```yaml
 modootoday:
   code_annotations: true
+  code_line_numbers: true
 ```
 
-The setting defaults to `false`. When unset or `false`, HTML output is unchanged and no annotation pass runs.
+Both settings default to `false`. When unset or `false`, HTML output is unchanged and no annotation or line-numbering pass runs.
 
-## 2. Supported trailing markers
+## 2. Supported markers
 
-Place one of four markers inside a trailing comment at the end of a line inside a fenced code block (`<pre class="highlight"><code>...</code></pre>`):
+Place one of these markers inside a trailing comment (or a comment-only line for `title:` and `word:`) inside a fenced code block (`<pre class="highlight"><code>...</code></pre>`):
 
-| Marker | Line class | Effect |
+| Marker | Output / class | Effect |
 |---|---|---|
 | `[!code ++]` | `mt-cl mt-cl-add` | Diff addition highlight band with start accent border |
 | `[!code --]` | `mt-cl mt-cl-del` | Diff deletion highlight band with start accent border |
 | `[!code highlight]` | `mt-cl mt-cl-hl` | Primary accent highlight band |
 | `[!code focus]` | `mt-cl mt-cl-focus` | Marks focused lines and adds `mt-code-focus` to `<pre>` to dim other lines |
+| `[!code title:<label>]` | `<div class="mt-code-title">` | Adds an HTML-escaped frame header above `<pre>` from line 1 and removes the directive comment |
+| `[!code word:<term>]` | `<mark class="mt-cw">` | Highlights literal `<term>` matches inside text nodes only (never splits tags or HTML entities) |
 
 Supported comment syntaxes (plain text or Rouge `<span class="c...">...</span>` tokens) are:
 
@@ -43,19 +46,21 @@ Only the matched trailing comment marker is stripped from the rendered line; exi
 ## 3. Example
 
 ```yaml
+# [!code title:_config.yml]
+# [!code word:code_line_numbers]
 modootoday:
   code_theme: github # [!code --]
   code_annotations: true # [!code ++]
-  search:
-    palette: true # [!code highlight]
+  code_line_numbers: true # [!code highlight]
 ```
 
-With `[!code focus]`, non-focused lines dim to lower opacity until the reader hovers or focuses inside the code block (`:hover`, `:focus-within`). Under `@media (forced-colors: active)`, highlight borders switch to `Highlight` and dimmed lines stay at full opacity.
+With `[!code focus]`, non-focused lines dim to lower opacity until the reader hovers or focuses inside the code block (`:hover`, `:focus-within`). With `modootoday.code_line_numbers: true`, `<pre>` receives `mt-code-lines` and `.mt-cl::before` renders non-selectable CSS counter line numbers. Under `@media (forced-colors: active)`, highlight borders switch to `Highlight`, word marks use `Highlight`/`HighlightText`, line numbers remain legible, and dimmed lines stay at full opacity.
 
 ## 4. Liquid and Rust parity
 
-- **Track A (pure Liquid)**: `_includes/modootoday/markdown/code/annotations.html` performs a single linear scan wired into `_includes/modootoday/markdown/code.html`.
-- **Track B (native transform)**: `TransformBridge` (`lib/jekyll_theme_modootoday/build/transform_bridge.rb`) forwards `"code_annotations": true` to `jekyll-modootoday-transform` (`crates/jekyll-modootoday-transform/src/code_annotations.rs`). Standalone `jekyll-modootoday build` keeps `code_annotations` disabled in v2.15.0.
+- **Track A (pure Liquid)**: `_includes/modootoday/markdown/code.html` runs `code/dx_title.html`, `code/annotations.html`, `code/dx_word.html`, and `code/lines.html` in linear order without JavaScript.
+- **Track B (native transform)**: `TransformBridge` (`lib/jekyll_theme_modootoday/build/transform_bridge.rb`) forwards both `"code_annotations"` and `"code_line_numbers"` to `jekyll-modootoday-transform` (`code_annotations.rs`, `code_directive.rs`, `code_word.rs`).
+- **Standalone Rust (`jekyll-modootoday build`)**: `BuildConfig` parses `modootoday.code_annotations` and `modootoday.code_line_numbers`, includes both flags in `global_digest`, and invalidates cached pages when toggled.
 - **Styling**: `src/components/content/code/style.scss` (projected to `_sass/modootoday/components/content/_code.scss`) handles light, dark, and `forced-colors: active` modes with zero inline scripts or styles.
 
 See also the [configuration guide](../../guides/configuration.md) and [Public API](../../reference/api.md).
