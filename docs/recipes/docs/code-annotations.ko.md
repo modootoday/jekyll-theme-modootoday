@@ -6,7 +6,7 @@ translation_of: true
 nav_order: 130
 title: 코드 주석
 description: JavaScript 없이 표준 주석만으로 코드 블록의 줄 강조·포커스·줄 번호·파일 제목·단어 강조를 적용하고 Rouge 구문 토큰을 보존합니다.
-last_modified_at: 2026-12-28T20:38:04+00:00
+last_modified_at: 2026-12-29T01:37:02+00:00
 ---
 # 코드 주석
 
