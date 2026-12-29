@@ -42,8 +42,14 @@ function choose(doc, groups, tabs, b) {
   }
 }
 
+const CODE = ".highlighter-rouge, pre";
+const matchPanel = (h) => {
+  const el = h.nextElementSibling;
+  return el && (el.matches(CODE + ", .mt-code") || (el.matches(".mt-code-title") && el.nextElementSibling?.matches(CODE)));
+};
+
 function tabify(doc, sec, g, groups) {
-  const heads = [...sec.querySelectorAll(":scope > h3")].filter((h) => h.nextElementSibling?.matches(".highlighter-rouge, pre"));
+  const heads = [...sec.querySelectorAll(":scope > h3")].filter(matchPanel);
   if (heads.length < 2) {
     return;
   }
@@ -51,7 +57,14 @@ function tabify(doc, sec, g, groups) {
   const tabs = [];
   heads[0].before(list);
   heads.forEach((h, i) => {
-    const panel = h.nextElementSibling;
+    let panel = h.nextElementSibling;
+    if (panel.matches(".mt-code-title")) {
+      const code = panel.nextElementSibling;
+      const wrap = Object.assign(doc.createElement("div"), { className: "mt-code" });
+      panel.before(wrap);
+      wrap.append(panel, code);
+      panel = wrap;
+    }
     const base = `mt-tabs-${g}-${h.id || i}`;
     const b = Object.assign(doc.createElement("button"), { type: "button", role: "tab", id: base + "-tab", textContent: h.textContent, _panel: panel });
     // A label such as "_config.yml" keeps its own direction on a right-to-left page.

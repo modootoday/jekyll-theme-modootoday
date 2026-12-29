@@ -162,3 +162,63 @@ fn prewrapped_mt_cl_with_word_directive_does_not_double_wrap() {
     assert!(!out.contains("<span class=\"mt-cl\"><span class=\"mt-cl"));
     assert!(!out.contains("[!code "));
 }
+
+#[test]
+fn start_directive_parity_combos_and_invalid_values() {
+    let basic = "<pre class=\"highlight\"><code>// [!code start:42]\nconst a = 1;\nconst b = 2;\n</code></pre>";
+    assert_eq!(
+        transform_code_dx(basic, true, false),
+        "<pre class=\"highlight mt-code-lines\"><code><span class=\"mt-cl\" data-mt-ln=\"42\">const a = 1;</span>\n<span class=\"mt-cl\" data-mt-ln=\"43\">const b = 2;</span>\n</code></pre>"
+    );
+    assert_eq!(transform_code_dx(basic, false, false), basic);
+    assert!(transform_code_dx(basic, false, true).contains("// [!code start:42]"));
+    assert!(!transform_code_dx(basic, false, true).contains("data-mt-ln"));
+
+    let combo_a = [
+        "<pre class=\"highlight\"><code>// [!code title:demo.js]",
+        "// [!code start:42]",
+        "// [!code word:code]",
+        "const code = 1; // [!code ++]",
+        "return code;</code></pre>",
+    ]
+    .join("\n");
+    let combo_b = [
+        "<pre class=\"highlight\"><code>// [!code start:42]",
+        "// [!code title:demo.js]",
+        "// [!code word:code]",
+        "const code = 1; // [!code ++]",
+        "return code;</code></pre>",
+    ]
+    .join("\n");
+    let expected_combo = "<div class=\"mt-code-title\" role=\"presentation\">demo.js</div><pre class=\"highlight mt-code-lines\"><code><span class=\"mt-cl mt-cl-add\" data-mt-ln=\"42\">const <mark class=\"mt-cw\">code</mark> = 1;</span>\n<span class=\"mt-cl\" data-mt-ln=\"43\">return <mark class=\"mt-cw\">code</mark>;</span></code></pre>";
+    assert_eq!(transform_code_dx(&combo_a, true, true), expected_combo);
+    assert_eq!(transform_code_dx(&combo_b, true, true), expected_combo);
+
+    let prewrapped = "<pre class=\"highlight mt-code-lines\"><code><span class=\"mt-cl\">// [!code start:10]</span>\n<span class=\"mt-cl mt-cl-add\">let x = 1;</span></code></pre>";
+    assert_eq!(
+        transform_code_dx(prewrapped, true, true),
+        "<pre class=\"highlight mt-code-lines\"><code><span class=\"mt-cl mt-cl-add\" data-mt-ln=\"10\">let x = 1;</span></code></pre>"
+    );
+
+    for bad in ["0", "-1", "abc", "1000000", "042", "12.5", "+5"] {
+        let raw = format!("<pre class=\"highlight\"><code>// [!code start:{bad}]\nx</code></pre>");
+        let out = transform_code_dx(&raw, true, false);
+        assert_eq!(out, raw, "expected rejection for {bad}");
+    }
+    for ok in ["1", "999999"] {
+        let raw = format!("<pre class=\"highlight\"><code>// [!code start:{ok}]\nx</code></pre>");
+        assert_eq!(
+            transform_code_dx(&raw, true, false),
+            format!("<pre class=\"highlight mt-code-lines\"><code><span class=\"mt-cl\" data-mt-ln=\"{ok}\">x</span></code></pre>")
+        );
+    }
+    let after_code =
+        "<pre class=\"highlight\"><code>first\n// [!code start:42]\nsecond</code></pre>";
+    assert_eq!(transform_code_dx(after_code, true, false), after_code);
+
+    let rouge_start = "<pre class=\"highlight\"><code><span class=\"c1\">// [!code start:7]</span>\nlet x = 1;</code></pre>";
+    assert_eq!(
+        transform_code_dx(rouge_start, true, false),
+        "<pre class=\"highlight mt-code-lines\"><code><span class=\"mt-cl\" data-mt-ln=\"7\">let x = 1;</span></code></pre>"
+    );
+}

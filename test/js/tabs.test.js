@@ -84,3 +84,37 @@ test("tab labels take their own direction, so an LTR name such as _config.yml st
   const { groups } = await load(true);
   assert.ok(groups.flat().every((t) => t.getAttribute("dir") == "auto"));
 });
+
+test("wraps sibling .mt-code-title + pre pairs into div.mt-code panels and toggles visibility", async () => {
+  const html = `<!doctype html><html><body><section data-tabs data-tabs-label="Code">
+    <h3>npm</h3><div class="mt-code-title" role="presentation">install.sh</div><pre><code>npm i</code></pre>
+    <h3>pnpm</h3><div class="mt-code"><div class="mt-code-title">install.sh</div><pre><code>pnpm i</code></pre></div>
+    <h3>yarn</h3><div class="mt-code-title" role="presentation">yarn.sh</div><div class="language-sh highlighter-rouge"><pre><code>yarn</code></pre></div>
+  </section></body></html>`;
+  const dom = new JSDOM(html, { runScripts: "outside-only" });
+  await run("structure/tabs.js", dom.window);
+  const d = dom.window.document;
+  const tabs = [...d.querySelectorAll("[role=tab]")];
+  const panels = tabs.map((t) => d.getElementById(t.getAttribute("aria-controls")));
+  assert.strictEqual(tabs.length, 3);
+  assert.ok(panels.every((p) => p.classList.contains("mt-code") && p.getAttribute("role") === "tabpanel"));
+  assert.ok(panels[0].querySelector(".mt-code-title") && panels[0].querySelector("pre"));
+  assert.ok(panels[2].querySelector(".mt-code-title") && panels[2].querySelector(".highlighter-rouge"));
+  assert.deepStrictEqual(panels.map((p) => p.hidden), [false, true, true]);
+  tabs[2].click();
+  assert.deepStrictEqual(panels.map((p) => p.hidden), [true, true, false]);
+  tabs[1].click();
+  assert.deepStrictEqual(panels.map((p) => p.hidden), [true, false, true]);
+  const src = fs.readFileSync(path.join(__dirname, "../../assets/js/modootoday/structure/tabs.js"), "utf8");
+  assert.ok(!src.includes("innerHTML"), "tabs.js must not use innerHTML");
+});
+
+test("ignores .mt-code-title when not followed by a code block", async () => {
+  const html = `<!doctype html><html><body><section data-tabs>
+    <h3>A</h3><div class="mt-code-title">orphan</div><p>text</p>
+    <h3>B</h3><pre><code>ok</code></pre>
+  </section></body></html>`;
+  const dom = new JSDOM(html, { runScripts: "outside-only" });
+  await run("structure/tabs.js", dom.window);
+  assert.strictEqual(dom.window.document.querySelectorAll("[role=tablist]").length, 0);
+});

@@ -1,16 +1,13 @@
-{%- comment -%}md-components v1 — opt-in zero-JS line numbers (modootoday.code_line_numbers: true).
-  Adds mt-code-lines to <pre class="highlight..."> and wraps lines in .mt-cl if not already wrapped.{%- endcomment -%}
-{%- assign _cl_h = include.html -%}
-{%- assign _cl_nl = "
-" -%}
-{%- assign _cl_sent = "@@MT_CL_END@@" -%}
+{%- comment -%}md-components v1 — opt-in zero-JS line numbers (modootoday.code_line_numbers: true) and [!code start:N] (1..999999).
+  Adds mt-code-lines to <pre class="highlight...">, wraps lines in .mt-cl if needed, and sets data-mt-ln when start:N is valid.{%- endcomment -%}
+{%- assign _cl_h = include.html -%}{%- assign _cl_nl = "
+" -%}{%- assign _cl_sent = "@@MT_CL_END@@" -%}
+{%- assign _cl_ps = true -%}{%- if include.parse_start == false -%}{%- assign _cl_ps = false -%}{%- endif -%}
+{%- assign _cl_so = false -%}{%- if include.start_only == true -%}{%- assign _cl_so = true -%}{%- endif -%}
 {%- assign _cl_bits = _cl_h | split: '<pre class="highlight' -%}
 {%- capture _cl_out -%}{{ _cl_bits[0] }}{%- for _cl_b in _cl_bits offset: 1 -%}
-{%- assign _cl_lead = _cl_b | slice: 0, 1 -%}
-{%- assign _cl_pc = _cl_b | split: ">" | first -%}
-{%- assign _cl_plen = _cl_pc.size | plus: 7 -%}
-{%- assign _cl_pfx = _cl_b | slice: 0, _cl_plen -%}
-{%- assign _cl_exp = _cl_pc | append: "><code>" -%}
+{%- assign _cl_lead = _cl_b | slice: 0, 1 -%}{%- assign _cl_pc = _cl_b | split: ">" | first -%}
+{%- assign _cl_plen = _cl_pc.size | plus: 7 -%}{%- assign _cl_pfx = _cl_b | slice: 0, _cl_plen -%}{%- assign _cl_exp = _cl_pc | append: "><code>" -%}
 {%- if _cl_lead != '"' and _cl_lead != " " -%}<pre class="highlight{{ _cl_b }}
 {%- elsif _cl_pfx != _cl_exp -%}<pre class="highlight{{ _cl_b }}
 {%- else -%}
@@ -18,26 +15,119 @@
 {%- unless _cl_after contains "</code></pre>" -%}<pre class="highlight{{ _cl_b }}
 {%- else -%}
 {%- assign _cl_body = _cl_after | split: "</code></pre>" | first -%}
-{%- assign _cl_tail_at = _cl_body.size | plus: 13 -%}
-{%- assign _cl_tail = _cl_after | slice: _cl_tail_at, _cl_after.size -%}
+{%- assign _cl_tail_at = _cl_body.size | plus: 13 -%}{%- assign _cl_tail = _cl_after | slice: _cl_tail_at, _cl_after.size -%}
 {%- assign _cl_cls = "" -%}{%- unless _cl_pc contains "mt-code-lines" -%}{%- assign _cl_cls = " mt-code-lines" -%}{%- endunless -%}
-{%- if _cl_body contains '<span class="mt-cl' or _cl_body == "" -%}
+{%- assign _cl_has_st = false -%}{%- if _cl_ps and _cl_body contains "[!code start:" -%}{%- assign _cl_has_st = true -%}{%- endif -%}
+{%- assign _cl_wrapped_in = false -%}{%- if _cl_body contains '<span class="mt-cl' -%}{%- assign _cl_wrapped_in = true -%}{%- endif -%}
+{%- if _cl_has_st -%}
+  {%- assign _cl_end_nl = false -%}{%- assign _cl_last = _cl_body | slice: -1, 1 -%}
+  {%- if _cl_last == _cl_nl -%}{%- assign _cl_end_nl = true -%}{%- endif -%}
+  {%- assign _cl_lines = _cl_body | append: _cl_sent | split: _cl_nl -%}
+  {%- assign _cl_in_lead = true -%}{%- assign _cl_start = 0 -%}{%- assign _cl_ok = false -%}
+  {%- capture _cl_entries -%}{%- endcapture -%}{%- assign _cl_sep = "@@MT_CLS@@" -%}{%- assign _cl_kv = "@@MT_CLK@@" -%}
+  {%- assign _cl_ecnt = 0 -%}
+  {%- for _cl_raw in _cl_lines -%}
+    {%- assign _cl_is_sent = false -%}{%- assign _cl_l = _cl_raw -%}
+    {%- if forloop.last -%}{%- if _cl_raw == _cl_sent -%}{%- assign _cl_is_sent = true -%}
+    {%- else -%}{%- assign _cl_sl = _cl_raw.size | minus: _cl_sent.size -%}{%- assign _cl_l = _cl_raw | slice: 0, _cl_sl -%}{%- endif -%}{%- endif -%}
+    {%- unless _cl_is_sent -%}
+      {%- assign _cl_lcls = "" -%}{%- assign _cl_inner = _cl_l -%}
+      {%- assign _cl_h0 = _cl_l | slice: 0, 18 -%}{%- assign _cl_he = _cl_l | slice: -7, 7 -%}
+      {%- if _cl_h0 == '<span class="mt-cl' and _cl_he == "</span>" -%}
+        {%- assign _cl_ho = _cl_l | split: ">" | first -%}{%- assign _cl_ol = _cl_ho.size | minus: 19 -%}
+        {%- if _cl_ol >= 0 -%}{%- assign _cl_lcls = _cl_ho | slice: 18, _cl_ol -%}{%- endif -%}
+        {%- assign _cl_il = _cl_l.size | minus: _cl_ho.size | minus: 8 -%}{%- assign _cl_ist = _cl_ho.size | plus: 1 -%}{%- assign _cl_inner = _cl_l | slice: _cl_ist, _cl_il -%}
+      {%- endif -%}
+      {%- assign _cl_mt = false -%}{%- assign _cl_clean = _cl_inner -%}
+      {%- if _cl_in_lead and _cl_start == 0 and _cl_inner contains "[!code start:" -%}
+        {%- assign _cl_t = _cl_inner | rstrip -%}{%- assign _cl_e7 = _cl_t | slice: -7, 7 -%}{%- assign _cl_val = "" -%}
+        {%- if _cl_e7 == "</span>" and _cl_t contains '<span class="c' -%}
+          {%- assign _cl_lc = _cl_t | split: '<span class="c' | last -%}
+          {%- assign _cl_c0 = _cl_lc | slice: 0, 2 -%}{%- assign _cl_c1 = _cl_lc | slice: 0, 3 -%}{%- assign _cl_coff = 0 -%}
+          {%- if _cl_c0 == '">' -%}{%- assign _cl_coff = 2 -%}
+          {%- elsif _cl_c1 == '1">' or _cl_c1 == 'm">' or _cl_c1 == 's">' or _cl_c1 == 'd">' or _cl_c1 == 'p">' or _cl_c1 == 'h">' -%}{%- assign _cl_coff = 3 -%}{%- endif -%}
+          {%- if _cl_coff > 0 -%}
+            {%- assign _cl_inlen = _cl_lc.size | minus: _cl_coff | minus: 7 -%}{%- assign _cl_in = _cl_lc | slice: _cl_coff, _cl_inlen | strip -%}
+            {%- unless _cl_in contains "</span>" -%}
+              {%- assign _cl_core = "" -%}
+              {%- assign _cl_p1 = _cl_in | slice: 0, 1 -%}{%- assign _cl_p2 = _cl_in | slice: 0, 2 -%}{%- assign _cl_p4 = _cl_in | slice: 0, 4 -%}{%- assign _cl_p7 = _cl_in | slice: 0, 7 -%}
+              {%- assign _cl_s2 = _cl_in | slice: -2, 2 -%}{%- assign _cl_s3 = _cl_in | slice: -3, 3 -%}{%- assign _cl_s6 = _cl_in | slice: -6, 6 -%}
+              {%- if _cl_p2 == "//" or _cl_p2 == "--" -%}{%- assign _cl_core = _cl_in | slice: 2, _cl_in.size | strip -%}
+              {%- elsif _cl_p1 == "#" -%}{%- assign _cl_core = _cl_in | slice: 1, _cl_in.size | strip -%}
+              {%- elsif _cl_in.size >= 4 and _cl_p2 == "/*" and _cl_s2 == "*/" -%}{%- assign _cl_clen = _cl_in.size | minus: 4 -%}{%- assign _cl_core = _cl_in | slice: 2, _cl_clen | strip -%}
+              {%- elsif _cl_in.size >= 13 and _cl_p7 == "&lt;!--" and _cl_s6 == "--&gt;" -%}{%- assign _cl_clen = _cl_in.size | minus: 13 -%}{%- assign _cl_core = _cl_in | slice: 7, _cl_clen | strip -%}
+              {%- elsif _cl_in.size >= 7 and _cl_p4 == "<!--" and _cl_s3 == "-->" -%}{%- assign _cl_clen = _cl_in.size | minus: 7 -%}{%- assign _cl_core = _cl_in | slice: 4, _cl_clen | strip -%}{%- endif -%}
+              {%- assign _cl_cp = _cl_core | slice: 0, 13 -%}{%- assign _cl_cs1 = _cl_core | slice: -1, 1 -%}
+              {%- if _cl_cp == "[!code start:" and _cl_cs1 == "]" -%}
+                {%- assign _cl_vl = _cl_core.size | minus: 14 -%}{%- assign _cl_val = _cl_core | slice: 13, _cl_vl | strip -%}
+                {%- assign _cl_bad = _cl_val | remove: "0" | remove: "1" | remove: "2" | remove: "3" | remove: "4" | remove: "5" | remove: "6" | remove: "7" | remove: "8" | remove: "9" -%}
+                {%- assign _cl_f0 = _cl_val | slice: 0, 1 -%}{%- assign _cl_vn = _cl_val | plus: 0 -%}
+                {%- if _cl_bad == "" and _cl_val != "" and _cl_f0 != "0" and _cl_vn >= 1 and _cl_vn <= 999999 -%}
+                  {%- assign _cl_pos = _cl_t.size | minus: _cl_lc.size | minus: 14 -%}{%- assign _cl_clean = _cl_t | slice: 0, _cl_pos | rstrip -%}
+                  {%- assign _cl_start = _cl_vn -%}{%- assign _cl_mt = true -%}{%- assign _cl_ok = true -%}
+                {%- endif -%}
+              {%- endif -%}
+            {%- endunless -%}
+          {%- endif -%}
+        {%- endif -%}
+        {%- unless _cl_mt -%}
+          {%- assign _cl_am = _cl_t | split: "[!code start:" | last -%}{%- assign _cl_blen = _cl_t.size | minus: _cl_am.size | minus: 13 -%}{%- assign _cl_bef = _cl_t | slice: 0, _cl_blen | rstrip -%}
+          {%- assign _cl_core = "" -%}{%- assign _cl_csz = 0 -%}
+          {%- assign _cl_e2 = _cl_am | slice: -2, 2 -%}{%- assign _cl_e3 = _cl_am | slice: -3, 3 -%}{%- assign _cl_e6 = _cl_am | slice: -6, 6 -%}
+          {%- assign _cl_b1 = _cl_bef | slice: -1, 1 -%}{%- assign _cl_b2 = _cl_bef | slice: -2, 2 -%}{%- assign _cl_b4 = _cl_bef | slice: -4, 4 -%}{%- assign _cl_b7 = _cl_bef | slice: -7, 7 -%}
+          {%- if _cl_e2 == "*/" and _cl_b2 == "/*" -%}{%- assign _cl_sl2 = _cl_am.size | minus: 2 -%}{%- assign _cl_core = _cl_am | slice: 0, _cl_sl2 | rstrip -%}{%- assign _cl_csz = 2 -%}
+          {%- elsif _cl_e6 == "--&gt;" and _cl_b7 == "&lt;!--" -%}{%- assign _cl_sl2 = _cl_am.size | minus: 6 -%}{%- assign _cl_core = _cl_am | slice: 0, _cl_sl2 | rstrip -%}{%- assign _cl_csz = 7 -%}
+          {%- elsif _cl_e3 == "-->" and _cl_b4 == "<!--" -%}{%- assign _cl_sl2 = _cl_am.size | minus: 3 -%}{%- assign _cl_core = _cl_am | slice: 0, _cl_sl2 | rstrip -%}{%- assign _cl_csz = 4 -%}
+          {%- elsif _cl_b2 == "//" or _cl_b2 == "--" -%}{%- assign _cl_core = _cl_am -%}{%- assign _cl_csz = 2 -%}
+          {%- elsif _cl_b1 == "#" -%}{%- assign _cl_core = _cl_am -%}{%- assign _cl_csz = 1 -%}{%- endif -%}
+          {%- assign _cl_cs1 = _cl_core | slice: -1, 1 -%}
+          {%- if _cl_csz > 0 and _cl_cs1 == "]" -%}
+            {%- assign _cl_vl = _cl_core.size | minus: 1 -%}{%- assign _cl_val = _cl_core | slice: 0, _cl_vl | strip -%}
+            {%- assign _cl_bad = _cl_val | remove: "0" | remove: "1" | remove: "2" | remove: "3" | remove: "4" | remove: "5" | remove: "6" | remove: "7" | remove: "8" | remove: "9" -%}
+            {%- assign _cl_f0 = _cl_val | slice: 0, 1 -%}{%- assign _cl_vn = _cl_val | plus: 0 -%}
+            {%- if _cl_bad == "" and _cl_val != "" and _cl_f0 != "0" and _cl_vn >= 1 and _cl_vn <= 999999 -%}
+              {%- assign _cl_ml = _cl_bef.size | minus: _cl_csz -%}{%- assign _cl_clean = _cl_bef | slice: 0, _cl_ml | rstrip -%}
+              {%- assign _cl_start = _cl_vn -%}{%- assign _cl_mt = true -%}{%- assign _cl_ok = true -%}
+            {%- endif -%}
+          {%- endif -%}
+        {%- endunless -%}
+      {%- endif -%}
+      {%- assign _cl_cs = _cl_clean | strip -%}
+      {%- if _cl_mt -%}
+        {%- if _cl_cs != "" -%}{%- assign _cl_in_lead = false -%}{%- assign _cl_ecnt = _cl_ecnt | plus: 1 -%}{%- assign _cl_entries = _cl_entries | append: _cl_sep | append: _cl_lcls | append: _cl_kv | append: _cl_clean -%}{%- endif -%}
+      {%- else -%}{%- assign _cl_in_lead = false -%}{%- assign _cl_ecnt = _cl_ecnt | plus: 1 -%}{%- assign _cl_entries = _cl_entries | append: _cl_sep | append: _cl_lcls | append: _cl_kv | append: _cl_inner -%}{%- endif -%}
+    {%- endunless -%}
+  {%- endfor -%}
+  {%- if _cl_ok -%}
+    {%- assign _cl_earr = _cl_entries | remove_first: _cl_sep | split: _cl_sep -%}
+    {%- capture _cl_wrapped -%}{%- if _cl_ecnt > 0 -%}{%- for _cl_e in _cl_earr -%}
+      {%- assign _cl_ep = _cl_e | split: _cl_kv -%}{%- assign _cl_ln = _cl_start | plus: forloop.index0 -%}
+      {%- assign _cl_et = _cl_e | remove_first: _cl_ep[0] | remove_first: _cl_kv -%}
+<span class="mt-cl{{ _cl_ep[0] }}" data-mt-ln="{{ _cl_ln }}">{{ _cl_et }}</span>{%- if _cl_end_nl or forloop.last == false -%}{{ _cl_nl }}{%- endif -%}
+    {%- endfor -%}{%- endif -%}{%- endcapture -%}
+<pre class="highlight{{ _cl_cls }}{{ _cl_pc }}><code>{{ _cl_wrapped }}</code></pre>{{ _cl_tail }}
+  {%- elsif _cl_so or _cl_wrapped_in or _cl_body == "" -%}<pre class="highlight{{ _cl_b }}
+  {%- else -%}
+    {%- capture _cl_wrapped -%}{%- for _cl_raw in _cl_lines -%}
+      {%- assign _cl_is_sent = false -%}{%- assign _cl_l = _cl_raw -%}
+      {%- if forloop.last -%}{%- if _cl_raw == _cl_sent -%}{%- assign _cl_is_sent = true -%}
+      {%- else -%}{%- assign _cl_sl = _cl_raw.size | minus: _cl_sent.size -%}{%- assign _cl_l = _cl_raw | slice: 0, _cl_sl -%}{%- endif -%}{%- endif -%}
+      {%- unless _cl_is_sent -%}<span class="mt-cl">{{ _cl_l }}</span>{%- if _cl_end_nl or forloop.last == false -%}{{ _cl_nl }}{%- endif -%}{%- endunless -%}
+    {%- endfor -%}{%- endcapture -%}
+<pre class="highlight{{ _cl_cls }}{{ _cl_pc }}><code>{{ _cl_wrapped }}</code></pre>{{ _cl_tail }}
+  {%- endif -%}
+{%- elsif _cl_so -%}<pre class="highlight{{ _cl_b }}
+{%- elsif _cl_wrapped_in or _cl_body == "" -%}
 <pre class="highlight{{ _cl_cls }}{{ _cl_pc }}><code>{{ _cl_body }}</code></pre>{{ _cl_tail }}
 {%- else -%}
-{%- assign _cl_end_nl = false -%}
-{%- assign _cl_last = _cl_body | slice: -1, 1 -%}
+{%- assign _cl_end_nl = false -%}{%- assign _cl_last = _cl_body | slice: -1, 1 -%}
 {%- if _cl_last == _cl_nl -%}{%- assign _cl_end_nl = true -%}{%- endif -%}
 {%- assign _cl_lines = _cl_body | append: _cl_sent | split: _cl_nl -%}
 {%- capture _cl_wrapped -%}{%- for _cl_raw in _cl_lines -%}
   {%- assign _cl_is_sent = false -%}{%- assign _cl_l = _cl_raw -%}
-  {%- if forloop.last -%}
-    {%- if _cl_raw == _cl_sent -%}{%- assign _cl_is_sent = true -%}
-    {%- else -%}{%- assign _cl_sl = _cl_raw.size | minus: _cl_sent.size -%}{%- assign _cl_l = _cl_raw | slice: 0, _cl_sl -%}
-    {%- endif -%}
-  {%- endif -%}
-  {%- unless _cl_is_sent -%}
-<span class="mt-cl">{{ _cl_l }}</span>{%- if _cl_end_nl or forloop.last == false -%}{{ _cl_nl }}{%- endif -%}
-  {%- endunless -%}
+  {%- if forloop.last -%}{%- if _cl_raw == _cl_sent -%}{%- assign _cl_is_sent = true -%}
+  {%- else -%}{%- assign _cl_sl = _cl_raw.size | minus: _cl_sent.size -%}{%- assign _cl_l = _cl_raw | slice: 0, _cl_sl -%}{%- endif -%}{%- endif -%}
+  {%- unless _cl_is_sent -%}<span class="mt-cl">{{ _cl_l }}</span>{%- if _cl_end_nl or forloop.last == false -%}{{ _cl_nl }}{%- endif -%}{%- endunless -%}
 {%- endfor -%}{%- endcapture -%}
 <pre class="highlight{{ _cl_cls }}{{ _cl_pc }}><code>{{ _cl_wrapped }}</code></pre>{{ _cl_tail }}
 {%- endif -%}
