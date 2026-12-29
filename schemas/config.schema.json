@@ -383,6 +383,37 @@
         "diagrams": {
           "type": "object"
         },
+        "doc_feedback": {
+          "oneOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "repo": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z0-9._-]+/[A-Za-z0-9._-]+$"
+                },
+                "labels": {
+                  "type": "array",
+                  "maxItems": 10,
+                  "items": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 50
+                  }
+                },
+                "url": {
+                  "type": "string",
+                  "format": "uri",
+                  "pattern": "^https://"
+                }
+              }
+            }
+          ]
+        },
         "doc_reading_time": {
           "type": "boolean"
         },
@@ -657,7 +688,9 @@
                     "enum": [
                       "claude",
                       "chatgpt",
-                      "perplexity"
+                      "perplexity",
+                      "gemini",
+                      "grok"
                     ]
                   }
                 }

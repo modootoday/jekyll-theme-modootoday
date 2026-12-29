@@ -11,7 +11,7 @@ toc: {label: Σε αυτή τη σελίδα}
 anchor: {label: "Σύνδεσμος στην ενότητα: [name]"}
 theme: {toggle: Σκούρο θέμα}
 sidebar: {label: "Τεκμηρίωση"}
-page_actions: {label: "Ενέργειες σελίδας", copy: "Αντιγραφή σελίδας", copy_ai: "Αντιγραφή για ΤΝ", view: "Προβολή ως Markdown", source: "Πηγή", offline_save: "Διαθεσιμότητα εκτός σύνδεσης", offline_saved: "Αποθηκεύτηκε εκτός σύνδεσης", offline_remove: "Αφαίρεση αντιγράφου", offline_removed: "Το αντίγραφο αφαιρέθηκε", print: "Εκτύπωση / Αποθήκευση ως PDF", open_claude: "Άνοιγμα στο Claude", open_chatgpt: "Άνοιγμα στο ChatGPT", open_perplexity: "Άνοιγμα στο Perplexity", copy_short: "Αντιγραφή σύντομου συνδέσμου"}
+page_actions: {label: "Ενέργειες σελίδας", copy: "Αντιγραφή σελίδας", copy_ai: "Αντιγραφή για ΤΝ", view: "Προβολή ως Markdown", source: "Πηγή", offline_save: "Διαθεσιμότητα εκτός σύνδεσης", offline_saved: "Αποθηκεύτηκε εκτός σύνδεσης", offline_remove: "Αφαίρεση αντιγράφου", offline_removed: "Το αντίγραφο αφαιρέθηκε", print: "Εκτύπωση / Αποθήκευση ως PDF", open_claude: "Άνοιγμα στο Claude", open_chatgpt: "Άνοιγμα στο ChatGPT", open_perplexity: "Άνοιγμα στο Perplexity", open_gemini: "Άνοιγμα στο Gemini", open_grok: "Άνοιγμα στο Grok", copy_short: "Αντιγραφή σύντομου συνδέσμου"}
 breadcrumb: {label: Διαδρομή πλοήγησης}
 nav: {label: Κύριο μενού, back_to_top: Επιστροφή στην κορυφή, menu: Μενού}
 pagination: {label: Σελίδες, prev: Προηγούμενη, next: Επόμενη}
@@ -273,3 +273,4 @@ json_tree:
   items: "[n] στοιχεία"
   keys: "[n] κλειδιά"
   more: "[n] ακόμη"
+feedback: {prompt: "Σας βοήθησε αυτή η σελίδα;", "yes": "Ναι", "no": "Όχι"}

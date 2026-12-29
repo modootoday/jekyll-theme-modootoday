@@ -11,7 +11,7 @@ toc: {label: Pe această pagină}
 anchor: {label: "Link către secțiune: [name]"}
 theme: {toggle: Mod întunecat}
 sidebar: {label: "Documentație"}
-page_actions: {label: "Acțiuni pentru pagină", copy: "Copiază pagina", copy_ai: "Copiază pentru AI", view: "Vezi ca Markdown", source: "Sursă", offline_save: "Disponibil offline", offline_saved: "Salvată pentru citire offline", offline_remove: "Elimină copia offline", offline_removed: "Copia offline a fost eliminată", print: "Tipărește / Salvează ca PDF", open_claude: "Deschide în Claude", open_chatgpt: "Deschide în ChatGPT", open_perplexity: "Deschide în Perplexity", copy_short: "Copiază linkul scurt"}
+page_actions: {label: "Acțiuni pentru pagină", copy: "Copiază pagina", copy_ai: "Copiază pentru AI", view: "Vezi ca Markdown", source: "Sursă", offline_save: "Disponibil offline", offline_saved: "Salvată pentru citire offline", offline_remove: "Elimină copia offline", offline_removed: "Copia offline a fost eliminată", print: "Tipărește / Salvează ca PDF", open_claude: "Deschide în Claude", open_chatgpt: "Deschide în ChatGPT", open_perplexity: "Deschide în Perplexity", open_gemini: "Deschide în Gemini", open_grok: "Deschide în Grok", copy_short: "Copiază linkul scurt"}
 breadcrumb: {label: Traseu de navigare}
 nav: {label: Meniu principal, back_to_top: Înapoi sus, menu: Meniu}
 pagination: {label: Pagini, prev: Anterioara, next: Următoarea}
@@ -273,3 +273,4 @@ json_tree:
   items: "[n] elemente"
   keys: "[n] chei"
   more: "încă [n]"
+feedback: {prompt: "Ți-a fost utilă această pagină?", "yes": "Da", "no": "Nu"}

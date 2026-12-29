@@ -11,7 +11,7 @@ toc: {label: Di halaman ini}
 anchor: {label: "Tautan ke bagian: [name]"}
 theme: {toggle: Mode gelap}
 sidebar: {label: "Dokumentasi"}
-page_actions: {label: "Tindakan halaman", copy: "Salin halaman", copy_ai: "Salin untuk AI", view: "Lihat sebagai Markdown", source: "Sumber", offline_save: "Sediakan offline", offline_saved: "Disimpan untuk dibaca offline", offline_remove: "Hapus salinan offline", offline_removed: "Salinan offline dihapus", print: "Cetak / Simpan sebagai PDF", open_claude: "Buka di Claude", open_chatgpt: "Buka di ChatGPT", open_perplexity: "Buka di Perplexity", copy_short: "Salin tautan pendek"}
+page_actions: {label: "Tindakan halaman", copy: "Salin halaman", copy_ai: "Salin untuk AI", view: "Lihat sebagai Markdown", source: "Sumber", offline_save: "Sediakan offline", offline_saved: "Disimpan untuk dibaca offline", offline_remove: "Hapus salinan offline", offline_removed: "Salinan offline dihapus", print: "Cetak / Simpan sebagai PDF", open_claude: "Buka di Claude", open_chatgpt: "Buka di ChatGPT", open_perplexity: "Buka di Perplexity", open_gemini: "Buka di Gemini", open_grok: "Buka di Grok", copy_short: "Salin tautan pendek"}
 breadcrumb: {label: Jejak navigasi}
 nav: {label: Menu utama, back_to_top: Kembali ke atas, menu: Menu}
 pagination: {label: Halaman, prev: Sebelumnya, next: Berikutnya}
@@ -273,3 +273,4 @@ json_tree:
   items: "[n] item"
   keys: "[n] kunci"
   more: "[n] lainnya"
+feedback: {prompt: "Apakah halaman ini membantu?", "yes": "Ya", "no": "Tidak"}

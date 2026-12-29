@@ -36,6 +36,8 @@ page_actions: false. Labels: i18n keys page_actions.*.{%- endcomment -%}
 {%- when "claude" -%}<li><a href="https://claude.ai/new?q={{ _pa_prompt }}" rel="noopener noreferrer" target="_blank"><span data-nosnippet>{{ mt_t_page_actions_open_claude }}</span></a></li>
 {%- when "chatgpt" -%}<li><a href="https://chatgpt.com/?q={{ _pa_prompt }}" rel="noopener noreferrer" target="_blank"><span data-nosnippet>{{ mt_t_page_actions_open_chatgpt }}</span></a></li>
 {%- when "perplexity" -%}<li><a href="https://www.perplexity.ai/search?q={{ _pa_prompt }}" rel="noopener noreferrer" target="_blank"><span data-nosnippet>{{ mt_t_page_actions_open_perplexity }}</span></a></li>
+{%- when "gemini" -%}<li><a href="https://www.google.com/search?udm=50&amp;q={{ _pa_prompt }}" rel="noopener noreferrer" target="_blank"><span data-nosnippet>{{ mt_t_page_actions_open_gemini }}</span></a></li>
+{%- when "grok" -%}<li><a href="https://grok.com/?q={{ _pa_prompt }}" rel="noopener noreferrer" target="_blank"><span data-nosnippet>{{ mt_t_page_actions_open_grok }}</span></a></li>
 {%- endcase -%}
 {%- endfor -%}
 {%- endif %}

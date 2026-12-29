@@ -33,7 +33,9 @@ module Modootoday
       case name
       when "ai_search" then ai_search_schema
       when "page_actions"
-        { "oneOf" => [{ "type" => "boolean" }, { "type" => "object", "properties" => { "open_in" => { "type" => "array", "items" => { "enum" => %w[claude chatgpt perplexity] } } }, "additionalProperties" => false }] }
+        { "oneOf" => [{ "type" => "boolean" }, { "type" => "object", "properties" => { "open_in" => { "type" => "array", "items" => { "enum" => %w[claude chatgpt perplexity gemini grok] } } }, "additionalProperties" => false }] }
+      when "doc_feedback"
+        { "oneOf" => [{ "type" => "boolean" }, { "type" => "object", "additionalProperties" => false, "properties" => { "repo" => { "type" => "string", "pattern" => "^[A-Za-z0-9._-]+/[A-Za-z0-9._-]+$" }, "labels" => { "type" => "array", "maxItems" => 10, "items" => { "type" => "string", "minLength" => 1, "maxLength" => 50 } }, "url" => { "type" => "string", "format" => "uri", "pattern" => "^https://" } } }] }
       when "comments" then { "oneOf" => [{ "const" => false }, { "type" => "object" }] }
       else { "type" => %w[boolean string number object array] }
       end
@@ -92,7 +94,7 @@ module Modootoday
         "properties" => {
           "apis" => arr_obj, "author" => { "type" => %w[string object array] },
           "categories" => { "type" => %w[string array] }, "contents" => { "type" => %w[string array] },
-          "description" => { "type" => "string" }, "diagrams" => arr_obj, "format" => { "type" => "string" },
+          "description" => { "type" => "string" }, "diagrams" => arr_obj, "doc_feedback" => { "type" => "boolean" }, "format" => { "type" => "string" },
           "hero" => { "type" => %w[boolean object] }, "image" => { "type" => %w[string object] },
           "lang" => { "type" => "string", "minLength" => 2 }, "last_modified_at" => { "type" => %w[string boolean] },
           "layout" => { "enum" => layouts(root) }, "math" => { "type" => "boolean" }, "mermaid" => { "type" => "boolean" },

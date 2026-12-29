@@ -11,7 +11,7 @@ toc: {label: এই পৃষ্ঠায়}
 anchor: {label: "অংশের লিঙ্ক: [name]"}
 theme: {toggle: ডার্ক মোড}
 sidebar: {label: "ডক্স"}
-page_actions: {label: "পৃষ্ঠার কাজ", copy: "পৃষ্ঠা কপি করুন", copy_ai: "AI-এর জন্য কপি করুন", view: "Markdown হিসেবে দেখুন", source: "উৎস", offline_save: "অফলাইনে সংরক্ষণ করুন", offline_saved: "অফলাইন পড়ার জন্য সংরক্ষিত", offline_remove: "অফলাইন কপি সরান", offline_removed: "অফলাইন কপি সরানো হয়েছে", print: "প্রিন্ট / PDF সংরক্ষণ", open_claude: "Claude-এ খুলুন", open_chatgpt: "ChatGPT-এ খুলুন", open_perplexity: "Perplexity-এ খুলুন", copy_short: "সংক্ষিপ্ত লিংক কপি করুন"}
+page_actions: {label: "পৃষ্ঠার কাজ", copy: "পৃষ্ঠা কপি করুন", copy_ai: "AI-এর জন্য কপি করুন", view: "Markdown হিসেবে দেখুন", source: "উৎস", offline_save: "অফলাইনে সংরক্ষণ করুন", offline_saved: "অফলাইন পড়ার জন্য সংরক্ষিত", offline_remove: "অফলাইন কপি সরান", offline_removed: "অফলাইন কপি সরানো হয়েছে", print: "প্রিন্ট / PDF সংরক্ষণ", open_claude: "Claude-এ খুলুন", open_chatgpt: "ChatGPT-এ খুলুন", open_perplexity: "Perplexity-এ খুলুন", open_gemini: "Gemini-এ খুলুন", open_grok: "Grok-এ খুলুন", copy_short: "সংক্ষিপ্ত লিংক কপি করুন"}
 breadcrumb: {label: ব্রেডক্রাম্ব}
 nav: {label: প্রধান, back_to_top: উপরে ফিরুন, menu: মেনু}
 pagination: {label: পৃষ্ঠা, prev: পূর্ববর্তী, next: পরবর্তী}
@@ -273,3 +273,4 @@ json_tree:
   items: "[n]টি আইটেম"
   keys: "[n]টি কী"
   more: "আরও [n]টি"
+feedback: {prompt: "এই পৃষ্ঠাটি কি সহায়ক ছিল?", "yes": "হ্যাঁ", "no": "না"}

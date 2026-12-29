@@ -11,7 +11,7 @@ toc: {label: Op deze pagina}
 anchor: {label: "Link naar sectie: [name]"}
 theme: {toggle: Donkere modus}
 sidebar: {label: "Docs"}
-page_actions: {label: "Pagina-acties", copy: "Pagina kopiëren", copy_ai: "Kopiëren voor AI", view: "Bekijken als Markdown", source: "Bron", offline_save: "Offline beschikbaar maken", offline_saved: "Opgeslagen voor offline lezen", offline_remove: "Offline kopie verwijderen", offline_removed: "Offline kopie verwijderd", print: "Afdrukken / Opslaan als PDF", open_claude: "Openen in Claude", open_chatgpt: "Openen in ChatGPT", open_perplexity: "Openen in Perplexity", copy_short: "Korte link kopiëren"}
+page_actions: {label: "Pagina-acties", copy: "Pagina kopiëren", copy_ai: "Kopiëren voor AI", view: "Bekijken als Markdown", source: "Bron", offline_save: "Offline beschikbaar maken", offline_saved: "Opgeslagen voor offline lezen", offline_remove: "Offline kopie verwijderen", offline_removed: "Offline kopie verwijderd", print: "Afdrukken / Opslaan als PDF", open_claude: "Openen in Claude", open_chatgpt: "Openen in ChatGPT", open_perplexity: "Openen in Perplexity", open_gemini: "Openen in Gemini", open_grok: "Openen in Grok", copy_short: "Korte link kopiëren"}
 breadcrumb: {label: Broodkruimelpad}
 nav: {label: Hoofdmenu, back_to_top: Naar boven, menu: Menu}
 pagination: {label: Pagina's, prev: Vorige, next: Volgende}
@@ -273,3 +273,4 @@ json_tree:
   items: "[n] items"
   keys: "[n] sleutels"
   more: "nog [n]"
+feedback: {prompt: "Was deze pagina nuttig?", "yes": "Ja", "no": "Nee"}

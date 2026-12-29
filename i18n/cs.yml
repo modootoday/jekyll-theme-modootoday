@@ -11,7 +11,7 @@ toc: {label: Na této stránce}
 anchor: {label: "Odkaz na sekci: [name]"}
 theme: {toggle: Tmavý režim}
 sidebar: {label: "Dokumentace"}
-page_actions: {label: "Akce stránky", copy: "Kopírovat stránku", copy_ai: "Kopírovat pro AI", view: "Zobrazit jako Markdown", source: "Zdroj", offline_save: "Zpřístupnit offline", offline_saved: "Uloženo pro offline čtení", offline_remove: "Odebrat offline kopii", offline_removed: "Offline kopie odebrána", print: "Tisk / Uložit jako PDF", open_claude: "Otevřít v Claude", open_chatgpt: "Otevřít v ChatGPT", open_perplexity: "Otevřít v Perplexity", copy_short: "Kopírovat krátký odkaz"}
+page_actions: {label: "Akce stránky", copy: "Kopírovat stránku", copy_ai: "Kopírovat pro AI", view: "Zobrazit jako Markdown", source: "Zdroj", offline_save: "Zpřístupnit offline", offline_saved: "Uloženo pro offline čtení", offline_remove: "Odebrat offline kopii", offline_removed: "Offline kopie odebrána", print: "Tisk / Uložit jako PDF", open_claude: "Otevřít v Claude", open_chatgpt: "Otevřít v ChatGPT", open_perplexity: "Otevřít v Perplexity", open_gemini: "Otevřít v Gemini", open_grok: "Otevřít v Grok", copy_short: "Kopírovat krátký odkaz"}
 breadcrumb: {label: Drobečková navigace}
 nav: {label: Hlavní navigace, back_to_top: Nahoru, menu: Menu}
 pagination: {label: Stránky, prev: Předchozí, next: Další}
@@ -273,3 +273,4 @@ json_tree:
   items: "položky: [n]"
   keys: "klíče: [n]"
   more: "dalších [n]"
+feedback: {prompt: "Byla tato stránka užitečná?", "yes": "Ano", "no": "Ne"}

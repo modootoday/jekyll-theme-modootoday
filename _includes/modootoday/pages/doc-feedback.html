@@ -1,0 +1,63 @@
+{%- comment -%}
+Opt-in, zero-JS, zero-tracking doc feedback bar (modootoday.doc_feedback, adr:modootoday/20261229104502).
+  modootoday.doc_feedback: false (default) | true | {repo: "owner/repo", labels: [...], url: "https://..."}
+  page.doc_feedback: false hides the bar on one page.
+{%- endcomment -%}
+{%- assign _df_cfg = site.modootoday.doc_feedback -%}
+{%- if _df_cfg and page.doc_feedback != false -%}
+{%- assign _df_lang = page.lang | default: site.lang | default: "en" -%}{%- if _df_lang == "all" -%}{%- assign _df_lang = site.lang | default: "en" -%}{%- endif -%}
+{%- include modootoday/i18n.html lang=_df_lang -%}
+{%- assign _df_repo = _df_cfg.repo | default: "" -%}
+{%- assign _df_url = _df_cfg.url | default: "" -%}
+{%- assign _df_labels = _df_cfg.labels -%}
+{%- assign _df_yes_href = "" -%}{%- assign _df_no_href = "" -%}
+{%- assign _df_title = page.title | default: site.title | strip_html -%}
+{%- assign _df_page_url = page.url | absolute_url -%}
+{%- if _df_repo != "" and _df_repo contains "/" -%}
+{%- assign _df_rp = _df_repo | split: "/" -%}
+{%- if _df_rp.size == 2 and _df_rp[0] != "" and _df_rp[1] != "" and _df_rp[0] != "." and _df_rp[0] != ".." and _df_rp[1] != "." and _df_rp[1] != ".." -%}
+{%- unless _df_repo contains " " or _df_repo contains "@" or _df_repo contains ":" or _df_repo contains "?" or _df_repo contains "#" -%}
+{%- capture _df_body_yes -%}Helpful: yes
+
+Page: {{ _df_page_url }}{%- endcapture -%}
+{%- capture _df_body_no -%}Helpful: no
+
+Page: {{ _df_page_url }}{%- endcapture -%}
+{%- assign _df_q_title = "Feedback: " | append: _df_title | url_encode -%}
+{%- assign _df_labels_q = "" -%}
+{%- if _df_labels and _df_labels.size > 0 -%}
+{%- assign _df_labels_csv = _df_labels | join: "," | url_encode -%}
+{%- assign _df_labels_q = "&labels=" | append: _df_labels_csv -%}
+{%- endif -%}
+{%- assign _df_by_enc = _df_body_yes | url_encode -%}
+{%- assign _df_bn_enc = _df_body_no | url_encode -%}
+{%- assign _df_yes_href = "https://github.com/" | append: _df_repo | append: "/issues/new?title=" | append: _df_q_title | append: "&body=" | append: _df_by_enc | append: _df_labels_q -%}
+{%- assign _df_no_href = "https://github.com/" | append: _df_repo | append: "/issues/new?title=" | append: _df_q_title | append: "&body=" | append: _df_bn_enc | append: _df_labels_q -%}
+{%- endunless -%}
+{%- endif -%}
+{%- elsif _df_url != "" -%}
+{%- assign _df_head = _df_url | slice: 0, 8 -%}
+{%- if _df_head == "https://" -%}
+{%- assign _df_rest = _df_url | remove_first: "https://" -%}
+{%- assign _df_auth = _df_rest | split: "/" | first | split: "?" | first | split: "#" | first -%}
+{%- if _df_auth != "" -%}{%- unless _df_auth contains "@" or _df_url contains " " -%}
+{%- assign _df_fparts = _df_url | split: "#" -%}
+{%- assign _df_base = _df_fparts[0] -%}
+{%- assign _df_frag = "" -%}{%- if _df_fparts.size > 1 -%}{%- assign _df_frag = _df_url | remove_first: _df_base -%}{%- endif -%}
+{%- assign _df_sep = "?" -%}{%- if _df_base contains "?" -%}{%- assign _df_sep = "&" -%}{%- endif -%}
+{%- assign _df_page_enc = _df_page_url | url_encode -%}
+{%- assign _df_yes_href = _df_base | append: _df_sep | append: "helpful=yes&page=" | append: _df_page_enc | append: _df_frag -%}
+{%- assign _df_no_href = _df_base | append: _df_sep | append: "helpful=no&page=" | append: _df_page_enc | append: _df_frag -%}
+{%- endunless -%}{%- endif -%}
+{%- endif -%}
+{%- endif -%}
+{%- if _df_yes_href != "" %}
+<aside class="mt-feedback" aria-label="{{ mt_t_feedback_prompt | escape }}">
+<span class="mt-feedback-prompt" data-nosnippet>{{ mt_t_feedback_prompt | escape }}</span>
+<span class="mt-feedback-actions" data-nosnippet>
+<a href="{{ _df_yes_href | escape }}" rel="noopener noreferrer" target="_blank">{{ mt_t_feedback_yes | escape }}</a>
+<a href="{{ _df_no_href | escape }}" rel="noopener noreferrer" target="_blank">{{ mt_t_feedback_no | escape }}</a>
+</span>
+</aside>
+{%- endif -%}
+{%- endif -%}
