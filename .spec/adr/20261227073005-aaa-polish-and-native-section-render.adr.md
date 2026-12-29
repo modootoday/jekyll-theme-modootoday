@@ -5,7 +5,7 @@ status: active
 created: 2026-12-27T07:30:00Z
 updated: 2026-12-27T07:50:00Z
 rel:
-  governs: [lib/modootoday/check/aaa/helpers.rb, crates/jekyll-modootoday-render/src/standalone/sections.rs, crates/jekyll-modootoday-render/src/standalone/pages.rs]
+  governs: [lib/modootoday/check/aaa/helpers.rb, crates/jekyll-modootoday-render/src/standalone/sections/core.rs, crates/jekyll-modootoday-render/src/standalone/pages.rs]
   depends_on: [adr:modootoday/20261219133600, sot:modootoday/governance-and-conventions, sot:modootoday/starter-aaa-standard]
 ---
 
