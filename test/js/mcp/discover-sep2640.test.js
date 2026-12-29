@@ -172,10 +172,10 @@ test("worker/deno/vercel HTTP adapters negotiate MCP-Protocol-Version and serve 
       assert.strictEqual(oldRes.headers.get("mcp-protocol-version"), "2025-03-26");
       assert.strictEqual((await oldRes.json()).result.protocolVersion, "2025-03-26");
 
-      // Unsupported header falls back to latest 2026-07-28.
+      // Unsupported header is rejected strictly with HTTP 400 and JSON-RPC -32600.
       const fbRes = await post({ jsonrpc: "2.0", id: 3, method: "tools/list" }, { "MCP-Protocol-Version": "2020-01-01" });
-      assert.strictEqual(fbRes.headers.get("mcp-protocol-version"), "2026-07-28");
-      assert.strictEqual((await fbRes.json()).result.tools.length, 6);
+      assert.strictEqual(fbRes.status, 400);
+      assert.strictEqual((await fbRes.json()).error.code, -32600);
 
       // Stateless skills/get without prior initialize.
       const skRes = await post({ jsonrpc: "2.0", id: 4, method: "skills/get", params: { name: "search-docs" } });

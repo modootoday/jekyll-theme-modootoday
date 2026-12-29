@@ -4,6 +4,7 @@ require "json"
 require "uri"
 require_relative "../../build/marketplace/paths"
 require_relative "agent_card_jcs"
+require_relative "jcs/verify"
 
 module Modootoday
   module Check
@@ -92,6 +93,7 @@ module Modootoday
           ctx.errs << "#{target}: agent card protocolVersion must be a non-empty string" if doc.key?("protocolVersion") && !non_empty_str?(doc["protocolVersion"])
           validate_interfaces(ctx, target, doc["supportedInterfaces"], "supportedInterfaces") if doc.key?("supportedInterfaces")
           validate_signatures(ctx, target, doc["signatures"]) if doc.key?("signatures")
+          AgentCardJCS::Verify.verify_card(ctx, target, doc) if doc["signatures"].is_a?(Array)
         rescue JSON::ParserError => e
           ctx.errs << "#{target}: invalid agent card JSON (#{e.message.lines.first.to_s.strip})"
         end

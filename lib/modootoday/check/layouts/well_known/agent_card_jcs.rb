@@ -2,7 +2,7 @@
 
 require "json"
 require_relative "bot_auth"
-require_relative "agent_card_jcs_json"
+require_relative "jcs/json"
 
 module Modootoday
   module Check
