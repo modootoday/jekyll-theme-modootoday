@@ -1,9 +1,9 @@
 ---
 id: adr:modootoday/20261229104503
 title: "Complete standalone Rust static c: section parity and submodule reorganization"
-status: draft
+status: active
 created: 2026-12-29T10:45:00Z
-updated: 2026-12-29T10:45:00Z
+updated: 2026-12-29T11:10:00Z
 rel:
   governs: [crates/jekyll-modootoday-render, crates/jekyll-modootoday-cli]
   depends_on: [adr:modootoday/20261219133600, adr:modootoday/20261229011503, sot:modootoday/governance-and-conventions]
@@ -24,7 +24,7 @@ Reorganize the standalone Rust section renderers into a `sections/` subdirectory
    - `accordion`: `mt-c-accordion` and optional `data-accordion-exclusive`.
    - `split`: `div.mt-section-in > div.mt-section-body + div.mt-section-visual` with `side: start`, `ratio: 5:7`, and `visual: code` (`chrome: terminal` bar).
 3. **`BuildConfig`, cache digest, and CLI wiring:**
-   - Add serde-default optional `subscribe_action`, `subscribe_method`, `subscribe_field`, and `tabs_sync` to `BuildConfig`, `digest.rs`, `emit.rs`, and `jekyll-modootoday-cli` (zero new Cargo deps, `ABI_VERSION = 1`, `#![forbid(unsafe_code)]`).
+   - Add serde-default optional `subscribe_action`, `subscribe_method`, `subscribe_field`, and `tabs_sync` to `BuildConfig` (`crates/jekyll-modootoday-core/src/envelope.rs`), `cache.rs`, `digest.rs`, `flush.rs`, `worker.rs`, and `jekyll-modootoday-cli` (`build_cfg.rs`, `config_read.rs`) (zero new Cargo deps, `ABI_VERSION = 1`, `#![forbid(unsafe_code)]`).
 
 ## Consequences
 

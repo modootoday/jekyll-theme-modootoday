@@ -10,7 +10,7 @@ last_modified_at: 2026-12-28T20:38:04+00:00
 ---
 # Web Bot Auth, 에지 헤더, MCP Apps
 
-`v2.15.0`은 기본 빌드 출력이나 기본 GitHub Pages 호환성을 깨뜨리지 않으면서 2026년 웹·에이전트 표준용 선택형 확장 3종을 추가합니다.
+`v2.15.0`은 기본 빌드 출력이나 기본 GitHub Pages 호환성을 깨뜨리지 않으면서 2026년 웹·에이전트 표준용 선택형 확장 3종을 추가합니다. `v2.17.0`은 A2A 에이전트 카드 오프라인 OpenSSL JWS 검증과 엄격한 MCP 에지 `Origin`·프로토콜 버전·세션 ID 검증을 추가합니다.
 
 ## 1. Web Bot Auth 키 디렉터리(`layout: bot-auth`)
 
@@ -87,5 +87,21 @@ const response = applyEdgeHeaders(upstreamResponse, edgeHeaders);
 - `tools/list`가 `tool` 이름이 일치하는 도구에 `_meta.ui.resourceUri`를 붙입니다.
 
 URI는 `ui://`로 시작해 256자 이하여야 하며, 제어 문자·역슬래시·공백·쿼리·프래그먼트·`//`·`.`·`..` 없이 `[A-Za-z0-9._-]` 경로 세그먼트만 허용합니다.
+
+## 4. 오프라인 A2A JWS 검증(`well_known/jcs/verify.rb`)
+
+**2.17** `modootoday-check`는 `lib/modootoday/check/layouts/well_known/jcs/verify.rb`에서 Ruby 표준 라이브러리 `OpenSSL`만으로(`base64` require·외부 gem 없음) 빌드된 A2A 에이전트 카드의 분리형 RFC 8785 JCS/JWS 서명을 오프라인 검증합니다.
+
+- `EdDSA`(DER SPKI 기반 Ed25519 OKP JWK), `ES256`(P-256 EC JWK, 64바이트 IEEE P1363 `r||s` → DER), `ES384`(P-384 EC JWK, 96바이트 `r||s` → DER), `RS256`, `PS256`(`salt_length: :digest`, `mgf1_hash: "SHA256"`)을 지원합니다.
+- 공개 키는 `protected["jwk"]` 또는 `kid`가 일치하는 동일 사이트 `bot-auth` JWKS 디렉터리(`/.well-known/http-message-signatures-directory`)에서 찾습니다. 개인 키 멤버(`d`, `p`, `q`, `dp`, `dq`, `qi`, `oth`, `k`), 알고리즘 불일치, 유효하지 않은 서명을 거부합니다.
+- `protected_b64.b64url(JCS.canonicalize(card_without_signatures))` 입력으로 서명을 검증해 실패 시 오류로 보고하며, 오프라인에 일치하는 공개 키가 없을 때는 구조 검사 통과 상태를 유지합니다.
+
+## 5. 엄격한 MCP 에지 검증(`script/mcp/lib/origin.mjs`)
+
+**2.17** `script/mcp/lib/origin.mjs`(`script/mcp/lib/http.mjs`에서 사용)는 DNS 리바인딩, 프로토콜 다운그레이드, 헤더 인젝션으로부터 Streamable HTTP `/mcp` 엔드포인트를 보호합니다.
+
+- **`Origin`**: 형식 오류 출처, 비-`http(s)` 스킴, 사용자 정보, 제어 문자, `null`, `ALLOWED_ORIGINS` 내 와일드카드 `*` 항목을 거부하고 `ALLOWED_ORIGINS` 또는 요청 출처와의 정확한 일치를 요구합니다.
+- **`MCP-Protocol-Version`**: HTTP `POST /mcp`에서 명시적으로 보낸 미지원 프로토콜 버전을 조용히 낮추는 대신 HTTP `400` JSON-RPC 오류(`-32600`)로 거부합니다.
+- **`MCP-Session-Id`**: 선택형 세션 헤더에서 제어 문자, 비-ASCII 바이트, `128`바이트 초과 값을 HTTP `400`으로 거부합니다.
 
 관련 문서: [AI 에이전트 가이드](../../guides/agents.ko.md), [공개 API](../../reference/api.ko.md).

@@ -10,7 +10,7 @@ last_modified_at: 2026-12-28T20:38:04+00:00
 ---
 # Web Bot Auth、エッジヘッダー、MCP Apps
 
-`v2.15.0` では、既定のビルド出力やクラシック GitHub Pages 互換性を壊さずに、2026 年の Web・エージェント標準向け拡張 3 種をオプトインで追加します。
+`v2.15.0` では、既定のビルド出力やクラシック GitHub Pages 互換性を壊さずに、2026 年の Web・エージェント標準向け拡張 3 種をオプトインで追加します。`v2.17.0` では、A2A エージェントカードのオフライン OpenSSL JWS 検証と、厳格な MCP エッジ `Origin`・プロトコルバージョン・セッション ID 検証を追加します。
 
 ## 1. Web Bot Auth 鍵ディレクトリー（`layout: bot-auth`）
 
@@ -87,5 +87,21 @@ const response = applyEdgeHeaders(upstreamResponse, edgeHeaders);
 - `tools/list` で `tool` 名が一致するツールに `_meta.ui.resourceUri` が付与されます。
 
 URI は `ui://` で始まり 256 文字以内で、制御文字・バックスラッシュ・空白・クエリ・フラグメント・`//`・`.`・`..` を含まない `[A-Za-z0-9._-]` のパスセグメントのみ許可されます。
+
+## 4. オフライン A2A JWS 検証（`well_known/jcs/verify.rb`）
+
+**2.17** `modootoday-check` は、`lib/modootoday/check/layouts/well_known/jcs/verify.rb` で Ruby 標準ライブラリ `OpenSSL` のみ（`base64` require・外部 gem なし）を使い、ビルド済み A2A エージェントカードの分離 RFC 8785 JCS/JWS 署名をオフライン検証します。
+
+- `EdDSA`（DER SPKI 経由の Ed25519 OKP JWK）、`ES256`（P-256 EC JWK、64 バイト IEEE P1363 `r||s` → DER）、`ES384`（P-384 EC JWK、96 バイト `r||s` → DER）、`RS256`、`PS256`（`salt_length: :digest`、`mgf1_hash: "SHA256"`）に対応します。
+- 公開鍵は `protected["jwk"]` または `kid` が一致する同一サイトの `bot-auth` JWKS ディレクトリー（`/.well-known/http-message-signatures-directory`）から解決します。秘密鍵メンバー（`d`、`p`、`q`、`dp`、`dq`、`qi`、`oth`、`k`）、アルゴリズム不一致、不正な署名を拒否します。
+- `protected_b64.b64url(JCS.canonicalize(card_without_signatures))` を入力に検証し、失敗時はエラーを報告します。オフラインで一致する公開鍵が存在しない場合、構造検査の通過状態を維持します。
+
+## 5. 厳格な MCP エッジ検証（`script/mcp/lib/origin.mjs`）
+
+**2.17** `script/mcp/lib/origin.mjs`（`script/mcp/lib/http.mjs` から利用）は、DNS リバインディング、プロトコルダウングレード、ヘッダーインジェクションから Streamable HTTP `/mcp` エンドポイントを保護します。
+
+- **`Origin`**: 不正なオリジン、`http(s)` 以外のスキーム、ユーザー情報、制御文字、`null`、`ALLOWED_ORIGINS` 内のワイルドカード `*` を拒否し、`ALLOWED_ORIGINS` またはリクエストオリジンとの完全一致を必須とします。
+- **`MCP-Protocol-Version`**: HTTP `POST /mcp` で明示された未対応プロトコルバージョンを黙ってダウングレードせず、HTTP `400` JSON-RPC エラー（`-32600`）で拒否します。
+- **`MCP-Session-Id`**: 任意のセッションヘッダーについて、制御文字、非 ASCII バイト、`128` バイト超の値を HTTP `400` で拒否します。
 
 関連ページ: [AI エージェントガイド](../../guides/agents.ja.md)、[公開 API](../../reference/api.ja.md)。
