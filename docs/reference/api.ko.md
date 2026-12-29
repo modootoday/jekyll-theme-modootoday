@@ -2,7 +2,7 @@
 lang: ko
 permalink: /ko/reference/api/
 translation_of: true
-source_rev: sha256:e92eb2424db5
+source_rev: sha256:8d8dbe1b4f63
 nav_order: 10
 title: 공개 API
 description: 이 테마가 사이트용으로 문서화한 이름, 클래스, include, 파일을 정리합니다. 이들은 메이저 버전 안에서 그대로 유지되며, 바뀌는 방식도 설명합니다.
@@ -89,7 +89,7 @@ last_modified_at: 2026-12-28T20:38:04+00:00
 | 페이지 도구 | `details.mt-menu.mt-page-actions` | `summary`, `button[data-mt-act=copy\|ai]`, `button[data-mt-print-act]`(`page_actions.print`, `modootoday.print` 활성 시), `a[type="text/markdown"]`, 선택형 `page_actions.open_in` 링크(`claude`/`chatgpt`/`perplexity`) | `[open]` |
 | 에이전트·피드 표준 | `layout: rsl`, `layout: json-feed`, `layout: mcp-card`, `layout: api-catalog`, `layout: agent-card`, `layout: tdmrep`, `layout: bot-auth` | RSL 1.0 `rsl.xml`(`xmlns="https://rslstandard.org/rsl"`), JSON Feed 1.1, `.well-known/mcp.json` / `.well-known/mcp/server-card.json`(`format: sep-1649`), RFC 9727 `/.well-known/api-catalog`, A2A `/.well-known/agent-card.json`, W3C `/.well-known/tdmrep.json`, RFC 9421 `/.well-known/http-message-signatures-directory` | `robots.html` `license:` 및 `content_signal:`(`ai_train`, `search`, `ai_input`); `script/edge/headers.mjs`(`Content-Usage`, `Content-Signal`, `Speculation-Rules`, `Use-As-Dictionary`, `Link`); `script/mcp/lib/apps.mjs`(`ui://`, `_meta.ui.resourceUri`, HTML 기본 `_meta.ui.csp`); `agent_card_jcs`(`lib/modootoday/check/layouts/well_known/agent_card_jcs.rb`) |
 | 코드 주석 | `.mt-code-title`, `pre.mt-code-focus`, `pre.mt-code-lines`, `.mt-cl` | `.mt-cl-add`, `.mt-cl-del`, `.mt-cl-hl`, `.mt-cl-focus`, `mark.mt-cw` | `modootoday.code_annotations`, `modootoday.code_line_numbers`(기본 `false`; Liquid·Rust `TransformRequest` 패리티, JS 없음) |
-| CSS 캐러셀 | `@supports selector(::scroll-marker)` | `::scroll-marker-group`, `::scroll-marker`, `::scroll-button(left)`, `::scroll-button(right)` | `c: gallery`(`_gallery.scss`)와 `layout: slides`(`_slides-deck.scss`)의 점진적 무스크립트 향상(`:target-current`, `forced-colors: active`) |
+| CSS 캐러셀 | `@supports (scroll-marker-group: after)` | `::scroll-marker-group`, `::scroll-marker`, `::scroll-button(left)`, `::scroll-button(right)` | `c: gallery`(`_gallery.scss`)와 `layout: slides`(`_slides-deck.scss`)의 점진적 무스크립트 향상(`:target-current`, `forced-colors: active`) |
 | 인쇄 확장 | `caption[data-table-label]`, `[data-mt-pdf-toc]` | `[data-mt-toc-target="<id>"] .mt-toc-page`, `.mt-workbook-meta`(`print: workbook`) | `tables:`(`print.table`), `edition:`, `modootoday.print.{header,pdf}` |
 | Search v2와 역링크 | `search.mt-search`, `.mt-backlinks`, `.mt-bl-graph`, `.mt-link-preview` | `assets/js/modootoday/chrome/search/{loader,query,fuzzy,rank,facets,hybrid}.js`, `assets/js/modootoday/doc/{link-preview,backlinks-graph}.js` | `[data-fuzzy]`, `[data-synonyms]`, `[data-facets]`, `[data-search-hybrid="1"]`, `modootoday.search.hybrid`, `modootoday.backlinks`, `modootoday.backlinks_graph`, `modootoday.link_preview`, `layout: changelog-feed`, `asset_version: hash` |
 | 샌드박스 코드 실행기 | `[data-code-run]` | `assets/js/modootoday/content/code-run.js`, `pre.mt-code-run-out[role=status]`, `iframe.mt-code-run-frame[sandbox="allow-scripts"]` | `modootoday.code_run`, Trusted Types `modootoday-code-run`, `[data-code-run-ready]` |

@@ -2,7 +2,7 @@
 lang: ja
 permalink: /ja/reference/api/
 translation_of: true
-source_rev: sha256:e92eb2424db5
+source_rev: sha256:8d8dbe1b4f63
 nav_order: 10
 title: 公開 API
 description: このテーマがサイト向けに文書化している名前、クラス、include、ファイルをまとめます。メジャーバージョンの中では変わらず、変わるときの決まりも説明します。
@@ -89,7 +89,7 @@ last_modified_at: 2026-12-28T20:38:04+00:00
 | ページの操作 | `details.mt-menu.mt-page-actions` | `summary`、`button[data-mt-act=copy\|ai]`、`button[data-mt-print-act]`（`page_actions.print`、`modootoday.print` 有効時）、`a[type="text/markdown"]`、任意の `page_actions.open_in` リンク（`claude`/`chatgpt`/`perplexity`） | `[open]` |
 | エージェント・フィード標準 | `layout: rsl`、`layout: json-feed`、`layout: mcp-card`、`layout: api-catalog`、`layout: agent-card`、`layout: tdmrep`、`layout: bot-auth` | RSL 1.0 `rsl.xml`（`xmlns="https://rslstandard.org/rsl"`）、JSON Feed 1.1、`.well-known/mcp.json` / `.well-known/mcp/server-card.json`（`format: sep-1649`）、RFC 9727 `/.well-known/api-catalog`、A2A `/.well-known/agent-card.json`、W3C `/.well-known/tdmrep.json`、RFC 9421 `/.well-known/http-message-signatures-directory` | `robots.html` `license:` および `content_signal:`（`ai_train`、`search`、`ai_input`）、`script/edge/headers.mjs`（`Content-Usage`、`Content-Signal`、`Speculation-Rules`、`Use-As-Dictionary`、`Link`）、`script/mcp/lib/apps.mjs`（`ui://`、`_meta.ui.resourceUri`、HTML 既定 `_meta.ui.csp`）、`agent_card_jcs`（`lib/modootoday/check/layouts/well_known/agent_card_jcs.rb`） |
 | コード注釈 | `.mt-code-title`、`pre.mt-code-focus`、`pre.mt-code-lines`、`.mt-cl` | `.mt-cl-add`、`.mt-cl-del`、`.mt-cl-hl`、`.mt-cl-focus`、`mark.mt-cw` | `modootoday.code_annotations`・`modootoday.code_line_numbers`（既定 `false`、Liquid・Rust `TransformRequest` パリティ、JS なし） |
-| CSS カルーセル | `@supports selector(::scroll-marker)` | `::scroll-marker-group`、`::scroll-marker`、`::scroll-button(left)`、`::scroll-button(right)` | `c: gallery`（`_gallery.scss`）と `layout: slides`（`_slides-deck.scss`）の JS なし段階的拡張（`:target-current`、`forced-colors: active`） |
+| CSS カルーセル | `@supports (scroll-marker-group: after)` | `::scroll-marker-group`、`::scroll-marker`、`::scroll-button(left)`、`::scroll-button(right)` | `c: gallery`（`_gallery.scss`）と `layout: slides`（`_slides-deck.scss`）の JS なし段階的拡張（`:target-current`、`forced-colors: active`） |
 | 印刷拡張 | `caption[data-table-label]`、`[data-mt-pdf-toc]` | `[data-mt-toc-target="<id>"] .mt-toc-page`、`.mt-workbook-meta`（`print: workbook`） | `tables:`（`print.table`）、`edition:`、`modootoday.print.{header,pdf}` |
 | Search v2 とバックリンク | `search.mt-search`、`.mt-backlinks`、`.mt-bl-graph`、`.mt-link-preview` | `assets/js/modootoday/chrome/search/{loader,query,fuzzy,rank,facets,hybrid}.js`、`assets/js/modootoday/doc/{link-preview,backlinks-graph}.js` | `[data-fuzzy]`、`[data-synonyms]`、`[data-facets]`、`[data-search-hybrid="1"]`、`modootoday.search.hybrid`、`modootoday.backlinks`、`modootoday.backlinks_graph`、`modootoday.link_preview`、`layout: changelog-feed`、`asset_version: hash` |
 | サンドボックスコード実行 | `[data-code-run]` | `assets/js/modootoday/content/code-run.js`、`pre.mt-code-run-out[role=status]`、`iframe.mt-code-run-frame[sandbox="allow-scripts"]` | `modootoday.code_run`、Trusted Types `modootoday-code-run`、`[data-code-run-ready]` |

@@ -2,7 +2,7 @@
 lang: ja
 permalink: /ja/guides/agents/
 translation_of: true
-source_rev: sha256:ce4c4a3053a5
+source_rev: sha256:87908f74f7a0
 nav_order: 60
 title: AI エージェント
 description: ページごとの Markdown 版、URL エイリアス、llms.txt、llms-full.txt を公開し、AI エージェントがサイトを書いたとおりに読めるようにします。

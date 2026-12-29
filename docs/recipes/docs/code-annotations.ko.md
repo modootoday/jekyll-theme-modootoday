@@ -1,7 +1,7 @@
 ---
 lang: ko
 permalink: /ko/recipes/docs/code-annotations/
-source_rev: sha256:c15c36560cd0
+source_rev: sha256:5169e0ec8057
 translation_of: true
 nav_order: 130
 title: 코드 주석

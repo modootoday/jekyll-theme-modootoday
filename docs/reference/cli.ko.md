@@ -2,7 +2,7 @@
 lang: ko
 permalink: /ko/reference/cli/
 translation_of: true
-source_rev: sha256:7fa618ec60f9
+source_rev: sha256:8d3dff8ad139
 nav_order: 20
 title: 명령줄
 description: modootoday-check, modootoday-stubs, modootoday-marketplace의 모든 옵션과 각 종료 코드의 뜻을 정리합니다.

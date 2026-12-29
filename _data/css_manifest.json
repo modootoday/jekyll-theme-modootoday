@@ -614,7 +614,7 @@
       ]
     },
     "/assets/css/modootoday/doc/slides.css": {
-      "hash": "d2c47a62e0e3",
+      "hash": "2d137771a175",
       "bytes": 297,
       "deps": [
         "_sass/modootoday/_settings.scss",
@@ -862,7 +862,7 @@
       ]
     },
     "/assets/css/modootoday/showcase/gallery.css": {
-      "hash": "68d87f48f204",
+      "hash": "b7189e19115c",
       "bytes": 275,
       "deps": [
         "_sass/modootoday/_settings.scss",

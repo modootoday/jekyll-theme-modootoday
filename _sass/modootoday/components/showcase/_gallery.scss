@@ -12,7 +12,7 @@
   .mt-lightbox-close { display: inline-flex; align-items: center; min-height: 2.5rem; padding: 0 1rem; border-radius: 999px; background: #fff; color: #111; font-weight: 600; text-decoration: none; }
   @media (prefers-reduced-motion: reduce) { .mt-gallery-thumb img { transition: none; } }
   // Progressive CSS Carousel (adr:modootoday/20261229011505); older browsers keep the grid above.
-  @supports #{unquote("selector(::scroll-marker)")} {
+  @supports (scroll-marker-group: after) {
     .mt-c-gallery > ul { grid-auto-flow: column; grid-template-columns: none; grid-auto-columns: minmax(12rem, 1fr); overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; scroll-marker-group: after; }
     .mt-c-gallery > ul > li { scroll-snap-align: start; }
     .mt-c-gallery > ul::scroll-marker-group { display: flex; justify-content: center; gap: .25rem; margin-top: .5rem; }

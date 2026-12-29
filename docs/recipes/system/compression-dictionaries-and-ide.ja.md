@@ -1,6 +1,7 @@
 ---
 lang: ja
 permalink: /ja/recipes/system/compression-dictionaries-and-ide/
+source_rev: sha256:861bf55b1d8b
 translation_of: true
 nav_order: 140
 title: 圧縮辞書と IDE スキーマ

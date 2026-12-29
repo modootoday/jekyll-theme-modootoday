@@ -42,7 +42,8 @@ class CarouselAndAcademicTest < Minitest::Test
   BIB
 
   def assert_carousel_rules(src, label)
-    assert_includes src, 'unquote("selector(::scroll-marker)")', "#{label}: Ruby Sass-safe @supports"
+    assert_includes src, "@supports (scroll-marker-group: after)", "#{label}: Ruby Sass-safe @supports"
+    refute_match(/@supports\s+selector\(|unquote\("selector\(/, src, "#{label}: no forbidden @supports selector()")
     assert_includes src, "scroll-marker-group: after", "#{label}: marker group after"
     assert_includes src, "::scroll-marker", "#{label}: scroll-marker pseudo"
     assert_includes src, ":target-current", "#{label}: target-current state"
@@ -82,7 +83,8 @@ class CarouselAndAcademicTest < Minitest::Test
     }.each do |name, imp|
       scss = "$mt-css-layers: true;\n@import \"modootoday/sheet\";\n@import \"#{imp}\";\n"
       css = Sass::Engine.new(scss, syntax: :scss, load_paths: [File.join(ROOT, "_sass")], style: :compressed).render
-      assert_includes css, "@supports selector(::scroll-marker){", "#{name}: compiled @supports"
+      assert_includes css, "@supports (scroll-marker-group: after){", "#{name}: compiled @supports"
+      refute_match(/@supports\s+selector\(/, css, "#{name}: no forbidden @supports selector()")
       assert_includes css, '::scroll-button(left){content:"‹" / "Previous"}', "#{name}: left alt"
       assert_includes css, '::scroll-button(right){content:"›" / "Next"}', "#{name}: right alt"
       assert_includes css, "forced-color-adjust:none", "#{name}: forced-color-adjust"

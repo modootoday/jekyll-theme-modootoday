@@ -1,6 +1,7 @@
 ---
 lang: ko
 permalink: /ko/recipes/system/compression-dictionaries-and-ide/
+source_rev: sha256:861bf55b1d8b
 translation_of: true
 nav_order: 140
 title: 압축 사전과 IDE 스키마
