@@ -23,35 +23,29 @@ pub(crate) fn process_page(
 ) -> Result<Option<PageOutcome>> {
     let base = norm_baseurl(&cfg.baseurl);
     let stat = (f.mtime_secs, f.mtime_nanos, f.size);
-    if !force_theme {
-        if let Some(prev) = cache.get(&f.rel_path) {
-            if prev.fast_matches(stat, cfg, &base, &dims.digest)
-                && (prev.fallback || output_present(dst, &prev.url, cfg.emit_twins, cfg.flat_urls))
-            {
-                return Ok(Some(PageOutcome {
-                    work: work_from_meta(&f.rel_path, prev, true),
-                    cache_meta: None,
-                    pending: None,
-                }));
-            }
-        }
+    let prev = (!force_theme).then(|| cache.get(&f.rel_path)).flatten();
+    let ready = |p: &CachedPageMeta| {
+        p.fallback || output_present(dst, &p.url, cfg.emit_twins, cfg.flat_urls)
+    };
+    if let Some(p) = prev.filter(|p| p.fast_matches(stat, cfg, &base, &dims.digest) && ready(p)) {
+        return Ok(Some(PageOutcome {
+            work: work_from_meta(&f.rel_path, p, true),
+            cache_meta: None,
+            pending: None,
+        }));
     }
     let raw = src.read_utf8(&f.rel_path, MAX_MD_BYTES)?;
     let raw_bytes = raw.as_bytes();
-    if !force_theme {
-        if let Some(prev) = cache.get(&f.rel_path) {
-            if prev.content_matches(raw_bytes, cfg, &base, &dims.digest)
-                && (prev.fallback || output_present(dst, &prev.url, cfg.emit_twins, cfg.flat_urls))
-            {
-                let mut updated = prev.clone();
-                (updated.mtime_secs, updated.mtime_nanos) = (f.mtime_secs, f.mtime_nanos);
-                return Ok(Some(PageOutcome {
-                    work: work_from_meta(&f.rel_path, &updated, true),
-                    cache_meta: Some(updated),
-                    pending: None,
-                }));
-            }
-        }
+    if let Some(p) =
+        prev.filter(|p| p.content_matches(raw_bytes, cfg, &base, &dims.digest) && ready(p))
+    {
+        let mut updated = p.clone();
+        (updated.mtime_secs, updated.mtime_nanos) = (f.mtime_secs, f.mtime_nanos);
+        return Ok(Some(PageOutcome {
+            work: work_from_meta(&f.rel_path, &updated, true),
+            cache_meta: Some(updated),
+            pending: None,
+        }));
     }
     let (meta, body) = parse_front_matter(&raw);
     if meta.draft || !meta.published {
@@ -60,33 +54,37 @@ pub(crate) fn process_page(
     let fm_hdr = extract_fm_header(&raw, body);
     let (url, html_rel, twin_rel) =
         resolve_page_paths(&f.rel_path, &meta.permalink, cfg.flat_urls, cfg.shard_depth);
-    let sec_src = if cfg.flat_urls && cfg.shard_depth > 0 {
-        f.rel_path.as_str()
+    let p = &f.rel_path;
+    let src_s = if cfg.flat_urls && cfg.shard_depth > 0 {
+        p
     } else {
         url.trim_start_matches('/')
     };
-    let section = sec_src
+    let section = src_s
         .split('/')
         .find(|s| !s.is_empty())
         .unwrap_or("docs")
         .to_owned();
     let lang = if meta.lang.is_empty() {
-        cfg.lang.clone()
+        &cfg.lang
     } else {
-        meta.lang.clone()
-    };
+        &meta.lang
+    }
+    .clone();
     let title = if meta.title.is_empty() {
-        url.clone()
+        &url
     } else {
-        meta.title.clone()
-    };
+        &meta.title
+    }
+    .clone();
     let (sitemap, search) = (meta.sitemap && !meta.noindex, meta.search && !meta.noindex);
     let fallback = needs_jekyll_fallback(&meta.layout, body) || has_dynamic_front_matter(fm_hdr);
     let (links, search_text, headings, pending) = if fallback {
         (Vec::new(), String::new(), Vec::new(), None)
     } else {
+        let flags = (cfg.code_annotations, cfg.code_line_numbers);
         let (body_html, links, r_headings) =
-            render_native_body(&f.rel_path, &url, body, fm_hdr, &dims.map, &base);
+            render_native_body(&f.rel_path, &url, body, fm_hdr, &dims.map, &base, flags);
         if cfg.emit_twins {
             write_buffered(dst, &twin_rel, body.as_bytes())?;
         }
@@ -141,6 +139,8 @@ pub(crate) fn process_page(
         baseurl: base,
         site_url: cfg.site_url.clone(),
         image_dims_digest: dims.digest.clone(),
+        code_annotations: cfg.code_annotations,
+        code_line_numbers: cfg.code_line_numbers,
     };
     Ok(Some(PageOutcome {
         work: work_from_meta(&f.rel_path, &entry, false),

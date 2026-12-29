@@ -51,6 +51,10 @@ pub struct CachedPageMeta {
     pub site_url: String,
     #[serde(default)]
     pub image_dims_digest: String,
+    #[serde(default)]
+    pub code_annotations: bool,
+    #[serde(default)]
+    pub code_line_numbers: bool,
 }
 
 #[derive(Debug, Default, Clone, Serialize, Deserialize)]

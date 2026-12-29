@@ -16,6 +16,8 @@ impl CachedPageMeta {
             && (self.emit_twins, self.flat_urls) == (cfg.emit_twins, cfg.flat_urls)
             && (self.shard_depth, self.emit_search, self.theme_shell)
                 == (cfg.shard_depth.min(2), cfg.emit_search, cfg.theme_shell)
+            && (self.code_annotations, self.code_line_numbers)
+                == (cfg.code_annotations, cfg.code_line_numbers)
             && self.preset == cfg.preset
             && self.baseurl == base
             && self.image_dims_digest == dims_digest
@@ -50,10 +52,11 @@ pub(crate) fn render_native_body(
     body: &str,
     fm_hdr: &str,
     image_dims: &BTreeMap<String, [u32; 2]>,
-    baseurl: &str,
+    base: &str,
+    code_flags: (bool, bool),
 ) -> (String, Vec<String>, Vec<RenderedHeading>) {
     let r = jekyll_modootoday_markdown::render_with_meta(rel_path, body);
-    let html = crate::emit::maybe_transform(r.html, image_dims, baseurl, page_url);
+    let html = crate::emit::maybe_transform(r.html, image_dims, page_url, base, code_flags);
     let body_html = if fm_hdr.contains("sections:") {
         crate::standalone::pages::render_page_sections(&html, fm_hdr)
     } else {

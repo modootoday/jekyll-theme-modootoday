@@ -117,6 +117,8 @@ fn emit_feeds_pipeline_warm_skip_and_digest_invalidation() {
         preset: String::new(),
         cache_dir: Some(cache.display().to_string()),
         llms_full_max_pages: 100,
+        code_annotations: false,
+        code_line_numbers: false,
     };
 
     // With emit_feeds: false, feeds are not written.
@@ -238,6 +240,8 @@ fn v211_scss_skip_css_dir_twins_drafts_vectors_nav_and_rtl() {
         preset: String::new(),
         cache_dir: Some(cache.display().to_string()),
         llms_full_max_pages: 100,
+        code_annotations: false,
+        code_line_numbers: false,
     };
     let r1 = build_site(&cfg).unwrap();
     assert_eq!(r1.stats.total_pages, 1);

@@ -37,6 +37,8 @@ fn cfg_for(src: &std::path::Path, dst: &std::path::Path, cache: &std::path::Path
         preset: String::new(),
         cache_dir: Some(cache.display().to_string()),
         llms_full_max_pages: 100,
+        code_annotations: false,
+        code_line_numbers: false,
     }
 }
 

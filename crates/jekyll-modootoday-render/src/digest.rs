@@ -125,6 +125,8 @@ pub(crate) fn compute_global_digest(
         cfg.emit_feeds as u8,
         cfg.emit_vectors as u8,
         cfg.theme_shell as u8,
+        cfg.code_annotations as u8,
+        cfg.code_line_numbers as u8,
     ]);
     for i in order {
         let w = &works[i];

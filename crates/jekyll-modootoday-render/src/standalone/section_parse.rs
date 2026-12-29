@@ -1,13 +1,18 @@
 use jekyll_modootoday_core::escape_html;
 
 use crate::standalone::sections::{is_supported_component, SectionSpec};
+use crate::standalone::sections_showcase::slugify;
 
 pub(crate) fn exclusive_attr(spec: &SectionSpec, idx1: usize) -> String {
     match spec.exclusive.as_deref() {
         Some("true") => {
             let fb = idx1.to_string();
-            let base = spec.name.as_deref().filter(|n| !n.is_empty());
-            format!(" name=\"mt-x-{}\"", slugify(base.unwrap_or(&fb)))
+            let base = spec
+                .name
+                .as_deref()
+                .filter(|n| !n.is_empty())
+                .unwrap_or(&fb);
+            format!(" name=\"mt-x-{}\"", slugify(base))
         }
         Some(g) if !g.is_empty() && !g.eq_ignore_ascii_case("false") => {
             format!(" name=\"mt-x-{}\"", escape_html(g))
@@ -69,38 +74,22 @@ fn parse_sections_impl(yaml: &str, strict: bool) -> Option<Vec<SectionSpec>> {
     Some(out)
 }
 
-pub(crate) fn slugify(s: &str) -> String {
-    let (mut out, mut dash) = (String::with_capacity(s.len()), false);
-    for ch in s.chars().flat_map(|c| c.to_lowercase()) {
-        if ch.is_ascii_alphanumeric() {
-            out.push(ch);
-            dash = false;
-        } else if !out.is_empty() && !dash {
-            out.push('-');
-            dash = true;
-        }
-    }
-    out.trim_end_matches('-').to_owned()
-}
-
 fn parse_item(raw: &str, strict: bool) -> Option<SectionSpec> {
     let mut spec = SectionSpec::default();
     if let Some(inner) = raw.strip_prefix('{').and_then(|r| r.strip_suffix('}')) {
-        for p in split_top_level(inner) {
-            if !apply_kv(&mut spec, p) && strict {
-                return None;
-            }
-        }
-    } else if raw.contains(':') {
-        if !apply_kv(&mut spec, raw) && strict {
-            return None;
-        }
-    } else if strict && raw.contains(['{', '}']) {
-        return None;
-    } else {
-        let n = raw.trim().trim_matches(['"', '\'']);
-        spec.name = (!n.is_empty()).then(|| n.to_owned());
+        return split_top_level(inner)
+            .into_iter()
+            .all(|p| apply_kv(&mut spec, p) || !strict)
+            .then_some(spec);
     }
+    if raw.contains(':') {
+        return (apply_kv(&mut spec, raw) || !strict).then_some(spec);
+    }
+    if strict && raw.contains(['{', '}']) {
+        return None;
+    }
+    let n = raw.trim().trim_matches(['"', '\'']);
+    spec.name = (!n.is_empty()).then(|| n.to_owned());
     Some(spec)
 }
 
@@ -113,11 +102,16 @@ fn apply_kv(spec: &mut SectionSpec, pair: &str) -> bool {
     match k.trim() {
         "c" => spec.component = opt,
         "name" => spec.name = opt,
-        "cols" => return val.parse().map(|n| spec.cols = Some(n)).is_ok(),
         "exclusive" => spec.exclusive = opt,
         "badge" => spec.badge = opt,
+        "cols" => return val.parse().map(|n| spec.cols = Some(n)).is_ok(),
         "collapse" => return val.parse().map(|b| spec.collapse = b).is_ok(),
         "open" => return val.parse().map(|b| spec.open = b).is_ok(),
+        "recommended" => {
+            let n = val.parse().ok().filter(|&x| x > 0);
+            spec.recommended = n;
+            return n.is_some();
+        }
         _ => return false,
     }
     true

@@ -6,10 +6,12 @@ use crate::emit::write_buffered;
 use crate::shell::norm_baseurl;
 use crate::standalone::image_dims::parse_yaml_scalar;
 use crate::standalone::pages::dir_attr;
+use crate::standalone::shortlinks_ops::{
+    has_ctrl, is_valid_short_id, prune_shortlinks, redirect_copy, validate_target, STUB_MARKER,
+};
 
 pub(crate) const SHORTLINKS_REL: &str = "_data/shortlinks.yml";
 const MAX_SHORTLINKS_BYTES: u64 = 4 * 1024 * 1024;
-const MOVED: &str = "This page has moved.";
 
 #[derive(Debug, Clone, Default)]
 pub(crate) struct Shortlinks {
@@ -19,9 +21,6 @@ pub(crate) struct Shortlinks {
 
 fn err_in(m: &str) -> EngineError {
     EngineError::InvalidInput(m.into())
-}
-fn has_ctrl(s: &str) -> bool {
-    s.bytes().any(|b| b < 0x20 || b == 0x7f)
 }
 
 /// Loads optional `_data/shortlinks.yml` from `src`, rejecting symlinks and unsafe entries.
@@ -103,35 +102,23 @@ pub(crate) fn render_redirect_html(cfg: &BuildConfig, target: &str) -> String {
         escape_html(&to),
         escape_html(abs),
     );
+    let (moved, link_txt) = redirect_copy(lang);
     format!(
-        "<!doctype html>\n<html lang=\"{l}\"{dir}>\n<head>\n<meta charset=\"utf-8\">\n\
-         <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n\
-         <title>{MOVED}</title>\n<meta name=\"robots\" content=\"noindex\">\n\
+        "<!doctype html>\n<html lang=\"{l}\"{dir}>\n<head>\n{STUB_MARKER}\n\
+         <meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n\
+         <title>{moved}</title>\n<meta name=\"robots\" content=\"noindex\">\n\
          <link rel=\"canonical\" href=\"{a}\">\n<meta http-equiv=\"refresh\" content=\"0; url={t}\">\n\
-         </head>\n<body>\n<p>{MOVED} <a href=\"{t}\">Continue to the new page</a></p>\n</body>\n</html>"
+         </head>\n<body>\n<p>{moved} <a href=\"{t}\">{link_txt}</a></p>\n</body>\n</html>"
     )
 }
 
-/// Emits static `/s/<id>/index.html` redirect stubs through `SafeRoot`.
+/// Emits static `/s/<id>/index.html` redirect stubs and prunes stale ones through `SafeRoot`.
 pub(crate) fn write_shortlinks(dst: &SafeRoot, cfg: &BuildConfig, sl: &Shortlinks) -> Result<()> {
     sl.entries.iter().try_for_each(|(id, target)| {
         let html = render_redirect_html(cfg, target);
         write_buffered(dst, &format!("s/{id}/index.html"), html.as_bytes())
-    })
-}
-
-fn validate_target(t: &str) -> Result<()> {
-    let path = t.split(['?', '#']).next().unwrap_or(t);
-    let bad = t.is_empty()
-        || !t.starts_with('/')
-        || t.starts_with("//")
-        || has_ctrl(t)
-        || t.contains('\\')
-        || path.to_ascii_lowercase().contains("%2e%2e")
-        || path.split('/').any(|s| s == "..");
-    (!bad)
-        .then_some(())
-        .ok_or_else(|| EngineError::UnsafePath(format!("unsafe target: {t:?}")))
+    })?;
+    prune_shortlinks(dst, &sl.entries)
 }
 
 fn parse_short_id(v: &str) -> Result<String> {
@@ -141,10 +128,7 @@ fn parse_short_id(v: &str) -> Result<String> {
     let Some(id) = v.strip_prefix("/s/").and_then(|s| s.strip_suffix('/')) else {
         return Err(err_in(v));
     };
-    let ok = (2..=32).contains(&id.len())
-        && id.as_bytes()[0] != b'-'
-        && id
-            .bytes()
-            .all(|c| c.is_ascii_lowercase() || c.is_ascii_digit() || c == b'-');
-    ok.then(|| id.to_owned()).ok_or_else(|| err_in(id))
+    is_valid_short_id(id)
+        .then(|| id.to_owned())
+        .ok_or_else(|| err_in(id))
 }

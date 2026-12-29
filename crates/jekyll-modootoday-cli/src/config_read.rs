@@ -10,6 +10,8 @@ pub(crate) struct SiteDefaults {
     pub lang: Option<String>,
     pub baseurl: Option<String>,
     pub preset: Option<String>,
+    pub code_annotations: Option<bool>,
+    pub code_line_numbers: Option<bool>,
 }
 
 /// Pure-safe minimal reader for top-level `title:`, `lang:`, `baseurl:`, and `modootoday.preset:`.
@@ -64,17 +66,28 @@ pub(crate) fn parse_site_defaults(text: &str) -> SiteDefaults {
             }
             if indent == modootoday_indent {
                 if let Some((key, val)) = trimmed.split_once(':') {
-                    if key.trim() == "preset" {
-                        let v = clean_yaml_scalar(val);
-                        if !v.is_empty() {
-                            out.preset = Some(v);
-                        }
+                    let v = clean_yaml_scalar(val);
+                    match key.trim() {
+                        "preset" if !v.is_empty() => out.preset = Some(v),
+                        "code_annotations" => out.code_annotations = parse_yaml_bool(&v),
+                        "code_line_numbers" => out.code_line_numbers = parse_yaml_bool(&v),
+                        _ => {}
                     }
                 }
             }
         }
     }
     out
+}
+
+fn parse_yaml_bool(s: &str) -> Option<bool> {
+    if s.eq_ignore_ascii_case("true") {
+        Some(true)
+    } else if s.eq_ignore_ascii_case("false") {
+        Some(false)
+    } else {
+        None
+    }
 }
 
 fn clean_yaml_scalar(raw: &str) -> String {

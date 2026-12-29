@@ -63,6 +63,8 @@ pub(crate) fn make_build_cfg(
         preset: f.preset.clone().or(defs.preset).unwrap_or_default(),
         cache_dir: None,
         llms_full_max_pages: 2000,
+        code_annotations: defs.code_annotations.unwrap_or(false),
+        code_line_numbers: defs.code_line_numbers.unwrap_or(false),
     }
 }
 
