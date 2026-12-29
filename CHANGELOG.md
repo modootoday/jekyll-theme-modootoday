@@ -6,6 +6,21 @@ The content rules have their own version header (`md-components v1`) in [RULES.m
 
 ## [Unreleased]
 
+### Added
+
+- Add RFC 9842 dictionary headers, A2A JCS verifier, and IDE schema CLI
+- Add standalone code_annotations, shortlink pruning, and showcase c: sections
+- Add zero-JS line numbers, code titles, and word highlights
+- Add progressive CSS Carousel and academic Chicago/ipynb parity
+
+### Changed
+
+- Update EN/KO/JA guides, add RFC 9842/IDE recipe, promote 5 ADRs
+
+### Fixed
+
+- Close v2.15 P2 gaps across MCP Apps, css-manifest, registry, and AAA
+
 ## [2.15.0] - 2026-12-28
 
 Visual: install pins update to `2.15.0` across docs home and install guides; docs `reference/changelog` gains the 2.15.0 entry; docs `guides/configuration` grows for the `2.15` `code_annotations` and `build` rows; no unintended visual changes to starter demos.

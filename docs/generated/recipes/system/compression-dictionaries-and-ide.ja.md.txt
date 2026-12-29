@@ -1,0 +1,7 @@
+---
+layout: twin
+twin_of: compression-dictionaries-and-ide.ja.md
+lang: ja
+path: recipes/system/compression-dictionaries-and-ide.ja.md.txt
+permalink: /ja/recipes/system/compression-dictionaries-and-ide/index.md
+---

@@ -97,7 +97,7 @@
     }
   }
   // Progressive CSS Carousel (adr:modootoday/20261229011505); older browsers keep the layout above.
-  @supports #{unquote("selector(::scroll-marker)")} {
+  @supports (scroll-marker-group: after) {
     .mt-slides:not([data-mt-slides-mode="overview"]) .mt-slides-deck { flex-direction: row; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; scroll-marker-group: after; }
     .mt-slides:not([data-mt-slides-mode="overview"]) .mt-slide { flex: 0 0 100%; scroll-snap-align: start; }
     .mt-slides-deck::scroll-marker-group { display: flex; justify-content: center; gap: .25rem; margin-top: .5rem; }

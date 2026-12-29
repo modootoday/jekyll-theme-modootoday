@@ -2,7 +2,7 @@
 lang: ko
 permalink: /ko/reference/roadmap/
 translation_of: true
-source_rev: sha256:d5f08556b27e
+source_rev: sha256:c2660621cefe
 nav_order: 50
 title: 로드맵
 description: 테마가 지금 지원하는 것, 동작하는 환경과 버전, 다음에 계획한 작업의 주제를 정리합니다. 작업 진행은 저장소의 이슈에서 따라갈 수 있습니다.
@@ -58,7 +58,7 @@ last_modified_at: 2026-12-28T20:38:04+00:00
 - `2.14.0` v2.13 마감, OpenAPI 3.2, A2A v1.0, 무스크립트 소셜 댓글, 단축 링크: CI JS 테스트 글롭(`test/js/doc/backlinks-global.test.js`), 32개 로캘 `backlinks-global` i18n, `math.html`/`figures.rb` 보강, Rust `_data/image_dims.yml` 및 네이티브 `c:` 섹션 연결, OpenAPI 3.2 `QUERY`/`itemSchema`/계층형 `tags`, A2A Agent Card v1.0 `supportedInterfaces`·JWS `signatures`, 무스크립트 클릭-투-로드 Bluesky/Mastodon 댓글(`provider: bluesky | mastodon`), 결정론적 `modootoday-stubs SRC --shortlinks`(`s/<id>/index.html` + `_data/shortlinks.yml` + "단축 링크 복사"), 주간 `maintenance.yml.erb` 워크플로 레시피.
 - `2.14.1` 패치 수정: `c: filetree` `<details><summary>` WCAG 2.2 SC 2.5.8 터치 대상 크기(`min-block-size: 1.5rem`, `line-height: 1.75`), 선형 순수 Liquid 인라인 정적 `$...$` 수식 렌더링, Liquid·Rust `image_dims`의 `page.url` 기준 상대 `../` 이미지 경로 해석.
 - `2.15.0` Track B 패리티, 단독 섹션·단축 링크, 코드 주석, 에지·에이전트 표준: `TransformBridge`의 `image_dims`/`baseurl`/`page_url`/`code_annotations` 전달 및 8개 JS gzip 상한 조정(`adr:modootoday/20261228194501`), 단독 Rust `c:` 섹션 5종(`filetree`, `details`, `quote`, `cta`, `timeline`) 및 `/s/<id>/index.html` 단축 링크 리디렉션(`adr:modootoday/20261228194502`), 구문을 보존하는 선택형 `modootoday.code_annotations: true`(`[!code ++]`, `[!code --]`, `[!code highlight]`, `[!code focus]`, Liquid/Rust 패리티, JS 없음; `adr:modootoday/20261228194503`), 선언형 `script/edge/headers.mjs`·선택형 `layout: bot-auth`(RFC 9421 JWKS 디렉터리)·MCP Apps `ui://` 메타데이터(`script/mcp/lib/apps.mjs`; `adr:modootoday/20261228194504`).
-- `2.16.0` v2.15 P2 마감, Expressive Code DX, Rust 단독 패리티, RFC 9842/JCS/IDE CLI, CSS 캐러셀, 학술 패리티: MCP Apps `initialize` `capabilities.ui: {}`·`mimeType` 허용 목록·HTML 기본 `_meta.ui.csp`, `css-manifest.mjs` Liquid 파셜 해싱, `registry.html` 줄 상한, AAA 탐색 점검(`adr:modootoday/20261229011501`), 무스크립트 `modootoday.code_line_numbers: true`·`[!code title:...]`·`[!code word:...]`(`adr:modootoday/20261229011502`), 단독 Rust `code_annotations`/`code_line_numbers` 설정·캐시·`prune_shortlinks`·재귀 퍼센트 디코딩 차단·9개 로캘 단축 링크 리디렉션·`pricing`/`linkcards`/`params`/`gallery` `c:` 섹션(`adr:modootoday/20261229011503`), RFC 9842 `Use-As-Dictionary`(`script/edge/dictionary.mjs`)·A2A v1.0 RFC 8785 JCS/JWS 검증(`agent_card_jcs.rb`)·`modootoday-stubs SRC --ide`(`adr:modootoday/20261229011504`), 점진적 CSS 캐러셀(`@supports selector(::scroll-marker)`)·`--csl=chicago`·안전한 `ipynb` 출력(`adr:modootoday/20261229011505`).
+- `2.16.0` v2.15 P2 마감, Expressive Code DX, Rust 단독 패리티, RFC 9842/JCS/IDE CLI, CSS 캐러셀, 학술 패리티: MCP Apps `initialize` `capabilities.ui: {}`·`mimeType` 허용 목록·HTML 기본 `_meta.ui.csp`, `css-manifest.mjs` Liquid 파셜 해싱, `registry.html` 줄 상한, AAA 탐색 점검(`adr:modootoday/20261229011501`), 무스크립트 `modootoday.code_line_numbers: true`·`[!code title:...]`·`[!code word:...]`(`adr:modootoday/20261229011502`), 단독 Rust `code_annotations`/`code_line_numbers` 설정·캐시·`prune_shortlinks`·재귀 퍼센트 디코딩 차단·9개 로캘 단축 링크 리디렉션·`pricing`/`linkcards`/`params`/`gallery` `c:` 섹션(`adr:modootoday/20261229011503`), RFC 9842 `Use-As-Dictionary`(`script/edge/dictionary.mjs`)·A2A v1.0 RFC 8785 JCS/JWS 검증(`agent_card_jcs.rb`)·`modootoday-stubs SRC --ide`(`adr:modootoday/20261229011504`), 점진적 CSS 캐러셀(`@supports (scroll-marker-group: after)`)·`--csl=chicago`·안전한 `ipynb` 출력(`adr:modootoday/20261229011505`).
 
 ## 호환성
 

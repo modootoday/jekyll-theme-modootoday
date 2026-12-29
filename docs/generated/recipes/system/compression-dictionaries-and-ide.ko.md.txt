@@ -1,0 +1,7 @@
+---
+layout: twin
+twin_of: compression-dictionaries-and-ide.ko.md
+lang: ko
+path: recipes/system/compression-dictionaries-and-ide.ko.md.txt
+permalink: /ko/recipes/system/compression-dictionaries-and-ide/index.md
+---
