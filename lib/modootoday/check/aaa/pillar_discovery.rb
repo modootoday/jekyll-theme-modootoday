@@ -13,6 +13,7 @@ module Modootoday
         WK_DISCOVERY = %w[
           api-catalog agent-card.json mcp/server-card.json mcp.json
           tdmrep.json rsl.xml ai-catalog.json agent-skills/index.json
+          http-message-signatures-directory mcp-apps.json
         ].freeze
 
         module_function
@@ -117,6 +118,7 @@ module Modootoday
           pts += 2 if has_twins
 
           has_wk = WK_DISCOVERY.any? { |f| Helpers.asset_file(ctx, ".well-known/#{f}") } ||
+                   Helpers.asset_file(ctx, "mcp-apps.json") ||
                    Helpers.asset_file(ctx, "schemamap.xml") ||
                    !Helpers.mtc(ctx)["marketplace"].nil?
           pts += 2 if has_wk

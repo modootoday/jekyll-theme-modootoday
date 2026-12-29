@@ -5,6 +5,13 @@ import { MAX_LIMIT, hasControlOrBackslash, safePath } from "./utf8.mjs";
 
 export const PROTOCOL_VERSION = LATEST_PROTOCOL_VERSION;
 export { SUPPORTED_PROTOCOL_VERSIONS, decorateToolsWithApps };
+export function buildCapabilities(apps, extra) {
+  return {
+    tools: {}, resources: {}, prompts: {}, skills: {},
+    ...(Array.isArray(apps) && apps.length > 0 ? { ui: {} } : {}),
+    ...(extra && typeof extra === "object" ? extra : {}),
+  };
+}
 export const RESOURCE_PREFIX = "modootoday://";
 export const HTTP_METHODS = ["get", "post", "put", "patch", "delete", "head", "options"];
 

@@ -1,10 +1,4 @@
-{%- comment -%}The theme's CSS and JS files, one row each: name|kind|path|triggers|parts|cap|deps. kind: component (a sheet linked right
-  after core) or css (a context sheet, linked after the blog sheet and layout bundles; both assets/sheets.html), section (triggers is the
-  sections: name), js (a classic deferred script) or module (an ES module; assets/scripts.html). triggers: texts of the rendered body,
-  separated by ^. parts: the Sass partials (assets/imports.html), in old cascade order. cap: gzip bytes (test/system/audit/budgets/modules.mjs).
-  deps: a module's static imports, each preloaded with a modulepreload link.
-  _mta_fixed holds the files the layouts link themselves; Liquid never reads it. Sets mt_asset_rows, mt_context_sheets ("doc:sidebar|toc|
-  page-actions,...", read by assets/imports.html) and mt_section_sheets.{%- endcomment -%}
+{%- comment -%}Theme CSS/JS registry: name|kind|path|triggers|parts|cap|deps (_mta_rows linked, _mta_fixed layout-linked). Sets mt_asset_rows, mt_context_sheets, mt_section_sheets, mt_asset_v.{%- endcomment -%}
 {%- capture _mta_rows -%}
 code|component|/assets/css/modootoday/content/code.css|<pre^<code^<kbd|/base/code content/code-copy content/code|1920
 doc-nav|component|/assets/css/modootoday/chrome/doc-nav.css|class="mt-breadcrumb^class="mt-pagination|/layout/page-meta chrome/breadcrumb chrome/pagination|1024
@@ -144,18 +138,12 @@ session-auth|import|/assets/js/modootoday/api/session-auth.js|||1280
 http-client|import|/assets/js/modootoday/api/http-client.js|||2176
 backlinks-global|import|/assets/js/modootoday/doc/backlinks-global.js|||2560
 {%- endcapture -%}
-{%- assign mt_asset_rows = _mta_rows | newline_to_br | strip_newlines | split: "<br />" -%}
-{%- assign _mta_cs = "" -%}{%- assign _mta_ss = "" -%}
+{%- assign mt_asset_rows = _mta_rows | newline_to_br | strip_newlines | split: "<br />" -%}{%- assign _mta_cs = "" -%}{%- assign _mta_ss = "" -%}
 {%- for _mta_r in mt_asset_rows -%}{%- assign _mta_c = _mta_r | split: "|" -%}
 {%- if _mta_c[1] == "component" or _mta_c[1] == "css" -%}{%- if _mta_c[4] and _mta_c[4] != "" -%}{%- assign _mta_parts = _mta_c[4] | replace: " ", "|" -%}{%- assign _mta_cs = _mta_cs | append: "," | append: _mta_c[0] | append: ":" | append: _mta_parts -%}{%- endif -%}
 {%- elsif _mta_c[1] == "section" -%}{%- assign _mta_sp = _mta_c[2] | remove_first: "/assets/css/modootoday/" | remove: ".css" -%}{%- assign _mta_ss = _mta_ss | append: "," | append: _mta_c[3] | append: ":" | append: _mta_sp -%}{%- endif -%}
 {%- endfor -%}
-{%- assign mt_context_sheets = _mta_cs | remove_first: "," | split: "," -%}
-{%- assign mt_section_sheets = _mta_ss | remove_first: "," | split: "," -%}
-{%- comment -%}mt_asset_v: the ?v= query of every theme CSS and JS URL (assets/url.html), from modootoday.asset_version:
-  theme (default) the theme version, build adds the commit (or the build time), false none.{%- endcomment -%}
-{%- include modootoday/version.html -%}
-{%- assign _mta_av = site.modootoday.asset_version -%}{%- assign mt_asset_v = mt_version -%}
-{%- if _mta_av == false -%}{%- assign mt_asset_v = "" -%}
-{%- elsif _mta_av == "build" -%}{%- include modootoday/assets/build.html -%}{%- assign mt_asset_v = mt_build_v -%}
-{%- endif -%}
+{%- assign mt_context_sheets = _mta_cs | remove_first: "," | split: "," -%}{%- assign mt_section_sheets = _mta_ss | remove_first: "," | split: "," -%}
+{%- comment -%}mt_asset_v: ?v= query from modootoday.asset_version (theme | build | false).{%- endcomment -%}
+{%- include modootoday/version.html -%}{%- assign _mta_av = site.modootoday.asset_version -%}{%- assign mt_asset_v = mt_version -%}
+{%- if _mta_av == false -%}{%- assign mt_asset_v = "" -%}{%- elsif _mta_av == "build" -%}{%- include modootoday/assets/build.html -%}{%- assign mt_asset_v = mt_build_v -%}{%- endif -%}
