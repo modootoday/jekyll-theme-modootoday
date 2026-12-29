@@ -121,6 +121,12 @@ class CodeStartAndTabsTest < Minitest::Test
       out = render_code(raw, annotations: true)
       assert_includes out, %(<span class="mt-cl" data-mt-ln="#{ok}">x</span>)
     end
+
+    # Re-running start:N on already line-numbered mt-cl spans must not duplicate data-mt-ln
+    rerun = %(<pre class="highlight mt-code-lines"><code><span class="mt-cl mt-cl-add" data-mt-ln="42">// [!code start:10]</span>\n<span class="mt-cl mt-cl-add" data-mt-ln="43">x</span></code></pre>)
+    rerun_out = render_code(rerun, annotations: true)
+    assert_includes rerun_out, %(<span class="mt-cl mt-cl-add" data-mt-ln="10">x</span>)
+    assert_equal 1, rerun_out.scan("data-mt-ln=").size
   end
 
   def test_start_ignored_after_code_line

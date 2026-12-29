@@ -199,6 +199,11 @@ fn start_directive_parity_combos_and_invalid_values() {
         transform_code_dx(prewrapped, true, true),
         "<pre class=\"highlight mt-code-lines\"><code><span class=\"mt-cl mt-cl-add\" data-mt-ln=\"10\">let x = 1;</span></code></pre>"
     );
+    let rerun = "<pre class=\"highlight mt-code-lines\"><code><span class=\"mt-cl mt-cl-add\" data-mt-ln=\"42\">// [!code start:10]</span>\n<span class=\"mt-cl mt-cl-add\" data-mt-ln=\"43\">let x = 1;</span></code></pre>";
+    assert_eq!(
+        transform_code_dx(rerun, true, true),
+        "<pre class=\"highlight mt-code-lines\"><code><span class=\"mt-cl mt-cl-add\" data-mt-ln=\"10\">let x = 1;</span></code></pre>"
+    );
 
     for bad in ["0", "-1", "abc", "1000000", "042", "12.5", "+5"] {
         let raw = format!("<pre class=\"highlight\"><code>// [!code start:{bad}]\nx</code></pre>");

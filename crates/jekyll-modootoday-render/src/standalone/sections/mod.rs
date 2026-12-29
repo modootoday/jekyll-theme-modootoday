@@ -45,6 +45,7 @@ pub struct SectionCtx {
 
 impl SectionCtx {
     /// Builds a section render context from `BuildConfig` and normalized `baseurl`.
+    /// Standalone CLI leaves `webmcp: false` (Jekyll emits WebMCP attrs when `modootoday.webmcp: true`).
     pub fn from_build_config(cfg: &BuildConfig, base: &str) -> Self {
         Self {
             lang: cfg.lang.clone(),

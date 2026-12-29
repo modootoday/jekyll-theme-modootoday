@@ -86,7 +86,7 @@ pub(crate) fn parse_site_defaults(text: &str) -> SiteDefaults {
 }
 
 fn parse_sub_inline(out: &mut SiteDefaults, inner: &str) {
-    for pair in inner.split(',') {
+    for pair in crate::build_cfg::split_inline_csv(inner) {
         if let Some((sk, sv)) = pair.split_once(':') {
             apply_sub_kv(out, sk.trim(), &clean_yaml_scalar(sv));
         }

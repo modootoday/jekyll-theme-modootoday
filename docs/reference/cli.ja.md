@@ -2,7 +2,7 @@
 lang: ja
 permalink: /ja/reference/cli/
 translation_of: true
-source_rev: sha256:a3440d0c1e44
+source_rev: sha256:be947e383350
 nav_order: 20
 title: コマンドライン
 description: modootoday-check、modootoday-stubs、modootoday-marketplace のすべてのオプションと各終了コードの意味をまとめます。
@@ -151,7 +151,7 @@ last_modified_at: 2026-12-29T11:17:56+00:00
 
 | コマンド | 動作 |
 | --- | --- |
-| `jekyll-modootoday build [--flat-urls] [--shard-depth=0\|1\|2] [--no-search] [--no-twins] [--no-diff-cache] [--emit-vectors] [--css-dir=DIR] [--site-url=URL] [--baseurl=PREFIX] [--title=T] [--lang=L] [--preset=P] [--theme-shell] [--theme-root=DIR] [--emit-feeds\|--no-feeds]` | `_config.yml` 既定値（`title`、`lang`、`baseurl`、`modootoday.preset`、`modootoday.code_annotations`、`modootoday.code_line_numbers`、`modootoday.subscribe.{action,method,field}`、`modootoday.tabs_sync`）を読む全ネイティブストリーミングビルド（事前コンパイル `--css-dir` コピー（`script/assets/css-bundle.rb`）、`theme_root/assets/` → `src_root/assets/` の増分コピー（サイト優先、シンボリックリンク・未変更ファイルをスキップ）、`SafeRoot` ディレクトリーキャッシュ + 直接 `write_all`、`rayon::join` チャンク、`global_digest` スキップ差分キャッシュ、25 言語 Rouge 構文ハイライト、静的 `c:` セクション完全パリティ（`standalone/sections/`、`install`・`subscribe`・`tabs`・`accordion`・`split` を含む）、任意フラット URL 16 進分割、Search v2 `search*.json` + 任意 `--emit-vectors` Int8 シャード、単独 `feed.xml`/`feed.json`/`robots.txt`（`--site-url` + `baseurl`、上限 50 件）、任意厳格 CSP `--theme-shell`（サイドバー・目次・パンくず・前後ナビ・フッター・プリセット CSS・ダークモード切替・対話型モジュールスクリプト）、`fallback_paths`、分割 `sitemapindex`） |
+| `jekyll-modootoday build [--flat-urls] [--shard-depth=0\|1\|2] [--no-search] [--no-twins] [--no-diff-cache] [--emit-vectors] [--css-dir=DIR] [--site-url=URL] [--baseurl=PREFIX] [--title=T] [--lang=L] [--preset=P] [--theme-shell] [--theme-root=DIR] [--emit-feeds\|--no-feeds]` | `_config.yml` 既定値（`title`、`lang`、`baseurl`、`modootoday.preset`、`modootoday.code_annotations`、`modootoday.code_line_numbers`、`modootoday.subscribe.{action,method,field}`、`modootoday.tabs_sync`）を読む全ネイティブストリーミングビルド（事前コンパイル `--css-dir` コピー（`script/assets/css-bundle.rb`）、`theme_root/assets/` → `src_root/assets/` の増分コピー（サイト優先、シンボリックリンク・未変更ファイルをスキップ）、`SafeRoot` ディレクトリーキャッシュ + 直接 `write_all`、`rayon::join` チャンク、`global_digest` スキップ差分キャッシュ、25 言語 Rouge 構文ハイライト、静的 `c:` セクション完全パリティ（`standalone/sections/`、`install`・`subscribe`（WebMCP 属性を除く）・`tabs`・`accordion`・`split` を含む）、任意フラット URL 16 進分割、Search v2 `search*.json` + 任意 `--emit-vectors` Int8 シャード、単独 `feed.xml`/`feed.json`/`robots.txt`（`--site-url` + `baseurl`、上限 50 件）、任意厳格 CSP `--theme-shell`（サイドバー・目次・パンくず・前後ナビ・フッター・プリセット CSS・ダークモード切替・対話型モジュールスクリプト）、`fallback_paths`、分割 `sitemapindex`） |
 | `jekyll-modootoday serve --source=DIR --dest=DIR [--port=4000] [--interval-ms=500] [--flat-urls] [--shard-depth=N] [--baseurl=PREFIX] [--title=T] [--lang=L] [--preset=P] [--theme-shell] [--theme-root=DIR] [--emit-feeds\|--no-feeds] [--once]` | `_config.yml` 既定値、パストラバーサル・シンボリックリンク拒否、厳格 CSP ヘッダー、`/__mt_reload` SSE、ループバック HTML 応答専用の `/__mt_reload.js` 自動リロード付きのループバック専用（`127.0.0.1`）HTTP プレビューサーバー |
 | `jekyll-modootoday watch --source=DIR --dest=DIR [--interval-ms=500] [--flat-urls] [--shard-depth=N] [--baseurl=PREFIX] [--title=T] [--lang=L] [--preset=P] [--theme-shell] [--theme-root=DIR] [--emit-feeds\|--no-feeds] [--once]` | `_config.yml` 既定値を読み込み、変更時に増分 `build_site` を実行する依存ゼロのポーリング監視ループ |
 | `jekyll-modootoday batch` | `pulldown-cmark` + 25 言語 Rouge ハイライター + Kramdown 互換層による Markdown 一括変換 |

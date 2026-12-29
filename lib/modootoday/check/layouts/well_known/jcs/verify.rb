@@ -2,6 +2,7 @@
 
 require "json"
 require "openssl"
+require_relative "json"
 require_relative "../bot_auth"
 require_relative "../../../build/marketplace/paths"
 
@@ -10,7 +11,6 @@ module Modootoday
     module WellKnown
       module AgentCardJCS
         # Offline stdlib OpenSSL JWS verifier for A2A Agent Cards (adr:modootoday/20261229104504).
-        # Supports EdDSA (Ed25519), ES256 (P-256), ES384 (P-384), RS256, and PS256 (salt_length: :digest).
         module Verify
           PRIVATE_MEMBERS = %w[d p q dp dq qi oth k].freeze
           BASE64URL = /\A[A-Za-z0-9_-]+\z/
@@ -24,9 +24,9 @@ module Modootoday
           def has_private_member?(jwk) = jwk.is_a?(Hash) && jwk.keys.any? { |k| PRIVATE_MEMBERS.include?(k.to_s) }
           def b64url_decode(val, max_len: MAX_B64_LEN)
             return nil unless val.is_a?(String) && !val.empty? && val.bytesize <= max_len && val.match?(BASE64URL) && val.length % 4 != 1
-            (val + ("=" * ((4 - (val.length % 4)) % 4))).tr("-_", "+/").unpack1("m0")
-          rescue ArgumentError; nil
-          end
+            dec = (val + ("=" * ((4 - (val.length % 4)) % 4))).tr("-_", "+/").unpack1("m0")
+            b64url_encode(dec) == val ? dec : nil
+          rescue ArgumentError; nil; end
           def asn1_spki(alg_oids, key_bytes)
             alg_id = OpenSSL::ASN1::Sequence.new(alg_oids.map { |o| o ? OpenSSL::ASN1::ObjectId.new(o) : OpenSSL::ASN1::Null.new(nil) })
             OpenSSL::PKey.read(OpenSSL::ASN1::Sequence.new([alg_id, OpenSSL::ASN1::BitString.new(key_bytes)]).to_der)
@@ -49,13 +49,13 @@ module Modootoday
           end
           def build_rsa_key(jwk)
             n, e = b64url_decode(jwk["n"]), b64url_decode(jwk["e"], max_len: 32)
-            return [nil, "RSA JWK n/e missing or invalid"] unless n && e
-            return [nil, "RSA modulus size out of bounds"] unless n.bytesize.between?(128, 1024)
+            return [nil, "RSA JWK n/e missing or invalid"] unless n && e && n.getbyte(0) != 0 && e.getbyte(0) != 0
+            return [nil, "RSA modulus size out of bounds"] unless n.bytesize.between?(256, 1024)
             return [nil, "RSA exponent size out of bounds"] unless e.bytesize.between?(1, 16)
             n_bn, e_bn = OpenSSL::BN.new(n, 2), OpenSSL::BN.new(e, 2)
-            return [nil, "RSA exponent must be odd and >= 3"] unless e_bn.odd? && e_bn >= 3
+            return [nil, "RSA modulus must be >= 2048 bits"] unless n_bn.num_bits >= 2048 && e_bn.odd? && e_bn >= 3
             rsa_pub = OpenSSL::ASN1::Sequence.new([OpenSSL::ASN1::Integer.new(n_bn), OpenSSL::ASN1::Integer.new(e_bn)]).to_der
-            [asn1_spki(["rsaEncryption", nil], rsa_pub), n.bytesize]
+            [asn1_spki(["rsaEncryption", nil], rsa_pub), n_bn.num_bytes]
           rescue OpenSSL::OpenSSLError, ArgumentError, TypeError => err; [nil, "invalid RSA key: #{err.message}"]
           end
           def der_ec_sig(sig, half)
@@ -93,6 +93,8 @@ module Modootoday
             return [false, "private key member is forbidden in JWK"] if has_private_member?(jwk)
             norm = jwk.transform_keys(&:to_s)
             return [false, "JWK alg mismatch"] if norm["alg"].is_a?(String) && !norm["alg"].empty? && norm["alg"] != alg
+            return [false, "JWK use must be sig"] if norm.key?("use") && norm["use"] != "sig"
+            return [false, "JWK key_ops must include verify"] if norm.key?("key_ops") && !(norm["key_ops"].is_a?(Array) && norm["key_ops"].include?("verify"))
             sig = b64url_decode(sig_b64)
             return [false, "signature must be valid base64url"] unless sig
             ok, msg = verify_with_key(alg, norm, signing_input, sig)
@@ -104,11 +106,14 @@ module Modootoday
             targets.uniq.each_with_object({}) do |rel, keys|
               file = MarketplaceBuild::Paths.safe_site_file(ctx.site, rel)
               next unless file
-              doc = JSON.parse(File.read(file, encoding: "UTF-8"))
+              raw = File.read(file, encoding: "UTF-8")
+              next unless AgentCardJCSJson.no_dup_keys?(raw)
+              doc = JSON.parse(raw)
               next unless doc.is_a?(Hash) && doc["keys"].is_a?(Array)
               doc["keys"].each do |k|
                 norm = k.is_a?(Hash) ? k.transform_keys(&:to_s) : next
-                keys[norm["kid"]] = norm if norm["kid"].is_a?(String) && !norm["kid"].empty? && !keys.key?(norm["kid"])
+                kid = norm["kid"]
+                keys[kid] = keys.key?(kid) ? :dup : norm if kid.is_a?(String) && !kid.empty?
               end
             rescue JSON::ParserError, StandardError; next
             end
@@ -119,7 +124,8 @@ module Modootoday
               return has_private_member?(hdr["jwk"]) ? nil : hdr["jwk"]
             end
             kid = hdr["kid"] || (entry["header"].is_a?(Hash) ? entry["header"]["kid"] : nil)
-            kid.is_a?(String) && !kid.empty? ? jwks[kid] : nil
+            return nil unless kid.is_a?(String) && !kid.empty?
+            jwks[kid] == :dup ? (ctx.errs << "#{loc}: duplicate JWK kid '#{kid}' in JWKS"; nil) : jwks[kid]
           end
           def verify_card(ctx, target, doc)
             payload_b64 = b64url_encode(AgentCardJCS.canonicalize(doc.reject { |k, _| k == "signatures" }).encode(Encoding::UTF_8).b)
