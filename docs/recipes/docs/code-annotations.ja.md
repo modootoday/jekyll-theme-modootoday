@@ -10,7 +10,7 @@ last_modified_at: 2026-12-29T01:37:02+00:00
 ---
 # コード注釈
 
-`v2.15.0` では、`md-components v1` のフェンス文法を変えず、クライアント側 JavaScript なしで構文ハイライトを保持する任意の行注釈を追加します。`v2.16.0` では JS なしの行番号（`modootoday.code_line_numbers`）、フレームタイトル（`[!code title:...]`）、単語強調（`[!code word:...]`）、単独 Rust 対応を追加します。
+`v2.15.0` では、`md-components v1` のフェンス文法を変えず、クライアント側 JavaScript なしで構文ハイライトを保持する任意の行注釈を追加します。`v2.16.0` では JS なしの行番号（`modootoday.code_line_numbers`）、フレームタイトル（`[!code title:...]`）、単語強調（`[!code word:...]`）、単独 Rust 対応を追加します。`v2.17.0` では JS なしの開始行番号（`[!code start:N]`）と `c: tabs` 内での `[!code title:...]` 互換性を追加します。
 
 ## 1. 設定を有効にする
 
@@ -35,6 +35,7 @@ modootoday:
 | `[!code highlight]` | `mt-cl mt-cl-hl` | プライマリアクセントの強調帯 |
 | `[!code focus]` | `mt-cl mt-cl-focus` | フォーカス行を示し、`<pre>` に `mt-code-focus` を付けて他の行を薄く表示 |
 | `[!code title:<label>]` | `<div class="mt-code-title">` | 1 行目の指示コメントを取り除き、HTML エスケープしたフレームヘッダーを `<pre>` の上に表示 |
+| `[!code start:<N>]` | `data-mt-ln="<number>"` | **2.17** 開始行番号（`1..999999`、先頭の指示行、`title:` と併用可）を設定し、JS なしの CSS `attr(data-mt-ln)` で描画 |
 | `[!code word:<term>]` | `<mark class="mt-cw">` | テキストノード内のみでリテラル `<term>` 一致を強調（タグや文字実体参照を分割しない） |
 
 対応するコメント形式（平文または Rouge の `<span class="c...">...</span>` トークン）は次のとおりです。
@@ -58,7 +59,7 @@ modootoday:
   code_line_numbers: true # [!code highlight]
 ```
 
-`[!code focus]` を使うと、コードブロックへのホバーまたはフォーカス（`:hover`、`:focus-within`）が行われるまで対象外の行が薄く表示されます。`modootoday.code_line_numbers: true` では `<pre>` に `mt-code-lines` が付与され、`.mt-cl::before` が選択不可の CSS カウンター行番号を描画します。`@media (forced-colors: active)` では強調ボーダーが `Highlight`、単語強調が `Highlight`/`HighlightText` に切り替わり、薄い行も不透明度 `1` を保ちます。
+`[!code focus]` を使うと、コードブロックへのホバーまたはフォーカス（`:hover`、`:focus-within`）が行われるまで対象外の行が薄く表示されます。`modootoday.code_line_numbers: true` では `<pre>` に `mt-code-lines` が付与され、`.mt-cl::before` が選択不可の CSS カウンター行番号を描画します。**2.17** 先頭のコメント行に `# [!code start:42]`（または `//`、`--`、`/* ... */`、`<!-- ... -->`）を書くと指示行が取り除かれ、各 `.mt-cl` に `data-mt-ln` が付いて `.mt-code-lines .mt-cl[data-mt-ln]::before { content: attr(data-mt-ln); }` により JavaScript なしで開始番号が反映されます。1〜2 行目で `[!code title:...]` と併用でき、`tabs.js` は `.mt-code` ラッパーと隣接 `.mt-code-title` + `.highlighter-rouge|pre` ペアを安全な DOM API のみ（`innerHTML` 不使用、Trusted Types 準拠）で `div.mt-code` パネルに包むため、`c: tabs` 内でもタイトル付きコードブロックが正しく動作します。`@media (forced-colors: active)` では強調ボーダーが `Highlight`、単語強調が `Highlight`/`HighlightText` に切り替わり、薄い行も不透明度 `1` を保ちます。
 
 ## 4. Liquid と Rust のパリティ
 

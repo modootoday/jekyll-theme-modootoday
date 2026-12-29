@@ -6,7 +6,7 @@ last_modified_at: 2026-12-29T01:29:28+00:00
 ---
 # Code annotations
 
-`v2.15.0` adds opt-in, syntax-preserving line annotations for fenced code blocks without changing `md-components v1` fence grammar or shipping client-side JavaScript. `v2.16.0` expands this with zero-JS line numbers (`modootoday.code_line_numbers`), frame titles (`[!code title:...]`), word highlights (`[!code word:...]`), and standalone Rust support.
+`v2.15.0` adds opt-in, syntax-preserving line annotations for fenced code blocks without changing `md-components v1` fence grammar or shipping client-side JavaScript. `v2.16.0` expands this with zero-JS line numbers (`modootoday.code_line_numbers`), frame titles (`[!code title:...]`), word highlights (`[!code word:...]`), and standalone Rust support. `v2.17.0` adds zero-JS starting line numbers (`[!code start:N]`) and `c: tabs` compatibility with `[!code title:...]`.
 
 ## 1. Enable the settings
 
@@ -31,6 +31,7 @@ Place one of these markers inside a trailing comment (or a comment-only line for
 | `[!code highlight]` | `mt-cl mt-cl-hl` | Primary accent highlight band |
 | `[!code focus]` | `mt-cl mt-cl-focus` | Marks focused lines and adds `mt-code-focus` to `<pre>` to dim other lines |
 | `[!code title:<label>]` | `<div class="mt-code-title">` | Adds an HTML-escaped frame header above `<pre>` from line 1 and removes the directive comment |
+| `[!code start:<N>]` | `data-mt-ln="<number>"` | **2.17** Sets starting line number (`1..999999`, leading directive line, combinable with `title:`) rendered via CSS `attr(data-mt-ln)` with zero JS |
 | `[!code word:<term>]` | `<mark class="mt-cw">` | Highlights literal `<term>` matches inside text nodes only (never splits tags or HTML entities) |
 
 Supported comment syntaxes (plain text or Rouge `<span class="c...">...</span>` tokens) are:
@@ -54,7 +55,7 @@ modootoday:
   code_line_numbers: true # [!code highlight]
 ```
 
-With `[!code focus]`, non-focused lines dim to lower opacity until the reader hovers or focuses inside the code block (`:hover`, `:focus-within`). With `modootoday.code_line_numbers: true`, `<pre>` receives `mt-code-lines` and `.mt-cl::before` renders non-selectable CSS counter line numbers. Under `@media (forced-colors: active)`, highlight borders switch to `Highlight`, word marks use `Highlight`/`HighlightText`, line numbers remain legible, and dimmed lines stay at full opacity.
+With `[!code focus]`, non-focused lines dim to lower opacity until the reader hovers or focuses inside the code block (`:hover`, `:focus-within`). With `modootoday.code_line_numbers: true`, `<pre>` receives `mt-code-lines` and `.mt-cl::before` renders non-selectable CSS counter line numbers. **2.17** Adding `# [!code start:42]` (or `//`, `--`, `/* ... */`, `<!-- ... -->`) in the leading comment directive strips the directive line and emits `data-mt-ln` on each `.mt-cl` span, overriding the counter via `.mt-code-lines .mt-cl[data-mt-ln]::before { content: attr(data-mt-ln); }` with zero JavaScript. It works alongside `[!code title:...]` on lines 1–2, and `tabs.js` recognizes `.mt-code` wrappers and sibling `.mt-code-title` + `.highlighter-rouge|pre` pairs (wrapping them in `div.mt-code` using safe DOM APIs only, zero `innerHTML`, Trusted Types compliant) so titled code blocks work seamlessly inside `c: tabs`. Under `@media (forced-colors: active)`, highlight borders switch to `Highlight`, word marks use `Highlight`/`HighlightText`, line numbers remain legible, and dimmed lines stay at full opacity.
 
 ## 4. Liquid and Rust parity
 

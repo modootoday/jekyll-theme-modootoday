@@ -6,7 +6,7 @@ last_modified_at: 2026-12-28T19:51:55+00:00
 ---
 # Web Bot Auth, edge headers, and MCP Apps
 
-`v2.15.0` adds three opt-in extensions for 2026 web and agent standards without changing default builds or breaking classic GitHub Pages compatibility.
+`v2.15.0` adds three opt-in extensions for 2026 web and agent standards without changing default builds or breaking classic GitHub Pages compatibility. `v2.17.0` adds offline stdlib OpenSSL JWS verification for A2A Agent Cards and strict MCP edge `Origin`, protocol-version, and session-ID validation.
 
 ## 1. Web Bot Auth key directory (`layout: bot-auth`)
 
@@ -83,5 +83,21 @@ When a valid manifest is present (up to 100 entries):
 - `tools/list` attaches `_meta.ui.resourceUri` to any tool matching `tool`.
 
 URIs must start with `ui://`, stay within 256 characters, and contain only `[A-Za-z0-9._-]` path segments without control characters, backslashes, whitespace, query strings, fragments, `//`, `.`, or `..`.
+
+## 4. Offline A2A JWS verification (`well_known/jcs/verify.rb`)
+
+**2.17** `modootoday-check` verifies detached RFC 8785 JCS/JWS signatures on built A2A Agent Cards offline using Ruby stdlib `OpenSSL` (zero `base64` require, zero external gems) in `lib/modootoday/check/layouts/well_known/jcs/verify.rb`:
+
+- Supports `EdDSA` (Ed25519 OKP JWK via DER SPKI), `ES256` (P-256 EC JWK, 64-byte IEEE P1363 `r||s` to DER), `ES384` (P-384 EC JWK, 96-byte `r||s` to DER), `RS256`, and `PS256` (`salt_length: :digest`, `mgf1_hash: "SHA256"`).
+- Resolves public keys from `protected["jwk"]` or a same-site `bot-auth` JWKS directory (`/.well-known/http-message-signatures-directory`) matched by `kid`. Rejects private key members (`d`, `p`, `q`, `dp`, `dq`, `qi`, `oth`, `k`), mismatched algorithms, and invalid signatures.
+- Computes detached input `protected_b64.b64url(JCS.canonicalize(card_without_signatures))` and reports an error on verification failure while keeping structural checks passing when no matching public key is present offline.
+
+## 5. Strict MCP edge validation (`script/mcp/lib/origin.mjs`)
+
+**2.17** `script/mcp/lib/origin.mjs` (used by `script/mcp/lib/http.mjs`) hardens Streamable HTTP `/mcp` endpoints against DNS rebinding, protocol downgrade, and header injection:
+
+- **`Origin`**: rejects malformed origins, non-`http(s)` schemes, userinfo, control chars, `null`, and wildcard `*` entries in `ALLOWED_ORIGINS`; requires an exact match against `ALLOWED_ORIGINS` or the request origin.
+- **`MCP-Protocol-Version`**: rejects explicitly sent unsupported protocol versions on HTTP `POST /mcp` with HTTP `400` JSON-RPC error (`-32600`) instead of silent downgrade.
+- **`MCP-Session-Id`**: validates optional session headers, rejecting control characters, non-ASCII bytes, or values over `128` bytes with HTTP `400`.
 
 See also the [AI agents guide](../../guides/agents.md) and [Public API](../../reference/api.md).
