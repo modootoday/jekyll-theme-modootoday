@@ -75,6 +75,7 @@ module JekyllThemeModootoday
           "baseurl" => site.config["baseurl"].to_s,
           "zoom" => site.config.dig("modootoday", "zoom") == true,
           "code_annotations" => site.config.dig("modootoday", "code_annotations") == true,
+          "code_line_numbers" => site.config.dig("modootoday", "code_line_numbers") == true,
           "image_dims" => site.data["image_dims"],
           "i18n" => site.data["i18n"]
         }

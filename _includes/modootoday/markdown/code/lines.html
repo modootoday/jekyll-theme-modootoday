@@ -1,0 +1,46 @@
+{%- comment -%}md-components v1 — opt-in zero-JS line numbers (modootoday.code_line_numbers: true).
+  Adds mt-code-lines to <pre class="highlight..."> and wraps lines in .mt-cl if not already wrapped.{%- endcomment -%}
+{%- assign _cl_h = include.html -%}
+{%- assign _cl_nl = "
+" -%}
+{%- assign _cl_sent = "@@MT_CL_END@@" -%}
+{%- assign _cl_bits = _cl_h | split: '<pre class="highlight' -%}
+{%- capture _cl_out -%}{{ _cl_bits[0] }}{%- for _cl_b in _cl_bits offset: 1 -%}
+{%- assign _cl_lead = _cl_b | slice: 0, 1 -%}
+{%- assign _cl_pc = _cl_b | split: ">" | first -%}
+{%- assign _cl_plen = _cl_pc.size | plus: 7 -%}
+{%- assign _cl_pfx = _cl_b | slice: 0, _cl_plen -%}
+{%- assign _cl_exp = _cl_pc | append: "><code>" -%}
+{%- if _cl_lead != '"' and _cl_lead != " " -%}<pre class="highlight{{ _cl_b }}
+{%- elsif _cl_pfx != _cl_exp -%}<pre class="highlight{{ _cl_b }}
+{%- else -%}
+{%- assign _cl_after = _cl_b | slice: _cl_plen, _cl_b.size -%}
+{%- unless _cl_after contains "</code></pre>" -%}<pre class="highlight{{ _cl_b }}
+{%- else -%}
+{%- assign _cl_body = _cl_after | split: "</code></pre>" | first -%}
+{%- assign _cl_tail_at = _cl_body.size | plus: 13 -%}
+{%- assign _cl_tail = _cl_after | slice: _cl_tail_at, _cl_after.size -%}
+{%- assign _cl_cls = "" -%}{%- unless _cl_pc contains "mt-code-lines" -%}{%- assign _cl_cls = " mt-code-lines" -%}{%- endunless -%}
+{%- if _cl_body contains '<span class="mt-cl' or _cl_body == "" -%}
+<pre class="highlight{{ _cl_cls }}{{ _cl_pc }}><code>{{ _cl_body }}</code></pre>{{ _cl_tail }}
+{%- else -%}
+{%- assign _cl_end_nl = false -%}
+{%- assign _cl_last = _cl_body | slice: -1, 1 -%}
+{%- if _cl_last == _cl_nl -%}{%- assign _cl_end_nl = true -%}{%- endif -%}
+{%- assign _cl_lines = _cl_body | append: _cl_sent | split: _cl_nl -%}
+{%- capture _cl_wrapped -%}{%- for _cl_raw in _cl_lines -%}
+  {%- assign _cl_is_sent = false -%}{%- assign _cl_l = _cl_raw -%}
+  {%- if forloop.last -%}
+    {%- if _cl_raw == _cl_sent -%}{%- assign _cl_is_sent = true -%}
+    {%- else -%}{%- assign _cl_sl = _cl_raw.size | minus: _cl_sent.size -%}{%- assign _cl_l = _cl_raw | slice: 0, _cl_sl -%}
+    {%- endif -%}
+  {%- endif -%}
+  {%- unless _cl_is_sent -%}
+<span class="mt-cl">{{ _cl_l }}</span>{%- if _cl_end_nl or forloop.last == false -%}{{ _cl_nl }}{%- endif -%}
+  {%- endunless -%}
+{%- endfor -%}{%- endcapture -%}
+<pre class="highlight{{ _cl_cls }}{{ _cl_pc }}><code>{{ _cl_wrapped }}</code></pre>{{ _cl_tail }}
+{%- endif -%}
+{%- endunless -%}{%- endif -%}
+{%- endfor -%}{%- endcapture -%}
+{{ _cl_out }}

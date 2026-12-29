@@ -1,0 +1,146 @@
+{%- comment -%}md-components v1 — opt-in [!code word:<term>] literal text-node highlighter (modootoday.code_annotations: true).
+  Strips trailing/comment-only directives, omits empty directive-only lines, wraps literal matches in <mark class="mt-cw">
+  inside text nodes only (skipping HTML tags and HTML entities).{%- endcomment -%}
+{%- assign _cw_h = include.html -%}{%- assign _cw_nl = "
+" -%}{%- assign _cw_sent = "@@MT_CW_END@@" -%}
+{%- assign _cw_bits = _cw_h | split: '<pre class="highlight' -%}
+{%- capture _cw_out -%}{{ _cw_bits[0] }}{%- for _cw_b in _cw_bits offset: 1 -%}
+{%- assign _cw_lead = _cw_b | slice: 0, 1 -%}{%- assign _cw_pc = _cw_b | split: ">" | first -%}
+{%- assign _cw_plen = _cw_pc.size | plus: 7 -%}{%- assign _cw_pfx = _cw_b | slice: 0, _cw_plen -%}
+{%- assign _cw_exp = _cw_pc | append: "><code>" -%}
+{%- if _cw_lead != '"' and _cw_lead != " " -%}<pre class="highlight{{ _cw_b }}
+{%- elsif _cw_pfx != _cw_exp -%}<pre class="highlight{{ _cw_b }}
+{%- else -%}
+{%- assign _cw_after = _cw_b | slice: _cw_plen, _cw_b.size -%}
+{%- unless _cw_after contains "</code></pre>" -%}<pre class="highlight{{ _cw_b }}
+{%- else -%}
+{%- assign _cw_body = _cw_after | split: "</code></pre>" | first -%}
+{%- unless _cw_body contains "[!code word:" -%}<pre class="highlight{{ _cw_b }}
+{%- else -%}
+{%- assign _cw_tail_at = _cw_body.size | plus: 13 -%}{%- assign _cw_tail = _cw_after | slice: _cw_tail_at, _cw_after.size -%}
+{%- assign _cw_end_nl = false -%}{%- assign _cw_last_ch = _cw_body | slice: -1, 1 -%}
+{%- if _cw_last_ch == _cw_nl -%}{%- assign _cw_end_nl = true -%}{%- endif -%}
+{%- assign _cw_lines = _cw_body | append: _cw_sent | split: _cw_nl -%}
+{%- assign _cw_words = "" -%}{%- assign _cw_any = false -%}{%- assign _cw_kept = "" -%}
+{%- for _cw_raw in _cw_lines -%}
+  {%- assign _cw_is_sent = false -%}{%- assign _cw_l = _cw_raw -%}
+  {%- if forloop.last -%}{%- if _cw_raw == _cw_sent -%}{%- assign _cw_is_sent = true -%}
+  {%- else -%}{%- assign _cw_sl = _cw_raw.size | minus: _cw_sent.size -%}{%- assign _cw_l = _cw_raw | slice: 0, _cw_sl -%}{%- endif -%}{%- endif -%}
+  {%- unless _cw_is_sent -%}
+    {%- assign _cw_wrap = "" -%}{%- assign _cw_inner = _cw_l -%}
+    {%- assign _cw_l0 = _cw_l | slice: 0, 18 -%}{%- assign _cw_le = _cw_l | slice: -7, 7 -%}
+    {%- if _cw_l0 == '<span class="mt-cl' and _cw_le == "</span>" -%}
+      {%- assign _cw_ho = _cw_l | split: ">" | first -%}{%- assign _cw_wrap = _cw_ho | append: ">" -%}
+      {%- assign _cw_il = _cw_l.size | minus: _cw_ho.size | minus: 8 -%}{%- assign _cw_ist = _cw_ho.size | plus: 1 -%}{%- assign _cw_inner = _cw_l | slice: _cw_ist, _cw_il -%}
+    {%- endif -%}
+    {%- assign _cw_ok = false -%}{%- assign _cw_term = "" -%}{%- assign _cw_clean = _cw_inner -%}
+    {%- if _cw_inner contains "[!code word:" -%}
+      {%- assign _cw_t = _cw_inner | rstrip -%}{%- assign _cw_e7 = _cw_t | slice: -7, 7 -%}
+      {%- if _cw_e7 == "</span>" and _cw_t contains '<span class="c' -%}
+        {%- assign _cw_lc = _cw_t | split: '<span class="c' | last -%}
+        {%- assign _cw_c0 = _cw_lc | slice: 0, 2 -%}{%- assign _cw_c1 = _cw_lc | slice: 0, 3 -%}{%- assign _cw_coff = 0 -%}
+        {%- if _cw_c0 == '">' -%}{%- assign _cw_coff = 2 -%}
+        {%- elsif _cw_c1 == '1">' or _cw_c1 == 'm">' or _cw_c1 == 's">' or _cw_c1 == 'd">' or _cw_c1 == 'p">' or _cw_c1 == 'h">' -%}{%- assign _cw_coff = 3 -%}{%- endif -%}
+        {%- if _cw_coff > 0 -%}
+          {%- assign _cw_inlen = _cw_lc.size | minus: _cw_coff | minus: 7 -%}{%- assign _cw_in = _cw_lc | slice: _cw_coff, _cw_inlen | strip -%}
+          {%- unless _cw_in contains "</span>" -%}
+            {%- assign _cw_core = "" -%}
+            {%- assign _cw_p1 = _cw_in | slice: 0, 1 -%}{%- assign _cw_p2 = _cw_in | slice: 0, 2 -%}{%- assign _cw_p4 = _cw_in | slice: 0, 4 -%}{%- assign _cw_p7 = _cw_in | slice: 0, 7 -%}
+            {%- assign _cw_s2 = _cw_in | slice: -2, 2 -%}{%- assign _cw_s3 = _cw_in | slice: -3, 3 -%}{%- assign _cw_s6 = _cw_in | slice: -6, 6 -%}
+            {%- if _cw_p2 == "//" or _cw_p2 == "--" -%}{%- assign _cw_core = _cw_in | slice: 2, _cw_in.size | strip -%}
+            {%- elsif _cw_p1 == "#" -%}{%- assign _cw_core = _cw_in | slice: 1, _cw_in.size | strip -%}
+            {%- elsif _cw_in.size >= 4 and _cw_p2 == "/*" and _cw_s2 == "*/" -%}{%- assign _cw_cl = _cw_in.size | minus: 4 -%}{%- assign _cw_core = _cw_in | slice: 2, _cw_cl | strip -%}
+            {%- elsif _cw_in.size >= 13 and _cw_p7 == "&lt;!--" and _cw_s6 == "--&gt;" -%}{%- assign _cw_cl = _cw_in.size | minus: 13 -%}{%- assign _cw_core = _cw_in | slice: 7, _cw_cl | strip -%}
+            {%- elsif _cw_in.size >= 7 and _cw_p4 == "<!--" and _cw_s3 == "-->" -%}{%- assign _cw_cl = _cw_in.size | minus: 7 -%}{%- assign _cw_core = _cw_in | slice: 4, _cw_cl | strip -%}{%- endif -%}
+            {%- assign _cw_cp = _cw_core | slice: 0, 12 -%}{%- assign _cw_cs1 = _cw_core | slice: -1, 1 -%}
+            {%- if _cw_cp == "[!code word:" and _cw_cs1 == "]" -%}
+              {%- assign _cw_tl = _cw_core.size | minus: 13 -%}{%- assign _cw_term = _cw_core | slice: 12, _cw_tl | strip -%}
+              {%- if _cw_term != "" -%}{%- assign _cw_pos = _cw_t.size | minus: _cw_lc.size | minus: 14 -%}{%- assign _cw_clean = _cw_t | slice: 0, _cw_pos | rstrip -%}{%- assign _cw_ok = true -%}{%- endif -%}
+            {%- endif -%}
+          {%- endunless -%}
+        {%- endif -%}
+      {%- endif -%}
+      {%- unless _cw_ok -%}
+        {%- assign _cw_am = _cw_t | split: "[!code word:" | last -%}{%- assign _cw_blen = _cw_t.size | minus: _cw_am.size | minus: 12 -%}{%- assign _cw_bef = _cw_t | slice: 0, _cw_blen | rstrip -%}
+        {%- assign _cw_core = "" -%}{%- assign _cw_csz = 0 -%}
+        {%- assign _cw_e2 = _cw_am | slice: -2, 2 -%}{%- assign _cw_e3 = _cw_am | slice: -3, 3 -%}{%- assign _cw_e6 = _cw_am | slice: -6, 6 -%}
+        {%- assign _cw_b1 = _cw_bef | slice: -1, 1 -%}{%- assign _cw_b2 = _cw_bef | slice: -2, 2 -%}{%- assign _cw_b4 = _cw_bef | slice: -4, 4 -%}{%- assign _cw_b7 = _cw_bef | slice: -7, 7 -%}
+        {%- if _cw_e2 == "*/" and _cw_b2 == "/*" -%}{%- assign _cw_sl = _cw_am.size | minus: 2 -%}{%- assign _cw_core = _cw_am | slice: 0, _cw_sl | rstrip -%}{%- assign _cw_csz = 2 -%}
+        {%- elsif _cw_e6 == "--&gt;" and _cw_b7 == "&lt;!--" -%}{%- assign _cw_sl = _cw_am.size | minus: 6 -%}{%- assign _cw_core = _cw_am | slice: 0, _cw_sl | rstrip -%}{%- assign _cw_csz = 7 -%}
+        {%- elsif _cw_e3 == "-->" and _cw_b4 == "<!--" -%}{%- assign _cw_sl = _cw_am.size | minus: 3 -%}{%- assign _cw_core = _cw_am | slice: 0, _cw_sl | rstrip -%}{%- assign _cw_csz = 4 -%}
+        {%- elsif _cw_b2 == "//" or _cw_b2 == "--" -%}{%- assign _cw_core = _cw_am -%}{%- assign _cw_csz = 2 -%}
+        {%- elsif _cw_b1 == "#" -%}{%- assign _cw_core = _cw_am -%}{%- assign _cw_csz = 1 -%}{%- endif -%}
+        {%- assign _cw_cs1 = _cw_core | slice: -1, 1 -%}
+        {%- if _cw_csz > 0 and _cw_cs1 == "]" -%}
+          {%- assign _cw_tl = _cw_core.size | minus: 1 -%}{%- assign _cw_term = _cw_core | slice: 0, _cw_tl | strip -%}
+          {%- if _cw_term != "" -%}{%- assign _cw_ml = _cw_bef.size | minus: _cw_csz -%}{%- assign _cw_clean = _cw_bef | slice: 0, _cw_ml | rstrip -%}{%- assign _cw_ok = true -%}{%- endif -%}
+        {%- endif -%}
+      {%- endunless -%}
+    {%- endif -%}
+    {%- if _cw_ok -%}
+      {%- assign _cw_any = true -%}{%- assign _cw_eterm = _cw_term | escape_once -%}
+      {%- assign _cw_wkey = _cw_nl | append: _cw_eterm | append: _cw_nl -%}{%- assign _cw_wchk = _cw_nl | append: _cw_words | append: _cw_nl -%}
+      {%- unless _cw_wchk contains _cw_wkey -%}{%- assign _cw_words = _cw_words | append: _cw_eterm | append: _cw_nl -%}{%- endunless -%}
+      {%- assign _cw_cs = _cw_clean | strip -%}
+      {%- if _cw_cs != "" -%}
+        {%- if _cw_wrap != "" -%}{%- assign _cw_line_out = _cw_wrap | append: _cw_clean | append: "</span>" -%}{%- else -%}{%- assign _cw_line_out = _cw_clean -%}{%- endif -%}
+        {%- assign _cw_kept = _cw_kept | append: _cw_line_out | append: "@@MT_CWL@@" -%}
+      {%- endif -%}
+    {%- else -%}{%- assign _cw_kept = _cw_kept | append: _cw_l | append: "@@MT_CWL@@" -%}{%- endif -%}
+  {%- endunless -%}
+{%- endfor -%}
+{%- if _cw_any -%}
+  {%- assign _cw_warr = _cw_words | split: _cw_nl -%}{%- assign _cw_sorted = "" -%}
+  {%- for _cw_pass in _cw_warr -%}
+    {%- assign _cw_best = "" -%}{%- assign _cw_bl = 0 -%}
+    {%- for _cw_cand in _cw_warr -%}
+      {%- if _cw_cand != "" and _cw_cand.size > _cw_bl -%}
+        {%- assign _cw_sk = _cw_nl | append: _cw_cand | append: _cw_nl -%}{%- assign _cw_sc = _cw_nl | append: _cw_sorted | append: _cw_nl -%}
+        {%- unless _cw_sc contains _cw_sk -%}{%- assign _cw_best = _cw_cand -%}{%- assign _cw_bl = _cw_cand.size -%}{%- endunless -%}
+      {%- endif -%}
+    {%- endfor -%}
+    {%- if _cw_best != "" -%}{%- assign _cw_sorted = _cw_sorted | append: _cw_best | append: _cw_nl -%}{%- endif -%}
+  {%- endfor -%}
+  {%- assign _cw_karr = _cw_kept | split: "@@MT_CWL@@" -%}{%- assign _cw_sarr = _cw_sorted | split: _cw_nl -%}
+  {%- capture _cw_res -%}{%- for _cw_kl in _cw_karr -%}
+    {%- unless forloop.last and _cw_kl == "" -%}
+      {%- assign _cw_cur = _cw_kl -%}
+      {%- for _cw_w in _cw_sarr -%}{%- if _cw_w != "" and _cw_cur contains _cw_w -%}
+        {%- assign _cw_rep = '<mark class="mt-cw">' | append: _cw_w | append: "</mark>" -%}
+        {%- assign _cw_has_amp = false -%}{%- if _cw_w contains "&" -%}{%- assign _cw_has_amp = true -%}{%- endif -%}
+        {%- assign _cw_tgs = _cw_cur | split: "<" -%}{%- assign _cw_im = false -%}
+        {%- capture _cw_cur -%}{%- for _cw_seg in _cw_tgs -%}{%- assign _cw_txt = _cw_seg -%}
+          {%- if forloop.first == false -%}
+            {%- if _cw_seg contains ">" -%}
+              {%- assign _cw_tg = _cw_seg | split: ">" | first -%}{%- assign _cw_st = _cw_tg.size | plus: 1 -%}{%- assign _cw_txt = _cw_seg | slice: _cw_st, _cw_seg.size -%}
+              <{{ _cw_tg }}>{%- if _cw_tg == 'mark class="mt-cw"' -%}{%- assign _cw_im = true -%}{%- elsif _cw_tg == "/mark" -%}{%- assign _cw_im = false -%}{%- endif -%}
+            {%- else -%}<{{ _cw_seg }}{%- assign _cw_txt = "" -%}{%- endif -%}
+          {%- endif -%}
+          {%- if _cw_txt != "" -%}
+            {%- if _cw_im -%}{{ _cw_txt }}
+            {%- elsif _cw_has_amp -%}{{ _cw_txt | replace: _cw_w, _cw_rep }}
+            {%- elsif _cw_txt contains "&" -%}
+              {%- assign _cw_es = _cw_txt | split: "&" -%}
+              {%- for _cw_ep in _cw_es -%}
+                {%- if forloop.first -%}{{ _cw_ep | replace: _cw_w, _cw_rep }}
+                {%- elsif _cw_ep contains ";" -%}
+                  {%- assign _cw_en = _cw_ep | split: ";" | first -%}{%- assign _cw_is_ent = false -%}
+                  {%- if _cw_en.size > 0 and _cw_en.size <= 10 and _cw_en != _cw_ep -%}{%- unless _cw_en contains " " -%}{%- assign _cw_is_ent = true -%}{%- endunless -%}{%- endif -%}
+                  {%- if _cw_is_ent -%}{%- assign _cw_er = _cw_en.size | plus: 1 -%}&{{ _cw_en }};{{ _cw_ep | slice: _cw_er, _cw_ep.size | replace: _cw_w, _cw_rep }}
+                  {%- else -%}&{{ _cw_ep | replace: _cw_w, _cw_rep }}{%- endif -%}
+                {%- else -%}&{{ _cw_ep | replace: _cw_w, _cw_rep }}{%- endif -%}
+              {%- endfor -%}
+            {%- else -%}{{ _cw_txt | replace: _cw_w, _cw_rep }}{%- endif -%}
+          {%- endif -%}
+        {%- endfor -%}{%- endcapture -%}
+      {%- endif -%}{%- endfor -%}
+      {{ _cw_cur }}{%- unless forloop.last -%}{{ _cw_nl }}{%- endunless -%}
+    {%- endunless -%}
+  {%- endfor -%}{%- endcapture -%}
+  {%- assign _cw_rl = _cw_res | slice: -1, 1 -%}
+  {%- if _cw_rl == _cw_nl -%}{%- assign _cw_rl2 = _cw_res.size | minus: 1 -%}{%- assign _cw_res = _cw_res | slice: 0, _cw_rl2 -%}{%- endif -%}
+<pre class="highlight{{ _cw_pc }}><code>{{ _cw_res }}{%- if _cw_end_nl and _cw_res != "" -%}{{ _cw_nl }}{%- endif -%}</code></pre>{{ _cw_tail }}
+{%- else -%}<pre class="highlight{{ _cw_b }}{%- endif -%}
+{%- endunless -%}{%- endunless -%}{%- endif -%}
+{%- endfor -%}{%- endcapture -%}
+{{ _cw_out }}

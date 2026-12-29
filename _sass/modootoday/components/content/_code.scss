@@ -5,7 +5,7 @@
   .mt-code-title { display: flex; align-items: center; height: 2.5rem; margin: 0; padding: 0 1rem; border: 1px solid mt(border); border-bottom: 0;
     border-radius: mt-hook(code-radius) mt-hook(code-radius) 0 0; background: mt(code-background); color: mt(muted-foreground);
     font: #{mt-size(xs)}/#{mt-leading(xs)} mt(font-mono); }
-  .mt-code-title + div.highlighter-rouge pre { border-start-start-radius: 0; border-start-end-radius: 0; }
+  .mt-code-title + div.highlighter-rouge pre, .mt-code-title + pre { border-start-start-radius: 0; border-start-end-radius: 0; }
   // Rouge keeps each line's newline inside the span, so the lines must be blocks to stack; a grid's one track takes the
   // widest line, so a tint reaches the scroll end of a long line instead of the box edge.
   .language-diff pre code { display: grid; }
@@ -26,8 +26,13 @@
   .mt-cl-hl { background: color-mix(in srgb, #{mt(primary)} 14%, transparent); border-inline-start-color: mt(primary); }
   .mt-code-focus .mt-cl:not(.mt-cl-focus) { opacity: .45; }
   .mt-code-focus:is(:hover, :focus-within) .mt-cl { opacity: 1; }
+  .mt-cw { background: color-mix(in srgb, #{mt(primary)} 20%, transparent); color: inherit; border-radius: 2px; padding-inline: 1px; }
+  .mt-code-lines { counter-reset: mt-ln; }
+  .mt-code-lines .mt-cl::before { counter-increment: mt-ln; content: counter(mt-ln); display: inline-block; min-width: 2ch; margin-inline-end: .75rem; text-align: end; color: mt(muted-foreground); opacity: .7; user-select: none; }
   @media (forced-colors: active) {
     .mt-cl-add, .mt-cl-del, .mt-cl-hl { border-inline-start-color: Highlight; }
     .mt-code-focus .mt-cl:not(.mt-cl-focus) { opacity: 1; }
+    .mt-cw { background: Highlight; color: HighlightText; }
+    .mt-code-lines .mt-cl::before { opacity: 1; color: GrayText; }
   }
 }

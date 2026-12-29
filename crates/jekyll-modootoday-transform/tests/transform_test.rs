@@ -9,6 +9,7 @@ fn base_req(html: &str) -> TransformRequest {
         kbd: true,
         figure: true,
         code_annotations: false,
+        code_line_numbers: false,
         paper_print: false,
         labels: BTreeMap::new(),
         icons: BTreeMap::new(),

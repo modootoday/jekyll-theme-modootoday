@@ -27,7 +27,16 @@
 {%- else -%}<pre class="highlight{{ _b }}{%- endif -%}
 {%- endfor -%}{%- endcapture -%}
 {%- endif -%}
+{%- if site.modootoday.code_annotations == true and _x contains "[!code title:" and _x contains '<pre class="highlight' -%}
+{%- capture _x %}{% include modootoday/markdown/code/dx_title.html html=_x %}{% endcapture -%}
+{%- endif -%}
 {%- if site.modootoday.code_annotations == true and _x contains "[!code " and _x contains '<pre class="highlight' -%}
 {%- capture _x %}{% include modootoday/markdown/code/annotations.html html=_x %}{% endcapture -%}
+{%- endif -%}
+{%- if site.modootoday.code_annotations == true and _x contains "[!code word:" and _x contains '<pre class="highlight' -%}
+{%- capture _x %}{% include modootoday/markdown/code/dx_word.html html=_x %}{% endcapture -%}
+{%- endif -%}
+{%- if site.modootoday.code_line_numbers == true and _x contains '<pre class="highlight' -%}
+{%- capture _x %}{% include modootoday/markdown/code/lines.html html=_x %}{% endcapture -%}
 {%- endif -%}
 {{ _x }}

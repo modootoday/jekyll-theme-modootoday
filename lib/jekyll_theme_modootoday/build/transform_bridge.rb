@@ -66,9 +66,9 @@ module JekyllThemeModootoday
         !DiffCache::SKIP_LAYOUTS.include?(layout)
       end
 
-      def needs_transform?(html, image_dims = nil)
+      def needs_transform?(html, image_dims = nil, line_nums = false)
         s = html.to_s
-        return true if MARKERS.any? { |m| s.include?(m) }
+        return true if MARKERS.any? { |m| s.include?(m) } || (line_nums && s.include?('<pre class="highlight'))
 
         image_dims.is_a?(Hash) && !image_dims.empty? && s.include?("<img ")
       end
@@ -107,7 +107,8 @@ module JekyllThemeModootoday
         return [html, false] unless loader&.available? && eligible?(site, doc)
 
         dims = normalize_image_dims(site)
-        return [html, true] unless needs_transform?(html, dims)
+        line_nums = site.config.dig("modootoday", "code_line_numbers") == true
+        return [html, true] unless needs_transform?(html, dims, line_nums)
 
         req = {
           "html" => html.to_s,
@@ -120,7 +121,8 @@ module JekyllThemeModootoday
           "image_dims" => dims,
           "baseurl" => site.config["baseurl"].to_s,
           "page_url" => doc.respond_to?(:url) ? doc.url.to_s : "",
-          "code_annotations" => site.config.dig("modootoday", "code_annotations") == true
+          "code_annotations" => site.config.dig("modootoday", "code_annotations") == true,
+          "code_line_numbers" => line_nums
         }
         res = loader.transform_html(req)
         return [html, false] unless res.is_a?(Hash) && res["html"].is_a?(String)
