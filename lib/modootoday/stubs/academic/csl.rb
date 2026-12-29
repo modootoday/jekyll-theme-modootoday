@@ -76,7 +76,7 @@ module Modootoday
             parts << end_dot(auth) unless auth.empty?
             parts << (yr ? "#{yr}." : "n.d.")
             parts << (is_book ? "*#{end_dot(title)}*" : "\"#{end_dot(title)}\"") unless title.empty?
-            parts << (is_book ? end_dot(venue) : "*#{venue}*.") unless venue.empty?
+            parts << (is_book ? end_dot(venue) : (venue.match?(/[.?!]\z/) ? "*#{venue}*" : "*#{venue}*.")) unless venue.empty?
             parts << "[https://doi.org/#{doi}](https://doi.org/#{safe_link(doi)})." unless doi.empty?
             parts << "[#{url}](#{safe_link(url)})." if doi.empty? && !url.empty?
             "- #{parts.join(' ')}"

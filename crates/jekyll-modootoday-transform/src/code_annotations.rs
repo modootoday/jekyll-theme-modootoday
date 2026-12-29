@@ -1,7 +1,7 @@
 //! Opt-in syntax-preserving code annotations matching `_includes/modootoday/markdown/code/*.html`.
 //! Supports `++`, `--`, `highlight`, `focus`, `title:<label>`, `word:<term>`, and `code_line_numbers`.
 
-use crate::code_directive::{match_line, render_entries, Directive};
+use crate::code_directive::{match_line, render_entries, unwrap_cl, Directive};
 use crate::code_word::escape_once;
 
 const PRE_OPEN: &str = "<pre class=\"highlight";
@@ -54,7 +54,8 @@ fn transform_block(chunk: &str, want_annot: bool, line_numbers: bool) -> Option<
     );
     let wrapped = body.contains("<span class=\"mt-cl");
     if want_annot && body.contains("[!code ") {
-        if let Some(res) = apply_annot(pre_close, body, tail, line_numbers, has_lines, has_focus) {
+        let flags = (line_numbers, has_lines, has_focus, wrapped);
+        if let Some(res) = apply_annot(pre_close, body, tail, flags) {
             return Some(res);
         }
     }
@@ -82,20 +83,23 @@ fn apply_annot(
     pre_close: &str,
     body: &str,
     tail: &str,
-    line_numbers: bool,
-    has_lines: bool,
-    has_focus: bool,
+    (line_numbers, has_lines, has_focus, wrapped): (bool, bool, bool, bool),
 ) -> Option<String> {
     let lines_src = body.strip_suffix('\n').unwrap_or(body);
     let (mut any_match, mut any_line, mut any_focus) = (false, false, false);
     let (mut title, mut words, mut entries) = (None, Vec::<String>::new(), Vec::new());
-    for (i, line) in lines_src.split('\n').enumerate() {
+    for (i, raw_line) in lines_src.split('\n').enumerate() {
+        let (prev_cls, line) = if wrapped {
+            unwrap_cl(raw_line)
+        } else {
+            ("", raw_line)
+        };
         let (clean, dir) = match_line(line, i == 0);
         match dir {
             Directive::Title(lbl) => {
                 (any_match, title) = (true, Some(escape_once(lbl)));
                 if !clean.trim().is_empty() {
-                    entries.push((clean, ""));
+                    entries.push((clean, prev_cls));
                 }
             }
             Directive::Word(w) => {
@@ -105,7 +109,7 @@ fn apply_annot(
                     words.push(ew);
                 }
                 if !clean.trim().is_empty() {
-                    entries.push((clean, ""));
+                    entries.push((clean, prev_cls));
                 }
             }
             Directive::Line(cls, focus) => {
@@ -113,7 +117,7 @@ fn apply_annot(
                 any_focus |= focus;
                 entries.push((clean, cls));
             }
-            Directive::None => entries.push((line, "")),
+            Directive::None => entries.push((line, prev_cls)),
         }
     }
     if !any_match {
@@ -133,12 +137,8 @@ fn apply_annot(
     let title_html = title
         .map(|t| format!("<div class=\"mt-code-title\" role=\"presentation\">{t}</div>"))
         .unwrap_or_default();
-    let out_body = render_entries(
-        &entries,
-        &words,
-        any_line || line_numbers,
-        body.ends_with('\n'),
-    );
+    let wrap = wrapped || any_line || line_numbers;
+    let out_body = render_entries(&entries, &words, wrap, body.ends_with('\n'));
     Some(format!(
         "{title_html}{PRE_OPEN}{l}{f}{pre_close}><code>{out_body}{CODE_CLOSE}{tail}"
     ))

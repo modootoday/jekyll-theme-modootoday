@@ -186,4 +186,11 @@ class CodeDxTest < Minitest::Test
       refute_includes out, "[!code "
     end
   end
+
+  def test_word_mark_preserves_literal_mt_cwl_token
+    raw = %(<pre class="highlight"><code>// [!code word:foo]\nconst s = "@@MT_CWL@@ foo";</code></pre>)
+    out = render_code(raw, annotations: true)
+    assert_includes out, %(const s = "@@MT_CWL@@ <mark class="mt-cw">foo</mark>";)
+    refute_includes out, "[!code "
+  end
 end

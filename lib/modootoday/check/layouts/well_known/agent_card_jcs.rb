@@ -2,6 +2,8 @@
 
 require "base64"
 require "json"
+require_relative "bot_auth"
+require_relative "agent_card_jcs_json"
 
 module Modootoday
   module Check
@@ -82,26 +84,24 @@ module Modootoday
         def decode_protected_header(raw)
           padded = raw + ("=" * ((4 - (raw.length % 4)) % 4))
           bytes = Base64.urlsafe_decode64(padded).force_encoding(Encoding::UTF_8)
-          return nil unless bytes.valid_encoding?
+          return nil unless bytes.valid_encoding? && AgentCardJCSJson.no_dup_keys?(bytes)
 
           parsed = JSON.parse(bytes)
           parsed.is_a?(Hash) ? parsed : nil
         rescue ArgumentError, JSON::ParserError
           nil
         end
-
         def scan_secrets(ctx, loc, node)
           case node
           when Hash
             node.each do |k, v|
               ks = k.to_s
               ctx.errs << "#{loc}: private key member '#{ks}' is forbidden in JWS header" if PRIVATE_MEMBERS.include?(ks)
+              ctx.errs << "#{loc}.#{ks} must be an https URL without userinfo or control chars" if (ks == "jku" || ks == "x5u") && !BotAuth.safe_https_url?(v)
               scan_secrets(ctx, "#{loc}.#{ks}", v)
             end
-          when Array
-            node.each_with_index { |v, i| scan_secrets(ctx, "#{loc}[#{i}]", v) }
-          when String
-            ctx.errs << "#{loc}: PEM private key material is forbidden in JWS header" if node.match?(PEM_PRIVATE_RE)
+          when Array then node.each_with_index { |v, i| scan_secrets(ctx, "#{loc}[#{i}]", v) }
+          when String then ctx.errs << "#{loc}: PEM private key material is forbidden in JWS header" if node.match?(PEM_PRIVATE_RE)
           end
         end
 
@@ -110,17 +110,13 @@ module Modootoday
           return ctx.errs << "#{loc}.alg must be a string" unless alg.is_a?(String)
           return ctx.errs << "#{loc}.alg 'none' is forbidden" if alg.casecmp?("none")
           return ctx.errs << "#{loc}.alg symmetric '#{alg}' is forbidden" if alg.start_with?("HS")
-
           ctx.errs << "#{loc}.alg must be one of #{ALLOWED_ALGS.join(', ')} (got #{alg.inspect})" unless ALLOWED_ALGS.include?(alg)
         end
-
         def validate_signatures(ctx, where, list)
           return ctx.errs << "#{where}: signatures must be an array" unless list.is_a?(Array)
-
           list.each_with_index do |entry, i|
             loc = "#{where}: signatures[#{i}]"
             next ctx.errs << "#{loc} must be a mapping" unless entry.is_a?(Hash)
-
             prot_ok = valid_b64url?(entry["protected"])
             ctx.errs << "#{loc}.protected must be a non-empty base64url string" unless prot_ok
             ctx.errs << "#{loc}.signature must be a non-empty base64url string" unless valid_b64url?(entry["signature"])
@@ -133,10 +129,8 @@ module Modootoday
               end
             end
             next unless prot_ok
-
             hdr = decode_protected_header(entry["protected"])
             next ctx.errs << "#{loc}.protected must decode to a valid JSON object" unless hdr
-
             scan_secrets(ctx, "#{loc}.protected", hdr)
             validate_alg(ctx, "#{loc}.protected", hdr["alg"])
           end

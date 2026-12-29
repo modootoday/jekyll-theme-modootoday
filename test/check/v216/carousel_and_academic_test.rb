@@ -103,6 +103,12 @@ class CarouselAndAcademicTest < Minitest::Test
       assert_includes md, '- Bell. n.d. "Notes on Caching."'
       assert_includes md, "- Kim, Mina, Jun Lee, and Seo Park. 2021. *Composable Markup.* Open Press."
       assert_includes md, '- Zhao, Wei, and Alice Smith. 2025. "Static Sites at Scale." *Web Systems*. [https://doi.org/10.1000/scale.1](https://doi.org/10.1000/scale.1).'
+      dot_venue = Modootoday::Stubs::Academic::Csl.format_entry(
+        { "type" => "article", "authors" => ["Doe, Jane"], "year" => 2024, "title" => "T", "venue" => "J. ACM." },
+        "chicago"
+      )
+      assert_includes dot_venue, "*J. ACM.*"
+      refute_includes dot_venue, "*J. ACM.*."
       assert md.index("Adams") < md.index("Bell")
       assert md.index("Bell") < md.index("Kim")
       assert md.index("Kim") < md.index("Zhao")
@@ -132,6 +138,8 @@ class CarouselAndAcademicTest < Minitest::Test
             { "output_type" => "display_data", "data" => { "text/plain" => "fallback", "text/markdown" => "**Bold** <script>alert(1)</script>\n" } },
             { "output_type" => "execute_result", "data" => { "text/latex" => "$$\\frac{1}{2} <script>x</script>$$", "text/plain" => "1/2" } },
             { "output_type" => "display_data", "data" => { "text/latex" => "\\[a^2 + b^2 = c^2\\]" } },
+            { "output_type" => "display_data", "data" => { "text/latex" => "$$x <details open ontoggle=alert(1)> y$$" } },
+            { "output_type" => "display_data", "data" => { "text/latex" => "$$a$$ <details open ontoggle=alert(1)> $$b$$" } },
             { "output_type" => "execute_result", "data" => { "text/plain" => "42\n" } }
           ]
         }
@@ -149,6 +157,9 @@ class CarouselAndAcademicTest < Minitest::Test
       refute_includes md, "<script>"
       assert_includes md, "$$\n\\frac{1}{2} &lt;script>x&lt;/script>\n$$"
       assert_includes md, "$$\na^2 + b^2 = c^2\n$$"
+      assert_includes md, "$$\nx &lt;details open ontoggle=alert(1)> y\n$$"
+      refute_includes md, "<details"
+      refute_includes md, "$$a$$"
       assert_includes md, "```text\n42\n```"
       refute_includes md, "fallback"
     end
@@ -166,8 +177,10 @@ class CarouselAndAcademicTest < Minitest::Test
         <image href="https://evil.example/tracker.png"/>
         <defs><linearGradient id="g"><stop offset="0%"/></linearGradient></defs>
         <rect x="0" y="0" width="20" height="20" onclick="alert(5)" fill="url(#g)"/>
+        <rect x="1" y="1" width="5" height="5" fill="url(https://evil.example/f)"/>
         <use xlink:href="#g" href="https://evil.example/x"/>
         <use xlink:href="https://evil.example/y"/>
+        <a href="java&#9;script:alert(6)"><rect width="1" height="1"/></a>
       </svg>
     SVG
     xxe_svg = '<!DOCTYPE svg [<!ENTITY xxe SYSTEM "file:///etc/passwd">]><svg>&xxe;</svg>'

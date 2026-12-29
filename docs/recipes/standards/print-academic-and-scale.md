@@ -25,7 +25,7 @@ modootoday-stubs . --academic=bib:refs.bib --csl=ieee --out=docs/papers --write
 ```
 
 - `lib/modootoday/stubs/academic/marimo.rb` parses Marimo `.py` cells statically (never runs Python code).
-- `--csl=apa|ieee` formats `_data/publications.yml` entries cleanly for academic citation lists.
+- `--csl=apa|ieee|chicago` formats `_data/publications.yml` entries cleanly for academic citation lists.
 - Pair inline `$...$` static MathML helpers under `script/figures/` for zero-JS math rendering.
 
 ## 3. Scale benchmarking

@@ -70,6 +70,9 @@ pub(crate) fn validate_target(t: &str) -> Result<()> {
             return Err(bad());
         }
     }
+    if percent_decode_once(&cur).as_deref() != Some(cur.as_str()) {
+        return Err(bad());
+    }
     Ok(())
 }
 

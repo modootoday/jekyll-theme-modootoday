@@ -27,7 +27,7 @@ module Modootoday
 
           parent = File.expand_path("..", real_src)
           parent_schema = File.join(parent, "schemas", filename)
-          if File.exist?(File.join(parent, ".git")) && File.file?(parent_schema) && !File.symlink?(parent_schema)
+          if File.exist?(File.join(parent, ".git")) && File.file?(parent_schema) && !File.symlink?(File.join(parent, "schemas")) && !File.symlink?(parent_schema)
             return "../schemas/#{filename}"
           end
 

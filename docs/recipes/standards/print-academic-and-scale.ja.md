@@ -1,7 +1,7 @@
 ---
 lang: ja
 permalink: /ja/recipes/standards/print-academic-and-scale/
-source_rev: sha256:a628773fc861
+source_rev: sha256:c2815b3ce12a
 translation_of: true
 nav_order: 110
 title: 印刷・学術変換・規模ベンチマーク
@@ -29,7 +29,7 @@ modootoday-stubs . --academic=bib:refs.bib --csl=ieee --out=docs/papers --write
 ```
 
 - `lib/modootoday/stubs/academic/marimo.rb` は Marimo `.py` セルを静的に解析し、Python コードを実行しません。
-- `--csl=apa|ieee` で `_data/publications.yml` の引用を APA・IEEE 形式で出力できます。
+- `--csl=apa|ieee|chicago` で `_data/publications.yml` の引用を APA・IEEE・Chicago 形式で出力できます。
 - `script/figures/` のインライン `$...$` 静的 MathML ヘルパーと組み合わせると JS なしで数式を表示できます。
 
 ## 3. 大規模ベンチマーク

@@ -115,6 +115,10 @@ test("negotiateMarkdown and edge adapters emit Use-As-Dictionary only when opted
     () => worker.default.fetch(htmlReq, { ...mockEnvBase, USE_AS_DICTIONARY: "/../secret" }),
     TypeError
   );
+  const { buildUseAsDictionaryHeader } = await loadMod("dictionary.mjs");
+  for (const bad of ["/docs/%252e%252e/secret", "/docs/%25252e%25252e/secret", "/docs/%2525252e%2525252e/secret", "/docs/%252525252e%252525252e/secret", "/caf\u00e9"]) {
+    assert.throws(() => buildUseAsDictionaryHeader({ match: bad }), TypeError, `expected reject for ${JSON.stringify(bad)}`);
+  }
 
   const origFetch = globalThis.fetch;
   globalThis.fetch = (u) => fetchAsset(new URL(typeof u === "string" ? u : u.url).pathname);

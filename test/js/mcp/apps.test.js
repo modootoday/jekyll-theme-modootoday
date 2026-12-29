@@ -235,11 +235,17 @@ test("resources/read attaches default read-only _meta.ui.csp on HTML and respect
       { uri: "ui://a/default", name: "Default", html: "<p>hi</p>" },
       { uri: "ui://a/custom", name: "Custom", html: "<p>hi</p>", _meta: { ui: { csp: "default-src 'none'; script-src 'none'" } } },
       { uri: "ui://a/bad-csp", name: "Bad CSP", html: "<p>hi</p>", _meta: { ui: { csp: "default-src 'none'\nX: 1" } } },
+      { uri: "ui://a/wild-csp", name: "Wild CSP", html: "<p>hi</p>", _meta: { ui: { csp: "default-src *" } } },
+      { uri: "ui://a/uni-csp", name: "Uni CSP", html: "<p>hi</p>", _meta: { ui: { csp: "default-src 'none'\u2028" } } },
+      { uri: "ui://a/svg", name: "SVG", mimeType: "image/svg+xml", text: "<svg/>" },
       { uri: "ui://a/json", name: "JSON", mimeType: "application/json", text: "{}" },
     ],
   });
   assert.equal(readAppResource(apps, "ui://a/default").result.contents[0]._meta.ui.csp, DEFAULT_UI_CSP);
   assert.equal(readAppResource(apps, "ui://a/custom").result.contents[0]._meta.ui.csp, "default-src 'none'; script-src 'none'");
   assert.equal(readAppResource(apps, "ui://a/bad-csp").result.contents[0]._meta.ui.csp, DEFAULT_UI_CSP);
+  assert.equal(readAppResource(apps, "ui://a/wild-csp").result.contents[0]._meta.ui.csp, DEFAULT_UI_CSP);
+  assert.equal(readAppResource(apps, "ui://a/uni-csp").result.contents[0]._meta.ui.csp, DEFAULT_UI_CSP);
+  assert.equal(readAppResource(apps, "ui://a/svg").result.contents[0]._meta.ui.csp, DEFAULT_UI_CSP);
   assert.equal(readAppResource(apps, "ui://a/json").result.contents[0]._meta, undefined);
 });
