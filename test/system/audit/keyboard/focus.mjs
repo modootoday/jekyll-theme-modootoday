@@ -2,9 +2,12 @@
 // stays inside its column, and a link-card ring that encloses the whole card.
 const ring = () => {
   const e = document.activeElement; if (!e || e === document.body) return null;
-  const drawn = (x) => { const s = getComputedStyle(x); return (s.outlineStyle !== "none" && parseFloat(s.outlineWidth) >= 2) || (s.boxShadow !== "none" && s.boxShadow !== ""); };
+  const drawn = (x, p) => { const s = getComputedStyle(x, p); return (s.outlineStyle !== "none" && parseFloat(s.outlineWidth) >= 2) || (s.boxShadow !== "none" && s.boxShadow !== ""); };
   const card = e.closest(".mt-c-linkcards > ul > li"), r = e.getBoundingClientRect();
-  const visible = drawn(e) || (!!card && drawn(card));
+  const smg = getComputedStyle(e).scrollMarkerGroup;
+  const pseudo = !e.matches(":focus") && smg && smg !== "none" &&
+    (drawn(e, "::scroll-button(left)") || drawn(e, "::scroll-button(right)") || [...e.children].some((c) => drawn(c, "::scroll-marker")));
+  const visible = drawn(e) || (!!card && drawn(card)) || !!pseudo;
   return { tag: e.tagName + (e.className ? "." + String(e.className).split(" ")[0] : ""), visible, inView: r.width > 0 && r.height > 0 };
 };
 
