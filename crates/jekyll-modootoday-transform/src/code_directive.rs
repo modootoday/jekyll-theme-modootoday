@@ -5,47 +5,44 @@ pub(crate) enum Directive<'a> {
     Line(&'static str, bool),
     Title(&'a str),
     Word(&'a str),
+    Start(u32),
 }
 
 const ROUGE_C: &str = "<span class=\"c";
 
-pub(crate) fn match_line(line: &str, is_first: bool) -> (&str, Directive<'_>) {
+pub(crate) fn match_line(line: &str, is_lead: bool) -> (&str, Directive<'_>) {
     if !line.contains("[!code ") {
         return (line, Directive::None);
     }
     let t = line.trim_end();
-    match_rouge(t, is_first)
-        .or_else(|| match_plain(t, is_first))
+    match_rouge(t, is_lead)
+        .or_else(|| match_plain(t, is_lead))
         .unwrap_or((line, Directive::None))
 }
 
-fn parse_directive(core: &str, is_first: bool) -> Option<Directive<'_>> {
+fn parse_directive(core: &str, is_lead: bool) -> Option<Directive<'_>> {
     match core {
         "[!code ++]" => Some(Directive::Line(" mt-cl-add", false)),
         "[!code --]" => Some(Directive::Line(" mt-cl-del", false)),
         "[!code highlight]" => Some(Directive::Line(" mt-cl-hl", false)),
         "[!code focus]" => Some(Directive::Line(" mt-cl-focus", true)),
         _ => {
-            if let Some(rest) = core
-                .strip_prefix("[!code title:")
-                .and_then(|s| s.strip_suffix(']'))
-            {
-                let lbl = rest.trim();
-                return (is_first && !lbl.is_empty()).then_some(Directive::Title(lbl));
+            let body = core.strip_prefix("[!code ")?.strip_suffix(']')?;
+            if let Some(rest) = body.strip_prefix("title:").map(str::trim) {
+                return (is_lead && !rest.is_empty()).then_some(Directive::Title(rest));
             }
-            if let Some(rest) = core
-                .strip_prefix("[!code word:")
-                .and_then(|s| s.strip_suffix(']'))
-            {
-                let term = rest.trim();
-                return (!term.is_empty()).then_some(Directive::Word(term));
+            if let Some(rest) = body.strip_prefix("word:").map(str::trim) {
+                return (!rest.is_empty()).then_some(Directive::Word(rest));
             }
-            None
+            let s = body.strip_prefix("start:")?.trim();
+            let ok = is_lead && !s.starts_with('0') && s.bytes().all(|b| b.is_ascii_digit());
+            let n: u32 = ok.then(|| s.parse().ok()).flatten()?;
+            (1..=999_999).contains(&n).then_some(Directive::Start(n))
         }
     }
 }
 
-fn match_rouge(t: &str, is_first: bool) -> Option<(&str, Directive<'_>)> {
+fn match_rouge(t: &str, is_lead: bool) -> Option<(&str, Directive<'_>)> {
     let without_end = t.strip_suffix("</span>")?;
     let idx = without_end.rfind(ROUGE_C)?;
     let rest = &without_end[idx + ROUGE_C.len()..];
@@ -70,13 +67,12 @@ fn match_rouge(t: &str, is_first: bool) -> Option<(&str, Directive<'_>)> {
         })
         .or_else(|| s.strip_prefix("<!--").and_then(|x| x.strip_suffix("-->")))?
         .trim();
-    Some((t[..idx].trim_end(), parse_directive(core, is_first)?))
+    Some((t[..idx].trim_end(), parse_directive(core, is_lead)?))
 }
 
-fn match_plain(t: &str, is_first: bool) -> Option<(&str, Directive<'_>)> {
+fn match_plain(t: &str, is_lead: bool) -> Option<(&str, Directive<'_>)> {
     let idx = t.rfind("[!code ")?;
-    let am = &t[idx..];
-    let bef = t[..idx].trim_end();
+    let (am, bef) = (&t[idx..], t[..idx].trim_end());
     let (core, pfx) = if let Some(s) = am.strip_suffix("*/") {
         (s.trim_end(), bef.ends_with("/*").then_some(2)?)
     } else if let Some(s) = am.strip_suffix("--&gt;") {
@@ -92,24 +88,28 @@ fn match_plain(t: &str, is_first: bool) -> Option<(&str, Directive<'_>)> {
     };
     Some((
         bef[..bef.len() - pfx].trim_end(),
-        parse_directive(core, is_first)?,
+        parse_directive(core, is_lead)?,
     ))
 }
 
 pub(crate) fn unwrap_cl(line: &str) -> (&str, &str) {
-    if let (Some(rest), Some(stripped)) = (
-        line.strip_prefix("<span class=\"mt-cl"),
-        line.strip_suffix("</span>"),
-    ) {
-        if let Some(gt) = rest.find('>') {
-            let start = line.len() - rest.len() + gt + 1;
-            if start <= stripped.len() {
-                let cls = rest[..gt].strip_suffix('"').unwrap_or(&rest[..gt]);
-                return (cls, &stripped[start..]);
-            }
-        }
+    let Some(rest) = line.strip_prefix("<span class=\"mt-cl") else {
+        return ("", line);
+    };
+    let Some(stripped) = line.strip_suffix("</span>") else {
+        return ("", line);
+    };
+    let Some(gt) = rest.find('>') else {
+        return ("", line);
+    };
+    let start = line.len() - rest.len() + gt + 1;
+    if start > stripped.len() {
+        return ("", line);
     }
-    ("", line)
+    (
+        rest[..gt].strip_suffix('"').unwrap_or(&rest[..gt]),
+        &stripped[start..],
+    )
 }
 
 pub(crate) fn render_entries(
@@ -117,6 +117,7 @@ pub(crate) fn render_entries(
     words: &[String],
     wrap: bool,
     end_nl: bool,
+    start_ln: Option<u32>,
 ) -> String {
     let mut out = String::new();
     for (i, (clean, cls)) in entries.iter().enumerate() {
@@ -126,7 +127,11 @@ pub(crate) fn render_entries(
         if wrap {
             out.push_str("<span class=\"mt-cl");
             out.push_str(cls);
-            out.push_str("\">");
+            out.push('"');
+            if let Some(n) = start_ln {
+                out.push_str(&format!(" data-mt-ln=\"{}\"", n + i as u32));
+            }
+            out.push('>');
         }
         out.push_str(&if words.is_empty() {
             (*clean).to_owned()

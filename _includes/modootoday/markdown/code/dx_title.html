@@ -19,7 +19,23 @@
 {%- assign _ct_body = _ct_after | split: "</code></pre>" | first -%}
 {%- assign _ct_tail_at = _ct_body.size | plus: 13 -%}
 {%- assign _ct_tail = _ct_after | slice: _ct_tail_at, _ct_after.size -%}
-{%- assign _ct_l0 = _ct_body | split: _ct_nl | first -%}
+{%- assign _ct_lines = _ct_body | split: _ct_nl -%}
+{%- assign _ct_l0 = _ct_lines[0] -%}{%- assign _ct_skip = 0 -%}
+{%- if _ct_l0 contains "[!code start:" and _ct_lines.size > 1 and _ct_lines[1] contains "[!code title:" -%}
+  {%- assign _ct_chk = _ct_l0 | strip_html | strip -%}
+  {%- assign _ct_after_st = _ct_chk | split: "[!code start:" | last -%}
+  {%- assign _ct_raw_sp = _ct_after_st | split: "]" | first -%}{%- assign _ct_sp = _ct_raw_sp | strip -%}
+  {%- assign _ct_sbad = _ct_sp | remove: "0" | remove: "1" | remove: "2" | remove: "3" | remove: "4" | remove: "5" | remove: "6" | remove: "7" | remove: "8" | remove: "9" -%}
+  {%- assign _ct_sf0 = _ct_sp | slice: 0, 1 -%}{%- assign _ct_sn = _ct_sp | plus: 0 -%}
+  {%- assign _ct_pre = _ct_chk | split: "[!code start:" | first | strip -%}
+  {%- assign _ct_pl = _ct_raw_sp.size | plus: 1 -%}{%- assign _ct_post = _ct_after_st | slice: _ct_pl, _ct_after_st.size | strip -%}
+  {%- if _ct_after_st contains "]" and _ct_sbad == "" and _ct_sp != "" and _ct_sf0 != "0" and _ct_sn >= 1 and _ct_sn <= 999999 -%}
+    {%- if _ct_pre == "//" or _ct_pre == "#" or _ct_pre == "--" -%}{%- if _ct_post == "" -%}{%- assign _ct_skip = 1 -%}{%- assign _ct_l0 = _ct_lines[1] -%}{%- endif -%}
+    {%- elsif _ct_pre == "/*" and _ct_post == "*/" -%}{%- assign _ct_skip = 1 -%}{%- assign _ct_l0 = _ct_lines[1] -%}
+    {%- elsif _ct_pre == "<!--" and _ct_post == "-->" -%}{%- assign _ct_skip = 1 -%}{%- assign _ct_l0 = _ct_lines[1] -%}
+    {%- elsif _ct_pre == "&lt;!--" and _ct_post == "--&gt;" -%}{%- assign _ct_skip = 1 -%}{%- assign _ct_l0 = _ct_lines[1] -%}{%- endif -%}
+  {%- endif -%}
+{%- endif -%}
 {%- unless _ct_l0 contains "[!code title:" -%}<pre class="highlight{{ _ct_b }}
 {%- else -%}
 {%- assign _ct_t = _ct_l0 | rstrip -%}
@@ -85,7 +101,10 @@
   {%- endif -%}
 {%- endunless -%}
 {%- if _ct_ok -%}
-  {%- assign _ct_rest_body = _ct_body | remove_first: _ct_l0 -%}
+  {%- if _ct_skip == 1 -%}
+    {%- assign _ct_nl0 = _ct_lines[0] | append: _ct_nl -%}
+    {%- assign _ct_rest_body = _ct_body | remove_first: _ct_nl0 | remove_first: _ct_l0 -%}
+  {%- else -%}{%- assign _ct_rest_body = _ct_body | remove_first: _ct_l0 -%}{%- endif -%}
   {%- assign _ct_cl_strip = _ct_clean | strip -%}
   {%- if _ct_cl_strip == "" -%}
     {%- assign _ct_r0 = _ct_rest_body | slice: 0, 1 -%}
@@ -93,6 +112,7 @@
     {%- assign _ct_new_body = _ct_rest_body -%}
   {%- else -%}{%- assign _ct_new_body = _ct_clean | append: _ct_rest_body -%}
   {%- endif -%}
+  {%- if _ct_skip == 1 -%}{%- assign _ct_new_body = _ct_nl0 | append: _ct_new_body -%}{%- endif -%}
 <div class="mt-code-title" role="presentation">{{ _ct_lbl | escape_once }}</div><pre class="highlight{{ _ct_pc }}><code>{{ _ct_new_body }}</code></pre>{{ _ct_tail }}
 {%- else -%}<pre class="highlight{{ _ct_b }}{%- endif -%}
 {%- endunless -%}{%- endunless -%}{%- endif -%}

@@ -37,6 +37,9 @@
 {%- capture _x %}{% include modootoday/markdown/code/dx_word.html html=_x %}{% endcapture -%}
 {%- endif -%}
 {%- if site.modootoday.code_line_numbers == true and _x contains '<pre class="highlight' -%}
-{%- capture _x %}{% include modootoday/markdown/code/lines.html html=_x %}{% endcapture -%}
+{%- assign _parse_start = false -%}{%- if site.modootoday.code_annotations == true -%}{%- assign _parse_start = true -%}{%- endif -%}
+{%- capture _x %}{% include modootoday/markdown/code/lines.html html=_x parse_start=_parse_start %}{% endcapture -%}
+{%- elsif site.modootoday.code_annotations == true and _x contains "[!code start:" and _x contains '<pre class="highlight' -%}
+{%- capture _x %}{% include modootoday/markdown/code/lines.html html=_x parse_start=true start_only=true %}{% endcapture -%}
 {%- endif -%}
 {{ _x }}
