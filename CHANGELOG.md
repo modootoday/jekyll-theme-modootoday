@@ -16,6 +16,7 @@ The content rules have their own version header (`md-components v1`) in [RULES.m
 ### Fixed
 
 - Sync package metadata, add fast-gate, and guard duplicate HTML attributes
+- Resolve verifier-r1 P1 and P2 findings
 
 ## [2.17.0] - 2026-12-29
 

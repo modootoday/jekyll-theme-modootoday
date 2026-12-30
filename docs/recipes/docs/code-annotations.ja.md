@@ -6,7 +6,7 @@ translation_of: true
 nav_order: 130
 title: コード注釈
 description: JavaScript なしで標準コメントを使い、コードブロックの行強調・フォーカス・行番号・フレームタイトル・単語強調を Rouge トークンごと保持して適用します。
-last_modified_at: 2026-12-30T11:01:25+00:00
+last_modified_at: 2026-12-30T11:02:57+00:00
 ---
 # コード注釈
 
