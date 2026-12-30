@@ -16,7 +16,7 @@
 "/guides/first-page/": sha256:7b5c5644d682
 "/guides/install/": sha256:d041b3586018
 "/guides/performance/": sha256:2fd9790d8297
-"/guides/structured-data/": sha256:ca8d0eee40d8
+"/guides/structured-data/": sha256:bd61babf0d55
 "/guides/tools/": sha256:9a236ac0e750
 "/guides/tools/theme-customizer/": sha256:f747622182f0
 "/guides/translate-site/": sha256:44b297db3891
@@ -109,7 +109,7 @@
 "/recipes/standards/audit-and-localization/": sha256:c367663c1a80
 "/recipes/standards/authoring-dx-and-federation/": sha256:a998be278c03
 "/recipes/standards/c2pa/": sha256:7b4b52e3f985
-"/recipes/standards/edge-headers/": sha256:e2d57b5b4c91
+"/recipes/standards/edge-headers/": sha256:51ff1a45e10d
 "/recipes/standards/mcp-bridge/": sha256:16d75beb1eb8
 "/recipes/standards/pagefind-and-hashing/": sha256:ec4193d352d6
 "/recipes/standards/print-academic-and-scale/": sha256:fb83f82a0c16

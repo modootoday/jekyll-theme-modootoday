@@ -16,6 +16,10 @@ The content rules have their own version header (`md-components v1`) in [RULES.m
 - Split oversized cells and bullets across EN/KO/JA and RULES.md
 - Add three CSP-safe architecture SVGs and polish hub intros
 
+### Fixed
+
+- Resolve verifier-r1 bloat glossary and nav findings
+
 ## [2.18.0] - 2026-12-30
 
 Visual: install pins update to `2.18.0` across docs home and install guides; docs `reference/changelog` gains the 2.18.0 entry; docs `configuration` gains the 2.18 option notes (`[!code collapse]`, `fast-gate`, MCP caching, Rust `--theme-shell` parity); no unintended visual changes to existing starter demos.

@@ -6,7 +6,7 @@ source_rev: sha256:78eb7c0c4788
 nav_order: 0
 title: 레시피
 description: 가이드를 바탕으로 작업 하나씩을 다루는 짧은 안내입니다. 그림과 브랜드 토큰부터 검색, 엄격한 CSP, 데이터로 만드는 페이지까지 다룹니다.
-last_modified_at: 2026-12-30T22:22:10+00:00
+last_modified_at: 2026-12-30T22:27:14+00:00
 ---
 # 레시피
 
