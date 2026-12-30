@@ -25,7 +25,7 @@ The tables come from each command's `--help=markdown`.
 
 | Option | Checks |
 |---|---|
-| `SRC SITE` | always: front matter, `md-components v1` syntax, `sections:`, i18n parity, CSS/token/figure rules, `search.json`, color contrast, JSON-LD, feeds, `robots.txt`, `sitemap`, marketplace, `records`, `pwa`, and `banner.release` |
+| `SRC SITE` | always: front matter, `md-components v1`, `sections:`, i18n, CSS/figures, `search.json`, `modootoday.color` contrast (beyond `color`, use axe/Lighthouse), JSON-LD, feeds, `robots.txt`, `sitemap`, marketplace, `records`, `pwa`, `banner.release` |
 | `--aaa` | evaluate the 6-pillar 100-point AAA starter scorecard and Hard Gates (supports `--report=json\|md\|sarif` and `--output=PATH`) |
 | `--twins` | every page has a Markdown twin of its source text (links aimed at the site), per-language `llms.txt` and `llms-full.txt` |
 | `--links` | check same-site links and `#` fragments in built HTML (requires nokogiri). Warnings, or errors with `--strict`; external URLs are only fetched with `--external` |
