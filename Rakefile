@@ -8,6 +8,18 @@ desc "Regenerate _includes/modootoday/i18n*, t.html and docs/_data/languages.yml
 task(:i18n) { ruby "script/i18n-build" }
 namespace(:i18n) { desc "Fail when generated i18n includes are stale"; task(:check) { ruby "script/i18n-build", "--check" } }
 
+desc "Regenerate components, schemas, asset manifests, i18n, docs indexes, and changelog"
+task :fix do
+  ruby "script/components/components-build", "--write"
+  ruby "script/schema/generate.rb", "--write"
+  sh "node", "script/assets/css-manifest.mjs", "--write"
+  sh "node", "script/assets/esm-manifest.mjs", "--write"
+  ruby "script/i18n-build"
+  ruby "script/readme-commands"
+  ruby "script/docs-index"
+  ruby "script/changelog"
+end
+
 # Starter sites (example/starters.yml): rendered into pkg/starters/<stack>/<name>/; a published starter is a gitlink
 # whose work tree holds its github-pages tree.
 namespace :starters do

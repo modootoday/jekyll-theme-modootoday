@@ -1,0 +1,56 @@
+#!/bin/sh
+# Fast local shift-left gate: runs all build-free checks without a full Jekyll site build.
+set -eu
+cd "$(git rev-parse --show-toplevel)"
+
+fail=0
+check() {
+  name=$1
+  shift
+  if out=$("$@" 2>&1); then
+    echo "fast-gate: ok    $name"
+  else
+    echo "fast-gate: FAIL  $name ($*)"
+    printf '%s\n' "$out"
+    fail=1
+  fi
+}
+
+if command -v specfold >/dev/null 2>&1; then
+  check "specfold check" specfold check
+  check "specfold guard public-surface" specfold guard public-surface
+elif command -v spec >/dev/null 2>&1; then
+  check "spec check" spec check
+  check "spec guard public-surface" spec guard public-surface
+else
+  echo "fast-gate: skip  specfold (not installed)"
+fi
+
+check "components build" ruby script/components/components-build --check
+check "schema generate" ruby script/schema/generate.rb --check
+check "css manifest" node script/assets/css-manifest.mjs --check
+check "esm manifest" node script/assets/esm-manifest.mjs --check
+check "i18n catalogs" ruby script/i18n-build --check
+check "docs index" ruby script/docs-index --check
+check "docs stamps" ruby exe/modootoday-stubs docs --last-modified --check
+check "docs source revs" ruby exe/modootoday-stubs docs --source-revs --check
+check "changelog" ruby script/changelog --check
+
+branch=$(git rev-parse --abbrev-ref HEAD 2>/dev/null || echo "")
+if [ "$branch" != "main" ] && [ "$branch" != "HEAD" ]; then
+  check "commit messages" ruby script/commit-check
+fi
+
+check "stdlib requires" ruby test/checker/stdlib_requires_test.rb
+check "focus ring" ruby test/theme/focus_ring_test.rb
+
+for t in test/project/*_test.rb; do
+  check "project $(basename "$t" _test.rb)" ruby "$t"
+done
+
+check "npm test" npm test
+
+if [ "$fail" -ne 0 ]; then
+  echo "fast-gate: stale generated files are fixed by: bundle exec rake fix"
+  exit 1
+fi

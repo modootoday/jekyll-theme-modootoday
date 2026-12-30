@@ -9,14 +9,16 @@
 {%- if _hx.mode == "static" and _hx.enabled != false and page.math != false -%}{%- if _h contains "language-math" or _h contains "\[" -%}{%- assign _hm = true -%}{%- endif -%}{%- endif -%}
 {%- if page.diagrams or _hm -%}{%- capture _h %}{% include modootoday/markdown/figures.html html=_h math=_hm %}{% endcapture -%}{%- endif -%}
 {%- if _hash contains "#" -%}{%- assign _h = _h | replace: _hash, 'href="#"' -%}{%- endif -%}
-{%- assign _nwc = _nwa | prepend: 'class="mt-new-window"' -%}{%- assign _nwt = _nwa | append: ">" -%}
-{%- if _h contains 'target="_blank">' -%}{%- assign _h = _h | replace: ' target="_blank">', _nwt -%}{%- endif -%}
+{%- assign _nwc = _nwa | prepend: 'class="mt-new-window"' -%}
 {%- if _h contains ' title="new-window"' -%}{%- assign _h = _h | replace: ' title="new-window"', _nwa -%}{%- endif -%}
 {%- if _h contains 'class="mt-new-window"' -%}{%- assign _h = _h | replace: 'class="mt-new-window"', _nwc -%}{%- endif -%}
-{%- if site.modootoday.external_links.new_window -%}
-{%- assign _ext = _nwa | prepend: "<a" | append: ' href="http' -%}
-{%- assign _h = _h | replace: '<a href="http', _ext -%}
-{%- if site.url and site.url != "" -%}{%- assign _own = _nwa | prepend: "<a" | append: ' href="' | append: site.url -%}{%- assign _ownr = '<a href="' | append: site.url -%}{%- assign _h = _h | replace: _own, _ownr -%}{%- endif -%}
+{%- assign _ext_on = site.modootoday.external_links.new_window -%}
+{%- assign _own_href = "" -%}{%- if site.url and site.url != "" -%}{%- assign _own_href = 'href="' | append: site.url -%}{%- endif -%}
+{%- if _h contains 'target="_blank"' or _ext_on -%}
+{%- assign _aparts = _h | split: "<a " -%}
+{%- if _aparts.size > 1 -%}
+{%- capture _h -%}{{ _aparts[0] }}{%- for _ap in _aparts offset: 1 -%}<a {% assign _te = _ap | split: ">" | first %}{% assign _tec = _te | prepend: " " %}{% assign _is_ext = false %}{% if _ext_on and _tec contains ' href="http' %}{% assign _is_ext = true %}{% if _own_href != "" and _tec contains _own_href %}{% assign _is_ext = false %}{% endif %}{% endif %}{% if _tec contains ' target="_blank"' or _is_ext %}{% assign _add = "" %}{% unless _tec contains ' target=' %}{% assign _add = _add | append: ' target="_blank"' %}{% endunless %}{% unless _tec contains ' rel=' %}{% assign _add = _add | append: ' rel="noopener noreferrer"' %}{% endunless %}{% unless _tec contains 'data-mt-new-window' %}{% assign _add = _add | append: ' data-mt-new-window' %}{% endunless %}{% unless _tec contains 'aria-describedby=' %}{% assign _add = _add | append: ' aria-describedby="mt-new-window-hint"' %}{% endunless %}{% if _add != "" %}{{ _te }}{{ _add }}>{{ _ap | remove_first: _te | remove_first: ">" }}{% else %}{{ _ap }}{% endif %}{% else %}{{ _ap }}{% endif %}{%- endfor -%}{%- endcapture -%}
+{%- endif -%}
 {%- endif -%}
 {%- if page.tables and _h contains "<table" -%}{%- capture _h %}{% include modootoday/print/table-captions.html html=_h %}{% endcapture -%}{%- endif -%}
 {%- if _h contains "<table" -%}{%- assign _h = _h | replace: "<table", '<div class="mt-table"><table' | replace: "</table>", "</table></div>" -%}{%- endif -%}
