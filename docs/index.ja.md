@@ -2,7 +2,7 @@
 lang: ja
 permalink: /ja/
 translation_of: true
-source_rev: sha256:ab8d5a714bf0
+source_rev: sha256:13e986e009f0
 toc: false
 hero: {visual: showcase}
 title: ホーム
@@ -12,7 +12,7 @@ sections:
   - {c: tabs, name: quickstart}
   - journey
   - {c: cta, name: start}
-last_modified_at: 2026-12-30T12:57:56+00:00
+last_modified_at: 2026-12-30T22:22:10+00:00
 ---
 # ドキュメントはプレーンな Markdown のままで
 

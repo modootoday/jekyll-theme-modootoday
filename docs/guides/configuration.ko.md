@@ -2,7 +2,7 @@
 lang: ko
 permalink: /ko/guides/configuration/
 translation_of: true
-source_rev: sha256:8884bb1d3413
+source_rev: sha256:f7f4cebfcfdd
 nav_order: 20
 title: 설정
 description: _config.yml의 modootoday 키 아래에 두는 사이트 전체 설정을 모두 정리하고, 각 설정의 기본값, 바뀌는 점, 자세히 설명하는 페이지를 알려 줍니다.
@@ -12,7 +12,7 @@ sections:
   - head
   - i18n
   - registry
-last_modified_at: 2026-12-30T11:02:57+00:00
+last_modified_at: 2026-12-30T22:25:39+00:00
 ---
 # 설정
 

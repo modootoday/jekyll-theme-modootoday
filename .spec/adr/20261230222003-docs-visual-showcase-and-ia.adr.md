@@ -1,9 +1,9 @@
 ---
 id: adr:modootoday/20261230222003
 title: "Docs visual showcase diagrams and hub page rhythm"
-status: draft
+status: active
 created: 2026-12-30T22:20:00Z
-updated: 2026-12-30T22:20:00Z
+updated: 2026-12-30T22:26:00Z
 rel:
   governs: [docs/assets/images/diagrams, docs/index.md, docs/guides/install.md, docs/guides/customize.md, docs/guides/index.md, docs/reference/index.md, docs/recipes/index.md]
   depends_on: [adr:modootoday/20261219133600, sot:modootoday/governance-and-conventions]

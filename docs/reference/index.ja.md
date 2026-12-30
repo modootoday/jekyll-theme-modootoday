@@ -2,12 +2,12 @@
 lang: ja
 permalink: /ja/reference/
 translation_of: true
-source_rev: sha256:76c84548b8d9
+source_rev: sha256:ad6996ae0c7c
 nav_order: 0
 toc: false
 title: リファレンス
 description: 安定した名前、コマンドのオプション、スターターのデモのショーケース、過去のリリース、次に計画している作業など、繰り返し調べる内容をまとめました。
-last_modified_at: 2026-12-20T02:40:28+00:00
+last_modified_at: 2026-12-30T22:22:10+00:00
 ---
 # リファレンス
 

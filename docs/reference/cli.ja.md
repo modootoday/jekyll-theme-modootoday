@@ -2,11 +2,11 @@
 lang: ja
 permalink: /ja/reference/cli/
 translation_of: true
-source_rev: sha256:07ce3b8c51f5
+source_rev: sha256:f98b997d7dd3
 nav_order: 20
 title: コマンドライン
 description: modootoday-check、modootoday-stubs、modootoday-marketplace のすべてのオプションと各終了コードの意味をまとめます。
-last_modified_at: 2026-12-30T11:14:54+00:00
+last_modified_at: 2026-12-30T22:24:03+00:00
 ---
 # コマンドライン
 

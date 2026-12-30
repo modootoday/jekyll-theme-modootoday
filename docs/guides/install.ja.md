@@ -2,7 +2,7 @@
 lang: ja
 permalink: /ja/guides/install/
 translation_of: true
-source_rev: sha256:9762eff5e480
+source_rev: sha256:d041b3586018
 nav_order: 10
 title: インストール
 description: 従来の GitHub Pages のサイトや Jekyll 4 のサイトにテーマを追加し、スターターのテンプレートから始め、テーマのチェッカーでビルドを確認します。
@@ -17,7 +17,7 @@ sections:
   - check
   - starters
   - next
-last_modified_at: 2026-12-30T12:57:56+00:00
+last_modified_at: 2026-12-30T22:22:10+00:00
 ---
 # インストール
 

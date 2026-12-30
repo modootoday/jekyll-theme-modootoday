@@ -2,7 +2,7 @@
 lang: ja
 permalink: /ja/guides/upgrade/
 translation_of: true
-source_rev: sha256:3a92e4d74cfb
+source_rev: sha256:fa075131da54
 nav_order: 30
 title: 移行とアップグレード
 description: 別の Jekyll テーマからサイトを移す方法、既存のプロジェクトにテーマを導入する方法、バージョン間でアップグレードするときに変える点を順に説明します。
@@ -13,7 +13,7 @@ sections:
   - from-jekyll-seo-tag
   - upgrading
   - {name: release-history, c: details}
-last_modified_at: 2026-12-30T11:02:57+00:00
+last_modified_at: 2026-12-30T22:25:39+00:00
 ---
 # 移行とアップグレード
 
