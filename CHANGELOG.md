@@ -18,6 +18,7 @@ The content rules have their own version header (`md-components v1`) in [RULES.m
 - Sync package metadata, add fast-gate, and guard duplicate HTML attributes
 - Resolve verifier-r1 P1 and P2 findings
 - Close verifier-r2 P2 notes and restore CLI table
+- Avoid parenthesized Liquid filter args
 
 ## [2.17.0] - 2026-12-29
 
