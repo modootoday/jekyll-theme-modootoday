@@ -69,6 +69,11 @@ pub(crate) fn make_build_cfg(
         subscribe_method: defs.subscribe_method,
         subscribe_field: defs.subscribe_field,
         tabs_sync: defs.tabs_sync,
+        webmcp: defs.webmcp.unwrap_or(false),
+        doc_feedback_repo: defs.doc_feedback_repo,
+        doc_feedback_labels: defs.doc_feedback_labels,
+        doc_feedback_url: defs.doc_feedback_url,
+        open_in: defs.open_in,
     }
 }
 
@@ -119,7 +124,7 @@ pub(crate) fn apply_flags(cfg: &mut BuildConfig, f: BuildFlags) {
 }
 
 pub(crate) fn split_inline_csv(inner: &str) -> Vec<&str> {
-    let (mut out, mut start, mut q, mut esc) = (Vec::new(), 0, None::<char>, false);
+    let (mut out, mut start, mut q, mut esc, mut d) = (Vec::new(), 0, None::<char>, false, 0usize);
     for (i, ch) in inner.char_indices() {
         if esc {
             esc = false;
@@ -129,7 +134,11 @@ pub(crate) fn split_inline_csv(inner: &str) -> Vec<&str> {
             q = q.filter(|&c| c != ch);
         } else if matches!(ch, '"' | '\'') {
             q = Some(ch);
-        } else if ch == ',' {
+        } else if matches!(ch, '[' | '{') {
+            d += 1;
+        } else if matches!(ch, ']' | '}') {
+            d = d.saturating_sub(1);
+        } else if ch == ',' && d == 0 {
             out.push(&inner[start..i]);
             start = i + 1;
         }

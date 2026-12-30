@@ -100,7 +100,7 @@ pub fn build_site(cfg: &BuildConfig) -> Result<BuildReport> {
                 &mut pending,
             )?;
         }
-        crate::theme_shell::flush_theme_pages(&dst, cfg, &works, &pending)?;
+        crate::theme::flush_theme_pages(&dst, cfg, &works, &pending)?;
         cache.set_nav_digest(nav_d);
     }
     let tr = cfg.theme_root.as_deref().map(Path::new);

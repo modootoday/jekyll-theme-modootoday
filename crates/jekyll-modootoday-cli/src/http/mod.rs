@@ -1,3 +1,6 @@
+mod resp;
+mod util;
+
 use std::io::{BufRead, BufReader, Read};
 use std::net::TcpStream;
 use std::sync::atomic::AtomicU64;
@@ -5,8 +8,8 @@ use std::time::Duration;
 
 use jekyll_modootoday_core::{EngineError, SafeRoot};
 
-use crate::http_resp::{fallback_html, send_file, send_resp};
-use crate::http_util::{percent_decode, resolve_rel, serve_sse, strip_baseurl, RELOAD_JS};
+use self::resp::{fallback_html, send_file, send_resp};
+use self::util::{percent_decode, resolve_rel, serve_sse, strip_baseurl, RELOAD_JS};
 
 pub(crate) fn handle_connection(
     mut stream: TcpStream,

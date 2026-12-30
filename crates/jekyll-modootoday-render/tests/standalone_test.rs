@@ -123,6 +123,11 @@ fn emit_feeds_pipeline_warm_skip_and_digest_invalidation() {
         subscribe_method: None,
         subscribe_field: None,
         tabs_sync: None,
+        webmcp: false,
+        doc_feedback_repo: None,
+        doc_feedback_labels: Vec::new(),
+        doc_feedback_url: None,
+        open_in: Vec::new(),
     };
 
     // With emit_feeds: false, feeds are not written.
@@ -250,6 +255,11 @@ fn v211_scss_skip_css_dir_twins_drafts_vectors_nav_and_rtl() {
         subscribe_method: None,
         subscribe_field: None,
         tabs_sync: None,
+        webmcp: false,
+        doc_feedback_repo: None,
+        doc_feedback_labels: Vec::new(),
+        doc_feedback_url: None,
+        open_in: Vec::new(),
     };
     let r1 = build_site(&cfg).unwrap();
     assert_eq!(r1.stats.total_pages, 1);

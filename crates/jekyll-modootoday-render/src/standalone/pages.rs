@@ -7,8 +7,8 @@ use crate::shell::norm_baseurl;
 use crate::standalone::sections::{
     render_from_front_matter, render_from_front_matter_with_ctx, SectionCtx,
 };
-use crate::theme_chrome::SiteNav;
-use crate::theme_shell::{render_theme_shell_full, ThemePage};
+use crate::theme::chrome::SiteNav;
+use crate::theme::{render_theme_shell_full, ThemePage};
 
 /// Returns `" dir=\"rtl\""` for RTL language bases (`ar`, `he`, `fa`, `ur`, `yi`, `ps`, `sd`, `ug`).
 pub(crate) fn dir_attr(lang: &str) -> &'static str {
@@ -102,6 +102,7 @@ pub(crate) fn write_standalone_pages(
             twin_rel: None,
             headings: &[],
             nav: &nav,
+            doc_feedback: false,
         };
         let html = render_theme_shell_full(&p, &base, &cfg.title, &cfg.preset);
         write_buffered(dst, rel, html.as_bytes())

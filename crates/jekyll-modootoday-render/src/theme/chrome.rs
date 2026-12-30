@@ -1,7 +1,7 @@
 use jekyll_modootoday_core::escape_html;
 
-use crate::theme_nav::push_a_esc;
-pub use crate::theme_nav::{allowlisted_preset, NavEntry, SiteNav};
+use super::nav::push_a_esc;
+pub use super::nav::{allowlisted_preset, NavEntry, SiteNav};
 
 const MAX_SIDEBAR: usize = 24;
 
