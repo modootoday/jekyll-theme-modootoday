@@ -195,5 +195,50 @@ class HtmlDupAttrAndLinksTest < Minitest::Test
     %w[code_annotations code_line_numbers doc_feedback].each do |k|
       assert_includes keys, k
     end
+    assert_equal 0, Modootoday::Check::AAA::PillarUx.check_features("doc_feedback" => {}, "comments" => { "enabled" => false })
+    assert_equal 1, Modootoday::Check::AAA::PillarUx.check_features("doc_feedback" => { "repo" => "o/r" })
+  end
+
+  def test_links_content_edge_cases_and_no_dup_attrs
+    inputs = [
+      '<a href="https://example.org" class="mt-new-window" target="_blank" rel="noopener noreferrer">A</a>',
+      '<a href="https://example.org" rel="nofollow" title="new-window">B</a>',
+      '<a href="https://example.org" class="mt-new-window" title="new-window">C</a>',
+      '<a href="https://docs.example.org.evil.test/x">D</a>',
+      '<a href="https://docs.example.org/ok">E</a>',
+      '<a href="https://example.org" TARGET="_BLANK">F</a>',
+      "<a\nhref=\"https://example.org\" target='_blank'>G</a>",
+    ].join("\n")
+    out = filter_content(inputs, ext_new_window: true, url: "https://docs.example.org")
+    ctx = Ctx.new([], [])
+    Modootoday::Check::DupAttrs.scan(ctx, "links.html", out)
+    assert_empty ctx.errs, "unexpected dup attrs: #{ctx.errs.inspect}\n#{out}"
+    assert_includes out, 'rel="nofollow noopener noreferrer"'
+    refute_includes out, 'title="new-window"'
+    assert_match(%r{<a href="https://docs\.example\.org\.evil\.test/x"[^>]*target="_blank"}, out)
+    refute_match(%r{<a href="https://docs\.example\.org/ok"[^>]*target="_blank"}, out)
+  end
+
+  def test_dup_attrs_rcdata_abrupt_comments_and_quoted_gt
+    ctx = Ctx.new([], [])
+    html = <<~HTML
+      <!--><!---><textarea><a rel="a" rel="b"></textarea><title><a id="1" id="2"></title>
+      <pre data-x=">"><code data-y=">"><a class="a" class="b"></code></pre><p>ok</p>
+    HTML
+    Modootoday::Check::DupAttrs.scan(ctx, "edge.html", html)
+    assert_empty ctx.errs, ctx.errs.inspect
+  end
+
+  def test_rakefile_cap_fix_covers_stamps_and_fast_gate_spec_guard
+    rake_txt = File.read(File.join(ROOT, "Rakefile"), encoding: "UTF-8")
+    assert_operator rake_txt.lines.size, :<=, 150
+    assert_includes rake_txt, '"--last-modified", "--write"'
+    assert_includes rake_txt, '"--source-revs", "--write"'
+    Dir.mktmpdir do |d|
+      File.write("#{d}/spec", "#!/bin/sh\necho unrelated\nexit 0\n")
+      File.chmod(0o755, "#{d}/spec")
+      fg = File.read(File.join(ROOT, "script/ci/fast-gate"), encoding: "UTF-8")
+      assert_includes fg, 'grep -qi "specfold"'
+    end
   end
 end

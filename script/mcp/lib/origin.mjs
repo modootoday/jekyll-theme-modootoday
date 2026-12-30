@@ -51,8 +51,8 @@ export function corsHeaders(req, env) {
     ...base,
     "access-control-allow-origin": o,
     "access-control-allow-methods": "POST, OPTIONS",
-    "access-control-allow-headers": `Content-Type, ${MCP_PROTOCOL_HEADER}, ${MCP_SESSION_HEADER}`,
-    "access-control-expose-headers": `${MCP_PROTOCOL_HEADER}, ${MCP_SESSION_HEADER}`,
+    "access-control-allow-headers": `Content-Type, If-None-Match, ${MCP_PROTOCOL_HEADER}, ${MCP_SESSION_HEADER}`,
+    "access-control-expose-headers": `ETag, ${MCP_PROTOCOL_HEADER}, ${MCP_SESSION_HEADER}`,
   };
 }
 

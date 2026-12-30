@@ -95,3 +95,34 @@ fn cli_parses_block_doc_feedback_url_and_open_in_lists_from_config_yml() {
     assert!(html.contains("https://grok.com/?q="));
     let _ = (fs::remove_dir_all(src), fs::remove_dir_all(dst));
 }
+
+#[test]
+fn cli_parses_inline_flow_with_trailing_comments() {
+    let (src, dst) = (tmp_dir("v218-cmt-s"), tmp_dir("v218-cmt-d"));
+    fs::write(
+        src.join("_config.yml"),
+        "title: Cmt\nmodootoday:\n  doc_feedback: { repo: acme/docs, labels: [docs] } # inline\n  page_actions:\n    open_in: [claude, grok] # providers\n",
+    )
+    .unwrap();
+    fs::write(src.join("index.md"), "---\ntitle: Home\n---\n# Home\n").unwrap();
+    let out = Command::new(bin())
+        .args([
+            "build",
+            src.to_str().unwrap(),
+            dst.to_str().unwrap(),
+            "--theme-shell",
+            "--site-url=https://docs.example",
+        ])
+        .output()
+        .unwrap();
+    assert!(
+        out.status.success(),
+        "{}",
+        String::from_utf8_lossy(&out.stderr)
+    );
+    let html = fs::read_to_string(dst.join("index.html")).unwrap();
+    assert!(html.contains("github.com/acme/docs/issues/new"));
+    assert!(html.contains("labels=docs"));
+    assert!(html.contains("https://claude.ai/new?q=") && html.contains("https://grok.com/?q="));
+    let _ = (fs::remove_dir_all(src), fs::remove_dir_all(dst));
+}

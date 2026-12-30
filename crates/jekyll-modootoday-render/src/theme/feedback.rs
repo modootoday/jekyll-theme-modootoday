@@ -21,17 +21,19 @@ pub(crate) fn url_encode(s: &str) -> String {
     out
 }
 
-/// Validates a GitHub `owner/repo` slug, rejecting traversal, whitespace, control, and URI delimiters.
+/// Validates a GitHub `owner/repo` slug using a strict character allowlist.
 pub(crate) fn valid_github_repo(repo: &str) -> bool {
-    let bad = |c: char| c.is_whitespace() || c.is_control() || "@:?#\\".contains(c);
-    if repo.is_empty() || repo.chars().any(bad) {
-        return false;
-    }
     let mut parts = repo.split('/');
     let (Some(o), Some(n), None) = (parts.next(), parts.next(), parts.next()) else {
         return false;
     };
-    !o.is_empty() && !n.is_empty() && !matches!(o, "." | "..") && !matches!(n, "." | "..")
+    let ok = |s: &str| {
+        !s.is_empty()
+            && !matches!(s, "." | "..")
+            && s.bytes()
+                .all(|b| b.is_ascii_alphanumeric() || matches!(b, b'.' | b'_' | b'-'))
+    };
+    ok(o) && ok(n)
 }
 
 fn feedback_hrefs(cfg: &BuildConfig, title: &str, page_abs: &str) -> Option<(String, String)> {
