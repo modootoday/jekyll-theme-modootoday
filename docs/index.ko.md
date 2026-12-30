@@ -16,16 +16,20 @@ last_modified_at: 2026-12-30T12:57:56+00:00
 ---
 # 문서는 평범한 Markdown으로
 
-jekyll-theme-modootoday는 표준 GitHub Flavored Markdown을 깔끔한 문서 사이트로 바꿔 줍니다. 같은 파일이 github.com에서도, GitHub Pages에서도, AI 에이전트가 가져가는 Markdown 버전으로도 잘 읽힙니다.
+표준 GitHub Flavored Markdown을 가볍고 깔끔한 문서 사이트로 바꿉니다. 같은 파일이 github.com, GitHub Pages, AI 에이전트 어디에서나 잘 읽힙니다.
 
 [시작하기](guides/install.ko.md) [컴포넌트 보기](components/index.ko.md) [GitHub](https://github.com/modootoday/jekyll-theme-modootoday)
 
 ## 왜 모두의오늘 테마인가
 
-- **표준 Markdown만** — 알림, 표, 목록, 코드 블록. 페이지에 HTML, Liquid, kramdown 전용 문법이 없습니다.
-- **GitHub Pages에서 동작** — 기본 `github-pages` 빌드용 Liquid 전용 테마이고, 그 밖에는 Jekyll 4를 지원합니다.
-- **에이전트가 읽기 쉬움** — 모든 페이지에 원본 텍스트 그대로인 Markdown 버전과 `llms.txt`, `llms-full.txt`가 있습니다.
-- **프리셋과 스타터** — [프리셋](guides/customize.ko.md#프리셋) 다섯 가지가 키 하나로 사이트의 모습을 바꾸고, [스타터](guides/install.ko.md#스타터-사이트) 열네 개가 라이브 데모가 딸린 템플릿 저장소로 동작합니다.
+- **표준 Markdown만** — 알림, 표, 목록, 코드 블록. 페이지에 HTML, Liquid, kramdown 전용 문법을 넣지 않습니다.
+- **GitHub Pages에서 동작** — 기본 `github-pages` 빌드는 Liquid만으로, 그 외 환경은 Jekyll 4로 빌드합니다.
+- **에이전트가 읽기 쉬움** — 모든 페이지에 원본 그대로의 Markdown 버전과 `llms.txt`, `llms-full.txt`를 함께 제공합니다.
+- **프리셋과 스타터** — [프리셋](guides/customize.ko.md#프리셋) 다섯 가지가 키 하나로 사이트 모습을 바꾸고, [스타터](guides/install.ko.md#스타터-사이트) 열네 개가 라이브 데모와 함께 제공됩니다.
+
+![평범한 Markdown 파일 하나가 GitHub 문서, HTML·CSS 웹사이트, AI용 Markdown 버전·llms.txt·SKILL.md 세 가지 출력으로 이어지는 구조.](assets/images/diagrams/one-source-pipeline.svg#light)
+
+*하나의 GFM 원본에서 GitHub 문서, 웹사이트, AI 트윈 파일을 함께 만듭니다.*
 
 ## 빠른 시작
 

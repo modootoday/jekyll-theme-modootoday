@@ -12,16 +12,20 @@ last_modified_at: 2026-12-30T12:57:56+00:00
 ---
 # Docs that stay plain Markdown
 
-jekyll-theme-modootoday turns standard GitHub Flavored Markdown into a clean documentation site. The same file reads well on github.com, on GitHub Pages and as a Markdown twin for AI agents.
+Turn standard GitHub Flavored Markdown into a fast docs site. One source file reads well on github.com, on GitHub Pages, and for AI agents.
 
 [Get started](guides/install.md) [Browse components](components/index.md) [GitHub](https://github.com/modootoday/jekyll-theme-modootoday)
 
 ## Why modoo.today theme
 
-- **Only standard Markdown** — Alerts, tables, lists and code blocks. No HTML, no Liquid, no kramdown extras in your pages.
-- **Works on GitHub Pages** — Liquid-only theme for the classic `github-pages` build, and Jekyll 4 for everything else.
-- **Agent-readable** — Every page has a Markdown twin of its source text, plus `llms.txt` and `llms-full.txt`.
-- **Presets and starters** — Five [presets](guides/customize.md#presets) restyle a site from one key, and fourteen [starter sites](guides/install.md#starter-sites) run as template repositories with live demos.
+- **Only standard Markdown** — Alerts, tables, lists and code blocks. No HTML, Liquid, or kramdown extras in your pages.
+- **Works on GitHub Pages** — Liquid-only for classic `github-pages` builds, and full Jekyll 4 support everywhere else.
+- **Agent-readable** — Every page publishes a source-text Markdown twin alongside `llms.txt` and `llms-full.txt`.
+- **Presets and starters** — Five [presets](guides/customize.md#presets) restyle a site from one key; fourteen [starter sites](guides/install.md#starter-sites) ship with live demos.
+
+![One plain Markdown file renders natively on GitHub, builds into an HTML and CSS site, and publishes Markdown twins, llms.txt, and SKILL.md for AI agents.](assets/images/diagrams/one-source-pipeline.svg#light)
+
+*One GFM source outputs GitHub docs, the web site, and AI twin files.*
 
 ## Quick start
 

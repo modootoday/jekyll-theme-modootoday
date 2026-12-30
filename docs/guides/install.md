@@ -25,6 +25,10 @@ Pick the build you already use. All three read the same Markdown.
 - Jekyll 4.4 with the theme gem, on Ruby 3.3 or 3.4.
 - The oldest Jekyll the tests run on is 3.9.
 
+![Comparison of Track A classic GitHub Pages using remote_theme and Track B Jekyll 4 or Actions using the theme gem.](../assets/images/diagrams/install-tracks.svg#light)
+
+*Pick Track A for classic GitHub Pages or Track B for Jekyll 4 and custom CI.*
+
 ## Choose a method
 
 ### GitHub Pages

@@ -6,7 +6,7 @@ last_modified_at: 2026-12-24T09:03:08+00:00
 ---
 # Guides
 
-Start with the first three: Install, Configuration, and Migrate and upgrade get a site running on the theme. The topic guides after them each cover one subject; read them in any order.
+Start with Install, Configuration, and Migrate and upgrade to get running. Read the topic guides below in any order.
 
 <!-- spec:docs-index:begin -->
 - [Install](install.md) — Add the theme to a classic GitHub Pages site or a Jekyll 4 site, start from a starter template, and check the build with the theme's checker.

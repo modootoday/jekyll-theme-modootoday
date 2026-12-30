@@ -32,6 +32,10 @@ modootoday:
   preset: studio
 ```
 
+![既定の --mt-* トークンから任意のプリセットシートを経てサイトの _site.scss 上書きに至る優先順位と、studio・editorial・product・terminal・stage のスウォッチカード。](../assets/images/diagrams/presets-and-tokens.svg#light)
+
+*適用順序: 既定のトークン、プリセットシート、サイトの `_site.scss` 上書き。*
+
 | プリセット | 変わる点 | 使っているスターター |
 | --- | --- | --- |
 | `studio` | 角が四角になり、見出しが大きく細くなり、本文の幅が狭まり、主な操作が下線付きのテキストリンクになります。 | [Portfolio](https://modootoday.github.io/jekyll-theme-modootoday-portfolio-starter/work/), [Company](https://modootoday.github.io/jekyll-theme-modootoday-company-starter/team/) |
