@@ -10,7 +10,7 @@ last_modified_at: 2026-12-29T11:17:56+00:00
 ---
 # Web Bot Auth, 에지 헤더, MCP Apps
 
-`v2.15.0`은 기본 빌드 출력이나 기본 GitHub Pages 호환성을 깨뜨리지 않으면서 2026년 웹·에이전트 표준용 선택형 확장 3종을 추가합니다. `v2.17.0`은 A2A 에이전트 카드 오프라인 OpenSSL JWS 검증과 엄격한 MCP 에지 `Origin`·프로토콜 버전·세션 ID 검증을 추가합니다.
+`v2.15.0`은 기본 빌드 출력이나 기본 GitHub Pages 호환성을 깨뜨리지 않으면서 2026년 웹·에이전트 표준용 선택형 확장 3종을 추가합니다. `v2.17.0`은 A2A 에이전트 카드 오프라인 OpenSSL JWS 검증과 엄격한 MCP 에지 `Origin`·프로토콜 버전·세션 ID 검증을 추가합니다. `v2.18.0`은 런타임 독립 MCP `2026-07-28` 캐시 힌트와 HTTP 약한 `ETag`/`304` 처리를 추가합니다.
 
 ## 1. Web Bot Auth 키 디렉터리(`layout: bot-auth`)
 
@@ -103,5 +103,12 @@ URI는 `ui://`로 시작해 256자 이하여야 하며, 제어 문자·역슬래
 - **`Origin`**: 형식 오류 출처, 비-`http(s)` 스킴, 사용자 정보, 제어 문자, `null`, `ALLOWED_ORIGINS` 내 와일드카드 `*` 항목을 거부하고 `ALLOWED_ORIGINS` 또는 요청 출처와의 정확한 일치를 요구합니다.
 - **`MCP-Protocol-Version`**: HTTP `POST /mcp`에서 명시적으로 보낸 미지원 프로토콜 버전을 조용히 낮추는 대신 HTTP `400` JSON-RPC 오류(`-32600`)로 거부합니다.
 - **`MCP-Session-Id`**: 선택형 세션 헤더에서 제어 문자, 비-ASCII 바이트, `128`바이트 초과 값을 HTTP `400`으로 거부합니다.
+
+## 6. MCP `2026-07-28` 캐시 힌트와 약한 `ETag`/`304`(`script/mcp/lib/cache.mjs`)
+
+**2.18** `script/mcp/lib/cache.mjs`는 Node 전용 import 없이 Node, Cloudflare Workers, Deno, Vercel에서 공유하는 런타임 독립 모듈로, JSON-RPC 캐시 힌트와 HTTP 조건부 요청을 처리합니다.
+
+- **`_meta` 힌트**: `protocolVersion >= "2026-07-28"`일 때 `server/discover`, `tools/list`, `prompts/list`, `resources/list`, `resources/read`, `skills/list`, `skills/get` 응답에 `{ttlMs, cacheScope: "public"}`(기본 `DEFAULT_CACHE_TTL_MS = 300000`)을 붙입니다(`2025-03-26` 응답은 변경 없음).
+- **약한 `ETag`와 `304`**: `computeWeakEtag(body)`가 이중 FNV-1a로 결정론적 약한 태그(`W/"<16 hex>"`)를 만들고, `script/mcp/lib/http.mjs`가 `ETag`, `Cache-Control: public, max-age=300`, `Vary: Origin, MCP-Protocol-Version`을 설정하며 `If-None-Match`가 일치하면(`ifNoneMatchHit`) 빈 본문 `304 Not Modified`를 반환합니다.
 
 관련 문서: [AI 에이전트 가이드](../../guides/agents.ko.md), [공개 API](../../reference/api.ko.md).

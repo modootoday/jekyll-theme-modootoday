@@ -10,7 +10,7 @@ last_modified_at: 2026-12-29T11:17:56+00:00
 ---
 # Web Bot Auth、エッジヘッダー、MCP Apps
 
-`v2.15.0` では、既定のビルド出力やクラシック GitHub Pages 互換性を壊さずに、2026 年の Web・エージェント標準向け拡張 3 種をオプトインで追加します。`v2.17.0` では、A2A エージェントカードのオフライン OpenSSL JWS 検証と、厳格な MCP エッジ `Origin`・プロトコルバージョン・セッション ID 検証を追加します。
+`v2.15.0` では、既定のビルド出力やクラシック GitHub Pages 互換性を壊さずに、2026 年の Web・エージェント標準向け拡張 3 種をオプトインで追加します。`v2.17.0` では、A2A エージェントカードのオフライン OpenSSL JWS 検証と、厳格な MCP エッジ `Origin`・プロトコルバージョン・セッション ID 検証を追加します。`v2.18.0` では、ランタイム非依存の MCP `2026-07-28` キャッシュヒントと HTTP の弱い `ETag`/`304` 処理を追加します。
 
 ## 1. Web Bot Auth 鍵ディレクトリー（`layout: bot-auth`）
 
@@ -103,5 +103,12 @@ URI は `ui://` で始まり 256 文字以内で、制御文字・バックス�
 - **`Origin`**: 不正なオリジン、`http(s)` 以外のスキーム、ユーザー情報、制御文字、`null`、`ALLOWED_ORIGINS` 内のワイルドカード `*` を拒否し、`ALLOWED_ORIGINS` またはリクエストオリジンとの完全一致を必須とします。
 - **`MCP-Protocol-Version`**: HTTP `POST /mcp` で明示された未対応プロトコルバージョンを黙ってダウングレードせず、HTTP `400` JSON-RPC エラー（`-32600`）で拒否します。
 - **`MCP-Session-Id`**: 任意のセッションヘッダーについて、制御文字、非 ASCII バイト、`128` バイト超の値を HTTP `400` で拒否します。
+
+## 6. MCP `2026-07-28` キャッシュヒントと弱い `ETag`/`304`（`script/mcp/lib/cache.mjs`）
+
+**2.18** `script/mcp/lib/cache.mjs` は Node 固有 import を使わないランタイム非依存モジュール（Node、Cloudflare Workers、Deno、Vercel で共有）で、JSON-RPC キャッシュヒントと HTTP 条件付きリクエストを提供します。
+
+- **`_meta` ヒント**: `protocolVersion >= "2026-07-28"` のとき、`server/discover`、`tools/list`、`prompts/list`、`resources/list`、`resources/read`、`skills/list`、`skills/get` 応答に `{ttlMs, cacheScope: "public"}`（既定 `DEFAULT_CACHE_TTL_MS = 300000`）を付与します（`2025-03-26` 応答は変更なし）。
+- **弱い `ETag` と `304`**: `computeWeakEtag(body)` が二重 FNV-1a で決定論的な弱いタグ（`W/"<16 hex>"`）を生成し、`script/mcp/lib/http.mjs` が `ETag`、`Cache-Control: public, max-age=300`、`Vary: Origin, MCP-Protocol-Version` を返し、`If-None-Match` 一致時（`ifNoneMatchHit`）に空本文の `304 Not Modified` を返します。
 
 関連ページ: [AI エージェントガイド](../../guides/agents.ja.md)、[公開 API](../../reference/api.ja.md)。

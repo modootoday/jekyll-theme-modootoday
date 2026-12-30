@@ -6,7 +6,7 @@ last_modified_at: 2026-12-29T11:15:44+00:00
 ---
 # Code annotations
 
-`v2.15.0` adds opt-in, syntax-preserving line annotations for fenced code blocks without changing `md-components v1` fence grammar or shipping client-side JavaScript. `v2.16.0` expands this with zero-JS line numbers (`modootoday.code_line_numbers`), frame titles (`[!code title:...]`), word highlights (`[!code word:...]`), and standalone Rust support. `v2.17.0` adds zero-JS starting line numbers (`[!code start:N]`) and `c: tabs` compatibility with `[!code title:...]`.
+`v2.15.0` adds opt-in, syntax-preserving line annotations for fenced code blocks without changing `md-components v1` fence grammar or shipping client-side JavaScript. `v2.16.0` expands this with zero-JS line numbers (`modootoday.code_line_numbers`), frame titles (`[!code title:...]`), word highlights (`[!code word:...]`), and standalone Rust support. `v2.17.0` adds zero-JS starting line numbers (`[!code start:N]`) and `c: tabs` compatibility with `[!code title:...]`. `v2.18.0` adds zero-JS collapsible blocks (`[!code collapse]`, `[!code collapse:<label>]`, `[!code collapse:end]`), clean diff/collapse copy (`extractCodeText`), and the shared golden corpus `test/fixtures/code-dx/cases.json`.
 
 ## 1. Enable the settings
 
@@ -32,6 +32,7 @@ Place one of these markers inside a trailing comment (or a comment-only line for
 | `[!code focus]` | `mt-cl mt-cl-focus` | Marks focused lines and adds `mt-code-focus` to `<pre>` to dim other lines |
 | `[!code title:<label>]` | `<div class="mt-code-title">` | Adds an HTML-escaped frame header above `<pre>` from line 1 and removes the directive comment |
 | `[!code start:<N>]` | `data-mt-ln="<number>"` | **2.17** Sets starting line number (`1..999999`, leading directive line, combinable with `title:`) rendered via CSS `attr(data-mt-ln)` with zero JS |
+| `[!code collapse]` / `[!code collapse:<label>]` / `[!code collapse:end]` | `<details class="mt-code-collapse">` | **2.18** Wraps enclosed lines in a zero-JS collapsible block with HTML-escaped `<summary class="mt-code-collapse-btn">` (default `"Expand code"`), expanded in `@media print` |
 | `[!code word:<term>]` | `<mark class="mt-cw">` | Highlights literal `<term>` matches inside text nodes only (never splits tags or HTML entities) |
 
 Supported comment syntaxes (plain text or Rouge `<span class="c...">...</span>` tokens) are:
@@ -59,8 +60,10 @@ With `[!code focus]`, non-focused lines dim to lower opacity until the reader ho
 
 ## 4. Liquid and Rust parity
 
-- **Track A (pure Liquid)**: `_includes/modootoday/markdown/code.html` runs `code/dx_title.html`, `code/annotations.html`, `code/dx_word.html`, and `code/lines.html` in linear order without JavaScript.
-- **Track B (native transform)**: `TransformBridge` (`lib/jekyll_theme_modootoday/build/transform_bridge.rb`) forwards both `"code_annotations"` and `"code_line_numbers"` to `jekyll-modootoday-transform` (`code_annotations.rs`, `code_directive.rs`, `code_word.rs`).
+- **Track A (pure Liquid)**: `_includes/modootoday/markdown/code.html` runs `code/dx_title.html`, `code/annotations.html`, `code/dx_word.html`, `code/lines.html`, and (**2.18**) `code/collapse.html` in linear order without JavaScript.
+- **Track B (native transform)**: `TransformBridge` (`lib/jekyll_theme_modootoday/build/transform_bridge.rb`) forwards both `"code_annotations"` and `"code_line_numbers"` to `jekyll-modootoday-transform` (`code_annotations.rs`, `code_directive.rs`, `code_word.rs`, `code_collapse.rs`).
+- **Clean diff/collapse copy (2.18)**: `extractCodeText(pre)` in `assets/js/modootoday/content/code-copy.js` (DOM-only, zero `innerHTML`, Trusted Types compliant) omits `.mt-cl-del` lines and `<summary class="mt-code-collapse-btn">` labels while preserving collapsed code lines and shell prompt stripping.
+- **Shared parity corpus (2.18)**: `test/fixtures/code-dx/cases.json` (18 cases) is verified identically by both `test/check/v218/code_collapse_and_parity_test.rb` and `crates/jekyll-modootoday-transform/tests/code_parity_corpus_test.rs`.
 - **Standalone Rust (`jekyll-modootoday build`)**: `BuildConfig` parses `modootoday.code_annotations` and `modootoday.code_line_numbers`, includes both flags in `global_digest`, and invalidates cached pages when toggled.
 - **Styling**: `src/components/content/code/style.scss` (projected to `_sass/modootoday/components/content/_code.scss`) handles light, dark, and `forced-colors: active` modes with zero inline scripts or styles.
 

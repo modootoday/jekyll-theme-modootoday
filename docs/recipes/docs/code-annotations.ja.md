@@ -10,7 +10,7 @@ last_modified_at: 2026-12-29T11:17:56+00:00
 ---
 # コード注釈
 
-`v2.15.0` では、`md-components v1` のフェンス文法を変えず、クライアント側 JavaScript なしで構文ハイライトを保持する任意の行注釈を追加します。`v2.16.0` では JS なしの行番号（`modootoday.code_line_numbers`）、フレームタイトル（`[!code title:...]`）、単語強調（`[!code word:...]`）、単独 Rust 対応を追加します。`v2.17.0` では JS なしの開始行番号（`[!code start:N]`）と `c: tabs` 内での `[!code title:...]` 互換性を追加します。
+`v2.15.0` では、`md-components v1` のフェンス文法を変えず、クライアント側 JavaScript なしで構文ハイライトを保持する任意の行注釈を追加します。`v2.16.0` では JS なしの行番号（`modootoday.code_line_numbers`）、フレームタイトル（`[!code title:...]`）、単語強調（`[!code word:...]`）、単独 Rust 対応を追加します。`v2.17.0` では JS なしの開始行番号（`[!code start:N]`）と `c: tabs` 内での `[!code title:...]` 互換性を追加します。`v2.18.0` では JS なしの折りたたみ（`[!code collapse]`、`[!code collapse:<label>]`、`[!code collapse:end]`）、削除行と要約文言を除いたコピー（`extractCodeText`）、共有ゴールデンコーパス `test/fixtures/code-dx/cases.json` を追加します。
 
 ## 1. 設定を有効にする
 
@@ -36,6 +36,7 @@ modootoday:
 | `[!code focus]` | `mt-cl mt-cl-focus` | フォーカス行を示し、`<pre>` に `mt-code-focus` を付けて他の行を薄く表示 |
 | `[!code title:<label>]` | `<div class="mt-code-title">` | 1 行目の指示コメントを取り除き、HTML エスケープしたフレームヘッダーを `<pre>` の上に表示 |
 | `[!code start:<N>]` | `data-mt-ln="<number>"` | **2.17** 開始行番号（`1..999999`、先頭の指示行、`title:` と併用可）を設定し、JS なしの CSS `attr(data-mt-ln)` で描画 |
+| `[!code collapse]` / `[!code collapse:<label>]` / `[!code collapse:end]` | `<details class="mt-code-collapse">` | **2.18** 囲んだ行を HTML エスケープ済み `<summary class="mt-code-collapse-btn">`（既定 `"Expand code"`）付きの JS なし折りたたみブロックで囲む（`@media print` では展開） |
 | `[!code word:<term>]` | `<mark class="mt-cw">` | テキストノード内のみでリテラル `<term>` 一致を強調（タグや文字実体参照を分割しない） |
 
 対応するコメント形式（平文または Rouge の `<span class="c...">...</span>` トークン）は次のとおりです。
@@ -63,8 +64,10 @@ modootoday:
 
 ## 4. Liquid と Rust のパリティ
 
-- **Track A（純粋 Liquid）**: `_includes/modootoday/markdown/code.html` が `code/dx_title.html`、`code/annotations.html`、`code/dx_word.html`、`code/lines.html` を JS なしで線形順に実行します。
-- **Track B（ネイティブ変換）**: `TransformBridge`（`lib/jekyll_theme_modootoday/build/transform_bridge.rb`）が `"code_annotations"` と `"code_line_numbers"` の両方を `jekyll-modootoday-transform`（`code_annotations.rs`、`code_directive.rs`、`code_word.rs`）へ転送します。
+- **Track A（純粋 Liquid）**: `_includes/modootoday/markdown/code.html` が `code/dx_title.html`、`code/annotations.html`、`code/dx_word.html`、`code/lines.html`、（**2.18**）`code/collapse.html` を JS なしで線形順に実行します。
+- **Track B（ネイティブ変換）**: `TransformBridge`（`lib/jekyll_theme_modootoday/build/transform_bridge.rb`）が `"code_annotations"` と `"code_line_numbers"` の両方を `jekyll-modootoday-transform`（`code_annotations.rs`、`code_directive.rs`、`code_word.rs`、`code_collapse.rs`）へ転送します。
+- **diff・折りたたみ表示を除いたコピー（2.18）**: `assets/js/modootoday/content/code-copy.js` の `extractCodeText(pre)`（DOM 専用、`innerHTML` 不使用、Trusted Types 準拠）が、折りたたまれたコード行とシェルプロンプト除去を保ちながら `.mt-cl-del` 行と `<summary class="mt-code-collapse-btn">` の文言を除きます。
+- **共有パリティコーパス（2.18）**: `test/fixtures/code-dx/cases.json`（18 件）を `test/check/v218/code_collapse_and_parity_test.rb` と `crates/jekyll-modootoday-transform/tests/code_parity_corpus_test.rs` の両方が同一基準で検証します。
 - **単独 Rust（`jekyll-modootoday build`）**: `BuildConfig` が `modootoday.code_annotations` と `modootoday.code_line_numbers` を読み込み、`global_digest` に含めて切り替え時にキャッシュを無効化します。
 - **スタイル**: `src/components/content/code/style.scss`（`_sass/modootoday/components/content/_code.scss` に投影）がインラインスクリプト・スタイルなしでライト・ダーク・`forced-colors: active` モードに対応します。
 
