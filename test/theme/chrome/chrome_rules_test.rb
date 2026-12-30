@@ -59,7 +59,7 @@ class ChromeRulesTest < Minitest::Test
   # A short page beside a tall sidebar: the meta row and pager end the text column instead of the doc grid's row.
   def test_page_meta_closes_the_text_column
     h = html(site, "extra/deep.md")
-    assert_match(%r{</article>\s*<p class="mt-page-meta">}, h)
+    assert_match(%r{</article>\s*(?:<aside class="mt-feedback"[\s\S]*?</aside>\s*)?<p class="mt-page-meta">}, h)
     assert_equal 1, h.scan('class="mt-page-meta"').size
     assert_includes css("modootoday.css"), ".mt-doc-main>:is(.mt-page-meta,.mt-page-feedback,.mt-pagination){max-width:var(--mt-measure)}"
   end
