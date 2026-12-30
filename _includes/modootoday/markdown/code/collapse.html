@@ -1,0 +1,110 @@
+{%- comment -%}md-components v1 — opt-in zero-JS [!code collapse[:<label>]] ... [!code collapse:end]
+  (modootoday.code_annotations: true). Wraps comment-delimited regions in <details class="mt-code-collapse">
+  with strictly escaped <summary class="mt-code-collapse-btn"> labels and gapless data-mt-ln renumbering.{%- endcomment -%}
+{%- assign _cc_h = include.html -%}{%- assign _cc_nl = "
+" -%}{%- assign _cc_sent = "@@MT_CC_END@@" -%}
+{%- assign _cc_bits = _cc_h | split: '<pre class="highlight' -%}
+{%- capture _cc_out -%}{{ _cc_bits[0] }}{%- for _cc_b in _cc_bits offset: 1 -%}
+{%- assign _cc_lead = _cc_b | slice: 0, 1 -%}{%- assign _cc_pc = _cc_b | split: ">" | first -%}
+{%- assign _cc_plen = _cc_pc.size | plus: 7 -%}{%- assign _cc_pfx = _cc_b | slice: 0, _cc_plen -%}
+{%- assign _cc_exp = _cc_pc | append: "><code>" -%}
+{%- if _cc_lead != '"' and _cc_lead != " " -%}<pre class="highlight{{ _cc_b }}
+{%- elsif _cc_pfx != _cc_exp -%}<pre class="highlight{{ _cc_b }}
+{%- else -%}
+{%- assign _cc_after = _cc_b | slice: _cc_plen, _cc_b.size -%}
+{%- unless _cc_after contains "</code></pre>" -%}<pre class="highlight{{ _cc_b }}
+{%- else -%}
+{%- assign _cc_body = _cc_after | split: "</code></pre>" | first -%}
+{%- unless _cc_body contains "[!code collapse" -%}<pre class="highlight{{ _cc_b }}
+{%- else -%}
+{%- assign _cc_tail_at = _cc_body.size | plus: 13 -%}{%- assign _cc_tail = _cc_after | slice: _cc_tail_at, _cc_after.size -%}
+{%- assign _cc_end_nl = false -%}{%- assign _cc_last = _cc_body | slice: -1, 1 -%}
+{%- if _cc_last == _cc_nl -%}{%- assign _cc_end_nl = true -%}{%- endif -%}
+{%- assign _cc_lines = _cc_body | append: _cc_sent | split: _cc_nl -%}
+{%- assign _cc_any = false -%}{%- assign _cc_depth = 0 -%}{%- assign _cc_need_nl = false -%}{%- assign _cc_emit = false -%}
+{%- assign _cc_renum = false -%}{%- assign _cc_ln = 0 -%}
+{%- capture _cc_res -%}{%- for _cc_raw in _cc_lines -%}
+  {%- assign _cc_is_sent = false -%}{%- assign _cc_l = _cc_raw -%}
+  {%- if forloop.last -%}{%- if _cc_raw == _cc_sent -%}{%- assign _cc_is_sent = true -%}
+  {%- else -%}{%- assign _cc_sl = _cc_raw.size | minus: _cc_sent.size -%}{%- assign _cc_l = _cc_raw | slice: 0, _cc_sl -%}{%- endif -%}{%- endif -%}
+  {%- unless _cc_is_sent -%}
+    {%- assign _cc_wrap = "" -%}{%- assign _cc_inner = _cc_l -%}
+    {%- assign _cc_l0 = _cc_l | slice: 0, 18 -%}{%- assign _cc_le = _cc_l | slice: -7, 7 -%}
+    {%- if _cc_l0 == '<span class="mt-cl' and _cc_le == "</span>" -%}
+      {%- assign _cc_ho = _cc_l | split: ">" | first -%}{%- assign _cc_wrap = _cc_ho | append: ">" -%}
+      {%- assign _cc_il = _cc_l.size | minus: _cc_ho.size | minus: 8 -%}{%- assign _cc_ist = _cc_ho.size | plus: 1 -%}{%- assign _cc_inner = _cc_l | slice: _cc_ist, _cc_il -%}
+      {%- if _cc_renum == false and _cc_wrap contains 'data-mt-ln="' -%}
+        {%- assign _cc_ln = _cc_wrap | split: 'data-mt-ln="' | last | split: '"' | first | plus: 0 -%}{%- assign _cc_renum = true -%}
+      {%- endif -%}
+    {%- endif -%}
+    {%- assign _cc_kind = "" -%}{%- assign _cc_lbl = "" -%}
+    {%- if _cc_inner contains "[!code collapse" -%}
+      {%- assign _cc_t = _cc_inner | rstrip -%}{%- assign _cc_core = "" -%}{%- assign _cc_e7 = _cc_t | slice: -7, 7 -%}
+      {%- if _cc_e7 == "</span>" and _cc_t contains '<span class="c' -%}
+        {%- assign _cc_lc = _cc_t | split: '<span class="c' | last -%}
+        {%- assign _cc_c0 = _cc_lc | slice: 0, 2 -%}{%- assign _cc_c1 = _cc_lc | slice: 0, 3 -%}{%- assign _cc_coff = 0 -%}
+        {%- if _cc_c0 == '">' -%}{%- assign _cc_coff = 2 -%}
+        {%- elsif _cc_c1 == '1">' or _cc_c1 == 'm">' or _cc_c1 == 's">' or _cc_c1 == 'd">' or _cc_c1 == 'p">' or _cc_c1 == 'h">' -%}{%- assign _cc_coff = 3 -%}{%- endif -%}
+        {%- if _cc_coff > 0 -%}
+          {%- assign _cc_pos = _cc_t.size | minus: _cc_lc.size | minus: 14 -%}{%- assign _cc_clean = _cc_t | slice: 0, _cc_pos | strip -%}
+          {%- assign _cc_inlen = _cc_lc.size | minus: _cc_coff | minus: 7 -%}{%- assign _cc_in = _cc_lc | slice: _cc_coff, _cc_inlen | strip -%}
+          {%- if _cc_clean == "" -%}{%- unless _cc_in contains "</span>" -%}
+            {%- assign _cc_p1 = _cc_in | slice: 0, 1 -%}{%- assign _cc_p2 = _cc_in | slice: 0, 2 -%}{%- assign _cc_p4 = _cc_in | slice: 0, 4 -%}{%- assign _cc_p7 = _cc_in | slice: 0, 7 -%}
+            {%- assign _cc_s2 = _cc_in | slice: -2, 2 -%}{%- assign _cc_s3 = _cc_in | slice: -3, 3 -%}{%- assign _cc_s6 = _cc_in | slice: -6, 6 -%}
+            {%- if _cc_p2 == "//" or _cc_p2 == "--" -%}{%- assign _cc_core = _cc_in | slice: 2, _cc_in.size | strip -%}
+            {%- elsif _cc_p1 == "#" -%}{%- assign _cc_core = _cc_in | slice: 1, _cc_in.size | strip -%}
+            {%- elsif _cc_in.size >= 4 and _cc_p2 == "/*" and _cc_s2 == "*/" -%}{%- assign _cc_cl = _cc_in.size | minus: 4 -%}{%- assign _cc_core = _cc_in | slice: 2, _cc_cl | strip -%}
+            {%- elsif _cc_in.size >= 13 and _cc_p7 == "&lt;!--" and _cc_s6 == "--&gt;" -%}{%- assign _cc_cl = _cc_in.size | minus: 13 -%}{%- assign _cc_core = _cc_in | slice: 7, _cc_cl | strip -%}
+            {%- elsif _cc_in.size >= 7 and _cc_p4 == "<!--" and _cc_s3 == "-->" -%}{%- assign _cc_cl = _cc_in.size | minus: 7 -%}{%- assign _cc_core = _cc_in | slice: 4, _cc_cl | strip -%}{%- endif -%}
+          {%- endunless -%}{%- endif -%}
+        {%- endif -%}
+      {%- endif -%}
+      {%- if _cc_core == "" -%}
+        {%- assign _cc_am = _cc_t | split: "[!code collapse" | last -%}{%- assign _cc_blen = _cc_t.size | minus: _cc_am.size | minus: 15 -%}
+        {%- assign _cc_bef = _cc_t | slice: 0, _cc_blen | rstrip -%}{%- assign _cc_csz = 0 -%}{%- assign _cc_rest = "" -%}
+        {%- assign _cc_e2 = _cc_am | slice: -2, 2 -%}{%- assign _cc_e3 = _cc_am | slice: -3, 3 -%}{%- assign _cc_e6 = _cc_am | slice: -6, 6 -%}
+        {%- assign _cc_b1 = _cc_bef | slice: -1, 1 -%}{%- assign _cc_b2 = _cc_bef | slice: -2, 2 -%}{%- assign _cc_b4 = _cc_bef | slice: -4, 4 -%}{%- assign _cc_b7 = _cc_bef | slice: -7, 7 -%}
+        {%- if _cc_e2 == "*/" and _cc_b2 == "/*" -%}{%- assign _cc_sl2 = _cc_am.size | minus: 2 -%}{%- assign _cc_rest = _cc_am | slice: 0, _cc_sl2 | rstrip -%}{%- assign _cc_csz = 2 -%}
+        {%- elsif _cc_e6 == "--&gt;" and _cc_b7 == "&lt;!--" -%}{%- assign _cc_sl2 = _cc_am.size | minus: 6 -%}{%- assign _cc_rest = _cc_am | slice: 0, _cc_sl2 | rstrip -%}{%- assign _cc_csz = 7 -%}
+        {%- elsif _cc_e3 == "-->" and _cc_b4 == "<!--" -%}{%- assign _cc_sl2 = _cc_am.size | minus: 3 -%}{%- assign _cc_rest = _cc_am | slice: 0, _cc_sl2 | rstrip -%}{%- assign _cc_csz = 4 -%}
+        {%- elsif _cc_b2 == "//" or _cc_b2 == "--" -%}{%- assign _cc_rest = _cc_am -%}{%- assign _cc_csz = 2 -%}
+        {%- elsif _cc_b1 == "#" -%}{%- assign _cc_rest = _cc_am -%}{%- assign _cc_csz = 1 -%}{%- endif -%}
+        {%- if _cc_csz > 0 -%}
+          {%- assign _cc_ml = _cc_bef.size | minus: _cc_csz -%}{%- assign _cc_clean = _cc_bef | slice: 0, _cc_ml | strip -%}
+          {%- if _cc_clean == "" -%}{%- assign _cc_core = "[!code collapse" | append: _cc_rest -%}{%- endif -%}
+        {%- endif -%}
+      {%- endif -%}
+      {%- if _cc_core == "[!code collapse]" -%}{%- assign _cc_kind = "open" -%}{%- assign _cc_lbl = "Expand code" -%}
+      {%- elsif _cc_core == "[!code collapse:end]" -%}{%- assign _cc_kind = "end" -%}
+      {%- elsif _cc_core != "" -%}
+        {%- assign _cc_cp = _cc_core | slice: 0, 16 -%}{%- assign _cc_cs1 = _cc_core | slice: -1, 1 -%}
+        {%- if _cc_cp == "[!code collapse:" and _cc_cs1 == "]" -%}
+          {%- assign _cc_ll = _cc_core.size | minus: 17 -%}{%- assign _cc_lbl = _cc_core | slice: 16, _cc_ll | strip -%}
+          {%- if _cc_lbl != "" -%}{%- assign _cc_kind = "open" -%}{%- endif -%}
+        {%- endif -%}
+      {%- endif -%}
+    {%- endif -%}
+    {%- if _cc_kind == "open" and _cc_depth < 8 -%}
+      {%- assign _cc_any = true -%}{%- assign _cc_depth = _cc_depth | plus: 1 -%}{%- assign _cc_emit = true -%}
+      {%- if _cc_need_nl -%}{{ _cc_nl }}{%- endif -%}<details class="mt-code-collapse"><summary class="mt-code-collapse-btn">{{ _cc_lbl | escape_once }}</summary>{%- assign _cc_need_nl = false -%}
+    {%- elsif _cc_kind == "end" and _cc_depth > 0 -%}
+      {%- assign _cc_any = true -%}{%- assign _cc_depth = _cc_depth | minus: 1 -%}</details>{%- assign _cc_need_nl = true -%}
+    {%- else -%}
+      {%- assign _cc_line_out = _cc_l -%}
+      {%- if _cc_renum and _cc_wrap contains 'data-mt-ln="' -%}
+        {%- assign _cc_old_ln = _cc_wrap | split: 'data-mt-ln="' | last | split: '"' | first -%}
+        {%- assign _cc_old_attr = 'data-mt-ln="' | append: _cc_old_ln | append: '"' -%}
+        {%- assign _cc_new_attr = 'data-mt-ln="' | append: _cc_ln | append: '"' -%}
+        {%- assign _cc_line_out = _cc_wrap | replace_first: _cc_old_attr, _cc_new_attr | append: _cc_inner | append: "</span>" -%}
+        {%- assign _cc_ln = _cc_ln | plus: 1 -%}
+      {%- endif -%}
+      {%- if _cc_need_nl -%}{{ _cc_nl }}{%- endif -%}{{ _cc_line_out }}{%- assign _cc_need_nl = true -%}{%- assign _cc_emit = true -%}
+    {%- endif -%}
+  {%- endunless -%}
+{%- endfor -%}{%- if _cc_depth > 0 -%}{%- for _cc_i in (1.._cc_depth) -%}</details>{%- endfor -%}{%- endif -%}{%- endcapture -%}
+{%- if _cc_any -%}
+<pre class="highlight{{ _cc_pc }}><code>{{ _cc_res }}{%- if _cc_end_nl and _cc_emit -%}{{ _cc_nl }}{%- endif -%}</code></pre>{{ _cc_tail }}
+{%- else -%}<pre class="highlight{{ _cc_b }}{%- endif -%}
+{%- endunless -%}{%- endunless -%}{%- endif -%}
+{%- endfor -%}{%- endcapture -%}
+{{ _cc_out }}

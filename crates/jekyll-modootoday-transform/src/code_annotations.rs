@@ -1,7 +1,8 @@
 //! Opt-in syntax-preserving code annotations matching `_includes/modootoday/markdown/code/*.html`.
 //! Supports `++`, `--`, `highlight`, `focus`, `title:<label>`, `word:<term>`, `start:<n>`, and `code_line_numbers`.
 
-use crate::code_directive::{match_line, render_entries, unwrap_cl, Directive};
+use crate::code_collapse::{push_collapse, render_rows, wrap_plain_lines, Row};
+use crate::code_directive::{match_line, unwrap_cl, Directive};
 use crate::code_word::escape_once;
 
 const PRE_OPEN: &str = "<pre class=\"highlight";
@@ -48,12 +49,18 @@ fn transform_block(chunk: &str, want_annot: bool, line_numbers: bool) -> Option<
         &after_code[..close_idx],
         &after_code[close_idx + CODE_CLOSE.len()..],
     );
-    let has_lines = pre_close.contains("mt-code-lines");
-    let has_focus = pre_close.contains("mt-code-focus");
+    let (has_lines, has_focus) = (
+        pre_close.contains("mt-code-lines"),
+        pre_close.contains("mt-code-focus"),
+    );
     let wrapped = body.contains("<span class=\"mt-cl");
     if want_annot && body.contains("[!code ") {
-        let flags = (line_numbers, has_lines, has_focus, wrapped);
-        if let Some(res) = apply_annot(pre_close, body, tail, flags) {
+        if let Some(res) = apply_annot(
+            pre_close,
+            body,
+            tail,
+            (line_numbers, has_lines, has_focus, wrapped),
+        ) {
             return Some(res);
         }
     }
@@ -64,13 +71,7 @@ fn transform_block(chunk: &str, want_annot: bool, line_numbers: bool) -> Option<
     let out_body = if wrapped || body.is_empty() {
         body.to_owned()
     } else {
-        let lines: Vec<(&str, &str)> = body
-            .strip_suffix('\n')
-            .unwrap_or(body)
-            .split('\n')
-            .map(|s| (s, ""))
-            .collect();
-        render_entries(&lines, &[], true, body.ends_with('\n'), None)
+        wrap_plain_lines(body)
     };
     Some(format!(
         "{PRE_OPEN}{extra}{pre_close}><code>{out_body}{CODE_CLOSE}{tail}"
@@ -85,7 +86,8 @@ fn apply_annot(
 ) -> Option<String> {
     let lines_src = body.strip_suffix('\n').unwrap_or(body);
     let (mut any_match, mut any_line, mut any_focus, mut in_lead) = (false, false, false, true);
-    let (mut title, mut start_ln, mut words, mut entries) = (None, None, Vec::new(), Vec::new());
+    let (mut title, mut start_ln, mut words, mut rows, mut depth) =
+        (None, None, Vec::new(), Vec::new(), 0usize);
     for raw_line in lines_src.split('\n') {
         let (prev_cls, line) = if wrapped {
             unwrap_cl(raw_line)
@@ -95,7 +97,7 @@ fn apply_annot(
         let (clean, dir) = match_line(line, in_lead);
         match dir {
             Directive::Title(lbl) if title.is_none() => {
-                (any_match, title) = (true, Some(escape_once(lbl)));
+                (any_match, title) = (true, Some(escape_once(lbl)))
             }
             Directive::Start(n) if start_ln.is_none() => (any_match, start_ln) = (true, Some(n)),
             Directive::Word(w) => {
@@ -108,40 +110,41 @@ fn apply_annot(
             Directive::Line(cls, focus) => {
                 (any_match, any_line, in_lead) = (true, true, false);
                 any_focus |= focus;
-                entries.push((clean, cls));
+                rows.push(Row::Line(clean, cls));
+                continue;
+            }
+            Directive::Collapse(c) => {
+                in_lead = false;
+                any_match |= push_collapse(&mut rows, &mut depth, c, line, prev_cls);
                 continue;
             }
             _ => {
                 in_lead = false;
-                entries.push((line, prev_cls));
+                rows.push(Row::Line(line, prev_cls));
                 continue;
             }
         }
         if !clean.trim().is_empty() {
             in_lead = false;
-            entries.push((clean, prev_cls));
+            rows.push(Row::Line(clean, prev_cls));
         }
     }
     if !any_match {
         return None;
     }
     words.sort_by_key(|w| std::cmp::Reverse(w.len()));
-    let f = if any_focus && !has_focus {
-        " mt-code-focus"
-    } else {
-        ""
-    };
-    let l = if (line_numbers || start_ln.is_some()) && !has_lines {
-        " mt-code-lines"
-    } else {
-        ""
-    };
-    let title_html = title
-        .map(|t| format!("<div class=\"mt-code-title\" role=\"presentation\">{t}</div>"))
-        .unwrap_or_default();
     let wrap = wrapped || any_line || line_numbers || start_ln.is_some();
-    let out_body = render_entries(&entries, &words, wrap, body.ends_with('\n'), start_ln);
+    let out_body = render_rows(&rows, &words, wrap, body.ends_with('\n'), start_ln);
+    let fl = crate::code_directive::block_flags(
+        any_focus,
+        has_focus,
+        line_numbers || start_ln.is_some(),
+        has_lines,
+    );
+    let th = title.map_or_else(String::new, |t| {
+        format!("<div class=\"mt-code-title\" role=\"presentation\">{t}</div>")
+    });
     Some(format!(
-        "{title_html}{PRE_OPEN}{l}{f}{pre_close}><code>{out_body}{CODE_CLOSE}{tail}"
+        "{th}{PRE_OPEN}{fl}{pre_close}><code>{out_body}{CODE_CLOSE}{tail}"
     ))
 }

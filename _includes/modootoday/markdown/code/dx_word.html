@@ -104,7 +104,7 @@
   {%- assign _cw_karr = _cw_kept | split: _cw_nl -%}{%- assign _cw_sarr = _cw_sorted | split: _cw_nl -%}
   {%- capture _cw_res -%}{%- for _cw_kl in _cw_karr -%}
     {%- unless forloop.last and _cw_kl == "" -%}
-      {%- assign _cw_cur = _cw_kl -%}{%- unless _cw_cur contains "[!code start:" -%}
+      {%- assign _cw_cur = _cw_kl -%}{%- unless _cw_cur contains "[!code start:" or _cw_cur contains "[!code collapse" -%}
       {%- for _cw_w in _cw_sarr -%}{%- if _cw_w != "" and _cw_cur contains _cw_w -%}
         {%- assign _cw_rep = '<mark class="mt-cw">' | append: _cw_w | append: "</mark>" -%}
         {%- assign _cw_has_amp = false -%}{%- if _cw_w contains "&" -%}{%- assign _cw_has_amp = true -%}{%- endif -%}

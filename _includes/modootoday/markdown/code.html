@@ -42,4 +42,7 @@
 {%- elsif site.modootoday.code_annotations == true and _x contains "[!code start:" and _x contains '<pre class="highlight' -%}
 {%- capture _x %}{% include modootoday/markdown/code/lines.html html=_x parse_start=true start_only=true %}{% endcapture -%}
 {%- endif -%}
+{%- if site.modootoday.code_annotations == true and _x contains "[!code collapse" and _x contains '<pre class="highlight' -%}
+{%- capture _x %}{% include modootoday/markdown/code/collapse.html html=_x %}{% endcapture -%}
+{%- endif -%}
 {{ _x }}

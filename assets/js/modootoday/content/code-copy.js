@@ -28,6 +28,25 @@ export function stripShellPrompts(text, isShell) {
   return lines.some((l) => l.startsWith("$ ")) ? lines.map((l) => (l.startsWith("$ ") ? l.slice(2) : l)).join("\n") : clean;
 }
 
+export function extractCodeText(pre) {
+  let out = "", nl = 0;
+  const walk = (n) => {
+    for (const c of n.childNodes) {
+      if (c.nodeType === 3) {
+        const t = c.nodeValue;
+        if (t) { out += nl && t[0] === "\n" ? t.slice(1) : t; nl = 0; }
+      } else if (c.nodeType === 1) {
+        const cl = c.classList;
+        if (cl.contains("mt-code-collapse-btn")) { continue; }
+        if (cl.contains("mt-cl-del")) { nl = 1; continue; }
+        walk(c);
+      }
+    }
+  };
+  walk(pre);
+  return out;
+}
+
 export function init(root) {
   const doc = root.ownerDocument || root, win = doc.defaultView, clip = win.navigator.clipboard;
   if (!clip) { return; }
@@ -48,7 +67,7 @@ export function init(root) {
     box.classList.add("mt-code");
     const b = mkBtn("mt-code-copy", label, COPY), w = mkBtn("mt-code-wrap", wrapL, WRAP);
     const shell = isShellBlock(pre, box);
-    b.onclick = () => clip.writeText(stripShellPrompts(pre.innerText, shell)).then(() => {
+    b.onclick = () => clip.writeText(stripShellPrompts(extractCodeText(pre), shell)).then(() => {
       b.replaceChildren(icon(doc, CHECK));
       live.textContent = done;
       win.setTimeout(() => { b.replaceChildren(icon(doc, COPY)); live.textContent = ""; }, 1500);

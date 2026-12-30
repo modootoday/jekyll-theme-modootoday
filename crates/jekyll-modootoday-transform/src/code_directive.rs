@@ -1,11 +1,14 @@
 //! Linear parser for trailing or comment-only `[!code ...]` directives (plain or Rouge).
 
+use crate::code_collapse::{parse_collapse, CollapseDir};
+
 pub(crate) enum Directive<'a> {
     None,
     Line(&'static str, bool),
     Title(&'a str),
     Word(&'a str),
     Start(u32),
+    Collapse(CollapseDir<'a>),
 }
 
 const ROUGE_C: &str = "<span class=\"c";
@@ -20,7 +23,7 @@ pub(crate) fn match_line(line: &str, is_lead: bool) -> (&str, Directive<'_>) {
         .unwrap_or((line, Directive::None))
 }
 
-fn parse_directive(core: &str, is_lead: bool) -> Option<Directive<'_>> {
+fn parse_directive(core: &str, is_lead: bool, comment_only: bool) -> Option<Directive<'_>> {
     match core {
         "[!code ++]" => Some(Directive::Line(" mt-cl-add", false)),
         "[!code --]" => Some(Directive::Line(" mt-cl-del", false)),
@@ -28,6 +31,11 @@ fn parse_directive(core: &str, is_lead: bool) -> Option<Directive<'_>> {
         "[!code focus]" => Some(Directive::Line(" mt-cl-focus", true)),
         _ => {
             let body = core.strip_prefix("[!code ")?.strip_suffix(']')?;
+            if comment_only {
+                if let Some(c) = parse_collapse(body) {
+                    return Some(Directive::Collapse(c));
+                }
+            }
             if let Some(rest) = body.strip_prefix("title:").map(str::trim) {
                 return (is_lead && !rest.is_empty()).then_some(Directive::Title(rest));
             }
@@ -67,7 +75,8 @@ fn match_rouge(t: &str, is_lead: bool) -> Option<(&str, Directive<'_>)> {
         })
         .or_else(|| s.strip_prefix("<!--").and_then(|x| x.strip_suffix("-->")))?
         .trim();
-    Some((t[..idx].trim_end(), parse_directive(core, is_lead)?))
+    let clean = t[..idx].trim_end();
+    Some((clean, parse_directive(core, is_lead, clean.is_empty())?))
 }
 
 fn match_plain(t: &str, is_lead: bool) -> Option<(&str, Directive<'_>)> {
@@ -86,10 +95,8 @@ fn match_plain(t: &str, is_lead: bool) -> Option<(&str, Directive<'_>)> {
     } else {
         return None;
     };
-    Some((
-        bef[..bef.len() - pfx].trim_end(),
-        parse_directive(core, is_lead)?,
-    ))
+    let clean = bef[..bef.len() - pfx].trim_end();
+    Some((clean, parse_directive(core, is_lead, clean.is_empty())?))
 }
 
 pub(crate) fn unwrap_cl(line: &str) -> (&str, &str) {
@@ -112,38 +119,16 @@ pub(crate) fn unwrap_cl(line: &str) -> (&str, &str) {
     )
 }
 
-pub(crate) fn render_entries(
-    entries: &[(&str, &str)],
-    words: &[String],
-    wrap: bool,
-    end_nl: bool,
-    start_ln: Option<u32>,
-) -> String {
-    let mut out = String::new();
-    for (i, (clean, cls)) in entries.iter().enumerate() {
-        if i > 0 {
-            out.push('\n');
-        }
-        if wrap {
-            out.push_str("<span class=\"mt-cl");
-            out.push_str(cls);
-            out.push('"');
-            if let Some(n) = start_ln {
-                out.push_str(&format!(" data-mt-ln=\"{}\"", n + i as u32));
-            }
-            out.push('>');
-        }
-        out.push_str(&if words.is_empty() {
-            (*clean).to_owned()
-        } else {
-            crate::code_word::highlight_words(clean, words)
-        });
-        if wrap {
-            out.push_str("</span>");
-        }
+pub(crate) fn block_flags(
+    any_focus: bool,
+    has_focus: bool,
+    want_lines: bool,
+    has_lines: bool,
+) -> &'static str {
+    match (want_lines && !has_lines, any_focus && !has_focus) {
+        (true, true) => " mt-code-lines mt-code-focus",
+        (true, false) => " mt-code-lines",
+        (false, true) => " mt-code-focus",
+        (false, false) => "",
     }
-    if end_nl && !entries.is_empty() {
-        out.push('\n');
-    }
-    out
 }

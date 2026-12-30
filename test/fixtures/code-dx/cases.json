@@ -1,0 +1,128 @@
+[
+  {
+    "id": "disabled_noop",
+    "code_annotations": false,
+    "code_line_numbers": false,
+    "input": "<pre class=\"highlight\" tabindex=\"0\" data-mt-line=\"1\"><code>// [!code title:app.ts]\n// [!code start:5]\n// [!code word:const]\n// [!code collapse:More]\nconst a = 1; // [!code ++]\n// [!code collapse:end]</code></pre>",
+    "expected": "<pre class=\"highlight\" tabindex=\"0\" data-mt-line=\"1\"><code>// [!code title:app.ts]\n// [!code start:5]\n// [!code word:const]\n// [!code collapse:More]\nconst a = 1; // [!code ++]\n// [!code collapse:end]</code></pre>"
+  },
+  {
+    "id": "line_numbers_only_ignores_directives",
+    "code_annotations": false,
+    "code_line_numbers": true,
+    "input": "<pre class=\"highlight\" tabindex=\"0\" data-mt-line=\"1\"><code>// [!code start:5]\n// [!code collapse]\nconst a = 1;\n// [!code collapse:end]</code></pre>",
+    "expected": "<pre class=\"highlight mt-code-lines\" tabindex=\"0\" data-mt-line=\"1\"><code><span class=\"mt-cl\">// [!code start:5]</span>\n<span class=\"mt-cl\">// [!code collapse]</span>\n<span class=\"mt-cl\">const a = 1;</span>\n<span class=\"mt-cl\">// [!code collapse:end]</span></code></pre>"
+  },
+  {
+    "id": "markers_all_four_plain",
+    "code_annotations": true,
+    "code_line_numbers": false,
+    "input": "<pre class=\"highlight\" tabindex=\"0\" data-mt-line=\"1\"><code>const a = 1; // [!code ++]\nconst b = 2; // [!code --]\nconst c = 3; // [!code highlight]\nconst d = 4; // [!code focus]\nconst e = 5;</code></pre>",
+    "expected": "<pre class=\"highlight mt-code-focus\" tabindex=\"0\" data-mt-line=\"1\"><code><span class=\"mt-cl mt-cl-add\">const a = 1;</span>\n<span class=\"mt-cl mt-cl-del\">const b = 2;</span>\n<span class=\"mt-cl mt-cl-hl\">const c = 3;</span>\n<span class=\"mt-cl mt-cl-focus\">const d = 4;</span>\n<span class=\"mt-cl\">const e = 5;</span></code></pre>"
+  },
+  {
+    "id": "markers_rouge_preserve_spans",
+    "code_annotations": true,
+    "code_line_numbers": false,
+    "input": "<pre class=\"highlight\" tabindex=\"0\" data-mt-line=\"1\"><code><span class=\"kd\">const</span> <span class=\"nx\">a</span> = 1; <span class=\"c1\">// [!code ++]</span>\n<span class=\"n\">x</span> = 2 <span class=\"c\"># [!code --]</span>\n<span class=\"nt\">p</span> {} <span class=\"cm\">/* [!code highlight] */</span>\n<span class=\"nt\">&lt;p&gt;</span>hi<span class=\"nt\">&lt;/p&gt;</span> <span class=\"cd\">&lt;!-- [!code focus] --&gt;</span></code></pre>",
+    "expected": "<pre class=\"highlight mt-code-focus\" tabindex=\"0\" data-mt-line=\"1\"><code><span class=\"mt-cl mt-cl-add\"><span class=\"kd\">const</span> <span class=\"nx\">a</span> = 1;</span>\n<span class=\"mt-cl mt-cl-del\"><span class=\"n\">x</span> = 2</span>\n<span class=\"mt-cl mt-cl-hl\"><span class=\"nt\">p</span> {}</span>\n<span class=\"mt-cl mt-cl-focus\"><span class=\"nt\">&lt;p&gt;</span>hi<span class=\"nt\">&lt;/p&gt;</span></span></code></pre>"
+  },
+  {
+    "id": "title_and_word_basic",
+    "code_annotations": true,
+    "code_line_numbers": false,
+    "input": "<pre class=\"highlight\" tabindex=\"0\" data-mt-line=\"1\"><code>// [!code title:pages/[id].tsx]\n// [!code word:id]\nexport const id = 1;</code></pre>",
+    "expected": "<div class=\"mt-code-title\" role=\"presentation\">pages/[id].tsx</div><pre class=\"highlight\" tabindex=\"0\" data-mt-line=\"1\"><code>export const <mark class=\"mt-cw\">id</mark> = 1;</code></pre>"
+  },
+  {
+    "id": "title_xss_escaping",
+    "code_annotations": true,
+    "code_line_numbers": false,
+    "input": "<pre class=\"highlight\" tabindex=\"0\" data-mt-line=\"1\"><code>// [!code title:<script>alert(\"x\")</script> & 'y']\nok</code></pre>",
+    "expected": "<div class=\"mt-code-title\" role=\"presentation\">&lt;script&gt;alert(&quot;x&quot;)&lt;/script&gt; &amp; &#39;y&#39;</div><pre class=\"highlight\" tabindex=\"0\" data-mt-line=\"1\"><code>ok</code></pre>"
+  },
+  {
+    "id": "word_skips_tags_and_entities",
+    "code_annotations": true,
+    "code_line_numbers": false,
+    "input": "<pre class=\"highlight\" tabindex=\"0\" data-mt-line=\"1\"><code><span class=\"c1\">// [!code word:class]</span>\n<span class=\"c1\">// [!code word:lt]</span>\n<span class=\"c1\">// [!code word:foo]</span>\n<span class=\"c1\">// [!code word:foobar]</span>\n<span class=\"nx\">class</span> = <span class=\"s2\">&quot;lt &lt;div&gt; foobar foo&quot;</span>;</code></pre>",
+    "expected": "<pre class=\"highlight\" tabindex=\"0\" data-mt-line=\"1\"><code><span class=\"nx\"><mark class=\"mt-cw\">class</mark></span> = <span class=\"s2\">&quot;<mark class=\"mt-cw\">lt</mark> &lt;div&gt; <mark class=\"mt-cw\">foobar</mark> <mark class=\"mt-cw\">foo</mark>&quot;</span>;</code></pre>"
+  },
+  {
+    "id": "start_directive_basic",
+    "code_annotations": true,
+    "code_line_numbers": false,
+    "input": "<pre class=\"highlight\" tabindex=\"0\" data-mt-line=\"1\"><code>// [!code start:42]\nconst a = 1;\nconst b = 2;</code></pre>",
+    "expected": "<pre class=\"highlight mt-code-lines\" tabindex=\"0\" data-mt-line=\"1\"><code><span class=\"mt-cl\" data-mt-ln=\"42\">const a = 1;</span>\n<span class=\"mt-cl\" data-mt-ln=\"43\">const b = 2;</span></code></pre>"
+  },
+  {
+    "id": "collapse_default_label",
+    "code_annotations": true,
+    "code_line_numbers": false,
+    "input": "<pre class=\"highlight\" tabindex=\"0\" data-mt-line=\"1\"><code>before\n// [!code collapse]\nconst a = 1;\nconst b = 2;\n// [!code collapse:end]\nafter</code></pre>",
+    "expected": "<pre class=\"highlight\" tabindex=\"0\" data-mt-line=\"1\"><code>before\n<details class=\"mt-code-collapse\"><summary class=\"mt-code-collapse-btn\">Expand code</summary>const a = 1;\nconst b = 2;</details>\nafter</code></pre>"
+  },
+  {
+    "id": "collapse_custom_label_escaped",
+    "code_annotations": true,
+    "code_line_numbers": false,
+    "input": "<pre class=\"highlight\" tabindex=\"0\" data-mt-line=\"1\"><code>// [!code collapse:Show <script> & \"details\" 'x']\nconst a = 1;\n// [!code collapse:end]</code></pre>",
+    "expected": "<pre class=\"highlight\" tabindex=\"0\" data-mt-line=\"1\"><code><details class=\"mt-code-collapse\"><summary class=\"mt-code-collapse-btn\">Show &lt;script&gt; &amp; &quot;details&quot; &#39;x&#39;</summary>const a = 1;</details></code></pre>"
+  },
+  {
+    "id": "collapse_unclosed_to_eof",
+    "code_annotations": true,
+    "code_line_numbers": false,
+    "input": "<pre class=\"highlight\" tabindex=\"0\" data-mt-line=\"1\"><code>head\n// [!code collapse:Show rest]\nhidden 1\nhidden 2</code></pre>",
+    "expected": "<pre class=\"highlight\" tabindex=\"0\" data-mt-line=\"1\"><code>head\n<details class=\"mt-code-collapse\"><summary class=\"mt-code-collapse-btn\">Show rest</summary>hidden 1\nhidden 2</details></code></pre>"
+  },
+  {
+    "id": "collapse_nested",
+    "code_annotations": true,
+    "code_line_numbers": false,
+    "input": "<pre class=\"highlight\" tabindex=\"0\" data-mt-line=\"1\"><code>// [!code collapse:Outer]\na\n// [!code collapse:Inner]\nb\n// [!code collapse:end]\nc\n// [!code collapse:end]</code></pre>",
+    "expected": "<pre class=\"highlight\" tabindex=\"0\" data-mt-line=\"1\"><code><details class=\"mt-code-collapse\"><summary class=\"mt-code-collapse-btn\">Outer</summary>a\n<details class=\"mt-code-collapse\"><summary class=\"mt-code-collapse-btn\">Inner</summary>b</details>\nc</details></code></pre>"
+  },
+  {
+    "id": "collapse_all_comment_syntaxes",
+    "code_annotations": true,
+    "code_line_numbers": false,
+    "input": "<pre class=\"highlight\" tabindex=\"0\" data-mt-line=\"1\"><code># [!code collapse:Py]\nx = 1\n# [!code collapse:end]\n-- [!code collapse:SQL]\nSELECT 1;\n-- [!code collapse:end]\n/* [!code collapse:CSS] */\n.a {}\n/* [!code collapse:end] */\n&lt;!-- [!code collapse:HTML] --&gt;\n&lt;p&gt;hi&lt;/p&gt;\n&lt;!-- [!code collapse:end] --&gt;\n<!-- [!code collapse:Raw] -->\n<p>ok</p>\n<!-- [!code collapse:end] --></code></pre>",
+    "expected": "<pre class=\"highlight\" tabindex=\"0\" data-mt-line=\"1\"><code><details class=\"mt-code-collapse\"><summary class=\"mt-code-collapse-btn\">Py</summary>x = 1</details>\n<details class=\"mt-code-collapse\"><summary class=\"mt-code-collapse-btn\">SQL</summary>SELECT 1;</details>\n<details class=\"mt-code-collapse\"><summary class=\"mt-code-collapse-btn\">CSS</summary>.a {}</details>\n<details class=\"mt-code-collapse\"><summary class=\"mt-code-collapse-btn\">HTML</summary>&lt;p&gt;hi&lt;/p&gt;</details>\n<details class=\"mt-code-collapse\"><summary class=\"mt-code-collapse-btn\">Raw</summary><p>ok</p></details></code></pre>"
+  },
+  {
+    "id": "collapse_rouge_comments",
+    "code_annotations": true,
+    "code_line_numbers": false,
+    "input": "<pre class=\"highlight\" tabindex=\"0\" data-mt-line=\"1\"><code><span class=\"c1\">// [!code collapse:Show details]</span>\n<span class=\"kd\">const</span> <span class=\"nx\">x</span> = 1;\n<span class=\"c1\">// [!code collapse:end]</span></code></pre>",
+    "expected": "<pre class=\"highlight\" tabindex=\"0\" data-mt-line=\"1\"><code><details class=\"mt-code-collapse\"><summary class=\"mt-code-collapse-btn\">Show details</summary><span class=\"kd\">const</span> <span class=\"nx\">x</span> = 1;</details></code></pre>"
+  },
+  {
+    "id": "collapse_combo_start_title_word_diff",
+    "code_annotations": true,
+    "code_line_numbers": true,
+    "input": "<pre class=\"highlight\" tabindex=\"0\" data-mt-line=\"1\"><code>// [!code title:app.ts]\n// [!code start:10]\n// [!code word:token]\nconst token = 0;\n// [!code collapse:Details]\nconst old = token; // [!code --]\nconst next = token; // [!code ++]\n// [!code collapse:end]\nreturn next;</code></pre>",
+    "expected": "<div class=\"mt-code-title\" role=\"presentation\">app.ts</div><pre class=\"highlight mt-code-lines\" tabindex=\"0\" data-mt-line=\"1\"><code><span class=\"mt-cl\" data-mt-ln=\"10\">const <mark class=\"mt-cw\">token</mark> = 0;</span>\n<details class=\"mt-code-collapse\"><summary class=\"mt-code-collapse-btn\">Details</summary><span class=\"mt-cl mt-cl-del\" data-mt-ln=\"11\">const old = <mark class=\"mt-cw\">token</mark>;</span>\n<span class=\"mt-cl mt-cl-add\" data-mt-ln=\"12\">const next = <mark class=\"mt-cw\">token</mark>;</span></details>\n<span class=\"mt-cl\" data-mt-ln=\"13\">return next;</span></code></pre>"
+  },
+  {
+    "id": "collapse_word_in_label_untouched",
+    "code_annotations": true,
+    "code_line_numbers": false,
+    "input": "<pre class=\"highlight\" tabindex=\"0\" data-mt-line=\"1\"><code>// [!code word:secret]\n// [!code collapse:Show secret]\nconst secret = 1;\n// [!code collapse:end]</code></pre>",
+    "expected": "<pre class=\"highlight\" tabindex=\"0\" data-mt-line=\"1\"><code><details class=\"mt-code-collapse\"><summary class=\"mt-code-collapse-btn\">Show secret</summary>const <mark class=\"mt-cw\">secret</mark> = 1;</details></code></pre>"
+  },
+  {
+    "id": "collapse_trailing_newline",
+    "code_annotations": true,
+    "code_line_numbers": false,
+    "input": "<pre class=\"highlight\" tabindex=\"0\" data-mt-line=\"1\"><code>// [!code collapse]\nconst a = 1;\n// [!code collapse:end]\n</code></pre>",
+    "expected": "<pre class=\"highlight\" tabindex=\"0\" data-mt-line=\"1\"><code><details class=\"mt-code-collapse\"><summary class=\"mt-code-collapse-btn\">Expand code</summary>const a = 1;</details>\n</code></pre>"
+  },
+  {
+    "id": "collapse_invalid_and_noop",
+    "code_annotations": true,
+    "code_line_numbers": false,
+    "input": "<pre class=\"highlight\" tabindex=\"0\" data-mt-line=\"1\"><code>// [!code collapse:]\n// [!code collapse:   ]\n// [!code collapse:end]\nconst x = 1; // [!code collapse]\n// [!code nope]\nconst s = \"// [!code collapse]\";\n// [!code collapse] extra</code></pre>",
+    "expected": "<pre class=\"highlight\" tabindex=\"0\" data-mt-line=\"1\"><code>// [!code collapse:]\n// [!code collapse:   ]\n// [!code collapse:end]\nconst x = 1; // [!code collapse]\n// [!code nope]\nconst s = \"// [!code collapse]\";\n// [!code collapse] extra</code></pre>"
+  }
+]
