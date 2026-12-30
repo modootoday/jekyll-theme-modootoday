@@ -228,4 +228,13 @@ test("HTTP adapter emits ETag/Cache-Control/Vary on 2026-07-28, serves 304 on If
   const badOrigin = await post({ jsonrpc: "2.0", id: 15, method: "tools/list" }, { origin: "https://evil.example" });
   assert.equal(badOrigin.status, 403);
   assert.equal(badOrigin.headers.get("etag"), null);
+
+  // CORS exposes ETag and allows If-None-Match; cacheResponseHeaders deduplicates capitalized Vary.
+  const okCors = await post({ jsonrpc: "2.0", id: 16, method: "tools/list" }, { origin: "https://app.example" });
+  assert.match(okCors.headers.get("access-control-allow-headers") || "", /If-None-Match/);
+  assert.match(okCors.headers.get("access-control-expose-headers") || "", /\bETag\b/);
+  const { cacheResponseHeaders } = await import(path.join(ROOT, "script/mcp/lib/cache.mjs"));
+  const hdrs = cacheResponseHeaders({ Vary: "Accept" }, 'W/"abcd"', 60000);
+  assert.equal(hdrs.Vary, undefined);
+  assert.equal(hdrs.vary, "Accept, Origin, MCP-Protocol-Version");
 });

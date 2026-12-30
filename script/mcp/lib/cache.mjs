@@ -108,11 +108,14 @@ export function isCacheableRpcResponse(method, protocolVersion, rpcResp) {
 
 export function cacheResponseHeaders(baseHeaders, etag, ttlMs = DEFAULT_CACHE_TTL_MS) {
   const base = baseHeaders && typeof baseHeaders === "object" ? { ...baseHeaders } : {};
+  const priorVary = base.vary ?? base.Vary;
+  delete base.Vary;
+  delete base.vary;
   const maxAge = Math.max(0, Math.floor((Number.isFinite(ttlMs) ? ttlMs : DEFAULT_CACHE_TTL_MS) / 1000));
   return {
     ...base,
     etag,
     "cache-control": `public, max-age=${maxAge}`,
-    vary: mergeVary(base.vary ?? base.Vary, "Origin", "MCP-Protocol-Version"),
+    vary: mergeVary(priorVary, "Origin", "MCP-Protocol-Version"),
   };
 }

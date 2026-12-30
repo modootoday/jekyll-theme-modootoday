@@ -199,6 +199,25 @@ fn theme_shell_wires_webmcp_feedback_page_override_open_in_and_digest_invalidati
     let h5 = fs::read_to_string(dst.join("index.html")).unwrap();
     assert!(h5.contains("https://claude.ai/new?q=") && h5.contains("udm=50&amp;q="));
 
+    // Encoded traversal slug rejected; case-insensitive FALSE front matter hides feedback.
+    cfg.doc_feedback_url = None;
+    cfg.doc_feedback_repo = Some("org/repo%2f..%2fx".into());
+    build_site(&cfg).unwrap();
+    assert!(!fs::read_to_string(dst.join("index.html"))
+        .unwrap()
+        .contains("class=\"mt-feedback\""));
+
+    cfg.doc_feedback_repo = Some("acme/docs".into());
+    fs::write(
+        src.join("quiet.md"),
+        "---\ntitle: Quiet\ndoc_feedback: FALSE\n---\n# Quiet\n",
+    )
+    .unwrap();
+    build_site(&cfg).unwrap();
+    assert!(!fs::read_to_string(dst.join("quiet/index.html"))
+        .unwrap()
+        .contains("class=\"mt-feedback\""));
+
     for d in [&src, &dst, &cache] {
         let _ = fs::remove_dir_all(d);
     }

@@ -19,7 +19,7 @@ check() {
 if command -v specfold >/dev/null 2>&1; then
   check "specfold check" specfold check
   check "specfold guard public-surface" specfold guard public-surface
-elif command -v spec >/dev/null 2>&1; then
+elif command -v spec >/dev/null 2>&1 && spec --version 2>/dev/null | grep -qi "specfold"; then
   check "spec check" spec check
   check "spec guard public-surface" spec guard public-surface
 else

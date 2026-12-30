@@ -91,7 +91,10 @@ pub(crate) fn process_page(
             Vec::new()
         };
         let (st, hs) = search_fields(cfg.emit_search && search, &body_html, r_headings);
-        let fb = meta.fields.get("doc_feedback").map(String::as_str) != Some("false");
+        let fb = meta
+            .fields
+            .get("doc_feedback")
+            .is_none_or(|s| !s.trim().eq_ignore_ascii_case("false"));
         let pend = render_or_pend(
             dst,
             cfg,

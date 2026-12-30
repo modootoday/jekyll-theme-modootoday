@@ -1,7 +1,8 @@
 use super::SiteDefaults;
 
 pub(super) fn start_sec(o: &mut SiteDefaults, sec: u8, rt: &str, v: &str) -> (u8, usize) {
-    if let Some(inner) = rt.strip_prefix('{').and_then(|s| s.strip_suffix('}')) {
+    let rf = strip_inline_comment(rt);
+    if let Some(inner) = rf.strip_prefix('{').and_then(|s| s.strip_suffix('}')) {
         for pair in crate::build_cfg::split_inline_csv(inner) {
             if let Some((sk, sv)) = pair.split_once(':') {
                 let sv_t = sv.trim();
@@ -32,7 +33,8 @@ pub(super) fn apply_kv(o: &mut SiteDefaults, sec: u8, key: &str, rt: &str, v: &s
 }
 
 fn assign_list(dst: &mut Vec<String>, rt: &str, v: &str, id: u8) -> u8 {
-    let Some(inner) = rt.strip_prefix('[').and_then(|s| s.strip_suffix(']')) else {
+    let rf = strip_inline_comment(rt);
+    let Some(inner) = rf.strip_prefix('[').and_then(|s| s.strip_suffix(']')) else {
         return if v.is_empty() { id } else { 0 };
     };
     *dst = crate::build_cfg::split_inline_csv(inner)
@@ -41,6 +43,24 @@ fn assign_list(dst: &mut Vec<String>, rt: &str, v: &str, id: u8) -> u8 {
         .filter(|s| !s.is_empty())
         .collect();
     0
+}
+
+fn strip_inline_comment(raw: &str) -> &str {
+    let (mut q, mut esc) = (None::<char>, false);
+    for (i, ch) in raw.char_indices() {
+        if esc {
+            esc = false;
+        } else if q == Some('"') && ch == '\\' {
+            esc = true;
+        } else if q.is_some() {
+            q = q.filter(|&c| c != ch);
+        } else if matches!(ch, '"' | '\'') {
+            q = Some(ch);
+        } else if ch == '#' && i > 0 && raw.as_bytes()[i - 1].is_ascii_whitespace() {
+            return raw[..i].trim();
+        }
+    }
+    raw.trim()
 }
 
 pub(super) fn parse_bool(s: &str) -> Option<bool> {

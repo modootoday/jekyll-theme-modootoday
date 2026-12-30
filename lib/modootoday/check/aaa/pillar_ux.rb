@@ -59,7 +59,10 @@ module Modootoday
         end
 
         def check_features(mtc)
-          count = FEATURE_KEYS.count { |k| mtc[k] }
+          count = FEATURE_KEYS.count do |k|
+            v = mtc[k]
+            v.is_a?(Hash) ? !v.empty? && v["enabled"] != false : !!v
+          end
           [count, 3].min
         end
       end
