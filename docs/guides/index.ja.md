@@ -6,7 +6,7 @@ source_rev: sha256:9fdcffb66039
 nav_order: 0
 title: ガイド
 description: テーマのインストール、最初のページの作成、設定とカスタマイズから、AI エージェント、アクセシビリティ、パフォーマンスなどのトピック別ガイドまでを案内します。
-last_modified_at: 2026-12-30T22:22:10+00:00
+last_modified_at: 2026-12-30T22:27:14+00:00
 ---
 # ガイド
 

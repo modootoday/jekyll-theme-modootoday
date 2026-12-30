@@ -6,7 +6,7 @@ source_rev: sha256:78eb7c0c4788
 nav_order: 0
 title: レシピ
 description: ガイドをもとに、1 つの作業ごとにまとめた短い手順です。図とブランドトークンから、検索、厳格な CSP、データから作るページまでを扱います。
-last_modified_at: 2026-12-30T22:22:10+00:00
+last_modified_at: 2026-12-30T22:27:14+00:00
 ---
 # レシピ
 

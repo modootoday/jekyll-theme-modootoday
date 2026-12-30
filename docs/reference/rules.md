@@ -2,7 +2,7 @@
 nav_order: 15
 title: Markdown rules
 description: The md-components v1 rules every page body follows, so it renders the same on github.com, in the theme and in its Markdown twin.
-last_modified_at: 2026-12-23T02:37:03+00:00
+last_modified_at: 2026-12-30T22:27:14+00:00
 ---
 # Markdown rules
 
