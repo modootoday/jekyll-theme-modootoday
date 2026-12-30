@@ -19,6 +19,7 @@ The content rules have their own version header (`md-components v1`) in [RULES.m
 ### Fixed
 
 - Resolve verifier-r1 bloat glossary and nav findings
+- Restore contrast note in SRC SITE help text
 
 ## [2.18.0] - 2026-12-30
 
