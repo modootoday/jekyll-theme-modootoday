@@ -29,7 +29,7 @@ last_modified_at: 2026-12-30T22:22:10+00:00
 
 ![평범한 Markdown 파일 하나가 GitHub 문서, HTML·CSS 웹사이트, AI용 Markdown 버전·llms.txt·SKILL.md 세 가지 출력으로 이어지는 구조.](assets/images/diagrams/one-source-pipeline.svg#light)
 
-*하나의 GFM 원본에서 GitHub 문서, 웹사이트, AI 트윈 파일을 함께 만듭니다.*
+*하나의 GFM 원본에서 GitHub 문서, 웹사이트, AI용 Markdown 버전을 함께 만듭니다.*
 
 ## 빠른 시작
 

@@ -6,7 +6,7 @@ last_modified_at: 2026-12-26T08:41:38+00:00
 ---
 # Edge headers and AIPREF
 
-Raw GitHub Pages serves static files without configurable response headers. When your site sits behind a CDN or reverse proxy, mirror your `layout: robots` preferences (`adr:modootoday/20261219144502`) as HTTP `Content-Usage` headers (IETF AIPREF draft).
+Raw GitHub Pages serves static files without configurable response headers. When your site sits behind a CDN or reverse proxy, mirror your `layout: robots` preferences as HTTP `Content-Usage` headers (IETF AIPREF draft).
 
 ## 1. Keep static `robots.txt` authoritative
 

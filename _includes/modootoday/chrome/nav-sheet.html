@@ -9,7 +9,7 @@ listing the top-level links, then each group's links under the group title. Need
 {%- if _nav_cur != "page" %}
 {%- for sub in it.items %}{% include modootoday/lookup/nav-current.html url=sub.url %}{% if mt_nc != "" %}{% assign _nav_cur = "true" %}{% endif %}{% if sub.items %}{% for _lf in sub.items %}{% include modootoday/lookup/nav-current.html url=_lf.url %}{% if mt_nc != "" %}{% assign _nav_cur = "true" %}{% endif %}{% endfor %}{% endif %}{% endfor %}
 {%- endif %}
-<li><a class="mt-nav-sheet-label mt-nav-sheet-link" href="{% include modootoday/link.html url=it.url %}"{% include modootoday/links/attrs.html on=it.new_window target=it.target url=it.url %}{% if _nav_cur != "" %} aria-current="{{ _nav_cur }}"{% endif %}>{{ it.title }}</a><ul>
+<li><a class="mt-nav-sheet-label mt-nav-sheet-link" href="{% include modootoday/link.html url=it.url %}"{% include modootoday/links/attrs.html on=it.new_window target=it.target url=it.url %}{% if _nav_cur != "" %} aria-current="{{ _nav_cur }}"{% endif %}>{{ it.title }}{% if it.url contains "://" %}{% include modootoday/brand/icon.html name="external" size=12 %}{% endif %}</a><ul>
 {%- else %}
 <li><span class="mt-nav-sheet-label">{{ it.title }}</span><ul>
 {%- endif %}

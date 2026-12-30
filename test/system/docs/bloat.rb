@@ -12,7 +12,7 @@ module DocsBloat
   MAX_PROSE = 500
   MAX_README = 10_500
 
-  ADR_GLOBS = ["README{,.*}.md", "docs/guides/**/*.md", "docs/reference/**/*.md"].freeze
+  ADR_GLOBS = ["README{,.*}.md", "docs/guides/**/*.md", "docs/reference/**/*.md", "docs/recipes/**/*.md"].freeze
   CELL_GLOBS = [
     "README{,.*}.md",
     "docs/guides/configuration{,.*}.md",
@@ -69,7 +69,9 @@ module DocsBloat
 
   def check_adr(root, rel, errs)
     File.read(File.join(root, rel), encoding: "UTF-8").each_line.with_index(1) do |line, n|
-      errs << "#{rel}:#{n}: internal ADR ref '#{line[ADR_RE]}' in public doc" if line.match?(ADR_RE)
+      line.scan(ADR_RE).each do |ref|
+        errs << "#{rel}:#{n}: internal ADR ref '#{ref}' in public doc"
+      end
     end
   end
 

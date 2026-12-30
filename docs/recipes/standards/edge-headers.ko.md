@@ -1,7 +1,7 @@
 ---
 lang: ko
 permalink: /ko/recipes/standards/edge-headers/
-source_rev: sha256:e2d57b5b4c91
+source_rev: sha256:51ff1a45e10d
 translation_of: true
 nav_order: 10
 title: 에지 헤더와 AIPREF
@@ -10,7 +10,7 @@ last_modified_at: 2026-12-26T08:41:38+00:00
 ---
 # 에지 헤더와 AIPREF
 
-기본 GitHub Pages는 응답 헤더를 직접 지정할 수 없습니다. CDN이나 리버스 프록시를 앞단에 둘 때는 `layout: robots` 설정(`adr:modootoday/20261219144502`)과 같은 값을 HTTP `Content-Usage` 헤더(IETF AIPREF 초안)로 함께 내려보내세요.
+기본 GitHub Pages는 응답 헤더를 직접 지정할 수 없습니다. CDN이나 리버스 프록시를 앞단에 둘 때는 `layout: robots` 설정과 같은 값을 HTTP `Content-Usage` 헤더(IETF AIPREF 초안)로 함께 내려보내세요.
 
 ## 1. 정적 `robots.txt`를 기준으로 유지
 

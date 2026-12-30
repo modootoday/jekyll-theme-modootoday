@@ -134,6 +134,14 @@ class NavigationTest < Minitest::Test
       - title: Guides
         items:
           - {title: One, url: /one/}
+      - title: DisabledUrl
+        url: false
+        items:
+          - {title: Two, url: /two/}
+      - title: ExtGroup
+        url: https://example.org/ext/
+        items:
+          - {title: End, url: /end/}
       - title: Course
         url: /course/
         items:
@@ -146,9 +154,15 @@ class NavigationTest < Minitest::Test
     row = ->(p) { s.call(p)[%r{<nav class="mt-nav"[^>]*><ul>(.*?)</ul><details class="mt-menu mt-nav-sheet">}m, 1] }
     sheet = ->(p) { s.call(p)[%r{<details class="mt-menu mt-nav-sheet">.*?</details>}m] }
 
-    # URL-less group keeps <details> in the row and <span> in the sheet.
+    # URL-less and url: false groups keep <details> in the row and <span> in the sheet.
     assert_match(%r{<li class="mt-nav-group"><details class="mt-menu"><summary>Guides}, row.("start"))
     assert_includes sheet.("start"), '<span class="mt-nav-sheet-label">Guides</span>'
+    assert_match(%r{<li class="mt-nav-group"><details class="mt-menu"><summary>DisabledUrl}, row.("start"))
+    assert_includes sheet.("start"), '<span class="mt-nav-sheet-label">DisabledUrl</span>'
+
+    # External group URL renders external icon in both desktop row and mobile sheet.
+    assert_match(%r{<a href="https://example\.org/ext/"[^>]*>ExtGroup<svg}, row.("start"))
+    assert_match(%r{<a class="mt-nav-sheet-label mt-nav-sheet-link" href="https://example\.org/ext/"[^>]*>ExtGroup<svg}, sheet.("start"))
 
     # Group with url: renders a direct 1-click <a> (no <details>) and clickable sheet link.
     assert_includes row.("start"), '<li><a href="/course/">Course</a></li>'
