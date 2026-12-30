@@ -52,7 +52,7 @@ class HtmlDupAttrAndLinksTest < Minitest::Test
     src = File.read(File.join(ROOT, "_includes", rel), encoding: "UTF-8")
     prev = Liquid::Template.tags["include"]
     Liquid::Template.register_tag("include", TestInclude)
-    Liquid::Template.parse(src).render(assigns, filters: [TestFilters])
+    Liquid::Template.parse(src, error_mode: :strict).render(assigns, filters: [TestFilters])
   ensure
     Liquid::Template.register_tag("include", prev) if prev
   end
@@ -210,6 +210,8 @@ class HtmlDupAttrAndLinksTest < Minitest::Test
       "<a\nhref=\"https://example.org\" target='_blank'>G</a>",
       '<a href="https://example.org" REL="nofollow" title="new-window">H</a>',
       "<a href=\"https://example.org\" rel='nofollow' title=\"new-window\">I</a>",
+      "<a href=\"https://example.org\" REL='nofollow' title=\"new-window\">J</a>",
+      '<a href="https://example.org" rel="" title="new-window">K</a>',
     ].join("\n")
     out = filter_content(inputs, ext_new_window: true, url: "https://docs.example.org/")
     ctx = Ctx.new([], [])
@@ -218,6 +220,9 @@ class HtmlDupAttrAndLinksTest < Minitest::Test
     assert_includes out, 'rel="nofollow noopener noreferrer"'
     assert_includes out, 'REL="nofollow noopener noreferrer"'
     assert_includes out, "rel='nofollow noopener noreferrer'"
+    assert_includes out, "REL='nofollow noopener noreferrer'"
+    assert_includes out, 'rel="noopener noreferrer"'
+    refute_includes out, 'rel=" noopener noreferrer"'
     refute_includes out, 'title="new-window"'
     assert_match(%r{<a href="https://docs\.example\.org\.evil\.test/x"[^>]*target="_blank"}, out)
     refute_match(%r{<a href="https://docs\.example\.org/ok"[^>]*target="_blank"}, out)
