@@ -11,6 +11,7 @@ The content rules have their own version header (`md-components v1`) in [RULES.m
 - Add zero-JS collapse, clean diff copy, and shared parity corpus
 - Add 2026-07-28 cache hints, weak ETag/304, and CSS reading-flow/target-text
 - Decompose cli/render modules and add theme-shell parity
+- Document v2.18.0 features and promote ADRs
 
 ### Fixed
 

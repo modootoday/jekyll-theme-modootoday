@@ -1,12 +1,12 @@
 ---
 lang: ko
 permalink: /ko/recipes/system/bot-auth-and-mcp-apps/
-source_rev: sha256:def38091da04
+source_rev: sha256:094bee86379e
 translation_of: true
 nav_order: 130
 title: Web Bot Auth, 에지 헤더, MCP Apps
 description: RFC 9421 공개 키 전용 JWKS 디렉터리를 발행하고, 선언형 에지 응답 헤더와 선택형 MCP Apps ui:// 리소스를 노출합니다.
-last_modified_at: 2026-12-29T11:17:56+00:00
+last_modified_at: 2026-12-30T11:01:25+00:00
 ---
 # Web Bot Auth, 에지 헤더, MCP Apps
 
