@@ -2,7 +2,7 @@
 lang: ko
 permalink: /ko/reference/cli/
 translation_of: true
-source_rev: sha256:badbe2af1046
+source_rev: sha256:07ce3b8c51f5
 nav_order: 20
 title: 명령줄
 description: modootoday-check, modootoday-stubs, modootoday-marketplace의 모든 옵션과 각 종료 코드의 뜻을 정리합니다.
@@ -145,10 +145,10 @@ last_modified_at: 2026-12-30T11:02:57+00:00
 | --- | --- |
 | `jekyll-modootoday-native install [--version=X.Y.Z] [--target=T] [--dest=DIR] [--no-attest]` | 실패 차단 `SHA256SUMS` + Sigstore 검증 후 `.jekyll-cache/jekyll-theme-modootoday/native/vX.Y.Z/<target>/`에 안전하게 설치 |
 | `jekyll-modootoday-native doctor [--src=DIR]` | Ruby, YJIT, 타깃, 해석된 라이브러리·바이너리, FFI `ABI_VERSION`, `modootoday.build` 상태 출력 |
-- `modootoday-check`는 `lib/modootoday/check/page/a11y/dup_attrs.rb`(표준 라이브러리 HTML5 중복 속성 검사기, `a11y/content.rb` 연결)도 실행하며, robots 메타 검사는 `lib/modootoday/check/page/robots/meta.rb`에 두고 `PillarUx::FEATURE_KEYS`에 `code_annotations`, `code_line_numbers`, `doc_feedback`을 포함합니다.
-- **기여자 검사 도구(2.18)**: `bundle exec rake fix`는 모든 결정론적 생성기(`components-build --write`, `schema/generate.rb --write`, `css-manifest.mjs --write`, `esm-manifest.mjs --write`, `i18n-build`, `readme-commands`, `docs-index`, `changelog`)를 한 번에 실행합니다. `sh script/ci/fast-gate`는 전체 Jekyll 빌드 없이 가능한 모든 검사를 실행합니다(`script/hooks/pre-push`에도 반영).
-
 | `jekyll-modootoday-native path [--version=X.Y.Z] [--dest=DIR]` | 해석된 네이티브 라이브러리·바이너리 경로 출력 |
+
+- `modootoday-check`는 `lib/modootoday/check/page/a11y/dup_attrs.rb`(표준 라이브러리 HTML5 중복 속성 검사기, `a11y/content.rb` 연결)도 실행하며, robots 메타 검사는 `lib/modootoday/check/page/robots/meta.rb`에 두고 `PillarUx::FEATURE_KEYS`에 `code_annotations`, `code_line_numbers`, `doc_feedback`을 포함합니다.
+- **기여자 검사 도구(2.18)**: `bundle exec rake fix`는 모든 결정론적 생성기(`components-build --write`, `schema/generate.rb --write`, `css-manifest.mjs --write`, `esm-manifest.mjs --write`, `i18n-build`, `readme-commands`, `docs-index`, `exe/modootoday-stubs docs --last-modified --write`, `exe/modootoday-stubs docs --source-revs --write`, `changelog`)를 한 번에 실행합니다. `sh script/ci/fast-gate`는 전체 Jekyll 빌드 없이 가능한 모든 검사를 실행합니다(`script/hooks/pre-push`에도 반영).
 
 - `jekyll-modootoday`(4타깃 `jekyll-theme-modootoday-native` 릴리스 아카이브의 선택형 네이티브 바이너리):
 
