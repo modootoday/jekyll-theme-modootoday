@@ -27,7 +27,8 @@ class NavigationTest < Minitest::Test
       File.write(File.join(src, "_config.yml"), "title: Site\nurl: https://example.org\npermalink: pretty\n" \
                                                 "defaults: [{scope: {path: ''}, values: {layout: doc}}]\n#{extra}")
       %w[start one two end].each { |p| File.write(File.join(src, "#{p}.md"), "---\ntitle: #{p.capitalize}\n---\n# #{p}\n") }
-      %w[start/deep two/deep].each { |p| FileUtils.mkdir_p(File.join(src, File.dirname(p))); File.write(File.join(src, "#{p}.md"), "---\ntitle: Deep\n---\n# Deep\n") }
+      %w[start/deep two/deep course/intro lessons/install-ruby deep/leaf].each { |p| FileUtils.mkdir_p(File.join(src, File.dirname(p))); File.write(File.join(src, "#{p}.md"), "---\ntitle: Deep\n---\n# Deep\n") }
+      File.write(File.join(src, "course/index.md"), "---\ntitle: Course\n---\n# Course\n")
       File.write(File.join(src, "one.md.txt"), "---\nlayout: twin\ntwin_of: one.md\npermalink: /one/index.md\n---\n")
       cfg = Jekyll.configuration("source" => src, "destination" => File.join(dir, "_site"), "quiet" => true)
       Jekyll.logger.log_level = :error
@@ -125,6 +126,44 @@ class NavigationTest < Minitest::Test
     assert_match(%r{<li><a href="/start/">Start</a></li>\s*<li><span class="mt-nav-sheet-label">Guides</span><ul><li><a href="/one/" aria-current="page">One</a>}, sheet)
     assert_match(%r{<nav class="mt-nav"[^>]*><ul>.*</ul><details class="mt-menu mt-nav-sheet">.*</details>\s*</nav>}m, h)
     assert_includes self.class.site("lang: ko\n").call("one"), '<summary aria-label="메뉴" title="메뉴">'
+  end
+
+  def test_group_with_url_renders_direct_link_and_active_descendants
+    linked = <<~YML
+      - {title: Start, url: /start/}
+      - title: Guides
+        items:
+          - {title: One, url: /one/}
+      - title: Course
+        url: /course/
+        items:
+          - {title: Install Ruby, url: /lessons/install-ruby/}
+          - title: Nested
+            items:
+              - {title: Leaf, url: /deep/leaf/}
+    YML
+    s = self.class.site("", linked)
+    row = ->(p) { s.call(p)[%r{<nav class="mt-nav"[^>]*><ul>(.*?)</ul><details class="mt-menu mt-nav-sheet">}m, 1] }
+    sheet = ->(p) { s.call(p)[%r{<details class="mt-menu mt-nav-sheet">.*?</details>}m] }
+
+    # URL-less group keeps <details> in the row and <span> in the sheet.
+    assert_match(%r{<li class="mt-nav-group"><details class="mt-menu"><summary>Guides}, row.("start"))
+    assert_includes sheet.("start"), '<span class="mt-nav-sheet-label">Guides</span>'
+
+    # Group with url: renders a direct 1-click <a> (no <details>) and clickable sheet link.
+    assert_includes row.("start"), '<li><a href="/course/">Course</a></li>'
+    refute_match(%r{<summary[^>]*>Course}, row.("start"))
+    assert_includes sheet.("start"), '<a class="mt-nav-sheet-label mt-nav-sheet-link" href="/course/">Course</a>'
+
+    # Exact group URL -> aria-current="page".
+    assert_includes row.("course"), '<a href="/course/" aria-current="page">Course</a>'
+    assert_includes sheet.("course"), '<a class="mt-nav-sheet-label mt-nav-sheet-link" href="/course/" aria-current="page">Course</a>'
+
+    # Prefix child, non-prefix child, and non-prefix grandchild -> aria-current="true".
+    %w[course/intro lessons/install-ruby deep/leaf].each do |p|
+      assert_includes row.(p), '<a href="/course/" aria-current="true">Course</a>', p
+      assert_includes sheet.(p), '<a class="mt-nav-sheet-label mt-nav-sheet-link" href="/course/" aria-current="true">Course</a>', p
+    end
   end
 
   def test_color_scheme_auto_dark_keeps_toggle_without_fouc
