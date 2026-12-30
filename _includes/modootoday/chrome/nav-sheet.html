@@ -3,7 +3,16 @@ listing the top-level links, then each group's links under the group title. Need
 <details class="mt-menu mt-nav-sheet"><summary aria-label="{{ mt_t_nav_menu }}" title="{{ mt_t_nav_menu }}">{% include modootoday/brand/icon.html name="menu" %}</summary><ul>
 {%- for it in mt_nav %}
 {%- if it.items and mt_nav_groups %}
+{%- if it.url %}
+{%- include modootoday/lookup/nav-current.html url=it.url %}
+{%- assign _nav_cur = mt_nc %}
+{%- if _nav_cur != "page" %}
+{%- for sub in it.items %}{% include modootoday/lookup/nav-current.html url=sub.url %}{% if mt_nc != "" %}{% assign _nav_cur = "true" %}{% endif %}{% if sub.items %}{% for _lf in sub.items %}{% include modootoday/lookup/nav-current.html url=_lf.url %}{% if mt_nc != "" %}{% assign _nav_cur = "true" %}{% endif %}{% endfor %}{% endif %}{% endfor %}
+{%- endif %}
+<li><a class="mt-nav-sheet-label mt-nav-sheet-link" href="{% include modootoday/link.html url=it.url %}"{% include modootoday/links/attrs.html on=it.new_window target=it.target url=it.url %}{% if _nav_cur != "" %} aria-current="{{ _nav_cur }}"{% endif %}>{{ it.title }}</a><ul>
+{%- else %}
 <li><span class="mt-nav-sheet-label">{{ it.title }}</span><ul>
+{%- endif %}
 {%- for sub in it.items %}{% include modootoday/lookup/nav-current.html url=sub.url %}<li><a href="{% include modootoday/link.html url=sub.url %}"{% include modootoday/links/attrs.html on=sub.new_window target=sub.target url=sub.url %}{% if mt_nc != "" %} aria-current="{{ mt_nc }}"{% endif %}>{{ sub.title }}</a></li>{% endfor -%}
 </ul></li>
 {%- else %}

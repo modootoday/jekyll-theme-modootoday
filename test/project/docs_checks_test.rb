@@ -40,6 +40,11 @@ class DocsChecksTest < Minitest::Test
     assert st.success?, out
   end
 
+  def test_docs_public_surface_bloat
+    out, st = run_check("test/system/docs/bloat.rb")
+    assert st.success?, out
+  end
+
   def test_relative_links_name_a_file_that_opens_on_github
     Dir.mktmpdir do |root|
       write = lambda do |rel, text|

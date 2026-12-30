@@ -32,6 +32,8 @@
   .mt-nav-sheet ul { display: block; }
   .mt-nav-sheet a { min-height: 3rem; }
   .mt-nav-sheet-label { display: block; padding: 1rem .6rem .25rem; font-size: .75rem; font-weight: 500; color: mt(muted-foreground); }
+  .mt-nav-sheet-link { display: flex; align-items: center; }
+  .mt-nav-sheet-link:focus-visible { @include mt-focus-ring; }
   @media (min-width: 64rem) { .mt-nav-sheet { display: none; } }
   @media (max-width: 63.99rem) { .mt-nav { order: 10; } .mt-nav > ul { display: none; } }
 }

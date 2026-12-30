@@ -1,19 +1,24 @@
 {%- comment -%}Header navigation: items {title, url} from _data/nav/<modootoday.nav>.yml (or _data/nav.yml).
-An item with `items:` (a list of {title, url}) is a group: a "More"-style <details> menu in the row from 64rem.
+An item with `items:` (a list of {title, url}) and no `url:` is a group: a "More"-style <details> menu in the row from 64rem.
+An item with `url:` (even with `items:`) renders a direct 1-click link; any matching child or grandchild marks it aria-current="true".
 Below 64rem the row is hidden and the same items open from a menu button (modootoday/chrome/nav-sheet.html).
 Without a nav source the header lists top-level titled pages (site/nav-auto.html), computed here once per page.{%- endcomment -%}
 {%- if mt_nav_source == nil and mt_components contains "nav" -%}{%- include modootoday/site/nav.html auto=true -%}{%- endif -%}
 {%- if mt_nav and mt_components contains "nav" %}
 <nav class="mt-nav" aria-label="{% include modootoday/i18n.html lang=_lang %}{{ mt_t_nav_label }}"><ul>
 {%- for it in mt_nav %}
-{%- if it.items and mt_nav_groups %}
-{%- assign _cur = false -%}{%- for sub in it.items -%}{%- include modootoday/lookup/nav-current.html url=sub.url -%}{%- if mt_nc != "" -%}{%- assign _cur = true -%}{%- endif -%}{%- endfor %}
+{%- if it.items and mt_nav_groups and it.url == nil %}
+{%- assign _cur = false -%}{%- for sub in it.items -%}{%- include modootoday/lookup/nav-current.html url=sub.url -%}{%- if mt_nc != "" -%}{%- assign _cur = true -%}{%- endif -%}{%- if sub.items -%}{%- for _lf in sub.items -%}{%- include modootoday/lookup/nav-current.html url=_lf.url -%}{%- if mt_nc != "" -%}{%- assign _cur = true -%}{%- endif -%}{%- endfor -%}{%- endif -%}{%- endfor %}
 <li class="mt-nav-group"><details class="mt-menu"><summary{% if _cur %} class="mt-nav-current"{% endif %}>{{ it.title }}{% include modootoday/brand/icon.html name="chevron-down" size=14 %}</summary><ul>
 {%- for sub in it.items %}{% include modootoday/lookup/nav-current.html url=sub.url %}<li><a href="{% include modootoday/link.html url=sub.url %}"{% include modootoday/links/attrs.html on=sub.new_window target=sub.target url=sub.url %}{% if mt_nc != "" %} aria-current="{{ mt_nc }}"{% endif %}>{{ sub.title }}</a></li>{% endfor -%}
 </ul></details></li>
 {%- else %}
 {%- include modootoday/lookup/nav-current.html url=it.url %}
-<li><a href="{% include modootoday/link.html url=it.url %}"{% include modootoday/links/attrs.html on=it.new_window target=it.target url=it.url %}{% if mt_nc != "" %} aria-current="{{ mt_nc }}"{% endif %}>{{ it.title }}{% if it.url contains "://" %}{% include modootoday/brand/icon.html name="external" size=12 %}{% endif %}</a></li>
+{%- assign _nav_cur = mt_nc %}
+{%- if _nav_cur != "page" and it.items and mt_nav_groups %}
+{%- for sub in it.items %}{% include modootoday/lookup/nav-current.html url=sub.url %}{% if mt_nc != "" %}{% assign _nav_cur = "true" %}{% endif %}{% if sub.items %}{% for _lf in sub.items %}{% include modootoday/lookup/nav-current.html url=_lf.url %}{% if mt_nc != "" %}{% assign _nav_cur = "true" %}{% endif %}{% endfor %}{% endif %}{% endfor %}
+{%- endif %}
+<li><a href="{% include modootoday/link.html url=it.url %}"{% include modootoday/links/attrs.html on=it.new_window target=it.target url=it.url %}{% if _nav_cur != "" %} aria-current="{{ _nav_cur }}"{% endif %}>{{ it.title }}{% if it.url contains "://" %}{% include modootoday/brand/icon.html name="external" size=12 %}{% endif %}</a></li>
 {%- endif %}
 {%- endfor %}
 </ul>{% include modootoday/chrome/nav-sheet.html %}</nav>
