@@ -2,7 +2,7 @@
 lang: ja
 permalink: /ja/guides/configuration/
 translation_of: true
-source_rev: sha256:af656cf9df41
+source_rev: sha256:8884bb1d3413
 nav_order: 20
 title: 設定
 description: _config.yml の modootoday キーに書くサイト全体の設定をすべてまとめ、それぞれの既定値、変わる点、詳しく説明しているページを示します。
@@ -12,7 +12,7 @@ sections:
   - head
   - i18n
   - registry
-last_modified_at: 2026-12-29T11:17:56+00:00
+last_modified_at: 2026-12-30T11:01:25+00:00
 ---
 # 設定
 

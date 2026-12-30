@@ -2,7 +2,7 @@
 nav_order: 130
 title: Code annotations
 description: Highlight, focus, number lines, add frame titles, and mark words in code blocks with standard comments and zero JS.
-last_modified_at: 2026-12-29T11:15:44+00:00
+last_modified_at: 2026-12-30T11:01:25+00:00
 ---
 # Code annotations
 
