@@ -2,7 +2,7 @@
 
 require "rexml/document"
 require "uri"
-require_relative "robots/policies"
+require_relative "policies"
 
 module Modootoday
   module Check

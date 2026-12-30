@@ -11,8 +11,9 @@ module Modootoday
         NAME = "Interactive UX, offline & print capabilities"
         MAX = 15
         FEATURE_KEYS = %w[
-          code_run link_preview backlinks backlinks_graph doc_reading_time
-          page_actions indieweb contributors versions comments
+          code_annotations code_line_numbers code_run doc_feedback link_preview
+          backlinks backlinks_graph doc_reading_time page_actions indieweb
+          contributors versions comments
         ].freeze
 
         module_function

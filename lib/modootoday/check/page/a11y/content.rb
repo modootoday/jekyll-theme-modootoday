@@ -1,5 +1,7 @@
 # frozen_string_literal: true
 
+require_relative "dup_attrs"
+
 module Modootoday
   module Check
     # Authoring-side screen-reader rules (WCAG 2.2: 1.1.1, 1.3.1, 2.4.4, and duplicate ids kept as DOM robustness
@@ -23,6 +25,7 @@ module Modootoday
         headings(ctx, r, code)
         ids(ctx, r, code)
         title(ctx, r, code, fm) if fm.is_a?(Hash)
+        DupAttrs.scan(ctx, r, code)
       end
 
       # A body that opens with "# <title>" under such a layout prints the title twice, as two h1s (WCAG 1.3.1).

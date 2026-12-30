@@ -1,5 +1,5 @@
 # frozen_string_literal: true
-# A public site (url: set) with no sitemap gets a warning (lib/modootoday/check/page/robots_meta.rb, audit E1), and so does a
+# A public site (url: set) with no sitemap gets a warning (lib/modootoday/check/page/robots/meta.rb, audit E1), and so does a
 # noindex page its built sitemap.xml lists (re-audit NF-12).
 require_relative "../checker_case"
 

@@ -118,7 +118,7 @@ module Modootoday
         end
 
         def rule_weight(rule)
-          return 10 if [Links, StructuredData, Illustration, BuiltParts, GhRender].include?(rule)
+          return 10 if [Links, StructuredData, Illustration, DupAttrs, BuiltParts, GhRender].include?(rule)
           return 6 if [Twins, Aliases, Contributors].include?(rule)
           return 4 if rule.is_a?(Method) && rule.receiver == BuildOutput
 
