@@ -29,7 +29,7 @@ last_modified_at: 2026-12-30T22:22:10+00:00
 
 ![プレーンな Markdown ファイル1つが GitHub のドキュメント、HTML・CSS のウェブサイト、AI 向けの Markdown 版・llms.txt・SKILL.md の3つに出力される流れ。](assets/images/diagrams/one-source-pipeline.svg#light)
 
-*1つの GFM ソースから GitHub、Web サイト、AI ツインファイルを出力します。*
+*1つの GFM ソースから GitHub、Web サイト、AI 向け Markdown 版を出力します。*
 
 ## クイックスタート
 

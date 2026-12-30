@@ -1,7 +1,7 @@
 ---
 lang: ja
 permalink: /ja/recipes/standards/edge-headers/
-source_rev: sha256:e2d57b5b4c91
+source_rev: sha256:51ff1a45e10d
 translation_of: true
 nav_order: 10
 title: エッジヘッダーと AIPREF
@@ -10,7 +10,7 @@ last_modified_at: 2026-12-26T08:41:38+00:00
 ---
 # エッジヘッダーと AIPREF
 
-素の GitHub Pages では応答ヘッダーを自由に変更できません。CDN やリバースプロキシを前段に置く場合は、`layout: robots` の設定（`adr:modootoday/20261219144502`）と同じ値を HTTP `Content-Usage` ヘッダー（IETF AIPREF ドラフト）でも配信します。
+素の GitHub Pages では応答ヘッダーを自由に変更できません。CDN やリバースプロキシを前段に置く場合は、`layout: robots` の設定と同じ値を HTTP `Content-Usage` ヘッダー（IETF AIPREF ドラフト）でも配信します。
 
 ## 1. 静的 `robots.txt` を正とする
 
