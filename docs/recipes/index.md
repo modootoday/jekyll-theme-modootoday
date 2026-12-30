@@ -2,7 +2,7 @@
 nav_order: 0
 title: Recipes
 description: Short how-tos for one task each, built on the guides, from figures and brand tokens to search, a strict CSP and pages generated from data.
-last_modified_at: 2026-12-23T23:08:51+00:00
+last_modified_at: 2026-12-30T22:22:10+00:00
 ---
 # Recipes
 

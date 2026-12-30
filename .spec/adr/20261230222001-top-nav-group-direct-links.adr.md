@@ -1,9 +1,9 @@
 ---
 id: adr:modootoday/20261230222001
 title: "Top navigation entries with url render as direct 1-click links"
-status: draft
+status: active
 created: 2026-12-30T22:20:00Z
-updated: 2026-12-30T22:20:00Z
+updated: 2026-12-30T22:26:00Z
 rel:
   governs: [_includes/modootoday/nav.html, _includes/modootoday/chrome/nav-sheet.html, src/components/chrome/nav, test/theme/navigation_test.rb]
   depends_on: [adr:modootoday/20261219133600, sot:modootoday/governance-and-conventions]

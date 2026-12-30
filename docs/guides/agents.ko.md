@@ -2,7 +2,7 @@
 lang: ko
 permalink: /ko/guides/agents/
 translation_of: true
-source_rev: sha256:badb897cc64e
+source_rev: sha256:c18da065026e
 nav_order: 60
 title: AI 에이전트
 description: 페이지마다 Markdown 버전, URL 별칭, llms.txt, llms-full.txt를 게시해 AI 에이전트가 사이트를 쓴 그대로 읽게 합니다.
@@ -12,7 +12,7 @@ sections:
   - llms
   - marketplace
   - edge
-last_modified_at: 2026-12-30T11:02:57+00:00
+last_modified_at: 2026-12-30T22:24:03+00:00
 ---
 # AI 에이전트
 

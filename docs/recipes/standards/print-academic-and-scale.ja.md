@@ -1,12 +1,12 @@
 ---
 lang: ja
 permalink: /ja/recipes/standards/print-academic-and-scale/
-source_rev: sha256:c2815b3ce12a
+source_rev: sha256:fb83f82a0c16
 translation_of: true
 nav_order: 110
 title: 印刷・学術変換・規模ベンチマーク
 description: 製本余白と 2 段組み論文、標準ライブラリ SVG QR コード、Marimo ノートブック、APA/IEEE 引用、1,000 ページ規模計測の手順です。
-last_modified_at: 2026-12-29T01:52:16+00:00
+last_modified_at: 2026-12-30T22:24:03+00:00
 ---
 # 印刷・学術変換・規模ベンチマーク
 

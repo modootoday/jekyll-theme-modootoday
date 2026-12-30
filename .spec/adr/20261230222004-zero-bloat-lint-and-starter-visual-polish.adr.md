@@ -1,9 +1,9 @@
 ---
 id: adr:modootoday/20261230222004
 title: "Automated zero-bloat public surface lint and starter hero visual polish"
-status: draft
+status: active
 created: 2026-12-30T22:20:00Z
-updated: 2026-12-30T22:20:00Z
+updated: 2026-12-30T22:26:00Z
 rel:
   governs: [test/system/docs/bloat.rb, test/project/docs_checks_test.rb, example]
   depends_on: [adr:modootoday/20261219133600, sot:modootoday/governance-and-conventions]

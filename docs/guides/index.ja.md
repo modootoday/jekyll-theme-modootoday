@@ -2,11 +2,11 @@
 lang: ja
 permalink: /ja/guides/
 translation_of: true
-source_rev: sha256:757c59e09039
+source_rev: sha256:9fdcffb66039
 nav_order: 0
 title: ガイド
 description: テーマのインストール、最初のページの作成、設定とカスタマイズから、AI エージェント、アクセシビリティ、パフォーマンスなどのトピック別ガイドまでを案内します。
-last_modified_at: 2026-12-24T09:03:08+00:00
+last_modified_at: 2026-12-30T22:22:10+00:00
 ---
 # ガイド
 

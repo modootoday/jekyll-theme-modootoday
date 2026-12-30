@@ -1,9 +1,9 @@
 ---
 id: adr:modootoday/20261230222002
 title: "Public surface debloat, README summary tables, and internal plumbing removal"
-status: draft
+status: active
 created: 2026-12-30T22:20:00Z
-updated: 2026-12-30T22:20:00Z
+updated: 2026-12-30T22:26:00Z
 rel:
   governs: [script/readme-commands, README.md, README.ko.md, README.ja.md, RULES.md, docs/guides/configuration.md, docs/guides/upgrade.md, docs/guides/agents.md, docs/reference/cli.md, docs/reference/api.md, docs/reference/roadmap.md, docs/recipes/standards/print-academic-and-scale.md]
   depends_on: [adr:modootoday/20261219133600, sot:modootoday/governance-and-conventions]
