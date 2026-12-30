@@ -41,17 +41,29 @@ last_modified_at: 2026-12-30T11:02:57+00:00
 - Markdown ルール: `mt-flat-list` は、その下のリスト項目の間隔をなくすための解除用クラスです。
 - レイアウト: `page` は、Jekyll と minima が使う名前で呼ぶ `doc` レイアウトです。
 - include: 自分のフッターから `modootoday/lang-switch.html` と `modootoday/brand/logo.html`(`size` を指定可)を include できます。独自のロゴを描くには `modootoday/brand/logo.html` を上書きします。`modootoday/archive.html` は `by` と `lang` を受け取ります。`modootoday/t.html` は `key=` と、任意の `n=` / `name=` を受け取ります。
-- `modootoday/brand/icon.html` は `name`(globe, sun, moon, search, menu, copy, check, external, prev, next, chevron-right, chevron-down, note, tip, important, warning, caution, edit, link, rss, tag, folder, brand)、任意の `size`(px、既定 18)、`label`(指定するとその名前の `role="img"`、なければ `aria-hidden`)、`class` を受け取ります。出力は `currentColor` の `svg.mt-icon.mt-icon-<name>` で、方向のあるアイコンには `.mt-icon-flip` が付き、RTL で反転します。
-- モジュールのヘルパー: `assets/js/modootoday/theme/current.js`(`currentTheme()` と、待ち受けを止める関数を返す `onThemeChange(callback)`)と `assets/js/modootoday/dom/config.js`(`readConfig(element, defaults)`)です。`mt:themechange` イベントは[イベント](#イベント)を参照してください。`script:` ビジュアルの契約は `data-mt-script`、`.mt-visual-stage`、`data-mt-ready` です。[カスタマイズ](../guides/customize.ja.md#モジュールスクリプトとポスター)を参照。
-- データファイル: `_data/i18n/<lang>.yml` のキーは、組み込みのカタログを上書きするときだけ書きます。`_data/navigation.yml` は `main` を読みます。
-- チェッカーの終了コード: 0(問題なし)と 1(問題あり、または使い方の誤り)。`modootoday-check SRC --diagrams` は、SVG がないか古い静的な図を JSON (`page`、`name`、`line`、`fence`、`digest`、`files`、`reason`) で出力し、一覧が空でなければ 1 で終わります ([図を最新に保つ](../recipes/figures/math-diagrams.ja.md#図を最新に保つ)を参照)。`modootoday-check SRC --math` は静的な数式について同じことをし、書き出す `_data/math` のファイル (`key`、`file`、`page`、`line`・`tex`・`digest` からなる `blocks`、`reason`) を出力します。
-- 静的な図: `diagrams: [{name, alt, caption, width, height, min_width}]` は、ページの n 番目の ```` ```mermaid ```` フェンスを n 番目の項目に対応させます ([数式と図](../recipes/figures/math-diagrams.ja.md#静的な-mermaid-の図)を参照)。SVG のルート要素の `data-mt-src="sha256-<hex>"` は、その SVG を描いたフェンスを記録します。値は、フェンス本文 (フェンスの行の間の行) の CRLF と CR を LF にし、最後の改行を除いた SHA-256 です。`data-mt-src` がフェンスのダイジェストと違う SVG は、`modootoday-check` が古い図 (stale diagram) として報告します。`_data/i18n/<lang>.yml` の `diagram.source` はソースの開閉要素の名前です。
-- 静的な数式: `modootoday.math.mode: static` では、ページの n 番目の ```` ```math ```` フェンスか `$$` ブロックが、`{src, html}` の一覧である `_data/math/<key>.yml` の n 番目の項目の `html` に置き換わります ([静的な数式](../recipes/figures/math-diagrams.ja.md#静的な数式)を参照)。`<key>` はページの既定言語の原文のパスから拡張子を除き、`/` を `--` と書いたものです (front matter の `math_key:` で変えられます)。`src` は区切りの間の TeX に上の規則を適用したブロックのダイジェストです。`math.label` (`数式 [n]`) が各ブロックの領域の名前です。
-- レコードのページ: `modootoday.records`（マップ形式データ用の `list:` と `data: agent_marketplace` で自動生成される `marketplace_plugin:`・`marketplace_skill:` を含む、[生成ページ](../recipes/generated-pages.ja.md)を参照）、ページの front matter `record: <set>/<key>` と `record_index`、ディレクトリページの `records: <set>`、事実の一覧 `dl.mt-detail-facts.mt-record-facts`。
-- PWA: レイアウト `pages/offline`(オフラインページ。保存したページの一覧は `pwa/offline.js` が埋める `section[data-mt-offline]`)、ページ操作ボタン `button[data-mt-offline-act]`(`page_actions.offline_{save,saved,remove,removed}`)、front matter の `pwa: precache`、マニフェストのリンクの `data-mt-sw`、`data-mt-scope`、`data-mt-toast-css`、`data-mt-update`、`data-mt-reload`、`data-mt-later`、`data-mt-offline-notice`、`data-mt-close` 属性、更新とオフラインの通知 `div.mt-toast[role=status]` と `.mt-toast-actions`、キャッシュ名 `mt:<baseurl>/:assets:<version>`、`mt:<baseurl>/:pages:<version>`、`mt:<baseurl>/:media`、ラベル `pwa.offline_title`、`pwa.offline_text`、`pwa.offline_pages`、`pwa.retry`、`pwa.update`、`pwa.reload`、`pwa.later`、`pwa.offline_notice`、`pwa.close` です。[インストールできるサイト](../recipes/pwa.ja.md)を参照してください。
-- コントリビューターとコメント: `c: contributors` は `_data/contributors.{yml,json}`（または `data:`）や `site.github` から `section.mt-c-contributors`、`dl.mt-repo-figures`、`ul.mt-contributors` を出力し、ラベルは `repo.{stars,forks,license,release,contributors}` です。`modootoday.comments`（`provider: giscus`）は `section.mt-comments[data-nosnippet]`、`button[data-mt-comments-load]`、ラベル `comments.{label,load,notice}` を出力します（クリック前はサードパーティのスクリプトや iframe なし）。
-- ショーケース: [スターターのデモのショーケース](showcase.ja.md)を参照してください。ラベルは `showcase.region`、`showcase.theme`、`showcase.demo`、`showcase.docs`、`showcase.docs_short`、`showcase.use`、`showcase.dismiss`、`showcase.starters.<name>` です。読み手が非表示にすると、セッションストレージのキー `mt-showcase` に `off` が入ります。
-- スタブ作成: スタブのファイルは `<name>.md.txt`、`<name>.flat.md.txt`、`<name>.html.md.txt`、レコードのページ `<dir>/<key>.md`、そして `--pwa` では `manifest.webmanifest`(`layout: null`、`permalink: /manifest.webmanifest`、include `modootoday/pwa/manifest.json`)、`sw.js`(`permalink: /sw.js`、include `modootoday/pwa/sw.js`)、`offline.md` と `offline.<lang>.md`(`layout: pages/offline`、`permalink: /offline/` または `/<lang>/offline/`)です。終了コードは 0(何もすることがない、プレビューした、または書き込んだ)、1(`--check` が差分を見つけた)、2(使い方または `_config.yml`)、3(データ)です。
+- `modootoday/brand/icon.html` は `name`、任意 `size`（px、既定 18）、`label`（指定時は `role="img"`、なければ `aria-hidden`）、`class` を受け取ります。
+  - 名前: `globe`, `sun`, `moon`, `search`, `menu`, `copy`, `check`, `external`, `prev`, `next`, `chevron-right`, `chevron-down`, `note`, `tip`, `important`, `warning`, `caution`, `edit`, `link`, `rss`, `tag`, `folder`, `brand`。
+  - 出力は `currentColor` の `svg.mt-icon.mt-icon-<name>` で、方向アイコンは `.mt-icon-flip` で RTL 反転します。
+- モジュールヘルパー: `assets/js/modootoday/theme/current.js`（`currentTheme()`, `onThemeChange(callback)`）と `assets/js/modootoday/dom/config.js`（`readConfig(element, defaults)`）。
+  - `mt:themechange` は[イベント](#イベント)、`script:` 契約（`data-mt-script`, `.mt-visual-stage`, `data-mt-ready`）は[カスタマイズ](../guides/customize.ja.md#モジュールスクリプトとポスター)を参照してください。
+- データファイル: `_data/i18n/<lang>.yml` のキーは組み込みカタログの上書き時だけ書きます。`_data/navigation.yml` は `main` を読み込みます。
+- チェッカーの終了コード: `0`（問題なし）、`1`（問題または使い方の誤り）。
+  - `modootoday-check SRC --diagrams` は欠落・古い図を JSON（`page`, `name`, `line`, `fence`, `digest`, `files`, `reason`）で出力し、非空なら `1` で終了します（[図を最新に保つ](../recipes/figures/math-diagrams.ja.md#図を最新に保つ)）。
+  - `modootoday-check SRC --math` は書き出す `_data/math` ファイル（`key`, `file`, `page`, `line`・`tex`・`digest` の `blocks`, `reason`）を出力します。
+- 静的な図: `diagrams: [{name, alt, caption, width, height, min_width}]` は n 番目の ```` ```mermaid ```` フェンスを n 番目の項目に対応させます（[静的な Mermaid の図](../recipes/figures/math-diagrams.ja.md#静的な-mermaid-の図)）。
+  - SVG の `data-mt-src="sha256-<hex>"` は本文（LF 正規化・末尾改行除去）の SHA-256 で、不一致は古い図として報告されます。`diagram.source` は開閉要素の名前です。
+- 静的な数式: `modootoday.math.mode: static` では n 番目の ```` ```math ```` / `$$` ブロックが `_data/math/<key>.yml`（`{src, html}` 一覧）の `html` に置き換わります（[静的な数式](../recipes/figures/math-diagrams.ja.md#静的な数式)）。
+  - `<key>` は既定言語パスから拡張子を除き `/` を `--` にした値（`math_key:` で上書き可）で、`src` は同じダイジェスト規則です。`math.label` は領域名です。
+- レコードのページ: `modootoday.records`（`list:` と `data: agent_marketplace` の `marketplace_plugin:`・`marketplace_skill:` を含む、[生成ページ](../recipes/generated-pages.ja.md)）。
+  - キー: `record: <set>/<key>`, `record_index`, ディレクトリ `records: <set>`, 事実一覧 `dl.mt-detail-facts.mt-record-facts`。
+- PWA: `pages/offline`（`section[data-mt-offline]`, `pwa/offline.js`）、`button[data-mt-offline-act]`（`page_actions.offline_{save,saved,remove,removed}`）、`pwa: precache`。
+  - マニフェスト属性 `data-mt-{sw,scope,toast-css,update,reload,later,offline-notice,close}`、通知 `div.mt-toast[role=status]` と `.mt-toast-actions`。
+  - キャッシュ名 `mt:<baseurl>/:assets:<version>`, `mt:<baseurl>/:pages:<version>`, `mt:<baseurl>/:media`、ラベル `pwa.{offline_title,offline_text,offline_pages,retry,update,reload,later,offline_notice,close}`。[インストールできるサイト](../recipes/pwa.ja.md)参照。
+- コントリビューターとコメント: `c: contributors` は `section.mt-c-contributors`, `dl.mt-repo-figures`, `ul.mt-contributors`（`repo.{stars,forks,license,release,contributors}`）を出力します。
+  - `modootoday.comments`（`provider: giscus`）は `section.mt-comments[data-nosnippet]` と `button[data-mt-comments-load]`（`comments.{label,load,notice}`）を出力します（クリック前スクリプトなし）。
+- ショーケース: [スターターのデモのショーケース](showcase.ja.md)。ラベル `showcase.{region,theme,demo,docs,docs_short,use,dismiss}`, `showcase.starters.<name>`。非表示時は `mt-showcase` に `off` が入ります。
+- スタブ作成: `<name>.md.txt`, `<name>.flat.md.txt`, `<name>.html.md.txt`, `<dir>/<key>.md`, `--pwa` スタブ（`manifest.webmanifest`, `sw.js`, `offline.md`, `offline.<lang>.md`）。
+  - 終了コード: `0`（完了・プレビュー）、`1`（`--check` 差分）、`2`（使い方・`_config.yml`）、`3`（データ）。
 
 ## レイアウト
 
@@ -84,11 +96,11 @@ last_modified_at: 2026-12-30T11:02:57+00:00
 | コンポーネント | ルート | 部分 | 状態 |
 |---|---|---|---|
 | ページの枠 | `body.mt-body` | `a.mt-skip`, `header.mt-header`, `main.mt-main`, `footer.mt-footer` > `.mt-footer-inner` | `html[data-theme=light\|dark]`、サイドバーのあるドキュメントページの `body.mt-body-sidebar`(ヘッダー、本文、フッターがドキュメントの幅になります) |
-| ドキュメントページ | `article.mt-doc` | `.mt-doc-layout` > `.mt-doc-main` と `.mt-doc-aside` (`nav.mt-toc` を含む), `nav.mt-toc-mobile`, `div.mt-doc-bar` (`nav.mt-breadcrumb` とページツールを含む), `aside.mt-feedback`（任意の `modootoday.doc_feedback`、単独 Rust `--theme-shell` パリティ）, `.mt-page-meta`, `.mt-page-feedback`, `nav.mt-pagination` | `.mt-toc`・`.mt-toc-mobile` 内の `a[aria-current=location]`、任意の `series:`/`series_order:`（`_includes/modootoday/pages/doc-series.html`）および `modootoday.doc_reading_time` |
+| ドキュメントページ | `article.mt-doc` | `.mt-doc-layout` > `.mt-doc-main`, `.mt-doc-aside`（`nav.mt-toc`）, `nav.mt-toc-mobile`, `div.mt-doc-bar`（`nav.mt-breadcrumb`, ページツール）, `aside.mt-feedback`, `.mt-page-meta`, `.mt-page-feedback`, `nav.mt-pagination` | 目次の `a[aria-current=location]`、任意 `series:`, `modootoday.doc_reading_time`, `modootoday.doc_feedback` |
 | ドキュメントのサイドバー | `aside.mt-doc-nav` > `nav.mt-sidebar`、`details.mt-sidebar-mobile` | `.mt-sidebar-group`、`.mt-sidebar-title`、リンクの `ul` | `.mt-doc-layout.mt-has-sidebar`、モバイルメニューの `[open]` |
 | ページの操作 | `details.mt-menu.mt-page-actions` | `summary`、`button[data-mt-act=copy\|ai]`、`button[data-mt-print-act]`（`page_actions.print`、`modootoday.print` 有効時）、`a[type="text/markdown"]`、任意の `page_actions.open_in` リンク（`claude`/`chatgpt`/`perplexity`/`gemini`/`grok`） | `[open]` |
-| エージェント・フィード標準 | `layout: rsl`、`layout: json-feed`、`layout: mcp-card`、`layout: api-catalog`、`layout: agent-card`、`layout: tdmrep`、`layout: bot-auth` | RSL 1.0 `rsl.xml`（`xmlns="https://rslstandard.org/rsl"`）、JSON Feed 1.1、`.well-known/mcp.json` / `.well-known/mcp/server-card.json`（`format: sep-1649`）、RFC 9727 `/.well-known/api-catalog`、A2A `/.well-known/agent-card.json`、W3C `/.well-known/tdmrep.json`、RFC 9421 `/.well-known/http-message-signatures-directory` | `robots.html` `license:` および `content_signal:`（`ai_train`、`search`、`ai_input`）、`script/edge/headers.mjs`（`Content-Usage`、`Content-Signal`、`Speculation-Rules`、`Use-As-Dictionary`、`Link`）、`script/mcp/lib/apps.mjs`（`ui://`、`_meta.ui.resourceUri`、HTML 既定 `_meta.ui.csp`）、`script/mcp/lib/origin.mjs`（厳格な `Origin`、`MCP-Protocol-Version`、`MCP-Session-Id`）、`agent_card_jcs` およびオフライン OpenSSL `jcs/verify.rb`（`lib/modootoday/check/layouts/well_known/`） |
-| コード注釈 | `.mt-code-title`、`pre.mt-code-focus`、`pre.mt-code-lines`、`.mt-cl`、`[data-mt-ln]`、`details.mt-code-collapse`、`summary.mt-code-collapse-btn` | `.mt-cl-add`、`.mt-cl-del`、`.mt-cl-hl`、`.mt-cl-focus`、`mark.mt-cw` | `modootoday.code_annotations`・`modootoday.code_line_numbers`（既定 `false`、`[!code start:N]` `1..999999`、`c: tabs` + `[!code title:...]`、`[!code collapse]`/`collapse:<label>`/`collapse:end`、`extractCodeText` による diff・折りたたみ表示を除いたコピー、共有 `test/fixtures/code-dx/cases.json` パリティコーパス、Liquid・Rust `TransformRequest` パリティ、描画 JS なし） |
+| エージェント・フィード標準 | `layout: rsl`, `json-feed`, `mcp-card`, `api-catalog`, `agent-card`, `tdmrep`, `bot-auth` | `rsl.xml`, JSON Feed 1.1, `.well-known/mcp.json` / `server-card.json`（`format: sep-1649`）, `api-catalog`, `agent-card.json`, `tdmrep.json`, `http-message-signatures-directory` | `license:`, `content_signal:`, エッジヘッダー（`headers.mjs`）, MCP `apps.mjs`/`origin.mjs`, JCS `verify.rb` |
+| コード注釈 | `.mt-code-title`, `pre.mt-code-focus`, `pre.mt-code-lines`, `.mt-cl`, `[data-mt-ln]`, `details.mt-code-collapse`, `summary.mt-code-collapse-btn` | `.mt-cl-add`, `.mt-cl-del`, `.mt-cl-hl`, `.mt-cl-focus`, `mark.mt-cw` | `code_annotations`, `code_line_numbers`, `[!code start:N]`, `[!code title:...]`, `[!code collapse]`, 整理コピー（JS なし） |
 | CSS カルーセル | `@supports (scroll-marker-group: after)` | `::scroll-marker-group`、`::scroll-marker`、`::scroll-button(left)`、`::scroll-button(right)` | `c: gallery`（`_gallery.scss`）と `layout: slides`（`_slides-deck.scss`）の JS なし段階的拡張（`:target-current`、`forced-colors: active`） |
 | 印刷拡張 | `caption[data-table-label]`、`[data-mt-pdf-toc]` | `[data-mt-toc-target="<id>"] .mt-toc-page`、`.mt-workbook-meta`（`print: workbook`） | `tables:`（`print.table`）、`edition:`、`modootoday.print.{header,pdf}` |
 | Search v2 とバックリンク | `search.mt-search`、`.mt-backlinks`、`.mt-bl-graph`、`.mt-link-preview` | `assets/js/modootoday/chrome/search/{loader,query,fuzzy,rank,facets,hybrid}.js`、`assets/js/modootoday/doc/{link-preview,backlinks-graph}.js` | `[data-fuzzy]`、`[data-synonyms]`、`[data-facets]`、`[data-search-hybrid="1"]`、`modootoday.search.hybrid`、`modootoday.backlinks`、`modootoday.backlinks_graph`、`modootoday.link_preview`、`layout: changelog-feed`、`asset_version: hash` |
@@ -143,12 +155,17 @@ last_modified_at: 2026-12-30T11:02:57+00:00
 
 上の行についての補足:
 
-- ページの枠: `header.mt-header` > `.mt-header-inner` の中に `.mt-site-title` > `.mt-site-name`(サイト名。2 行まで表示し(40rem より狭いと 1 行)、長い単語はドットの後ろで折り返し、あふれたら省略記号。ロゴがあるとタイトルに `.mt-compact-title` が付き、30rem より狭いと名前を画面上だけ隠す)、`nav.mt-nav`、`.mt-search`、`details.mt-lang.mt-menu`、`.mt-theme-toggle` があります。`nav.mt-nav` は 64rem 以上ではリンクが 1 行に並ぶ `ul`、それより狭いと `details.mt-menu.mt-nav-sheet` になります。そこには `summary` のメニューボタンと、`.mt-nav-sheet-label` のグループ名を含む `ul` のシートがあります。現在のページのリンクには `aria-current=page` が付きます。ナビゲーションのリンクのパスの下にあるページ(たとえば `/blog/` の下の記事)では、そのリンクに `aria-current=true` が付いて同じ見た目になり、そのグループも示されます。言語メニューには `summary` の地球儀ボタンと `a[lang][hreflang]` の `ul` があり、現在の言語には `aria-current` が付きます。`html[data-theme]` は固定の配色か切り替えボタンが設定します。
+- ページの枠: `header.mt-header` > `.mt-header-inner` の中に `.mt-site-title` > `.mt-site-name`、`nav.mt-nav`、`.mt-search`、`details.mt-lang.mt-menu`、`.mt-theme-toggle` があります。
+  - サイト名は 2 行（40rem 未満は 1 行）まで表示し、ロゴがあると `.mt-compact-title` が 30rem 未満で名前を視覚的に隠します。
+  - `nav.mt-nav` は 64rem 以上では `ul` の 1 行、未満では `details.mt-menu.mt-nav-sheet`（`.mt-nav-sheet-label` グループ名）です。現在のページは `aria-current=page`、配下のページでは `true` になります。
+  - 言語メニューは `summary` の地球儀ボタンと `a[lang][hreflang]` の一覧（`aria-current` 付き）です。`html[data-theme]` は固定配色か切り替えボタンが設定します。
 - ドキュメントのサイドバー: `nav.mt-sidebar` は 64rem 以上で、`details.mt-sidebar-mobile` はそれより狭いときに表示されます。現在のリンクには `aria-current=page` が付きます。
-- ドキュメントの目次: `nav.mt-toc` はページの `h2` と `h3` を並べ (64rem 以上の横の列には `h2` だけが表示されます)、`details.mt-toc-mobile` は 64rem より狭いときに同じリストを表示します。ページを読んでいる間、`structure/toc-spy.js` が読んでいるセクションのリンクに `aria-current=location` を付けます。印は 1 つのリストに 1 つだけです。横の列では `h3` のセクションがその `h2` に印を付けます。JavaScript がないとどちらのリストにも印はありません。
+- ドキュメントの目次: `nav.mt-toc` は `h2` と `h3`（横列は `h2` のみ）、`details.mt-toc-mobile` は 64rem 未満で同じ一覧を表示します。
+  - スクロール時は `structure/toc-spy.js` が一覧ごとに 1 つへ `aria-current=location` を付けます（JS なしでは印なし）。
 - ページの操作: ボタンは `ul` の中にあり、JS が動くまで隠れています。`a[type="text/markdown"]` は「Markdown で表示」のリンクです。
 - ヒーロー: リードは `h1` の直後の最初の `p` です。リンクだけの `p` では最初のリンクが主ボタンになります。`.mt-hero-checks` は front matter の `hero: {checks: true}` で有効になり、最初の `ul` が `--mt-ok` の色の ✓ の行になります。
-- セクション: `[data-section]` は名前、`[data-c]` と `.mt-c-<c>` はコンポーネントです。`.mt-cta` はセクションに付き、セクション内に `[data-mt-result]` 要素があればその要素に付きます。このとき `c: widget` の要素はその要素の内容だけを包みます。`sections:` の項目に `nosnippet: true` を書くと `<section>` に `data-nosnippet` が付きます。`sections:` の項目の `print:` は `.mt-print-none`（`false`）、`.mt-print-only`（`only`）、`.mt-print-run`（`{break: none}`）、`.mt-print-wide`（`{page: landscape}`）を付けます。
+- セクション: `[data-section]` は名前、`[data-c]` と `.mt-c-<c>` はコンポーネントです。`.mt-cta` はセクションまたは `[data-mt-result]` 要素に付きます。
+  - `nosnippet: true` は `data-nosnippet` を、`print:` は `.mt-print-none`（`false`）・`.mt-print-only`（`only`）・`.mt-print-run`（`{break: none}`）・`.mt-print-wide`（`{page: landscape}`）を付けます。
 - セクションの装飾: front matter の `decor: <include>` で有効にします。装飾は最後の子要素で、`_includes/sections/<include>.html` を含み、上の終端側の角に置かれ、ポインターイベントを受けません。
 - スクロール表示: front matter の `reveal: true` で有効にします。CSS のみで、`@supports (animation-timeline: view())` と `prefers-reduced-motion: no-preference` の場合だけゆっくり表示され、それ以外ではそのまま表示されます。
 - 全幅の帯: front matter の `bleed: true` または `bleed: wide` で有効にします。サイドバーや目次があるレイアウトでは、帯は本文の列の中に収まります。`bleed` シートを使います。
@@ -180,7 +197,9 @@ last_modified_at: 2026-12-30T11:02:57+00:00
 | `code` | フェンスコードブロック | `pre` (タブの内容) |
 | `figures` | 画像で始まる行 | `figure.mt-figure` |
 
-各スロットは `required: true` (`min: 1` と同じ)、`min`、`max` を取ります (整数で、`min` は `max` 以下)。正しい形が二つあるコンポーネントでは、`slots:` を代わりの形のリストにでき、セクションはそのどれか一つを満たせば通ります。`parts:` には、[コンポーネントの構造](#コンポーネントの構造)の表のうち、そのコンポーネントが保つと約束するセレクターを並べます。サイトにその表がある `api.md` を置いている場合、すべてのパートが表に載っている必要があります。Nokogiri が使える場合 (`github-pages` には含まれます)、そのコンポーネントを使うページのビルド済み HTML で、そのコンポーネントのセクション内にすべてのパートが実際に存在する必要もあります。コンポーネントのスクリプトが実行時に付けるパート (`role=`、`aria-*`) は、ドキュメントサイトの QA がスクリプト実行後に確認します。
+各スロットは `required: true`（`min: 1`）、`min`、`max` を取ります（整数、`min <= max`）。形が二つあるコンポーネントは `slots:` を代替リストで書けます。
+
+`parts:` に並べた[コンポーネントの構造](#コンポーネントの構造)のセレクターは `api.md` の表に載っている必要があり、Nokogiri が使える環境ではビルド済み HTML でも確認されます（実行時 `role=`・`aria-*` はブラウザー QA で検証）。
 
 ```yaml
 features:
@@ -231,6 +250,8 @@ archive: tags        # または categories
 
 このページには本文、記事数付きの分類一覧、分類ごとのセクション（`id="tags-<slug>"`、新しい記事が先）が表示されます。別の場所にアーカイブを置くにはレイアウトや include から `modootoday/archive.html` を呼び出し、`by` に `tags` または `categories` を、必要なら `lang` を指定します。アーカイブのスタイルは `modootoday-blog.css` にあります。`archive` と `post` レイアウトはこのファイルを読み込みます。ほかのページで include を呼び出すときは、front matter に `blog_css: true` を指定します。
 
-- 記事の言語は `lang`（なければ `site.lang`）です。アーカイブはページと同じ言語の記事だけを表示し、`archive_lang: all`（include では `lang="all"`）ならすべての記事を表示します。`lang` が `site.lang` と異なる記事のフッターのリンクは `/<lang>/tags/` を指すので、言語ディレクトリごとにアーカイブページを置いてください。`lang: all` のページもすべての記事を表示し、言語タグ（`<html lang>`、`og:locale`、hreflang、JSON-LD の `inLanguage`）とインターフェースの文言は `site.lang` に従います。このページはどのページの翻訳でもないため hreflang リンクを出力せず、言語スイッチャーは `ref:` を無視します。
+- 記事の言語は `lang`（なければ `site.lang`）です。アーカイブは同じ言語の記事だけを表示し、`archive_lang: all`（`lang="all"`）ですべてを表示します。
+- `lang` が既定言語と異なる場合、フッターのリンクは `/<lang>/tags/` を指すため、言語ディレクトリごとにアーカイブページを置いてください。
+- `lang: all` のページは全記事を表示しますが、言語タグと UI 文言は `site.lang` に従い hreflang リンクは出しません。
 - ラベルは `_data/i18n/<lang>.yml` の `archive.tags`、`archive.categories`、`archive.posts`、`archive.empty` から取り、なければ英語を使います。
 - 制限：クラシックな GitHub Pages は独自プラグインを実行しないため、分類ごとのページは作らず、分類の種類ごとに 1 ページとし、分類ごとにアンカーを置きます。記事には Markdown 版がなく、エージェントはアーカイブのリンクから記事を見つけます。Jekyll は `_posts/` より上のフォルダー名を `categories` に入れるため、記事は最上位の `_posts/` に置き、front matter で `lang:` を指定してください。

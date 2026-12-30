@@ -16,7 +16,13 @@ Every page is published twice: as HTML for people and as its original Markdown f
 
 ## Markdown twins
 
-A page `guide.md` is also served at `/guide/index.md`, byte-identical to its body except that relative links to source files or directory URLs (such as `[Setup](setup.md)` or `[Limits](../limits/)`) point at the site URL of their target's twin (or the page or file when it has none), and `c: chart` sections backed by `_data/charts/` append their data as Markdown tables. Two more additions frame the body: front matter `summary:` and `sources:` add a quoted first line and a closing Sources list, and a page with `translation_of` starts with its translation note as a `> [!NOTE]` alert after that line. Pick one of three ways to publish twins; switching between them does not change page bodies:
+A page `guide.md` is also served at `/guide/index.md` with its body preserved byte-for-byte.
+
+- Relative links to source files or directory URLs (such as `[Setup](setup.md)` or `[Limits](../limits/)`) are rewritten to their target's twin URL (or page/file URL if no twin exists).
+- `c: chart` sections backed by `_data/charts/` append their data as Markdown tables.
+- Front matter `summary:` and `sources:` add a quoted first line and closing Sources list; `translation_of` inserts a `> [!NOTE]` translation alert after the summary.
+
+Pick one of three ways to publish twins; switching between them does not change page bodies:
 
 - **Stub files** (default, classic GitHub Pages): one small `<page>.md.txt` per page, shown below.
 - **Plugin** (Jekyll 4 or GitHub Actions): `plugins: [jekyll-theme-modootoday]` creates twins and `llms.txt` without stubs.
@@ -79,9 +85,11 @@ Then `modootoday-stubs . --aliases --write` adds up to two stubs for each page w
 
 ## llms.txt
 
-`/llms.txt` lists every page of a language, following [llmstxt.org](https://llmstxt.org), linking each page's Markdown twin when built or falling back to its HTML URL when a twin is absent. `/llms-full.txt` starts with the site title and summary and concatenates every page body with `Source:` delimiters, rewritten links and chart data tables. The plugin adds both; on classic GitHub Pages they come from two files at the site root that hold only front matter, `llms.txt` and `llms-full.txt`:
+`/llms.txt` lists every page of a language following [llmstxt.org](https://llmstxt.org), linking each page's Markdown twin when built or falling back to its HTML URL.
 
-Posts and the documents of collections with `output: true` are listed after the pages, with the same language and folder filters (a post in the root `_posts` with `lang: ko` goes to `/ko/llms.txt`), and their bodies are in `llms-full.txt` when they sit under its folder; `collections_dir` is taken into account. With the plugin they also get twins at their URL plus `index.md` (or `.md` in place of `.html`); stub files and source mode cover pages only, so on classic GitHub Pages their `llms.txt` lines link the HTML pages (adr:modootoday/20261217005550).
+`/llms-full.txt` starts with the site title and summary and concatenates every page body with `Source:` delimiters, rewritten links, and chart data tables. The plugin adds both; classic GitHub Pages uses root front-matter-only stubs (`llms.txt`, `llms-full.txt`).
+
+Posts and `output: true` collection documents follow the pages with the same language and folder filters (including `collections_dir`). With the plugin they get twins too; on classic GitHub Pages their `llms.txt` entries link to the HTML pages.
 
 ```yaml
 # llms.txt (llms-full.txt is the same with layout: llms-full)
@@ -108,7 +116,9 @@ modootoday:
         description: Every page in one file.
 ```
 
-To keep each fetch well within typical coding-agent limits, add section-scoped `layout: llms-full` stubs with `section: /guides/` (or a list of URL prefixes) and `permalink: /llms-guides.txt` (plus `path: llms-guides.txt` if stored in a subfolder). `/llms.txt` lists them automatically under `## Sections` (alongside any explicit `modootoday.llms.shards` entries). Pages link `/llms.txt` with `rel="describedby"` and their Markdown twins with `rel="alternate" type="text/markdown"` per `llms.txt` v2. `llms.txt` is a developer-documentation and coding-agent convention, not a search engine ranking factor; the theme intentionally does not create `/.well-known/llms.txt` (RFC 8615 / SAM section 5.1).
+To keep each fetch within coding-agent limits, add section-scoped `layout: llms-full` stubs with `section: /guides/` and `permalink: /llms-guides.txt`. `/llms.txt` lists them under `## Sections` alongside `modootoday.llms.shards`.
+
+Pages link `/llms.txt` via `rel="describedby"` and their twins via `rel="alternate" type="text/markdown"`. `llms.txt` is an agent convention rather than a ranking factor; `/.well-known/llms.txt` is intentionally omitted (RFC 8615 / SAM 5.1).
 
 Try them on this site: [llms.txt](../generated/llms.txt) and [llms-full.txt](../generated/llms-full.txt). [Install > Verify the build](install.md#verify-the-build) runs the checks on your own site.
 
@@ -130,7 +140,9 @@ modootoday:
       owner: {name: Example Publisher}
 ```
 
-Keep source `skills/` or plugin directories under `_marketplace` (or list them in `exclude:`) so Jekyll never parses YAML front matter inside `SKILL.md`, and do not add `.nojekyll`. On GitHub Actions, set `include-hidden-files: true` on `actions/upload-pages-artifact`. The fixed entry points (`/.well-known/ai-catalog.json`, `/.well-known/agent-skills/index.json` when skills exist, and `/.claude-plugin/marketplace.json`) require an origin-root custom domain (`baseurl: ""`); `base` defaults to `/.agent-marketplace/` and cannot sit inside `/.well-known/` or `/.claude-plugin/`.
+Keep source `skills/` or plugin directories under `_marketplace` (or in `exclude:`) so Jekyll never parses YAML front matter inside `SKILL.md`, and do not add `.nojekyll`.
+
+On GitHub Actions, set `include-hidden-files: true` on `actions/upload-pages-artifact`. Fixed entry points require an origin-root domain (`baseurl: ""`), and `base` defaults to `/.agent-marketplace/`.
 
 ```sh
 bundle exec modootoday-marketplace . --write
@@ -138,7 +150,11 @@ bundle exec jekyll build
 bundle exec modootoday-check . _site --byte-exact=.well-known,.claude-plugin,.agent-marketplace
 ```
 
-Commit the generated artifacts together with `agent-marketplace.lock.json` (which prevents digest changes on immutable versioned paths). The generator also writes `_data/agent_marketplace.json` so `_layouts/default.html` emits ordered `<link rel="alternate">` discovery tags, `_layouts/llms.html` adds `## Agent marketplace`, and `SoftwareApplication` JSON-LD includes matching `softwareVersion` and `downloadUrl`. Point `modootoday.records` directly at `data: agent_marketplace` to generate plugin and skill pages with automatic `marketplace_plugin:` / `marketplace_skill:` front matter (see [Generated pages](../recipes/generated-pages.md)), and run `modootoday-marketplace . --check` in CI to catch artifact drift. Starter workflows include this check automatically when `modootoday.marketplace` is set. No legacy fallbacks (`/.well-known/skills/`, `/.well-known/agent.json`, `/.well-known/mcp*`, `/.well-known/llms.txt`) are emitted.
+Commit the generated artifacts with `agent-marketplace.lock.json` so immutable versioned paths keep stable digests.
+
+The generator also writes `_data/agent_marketplace.json` for `<link rel="alternate">` discovery tags, `## Agent marketplace` in `llms.txt`, and `SoftwareApplication` JSON-LD metadata.
+
+Point `modootoday.records` at `data: agent_marketplace` to generate plugin and skill pages (see [Generated pages](../recipes/generated-pages.md)). Run `modootoday-marketplace . --check` in CI to catch drift. Legacy fallback paths (`/.well-known/skills/`, `/.well-known/agent.json`, `/.well-known/mcp*`, `/.well-known/llms.txt`) are not emitted.
 
 ## Edge content negotiation
 
@@ -168,15 +184,47 @@ export default {
 
 For vulnerability disclosure under RFC 9116, add a stub at `.well-known/security.txt` with `layout: security-txt`, `include: [.well-known]`, `contact: https://example.com/security-contact`, and an ISO 8601 `expires:` date. For W3C TDMRep (`/.well-known/tdmrep.json`), add a stub using `layout: tdmrep` (`include: [.well-known]`).
 
-### RSL and MCP server card
+### Well-known discovery documents
 
-- **RSL 1.0 (`layout: rsl`)**: add `rsl.xml` using `xmlns="https://rslstandard.org/rsl"` with `contents:`, `permits:`/`prohibits:` (`ai-train`, `ai-input`, `ai-index`, `search`, `ai-all`), `payment:`, `copyright:`, and `terms:`. `layout: robots` auto-detects a `layout: rsl` page and emits `License: <https://...>` (override with `license:` or disable with `license: false`).
-- **MCP server card (`layout: mcp-card`)**: publish a static `.well-known/mcp.json` or SEP-1649 `.well-known/mcp/server-card.json` discovery document (`include: [.well-known]`) describing `protocol_version` (default `"2026-07-28"`), `protocolVersions` (default `["2026-07-28", "2025-03-26"]`), `server_name`, `endpoint`, `transport`, `capabilities`, `resources`, `skills_url`, and `documentation_url`. The default output stays backward-compatible flat JSON; set `format: sep-1649` in front matter to emit the nested SEP-1649 v1 shape (`$schema`, `name` from `server_name`/`title`/`site.title`, `description`, `version` default `1.0.0`, nested `transport: {type, endpoint}`, optional `authentication: {type, authorizationUrl}`, boolean `capabilities` map, and `documentationUrl`). `modootoday-check` validates both shapes (`https://` or `/...` URLs without userinfo/control chars, object `capabilities`, required `$schema`/`name`/`transport.endpoint` in `sep-1649`).
-- **API catalog (`layout: api-catalog`, RFC 9727)**: publish `/.well-known/api-catalog` (`application/linkset+json`) from front matter `anchor:` and `apis:` (`include: [.well-known]`).
-- **A2A agent card (`layout: agent-card`)**: publish `/.well-known/agent-card.json` (`include: [.well-known]`) using `agent_name:` (or `title:`, since Jekyll shadows `page.name`), `description:`, `url:`, `version:`, `protocolVersion:` (default `"0.3.0"`, supports `"1.0"`), and optional `skills:`. **2.14** Additively emits `supportedInterfaces` (from `supportedInterfaces:` or `supported_interfaces:`, validated `url`, non-empty `protocolBinding`, optional `protocolVersion`) and RFC 7515/8785 JWS `signatures` (unpadded base64url `protected` and `signature`, optional `header` map) when set in front matter, serialized safely via `jsonify`. **2.16** `modootoday-check` adds deterministic RFC 8785 JCS/JWS verification (`lib/modootoday/check/layouts/well_known/agent_card_jcs.rb`: UTF-16BE key sort, ECMAScript float formatting, base64url protected-header decoding, asymmetric `alg` allowlist `EdDSA`/`ES256`/`ES384`/`RS256`/`PS256`, and hard rejection of `none`, `HS*`, missing `alg`, private-key members `d p q dp dq qi oth k`, and PEM private key blocks). **2.17** Offline stdlib `OpenSSL` signature verification (`lib/modootoday/check/layouts/well_known/jcs/verify.rb`) verifies `EdDSA`, `ES256`, `ES384`, `RS256`, and `PS256` against `protected["jwk"]` or a same-site `bot-auth` JWKS directory matched by `kid`.
-- **Pages hidden-files guard & token budget**: `modootoday-check` warns when `.well-known/` stubs coexist with `actions/upload-pages-artifact@` without `include-hidden-files: true`; pass `--llms-budget[=TOKENS]` (default `100000`) to check built `llms*.txt` token estimates (`ceil(ascii/4 + non_ascii/1.5)`).
-- **Content-Signal & official theme skill**: `layout: robots` accepts Cloudflare `content_signal: {ai_train, search, ai_input}` (`yes`/`no`). Run `modootoday-stubs SRC --agent-skill --write` to emit `.well-known/agent-skills/index.json` and the classic-Pages-safe `jekyll-theme-modootoday/SKILL.md.txt` stub (`layout: null`, serving verbatim raw Markdown bytes at `/.well-known/agent-skills/jekyll-theme-modootoday/SKILL.md`). `modootoday-check` verifies the built `SKILL.md` is not HTML and matches the `index.json` `sha256:` digest byte-for-byte.
-- **Declarative edge headers (`script/edge/headers.mjs`)**: zero-dependency helper wired into `script/edge/markdown-negotiate.mjs` and the Cloudflare Worker (`env.EDGE_HEADERS`), Deno Deploy (`options.headers`), and Vercel Edge (`options.headers`) adapters. Call `buildEdgeHeaders` or `applyEdgeHeaders` with `contentUsage` (`Content-Usage`), `contentSignal` (`Content-Signal`), `speculationRules` (`Speculation-Rules`), `useAsDictionary` (**2.16**, RFC 9842 `Use-As-Dictionary` via `script/edge/dictionary.mjs`), and `links` / `describedby` / `apiCatalog` / `markdownAlt` (RFC 8288 `Link`). Rejects CRLF/control characters and unsafe `Link` hrefs.
-- **RFC 9842 compression dictionaries (`script/edge/dictionary.mjs`)**: **2.16** opt-in `useAsDictionary` string or `{ match, id, ttl, type }` option (also `env.USE_AS_DICTIONARY` in `worker-markdown.mjs` and `options.useAsDictionary` in Deno/Vercel adapters). Strictly validates `match` (must start with `/`, rejects `//`, `\`, `..`, `%2e%2e`, malformed `%`, decoded traversal, quotes, control chars, non-Latin-1), `id`, non-negative integer `ttl`, and Structured Field token `type`. Emits nothing when unset. See [Compression dictionaries and IDE schemas](../recipes/system/compression-dictionaries-and-ide.md).
-- **Web Bot Auth (`layout: bot-auth`, RFC 9421 / IETF `webbotauth`)**: publish a public-only JWKS directory at `/.well-known/http-message-signatures-directory` (`include: [.well-known]`) from front matter `keys:`. `modootoday-check` (`WellKnown::BotAuth`) requires valid `kty` (`OKP`, `EC`, `RSA`) plus required public fields (`n`/`e` for `RSA`, `crv`/`x` for `OKP`/`EC`) and hard-fails if any private key member (`d`, `p`, `q`, `dp`, `dq`, `qi`, `oth`) appears.
-- **MCP Apps `ui://` metadata (`script/mcp/lib/apps.mjs`)**: optional static manifest at `/mcp-apps.json` or `/_data/mcp_apps.json` (array or `{"apps": [...]}` with `{uri, name, html|text, description?, mimeType?, tool?}`, max 100 entries). Validated `ui://` entries are advertised in `initialize` (**2.16**) and `server/discover` (`capabilities.ui: {}`), `resources/list`, `resources/read`, and additive tool `_meta.ui.resourceUri` links inside `script/mcp/lib/protocol.mjs`. **2.16** Enforces a `mimeType` allowlist (`text/html`, `text/plain`, `application/json`, `image/svg+xml` with safe `; key=val` parameters) and attaches default read-only `_meta.ui.csp` (`"default-src 'none'; style-src 'unsafe-inline'; img-src data: https:"`) to HTML `resources/read` payloads when omitted. **2.17** `script/mcp/lib/origin.mjs` enforces strict DNS-rebinding `Origin` matching (no wildcards, userinfo, non-`http(s)`, or control chars), rejects unsupported `MCP-Protocol-Version` headers on HTTP `POST /mcp` with HTTP `400`, and validates optional `MCP-Session-Id` headers. **2.18** Runtime-agnostic `script/mcp/lib/cache.mjs` attaches `_meta: {ttlMs, cacheScope: "public"}` (`DEFAULT_CACHE_TTL_MS = 300000`) on cacheable read-only responses (`server/discover`, `tools/list`, `prompts/list`, `resources/list`, `resources/read`, `skills/list`, `skills/get`) for `protocolVersion >= "2026-07-28"` (leaving `2025-03-26` unchanged), and `script/mcp/lib/http.mjs` emits weak `ETag` (`W/"..."`), `Cache-Control: public, max-age=300`, and `Vary: Origin, MCP-Protocol-Version` with empty-body `304 Not Modified` on `If-None-Match` hits. See [Web Bot Auth and MCP Apps](../recipes/system/bot-auth-and-mcp-apps.md).
+All `.well-known/` stubs require `include: [.well-known]` in `_config.yml`. `modootoday-check` warns if `actions/upload-pages-artifact@` omits `include-hidden-files: true`.
+
+| Layout | Output | Purpose |
+| --- | --- | --- |
+| `rsl` | `rsl.xml` | RSL 1.0 licensing (`permits:`/`prohibits:`, `payment:`, `copyright:`, `terms:`); auto-detected by `layout: robots` |
+| `mcp-card` | `.well-known/mcp.json` or `mcp/server-card.json` | MCP discovery document; flat JSON by default, or nested SEP-1649 v1 with `format: sep-1649` |
+| `api-catalog` | `/.well-known/api-catalog` | RFC 9727 `application/linkset+json` catalog from `anchor:` and `apis:` |
+| `agent-card` | `/.well-known/agent-card.json` | A2A agent card (`agent_name:`, `url:`, `protocolVersion:`, `supportedInterfaces`, JWS `signatures`) |
+| `bot-auth` | `/.well-known/http-message-signatures-directory` | RFC 9421 public-only JWKS directory (`OKP`/`EC`/`RSA`); rejects any private key member |
+| `security-txt` | `/.well-known/security.txt` | RFC 9116 vulnerability disclosure contact and ISO 8601 `expires:` |
+| `tdmrep` | `/.well-known/tdmrep.json` | W3C TDMRep reservation metadata |
+
+### MCP server card and A2A verification
+
+Set `format: sep-1649` on `layout: mcp-card` to emit nested SEP-1649 v1 fields (`$schema`, `name`, `description`, `version`, `transport: {type, endpoint}`, optional `authentication`, boolean `capabilities`, `documentationUrl`).
+
+`modootoday-check` validates both MCP card shapes (`https://` or `/...` URLs without userinfo or control chars) and requires `$schema`, `name`, and `transport.endpoint` for `sep-1649`.
+
+For `layout: agent-card`, use `agent_name:` (or `title:`, since Jekyll reserves `page.name`). Optional `supportedInterfaces` and RFC 7515/8785 JWS `signatures` are serialized safely via `jsonify`.
+
+- **JCS/JWS checks (2.16)**: enforces UTF-16BE canonicalization, base64url protected headers, and asymmetric algorithms (`EdDSA`, `ES256`, `ES384`, `RS256`, `PS256`). Rejects `none`, `HS*`, missing `alg`, private JWK fields, and PEM private keys.
+- **Offline OpenSSL verification (2.17)**: verifies `EdDSA`, `ES256`, `ES384`, `RS256`, and `PS256` signatures against `protected["jwk"]` or a same-site `bot-auth` JWKS entry matched by `kid`.
+
+### Edge headers and compression dictionaries
+
+- **Content-Signal & skill stub**: `layout: robots` accepts `content_signal: {ai_train, search, ai_input}` (`yes`/`no`). Run `modootoday-stubs SRC --agent-skill --write` to emit `.well-known/agent-skills/index.json` and the theme `SKILL.md` stub with a verified `sha256:` digest.
+- **Token budget**: pass `--llms-budget[=TOKENS]` (default `100000`) to `modootoday-check` to inspect built `llms*.txt` UTF-8 token estimates.
+- **Declarative headers (`script/edge/headers.mjs`)**: attaches `Content-Usage`, `Content-Signal`, `Speculation-Rules`, `Use-As-Dictionary`, and RFC 8288 `Link` headers across Cloudflare, Deno, and Vercel adapters. Rejects CRLF/control chars and unsafe hrefs.
+- **RFC 9842 dictionaries (2.16)**: opt-in `useAsDictionary` string or `{ match, id, ttl, type }` (`env.USE_AS_DICTIONARY` on Cloudflare, `options.useAsDictionary` on Deno/Vercel). Strictly validates `match`, `id`, `ttl`, and `type`. See [Compression dictionaries and IDE schemas](../recipes/system/compression-dictionaries-and-ide.md).
+
+### MCP Apps, origin checks, and HTTP caching
+
+Optional static manifests at `/mcp-apps.json` or `/_data/mcp_apps.json` (max 100 entries) expose validated `ui://` resources and `_meta.ui.resourceUri` tool links via `script/mcp/lib/apps.mjs`.
+
+| Layer | Version | Behavior |
+| --- | --- | --- |
+| `apps.mjs` | **2.16** | Enforces `mimeType` allowlist (`text/html`, `text/plain`, `application/json`, `image/svg+xml`); adds default read-only `_meta.ui.csp` to HTML resources |
+| `origin.mjs` | **2.17** | Strict DNS-rebinding `Origin` matching (no wildcards/userinfo); rejects unsupported `MCP-Protocol-Version` (`400`); validates `MCP-Session-Id` |
+| `cache.mjs` | **2.18** | Adds `_meta: {ttlMs: 300000, cacheScope: "public"}` on cacheable read-only calls for `protocolVersion >= "2026-07-28"` (`2025-03-26` unchanged) |
+| `http.mjs` | **2.18** | Emits weak `ETag`, `Cache-Control: public, max-age=300`, `Vary: Origin, MCP-Protocol-Version`, and empty `304 Not Modified` on `If-None-Match` |
+
+See [Web Bot Auth and MCP Apps](../recipes/system/bot-auth-and-mcp-apps.md) for setup details and examples.

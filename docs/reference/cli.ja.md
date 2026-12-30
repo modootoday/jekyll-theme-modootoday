@@ -13,7 +13,13 @@ last_modified_at: 2026-12-30T11:14:54+00:00
 > [!NOTE]
 > オプションの表はコマンドのヘルプから作られるため、英語のまま表示します。
 
-テーマの gem には 3 つのコマンドが入っています。`modootoday-check` はソースとビルドしたサイトを読み、github.com で同じように表示されないものやルール違反を報告します。`jekyll build` の後に実行します。読むページは Jekyll が読むページと同じです。SITE のフォルダーと、`_site_ko` の別のビルドのように名前が `_` で始まるフォルダーは読みません。ただし `_posts`、`_drafts`、コレクション、`include:` に書いたフォルダーは読みます。`modootoday-stubs` は、従来の GitHub Pages が Markdown 版、URL エイリアス、レコードのページに必要とするスタブページを書きます。ビルドの前に実行します。`modootoday-marketplace` は Jekyll の前に Static Agent Marketplace `0.1.0-draft` のカタログ、アーカイブ、発見文書を生成します。gem がある場合とない場合の実行方法は[インストール > ビルドを確認する](../guides/install.ja.md)にあります。
+テーマの gem には 3 つのコマンドが入っています。
+
+- `modootoday-check` はソースとビルドしたサイトを読み、github.com で同じように表示されないものやルール違反を報告します。`jekyll build` の後に実行し、SITE フォルダーや `_site_ko` のように `_` で始まるフォルダー（`_posts`、`_drafts`、コレクション、`include:` を除く）は読みません。
+- `modootoday-stubs` は、従来の GitHub Pages が Markdown 版、URL エイリアス、レコードのページに必要とするスタブページを書きます。ビルドの前に実行します。
+- `modootoday-marketplace` は Jekyll の前に Static Agent Marketplace `0.1.0-draft` のカタログ、アーカイブ、発見文書を生成します。
+
+gem がある場合とない場合の実行方法は[インストール > ビルドを確認する](../guides/install.ja.md)にあります。
 
 ## オプション
 
@@ -127,7 +133,8 @@ last_modified_at: 2026-12-30T11:14:54+00:00
 - `modootoday-stubs SRC --precompute [--write | --check]`: Track A・B の両方で O(1) Liquid 参照に使える `_data/build_index.json`（スキーマ v1）を決定論的に生成します。
 - `modootoday-stubs SRC --ide [--write | --check | --json | --quiet]`: `_config.yml` と Markdown front matter 用の `yaml.schemas` マッピングを `.vscode/settings.json` に非破壊でマージします。ローカル `./schemas/*`（または `.git` のある親ディレクトリーの `../schemas/*`）を優先し、GitHub raw URL にフォールバックし、シンボリックリンクを拒否します（[圧縮辞書と IDE スキーマ](../recipes/system/compression-dictionaries-and-ide.ja.md)）。
 - `modootoday-stubs SRC --image-dims [--write | --check] [--json] [--quiet]`: 共有 `Modootoday::ImageSize`（AVIF `ispe` ボックス解析対応）でローカル画像（`.png`、`.jpg`、`.jpeg`、`.gif`、`.webp`、`.avif`、`.svg`）を走査し、ソート済み `_data/image_dims.yml` を生成します。Liquid と `jekyll-modootoday-transform` が `width`/`height`/`decoding="async"` を自動注入します。
-- `modootoday-stubs SRC --shortlinks [--write | --check] [--json] [--quiet]`: 公開 Markdown ページを走査（`published: false`、`sitemap: false`、`redirect`/`error`/`twin` レイアウト、`.well-known`/`_site`/`vendor`/`node_modules`/`.git` を除外）し、front matter の `short_id:`（`/^[a-z0-9][a-z0-9-]{1,31}$/`）または `SHA256(canonical_url)` 先頭 8 桁の 16 進数から ID を導出し、衝突（終了 `2`）やシンボリックリンク（終了 `3`）を拒否して静的 `s/<id>/index.html` リダイレクトスタブと `_data/shortlinks.yml` を生成します（[短縮リンクとメンテナンスワークフロー](../recipes/system/maintenance-workflow.ja.md)）。
+- `modootoday-stubs SRC --shortlinks [--write | --check] [--json] [--quiet]`: 公開 Markdown ページから `short_id:` または `SHA256(canonical_url)` 先頭 8 桁で ID を導出し、静的 `s/<id>/index.html` リダイレクトスタブと `_data/shortlinks.yml` を生成します。
+  - `published: false`、`sitemap: false`、`redirect`/`error`/`twin` レイアウト、`.well-known`/`_site`/`vendor`/`node_modules`/`.git` を除外し、衝突（終了 `2`）やシンボリックリンク（終了 `3`）を拒否します（[短縮リンクとメンテナンスワークフロー](../recipes/system/maintenance-workflow.ja.md)）。
 - `modootoday-stubs SRC --openapi=SPEC` の OpenAPI 3.2 対応（**2.14**）: `QUERY` HTTP メソッド、ストリーミングメディア型（`text/event-stream`、`application/x-ndjson`、`application/jsonl`、`application/json-seq`）の `itemSchema` ブロック、トップレベル `tags` 指定時の循環安全な階層パンくず（`parent`、`kind`、`summary`）と `## Tags` 表を出力します（未指定時は従来の 3.0/3.1 出力を維持）。
 - `modootoday-stubs SRC --search-vectors [--write | --check]`: `chrome/search/hybrid.js` と互換性のある決定論的 Int8 量子化 `search-vec.json`（`{dim, vocab, docs}`）を生成します。
 - `modootoday-stubs SRC --agent-skill [--write | --check]`: 公式 `jekyll-theme-modootoday` のクラシック Pages 互換 `SKILL.md.txt` スタブ（`layout: null`、`/.well-known/agent-skills/jekyll-theme-modootoday/SKILL.md` で生 Markdown バイト列を出力）と一致する `sha256:` ダイジェスト付きの `.well-known/agent-skills/index.json` を公開します。
@@ -138,7 +145,9 @@ last_modified_at: 2026-12-30T11:14:54+00:00
 - `modootoday-check SRC SITE --code-lint`: 標準ライブラリ `JSON.parse`/`YAML.safe_load` でサイト Markdown の `json`・`yaml`・`yml` フェンスコードブロックを検証し（`_site`、`vendor`、`node_modules`、`_includes`、`_layouts`、`_data`、`.git` を除外、`invalid`/`example-error`・省略記法・プレースホルダー・Liquid タグをスキップ）、`file:line` の警告を出力します。
 - `modootoday-check SRC SITE --doc-drift[=MANIFEST]`: 文書の `--flags` とバッククォート付きリポジトリーパスを任意の JSON/YAML マニフェスト（`paths:`/`flags:`/`symbols:`、既定 `_data/doc_drift.{yml,yaml,json}`）とシンボリックリンク安全な境界検証で照合し、`--report=json|md` に `doc_drift` ブロックを追加します。
 - `modootoday-check SRC [SITE] --report=json|md|sarif [--output=PATH]`: 決定論的な JSON、Markdown、または SARIF 2.1.0 監査レポートを出力します（`--code-lint`、`--doc-drift`、`--freshness` は `SITE` なしでも実行可）。
-- `modootoday-check SRC SITE --aaa [--report=json|md|sarif] [--output=PATH]`: 6 柱・100 点満点の AAA スタータースコアカードと必須ゲート（`csp: strict`、`schema.strict`、`/.well-known/security.txt`、`include: [.well-known]`、`robots.txt` + `Content-Signal`、`sitemap.xml`、`og_image` 1200x630、`404.html`、`llms.txt`/`llms-full.txt`、画像あり、プレースホルダー文言なし）を評価し、スコア（`0..100`）と `PASS`/`FAIL` を返します。またビルド済みサイトに `.well-known/agent-skills/index.json` がある場合、各 `skill-md` 項目が HTML ではない実ファイルであり `sha256:` ダイジェストとバイト単位で一致するかを検証します。
+- `modootoday-check SRC SITE --aaa [--report=json|md|sarif] [--output=PATH]`: 6 柱・100 点満点の AAA スタータースコアカードを評価し、スコア（`0..100`）と `PASS`/`FAIL` を返します。
+  - 必須ゲート: `csp: strict`、`schema.strict`、`/.well-known/security.txt`、`include: [.well-known]`、`robots.txt` + `Content-Signal`、`sitemap.xml`、`og_image` 1200x630、`404.html`、`llms*.txt`、画像あり、プレースホルダー文言なし。
+  - ビルド済み `.well-known/agent-skills/index.json` の各 `skill-md` 項目が HTML ではない実ファイルであり、`sha256:` ダイジェストと一致するかも検証します。
 - `jekyll-modootoday-native`（gem に同梱されたネイティブバンドル導入・診断用標準ライブラリ CLI）:
 
 | コマンド | 動作 |
@@ -147,16 +156,21 @@ last_modified_at: 2026-12-30T11:14:54+00:00
 | `jekyll-modootoday-native doctor [--src=DIR]` | Ruby、YJIT、ターゲット、解決されたライブラリ・バイナリ、FFI `ABI_VERSION`、`modootoday.build` 状態を表示 |
 | `jekyll-modootoday-native path [--version=X.Y.Z] [--dest=DIR]` | 解決されたネイティブライブラリ・バイナリのパスを表示 |
 
-- `modootoday-check` は `lib/modootoday/check/page/a11y/dup_attrs.rb`（標準ライブラリの HTML5 重複属性チェッカー、`a11y/content.rb` に接続）も実行し、robots メタ検査は `lib/modootoday/check/page/robots/meta.rb` に配置し、`PillarUx::FEATURE_KEYS` で `code_annotations`・`code_line_numbers`・`doc_feedback` を追跡します。
-- **コントリビューター向けゲート（2.18）**: `bundle exec rake fix` はすべての決定論的ジェネレーター（`components-build --write`、`schema/generate.rb --write`、`css-manifest.mjs --write`、`esm-manifest.mjs --write`、`i18n-build`、`readme-commands`、`docs-index`、`exe/modootoday-stubs docs --last-modified --write`、`exe/modootoday-stubs docs --source-revs --write`、`changelog`）をまとめて実行します。`sh script/ci/fast-gate` は Jekyll サイト全体ビルドなしで実行できるすべての検査を走らせます（`script/hooks/pre-push` にも反映済み）。
+- `modootoday-check` は描画済みページの HTML5 重複属性チェックも実行し、AAA UX スコアカードで `code_annotations`・`code_line_numbers`・`doc_feedback` を追跡します。
+- **コントリビューター向けゲート（2.18）**:
+  - `bundle exec rake fix` はすべての決定論的ジェネレーター（`components-build`、`schema`、`css-manifest`、`esm-manifest`、`i18n-build`、`readme-commands`、`docs-index`、`--last-modified`、`--source-revs`、`changelog`）をまとめて実行します。
+  - `sh script/ci/fast-gate` は Jekyll サイト全体ビルドなしで実行できるすべての検査を走らせます（`script/hooks/pre-push` にも反映済み）。
 
 - `jekyll-modootoday`（4 ターゲット `jekyll-theme-modootoday-native` リリースアーカイブの任意ネイティブバイナリ）:
 
 | コマンド | 動作 |
 | --- | --- |
-| `jekyll-modootoday build [--flat-urls] [--shard-depth=0\|1\|2] [--no-search] [--no-twins] [--no-diff-cache] [--emit-vectors] [--css-dir=DIR] [--site-url=URL] [--baseurl=PREFIX] [--title=T] [--lang=L] [--preset=P] [--theme-shell] [--theme-root=DIR] [--emit-feeds\|--no-feeds]` | `_config.yml` 既定値（`title`、`lang`、`baseurl`、`modootoday.preset`、`modootoday.code_annotations`、`modootoday.code_line_numbers`、`modootoday.subscribe.{action,method,field}`、`modootoday.tabs_sync`、`modootoday.webmcp`、`modootoday.doc_feedback`、`modootoday.page_actions.open_in`）を読む全ネイティブストリーミングビルド（事前コンパイル `--css-dir` コピー（`script/assets/css-bundle.rb`）、`theme_root/assets/` → `src_root/assets/` の増分コピー（サイト優先、シンボリックリンク・未変更ファイルをスキップ）、`SafeRoot` ディレクトリーキャッシュ + 直接 `write_all`、`rayon::join` チャンク、`global_digest` スキップ差分キャッシュ、25 言語 Rouge 構文ハイライト、静的 `c:` セクション完全パリティ（`standalone/sections/`、`install`・`subscribe`・`tabs`・`accordion`・`split` を含む）、任意フラット URL 16 進分割、Search v2 `search*.json` + 任意 `--emit-vectors` Int8 シャード、単独 `feed.xml`/`feed.json`/`robots.txt`（`--site-url` + `baseurl`、上限 50 件）、任意厳格 CSP `--theme-shell`（`render/src/theme/{mod,chrome,nav,actions,feedback}.rs`、サイドバー・目次・パンくず・前後ナビ・フッター・プリセット CSS・ダークモード切替・対話型モジュールスクリプト・`webmcp`・`doc_feedback`・`open_in` パリティ）、`fallback_paths`、分割 `sitemapindex`、CLI の HTTP/設定モジュールは `cli/src/http/` と `cli/src/config_read/` に配置） |
-| `jekyll-modootoday serve --source=DIR --dest=DIR [--port=4000] [--interval-ms=500] [--flat-urls] [--shard-depth=N] [--baseurl=PREFIX] [--title=T] [--lang=L] [--preset=P] [--theme-shell] [--theme-root=DIR] [--emit-feeds\|--no-feeds] [--once]` | `_config.yml` 既定値、パストラバーサル・シンボリックリンク拒否、厳格 CSP ヘッダー、`/__mt_reload` SSE、ループバック HTML 応答専用の `/__mt_reload.js` 自動リロード付きのループバック専用（`127.0.0.1`）HTTP プレビューサーバー |
-| `jekyll-modootoday watch --source=DIR --dest=DIR [--interval-ms=500] [--flat-urls] [--shard-depth=N] [--baseurl=PREFIX] [--title=T] [--lang=L] [--preset=P] [--theme-shell] [--theme-root=DIR] [--emit-feeds\|--no-feeds] [--once]` | `_config.yml` 既定値を読み込み、変更時に増分 `build_site` を実行する依存ゼロのポーリング監視ループ |
+| `jekyll-modootoday build` | `_config.yml` 既定値（`title`、`lang`、`baseurl`、`preset`、`code_annotations`、`code_line_numbers`、`subscribe`、`tabs_sync`、`webmcp`、`doc_feedback`、`open_in`）を読む全ストリーミングビルド |
+| `build` 資産・キャッシュ | `--css-dir=DIR` 事前コンパイル CSS コピー、`theme_root/assets/` → `src_root/assets/` の増分コピー（サイト優先）、並列チャンク、`global_digest` スキップ差分キャッシュ、`--no-diff-cache` |
+| `build` 検索・出力 | `--flat-urls`、`--shard-depth=0\|1\|2`、`--no-search`、`--no-twins`、`--emit-vectors`、`--site-url=URL`、`--baseurl=PREFIX`、`--emit-feeds\|--no-feeds`、分割 `sitemapindex` |
+| `build --theme-shell` | 任意厳格 CSP シェル（`--theme-root=DIR`、`--title=T`、`--lang=L`、`--preset=P`）: サイドバー・目次・パンくず・前後ナビ・フッター・ダークモード切替・対話型スクリプト・`webmcp`・`doc_feedback`・`open_in` パリティ |
+| `jekyll-modootoday serve` | ループバック専用（`127.0.0.1`）HTTP プレビュー（`--source=DIR`、`--dest=DIR`、`--port=4000`、`--interval-ms=500`、ビルドフラグ、`--once`）、厳格 CSP、トラバーサル・シンボリックリンク拒否、`/__mt_reload` SSE 自動リロード |
+| `jekyll-modootoday watch` | 変更時に増分ビルドを実行する依存ゼロのポーリング監視ループ（`--source=DIR`、`--dest=DIR`、`--interval-ms=500`、ビルドフラグ、`--once`） |
 | `jekyll-modootoday batch` | `pulldown-cmark` + 25 言語 Rouge ハイライター + Kramdown 互換層による Markdown 一括変換 |
 | `jekyll-modootoday precompute` | `u32` インターン化グラフと並列 `scan.rs` による `_data/build_index.json` スキーマ v1 生成 |
 | `jekyll-modootoday transform` | `jekyll-modootoday-transform` による HTML アラート・バッジ・kbd・図変換（`jekyll_modootoday_transform_html` 対応） |
