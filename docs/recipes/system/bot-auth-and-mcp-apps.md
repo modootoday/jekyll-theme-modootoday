@@ -6,7 +6,7 @@ last_modified_at: 2026-12-29T11:15:44+00:00
 ---
 # Web Bot Auth, edge headers, and MCP Apps
 
-`v2.15.0` adds three opt-in extensions for 2026 web and agent standards without changing default builds or breaking classic GitHub Pages compatibility. `v2.17.0` adds offline stdlib OpenSSL JWS verification for A2A Agent Cards and strict MCP edge `Origin`, protocol-version, and session-ID validation.
+`v2.15.0` adds three opt-in extensions for 2026 web and agent standards without changing default builds or breaking classic GitHub Pages compatibility. `v2.17.0` adds offline stdlib OpenSSL JWS verification for A2A Agent Cards and strict MCP edge `Origin`, protocol-version, and session-ID validation. `v2.18.0` adds runtime-agnostic MCP `2026-07-28` cache hints and HTTP weak `ETag`/`304` handling.
 
 ## 1. Web Bot Auth key directory (`layout: bot-auth`)
 
@@ -99,5 +99,12 @@ URIs must start with `ui://`, stay within 256 characters, and contain only `[A-Z
 - **`Origin`**: rejects malformed origins, non-`http(s)` schemes, userinfo, control chars, `null`, and wildcard `*` entries in `ALLOWED_ORIGINS`; requires an exact match against `ALLOWED_ORIGINS` or the request origin.
 - **`MCP-Protocol-Version`**: rejects explicitly sent unsupported protocol versions on HTTP `POST /mcp` with HTTP `400` JSON-RPC error (`-32600`) instead of silent downgrade.
 - **`MCP-Session-Id`**: validates optional session headers, rejecting control characters, non-ASCII bytes, or values over `128` bytes with HTTP `400`.
+
+## 6. MCP `2026-07-28` cache hints and weak `ETag`/`304` (`script/mcp/lib/cache.mjs`)
+
+**2.18** `script/mcp/lib/cache.mjs` is runtime-agnostic (zero Node-only imports, shared across Node, Cloudflare Workers, Deno, and Vercel) and powers both JSON-RPC cache hints and HTTP conditional requests:
+
+- **`_meta` hints**: attaches `{ttlMs, cacheScope: "public"}` (`DEFAULT_CACHE_TTL_MS = 300000`) to `server/discover`, `tools/list`, `prompts/list`, `resources/list`, `resources/read`, `skills/list`, and `skills/get` when `protocolVersion >= "2026-07-28"` (`2025-03-26` responses stay untouched).
+- **Weak `ETag` and `304`**: `computeWeakEtag(body)` computes a deterministic weak tag (`W/"<16 hex>"`) via double FNV-1a; `script/mcp/lib/http.mjs` sets `ETag`, `Cache-Control: public, max-age=300`, and `Vary: Origin, MCP-Protocol-Version`, returning an empty-body `304 Not Modified` when `If-None-Match` matches (`ifNoneMatchHit`).
 
 See also the [AI agents guide](../../guides/agents.md) and [Public API](../../reference/api.md).
