@@ -46,6 +46,11 @@ fn base_cfg(src: &std::path::Path, dst: &std::path::Path, cache: &std::path::Pat
         subscribe_method: None,
         subscribe_field: None,
         tabs_sync: None,
+        webmcp: false,
+        doc_feedback_repo: None,
+        doc_feedback_labels: Vec::new(),
+        doc_feedback_url: None,
+        open_in: Vec::new(),
     }
 }
 

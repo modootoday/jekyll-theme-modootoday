@@ -52,6 +52,16 @@ pub struct BuildConfig {
     pub subscribe_field: Option<String>,
     #[serde(default)]
     pub tabs_sync: Option<String>,
+    #[serde(default)]
+    pub webmcp: bool,
+    #[serde(default)]
+    pub doc_feedback_repo: Option<String>,
+    #[serde(default)]
+    pub doc_feedback_labels: Vec<String>,
+    #[serde(default)]
+    pub doc_feedback_url: Option<String>,
+    #[serde(default)]
+    pub open_in: Vec<String>,
 }
 
 fn default_site_url() -> String {

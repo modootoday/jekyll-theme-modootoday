@@ -74,6 +74,11 @@ fn theme_shell_emits_full_strict_csp_chrome_and_invalidates_preset() {
         subscribe_method: None,
         subscribe_field: None,
         tabs_sync: None,
+        webmcp: false,
+        doc_feedback_repo: None,
+        doc_feedback_labels: Vec::new(),
+        doc_feedback_url: None,
+        open_in: Vec::new(),
     };
 
     // Bare shell remains default.

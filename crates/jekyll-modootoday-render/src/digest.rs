@@ -29,6 +29,7 @@ pub(crate) struct PendingThemePage {
     pub twin_rel: String,
     pub body_html: String,
     pub headings: Vec<(u8, String, String)>,
+    pub doc_feedback: bool,
 }
 
 pub(crate) struct PageOutcome {
@@ -105,21 +106,12 @@ pub(crate) fn compute_global_digest(
         b.extend_from_slice(&(s.len() as u32).to_le_bytes());
         b.extend_from_slice(s.as_bytes());
     };
-    let (base, lay) = (
-        norm_baseurl(&cfg.baseurl),
-        crate::standalone::sections::layout_cfg_digest(cfg),
-    );
-    let hdr: [&str; 8] = [
-        &cfg.site_url,
-        &base,
-        &cfg.title,
-        &cfg.lang,
-        &cfg.preset,
-        dims_digest,
-        shortlinks_digest,
-        &lay,
-    ];
-    hdr.into_iter().for_each(|s| ps(&mut b, s));
+    let base = norm_baseurl(&cfg.baseurl);
+    let lay = crate::standalone::sections::layout_cfg_digest(cfg);
+    [&*cfg.site_url, &base, &cfg.title, &cfg.lang, &cfg.preset]
+        .into_iter()
+        .chain([dims_digest, shortlinks_digest, &lay])
+        .for_each(|s| ps(&mut b, s));
     b.extend_from_slice(&cfg.llms_full_max_pages.to_le_bytes());
     b.extend_from_slice(&[
         cfg.emit_twins as u8,
@@ -131,6 +123,7 @@ pub(crate) fn compute_global_digest(
         cfg.theme_shell as u8,
         cfg.code_annotations as u8,
         cfg.code_line_numbers as u8,
+        cfg.webmcp as u8,
     ]);
     for i in order {
         let w = &works[i];

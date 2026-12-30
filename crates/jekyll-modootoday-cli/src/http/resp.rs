@@ -4,7 +4,7 @@ use std::net::TcpStream;
 
 use jekyll_modootoday_core::{EngineError, SafeRoot};
 
-use crate::http_util::{inject_reload_script, mime_type};
+use super::util::{inject_reload_script, mime_type};
 
 const CSP: &str = "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'self'";
 const MAX_SERVE_BYTES: u64 = 16 * 1024 * 1024;

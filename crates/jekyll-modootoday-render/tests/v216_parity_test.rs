@@ -19,34 +19,18 @@ fn tmp_dir(label: &str) -> std::path::PathBuf {
 }
 
 fn base_cfg(src: &std::path::Path, dst: &std::path::Path, cache: &std::path::Path) -> BuildConfig {
-    BuildConfig {
-        source: src.display().to_string(),
-        destination: dst.display().to_string(),
-        site_url: "https://example.org".into(),
-        baseurl: "/docs".into(),
-        title: "Docs".into(),
-        lang: "en".into(),
-        chunk_size: 4,
-        diff_cache: true,
-        emit_twins: true,
-        flat_urls: false,
-        shard_depth: 0,
-        emit_search: false,
-        theme_shell: false,
-        theme_root: None,
-        css_dir: None,
-        emit_feeds: false,
-        emit_vectors: false,
-        preset: String::new(),
-        cache_dir: Some(cache.display().to_string()),
-        llms_full_max_pages: 100,
-        code_annotations: false,
-        code_line_numbers: false,
-        subscribe_action: None,
-        subscribe_method: None,
-        subscribe_field: None,
-        tabs_sync: None,
-    }
+    serde_json::from_value(serde_json::json!({
+        "source": src.display().to_string(),
+        "destination": dst.display().to_string(),
+        "site_url": "https://example.org",
+        "baseurl": "/docs",
+        "title": "Docs",
+        "chunk_size": 4,
+        "emit_search": false,
+        "cache_dir": cache.display().to_string(),
+        "llms_full_max_pages": 100
+    }))
+    .unwrap()
 }
 
 fn spec(c: &str, name: &str) -> SectionSpec {

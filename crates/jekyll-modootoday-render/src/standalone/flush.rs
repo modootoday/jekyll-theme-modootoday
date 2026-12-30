@@ -7,8 +7,8 @@ use rayon::prelude::*;
 use crate::cache::CachedPageMeta;
 use crate::digest::{PageWork, PendingThemePage};
 use crate::shell::norm_baseurl;
-use crate::theme_chrome::{NavEntry, SiteNav};
-use crate::theme_shell::{render_theme_shell_with_url, ThemePage};
+use crate::theme::chrome::{NavEntry, SiteNav};
+use crate::theme::{render_theme_shell_with_cfg, ThemePage};
 
 impl CachedPageMeta {
     pub(crate) fn cfg_ok(&self, cfg: &BuildConfig, base: &str, dims_digest: &str) -> bool {
@@ -106,9 +106,9 @@ pub(crate) fn flush_theme_pages(
             twin_rel: cfg.emit_twins.then_some(p.twin_rel.as_str()),
             headings: &p.headings,
             nav: &nav,
+            doc_feedback: p.doc_feedback,
         };
-        let html =
-            render_theme_shell_with_url(&page, &cfg.site_url, &base, &cfg.title, &cfg.preset);
+        let html = render_theme_shell_with_cfg(&page, cfg, &base);
         crate::emit::write_buffered(dst, &p.html_rel, html.as_bytes())
     })
 }
@@ -125,6 +125,7 @@ pub(crate) fn render_or_pend(
     twin_rel: String,
     body_html: String,
     toc: Vec<(u8, String, String)>,
+    doc_feedback: bool,
 ) -> Result<Option<PendingThemePage>> {
     if cfg.theme_shell {
         Ok(Some(PendingThemePage {
@@ -132,6 +133,7 @@ pub(crate) fn render_or_pend(
             twin_rel,
             body_html,
             headings: toc,
+            doc_feedback,
         }))
     } else {
         let html = crate::shell::render_html_shell_with_baseurl(

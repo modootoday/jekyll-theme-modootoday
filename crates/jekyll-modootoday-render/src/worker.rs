@@ -60,23 +60,17 @@ pub(crate) fn process_page(
     } else {
         url.trim_start_matches('/')
     };
-    let section = src_s
-        .split('/')
-        .find(|s| !s.is_empty())
-        .unwrap_or("docs")
-        .to_owned();
+    let section = src_s.split('/').find(|s| !s.is_empty()).unwrap_or("docs");
     let lang = if meta.lang.is_empty() {
         &cfg.lang
     } else {
         &meta.lang
-    }
-    .clone();
+    };
     let title = if meta.title.is_empty() {
         &url
     } else {
         &meta.title
-    }
-    .clone();
+    };
     let (sitemap, search) = (meta.sitemap && !meta.noindex, meta.search && !meta.noindex);
     let fallback = needs_jekyll_fallback(&meta.layout, body) || has_dynamic_front_matter(fm_hdr);
     let (links, search_text, headings, pending) = if fallback {
@@ -97,17 +91,19 @@ pub(crate) fn process_page(
             Vec::new()
         };
         let (st, hs) = search_fields(cfg.emit_search && search, &body_html, r_headings);
+        let fb = meta.fields.get("doc_feedback").map(String::as_str) != Some("false");
         let pend = render_or_pend(
             dst,
             cfg,
-            &title,
+            title,
             &meta.description,
-            &lang,
+            lang,
             &base,
             html_rel,
             twin_rel,
             body_html,
             toc,
+            fb,
         )?;
         (links, st, hs, pend)
     };
@@ -117,12 +113,12 @@ pub(crate) fn process_page(
         mtime_nanos: f.mtime_nanos,
         size: raw_bytes.len() as u64,
         sha256: keyed_sha256(ENGINE_VERSION, raw_bytes),
-        url,
-        title,
+        url: url.clone(),
+        title: title.to_owned(),
         description: meta.description,
         lastmod: meta.lastmod,
-        section,
-        lang,
+        section: section.to_owned(),
+        lang: lang.to_owned(),
         sitemap,
         search,
         search_text,
