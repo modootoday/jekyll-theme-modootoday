@@ -41,17 +41,29 @@ last_modified_at: 2026-12-30T11:02:57+00:00
 - Markdown 규칙: `mt-flat-list`는 그 아래 목록 항목 사이 간격을 없애는 해제용 클래스입니다.
 - 레이아웃: `page`는 Jekyll과 minima가 쓰는 이름으로 부르는 `doc` 레이아웃입니다.
 - include: 직접 만든 푸터에서 `modootoday/lang-switch.html`과 `modootoday/brand/logo.html`(`size` 지정 가능)을 include할 수 있습니다. 직접 그린 로고를 쓰려면 `modootoday/brand/logo.html`을 덮어쓰세요. `modootoday/archive.html`은 `by`와 `lang`을 받습니다. `modootoday/t.html`은 `key=`와 선택 `n=` / `name=`을 받습니다.
-- `modootoday/brand/icon.html`은 `name`(globe, sun, moon, search, menu, copy, check, external, prev, next, chevron-right, chevron-down, note, tip, important, warning, caution, edit, link, rss, tag, folder, brand), 선택 `size`(px, 기본 18), `label`(주면 그 이름의 `role="img"`, 없으면 `aria-hidden`), `class`를 받습니다. 출력은 `currentColor`를 쓰는 `svg.mt-icon.mt-icon-<name>`이고, 방향 아이콘은 `.mt-icon-flip`이 붙어 RTL에서 뒤집힙니다.
-- 모듈 도우미: `assets/js/modootoday/theme/current.js`(`currentTheme()`, 듣기를 멈추는 함수를 돌려주는 `onThemeChange(callback)`)와 `assets/js/modootoday/dom/config.js`(`readConfig(element, defaults)`)입니다. `mt:themechange` 이벤트는 [이벤트](#이벤트)를 보세요. `script:` 비주얼 계약은 `data-mt-script`, `.mt-visual-stage`, `data-mt-ready`입니다. [사용자 정의](../guides/customize.ko.md#모듈-스크립트와-포스터) 참고.
+- `modootoday/brand/icon.html`은 `name`, 선택 `size`(px, 기본 18), `label`(`role="img"`, 없으면 `aria-hidden`), `class`를 받습니다.
+  - 이름: `globe`, `sun`, `moon`, `search`, `menu`, `copy`, `check`, `external`, `prev`, `next`, `chevron-right`, `chevron-down`, `note`, `tip`, `important`, `warning`, `caution`, `edit`, `link`, `rss`, `tag`, `folder`, `brand`.
+  - 출력은 `currentColor`의 `svg.mt-icon.mt-icon-<name>`이고 방향 아이콘은 `.mt-icon-flip`으로 RTL에서 뒤집힙니다.
+- 모듈 도우미: `assets/js/modootoday/theme/current.js`(`currentTheme()`, `onThemeChange(callback)`)와 `assets/js/modootoday/dom/config.js`(`readConfig(element, defaults)`).
+  - `mt:themechange`는 [이벤트](#이벤트), `script:` 비주얼 계약(`data-mt-script`, `.mt-visual-stage`, `data-mt-ready`)은 [사용자 정의](../guides/customize.ko.md#모듈-스크립트와-포스터)를 보세요.
 - 데이터 파일: `_data/i18n/<lang>.yml` 키는 내장 카탈로그를 덮어쓸 때만 씁니다. `_data/navigation.yml`은 `main`을 읽습니다.
-- 검사기 종료 코드: 0(문제 없음), 1(문제 또는 잘못된 사용법). `modootoday-check SRC --diagrams`는 SVG가 없거나 낡은 정적 다이어그램을 JSON(`page`, `name`, `line`, `fence`, `digest`, `files`, `reason`)으로 출력하고, 목록이 비어 있지 않으면 1로 끝납니다([다이어그램을 최신으로 유지하기](../recipes/figures/math-diagrams.ko.md#다이어그램을-최신으로-유지하기) 참고). `modootoday-check SRC --math`는 정적 수식에 대해 같은 일을 합니다. 써야 할 `_data/math` 파일(`key`, `file`, `page`, `line`·`tex`·`digest`가 있는 `blocks`, `reason`)을 출력합니다.
-- 정적 그림: `diagrams: [{name, alt, caption, width, height, min_width}]`는 페이지의 n번째 ```` ```mermaid ```` 펜스를 n번째 항목에 대응시킵니다([수식과 다이어그램](../recipes/figures/math-diagrams.ko.md#정적-다이어그램) 참고). SVG 루트 요소의 `data-mt-src="sha256-<hex>"`는 그 SVG를 그린 펜스를 기록합니다. 값은 펜스 본문(펜스 줄 사이의 줄)의 CRLF와 CR을 LF로 바꾸고 마지막 줄바꿈을 뺀 SHA-256입니다. `data-mt-src`가 펜스의 다이제스트와 다른 SVG는 `modootoday-check`가 낡은 다이어그램(stale diagram)으로 보고합니다. `_data/i18n/<lang>.yml`의 `diagram.source`는 원본 펼침 요소의 이름입니다.
-- 정적 수식: `modootoday.math.mode: static`이면 페이지의 n번째 ```` ```math ```` 펜스나 `$$` 블록이 `{src, html}` 목록인 `_data/math/<key>.yml`의 n번째 항목의 `html`로 바뀝니다([정적 수식](../recipes/figures/math-diagrams.ko.md#정적-수식) 참고). `<key>`는 페이지의 기본 언어 원본 경로에서 확장자를 빼고 `/`를 `--`로 쓴 것입니다(front matter `math_key:`로 바꿀 수 있습니다). `src`는 구분자 사이의 TeX에 위 규칙을 적용한 블록의 다이제스트입니다. `math.label`(`수식 [n]`)이 각 블록 영역의 이름입니다.
-- 레코드 페이지: `modootoday.records`(맵 형식 데이터용 `list:`와 `data: agent_marketplace`일 때 자동 생성되는 `marketplace_plugin:`·`marketplace_skill:` 포함, [생성 페이지](../recipes/generated-pages.ko.md) 참고), 페이지 front matter `record: <set>/<key>`와 `record_index`, 디렉터리 페이지의 `records: <set>`, 정보 목록 `dl.mt-detail-facts.mt-record-facts`.
-- PWA: 레이아웃 `pages/offline`(오프라인 페이지. 보관한 페이지 목록은 `pwa/offline.js`가 채우는 `section[data-mt-offline]`), 페이지 동작 버튼 `button[data-mt-offline-act]`(`page_actions.offline_{save,saved,remove,removed}`), front matter `pwa: precache`, 매니페스트 링크의 `data-mt-sw`, `data-mt-scope`, `data-mt-toast-css`, `data-mt-update`, `data-mt-reload`, `data-mt-later`, `data-mt-offline-notice`, `data-mt-close` 속성, 업데이트·오프라인 알림 `div.mt-toast[role=status]`와 `.mt-toast-actions`, 캐시 이름 `mt:<baseurl>/:assets:<version>`, `mt:<baseurl>/:pages:<version>`, `mt:<baseurl>/:media`, 레이블 `pwa.offline_title`, `pwa.offline_text`, `pwa.offline_pages`, `pwa.retry`, `pwa.update`, `pwa.reload`, `pwa.later`, `pwa.offline_notice`, `pwa.close`입니다. [설치할 수 있는 사이트](../recipes/pwa.ko.md)를 참고하세요.
-- 기여자와 댓글: `c: contributors`는 `_data/contributors.{yml,json}`(또는 `data:`)이나 `site.github`에서 `section.mt-c-contributors`, `dl.mt-repo-figures`, `ul.mt-contributors`를 출력하며 레이블은 `repo.{stars,forks,license,release,contributors}`입니다. `modootoday.comments`(`provider: giscus`)는 `section.mt-comments[data-nosnippet]`, `button[data-mt-comments-load]`, 레이블 `comments.{label,load,notice}`를 출력합니다(클릭 전에는 서드파티 스크립트나 iframe 없음).
-- 쇼케이스: [스타터 데모 쇼케이스](showcase.ko.md)를 참고하세요. 레이블은 `showcase.region`, `showcase.theme`, `showcase.demo`, `showcase.docs`, `showcase.docs_short`, `showcase.use`, `showcase.dismiss`, `showcase.starters.<name>`입니다. 읽는 사람이 숨기면 세션 저장소 키 `mt-showcase`에 `off`가 들어갑니다.
-- 스텁 작성기: 스텁 파일은 `<name>.md.txt`, `<name>.flat.md.txt`, `<name>.html.md.txt`, 레코드 페이지 `<dir>/<key>.md`, 그리고 `--pwa`일 때 `manifest.webmanifest`(`layout: null`, `permalink: /manifest.webmanifest`, include `modootoday/pwa/manifest.json`), `sw.js`(`permalink: /sw.js`, include `modootoday/pwa/sw.js`), `offline.md`와 `offline.<lang>.md`(`layout: pages/offline`, `permalink: /offline/` 또는 `/<lang>/offline/`)입니다. 종료 코드는 0(할 일 없음, 미리보기 또는 쓰기 완료), 1(`--check`가 차이를 찾음), 2(사용법 또는 `_config.yml`), 3(데이터)입니다.
+- 검사기 종료 코드: `0`(문제 없음), `1`(문제 또는 잘못된 사용법).
+  - `modootoday-check SRC --diagrams`는 없거나 낡은 정적 다이어그램을 JSON(`page`, `name`, `line`, `fence`, `digest`, `files`, `reason`)으로 출력하고 비어 있지 않으면 `1`로 끝납니다([다이어그램을 최신으로 유지하기](../recipes/figures/math-diagrams.ko.md#다이어그램을-최신으로-유지하기)).
+  - `modootoday-check SRC --math`는 써야 할 `_data/math` 파일(`key`, `file`, `page`, `line`·`tex`·`digest`의 `blocks`, `reason`)을 출력합니다.
+- 정적 그림: `diagrams: [{name, alt, caption, width, height, min_width}]`는 n번째 ```` ```mermaid ```` 펜스를 n번째 항목에 대응시킵니다([정적 다이어그램](../recipes/figures/math-diagrams.ko.md#정적-다이어그램)).
+  - SVG의 `data-mt-src="sha256-<hex>"`는 펜스 본문(LF 정규화, 끝 줄바꿈 제외) SHA-256이며, 다르면 낡은 다이어그램으로 보고합니다. `diagram.source`는 펼침 요소 이름입니다.
+- 정적 수식: `modootoday.math.mode: static`이면 n번째 ```` ```math ````/`$$` 블록이 `_data/math/<key>.yml`(`{src, html}` 목록)의 `html`로 바뀝니다([정적 수식](../recipes/figures/math-diagrams.ko.md#정적-수식)).
+  - `<key>`는 기본 언어 경로에서 확장자를 빼고 `/`를 `--`로 바꾼 값(`math_key:`로 재정의)이며 `src`는 같은 다이제스트 규칙을 씁니다. `math.label`은 영역 이름입니다.
+- 레코드 페이지: `modootoday.records`(`list:`와 `data: agent_marketplace`의 `marketplace_plugin:`·`marketplace_skill:` 포함, [생성 페이지](../recipes/generated-pages.ko.md)).
+  - 페이지 키: `record: <set>/<key>`, `record_index`, 디렉터리 `records: <set>`, 정보 목록 `dl.mt-detail-facts.mt-record-facts`.
+- PWA: `pages/offline`(`section[data-mt-offline]`, `pwa/offline.js`), `button[data-mt-offline-act]`(`page_actions.offline_{save,saved,remove,removed}`), `pwa: precache`.
+  - 매니페스트 속성 `data-mt-{sw,scope,toast-css,update,reload,later,offline-notice,close}`, 알림 `div.mt-toast[role=status]`와 `.mt-toast-actions`.
+  - 캐시 이름 `mt:<baseurl>/:assets:<version>`, `mt:<baseurl>/:pages:<version>`, `mt:<baseurl>/:media`; 레이블 `pwa.{offline_title,offline_text,offline_pages,retry,update,reload,later,offline_notice,close}`. [설치할 수 있는 사이트](../recipes/pwa.ko.md) 참고.
+- 기여자와 댓글: `c: contributors`는 `section.mt-c-contributors`, `dl.mt-repo-figures`, `ul.mt-contributors`를 출력합니다(`repo.{stars,forks,license,release,contributors}`).
+  - `modootoday.comments`(`provider: giscus`)는 `section.mt-comments[data-nosnippet]`과 `button[data-mt-comments-load]`(`comments.{label,load,notice}`)를 출력합니다(클릭 전 스크립트 없음).
+- 쇼케이스: [스타터 데모 쇼케이스](showcase.ko.md). 레이블 `showcase.{region,theme,demo,docs,docs_short,use,dismiss}`, `showcase.starters.<name>`. 숨기면 세션 키 `mt-showcase`에 `off`가 저장됩니다.
+- 스텁 작성기: `<name>.md.txt`, `<name>.flat.md.txt`, `<name>.html.md.txt`, `<dir>/<key>.md`, `--pwa` 스텁(`manifest.webmanifest`, `sw.js`, `offline.md`, `offline.<lang>.md`).
+  - 종료 코드: `0`(완료/미리보기), `1`(`--check` 차이), `2`(사용법/`_config.yml`), `3`(데이터).
 
 ## 레이아웃
 
@@ -84,11 +96,11 @@ last_modified_at: 2026-12-30T11:02:57+00:00
 | 컴포넌트 | 루트 | 부분 | 상태 |
 |---|---|---|---|
 | 페이지 틀 | `body.mt-body` | `a.mt-skip`, `header.mt-header`, `main.mt-main`, `footer.mt-footer` > `.mt-footer-inner` | `html[data-theme=light\|dark]`, 사이드바가 있는 문서 페이지의 `body.mt-body-sidebar`(헤더, 본문, 푸터가 문서 너비를 씁니다) |
-| 문서 페이지 | `article.mt-doc` | `.mt-doc-layout` > `.mt-doc-main`, `.mt-doc-aside`(`nav.mt-toc` 포함), `nav.mt-toc-mobile`, `div.mt-doc-bar`(`nav.mt-breadcrumb`와 페이지 도구를 담음), `aside.mt-feedback`(선택형 `modootoday.doc_feedback`, 단독 Rust `--theme-shell` 패리티), `.mt-page-meta`, `.mt-page-feedback`, `nav.mt-pagination` | `.mt-toc`·`.mt-toc-mobile` 안의 `a[aria-current=location]`, 선택형 `series:`/`series_order:`(`_includes/modootoday/pages/doc-series.html`) 및 `modootoday.doc_reading_time` |
+| 문서 페이지 | `article.mt-doc` | `.mt-doc-layout` > `.mt-doc-main`, `.mt-doc-aside`(`nav.mt-toc`), `nav.mt-toc-mobile`, `div.mt-doc-bar`(`nav.mt-breadcrumb`, 페이지 도구), `aside.mt-feedback`, `.mt-page-meta`, `.mt-page-feedback`, `nav.mt-pagination` | 목차의 `a[aria-current=location]`, 선택형 `series:`, `modootoday.doc_reading_time`, `modootoday.doc_feedback` |
 | 문서 사이드바 | `aside.mt-doc-nav` > `nav.mt-sidebar`, `details.mt-sidebar-mobile` | `.mt-sidebar-group`, `.mt-sidebar-title`, 링크 `ul` | `.mt-doc-layout.mt-has-sidebar`, 모바일 메뉴의 `[open]` |
 | 페이지 도구 | `details.mt-menu.mt-page-actions` | `summary`, `button[data-mt-act=copy\|ai]`, `button[data-mt-print-act]`(`page_actions.print`, `modootoday.print` 활성 시), `a[type="text/markdown"]`, 선택형 `page_actions.open_in` 링크(`claude`/`chatgpt`/`perplexity`/`gemini`/`grok`) | `[open]` |
-| 에이전트·피드 표준 | `layout: rsl`, `layout: json-feed`, `layout: mcp-card`, `layout: api-catalog`, `layout: agent-card`, `layout: tdmrep`, `layout: bot-auth` | RSL 1.0 `rsl.xml`(`xmlns="https://rslstandard.org/rsl"`), JSON Feed 1.1, `.well-known/mcp.json` / `.well-known/mcp/server-card.json`(`format: sep-1649`), RFC 9727 `/.well-known/api-catalog`, A2A `/.well-known/agent-card.json`, W3C `/.well-known/tdmrep.json`, RFC 9421 `/.well-known/http-message-signatures-directory` | `robots.html` `license:` 및 `content_signal:`(`ai_train`, `search`, `ai_input`); `script/edge/headers.mjs`(`Content-Usage`, `Content-Signal`, `Speculation-Rules`, `Use-As-Dictionary`, `Link`); `script/mcp/lib/apps.mjs`(`ui://`, `_meta.ui.resourceUri`, HTML 기본 `_meta.ui.csp`); `script/mcp/lib/origin.mjs`(엄격한 `Origin`, `MCP-Protocol-Version`, `MCP-Session-Id`); `agent_card_jcs` 및 오프라인 OpenSSL `jcs/verify.rb`(`lib/modootoday/check/layouts/well_known/`) |
-| 코드 주석 | `.mt-code-title`, `pre.mt-code-focus`, `pre.mt-code-lines`, `.mt-cl`, `[data-mt-ln]`, `details.mt-code-collapse`, `summary.mt-code-collapse-btn` | `.mt-cl-add`, `.mt-cl-del`, `.mt-cl-hl`, `.mt-cl-focus`, `mark.mt-cw` | `modootoday.code_annotations`, `modootoday.code_line_numbers`(기본 `false`; `[!code start:N]` `1..999999`, `c: tabs` + `[!code title:...]`, `[!code collapse]`/`collapse:<label>`/`collapse:end`, `extractCodeText` diff·접기 영역 정리 복사, 공유 `test/fixtures/code-dx/cases.json` 패리티 코퍼스, Liquid·Rust `TransformRequest` 패리티, 렌더링 JS 없음) |
+| 에이전트·피드 표준 | `layout: rsl`, `json-feed`, `mcp-card`, `api-catalog`, `agent-card`, `tdmrep`, `bot-auth` | `rsl.xml`, JSON Feed 1.1, `.well-known/mcp.json` / `server-card.json`(`format: sep-1649`), `api-catalog`, `agent-card.json`, `tdmrep.json`, `http-message-signatures-directory` | `license:`, `content_signal:`, 에지 헤더(`headers.mjs`), MCP `apps.mjs`/`origin.mjs`, JCS `verify.rb` |
+| 코드 주석 | `.mt-code-title`, `pre.mt-code-focus`, `pre.mt-code-lines`, `.mt-cl`, `[data-mt-ln]`, `details.mt-code-collapse`, `summary.mt-code-collapse-btn` | `.mt-cl-add`, `.mt-cl-del`, `.mt-cl-hl`, `.mt-cl-focus`, `mark.mt-cw` | `code_annotations`, `code_line_numbers`, `[!code start:N]`, `[!code title:...]`, `[!code collapse]`, 정리 복사(무 JS) |
 | CSS 캐러셀 | `@supports (scroll-marker-group: after)` | `::scroll-marker-group`, `::scroll-marker`, `::scroll-button(left)`, `::scroll-button(right)` | `c: gallery`(`_gallery.scss`)와 `layout: slides`(`_slides-deck.scss`)의 점진적 무스크립트 향상(`:target-current`, `forced-colors: active`) |
 | 인쇄 확장 | `caption[data-table-label]`, `[data-mt-pdf-toc]` | `[data-mt-toc-target="<id>"] .mt-toc-page`, `.mt-workbook-meta`(`print: workbook`) | `tables:`(`print.table`), `edition:`, `modootoday.print.{header,pdf}` |
 | Search v2와 역링크 | `search.mt-search`, `.mt-backlinks`, `.mt-bl-graph`, `.mt-link-preview` | `assets/js/modootoday/chrome/search/{loader,query,fuzzy,rank,facets,hybrid}.js`, `assets/js/modootoday/doc/{link-preview,backlinks-graph}.js` | `[data-fuzzy]`, `[data-synonyms]`, `[data-facets]`, `[data-search-hybrid="1"]`, `modootoday.search.hybrid`, `modootoday.backlinks`, `modootoday.backlinks_graph`, `modootoday.link_preview`, `layout: changelog-feed`, `asset_version: hash` |
@@ -143,12 +155,17 @@ last_modified_at: 2026-12-30T11:02:57+00:00
 
 위 행에 대한 참고:
 
-- 페이지 틀: `header.mt-header` > `.mt-header-inner` 안에 `.mt-site-title` > `.mt-site-name`(사이트 이름, 두 줄까지 보이되 40rem보다 좁으면 한 줄이고, 긴 단어는 점 뒤에서 나뉘며 넘치면 말줄임. 로고가 있으면 제목에 `.mt-compact-title`이 붙어 30rem보다 좁을 때 이름을 화면에서만 숨김), `nav.mt-nav`, `.mt-search`, `details.mt-lang.mt-menu`, `.mt-theme-toggle`이 있습니다. `nav.mt-nav`는 64rem 이상에서 링크가 한 줄로 놓인 `ul`이고, 그보다 좁으면 `details.mt-menu.mt-nav-sheet`가 됩니다. 이 메뉴에는 `summary` 메뉴 버튼과 `.mt-nav-sheet-label` 그룹 제목이 든 `ul` 시트가 있습니다. 현재 페이지 링크에는 `aria-current=page`가 붙고, 내비게이션 링크의 경로 아래에 있는 페이지(예: `/blog/` 아래의 글)에서는 그 링크에 `aria-current=true`가 붙어 같은 모양으로 보이며 그 그룹도 표시됩니다. 언어 메뉴에는 `summary` 지구본 버튼과 `a[lang][hreflang]` 링크 `ul`이 있고, 현재 언어에는 `aria-current`가 붙습니다. `html[data-theme]`는 고정 색 구성이나 전환 버튼이 정합니다.
+- 페이지 틀: `header.mt-header` > `.mt-header-inner` 안에 `.mt-site-title` > `.mt-site-name`, `nav.mt-nav`, `.mt-search`, `details.mt-lang.mt-menu`, `.mt-theme-toggle`이 있습니다.
+  - 이름은 두 줄(40rem 미만은 한 줄)까지 보이며 로고가 있으면 `.mt-compact-title`이 30rem 미만에서 이름을 시각적으로 숨깁니다.
+  - `nav.mt-nav`는 64rem 이상에서 `ul` 한 줄, 미만에서는 `details.mt-menu.mt-nav-sheet`(`.mt-nav-sheet-label` 그룹 제목)입니다. 현재 페이지는 `aria-current=page`, 하위 경로는 `true`입니다.
+  - 언어 메뉴는 `summary` 지구본 버튼과 `a[lang][hreflang]` 목록(`aria-current` 표시)입니다. `html[data-theme]`는 고정 색 구성이나 전환 버튼이 정합니다.
 - 문서 사이드바: `nav.mt-sidebar`는 64rem 이상에서, `details.mt-sidebar-mobile`은 그보다 좁을 때 보입니다. 현재 링크에는 `aria-current=page`가 붙습니다.
-- 문서 목차: `nav.mt-toc`는 페이지의 `h2`와 `h3`를 나열하고(64rem 이상의 옆 열에는 `h2`만 보입니다), `details.mt-toc-mobile`은 64rem보다 좁을 때 같은 목록을 보여 줍니다. 페이지를 읽는 동안 `structure/toc-spy.js`가 읽고 있는 섹션의 링크에 `aria-current=location`을 붙이며, 목록마다 링크 하나만 표시합니다. 옆 열에서는 `h3` 섹션이 그 `h2`를 표시합니다. JavaScript가 없으면 두 목록 모두 표시가 없습니다.
+- 문서 목차: `nav.mt-toc`는 `h2`와 `h3`를(옆 열은 `h2`만), `details.mt-toc-mobile`은 64rem 미만에서 같은 목록을 표시합니다.
+  - 스크롤 시 `structure/toc-spy.js`가 목록마다 링크 하나에 `aria-current=location`을 붙입니다(JS 없으면 표시 없음).
 - 페이지 도구: 버튼은 `ul` 안에 있고 JS가 돌기 전에는 숨겨집니다. `a[type="text/markdown"]`는 Markdown 보기 링크입니다.
 - 히어로: 리드는 `h1` 바로 다음의 첫 `p`입니다. 링크만 있는 `p`에서는 첫 링크가 주 버튼입니다. `.mt-hero-checks`는 front matter `hero: {checks: true}`로 켜며, 첫 `ul`이 `--mt-ok` 색 ✓ 표시 줄이 됩니다.
-- 섹션: `[data-section]`은 이름, `[data-c]`와 `.mt-c-<c>`는 컴포넌트입니다. `.mt-cta`는 섹션에 붙고, 섹션 안에 `[data-mt-result]` 요소가 있으면 그 요소에 붙습니다. 이때 `c: widget` 요소는 그 요소의 내용만 감쌉니다. `sections:` 항목의 `nosnippet: true`는 `<section>`에 `data-nosnippet`을 붙입니다. `sections:` 항목의 `print:`는 `.mt-print-none`(`false`), `.mt-print-only`(`only`), `.mt-print-run`(`{break: none}`), `.mt-print-wide`(`{page: landscape}`) 클래스를 붙입니다.
+- 섹션: `[data-section]`은 이름, `[data-c]`와 `.mt-c-<c>`는 컴포넌트입니다. `.mt-cta`는 섹션 또는 `[data-mt-result]` 요소에 붙습니다.
+  - `nosnippet: true`는 `data-nosnippet`을, `print:`는 `.mt-print-none`(`false`), `.mt-print-only`(`only`), `.mt-print-run`(`{break: none}`), `.mt-print-wide`(`{page: landscape}`)를 붙입니다.
 - 섹션 장식: front matter `decor: <include>`로 켭니다. 장식은 마지막 자식이며 `_includes/sections/<include>.html`을 담고, 위쪽 끝 모서리에 놓이며 포인터 이벤트를 받지 않습니다.
 - 스크롤 등장: front matter `reveal: true`로 켭니다. CSS만 쓰며, `@supports (animation-timeline: view())`와 `prefers-reduced-motion: no-preference`일 때만 서서히 나타나고 그 밖에서는 그대로 보입니다.
 - 전체 폭 띠: front matter `bleed: true` 또는 `bleed: wide`로 켭니다. 사이드바나 목차가 있는 레이아웃에서는 띠가 본문 열 안에 머뭅니다. `bleed` 시트를 씁니다.
@@ -180,7 +197,9 @@ last_modified_at: 2026-12-30T11:02:57+00:00
 | `code` | 펜스 코드 블록 | `pre`(탭 내용) |
 | `figures` | 이미지로 시작하는 줄 | `figure.mt-figure` |
 
-슬롯마다 `required: true`(`min: 1`과 같음), `min`, `max`를 쓸 수 있습니다(정수, `min`은 `max`보다 클 수 없음). 올바른 형태가 두 가지인 컴포넌트는 `slots:`를 대안 형태의 목록으로 쓸 수 있고, 섹션이 그중 하나를 만족하면 통과합니다. `parts:`에는 [컴포넌트 구조](#컴포넌트-구조) 표에서 그 컴포넌트가 유지하기로 약속한 셀렉터를 적습니다. 사이트에 그 표가 있는 `api.md`가 있으면 모든 파트가 표에 있어야 합니다. Nokogiri를 쓸 수 있으면(`github-pages`에는 포함) 그 컴포넌트를 쓰는 페이지의 빌드된 HTML에서 해당 컴포넌트 섹션 안에 모든 파트가 실제로 있어야 합니다. 컴포넌트 스크립트가 실행 중에 붙이는 파트(`role=`, `aria-*`)는 문서 사이트 QA가 스크립트 실행 후에 확인합니다.
+슬롯마다 `required: true`(`min: 1`), `min`, `max`를 씁니다(정수, `min <= max`). 형태가 두 가지인 컴포넌트는 `slots:`를 대안 목록으로 쓸 수 있습니다.
+
+`parts:`에 적은 [컴포넌트 구조](#컴포넌트-구조) 셀렉터는 `api.md` 표에 있어야 하며, Nokogiri가 있으면 빌드된 HTML 안에서도 확인됩니다(런타임 `role=`/`aria-*`는 브라우저 QA에서 검증).
 
 ```yaml
 features:
@@ -231,6 +250,8 @@ archive: tags        # 또는 categories
 
 이 페이지에는 본문, 글 개수가 붙은 분류 목록, 분류마다 하나의 구역(`id="tags-<slug>"`, 최신 글 먼저)이 표시됩니다. 다른 곳에 아카이브를 넣으려면 레이아웃이나 include에서 `modootoday/archive.html`을 호출하고 `by`에 `tags` 또는 `categories`를, 필요하면 `lang`을 지정합니다. 아카이브 스타일은 `modootoday-blog.css`에 있습니다. `archive`와 `post` 레이아웃은 이 파일을 불러오고, 다른 페이지에서 include를 호출할 때는 front matter에 `blog_css: true`를 넣습니다.
 
-- 글의 언어는 `lang`(없으면 `site.lang`)입니다. 아카이브는 페이지와 같은 언어의 글만 보여 주고, `archive_lang: all`(include에서는 `lang="all"`)이면 모든 글을 보여 줍니다. `lang`이 `site.lang`과 다른 글의 하단 링크는 `/<lang>/tags/`로 이어지므로 언어 디렉터리마다 아카이브 페이지를 두세요. `lang: all`인 페이지도 모든 글을 보여 주고, 언어 태그(`<html lang>`, `og:locale`, hreflang, JSON-LD `inLanguage`)와 인터페이스 문구는 `site.lang`을 따릅니다. 이런 페이지는 어느 페이지의 번역도 아니므로 hreflang 링크를 출력하지 않고, 언어 전환기는 `ref:`를 무시합니다.
+- 글의 언어는 `lang`(없으면 `site.lang`)입니다. 아카이브는 기본적으로 같은 언어 글만, `archive_lang: all`(`lang="all"`)이면 모든 글을 보여 줍니다.
+- `lang`이 기본 언어와 다르면 하단 링크가 `/<lang>/tags/`로 이어지므로 언어 디렉터리마다 아카이브 페이지를 두세요.
+- `lang: all` 페이지는 모든 글을 보여 주되 언어 태그와 UI 문구는 `site.lang`을 따르며 hreflang을 출력하지 않습니다.
 - 레이블은 `_data/i18n/<lang>.yml`의 `archive.tags`, `archive.categories`, `archive.posts`, `archive.empty`에서 가져오고, 없으면 영어를 씁니다.
 - 한계: 클래식 GitHub Pages는 사용자 플러그인을 실행하지 않으므로 분류마다 페이지를 만들지 않고, 분류 종류마다 한 페이지에 분류별 앵커를 둡니다. 글에는 Markdown 버전이 없고, 에이전트는 아카이브 링크로 글을 찾습니다. Jekyll은 `_posts/` 위의 폴더 이름을 `categories`에 넣으므로 글은 최상위 `_posts/`에 두고 front matter에 `lang:`을 지정하세요.
