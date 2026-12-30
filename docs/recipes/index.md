@@ -6,7 +6,7 @@ last_modified_at: 2026-12-23T23:08:51+00:00
 ---
 # Recipes
 
-Each recipe solves one task on top of the guides.
+Focused, task-by-task guides built on the core docs.
 
 <!-- spec:docs-index:begin -->
 - [Figures and widgets](figures/index.md) — Show diagrams, math and charts as figures that work without a script, and place your own interactive elements.

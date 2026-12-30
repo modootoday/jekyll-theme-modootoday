@@ -28,6 +28,10 @@ modootoday:
   preset: studio
 ```
 
+![Token cascade from base --mt-* defaults to optional preset stylesheet to site _site.scss overrides, with swatch cards for studio, editorial, product, terminal, and stage.](../assets/images/diagrams/presets-and-tokens.svg#light)
+
+*Cascade order: base tokens, preset stylesheet, and your `_site.scss` overrides.*
+
 | Preset | What changes | Starters that use it |
 | --- | --- | --- |
 | `studio` | Square corners, larger and lighter headings, a narrower text column, and the primary action drawn as an underlined text link. | [Portfolio](https://modootoday.github.io/jekyll-theme-modootoday-portfolio-starter/work/), [Company](https://modootoday.github.io/jekyll-theme-modootoday-company-starter/team/) |

@@ -29,6 +29,10 @@ last_modified_at: 2026-12-30T12:57:56+00:00
 - 테마 gem을 쓰는 Jekyll 4.4, Ruby 3.3 또는 3.4.
 - 테스트하는 가장 오래된 Jekyll은 3.9입니다.
 
+![remote_theme을 쓰는 기본 GitHub Pages 트랙 A와 테마 gem을 쓰는 Jekyll 4·Actions 트랙 B의 비교.](../assets/images/diagrams/install-tracks.svg#light)
+
+*기본 GitHub Pages는 트랙 A, Jekyll 4와 Actions 환경은 트랙 B를 고르세요.*
+
 ## 방식 고르기
 
 ### GitHub Pages

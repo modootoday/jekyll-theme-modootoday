@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 330" width="820" height="330" role="img" aria-labelledby="it-title" shape-rendering="geometricPrecision">
+  <title id="it-title">Side-by-side comparison of Track A classic GitHub Pages and Track B Jekyll 4 with Actions</title>
+
+  <rect x="1" y="1" width="818" height="328" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+
+  <rect x="28" y="20" width="184" height="24" rx="12" fill="#eef2ff" stroke="#c7d2fe" stroke-width="1"/>
+  <text x="120" y="36" text-anchor="middle" fill="#4338ca" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" font-weight="700" letter-spacing="0.06em">CHOOSE YOUR BUILD TRACK</text>
+  <text x="792" y="36" text-anchor="end" fill="#64748b" font-family="system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="500">Both tracks read the exact same Markdown</text>
+
+  <rect x="28" y="62" width="366" height="226" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+  <path d="M29 74a11 11 0 0 1 11-11h342a11 11 0 0 1 11 11v33H29z" fill="#f1f5f9"/>
+  <line x1="29" y1="107" x2="393" y2="107" stroke="#cbd5e1" stroke-width="1"/>
+  <rect x="46" y="75" width="66" height="21" rx="10" fill="#0f172a"/>
+  <text x="79" y="89" text-anchor="middle" fill="#ffffff" font-family="system-ui, -apple-system, sans-serif" font-size="10" font-weight="700" letter-spacing="0.05em">TRACK A</text>
+  <text x="124" y="90" fill="#0f172a" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="700">Classic GitHub Pages</text>
+
+  <rect x="46" y="122" width="330" height="48" rx="8" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="58" y="142" fill="#0f172a" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="11">remote_theme: modootoday/...@tag</text>
+  <text x="58" y="159" fill="#475569" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="11">plugins: [jekyll-remote-theme]</text>
+
+  <circle cx="53" cy="192" r="4" fill="#0f172a"/>
+  <text x="65" y="196" fill="#0f172a" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="600">Runtime:</text>
+  <text x="128" y="196" fill="#475569" font-family="system-ui, -apple-system, sans-serif" font-size="12">github-pages 232 (Jekyll 3.10)</text>
+
+  <circle cx="53" cy="218" r="4" fill="#0f172a"/>
+  <text x="65" y="222" fill="#0f172a" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="600">AI twins:</text>
+  <text x="128" y="222" fill="#475569" font-family="system-ui, -apple-system, sans-serif" font-size="12">modootoday-stubs --twins --write</text>
+
+  <circle cx="53" cy="244" r="4" fill="#0f172a"/>
+  <text x="65" y="248" fill="#0f172a" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="600">Checker:</text>
+  <text x="128" y="248" fill="#475569" font-family="system-ui, -apple-system, sans-serif" font-size="12">gem install + modootoday-check</text>
+
+  <circle cx="53" cy="270" r="4" fill="#0f172a"/>
+  <text x="65" y="274" fill="#0f172a" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="600">Best for:</text>
+  <text x="128" y="274" fill="#475569" font-family="system-ui, -apple-system, sans-serif" font-size="12">Zero-custom-plugin Pages repos</text>
+
+  <line x1="410" y1="74" x2="410" y2="278" stroke="#cbd5e1" stroke-width="1" stroke-dasharray="4 4"/>
+  <rect x="394" y="162" width="32" height="24" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="410" y="178" text-anchor="middle" fill="#64748b" font-family="system-ui, -apple-system, sans-serif" font-size="10" font-weight="700">OR</text>
+
+  <rect x="426" y="62" width="366" height="226" rx="12" fill="#ffffff" stroke="#a5b4fc" stroke-width="1.4"/>
+  <path d="M427 74a11 11 0 0 1 11-11h342a11 11 0 0 1 11 11v33H427z" fill="#eef2ff"/>
+  <line x1="427" y1="107" x2="791" y2="107" stroke="#c7d2fe" stroke-width="1"/>
+  <rect x="444" y="75" width="66" height="21" rx="10" fill="#4f46e5"/>
+  <text x="477" y="89" text-anchor="middle" fill="#ffffff" font-family="system-ui, -apple-system, sans-serif" font-size="10" font-weight="700" letter-spacing="0.05em">TRACK B</text>
+  <text x="522" y="90" fill="#0f172a" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="700">Jekyll 4 / Actions</text>
+
+  <rect x="444" y="122" width="330" height="48" rx="8" fill="#f8fafc" stroke="#c7d2fe" stroke-width="1"/>
+  <text x="456" y="142" fill="#0f172a" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="11">gem "jekyll-theme-modootoday"</text>
+  <text x="456" y="159" fill="#4338ca" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="11">plugins: [jekyll-theme-modootoday]</text>
+
+  <circle cx="451" cy="192" r="4" fill="#4f46e5"/>
+  <text x="463" y="196" fill="#0f172a" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="600">Runtime:</text>
+  <text x="526" y="196" fill="#475569" font-family="system-ui, -apple-system, sans-serif" font-size="12">Jekyll 4.4 on Ruby 3.3 or 3.4</text>
+
+  <circle cx="451" cy="218" r="4" fill="#4f46e5"/>
+  <text x="463" y="222" fill="#0f172a" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="600">AI twins:</text>
+  <text x="526" y="222" fill="#475569" font-family="system-ui, -apple-system, sans-serif" font-size="12">Generated automatically on build</text>
+
+  <circle cx="451" cy="244" r="4" fill="#4f46e5"/>
+  <text x="463" y="248" fill="#0f172a" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="600">Checker:</text>
+  <text x="526" y="248" fill="#475569" font-family="system-ui, -apple-system, sans-serif" font-size="12">bundle exec modootoday-check</text>
+
+  <circle cx="451" cy="270" r="4" fill="#4f46e5"/>
+  <text x="463" y="274" fill="#0f172a" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="600">Plugins:</text>
+  <text x="526" y="274" fill="#475569" font-family="system-ui, -apple-system, sans-serif" font-size="12">Full CI &amp; custom build steps</text>
+
+  <text x="410" y="311" text-anchor="middle" fill="#64748b" font-family="system-ui, -apple-system, sans-serif" font-size="10.5">Add jekyll-relative-links to Track B's Gemfile so .md links resolve to page URLs like GitHub Pages</text>
+</svg>

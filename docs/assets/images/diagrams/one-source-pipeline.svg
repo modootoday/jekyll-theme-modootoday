@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 320" width="820" height="320" role="img" aria-labelledby="osp-title" shape-rendering="geometricPrecision">
+  <title id="osp-title">One plain Markdown source builds GitHub docs, a web site, and AI twin files</title>
+  <defs>
+    <marker id="osp-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M1 1.5L8.5 5L1 8.5" fill="none" stroke="#4f46e5" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+  </defs>
+
+  <rect x="1" y="1" width="818" height="318" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+
+  <rect x="28" y="20" width="194" height="24" rx="12" fill="#eef2ff" stroke="#c7d2fe" stroke-width="1"/>
+  <text x="125" y="36" text-anchor="middle" fill="#4338ca" font-family="system-ui, -apple-system, sans-serif" font-size="10.5" font-weight="700" letter-spacing="0.06em">ONE SOURCE, THREE OUTPUTS</text>
+  <text x="792" y="36" text-anchor="end" fill="#64748b" font-family="system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="500">Standard GitHub Flavored Markdown</text>
+
+  <rect x="28" y="66" width="232" height="210" rx="12" fill="#ffffff" stroke="#c7d2fe" stroke-width="1.5"/>
+  <path d="M29 78a11 11 0 0 1 11-11h208a11 11 0 0 1 11 11v27H29z" fill="#eef2ff"/>
+  <line x1="29" y1="105" x2="259" y2="105" stroke="#c7d2fe" stroke-width="1"/>
+  <circle cx="48" cy="86" r="4.5" fill="#4f46e5"/>
+  <text x="60" y="90" fill="#3730a3" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="700" letter-spacing="0.05em">PLAIN MARKDOWN</text>
+
+  <text x="46" y="131" fill="#0f172a" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="12.5" font-weight="700">docs/guide.md</text>
+  <rect x="44" y="144" width="200" height="114" rx="8" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="58" y="168" fill="#4f46e5" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="11.5" font-weight="700"># Guide title</text>
+  <text x="58" y="191" fill="#0f766e" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="11">&gt; [!NOTE]</text>
+  <text x="58" y="209" fill="#475569" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="11">&gt; Plain text alert</text>
+  <text x="58" y="230" fill="#334155" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="11">- Tables &amp; lists</text>
+  <text x="58" y="249" fill="#334155" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="11">[Install](install.md)</text>
+
+  <line x1="260" y1="171" x2="280" y2="171" stroke="#4f46e5" stroke-width="2"/>
+  <path d="M326 171 C348 171, 344 100, 368 100" fill="none" stroke="#4f46e5" stroke-width="2" marker-end="url(#osp-arrow)"/>
+  <line x1="326" y1="171" x2="368" y2="171" stroke="#4f46e5" stroke-width="2" marker-end="url(#osp-arrow)"/>
+  <path d="M326 171 C348 171, 344 242, 368 242" fill="none" stroke="#4f46e5" stroke-width="2" marker-end="url(#osp-arrow)"/>
+
+  <rect x="278" y="157" width="48" height="28" rx="14" fill="#4f46e5"/>
+  <text x="302" y="175" text-anchor="middle" fill="#ffffff" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="700" letter-spacing="0.04em">GFM</text>
+
+  <rect x="376" y="66" width="416" height="64" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+  <rect x="388" y="79" width="4" height="38" rx="2" fill="#0f172a"/>
+  <text x="404" y="94" fill="#0f172a" font-family="system-ui, -apple-system, sans-serif" font-size="13.5" font-weight="700">GitHub Repository</text>
+  <rect x="692" y="77" width="84" height="22" rx="5" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="734" y="92" text-anchor="middle" fill="#0f172a" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="10.5" font-weight="600">README.md</text>
+  <text x="404" y="114" fill="#475569" font-family="system-ui, -apple-system, sans-serif" font-size="11.5">Renders natively on github.com with zero theme extras</text>
+
+  <rect x="376" y="139" width="416" height="64" rx="10" fill="#ffffff" stroke="#c7d2fe" stroke-width="1.2"/>
+  <rect x="388" y="152" width="4" height="38" rx="2" fill="#4f46e5"/>
+  <text x="404" y="167" fill="#0f172a" font-family="system-ui, -apple-system, sans-serif" font-size="13.5" font-weight="700">Web Site (HTML + CSS)</text>
+  <rect x="692" y="150" width="84" height="22" rx="5" fill="#eef2ff" stroke="#c7d2fe" stroke-width="1"/>
+  <text x="734" y="165" text-anchor="middle" fill="#4338ca" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="10.5" font-weight="600">index.html</text>
+  <text x="404" y="187" fill="#475569" font-family="system-ui, -apple-system, sans-serif" font-size="11.5">Alerts, tabs, presets, search, dark mode &amp; strict CSP</text>
+
+  <rect x="376" y="212" width="416" height="64" rx="10" fill="#ffffff" stroke="#99f6e4" stroke-width="1.2"/>
+  <rect x="388" y="225" width="4" height="38" rx="2" fill="#0f766e"/>
+  <text x="404" y="240" fill="#0f172a" font-family="system-ui, -apple-system, sans-serif" font-size="13.5" font-weight="700">AI Twins &amp; MCP</text>
+  <rect x="626" y="223" width="70" height="22" rx="5" fill="#f0fdfa" stroke="#99f6e4" stroke-width="1"/>
+  <text x="661" y="238" text-anchor="middle" fill="#0f766e" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="10.5" font-weight="600">llms.txt</text>
+  <rect x="704" y="223" width="72" height="22" rx="5" fill="#f0fdfa" stroke="#99f6e4" stroke-width="1"/>
+  <text x="740" y="238" text-anchor="middle" fill="#0f766e" font-family="SFMono-Regular, Consolas, Menlo, monospace" font-size="10.5" font-weight="600">SKILL.md</text>
+  <text x="404" y="260" fill="#475569" font-family="system-ui, -apple-system, sans-serif" font-size="11.5">Source Markdown twins, llms-full.txt &amp; agent discovery</text>
+
+  <text x="410" y="301" text-anchor="middle" fill="#64748b" font-family="system-ui, -apple-system, sans-serif" font-size="11">No HTML, Liquid, or kramdown extras in page bodies — verified by modootoday-check</text>
+</svg>

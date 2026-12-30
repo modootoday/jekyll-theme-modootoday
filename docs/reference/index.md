@@ -7,7 +7,7 @@ last_modified_at: 2026-12-20T02:40:28+00:00
 ---
 # Reference
 
-Look up a stable name, a command option, a release or what is planned.
+Look up stable names, CLI options, starter demos, release history, and the roadmap.
 
 <!-- spec:docs-index:begin -->
 - [Public API](api.md) — The names, classes, includes and files this theme documents for your site, which stay stable within a major version, and how they may change.

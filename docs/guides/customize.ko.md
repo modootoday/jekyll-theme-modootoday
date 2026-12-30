@@ -32,6 +32,10 @@ modootoday:
   preset: studio
 ```
 
+![기본 --mt-* 토큰에서 선택적 프리셋 시트를 거쳐 사이트의 _site.scss 덮어쓰기로 이어지는 우선순위와 studio, editorial, product, terminal, stage 프리셋 스와치 카드.](../assets/images/diagrams/presets-and-tokens.svg#light)
+
+*적용 순서: 기본 토큰, 프리셋 시트, 사이트의 `_site.scss` 덮어쓰기.*
+
 | 프리셋 | 바뀌는 점 | 이 프리셋을 쓰는 스타터 |
 | --- | --- | --- |
 | `studio` | 모서리가 각지고, 제목이 더 크고 가늘어지며, 본문 폭이 좁아지고, 주 동작이 밑줄 텍스트 링크로 바뀝니다. | [Portfolio](https://modootoday.github.io/jekyll-theme-modootoday-portfolio-starter/work/), [Company](https://modootoday.github.io/jekyll-theme-modootoday-company-starter/team/) |

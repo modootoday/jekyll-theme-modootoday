@@ -29,6 +29,10 @@ last_modified_at: 2026-12-30T12:57:56+00:00
 - テーマの gem を使う Jekyll 4.4、Ruby 3.3 または 3.4。
 - テストしている最も古い Jekyll は 3.9 です。
 
+![remote_theme を使う従来の GitHub Pages のトラック A と、テーマ gem を使う Jekyll 4・Actions のトラック B の比較。](../assets/images/diagrams/install-tracks.svg#light)
+
+*従来の GitHub Pages はトラック A、Jekyll 4 や Actions はトラック B を選んでください。*
+
 ## 方法を選ぶ
 
 ### GitHub Pages

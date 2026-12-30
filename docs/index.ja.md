@@ -16,16 +16,20 @@ last_modified_at: 2026-12-30T12:57:56+00:00
 ---
 # ドキュメントはプレーンな Markdown のままで
 
-jekyll-theme-modootoday は標準の GitHub Flavored Markdown をすっきりしたドキュメントサイトに変えます。同じファイルが github.com でも、GitHub Pages でも、AI エージェント向けの Markdown 版としても読みやすく表示されます。
+標準の GitHub Flavored Markdown を軽快で整ったドキュメントサイトに変えます。同じファイルが github.com、GitHub Pages、AI エージェントのどこでも読みやすく表示されます。
 
 [はじめる](guides/install.ja.md) [コンポーネントを見る](components/index.ja.md) [GitHub](https://github.com/modootoday/jekyll-theme-modootoday)
 
 ## modoo.today テーマを選ぶ理由
 
 - **標準の Markdown だけ** — アラート、表、リスト、コードブロック。ページに HTML、Liquid、kramdown 独自の記法は入りません。
-- **GitHub Pages で動く** — クラシックな `github-pages` ビルド向けの Liquid だけのテーマで、それ以外では Jekyll 4 に対応します。
-- **エージェントが読みやすい** — すべてのページに原文そのままの Markdown 版と `llms.txt`、`llms-full.txt` があります。
-- **プリセットとスターター** — 5つの[プリセット](guides/customize.ja.md#プリセット)がキー1つでサイトの見た目を変え、14 の[スターターサイト](guides/install.ja.md#スターターサイト)がライブデモ付きのテンプレートリポジトリとして動いています。
+- **GitHub Pages で動く** — 従来の `github-pages` ビルドは Liquid だけで動き、それ以外では Jekyll 4 に対応します。
+- **エージェントが読みやすい** — すべてのページで原文そのままの Markdown 版と `llms.txt`、`llms-full.txt` を公開します。
+- **プリセットとスターター** — 5つの[プリセット](guides/customize.ja.md#プリセット)がキー1つで見た目を変え、14 の[スターターサイト](guides/install.ja.md#スターターサイト)をライブデモ付きで使えます。
+
+![プレーンな Markdown ファイル1つが GitHub のドキュメント、HTML・CSS のウェブサイト、AI 向けの Markdown 版・llms.txt・SKILL.md の3つに出力される流れ。](assets/images/diagrams/one-source-pipeline.svg#light)
+
+*1つの GFM ソースから GitHub、Web サイト、AI ツインファイルを出力します。*
 
 ## クイックスタート
 
