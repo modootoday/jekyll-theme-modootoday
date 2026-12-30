@@ -6,6 +6,16 @@ The content rules have their own version header (`md-components v1`) in [RULES.m
 
 ## [Unreleased]
 
+### Added
+
+- Add zero-JS collapse, clean diff copy, and shared parity corpus
+- Add 2026-07-28 cache hints, weak ETag/304, and CSS reading-flow/target-text
+- Decompose cli/render modules and add theme-shell parity
+
+### Fixed
+
+- Sync package metadata, add fast-gate, and guard duplicate HTML attributes
+
 ## [2.17.0] - 2026-12-29
 
 Visual: install pins update to `2.17.0` across docs home and install guides; docs `reference/changelog` gains the 2.17.0 entry; docs `configuration` gains the 2.17 option rows (`[!code start:N]`, `open_in` `gemini`/`grok`, `doc_feedback`); no unintended visual changes to existing starter demos.
