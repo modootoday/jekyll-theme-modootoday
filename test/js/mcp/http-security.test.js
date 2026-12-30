@@ -109,11 +109,11 @@ test("edge HTTP handler rejects wildcard, userinfo, non-http, and CRLF origins w
   const crlfRes = await worker.fetch(fakeReq, env);
   assert.strictEqual(crlfRes.status, 403);
 
-  // Valid origin succeeds with exact ACAO and Vary: Origin.
+  // Valid origin succeeds with exact ACAO and Vary including Origin (and MCP-Protocol-Version on 2026-07-28).
   const okRes = await postMcp(worker, env, { jsonrpc: "2.0", id: 1, method: "server/discover" }, { origin: "https://app.example" });
   assert.strictEqual(okRes.status, 200);
   assert.strictEqual(okRes.headers.get("access-control-allow-origin"), "https://app.example");
-  assert.strictEqual(okRes.headers.get("vary"), "Origin");
+  assert.strictEqual(okRes.headers.get("vary"), "Origin, MCP-Protocol-Version");
 });
 
 test("edge HTTP handler enforces strict MCP-Protocol-Version validation and echoes supported versions", async () => {
@@ -127,7 +127,7 @@ test("edge HTTP handler enforces strict MCP-Protocol-Version validation and echo
     });
     assert.strictEqual(res.status, 200);
     assert.strictEqual(res.headers.get("mcp-protocol-version"), ver);
-    assert.strictEqual(res.headers.get("vary"), "Origin");
+    assert.strictEqual(res.headers.get("vary"), ver === "2026-07-28" ? "Origin, MCP-Protocol-Version" : "Origin");
     assert.strictEqual((await res.json()).result.protocolVersion, ver);
   }
 
