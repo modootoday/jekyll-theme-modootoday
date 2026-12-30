@@ -1,6 +1,7 @@
 // Shared Web Fetch Streamable HTTP MCP handler for edge runtimes (adr:modootoday/20261225014503, 20261227073003, 20261229104504).
 import { createAsyncHandler } from "./protocol.mjs";
 import { protocolHeaders } from "./discover.mjs";
+import { cacheResponseHeaders, computeWeakEtag, ifNoneMatchHit, isCacheableRpcResponse } from "./cache.mjs";
 import { corsHeaders, originOk, validateProtocolHeader, validateSessionId } from "./origin.mjs";
 import { prefersMarkdown } from "../../edge/markdown-negotiate.mjs";
 import { MAX_PAGE_BYTES, MAX_REQ_BYTES, decodeUtf8, safeLink, safePath } from "./utf8.mjs";
@@ -95,7 +96,15 @@ export function createEdgeHandler({ serverName = "modootoday-edge-mcp", version 
     });
     try {
       const result = await dispatch(msg);
-      return result === null ? new Response(null, { status: 202, headers: mh }) : jsonResp(result, 200, mh);
+      if (result === null) { return new Response(null, { status: 202, headers: mh }); }
+      const payload = JSON.stringify(result);
+      if (isCacheableRpcResponse(msg.method, proto, result)) {
+        const etag = computeWeakEtag(payload);
+        const ch2 = cacheResponseHeaders(mh, etag);
+        if (ifNoneMatchHit(req, etag)) { return new Response(null, { status: 304, headers: ch2 }); }
+        return new Response(payload, { status: 200, headers: { "content-type": "application/json; charset=utf-8", ...ch2 } });
+      }
+      return new Response(payload, { status: 200, headers: { "content-type": "application/json; charset=utf-8", ...mh } });
     } catch {
       return jsonResp({ jsonrpc: "2.0", id: msg.id, error: { code: -32603, message: "Upstream error" } }, 502, mh);
     }

@@ -1,10 +1,10 @@
 // Shared MCP 2026-07-28 / 2025-03-26 tool schemas, prompt templates, and linear parsers (adr:modootoday/20261225014503, 20261227073003).
 import { LATEST_PROTOCOL_VERSION, SUPPORTED_PROTOCOL_VERSIONS } from "./discover.mjs";
 import { decorateToolsWithApps } from "./apps.mjs";
+import { DEFAULT_CACHE_TTL_MS, cacheMeta, isCacheHintVersion, withCacheMeta } from "./cache.mjs";
 import { MAX_LIMIT, hasControlOrBackslash, safePath } from "./utf8.mjs";
-
 export const PROTOCOL_VERSION = LATEST_PROTOCOL_VERSION;
-export { SUPPORTED_PROTOCOL_VERSIONS, decorateToolsWithApps };
+export { SUPPORTED_PROTOCOL_VERSIONS, decorateToolsWithApps, DEFAULT_CACHE_TTL_MS, cacheMeta, isCacheHintVersion, withCacheMeta };
 export function buildCapabilities(apps, extra) {
   return {
     tools: {}, resources: {}, prompts: {}, skills: {},
@@ -23,13 +23,11 @@ export const TOOLS = [
   { name: "search_by_tag", description: "Search built site pages matching a tag or category in Search v2 JSON shards.", inputSchema: { type: "object", properties: { tag: { type: "string" }, lang: { type: "string" }, limit: { type: "integer", minimum: 1, maximum: MAX_LIMIT } }, required: ["tag"] } },
   { name: "get_api_endpoint", description: "Look up published OpenAPI endpoints by path, HTTP method, or keyword.", inputSchema: { type: "object", properties: { path: { type: "string" }, method: { type: "string" }, query: { type: "string" }, limit: { type: "integer", minimum: 1, maximum: MAX_LIMIT } } } },
 ];
-
 export const PROMPTS = [
   { name: "summarize-page", description: "Summarize a published documentation page with key takeaways.", arguments: [{ name: "path", description: "Page path (e.g. /guide/)", required: true }, { name: "lang", description: "Optional output language tag", required: false }] },
   { name: "cite-sources", description: "Answer a question using verified site sources with exact URL citations.", arguments: [{ name: "topic", description: "Question or topic to research", required: true }, { name: "lang", description: "Optional language filter", required: false }] },
   { name: "explain-api-endpoint", description: "Explain parameters, responses, and usage for a published API endpoint.", arguments: [{ name: "endpoint", description: "API route path (e.g. /v1/items)", required: true }, { name: "method", description: "Optional HTTP method", required: false }] },
 ];
-
 export const textResult = (data, isError = false) => ({
   content: [{ type: "text", text: typeof data === "string" ? data : JSON.stringify(data, null, 2) }],
   ...(isError ? { isError: true } : {}),

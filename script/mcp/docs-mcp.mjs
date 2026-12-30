@@ -47,9 +47,10 @@ function readSiteBytes(siteRoot, rel, maxBytes = MAX_PAGE_BYTES) {
   return { bytes: buf.subarray(0, Math.min(total, maxBytes)), truncated: total > maxBytes };
 }
 
-export function createServer(siteRoot) {
+export function createServer(siteRoot, opts = {}) {
   return createSyncHandler({
     serverName: "modootoday-docs-mcp",
+    protocolVersion: opts?.protocolVersion,
     readBytes: (rel, maxBytes) => readSiteBytes(siteRoot, rel, maxBytes),
   });
 }

@@ -4,11 +4,13 @@ import { buildDiscoverResult, handleSkillsGet, handleSkillsList, negotiateProtoc
 import { API_SPEC_CANDIDATES, buildResourceList, pageCandidates, runGetApiEndpoint, runGetOutline, runListPages, runSearchByTag, runSearchDocs, shardCandidates } from "./tools.mjs";
 import { buildSkillResources, isValidSkillName, readSkillAsync, readSkillSync, readSkillsFromAsync, readSkillsFromSync, SKILL_PREFIX } from "./skills.mjs";
 import { buildAppResources, decorateToolsWithApps, readAppResource, readAppsFromAsync, readAppsFromSync, UI_PREFIX } from "./apps.mjs";
+import { CACHEABLE_METHODS, withCacheMeta } from "./cache.mjs";
 import { decodeUtf8, formatCappedBytes, MAX_INDEX_BYTES, MAX_PAGE_BYTES } from "./utf8.mjs";
 
 const errResp = (id, code, message) => ({ jsonrpc: "2.0", id, error: { code, message } });
 const okResp = (id, result) => ({ jsonrpc: "2.0", id, result });
 const wrapRes = (id, out) => (out.result !== undefined ? okResp(id, out.result) : errResp(id, out.code, out.message));
+const cacheOk = (method, ver, resp) => (resp?.result && CACHEABLE_METHODS.has(method) ? okResp(resp.id, withCacheMeta(resp.result, ver)) : resp);
 const validateMsg = (m) => (!m || typeof m !== "object" || m.jsonrpc !== "2.0" || typeof m.method !== "string" ? errResp(m?.id ?? null, -32600, "Invalid Request") : null);
 const parseJsonResult = (r) => { if (!r || r.truncated) { return null; } try { return JSON.parse(decodeUtf8(r.bytes)); } catch { return null; } };
 const resourceReadResult = (id, uri, rel, body) => (body === null ? errResp(id, -32002, "Resource not found") : okResp(id, { contents: [{ uri, mimeType: mimeForPath(rel), text: body }] }));
@@ -46,22 +48,23 @@ export function createSyncHandler({ serverName, version = "1.0.0", readBytes, pr
   return function handle(msg) {
     const invalid = validateMsg(msg); if (invalid) { return invalid; }
     if (msg.method === "notifications/initialized" || msg.id === undefined) { return null; }
-    const stat = handleStatic(msg); if (stat !== undefined) { return stat; }
+    const reqProto = negotiateProtocol(protocolVersion ?? msg.params?.protocolVersion);
+    const stat = handleStatic(msg); if (stat !== undefined) { return cacheOk(msg.method, reqProto, stat); }
     if (msg.method === "initialize") { return okResp(msg.id, { protocolVersion: negotiateProtocol(msg.params?.protocolVersion ?? protocolVersion), capabilities: buildCapabilities(readAppsFromSync(readBytes)), serverInfo: { name: serverName, version } }); }
-    if (msg.method === "server/discover") { return okResp(msg.id, buildDiscoverResult({ name: serverName, version }, { protocolVersion: msg.params?.protocolVersion ?? protocolVersion, apps: readAppsFromSync(readBytes) })); }
-    if (msg.method === "tools/list") { return okResp(msg.id, { tools: decorateToolsWithApps(TOOLS, readAppsFromSync(readBytes)) }); }
-    if (msg.method === "skills/list") { return wrapRes(msg.id, handleSkillsList(readSkillsFromSync(readBytes))); }
-    if (msg.method === "skills/get") { return isValidSkillName(msg.params?.name) ? wrapRes(msg.id, handleSkillsGet(msg.params, readSkillsFromSync(readBytes), readBytes)) : errResp(msg.id, -32602, "Invalid skill name"); }
+    if (msg.method === "server/discover") { return cacheOk(msg.method, reqProto, okResp(msg.id, buildDiscoverResult({ name: serverName, version }, { protocolVersion: reqProto, apps: readAppsFromSync(readBytes) }))); }
+    if (msg.method === "tools/list") { return cacheOk(msg.method, reqProto, okResp(msg.id, { tools: decorateToolsWithApps(TOOLS, readAppsFromSync(readBytes)) })); }
+    if (msg.method === "skills/list") { return cacheOk(msg.method, reqProto, wrapRes(msg.id, handleSkillsList(readSkillsFromSync(readBytes)))); }
+    if (msg.method === "skills/get") { return isValidSkillName(msg.params?.name) ? cacheOk(msg.method, reqProto, wrapRes(msg.id, handleSkillsGet(msg.params, readSkillsFromSync(readBytes), readBytes))) : errResp(msg.id, -32602, "Invalid skill name"); }
     if (msg.method === "resources/list") {
       const llms = readLlmsRaw(), full = readBytes("/llms-full.txt", 1), skills = readSkillsFromSync(readBytes), apps = readAppsFromSync(readBytes);
-      return okResp(msg.id, { resources: [...buildResourceList(llms ? parseLlms(decodeUtf8(llms.bytes)) : [], Boolean(llms), Boolean(full)), ...buildSkillResources(skills), ...buildAppResources(apps)] });
+      return cacheOk(msg.method, reqProto, okResp(msg.id, { resources: [...buildResourceList(llms ? parseLlms(decodeUtf8(llms.bytes)) : [], Boolean(llms), Boolean(full)), ...buildSkillResources(skills), ...buildAppResources(apps)] }));
     }
     if (msg.method === "resources/read") {
       const uri = msg.params?.uri;
-      if (typeof uri === "string" && uri.startsWith(SKILL_PREFIX)) { return wrapRes(msg.id, readSkillSync(readBytes, uri)); }
-      if (typeof uri === "string" && uri.startsWith(UI_PREFIX)) { return wrapRes(msg.id, readAppResource(readAppsFromSync(readBytes), uri)); }
+      if (typeof uri === "string" && uri.startsWith(SKILL_PREFIX)) { return wrapRes(msg.id, readSkillSync(readBytes, uri, reqProto)); }
+      if (typeof uri === "string" && uri.startsWith(UI_PREFIX)) { return cacheOk(msg.method, reqProto, wrapRes(msg.id, readAppResource(readAppsFromSync(readBytes), uri))); }
       const rel = fromResourceUri(uri);
-      return rel ? resourceReadResult(msg.id, uri, rel, readCapped(rel)) : errResp(msg.id, -32602, "Invalid resource URI");
+      return rel ? cacheOk(msg.method, reqProto, resourceReadResult(msg.id, uri, rel, readCapped(rel))) : errResp(msg.id, -32602, "Invalid resource URI");
     }
     if (msg.method === "tools/call") { const p = msg.params || {}; return typeof p.name === "string" ? okResp(msg.id, callTool(p.name, p.arguments || {})) : errResp(msg.id, -32602, "Missing tool name"); }
     return errResp(msg.id, -32601, `Method not found: ${msg.method}`);
@@ -90,22 +93,23 @@ export function createAsyncHandler({ serverName, version = "1.0.0", readBytes, p
   return async function handle(msg) {
     const invalid = validateMsg(msg); if (invalid) { return invalid; }
     if (msg.method === "notifications/initialized" || msg.id === undefined) { return null; }
-    const stat = handleStatic(msg); if (stat !== undefined) { return stat; }
+    const reqProto = negotiateProtocol(protocolVersion ?? msg.params?.protocolVersion);
+    const stat = handleStatic(msg); if (stat !== undefined) { return cacheOk(msg.method, reqProto, stat); }
     if (msg.method === "initialize") { return okResp(msg.id, { protocolVersion: negotiateProtocol(msg.params?.protocolVersion ?? protocolVersion), capabilities: buildCapabilities(await readAppsFromAsync(readBytes)), serverInfo: { name: serverName, version } }); }
-    if (msg.method === "server/discover") { return okResp(msg.id, buildDiscoverResult({ name: serverName, version }, { protocolVersion: msg.params?.protocolVersion ?? protocolVersion, apps: await readAppsFromAsync(readBytes) })); }
-    if (msg.method === "tools/list") { return okResp(msg.id, { tools: decorateToolsWithApps(TOOLS, await readAppsFromAsync(readBytes)) }); }
-    if (msg.method === "skills/list") { return wrapRes(msg.id, handleSkillsList(await readSkillsFromAsync(readBytes))); }
-    if (msg.method === "skills/get") { return isValidSkillName(msg.params?.name) ? wrapRes(msg.id, await handleSkillsGet(msg.params, await readSkillsFromAsync(readBytes), readBytes)) : errResp(msg.id, -32602, "Invalid skill name"); }
+    if (msg.method === "server/discover") { return cacheOk(msg.method, reqProto, okResp(msg.id, buildDiscoverResult({ name: serverName, version }, { protocolVersion: reqProto, apps: await readAppsFromAsync(readBytes) }))); }
+    if (msg.method === "tools/list") { return cacheOk(msg.method, reqProto, okResp(msg.id, { tools: decorateToolsWithApps(TOOLS, await readAppsFromAsync(readBytes)) })); }
+    if (msg.method === "skills/list") { return cacheOk(msg.method, reqProto, wrapRes(msg.id, handleSkillsList(await readSkillsFromAsync(readBytes)))); }
+    if (msg.method === "skills/get") { return isValidSkillName(msg.params?.name) ? cacheOk(msg.method, reqProto, wrapRes(msg.id, await handleSkillsGet(msg.params, await readSkillsFromAsync(readBytes), readBytes))) : errResp(msg.id, -32602, "Invalid skill name"); }
     if (msg.method === "resources/list") {
       const [llms, full, skills, apps] = await Promise.all([readLlmsRaw(), readBytes("/llms-full.txt", 1), readSkillsFromAsync(readBytes), readAppsFromAsync(readBytes)]);
-      return okResp(msg.id, { resources: [...buildResourceList(llms ? parseLlms(decodeUtf8(llms.bytes)) : [], Boolean(llms), Boolean(full)), ...buildSkillResources(skills), ...buildAppResources(apps)] });
+      return cacheOk(msg.method, reqProto, okResp(msg.id, { resources: [...buildResourceList(llms ? parseLlms(decodeUtf8(llms.bytes)) : [], Boolean(llms), Boolean(full)), ...buildSkillResources(skills), ...buildAppResources(apps)] }));
     }
     if (msg.method === "resources/read") {
       const uri = msg.params?.uri;
-      if (typeof uri === "string" && uri.startsWith(SKILL_PREFIX)) { return wrapRes(msg.id, await readSkillAsync(readBytes, uri)); }
-      if (typeof uri === "string" && uri.startsWith(UI_PREFIX)) { return wrapRes(msg.id, readAppResource(await readAppsFromAsync(readBytes), uri)); }
+      if (typeof uri === "string" && uri.startsWith(SKILL_PREFIX)) { return wrapRes(msg.id, await readSkillAsync(readBytes, uri, reqProto)); }
+      if (typeof uri === "string" && uri.startsWith(UI_PREFIX)) { return cacheOk(msg.method, reqProto, wrapRes(msg.id, readAppResource(await readAppsFromAsync(readBytes), uri))); }
       const rel = fromResourceUri(uri);
-      return rel ? resourceReadResult(msg.id, uri, rel, await readCapped(rel)) : errResp(msg.id, -32602, "Invalid resource URI");
+      return rel ? cacheOk(msg.method, reqProto, resourceReadResult(msg.id, uri, rel, await readCapped(rel))) : errResp(msg.id, -32602, "Invalid resource URI");
     }
     if (msg.method === "tools/call") { const p = msg.params || {}; return typeof p.name === "string" ? okResp(msg.id, await callTool(p.name, p.arguments || {})) : errResp(msg.id, -32602, "Missing tool name"); }
     return errResp(msg.id, -32601, `Method not found: ${msg.method}`);

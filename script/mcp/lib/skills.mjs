@@ -1,5 +1,6 @@
 // Skills over MCP helper: reads /.well-known/agent-skills/index.json and skill://<name> (adr:modootoday/20261225163503).
 import { decodeUtf8, formatCappedBytes, hasControlOrBackslash, MAX_INDEX_BYTES, MAX_PAGE_BYTES, safePath } from "./utf8.mjs";
+import { withCacheMeta } from "./cache.mjs";
 
 export const SKILL_PREFIX = "skill://";
 export const SKILLS_INDEX_PATH = "/.well-known/agent-skills/index.json";
@@ -113,18 +114,18 @@ export function formatSkillRead(uri, rel, r) {
   return { contents: [{ uri, mimeType, text: formatCappedBytes(r.bytes, MAX_PAGE_BYTES, r.truncated) }] };
 }
 
-export function readSkillSync(readBytes, uri) {
+export function readSkillSync(readBytes, uri, version) {
   const name = parseSkillUri(uri);
   if (!name) { return { code: -32602, message: "Invalid skill URI" }; }
   const rel = resolveSkillPath(readSkillsFromSync(readBytes), name);
   const out = rel ? formatSkillRead(uri, rel, readBytes(rel, MAX_PAGE_BYTES)) : null;
-  return out ? { result: out } : { code: -32002, message: "Skill not found" };
+  return out ? { result: withCacheMeta(out, version) } : { code: -32002, message: "Skill not found" };
 }
 
-export async function readSkillAsync(readBytes, uri) {
+export async function readSkillAsync(readBytes, uri, version) {
   const name = parseSkillUri(uri);
   if (!name) { return { code: -32602, message: "Invalid skill URI" }; }
   const rel = resolveSkillPath(await readSkillsFromAsync(readBytes), name);
   const out = rel ? formatSkillRead(uri, rel, await readBytes(rel, MAX_PAGE_BYTES)) : null;
-  return out ? { result: out } : { code: -32002, message: "Skill not found" };
+  return out ? { result: withCacheMeta(out, version) } : { code: -32002, message: "Skill not found" };
 }
