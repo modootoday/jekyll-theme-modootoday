@@ -11,6 +11,22 @@ last_modified_at: 2026-12-29T23:27:23+00:00
 Every release, newest first, with the opening words of each change. The full entries, with the reasons and the decisions they cite, are in [CHANGELOG.md](https://github.com/modootoday/jekyll-theme-modootoday/blob/main/CHANGELOG.md); each version links its release on GitHub. To move a site to a newer release, read [Migrate and upgrade](../guides/upgrade.md). Feed readers can follow [this list as Atom](../changelog.xml), one entry per release, or [GitHub's releases feed](https://github.com/modootoday/jekyll-theme-modootoday/releases.atom).
 
 <!-- spec:docs-index:begin -->
+## 2.18
+
+### [2.18.0](https://github.com/modootoday/jekyll-theme-modootoday/releases/tag/v2.18.0) – 2026-12-30
+
+2.18.0 strengthens repository hygiene and contributor feedback loops by synchronizing package metadata, adding `bundle exec rake fix` (running all deterministic generators including doc timestamps and source…
+
+- **Added (4)**
+  - Add zero-JS code collapse, clean diff copy, and shared Ruby/Rust parity corpus
+  - Add MCP 2026-07-28 cache hints, weak ETag/304 handling, and progressive CSS reading-flow …
+  - Add rake fix, fast-gate, HTML5 duplicate-attribute checker, and Rust theme-shell parity
+  - Document 2.18 features across EN/KO/JA guides and references
+- **Fixed (3)**
+  - Merge external-link rel attributes without duplicates using strict Liquid 4.x syntax
+  - Sync package metadata and restore CLI reference table formatting
+  - Decompose Rust cli/render modules and refresh PillarUx feature key tracking
+
 ## 2.17
 
 ### [2.17.0](https://github.com/modootoday/jekyll-theme-modootoday/releases/tag/v2.17.0) – 2026-12-29

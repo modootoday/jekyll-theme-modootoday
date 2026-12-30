@@ -6,19 +6,24 @@ The content rules have their own version header (`md-components v1`) in [RULES.m
 
 ## [Unreleased]
 
+## [2.18.0] - 2026-12-30
+
+Visual: install pins update to `2.18.0` across docs home and install guides; docs `reference/changelog` gains the 2.18.0 entry; docs `configuration` gains the 2.18 option notes (`[!code collapse]`, `fast-gate`, MCP caching, Rust `--theme-shell` parity); no unintended visual changes to existing starter demos.
+
+2.18.0 strengthens repository hygiene and contributor feedback loops by synchronizing package metadata, adding `bundle exec rake fix` (running all deterministic generators including doc timestamps and source revisions), adding `script/ci/fast-gate` (mirrored in `script/hooks/pre-push`), and introducing the stdlib-only HTML5 duplicate-attribute checker `lib/modootoday/check/page/a11y/dup_attrs.rb`. It fixes duplicate `rel="noopener noreferrer"` attribute emission in `_includes/modootoday/links/content.html` using standard Liquid 4.x strict-mode compatible attribute merging (without parenthesized filter arguments), moves robots meta checks under `lib/modootoday/check/page/robots/meta.rb`, and updates `PillarUx::FEATURE_KEYS` with `code_annotations`, `code_line_numbers`, and `doc_feedback`. For authoring DX and platform parity, it adds zero-JS strict-CSP `[!code collapse]` / `[!code collapse:<label>]` / `[!code collapse:end]` blocks across Liquid, Rust, and CSS with clean diff/collapse copy in `code-copy.js` (`extractCodeText(pre)`) backed by a shared 18-case golden parity corpus run by both Ruby and Rust; adds runtime-agnostic MCP `2026-07-28` cache hints (`ttlMs`, `cacheScope: "public"`) and weak `ETag` / `304` handling in `script/mcp/lib/cache.mjs` plus progressive CSS `reading-flow: grid-rows` and `::target-text` / `forced-colors` styling; and decomposes Rust `cli/src/{http/,config_read/}` and `render/src/theme/` while bringing `webmcp`, `doc_feedback`, and `page_actions.open_in` parity to standalone `--theme-shell`.
+
 ### Added
 
-- Add zero-JS collapse, clean diff copy, and shared parity corpus
-- Add 2026-07-28 cache hints, weak ETag/304, and CSS reading-flow/target-text
-- Decompose cli/render modules and add theme-shell parity
-- Document v2.18.0 features and promote ADRs
+- Add zero-JS code collapse, clean diff copy, and shared Ruby/Rust parity corpus
+- Add MCP 2026-07-28 cache hints, weak ETag/304 handling, and progressive CSS reading-flow and target-text
+- Add rake fix, fast-gate, HTML5 duplicate-attribute checker, and Rust theme-shell parity
+- Document 2.18 features across EN/KO/JA guides and references
 
 ### Fixed
 
-- Sync package metadata, add fast-gate, and guard duplicate HTML attributes
-- Resolve verifier-r1 P1 and P2 findings
-- Close verifier-r2 P2 notes and restore CLI table
-- Avoid parenthesized Liquid filter args
+- Merge external-link rel attributes without duplicates using strict Liquid 4.x syntax
+- Sync package metadata and restore CLI reference table formatting
+- Decompose Rust cli/render modules and refresh PillarUx feature key tracking
 
 ## [2.17.0] - 2026-12-29
 
@@ -1298,7 +1303,8 @@ Internal development milestones, never released. They are all part of 1.0.0.
 - Example: `sass.silence_deprecations: [import]` for Dart Sass; `llms.txt` per language generated instead of hand-written.
 - Raw `<name>.md` copies in `_site` on GitHub Pages: caused by content files without front matter (rendered by `jekyll-optional-front-matter` and also copied). Front matter is now required and checked.
 
-[Unreleased]: https://github.com/modootoday/jekyll-theme-modootoday/compare/v2.17.0...HEAD
+[Unreleased]: https://github.com/modootoday/jekyll-theme-modootoday/compare/v2.18.0...HEAD
+[2.18.0]: https://github.com/modootoday/jekyll-theme-modootoday/releases/tag/v2.18.0
 [2.17.0]: https://github.com/modootoday/jekyll-theme-modootoday/releases/tag/v2.17.0
 [2.16.0]: https://github.com/modootoday/jekyll-theme-modootoday/releases/tag/v2.16.0
 [2.15.0]: https://github.com/modootoday/jekyll-theme-modootoday/releases/tag/v2.15.0
