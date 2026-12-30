@@ -138,10 +138,10 @@ Build-engine flags, the stdlib `jekyll-modootoday-native` manager, and the optio
 | --- | --- |
 | `jekyll-modootoday-native install [--version=X.Y.Z] [--target=T] [--dest=DIR] [--no-attest]` | download, fail-closed `SHA256SUMS` + Sigstore verify, and safely extract into `.jekyll-cache/jekyll-theme-modootoday/native/vX.Y.Z/<target>/` |
 | `jekyll-modootoday-native doctor [--src=DIR]` | print Ruby, YJIT, target, resolved lib/bin, FFI `ABI_VERSION`, and `modootoday.build` status |
-- `modootoday-check` also runs `lib/modootoday/check/page/a11y/dup_attrs.rb` (stdlib-only HTML5 duplicate-attribute guard wired into `a11y/content.rb`), keeps robots meta checks under `lib/modootoday/check/page/robots/meta.rb`, and tracks `code_annotations`, `code_line_numbers`, and `doc_feedback` in `PillarUx::FEATURE_KEYS`.
-- **Contributor gates (2.18)**: `bundle exec rake fix` runs all deterministic generators once (`components-build --write`, `schema/generate.rb --write`, `css-manifest.mjs --write`, `esm-manifest.mjs --write`, `i18n-build`, `readme-commands`, `docs-index`, `changelog`). `sh script/ci/fast-gate` runs all build-free checks without a full Jekyll site build (also mirrored in `script/hooks/pre-push`).
-
 | `jekyll-modootoday-native path [--version=X.Y.Z] [--dest=DIR]` | print resolved native library/binary paths |
+
+- `modootoday-check` also runs `lib/modootoday/check/page/a11y/dup_attrs.rb` (stdlib-only HTML5 duplicate-attribute guard wired into `a11y/content.rb`), keeps robots meta checks under `lib/modootoday/check/page/robots/meta.rb`, and tracks `code_annotations`, `code_line_numbers`, and `doc_feedback` in `PillarUx::FEATURE_KEYS`.
+- **Contributor gates (2.18)**: `bundle exec rake fix` runs all deterministic generators once (`components-build --write`, `schema/generate.rb --write`, `css-manifest.mjs --write`, `esm-manifest.mjs --write`, `i18n-build`, `readme-commands`, `docs-index`, `exe/modootoday-stubs docs --last-modified --write`, `exe/modootoday-stubs docs --source-revs --write`, `changelog`). `sh script/ci/fast-gate` runs all build-free checks without a full Jekyll site build (also mirrored in `script/hooks/pre-push`).
 
 - `jekyll-modootoday` (optional native binary from the 4-target `jekyll-theme-modootoday-native` release archive):
 

@@ -2,7 +2,7 @@
 lang: ja
 permalink: /ja/reference/cli/
 translation_of: true
-source_rev: sha256:badbe2af1046
+source_rev: sha256:07ce3b8c51f5
 nav_order: 20
 title: コマンドライン
 description: modootoday-check、modootoday-stubs、modootoday-marketplace のすべてのオプションと各終了コードの意味をまとめます。
@@ -145,10 +145,10 @@ last_modified_at: 2026-12-30T11:02:57+00:00
 | --- | --- |
 | `jekyll-modootoday-native install [--version=X.Y.Z] [--target=T] [--dest=DIR] [--no-attest]` | フェイルクローズの `SHA256SUMS` + Sigstore 検証後、`.jekyll-cache/jekyll-theme-modootoday/native/vX.Y.Z/<target>/` へ安全に展開 |
 | `jekyll-modootoday-native doctor [--src=DIR]` | Ruby、YJIT、ターゲット、解決されたライブラリ・バイナリ、FFI `ABI_VERSION`、`modootoday.build` 状態を表示 |
-- `modootoday-check` は `lib/modootoday/check/page/a11y/dup_attrs.rb`（標準ライブラリの HTML5 重複属性チェッカー、`a11y/content.rb` に接続）も実行し、robots メタ検査は `lib/modootoday/check/page/robots/meta.rb` に配置し、`PillarUx::FEATURE_KEYS` で `code_annotations`・`code_line_numbers`・`doc_feedback` を追跡します。
-- **コントリビューター向けゲート（2.18）**: `bundle exec rake fix` はすべての決定論的ジェネレーター（`components-build --write`、`schema/generate.rb --write`、`css-manifest.mjs --write`、`esm-manifest.mjs --write`、`i18n-build`、`readme-commands`、`docs-index`、`changelog`）をまとめて実行します。`sh script/ci/fast-gate` は Jekyll サイト全体ビルドなしで実行できるすべての検査を走らせます（`script/hooks/pre-push` にも反映済み）。
-
 | `jekyll-modootoday-native path [--version=X.Y.Z] [--dest=DIR]` | 解決されたネイティブライブラリ・バイナリのパスを表示 |
+
+- `modootoday-check` は `lib/modootoday/check/page/a11y/dup_attrs.rb`（標準ライブラリの HTML5 重複属性チェッカー、`a11y/content.rb` に接続）も実行し、robots メタ検査は `lib/modootoday/check/page/robots/meta.rb` に配置し、`PillarUx::FEATURE_KEYS` で `code_annotations`・`code_line_numbers`・`doc_feedback` を追跡します。
+- **コントリビューター向けゲート（2.18）**: `bundle exec rake fix` はすべての決定論的ジェネレーター（`components-build --write`、`schema/generate.rb --write`、`css-manifest.mjs --write`、`esm-manifest.mjs --write`、`i18n-build`、`readme-commands`、`docs-index`、`exe/modootoday-stubs docs --last-modified --write`、`exe/modootoday-stubs docs --source-revs --write`、`changelog`）をまとめて実行します。`sh script/ci/fast-gate` は Jekyll サイト全体ビルドなしで実行できるすべての検査を走らせます（`script/hooks/pre-push` にも反映済み）。
 
 - `jekyll-modootoday`（4 ターゲット `jekyll-theme-modootoday-native` リリースアーカイブの任意ネイティブバイナリ）:
 

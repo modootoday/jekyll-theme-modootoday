@@ -208,12 +208,16 @@ class HtmlDupAttrAndLinksTest < Minitest::Test
       '<a href="https://docs.example.org/ok">E</a>',
       '<a href="https://example.org" TARGET="_BLANK">F</a>',
       "<a\nhref=\"https://example.org\" target='_blank'>G</a>",
+      '<a href="https://example.org" REL="nofollow" title="new-window">H</a>',
+      "<a href=\"https://example.org\" rel='nofollow' title=\"new-window\">I</a>",
     ].join("\n")
-    out = filter_content(inputs, ext_new_window: true, url: "https://docs.example.org")
+    out = filter_content(inputs, ext_new_window: true, url: "https://docs.example.org/")
     ctx = Ctx.new([], [])
     Modootoday::Check::DupAttrs.scan(ctx, "links.html", out)
     assert_empty ctx.errs, "unexpected dup attrs: #{ctx.errs.inspect}\n#{out}"
     assert_includes out, 'rel="nofollow noopener noreferrer"'
+    assert_includes out, 'REL="nofollow noopener noreferrer"'
+    assert_includes out, "rel='nofollow noopener noreferrer'"
     refute_includes out, 'title="new-window"'
     assert_match(%r{<a href="https://docs\.example\.org\.evil\.test/x"[^>]*target="_blank"}, out)
     refute_match(%r{<a href="https://docs\.example\.org/ok"[^>]*target="_blank"}, out)
