@@ -31,7 +31,10 @@ pub(crate) fn parse_accept_encoding_q(hdr: &str) -> (f32, f32) {
             _ => {}
         }
     }
-    (if br_blocked { 0.0 } else { br_q }, if gz_blocked { 0.0 } else { gz_q })
+    (
+        if br_blocked { 0.0 } else { br_q },
+        if gz_blocked { 0.0 } else { gz_q },
+    )
 }
 
 /// Returns `(sidecar_path, encoding_token, sidecar_exists)` for safe non-symlink `.br`/`.gz` sidecars.
