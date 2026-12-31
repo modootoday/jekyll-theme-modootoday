@@ -27,12 +27,12 @@ module Modootoday
           return usage("unsupported import kind #{kind.inspect} (expected #{PLATFORMS.keys.join('|')})") unless adapter
           return usage("missing import source directory #{from_dir}") unless from_dir
 
-          raw_from = from_dir.sub(%r{/+\z}, "")
+          raw_from = strip_slashes(from_dir)
           return usage("symlink import source rejected") if File.symlink?(raw_from)
           return usage("missing import source directory #{from_dir}") unless File.directory?(raw_from)
           check_ancestors_no_symlink(raw_from)
 
-          raw_dst = dst_src.to_s.sub(%r{/+\z}, "")
+          raw_dst = strip_slashes(dst_src.to_s)
           raise DataError, "symlink destination rejected" if File.symlink?(raw_dst)
           check_ancestors_no_symlink(raw_dst)
           dst_root = File.expand_path(raw_dst)
@@ -49,6 +49,12 @@ module Modootoday
         rescue DataError => e
           warn("modootoday-stubs: #{e.message}")
           3
+        end
+
+        def strip_slashes(path)
+          out = path.to_s.dup
+          out.chop! while out.length > 1 && out.end_with?("/")
+          out
         end
 
         def parse_spec(spec)
