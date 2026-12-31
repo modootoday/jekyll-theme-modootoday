@@ -11,6 +11,22 @@ last_modified_at: 2026-12-31T03:19:22+00:00
 Every release, newest first, with the opening words of each change. The full entries, with the reasons and the decisions they cite, are in [CHANGELOG.md](https://github.com/modootoday/jekyll-theme-modootoday/blob/main/CHANGELOG.md); each version links its release on GitHub. To move a site to a newer release, read [Migrate and upgrade](../guides/upgrade.md). Feed readers can follow [this list as Atom](../changelog.xml), one entry per release, or [GitHub's releases feed](https://github.com/modootoday/jekyll-theme-modootoday/releases.atom).
 
 <!-- spec:docs-index:begin -->
+## 2.20
+
+### [2.20.0](https://github.com/modootoday/jekyll-theme-modootoday/releases/tag/v2.20.0) – 2026-12-31
+
+2.20.0 reclaims `702 B` gzip (`-12.0%`) in `modootoday-components.css` (`5,866 -> 5,164 B` / `5,888 B` cap) by moving demo-only `showcase` styles to conditional loading, and ships zero-dependency deterministic…
+
+- **Added (3)**
+  - Add zero-dependency `script/assets/minify-site.mjs` and `script/assets/precompress.mjs`
+  - Add opt-in native `jekyll-modootoday build --minify-html` and loopback `serve` `.br`/`.gz` …
+  - Add `actions/cache@v5` with prefix `restore-keys` for Playwright browsers across CI …
+- **Changed (4)**
+  - Move `showcase` stylesheet from `modootoday-components.css` to conditional `css` loading
+  - Replace `| pop` in `image-dims.html` with pure Liquid 4.0.4 array slicing for standalone …
+  - Harden `test/system/site/install-browser.sh` with cache-hit `install-deps` fast path …
+  - Update EN/KO/JA `roadmap`, `upgrade`, `cli`, and `compression-dictionaries-and-ide` …
+
 ## 2.19
 
 ### [2.19.1](https://github.com/modootoday/jekyll-theme-modootoday/releases/tag/v2.19.1) – 2026-12-31

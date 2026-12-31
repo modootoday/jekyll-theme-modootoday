@@ -6,9 +6,24 @@ The content rules have their own version header (`md-components v1`) in [RULES.m
 
 ## [Unreleased]
 
+## [2.20.0] - 2026-12-31
+
+Visual: install pins update to `2.20.0` across docs home and install guides; non-demo sites omit `showcase` CSS from `modootoday-components.css` (demo sites load `modootoday/chrome/showcase.css` conditionally with identical rendering).
+
+2.20.0 reclaims `702 B` gzip (`-12.0%`) in `modootoday-components.css` (`5,866 -> 5,164 B` / `5,888 B` cap) by moving demo-only `showcase` styles to conditional loading, and ships zero-dependency deterministic post-build minification (`script/assets/minify-site.mjs`) and Brotli q11 / Gzip L9 sidecar generation (`script/assets/precompress.mjs`), reducing a `docs/_site` scratch copy from `29.79 MB` raw / `5.95 MB` gz to `4.72 MB` br (`-84.1%` vs raw, `-20.6%` vs gz). The optional native CLI adds `build --minify-html` (UTF-8-safe byte-slice parsing, 16 MiB cap, verbatim HTML/SVG elements) and loopback `serve` `.br`/`.gz` negotiation honoring RFC 9110 `Accept-Encoding` q-values with `Vary: Accept-Encoding` and symlink rejection. It also replaces Jekyll's `| pop` filter in `image-dims.html` with pure Liquid 4.0.4 slicing and hardens CI Playwright installs with `actions/cache@v5`, prefix `restore-keys`, `timeout -k 10`, and `DPkg::Lock::Timeout=180` lock waiting.
+
 ### Added
 
-- Add compression pipeline and CI Playwright hardening
+- Add zero-dependency `script/assets/minify-site.mjs` (HTML/SVG/JS minifier preserving verbatim elements and inline spacing) and `script/assets/precompress.mjs` (deterministic Brotli q11 and Gzip L9 sidecars)
+- Add opt-in native `jekyll-modootoday build --minify-html` and loopback `serve` `.br`/`.gz` negotiation (`Vary: Accept-Encoding`, RFC 9110 q-values, symlink rejection)
+- Add `actions/cache@v5` with prefix `restore-keys` for Playwright browsers across CI, visual, starters, and figures workflows
+
+### Changed
+
+- Move `showcase` stylesheet from `modootoday-components.css` to conditional `css` loading (`5,164 / 5,888 B` gzip, `724 B` headroom)
+- Replace `| pop` in `image-dims.html` with pure Liquid 4.0.4 array slicing for standalone Liquid compatibility
+- Harden `test/system/site/install-browser.sh` with cache-hit `install-deps` fast path, `timeout -k 10`, `DPkg::Lock::Timeout=180`, and 3-attempt retries
+- Update EN/KO/JA `roadmap`, `upgrade`, `cli`, and `compression-dictionaries-and-ide` documentation
 
 ## [2.19.1] - 2026-12-31
 
@@ -1341,7 +1356,8 @@ Internal development milestones, never released. They are all part of 1.0.0.
 - Example: `sass.silence_deprecations: [import]` for Dart Sass; `llms.txt` per language generated instead of hand-written.
 - Raw `<name>.md` copies in `_site` on GitHub Pages: caused by content files without front matter (rendered by `jekyll-optional-front-matter` and also copied). Front matter is now required and checked.
 
-[Unreleased]: https://github.com/modootoday/jekyll-theme-modootoday/compare/v2.19.1...HEAD
+[Unreleased]: https://github.com/modootoday/jekyll-theme-modootoday/compare/v2.20.0...HEAD
+[2.20.0]: https://github.com/modootoday/jekyll-theme-modootoday/releases/tag/v2.20.0
 [2.19.1]: https://github.com/modootoday/jekyll-theme-modootoday/releases/tag/v2.19.1
 [2.19.0]: https://github.com/modootoday/jekyll-theme-modootoday/releases/tag/v2.19.0
 [2.18.0]: https://github.com/modootoday/jekyll-theme-modootoday/releases/tag/v2.18.0
