@@ -26,7 +26,7 @@ Three concrete payload and reliability bottlenecks remain in `v2.19.1`:
 3. **Zero-dependency deterministic precompressor (`script/assets/precompress.mjs`)**: Emit byte-deterministic `.br` (Brotli quality 11, text mode) and `.gz` (gzip level 9, zeroed mtime, OS=3) sidecars using Node `node:zlib` only when savings are `>= 5%` and `>= 64 B`, skipping incompressible binaries and symlinks.
 4. **Rust serving & HTML minifier**: Add `crates/jekyll-modootoday-cli/src/http/encoding.rs` to serve `.br`/`.gz` sidecars honoring RFC 9110 `Accept-Encoding` q-values (case-insensitive) with `Vary: Accept-Encoding` (rejecting symlinks), plus opt-in `--minify-html` via `crates/jekyll-modootoday-render/src/minify.rs` (byte-slice ASCII checks, 16 MiB cap, verbatim HTML/SVG elements) with zero new Cargo dependencies and `#![forbid(unsafe_code)]`.
 5. **Pure Liquid 4.0.4 `image-dims.html`**: Replace `| pop` with pure Liquid array slicing (`size | minus: 1` + `slice: 0, n`) so `image_dims_test.rb` passes standalone without `-rjekyll`.
-6. **CI Chromium hardening**: Add `actions/cache@v4` for `~/.cache/ms-playwright` across workflows and update `test/system/site/install-browser.sh` with `PLAYWRIGHT_DOWNLOAD_CONNECTION_TIMEOUT`, cache-hit `install-deps` fast path, `timeout`, and 3-attempt retry logic.
+6. **CI Chromium hardening**: Add `actions/cache@v5` for `~/.cache/ms-playwright` across workflows and update `test/system/site/install-browser.sh` with `PLAYWRIGHT_DOWNLOAD_CONNECTION_TIMEOUT`, cache-hit `install-deps` fast path, `timeout -k 10`, dpkg lock wait, and 3-attempt retry logic.
 
 ## Consequences
 

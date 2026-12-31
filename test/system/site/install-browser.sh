@@ -18,10 +18,16 @@ disable_ms_apt() {
   done < <(grep -l "packages.microsoft.com" /etc/apt/sources.list.d/* 2>/dev/null || true)
 }
 
+wait_apt_lock() {
+  if command -v apt-get >/dev/null 2>&1; then
+    sudo apt-get -o DPkg::Lock::Timeout=180 -qq check >/dev/null 2>&1 || true
+  fi
+}
+
 run_with_timeout() {
   local secs="$1"; shift
   if command -v timeout >/dev/null 2>&1; then
-    timeout "$secs" "$@"
+    timeout -k 10 "$secs" "$@"
   else
     "$@"
   fi
@@ -29,19 +35,22 @@ run_with_timeout() {
 
 if has_cached_browser; then
   echo "install-browser: cache hit for ${browser}; installing OS deps only" >&2
-  if run_with_timeout 180 npx playwright install-deps "$browser"; then
+  if run_with_timeout 300 npx playwright install-deps "$browser"; then
     exit 0
   fi
+  wait_apt_lock
   disable_ms_apt
-  run_with_timeout 180 npx playwright install-deps "$browser" && exit 0
+  run_with_timeout 300 npx playwright install-deps "$browser" && exit 0
   echo "install-browser: install-deps failed on cache hit; falling back to full install" >&2
+  wait_apt_lock
 fi
 
 for attempt in 1 2 3; do
-  if run_with_timeout 240 npx playwright install --with-deps "$browser"; then
+  if run_with_timeout 360 npx playwright install --with-deps "$browser"; then
     exit 0
   fi
   echo "install-browser: attempt ${attempt}/3 failed for ${browser}" >&2
+  wait_apt_lock
   if [ "$attempt" -eq 1 ]; then
     disable_ms_apt
   fi
