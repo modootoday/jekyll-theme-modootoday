@@ -6,7 +6,7 @@ source_rev: sha256:9f0ada5ec73c
 nav_order: 50
 title: 로드맵
 description: 테마가 지금 지원하는 것, 동작하는 환경과 버전, 다음에 계획한 작업의 주제를 정리합니다. 작업 진행은 저장소의 이슈에서 따라갈 수 있습니다.
-last_modified_at: 2026-12-31T05:18:09+00:00
+last_modified_at: 2026-12-31T14:33:49+00:00
 ---
 # 로드맵
 
@@ -28,6 +28,7 @@ last_modified_at: 2026-12-31T05:18:09+00:00
 
 ### 최근 릴리스
 
+- **`2.21.0`:** 테마 사용자 지정기 v2(DTCG `2025.10` 내보내기, `#hash` 공유 URL, WCAG 대비 배지, 헤더·검색 미리보기), `openapi-try` v2(휘발성 인증, cURL 마스킹, JSON 트리, 지표, 순수 Markdown 스키마 트리), 선택형 검색 팔레트 Ask-AI 스트리밍(`ai_search.palette`, `stream`, `allow_origins`), 재사용 PR doc-drift 워크플로, 네이티브 `--theme-shell` `home`·`hub`·`blog`·`news` 패리티, 다중 플랫폼 `--import=` 마이그레이터(MkDocs·Just the Docs·Chirpy·Docusaurus), 오프라인 `modootoday-init` CLI.
 - **`2.20.0`:** 조건부 `showcase` 스타일시트 분리(`modootoday-components.css` 약 886 B gzip 절감), 무의존성 HTML/SVG/JS 축소기 및 Brotli q11/Gzip L9 사전 압축 생성기, 네이티브 `--minify-html` 빌드 옵션, 루프백 `.br`/`.gz` 협상(`Vary: Accept-Encoding`), 순수 Liquid 4.0.4 `image-dims`, Playwright CI 캐시·재시도 강화.
 - **`2.19.1`:** 레이아웃 전역 `image_dims` 자동 주입 및 스타터 히어로 배너 크기 보강(zero-CLS).
 - **`2.19.0`:** `url:` 보유 상단 그룹 1클릭 직행 링크, 간결한 README 요약 표, CSP 안전 문서 SVG 3종, 경량 EN/KO/JA 문서, 자동 문서 비대화 린트.

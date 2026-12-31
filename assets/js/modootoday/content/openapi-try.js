@@ -1,108 +1,116 @@
-// Opt-in click-to-run OpenAPI facade (adr:modootoday/20261224084502). Strict CSP, Trusted Types clean, zero initial network.
-const METHODS = new Set(["GET", "HEAD", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"]);
-const BLOCKED_HDR = /^(?:host|cookie|origin|referer|content-length|proxy-|sec-)/i;
-const DEFAULT_TIMEOUT = 10000;
-const MAX_TIMEOUT = 30000;
-const DEFAULT_BYTES = 65536;
-const MAX_BYTES = 262144;
+// Opt-in click-to-run OpenAPI v2 facade (adr:modootoday/20261231050002).
+// Reuses api/{http-client,json-tree,session-auth}.js; memory-only auth, latency/size metrics, DOM-only JSON tree.
+import { ALLOWED_METHODS, formatCurl, sendApiRequest, validateApiUrl } from "../api/http-client.js";
+import { renderJsonTree, safeJsonParse } from "../api/json-tree.js";
+import { createSessionAuth } from "../api/session-auth.js";
 
-export function validateTarget(raw, { sameOrigin = false, pageOrigin = "" } = {}) {
-  if (typeof raw !== "string" || !raw.trim() || /[\x00-\x1f\x7f]/.test(raw)) { return null; }
-  let url;
-  try { url = new URL(raw.trim()); } catch { return null; }
-  if (url.protocol !== "https:" || url.username || url.password) { return null; }
-  if (sameOrigin && pageOrigin && url.origin !== pageOrigin) { return null; }
-  return url.href;
+export const validateTarget = validateApiUrl;
+
+function redactCurl(method, url, headers, body, authKey) {
+  const safe = { ...headers };
+  const targetKey = authKey ? authKey.toLowerCase() : "";
+  for (const k of Object.keys(safe)) {
+    const lk = k.toLowerCase();
+    if (lk === "authorization" || (targetKey && lk === targetKey)) { safe[k] = "<redacted>"; }
+  }
+  return formatCurl(method, url, safe, body);
 }
 
-function safeHeaders(raw) {
-  const out = {};
-  if (!raw) { return out; }
-  let parsed;
-  try { parsed = JSON.parse(raw); } catch { return out; }
-  if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) { return out; }
-  for (const [k, v] of Object.entries(parsed)) {
-    if (!k || BLOCKED_HDR.test(k) || /[\r\n\0:]/.test(k) || typeof v !== "string" || /[\r\n\0]/.test(v)) { continue; }
-    out[k] = v;
-  }
-  return out;
-}
-
-function clamp(val, fallback, max) {
-  const n = Number(val);
-  return Number.isFinite(n) && n > 0 ? Math.min(max, Math.floor(n)) : fallback;
-}
-
-async function readCap(res, max) {
-  if (Number(res.headers?.get?.("content-length")) > max && res.body?.cancel) {
-    return res.body.cancel().then(() => `[response exceeded ${max} bytes]`);
-  }
-  if (!res.body?.getReader) {
-    const t = await res.text();
-    return t.length > max ? `${t.slice(0, max)}\n[truncated]` : t;
-  }
-  const r = res.body.getReader(), d = new TextDecoder();
-  let t = "", n = 0;
-  try {
-    for (;;) {
-      const { done, value: v } = await r.read();
-      if (done) return t + d.decode();
-      if (n + v.byteLength > max) {
-        t += d.decode(v.subarray(0, max - n));
-        await r.cancel();
-        return `${t}\n[truncated]`;
-      }
-      t += d.decode(v, { stream: true });
-      n += v.byteLength;
-    }
-  } finally { r.releaseLock?.(); }
+function bindAuth(box, auth) {
+  const typeSel = box.querySelector("[data-openapi-auth-type]");
+  const nameIn = box.querySelector("[data-openapi-auth-name]");
+  const valIn = box.querySelector("[data-openapi-auth-value]");
+  const clearBtn = box.querySelector("[data-openapi-auth-clear]");
+  if (!typeSel && !valIn) { return () => ""; }
+  const sync = () => {
+    const type = typeSel?.value || "none";
+    if (type === "none") { auth.clear(); if (valIn) { valIn.value = ""; } return; }
+    auth.set({ type, headerName: nameIn?.value || "X-API-Key", value: valIn?.value || "", persistSession: false });
+  };
+  typeSel?.addEventListener("change", sync);
+  nameIn?.addEventListener("input", sync);
+  valIn?.addEventListener("input", sync);
+  clearBtn?.addEventListener("click", () => {
+    auth.clear();
+    if (typeSel) { typeSel.value = "none"; }
+    if (valIn) { valIn.value = ""; }
+  });
+  return () => {
+    const st = auth.get();
+    if (st.type === "bearer") { return "Authorization"; }
+    if (st.type === "apikey") { return st.headerName || "X-API-Key"; }
+    return "";
+  };
 }
 
 export function init(root) {
-  const doc = root.ownerDocument || root;
-  const win = doc.defaultView;
+  const doc = root.ownerDocument || root, win = doc.defaultView;
   if (!win?.fetch) { return; }
-  root.querySelectorAll("[data-openapi-try]").forEach((box) => {
+  root.querySelectorAll("[data-openapi-try]").forEach((box, idx) => {
     if (box.dataset.openapiReady) { return; }
     box.dataset.openapiReady = "1";
-    const btn = box.querySelector("[data-openapi-run]") || box.appendChild(Object.assign(doc.createElement("button"), { type: "button", textContent: box.dataset.labelRun || "Run" }));
-    const cancelBtn = box.querySelector("[data-openapi-cancel]") || box.appendChild(Object.assign(doc.createElement("button"), { type: "button", className: "mt-api-cancel", textContent: box.dataset.labelCancel || "Cancel" }));
+    const d = box.dataset;
+    const auth = createSessionAuth(win, d.authScope || `mt-openapi-auth-${idx}`);
+    const authKey = bindAuth(box, auth);
+    const btn = box.querySelector("[data-openapi-run]") || box.appendChild(Object.assign(doc.createElement("button"), { type: "button", textContent: d.labelRun || "Run" }));
+    const cancelBtn = box.querySelector("[data-openapi-cancel]") || box.appendChild(Object.assign(doc.createElement("button"), { type: "button", className: "mt-api-cancel", textContent: d.labelCancel || "Cancel" }));
     cancelBtn.hidden = true;
+    const copyBtn = box.querySelector("[data-openapi-copy]");
+    const metaEl = box.querySelector("[data-openapi-meta]");
+    const curlEl = box.querySelector("[data-openapi-curl]");
     const out = box.querySelector("[data-openapi-out]") || box.appendChild(Object.assign(doc.createElement("pre"), { className: "mt-openapi-out" }));
     out.setAttribute("aria-live", "polite"); out.setAttribute("dir", "ltr");
-    let activeCtrl = null;
-    cancelBtn.addEventListener("click", () => activeCtrl?.abort());
+    let lastBody = "", activeCtrl = null, cancelled = false;
+    cancelBtn.addEventListener("click", () => { cancelled = true; activeCtrl?.abort(); });
+    copyBtn?.addEventListener("click", () => { if (lastBody) { win.navigator?.clipboard?.writeText?.(lastBody).catch?.(() => {}); } });
+
     btn.addEventListener("click", async () => {
-      const method = String(box.dataset.method || "GET").toUpperCase();
-      if (!METHODS.has(method)) { out.textContent = `Blocked method: ${method}`; return; }
-      const target = validateTarget(box.dataset.url || "", {
-        sameOrigin: box.dataset.sameOrigin === "true" || box.dataset.sameOrigin === "",
+      const method = String(d.method || "GET").toUpperCase();
+      if (!ALLOWED_METHODS.has(method)) { out.textContent = `Blocked method: ${method}`; return; }
+      const target = validateTarget(d.url || "", {
+        sameOrigin: d.sameOrigin === "true" || d.sameOrigin === "",
         pageOrigin: win.location?.origin || "",
       });
       if (!target) { out.textContent = "Blocked URL: requires https:// without credentials (or same origin)"; return; }
-      const timeoutMs = clamp(box.dataset.timeoutMs, DEFAULT_TIMEOUT, MAX_TIMEOUT);
-      const maxBytes = clamp(box.dataset.maxBytes, DEFAULT_BYTES, MAX_BYTES);
+      const hdrs = { ...(() => { try { return JSON.parse(d.headers || "{}"); } catch { return {}; } })(), ...auth.headers() };
+      const st = auth.get();
+      let reqUrl = target;
+      if (st.type === "apikey-query" && st.value) {
+        const u = new URL(target);
+        u.searchParams.set(box.querySelector("[data-openapi-auth-name]")?.value || "api_key", st.value);
+        reqUrl = u.href;
+      }
+      if (curlEl) { curlEl.textContent = redactCurl(method, target, hdrs, d.body || "", authKey()); }
       const ctrl = typeof AbortController === "function" ? new AbortController() : null;
-      activeCtrl = ctrl;
-      const timer = ctrl ? win.setTimeout(() => ctrl.abort(), timeoutMs) : null;
-      btn.disabled = true; cancelBtn.hidden = false;
-      out.textContent = "Running…";
+      activeCtrl = ctrl; cancelled = false;
+      btn.disabled = true; cancelBtn.hidden = false; out.textContent = "Running…";
       try {
-        const opts = { method, headers: safeHeaders(box.dataset.headers), credentials: "omit", signal: ctrl?.signal };
-        if (box.dataset.body && method !== "GET" && method !== "HEAD") { opts.body = box.dataset.body; }
-        const res = await win.fetch(target, opts);
-        const body = await readCap(res, maxBytes);
-        const ctype = res.headers?.get?.("content-type") || "";
-        const head = ctype ? `${res.status} ${res.statusText || ""}\ncontent-type: ${ctype}` : `${res.status} ${res.statusText || ""}`;
-        out.textContent = `${head.trim()}\n\n${body}`;
+        const res = await sendApiRequest(win, { method, url: reqUrl, headers: hdrs, body: d.body || "", timeoutMs: d.timeoutMs, maxBytes: d.maxBytes, signal: ctrl?.signal });
+        lastBody = res.body;
+        const size = res.body.length;
+        const head = `${res.status} ${res.statusText || ""}`.trim();
+        const tag = res.truncated ? " [truncated]" : "";
+        if (metaEl) {
+          metaEl.textContent = `${head} · ${res.durationMs}ms · ${size} B${tag}`;
+          metaEl.dataset.statusClass = res.status >= 500 ? "5xx" : res.status >= 400 ? "4xx" : "2xx";
+        }
+        const parsed = !res.truncated && res.contentType.includes("json") ? safeJsonParse(res.body) : { ok: false };
+        out.textContent = "";
+        if (parsed.ok) {
+          const summary = doc.createElement("div");
+          summary.textContent = `${head} · ${res.durationMs}ms · ${size} B`;
+          out.append(summary, renderJsonTree(doc, parsed.value));
+        } else {
+          const ct = res.contentType ? `\ncontent-type: ${res.contentType}` : "";
+          out.textContent = `${head}${ct}\n\n${res.body}${tag ? `\n${tag.trim()}` : ""}`;
+        }
       } catch (err) {
-        out.textContent = err?.name === "AbortError" ? `Request timed out after ${timeoutMs}ms` : `Request failed: ${err?.message || "network error"}`;
+        out.textContent = err?.name === "AbortError" ? (cancelled ? "Request cancelled" : "Request timed out") : `Request failed: ${err?.message || "network error"}`;
       } finally {
-        if (timer != null) { win.clearTimeout(timer); }
         activeCtrl = null; cancelBtn.hidden = true; btn.disabled = false;
       }
     });
   });
 }
 
-init(document);
+if (typeof document !== "undefined") { init(document); }

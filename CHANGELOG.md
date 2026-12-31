@@ -6,6 +6,10 @@ The content rules have their own version header (`md-components v1`) in [RULES.m
 
 ## [Unreleased]
 
+### Added
+
+- Customizer v2, openapi-try v2, ask palette, doc-drift, native layouts, migrator, init
+
 ## [2.20.0] - 2026-12-31
 
 Visual: install pins update to `2.20.0` across docs home and install guides; non-demo sites omit `showcase` CSS from `modootoday-components.css` (demo sites load `modootoday/chrome/showcase.css` conditionally with identical rendering).

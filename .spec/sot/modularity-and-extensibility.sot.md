@@ -33,7 +33,7 @@ Canonical inventory of the theme's extension contracts and modularization bounda
 - **Per-file gzip budgets**: every shipped CSS and JS file carries a row and cap (`measured * 1.1`, rounded up to 128 B) in `_includes/modootoday/assets/registry.html`, enforced by `test/system/audit/budgets/modules.mjs` and `test/theme/assets/sheet_caps_test.rb`.
 - **Split stylesheets and partial namespaces**: core holds tokens, reset, shell, and header (`adr:modootoday/20261104053143`); new partials go directly to `_sass/modootoday/components/<ns>/_<id>.scss` (`adr:modootoday/20261105075436`); legacy paths stay compatible in `2.x` with deprecation warnings (`lib/modootoday/check/source/stylesheets.rb`).
 - **Dual-stack Sass portability**: `@import` only (no `@use`/`@forward`, no `@supports selector()`, no Dart-only module calls), interpolated custom properties (`--x: #{$v}`).
-- **Stdlib-only Ruby CLI modules**: `lib/modootoday/**/*.rb` requires only Ruby stdlib (`test/checker/stdlib_requires_test.rb`) so executables run cleanly outside consumer bundles.
+- **Stdlib-only Ruby CLI modules**: `lib/modootoday/**/*.rb` requires only Ruby stdlib (`test/checker/stdlib_requires_test.rb`) so executables (`modootoday-check`, `modootoday-stubs`, `modootoday-marketplace`, `modootoday-init`, `jekyll-modootoday-native`) run cleanly outside consumer bundles.
 - **Directory-cap mitigation**: 17 directories currently sit at the 12-file limit. New modules belong in context subdirectories (for example `lib/modootoday/check/build/marketplace/`, `test/layouts/sections/`, `script/ci/`) rather than expanding flat allowlists.
 
 ### Import and include wiring invariants

@@ -10,13 +10,14 @@ require_relative "precompute/ide"
 require_relative "eject/runner"
 require_relative "search/vectors"
 require_relative "skills/theme_skill"
+require_relative "migrate/runner"
 require_relative "cli/args"
 
 module Modootoday
   module Stubs
     # Command line: options, modes (preview by default, --write, --check) and exit codes.
     module CLI
-      USAGE = "usage: modootoday-stubs SRC [--twins] [--aliases] [--records[=SET,...]] [--pwa] [--last-modified] [--source-revs] [--translation-lag] [--precompute] [--ide] [--federate] [--snapshot-version=VER [--noindex] [--force]] [--eject=NS/ID|list [--force]] [--openapi=SPEC [--samples] [--try-it] [--out=DIR]] [--spec=KIND:PATH [--out=DIR]] [--academic=KIND:PATH [--csl=apa|ieee|chicago] [--out=DIR]] [--cms=sveltia [--out=DIR]] [--write | --check] [--no-prune] [--json] [--quiet]"
+      USAGE = "usage: modootoday-stubs SRC [--twins] [--aliases] [--records[=SET,...]] [--pwa] [--last-modified] [--source-revs] [--translation-lag] [--precompute] [--ide] [--federate] [--snapshot-version=VER [--noindex] [--force]] [--eject=NS/ID|list [--force]] [--openapi=SPEC [--samples] [--try-it] [--out=DIR]] [--spec=KIND:PATH [--out=DIR]] [--academic=KIND:PATH [--csl=apa|ieee|chicago] [--out=DIR]] [--cms=sveltia [--out=DIR]] [--import=KIND:DIR [--out=DIR]] [--write | --check] [--no-prune] [--json] [--quiet]"
       # Single source for --help and the README "Commands" table (script/readme-commands).
       OPTIONS = [
         ["SRC", "the site source; without `--write` or `--check` nothing is written and the planned creates, updates and deletes are listed"],
@@ -39,7 +40,8 @@ module Modootoday
         ["--academic=KIND:PATH", "convert `bib:FILE` (BibTeX/CSL-JSON, optional `--csl=apa|ieee|chicago`), `ipynb:PATH` (nbformat v4, safe `text/markdown`, `text/latex`, and sanitized static `image/svg+xml` outputs), or `marimo:PATH` (`.py`) into static `md-components v1` files"],
         ["--csl=STYLE", "with `--academic=bib:FILE`, format citations using `apa` (APA 7th), `ieee`, or `chicago` (Chicago 17th author-date) preset"],
         ["--cms=sveltia", "generate deterministic Sveltia CMS `config.yml` and `index.html` from site contracts (default output: `SRC/admin`)"],
-        ["--out=DIR", "output directory relative to `SRC` for `--openapi`, `--spec`, `--academic`, `--snapshot-version`, or `--cms`"],
+        ["--import=KIND:PATH", "migrate `mkdocs:DIR`, `jtd:DIR`, `chirpy:DIR`, or `docusaurus:DIR` docs into `md-components v1` (dry-run by default; requires `--write`)"],
+        ["--out=DIR", "output directory relative to `SRC` for `--openapi`, `--spec`, `--academic`, `--snapshot-version`, `--cms`, or `--import`"],
         ["--write", "write the planned stubs; files whose content is already right are not touched"],
         ["--check", "write nothing; exit 1 when a stub is missing, out of date or orphaned"],
         ["--no-prune", "keep orphan stubs (by default a twin stub whose page is gone, an alias stub no page wants, or a record page whose record is gone, is deleted)"],
@@ -78,9 +80,10 @@ module Modootoday
         return Specs::Runner.run(src, v[:spec], v[:out], opts) if v[:spec]
         return Academic::Runner.run(src, v[:acad], v[:out], v[:csl] ? opts + [v[:csl]] : opts) if v[:acad]
         return run_cms(src, v[:cms], v[:out] || "admin", opts) if v[:cms]
+        return Migrate::Runner.run(src, v[:import], v[:out], opts) if v[:import]
 
         kinds = KINDS.select { |flag, _| opts.include?(flag) }.values
-        return usage("choose what to make: --twins, --aliases, --records, --pwa, --last-modified, --source-revs, --precompute, --federate, --snapshot-version=VER, --eject=NS/ID|list, --openapi=SPEC, --spec=KIND:PATH, --academic=KIND:PATH, --cms=sveltia or a mix") if kinds.empty?
+        return usage("choose what to make: --twins, --aliases, --records, --pwa, --last-modified, --source-revs, --precompute, --federate, --snapshot-version=VER, --eject=NS/ID|list, --openapi=SPEC, --spec=KIND:PATH, --academic=KIND:PATH, --cms=sveltia, --import=KIND:PATH or a mix") if kinds.empty?
         execute(src, kinds, opts, { records: { only: v[:sets] } })
       end
 

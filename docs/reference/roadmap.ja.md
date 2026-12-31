@@ -6,7 +6,7 @@ source_rev: sha256:9f0ada5ec73c
 nav_order: 50
 title: ロードマップ
 description: テーマがいまサポートしている機能、動作する環境とバージョン、次に計画している作業のテーマをまとめます。進み具合はリポジトリの Issue で追えます。
-last_modified_at: 2026-12-31T05:18:09+00:00
+last_modified_at: 2026-12-31T14:33:49+00:00
 ---
 # ロードマップ
 
@@ -28,6 +28,7 @@ last_modified_at: 2026-12-31T05:18:09+00:00
 
 ### 最近のリリース
 
+- **`2.21.0`:** テーマカスタマイザー v2（DTCG `2025.10` 出力、`#hash` 共有リンク、WCAG コントラストバッジ、ヘッダー・検索プレビュー）、`openapi-try` v2（メモリ認証、cURL マスク、JSON ツリー、指標、純粋 Markdown スキーマツリー）、任意の検索パレット Ask-AI ストリーミング（`ai_search.palette`、`stream`、`allow_origins`）、再利用可能 PR doc-drift ワークフロー、ネイティブ `--theme-shell` の `home`・`hub`・`blog`・`news` パリティ、複数プラットフォーム `--import=` 移行ツール（MkDocs・Just the Docs・Chirpy・Docusaurus）、オフライン `modootoday-init` CLI。
 - **`2.20.0`:** 条件付き `showcase` スタイルシート分離（`modootoday-components.css` 約 886 B gzip 削減）、依存ゼロの HTML/SVG/JS 縮小および Brotli q11/Gzip L9 事前圧縮ツール、ネイティブ `--minify-html` ビルドフラグ、ループバック `.br`/`.gz` 配信（`Vary: Accept-Encoding`）、純粋 Liquid 4.0.4 `image-dims`、Playwright CI キャッシュ・再試行強化。
 - **`2.19.1`:** レイアウト全体への `image_dims` 自動注入とスターターヒーロー画像の寸法補完（zero-CLS）。
 - **`2.19.0`:** `url:` 付き上部グループの 1 クリック直行リンク、簡潔な README 要約表、CSP 安全な SVG 図 3 種、軽量化した日英韓文書、自動文書肥大化リント。

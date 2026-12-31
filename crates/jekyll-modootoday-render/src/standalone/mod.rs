@@ -6,3 +6,4 @@ pub mod sections;
 pub mod shortlinks;
 pub mod shortlinks_ops;
 pub mod theme_refresh;
+pub(crate) mod worker_render;

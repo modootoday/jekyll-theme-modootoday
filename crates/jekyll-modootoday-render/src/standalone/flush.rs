@@ -8,7 +8,7 @@ use crate::cache::CachedPageMeta;
 use crate::digest::{PageWork, PendingThemePage};
 use crate::shell::norm_baseurl;
 use crate::theme::chrome::{NavEntry, SiteNav};
-use crate::theme::{render_theme_shell_with_cfg, ThemePage};
+use crate::theme::{render_layout_page, render_theme_shell_with_cfg, ThemePage};
 
 impl CachedPageMeta {
     pub(crate) fn cfg_ok(&self, cfg: &BuildConfig, base: &str, dims_digest: &str) -> bool {
@@ -94,6 +94,8 @@ pub(crate) fn flush_theme_pages(
             })
             .collect(),
     );
+    let mut posts: Vec<_> = works.iter().filter_map(|w| w.post.clone()).collect();
+    posts.sort_by(|a, b| (&b.date, &a.url).cmp(&(&a.date, &b.url)));
     let base = norm_baseurl(&cfg.baseurl);
     pending.par_iter().try_for_each(|(idx, p)| {
         let w = &works[*idx];
@@ -108,12 +110,14 @@ pub(crate) fn flush_theme_pages(
             nav: &nav,
             doc_feedback: p.doc_feedback,
         };
-        let html = render_theme_shell_with_cfg(&page, cfg, &base);
+        let html = match p.layout_meta.as_ref() {
+            Some(lm) => render_layout_page(&page, lm, &posts, cfg, &base),
+            None => render_theme_shell_with_cfg(&page, cfg, &base),
+        };
         crate::emit::write_buffered(dst, &p.html_rel, html.as_bytes())
     })
 }
 
-#[allow(clippy::too_many_arguments)]
 pub(crate) fn render_or_pend(
     dst: &SafeRoot,
     cfg: &BuildConfig,
@@ -121,30 +125,14 @@ pub(crate) fn render_or_pend(
     desc: &str,
     lang: &str,
     base: &str,
-    html_rel: String,
-    twin_rel: String,
-    body_html: String,
-    toc: Vec<(u8, String, String)>,
-    doc_feedback: bool,
+    p: PendingThemePage,
 ) -> Result<Option<PendingThemePage>> {
     if cfg.theme_shell {
-        Ok(Some(PendingThemePage {
-            html_rel,
-            twin_rel,
-            body_html,
-            headings: toc,
-            doc_feedback,
-        }))
-    } else {
-        let html = crate::shell::render_html_shell_with_baseurl(
-            title,
-            desc,
-            lang,
-            &body_html,
-            cfg.emit_twins.then_some(twin_rel.as_str()),
-            base,
-        );
-        crate::emit::write_buffered(dst, &html_rel, html.as_bytes())?;
-        Ok(None)
+        return Ok(Some(p));
     }
+    let tw = cfg.emit_twins.then_some(p.twin_rel.as_str());
+    let html =
+        crate::shell::render_html_shell_with_baseurl(title, desc, lang, &p.body_html, tw, base);
+    crate::emit::write_buffered(dst, &p.html_rel, html.as_bytes())?;
+    Ok(None)
 }

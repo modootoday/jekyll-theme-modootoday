@@ -12,7 +12,7 @@ sections:
   - head
   - i18n
   - registry
-last_modified_at: 2026-12-30T22:27:14+00:00
+last_modified_at: 2026-12-31T14:33:49+00:00
 ---
 # 설정
 
@@ -95,7 +95,7 @@ modootoday:
 | 키 | 기본값 | 하는 일 |
 |---|---|---|
 | `search` | 없음 | 헤더 검색, `headings`, 언어별 샤드, (**2.10**) `hybrid: true` 오프라인 BM25F·벡터 검색 설정입니다. [검색](../recipes/search.ko.md) 참고. |
-| `ai_search` | 꺼짐 | **2.5** 선택형 BYO Ask-AI 파사드입니다(HTTPS 전용 `endpoint`, 초기 요청 없음). [AI 검색](../recipes/standards/ai-search-and-playground.ko.md) 참고. |
+| `ai_search` | 꺼짐 | **2.5** 선택형 BYO Ask-AI 파사드입니다(HTTPS `endpoint`, 초기 요청 없음). **2.21**에서 `palette`, `stream`(SSE/NDJSON), `allow_origins`를 추가했습니다. [AI 검색](../recipes/standards/ai-search-and-playground.ko.md) 참고. |
 | `webmcp` | `false` | **1.14** 실험적 선택형 WebMCP 검색 도구 속성입니다. 필터·구독·API 폼(**2.7**)과 이중 바인딩(**2.13**)을 지원합니다. |
 | `twins` | 스텁 | 페이지 Markdown 사본 발행 방식입니다. `source`는 front matter 없는 원본을 씁니다. [AI 에이전트](agents.ko.md) 참고. |
 | `llms` | 기본 | **1.8** `llms.txt`, `llms-full.txt`, (**1.14**) 섹션 샤드 설정입니다(`group_by: nav`, `shards:`, `optional:`, `false`). [llms.txt](agents.ko.md#llmstxt) 참고. |

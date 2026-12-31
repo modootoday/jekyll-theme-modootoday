@@ -1,31 +1,28 @@
 // Opt-in click-to-load BYO Ask-AI facade (adr:modootoday/20261225014504). Zero initial network, DOM-only text nodes.
+import { readAskStream } from "./stream.js";
 const DEFAULT_TIMEOUT = 15000, MAX_TIMEOUT = 30000;
 const DEFAULT_BYTES = 65536, MAX_BYTES = 262144, MAX_CHUNKS_BYTES = 524288;
 const DEFAULT_CHUNKS = 5, MAX_CHUNKS = 20;
 
 function hasCtrl(s) {
-  for (let i = 0; i < s.length; i++) { const c = s.charCodeAt(i); if (c <= 0x1f || c === 0x7f) { return true; } }
+  for (let i = 0; i < s.length; i++) { const c = s.charCodeAt(i); if (c <= 0x1f || c === 0x7f) return true; }
   return false;
 }
-
 export function validateEndpoint(raw, { sameOrigin = false, pageOrigin = "" } = {}) {
-  if (typeof raw !== "string" || !raw.trim() || hasCtrl(raw)) { return null; }
-  let url;
-  try { url = new URL(raw.trim()); } catch { return null; }
-  if (url.protocol !== "https:" || url.username || url.password) { return null; }
-  if (sameOrigin && pageOrigin && url.origin !== pageOrigin) { return null; }
+  if (typeof raw !== "string" || !raw.trim() || hasCtrl(raw)) return null;
+  let url; try { url = new URL(raw.trim()); } catch { return null; }
+  if (url.protocol !== "https:" || url.username || url.password) return null;
+  if (sameOrigin && pageOrigin && url.origin !== pageOrigin) return null;
   return url.href;
 }
-
 export function validateCitationUrl(raw, pageOrigin = "") {
-  if (typeof raw !== "string" || !raw.trim() || hasCtrl(raw)) { return null; }
+  if (typeof raw !== "string" || !raw.trim() || hasCtrl(raw)) return null;
   const s = raw.trim();
-  if (s.startsWith("//") || s.includes("\\")) { return null; }
-  if (s.startsWith("/")) { return { href: s, external: false }; }
-  let url;
-  try { url = new URL(s); } catch { return null; }
-  if (url.username || url.password) { return null; }
-  if (pageOrigin && url.origin === pageOrigin) { return { href: url.href, external: false }; }
+  if (s.startsWith("//") || s.includes("\\")) return null;
+  if (s.startsWith("/")) return { href: s, external: false };
+  let url; try { url = new URL(s); } catch { return null; }
+  if (url.username || url.password) return null;
+  if (pageOrigin && url.origin === pageOrigin) return { href: url.href, external: false };
   return url.protocol === "https:" ? { href: url.href, external: true } : null;
 }
 
@@ -127,12 +124,17 @@ export function init(root) {
           if (cr.ok) { const p = JSON.parse((await readCap(cr, MAX_CHUNKS_BYTES)).text || "[]"); if (Array.isArray(p)) { cachedChunks = p; } }
         }
         const payload = buildAskPayload(query, cachedChunks || [], { model: d.model || "", maxChunks: d.maxChunks });
-        const res = await win.fetch(endpoint, { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" }, credentials: "omit", body: JSON.stringify(payload), signal: ctrl?.signal });
+        const accept = d.stream === "true" ? "text/event-stream, application/x-ndjson, application/json" : "application/json";
+        const res = await win.fetch(endpoint, { method: "POST", headers: { "Content-Type": "application/json", Accept: accept }, credentials: "omit", body: JSON.stringify(payload), signal: ctrl?.signal });
+        if (res.status >= 400) { status.textContent = `${d.labelFailed || "Request failed."} (${res.status})`; return; }
+        if (d.stream === "true") {
+          const out = await readAskStream(res, { maxBytes, onDelta: (c) => { answer.textContent += c; }, onCitations: (cs) => renderCitations(doc, cites, cs, pageOrigin) });
+          status.textContent = out.overflow ? `Response exceeded ${maxBytes} bytes.` : (d.labelReady || "Answer ready.");
+          return;
+        }
         const capped = await readCap(res, maxBytes);
         if (capped.overflow) { status.textContent = `Response exceeded ${maxBytes} bytes.`; return; }
-        let data = null;
-        try { data = JSON.parse(capped.text); } catch { data = null; }
-        if (res.status >= 400) { status.textContent = `${d.labelFailed || "Request failed."} (${res.status})`; return; }
+        let data = null; try { data = JSON.parse(capped.text); } catch { data = null; }
         answer.textContent = typeof data?.answer === "string" ? data.answer : capped.text;
         renderCitations(doc, cites, data?.citations, pageOrigin);
         status.textContent = d.labelReady || "Answer ready.";
@@ -145,4 +147,4 @@ export function init(root) {
   });
 }
 
-init(document);
+if (typeof document !== "undefined") { init(document); }

@@ -115,6 +115,17 @@ function build(doc, box) {
   });
   dlg.addEventListener("click", (e) => { if (e.target === dlg) { close(); } });
   dlg.addEventListener("cancel", (e) => { e.preventDefault(); close(); });
+  if (ds.mtAskPalette !== undefined) {
+    const tab = Object.assign(el("button", "mt-palette-ask-tab"), { type: "button", textContent: ds.labelAsk || "Ask AI" });
+    tab.setAttribute("aria-pressed", "false");
+    head.insertBefore(tab, closeBtn);
+    let askApi = null, askOpen = false;
+    const toggle = (on) => { askOpen = on; tab.setAttribute("aria-pressed", String(on)); list.hidden = on; askApi?.setVisible(on); };
+    tab.addEventListener("click", () => {
+      if (askApi) { toggle(!askOpen); return; }
+      import("./palette-ask.js").then((m) => { askApi = m.mountPaletteAsk(doc, panel, box, input); toggle(true); }).catch(() => {});
+    });
+  }
   return { dlg, input, list, render, close };
 }
 

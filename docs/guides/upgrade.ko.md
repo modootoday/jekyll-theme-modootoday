@@ -13,7 +13,7 @@ sections:
   - from-jekyll-seo-tag
   - upgrading
   - {name: release-history, c: details}
-last_modified_at: 2026-12-31T05:18:09+00:00
+last_modified_at: 2026-12-31T14:33:49+00:00
 ---
 # 마이그레이션과 업그레이드
 
@@ -61,6 +61,7 @@ Markdown 버전은 스텁 파일, 플러그인, 소스 모드 중 하나로 만�
 
 | 이전 | 이후 | 할 일 |
 |---|---|---|
+| 2.20 | 2.21 | `~> 2.21`(`@v2.21.0`)로 고정합니다. 사용자 지정기 v2, `openapi-try` v2, Ask-AI 팔레트, doc-drift 워크플로, 네이티브 레이아웃, 마이그레이터, `modootoday-init` 추가(비파괴). |
 | 2.19 | 2.20 | `~> 2.20`(`@v2.20.0`)로 고정합니다. 비파괴 압축·네이티브 축소·CI 강화이며 페이지 수정이 필요 없습니다. |
 | 2.18 | 2.19 | `~> 2.19`(`@v2.19.0`)로 고정합니다. `url:` 보유 상단 그룹이 1클릭 직행 링크로 바뀌며 비파괴 문서·린트 개선입니다. |
 | 2.17 | 2.18 | `~> 2.18`(`@v2.18.0`)로 고정합니다. 비파괴 수정·추가이며 페이지 수정이 필요 없습니다. |
@@ -68,6 +69,7 @@ Markdown 버전은 스텁 파일, 플러그인, 소스 모드 중 하나로 만�
 | 2.15 | 2.16 | `~> 2.16`(`@v2.16.0`)로 고정합니다. 비파괴 추가이며 페이지 수정이 필요 없습니다. |
 | 2.14 | 2.15 | `~> 2.15`(`@v2.15.0`)로 고정합니다. 비파괴 추가이며 페이지 수정이 필요 없습니다. |
 
+- **2.21:** 테마 사용자 지정기 v2(DTCG `2025.10` 내보내기, `#hash` 공유 링크, WCAG 대비 배지, 헤더·검색 미리보기), `openapi-try` v2(휘발성 인증, cURL 마스킹, JSON 트리, 응답 지표, 순수 Markdown 스키마 트리), 선택형 검색 팔레트 Ask-AI 스트리밍(`ai_search.palette`, `stream`, `allow_origins`), 재사용 PR doc-drift 워크플로, 네이티브 `--theme-shell` `home`·`hub`·`blog`·`news` 패리티, 다중 플랫폼 `--import=` 마이그레이터(MkDocs·Just the Docs·Chirpy·Docusaurus), 오프라인 `modootoday-init`을 추가합니다.
 - **2.20:** `showcase` CSS를 `modootoday-components.css`에서 조건부 로드로 분리해 약 886 B gzip을 확보하고, 선택형 `script/assets/minify-site.mjs`·`script/assets/precompress.mjs`(Brotli q11·결정론적 Gzip L9), 네이티브 `--minify-html` 및 루프백 `.br`/`.gz` 제공(`Vary: Accept-Encoding`), 순수 Liquid 4.0.4 `image-dims.html` 슬라이싱, Playwright CI 브라우저 캐시·재시도를 추가합니다.
 
 - **2.19:** `url:`과 `items:`를 함께 둔 상단 메뉴가 1클릭 직행 링크(모바일 시트 제목도 클릭 가능)로 열리며 `url:`이 없거나 `false`인 그룹은 드롭다운을 유지합니다. README 요약 표, CSP 안전 정적 SVG 3종, 내부 ADR 제거·문서 경량화, 자동 문서 비대화 린트를 추가합니다.

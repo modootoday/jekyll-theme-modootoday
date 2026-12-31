@@ -2,7 +2,7 @@
 nav_order: 50
 title: Roadmap
 description: What the theme supports today, which stacks it runs on, and the themes of the work planned next.
-last_modified_at: 2026-12-31T05:18:09+00:00
+last_modified_at: 2026-12-31T14:33:49+00:00
 ---
 # Roadmap
 
@@ -24,6 +24,7 @@ last_modified_at: 2026-12-31T05:18:09+00:00
 
 ### Recent releases
 
+- **`2.21.0`:** Theme Customizer v2 (DTCG `2025.10`, `#hash` share links, WCAG badge), `openapi-try` v2 (memory-only auth, redacted cURL, JSON tree, pure-Markdown schema trees), Ask-AI palette streaming (`ai_search.palette`, `stream`, `allow_origins`), PR doc-drift workflow, native `--theme-shell` `home`/`hub`/`blog`/`news`, `--import=` migrator (MkDocs, JTD, Chirpy, Docusaurus), and `modootoday-init`.
 - **`2.20.0`:** Conditional `showcase` stylesheet split (reclaiming ~886 B gzip from `modootoday-components.css`), zero-dependency deterministic HTML/SVG/JS minifier and Brotli q11/Gzip L9 sidecar generator, native `--minify-html` build flag, loopback `.br`/`.gz` serving with `Vary: Accept-Encoding`, pure Liquid 4.0.4 `image-dims`, and Playwright CI browser caching with retries.
 - **`2.19.1`:** Universal layout-level `image_dims` injection across `_layouts/` and hero banner dimension fixes for zero-CLS starter pages.
 - **`2.19.0`:** Direct 1-click top-nav links for groups with `url:`, concise README summary tables, three CSP-safe docs SVG diagrams, lighter EN/KO/JA docs, and automated docs bloat lint.

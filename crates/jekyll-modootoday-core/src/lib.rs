@@ -7,6 +7,7 @@ pub mod envelope;
 pub mod error;
 pub mod hash;
 pub mod intern;
+pub mod layout;
 pub mod schema;
 pub mod security;
 pub mod text;
@@ -18,6 +19,7 @@ pub use envelope::{BuildConfig, BuildReport, BuildStats, Envelope, EnvelopeError
 pub use error::{EngineError, Result};
 pub use hash::sha256_hex;
 pub use intern::StringInterner;
+pub use layout::{HeroAction, HeroSpec, HubCard, PageLayoutMeta, PostSummary};
 pub use schema::{
     AuditFinding, AuditReport, BacklinkEntry, BuildIndex, CrumbEntry, MarkdownItem, MarkdownResult,
     RenderedHeading,
