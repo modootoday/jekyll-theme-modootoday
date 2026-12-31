@@ -4,6 +4,7 @@ require "json"
 require "yaml"
 require "liquid"
 require_relative "../stubs_case"
+require_relative "../../../lib/modootoday/check/page/a11y/dup_attrs"
 require_relative "../../../lib/modootoday/stubs/precompute/image_dims"
 
 class ImageDimsTest < StubsCase
@@ -142,5 +143,68 @@ class ImageDimsTest < StubsCase
 
     paper_out = tpl.render({ "site" => { "data" => { "image_dims" => rel_dims } }, "page" => { "url" => "/papers/reading-on-paper/" }, "include" => { "html" => '<p><img src="../../assets/images/diagram.svg" alt="Diag"></p>' } })
     assert_includes paper_out, '<img width="800" height="400" decoding="async" src="../../assets/images/diagram.svg" alt="Diag">'
+  end
+
+  module LinksFilters
+    def relative_url(input) = input.to_s
+  end
+
+  class LinksInclude < Liquid::Tag
+    def initialize(tag_name, markup, tokens)
+      super
+      @file, @rest = markup.strip.split(/\s+/, 2)
+    end
+
+    def render(context)
+      path = File.join(ROOT, "_includes", @file)
+      params = {}
+      @rest.to_s.scan(/(\w+)=([\w.]+)/) { |k, v| params[k] = context[v] }
+      tpl = Liquid::Template.parse(File.read(path, encoding: "UTF-8"), error_mode: :strict)
+      context.stack do
+        context["include"] = params
+        tpl.render(context, filters: [LinksFilters])
+      end
+    end
+  end
+
+  def test_links_content_injects_image_dims_for_all_layouts_strict_mode
+    src = File.read(File.join(ROOT, "_includes/modootoday/links/content.html"), encoding: "UTF-8")
+    prev = Liquid::Template.tags["include"]
+    Liquid::Template.register_tag("include", LinksInclude)
+    tpl = Liquid::Template.parse(src, error_mode: :strict)
+    dims = {
+      "/assets/images/hero.svg" => { "w" => 820, "h" => 300 },
+      "/assets/images/city.webp" => { "w" => 1024, "h" => 576 }
+    }
+    html = <<~HTML
+      <header class="mt-blog-intro mt-doc"><p><img src="/blog/assets/images/hero.svg?v=2#light" alt="Banner" /></p></header>
+      <p><img src="assets/images/hero.svg#light" alt="RelBanner" /></p>
+      <p><img width="1024" height="576" src="/blog/assets/images/city.webp" alt="City" /></p>
+      <p><img src="/blog/assets/images/hero.svg"
+width="100" alt="Multi" /></p>
+    HTML
+    noop = tpl.render({ "site" => { "baseurl" => "/blog", "data" => {}, "modootoday" => {} }, "page" => { "url" => "/" }, "include" => { "html" => html } }, filters: [LinksFilters])
+    assert_includes noop, '<img src="/blog/assets/images/hero.svg?v=2#light" alt="Banner" />'
+    refute_includes noop, 'width="820"'
+
+    empty_dims = tpl.render({ "site" => { "baseurl" => "/blog", "data" => { "image_dims" => {} }, "modootoday" => {} }, "page" => { "url" => "/" }, "include" => { "html" => html } }, filters: [LinksFilters])
+    refute_includes empty_dims, 'width="820"'
+
+    out = tpl.render({ "site" => { "baseurl" => "/blog", "data" => { "image_dims" => dims }, "modootoday" => {} }, "page" => { "url" => "/" }, "include" => { "html" => html } }, filters: [LinksFilters])
+    assert_includes out, '<img width="820" height="300" decoding="async" src="/blog/assets/images/hero.svg?v=2#light" alt="Banner" />'
+    assert_includes out, '<img width="820" height="300" decoding="async" src="assets/images/hero.svg#light" alt="RelBanner" />'
+    assert_includes out, '<img width="1024" height="576" src="/blog/assets/images/city.webp" alt="City" />'
+    assert_includes out, "<img src=\"/blog/assets/images/hero.svg\"\nwidth=\"100\" alt=\"Multi\" />"
+
+    ctx = Struct.new(:errs, :warns).new([], [])
+    Modootoday::Check::DupAttrs.scan(ctx, "index.html", out)
+    assert_empty ctx.errs, "unexpected dup attrs: #{out}"
+
+    if defined?(Jekyll::Filters)
+      nested = tpl.render({ "site" => { "baseurl" => "/blog", "data" => { "image_dims" => dims }, "modootoday" => {} }, "page" => { "url" => "/guide/" }, "include" => { "html" => '<p><img src="../assets/images/hero.svg#light" alt="Nested" /></p>' } }, filters: [LinksFilters], strict_filters: true)
+      assert_includes nested, '<img width="820" height="300" decoding="async" src="../assets/images/hero.svg#light" alt="Nested" />'
+    end
+  ensure
+    Liquid::Template.register_tag("include", prev) if prev
   end
 end

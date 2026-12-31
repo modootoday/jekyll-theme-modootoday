@@ -6,10 +6,12 @@
   {%- assign _id_base = site.baseurl | default: "" -%}
   {%- if _id_base != "" -%}{%- assign _id_last = _id_base | slice: -1, 1 -%}{%- if _id_last == "/" -%}{%- assign _id_blen = _id_base.size | minus: 1 -%}{%- assign _id_base = _id_base | slice: 0, _id_blen -%}{%- endif -%}{%- endif -%}
   {%- assign _id_bp = _id_base | append: "/" -%}
+  {%- assign _id_nl = "
+" -%}{%- assign _id_tab = "	" -%}
   {%- assign _id_chunks = _im_h | split: "<img " -%}
   {%- capture _im_h -%}{{ _id_chunks[0] }}{%- for _id_ch in _id_chunks offset: 1 -%}
     {%- assign _id_tag = _id_ch | split: ">" | first -%}
-    {%- assign _id_tc = " " | append: _id_tag | downcase -%}
+    {%- assign _id_tc = " " | append: _id_tag | replace: _id_nl, " " | replace: _id_tab, " " | strip_newlines | downcase -%}
     {%- assign _id_skip = false -%}
     {%- if _id_tc contains " width=" or _id_tc contains " height=" -%}{%- assign _id_skip = true -%}{%- endif -%}
     {%- assign _id_src = "" -%}
