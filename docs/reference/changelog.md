@@ -13,6 +13,14 @@ Every release, newest first, with the opening words of each change. The full ent
 <!-- spec:docs-index:begin -->
 ## 2.19
 
+### [2.19.1](https://github.com/modootoday/jekyll-theme-modootoday/releases/tag/v2.19.1) – 2026-12-31
+
+2.19.1 wires `_includes/modootoday/markdown/figures/image-dims.html` into `_includes/modootoday/links/content.html` (guarded by `site.data.image_dims.size > 0 and _h contains "<img "`) so every layout extending…
+
+- **Fixed (2)**
+  - Inject `image_dims` attributes via `links/content.html` across all layouts extending …
+  - Normalize whitespace in `image-dims.html` before checking existing `width`, `height`, and …
+
 ### [2.19.0](https://github.com/modootoday/jekyll-theme-modootoday/releases/tag/v2.19.0) – 2026-12-31
 
 2.19.0 eliminates extra clicks in top navigation by rendering items that carry both `url:` and `items:` as direct 1-click links in the desktop header row and clickable section links in the mobile menu sheet (with…

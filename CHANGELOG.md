@@ -6,9 +6,16 @@ The content rules have their own version header (`md-components v1`) in [RULES.m
 
 ## [Unreleased]
 
+## [2.19.1] - 2026-12-31
+
+Visual: install pins update to `2.19.1` across docs home and install guides; pages using `blog`, `hub`, `news`, and other `_layouts/default.html` layouts gain build-time image dimensions when `_data/image_dims.yml` is present.
+
+2.19.1 wires `_includes/modootoday/markdown/figures/image-dims.html` into `_includes/modootoday/links/content.html` (guarded by `site.data.image_dims.size > 0 and _h contains "<img "`) so every layout extending `_layouts/default.html` automatically receives explicit `width`, `height`, and `decoding="async"` attributes matching `doc`, `reference`, and the Rust renderer. It also normalizes newlines, tabs, and CRLF whitespace in `image-dims.html` before attribute checks using pure Liquid 4.0.4 filters to prevent duplicate `width`/`height`/`decoding` attributes on multi-line `<img>` tags.
+
 ### Fixed
 
-- Inject image_dims via links/content across all layouts
+- Inject `image_dims` attributes via `links/content.html` across all layouts extending `_layouts/default.html`
+- Normalize whitespace in `image-dims.html` before checking existing `width`, `height`, and `decoding` attributes
 
 ## [2.19.0] - 2026-12-31
 
@@ -1330,7 +1337,8 @@ Internal development milestones, never released. They are all part of 1.0.0.
 - Example: `sass.silence_deprecations: [import]` for Dart Sass; `llms.txt` per language generated instead of hand-written.
 - Raw `<name>.md` copies in `_site` on GitHub Pages: caused by content files without front matter (rendered by `jekyll-optional-front-matter` and also copied). Front matter is now required and checked.
 
-[Unreleased]: https://github.com/modootoday/jekyll-theme-modootoday/compare/v2.19.0...HEAD
+[Unreleased]: https://github.com/modootoday/jekyll-theme-modootoday/compare/v2.19.1...HEAD
+[2.19.1]: https://github.com/modootoday/jekyll-theme-modootoday/releases/tag/v2.19.1
 [2.19.0]: https://github.com/modootoday/jekyll-theme-modootoday/releases/tag/v2.19.0
 [2.18.0]: https://github.com/modootoday/jekyll-theme-modootoday/releases/tag/v2.18.0
 [2.17.0]: https://github.com/modootoday/jekyll-theme-modootoday/releases/tag/v2.17.0
