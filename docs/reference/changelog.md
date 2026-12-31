@@ -11,6 +11,24 @@ last_modified_at: 2026-12-30T12:57:56+00:00
 Every release, newest first, with the opening words of each change. The full entries, with the reasons and the decisions they cite, are in [CHANGELOG.md](https://github.com/modootoday/jekyll-theme-modootoday/blob/main/CHANGELOG.md); each version links its release on GitHub. To move a site to a newer release, read [Migrate and upgrade](../guides/upgrade.md). Feed readers can follow [this list as Atom](../changelog.xml), one entry per release, or [GitHub's releases feed](https://github.com/modootoday/jekyll-theme-modootoday/releases.atom).
 
 <!-- spec:docs-index:begin -->
+## 2.19
+
+### [2.19.0](https://github.com/modootoday/jekyll-theme-modootoday/releases/tag/v2.19.0) – 2026-12-31
+
+2.19.0 eliminates extra clicks in top navigation by rendering items that carry both `url:` and `items:` as direct 1-click links in the desktop header row and clickable section links in the mobile menu sheet (with…
+
+- **Added (4)**
+  - Render top-nav items with `url:` and `items:` as direct 1-click links and clickable …
+  - Generate concise 8-row CLI summary tables in READMEs while keeping full tables in …
+  - Add three strict-CSP static SVG diagrams
+  - Add automated docs bloat lint covering ADR leaks, table cells, prose lines, and README …
+- **Changed (2)**
+  - Restructure and trim `configuration`, `upgrade`
+  - Tighten CLI `--help` descriptions and remove internal ADR references from public guides …
+- **Fixed (2)**
+  - Align `nav.html` and `nav-sheet.html` handling of `url: false` groups and external …
+  - Fix EN/KO/JA glossary terms across `README.ko.md` and `docs/index.{ko,ja}.md`
+
 ## 2.18
 
 ### [2.18.0](https://github.com/modootoday/jekyll-theme-modootoday/releases/tag/v2.18.0) – 2026-12-30

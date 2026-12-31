@@ -13,7 +13,7 @@ sections:
   - from-jekyll-seo-tag
   - upgrading
   - {name: release-history, c: details}
-last_modified_at: 2026-12-30T22:27:14+00:00
+last_modified_at: 2026-12-31T00:00:59+00:00
 ---
 # 마이그레이션과 업그레이드
 

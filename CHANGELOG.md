@@ -6,20 +6,28 @@ The content rules have their own version header (`md-components v1`) in [RULES.m
 
 ## [Unreleased]
 
+## [2.19.0] - 2026-12-31
+
+Visual: top-nav entries with `url:` and `items:` render as direct 1-click links without dropdown chevrons (docs site and `course` starter); docs home, install, and customize pages display three new static SVG diagrams; docs `configuration` (-34.5% desktop height, -30.5% mobile height), `upgrade`, and `roadmap` are restructured and trimmed; install pins update to `2.19.0` across docs home and install guides.
+
+2.19.0 eliminates extra clicks in top navigation by rendering items that carry both `url:` and `items:` as direct 1-click links in the desktop header row and clickable section links in the mobile menu sheet (with `aria-current="true"` on descendant and non-prefix child URLs and external link icons on `://` URLs), while keeping dropdown menus for URL-less and `url: false` groups. It overhauls the public documentation and README surface by generating concise 8-row CLI summary tables for `README.md`, `README.ko.md`, and `README.ja.md` (cutting `README.md` by 59%), restructuring `configuration`, `upgrade` (newest-first chronology using `c: details`), `roadmap`, `cli`, `api`, `agents`, `print-academic-and-scale`, and `RULES.md` across EN/KO/JA with zero internal ADR references, adding three strict-CSP light/dark-safe static SVG diagrams (`one-source-pipeline.svg`, `presets-and-tokens.svg`, `install-tracks.svg`), and tightening CLI `--help` descriptions. An automated docs bloat lint (`test/system/docs/bloat.rb`) now guards against future regressions in ADR leaks, table cell sizes, prose line lengths, and README size.
+
 ### Added
 
-- Direct-link groups with README summaries and docs bloat lint
+- Render top-nav items with `url:` and `items:` as direct 1-click links and clickable mobile sheet headings
+- Generate concise 8-row CLI summary tables in READMEs while keeping full tables in `reference/cli`
+- Add three strict-CSP static SVG diagrams (`one-source-pipeline`, `presets-and-tokens`, `install-tracks`)
+- Add automated docs bloat lint covering ADR leaks, table cells, prose lines, and README size
 
 ### Changed
 
-- Trim and restructure config upgrade and roadmap docs
-- Split oversized cells and bullets across EN/KO/JA and RULES.md
-- Add three CSP-safe architecture SVGs and polish hub intros
+- Restructure and trim `configuration`, `upgrade` (newest-first with `c: details`), `roadmap`, `cli`, `api`, `agents`, `print-academic-and-scale`, and `RULES.md` across EN/KO/JA
+- Tighten CLI `--help` descriptions and remove internal ADR references from public guides and recipes
 
 ### Fixed
 
-- Resolve verifier-r1 bloat glossary and nav findings
-- Restore contrast note in SRC SITE help text
+- Align `nav.html` and `nav-sheet.html` handling of `url: false` groups and external direct-link icons
+- Fix EN/KO/JA glossary terms across `README.ko.md` and `docs/index.{ko,ja}.md`
 
 ## [2.18.0] - 2026-12-30
 
@@ -1318,7 +1326,8 @@ Internal development milestones, never released. They are all part of 1.0.0.
 - Example: `sass.silence_deprecations: [import]` for Dart Sass; `llms.txt` per language generated instead of hand-written.
 - Raw `<name>.md` copies in `_site` on GitHub Pages: caused by content files without front matter (rendered by `jekyll-optional-front-matter` and also copied). Front matter is now required and checked.
 
-[Unreleased]: https://github.com/modootoday/jekyll-theme-modootoday/compare/v2.18.0...HEAD
+[Unreleased]: https://github.com/modootoday/jekyll-theme-modootoday/compare/v2.19.0...HEAD
+[2.19.0]: https://github.com/modootoday/jekyll-theme-modootoday/releases/tag/v2.19.0
 [2.18.0]: https://github.com/modootoday/jekyll-theme-modootoday/releases/tag/v2.18.0
 [2.17.0]: https://github.com/modootoday/jekyll-theme-modootoday/releases/tag/v2.17.0
 [2.16.0]: https://github.com/modootoday/jekyll-theme-modootoday/releases/tag/v2.16.0
