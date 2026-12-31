@@ -80,7 +80,11 @@ fn send_resp_enc(
     let enc_hdr = encoding
         .map(|e| format!("Content-Encoding: {e}\r\n"))
         .unwrap_or_default();
-    let vary_hdr = if vary_enc { "Vary: Accept-Encoding\r\n" } else { "" };
+    let vary_hdr = if vary_enc {
+        "Vary: Accept-Encoding\r\n"
+    } else {
+        ""
+    };
     let hdr = format!(
         "HTTP/1.1 {status}\r\nContent-Type: {ct}\r\n{enc_hdr}{vary_hdr}Content-Length: {}\r\n\
          X-Content-Type-Options: nosniff\r\nContent-Security-Policy: {CSP}\r\n\

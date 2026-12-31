@@ -6,9 +6,10 @@ use std::path::Path;
 
 use jekyll_modootoday_core::{Result, SafeRoot};
 
-const KEEP_TAGS: [&str; 8] = ["pre", "code", "textarea", "script", "style", "title", "text", "tspan"];
+const KEEP_TAGS: [&str; 8] = [
+    "pre", "code", "textarea", "script", "style", "title", "text", "tspan",
+];
 const MAX_HTML_BYTES: u64 = 16 * 1024 * 1024;
-
 fn match_open_tag(bytes: &[u8], pos: usize) -> Option<&'static str> {
     let rest = &bytes[pos + 1..];
     for tag in KEEP_TAGS {
@@ -105,10 +106,9 @@ pub fn minify_html(src: &str) -> String {
     }
     let trimmed = out.trim();
     if trimmed.is_empty() {
-        String::new()
-    } else {
-        format!("{trimmed}\n")
+        return String::new();
     }
+    format!("{trimmed}\n")
 }
 
 fn walk_html(root: &SafeRoot, dir: &Path, count: &mut usize) -> Result<()> {
