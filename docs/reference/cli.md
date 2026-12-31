@@ -159,10 +159,10 @@ Build-engine flags, the stdlib `jekyll-modootoday-native` manager, and the optio
 | Command | Does |
 | --- | --- |
 | `jekyll-modootoday build` | full streaming site build reading `_config.yml` defaults (`title`, `lang`, `baseurl`, `preset`, `code_annotations`, `code_line_numbers`, `subscribe`, `tabs_sync`, `webmcp`, `doc_feedback`, `open_in`) |
-| `build` assets & cache | `--css-dir=DIR` precompiled CSS copy, incremental `theme_root/assets/` then `src_root/assets/` copy (site wins), parallel chunks, diff cache with `global_digest` skip, `--no-diff-cache` |
+| `build` assets & cache | `--css-dir=DIR` precompiled CSS copy, `--minify-html` verbatim-safe HTML compaction, incremental `theme_root/assets/` then `src_root/assets/` copy (site wins), parallel chunks, diff cache with `global_digest` skip, `--no-diff-cache` |
 | `build` search & output | `--flat-urls`, `--shard-depth=0\|1\|2`, `--no-search`, `--no-twins`, `--emit-vectors`, `--site-url=URL`, `--baseurl=PREFIX`, `--emit-feeds\|--no-feeds` (`feed.xml`, `feed.json`, `robots.txt`), sharded `sitemapindex` |
 | `build --theme-shell` | opt-in strict-CSP shell (`--theme-root=DIR`, `--title=T`, `--lang=L`, `--preset=P`) with sidebar, TOC, breadcrumb, prev/next, footer, dark toggle, interactive scripts, `webmcp`, `doc_feedback`, and `open_in` parity |
-| `jekyll-modootoday serve` | loopback-only (`127.0.0.1`) HTTP preview (`--source=DIR`, `--dest=DIR`, `--port=4000`, `--interval-ms=500`, build flags, `--once`) with strict CSP, traversal/symlink guards, and `/__mt_reload` SSE live reload |
+| `jekyll-modootoday serve` | loopback-only (`127.0.0.1`) HTTP preview (`--source=DIR`, `--dest=DIR`, `--port=4000`, `--interval-ms=500`, build flags, `--once`) with strict CSP, `.br`/`.gz` negotiation (`Vary: Accept-Encoding`), traversal/symlink guards, and `/__mt_reload` SSE live reload |
 | `jekyll-modootoday watch` | zero-dependency polling watch loop (`--source=DIR`, `--dest=DIR`, `--interval-ms=500`, build flags, `--once`) running incremental builds on change |
 | `jekyll-modootoday batch` | convert a batch of Markdown files via `pulldown-cmark` + 25-language Rouge highlighter + Kramdown compatibility layer |
 | `jekyll-modootoday precompute` | build `_data/build_index.json` schema v1 using a `u32`-interned graph and parallel `scan.rs` |

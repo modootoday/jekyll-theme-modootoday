@@ -28,6 +28,9 @@ last_modified_at: 2026-12-30T22:27:14+00:00
 
 ### 最近のリリース
 
+- **`2.20.0`:** 条件付き `showcase` スタイルシート分離（`modootoday-components.css` 約 886 B gzip 削減）、依存ゼロの HTML/SVG/JS 縮小および Brotli q11/Gzip L9 事前圧縮ツール、ネイティブ `--minify-html` ビルドフラグ、ループバック `.br`/`.gz` 配信（`Vary: Accept-Encoding`）、純粋 Liquid 4.0.4 `image-dims`、Playwright CI キャッシュ・再試行強化。
+- **`2.19.1`:** レイアウト全体への `image_dims` 自動注入とスターターヒーロー画像の寸法補完（zero-CLS）。
+- **`2.19.0`:** `url:` 付き上部グループの 1 クリック直行リンク、簡潔な README 要約表、CSP 安全な SVG 図 3 種、軽量化した日英韓文書、自動文書肥大化リント。
 - **`2.18.0`:** JS なし `[!code collapse]` ブロック、diff・折りたたみ文言を除いたコピー、外部リンクの重複 `rel` 修正、HTML5 重複属性チェック、MCP キャッシュヒントと弱い `ETag`/`304`、CSS `reading-flow`・`::target-text`、単独シェルパリティ。
 - **`2.17.0`:** `c: tabs` 内の `[!code title:...]` 対応、JS なし `[!code start:N]` 開始行番号、`gemini`・`grok` AI 連携リンク、任意の追跡なし `doc_feedback`、単独静的コンポーネント完全パリティ、オフライン A2A JWS 検証、厳格な MCP エッジ検証。
 - **`2.16.0`:** 任意の JS なし `code_line_numbers`・`[!code title:...]`・`[!code word:...]`、単独パリティと短縮リンク整理、RFC 9842 圧縮辞書ヘッダー、A2A JCS/JWS 検証、`--ide` スキーマ生成、CSS カルーセル、Chicago CSL 引用。

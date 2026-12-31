@@ -166,10 +166,10 @@ gem がある場合とない場合の実行方法は[インストール > ビル
 | コマンド | 動作 |
 | --- | --- |
 | `jekyll-modootoday build` | `_config.yml` 既定値（`title`、`lang`、`baseurl`、`preset`、`code_annotations`、`code_line_numbers`、`subscribe`、`tabs_sync`、`webmcp`、`doc_feedback`、`open_in`）を読む全ストリーミングビルド |
-| `build` 資産・キャッシュ | `--css-dir=DIR` 事前コンパイル CSS コピー、`theme_root/assets/` → `src_root/assets/` の増分コピー（サイト優先）、並列チャンク、`global_digest` スキップ差分キャッシュ、`--no-diff-cache` |
+| `build` 資産・キャッシュ | `--css-dir=DIR` 事前コンパイル CSS コピー、`--minify-html` HTML 縮小、`theme_root/assets/` → `src_root/assets/` の増分コピー（サイト優先）、並列チャンク、`global_digest` スキップ差分キャッシュ、`--no-diff-cache` |
 | `build` 検索・出力 | `--flat-urls`、`--shard-depth=0\|1\|2`、`--no-search`、`--no-twins`、`--emit-vectors`、`--site-url=URL`、`--baseurl=PREFIX`、`--emit-feeds\|--no-feeds`、分割 `sitemapindex` |
 | `build --theme-shell` | 任意厳格 CSP シェル（`--theme-root=DIR`、`--title=T`、`--lang=L`、`--preset=P`）: サイドバー・目次・パンくず・前後ナビ・フッター・ダークモード切替・対話型スクリプト・`webmcp`・`doc_feedback`・`open_in` パリティ |
-| `jekyll-modootoday serve` | ループバック専用（`127.0.0.1`）HTTP プレビュー（`--source=DIR`、`--dest=DIR`、`--port=4000`、`--interval-ms=500`、ビルドフラグ、`--once`）、厳格 CSP、トラバーサル・シンボリックリンク拒否、`/__mt_reload` SSE 自動リロード |
+| `jekyll-modootoday serve` | ループバック専用（`127.0.0.1`）HTTP プレビュー（`--source=DIR`、`--dest=DIR`、`--port=4000`、`--interval-ms=500`、ビルドフラグ、`--once`）、厳格 CSP、`.br`/`.gz` 配信（`Vary: Accept-Encoding`）、トラバーサル・シンボリックリンク拒否、`/__mt_reload` SSE 自動リロード |
 | `jekyll-modootoday watch` | 変更時に増分ビルドを実行する依存ゼロのポーリング監視ループ（`--source=DIR`、`--dest=DIR`、`--interval-ms=500`、ビルドフラグ、`--once`） |
 | `jekyll-modootoday batch` | `pulldown-cmark` + 25 言語 Rouge ハイライター + Kramdown 互換層による Markdown 一括変換 |
 | `jekyll-modootoday precompute` | `u32` インターン化グラフと並列 `scan.rs` による `_data/build_index.json` スキーマ v1 生成 |

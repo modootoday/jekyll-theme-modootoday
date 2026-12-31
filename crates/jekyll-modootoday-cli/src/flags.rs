@@ -11,6 +11,7 @@ pub(crate) struct BuildFlags {
     pub emit_feeds: bool,
     pub no_feeds: bool,
     pub emit_vectors: bool,
+    pub minify_html: bool,
     pub shard_depth: Option<u8>,
     pub baseurl: Option<String>,
     pub site_url: Option<String>,
@@ -30,6 +31,7 @@ pub(crate) fn take_build_flags(args: &[String]) -> Result<(BuildFlags, Vec<Strin
     let (emit_feeds, rest) = strip_bool(&rest, "--emit-feeds");
     let (no_feeds, rest) = strip_bool(&rest, "--no-feeds");
     let (emit_vectors, rest) = strip_bool(&rest, "--emit-vectors");
+    let (minify_html, rest) = strip_bool(&rest, "--minify-html");
     let (baseurl, rest) = take_opt(&rest, "--baseurl")?;
     let (site_url, rest) = take_opt(&rest, "--site-url")?;
     let (title, rest) = take_opt(&rest, "--title")?;
@@ -49,6 +51,7 @@ pub(crate) fn take_build_flags(args: &[String]) -> Result<(BuildFlags, Vec<Strin
             emit_feeds,
             no_feeds,
             emit_vectors,
+            minify_html,
             shard_depth,
             baseurl,
             site_url,

@@ -355,7 +355,17 @@ jobs:
         with:
           name: print-site
           path: pkg/print
+      - name: Cache Playwright Chromium
+        id: playwright-cache
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: ${{ runner.os }}-playwright-chromium-${{ hashFiles('package-lock.json') }}
+          restore-keys: |
+            ${{ runner.os }}-playwright-chromium-
       - name: Install Chromium
+        env:
+          PLAYWRIGHT_CACHE_HIT: ${{ steps.playwright-cache.outputs.cache-hit }}
         run: test/system/site/install-browser.sh chromium
       - name: Screenshots, axe, contrast, budgets, CSP, PWA flows (${{ matrix.shard }})
         env:
@@ -393,7 +403,17 @@ jobs:
           name: print-site
           path: pkg/print
       # WebKit is a smoke test of offline reading only: registration, a kept page and the offline page.
+      - name: Cache Playwright WebKit
+        id: playwright-cache
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: ${{ runner.os }}-playwright-webkit-${{ hashFiles('package-lock.json') }}
+          restore-keys: |
+            ${{ runner.os }}-playwright-webkit-
       - name: Install WebKit
+        env:
+          PLAYWRIGHT_CACHE_HIT: ${{ steps.playwright-cache.outputs.cache-hit }}
         run: test/system/site/install-browser.sh webkit
       - name: PWA offline smoke (WebKit)
         run: node test/system/audit/features/pwa.mjs pkg/pwa --browser=webkit --only=offline --smoke

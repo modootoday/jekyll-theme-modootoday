@@ -64,4 +64,15 @@ bundle exec modootoday-stubs . --ide --check
 
 URI はローカル `./schemas/*`、親ディレクトリーに `.git` がある場合の `../schemas/*`、GitHub raw スキーマ URL の順で解決し、ルートおよび `.vscode/settings.json` のシンボリックリンクを拒否します。
 
+## 4. ビルド後の縮小と事前圧縮（`2.20.0`）
+
+Track B 配信や静的 CDN 向けに、シンボリックリンクとパストラバーサルを拒否する依存ゼロの Node スクリプト 2 種を提供します。
+
+```sh
+node script/assets/minify-site.mjs --site _site --json
+node script/assets/precompress.mjs --site _site --json
+```
+
+`minify-site.mjs` は `<pre>`・`<code>`・`<textarea>`・`<script>`・`<style>`・`<title>`・`<text>`・`<tspan>` を保護しつつ HTML・SVG・JS を縮小します。`precompress.mjs` は元ファイルより小さい場合のみ決定論的な `.br`（Brotli q11）と `.gz`（Gzip L9、mtime 0、OS=3）サイドカーを生成します。ネイティブ CLI も `build --minify-html` と `serve` の `.br`/`.gz` 配信（`Vary: Accept-Encoding`）に対応します。
+
 関連ページ: [AI エージェントガイド](../../guides/agents.ja.md)、[CLI リファレンス](../../reference/cli.ja.md)、[公開 API](../../reference/api.ja.md)。

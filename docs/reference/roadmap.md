@@ -24,6 +24,9 @@ last_modified_at: 2026-12-30T22:25:39+00:00
 
 ### Recent releases
 
+- **`2.20.0`:** Conditional `showcase` stylesheet split (reclaiming ~886 B gzip from `modootoday-components.css`), zero-dependency deterministic HTML/SVG/JS minifier and Brotli q11/Gzip L9 sidecar generator, native `--minify-html` build flag, loopback `.br`/`.gz` serving with `Vary: Accept-Encoding`, pure Liquid 4.0.4 `image-dims`, and Playwright CI browser caching with retries.
+- **`2.19.1`:** Universal layout-level `image_dims` injection across `_layouts/` and hero banner dimension fixes for zero-CLS starter pages.
+- **`2.19.0`:** Direct 1-click top-nav links for groups with `url:`, concise README summary tables, three CSP-safe docs SVG diagrams, lighter EN/KO/JA docs, and automated docs bloat lint.
 - **`2.18.0`:** Zero-JS `[!code collapse]` blocks, clean diff/collapse copying, external-link duplicate-`rel` fix, HTML5 duplicate-attribute check, MCP cache hints with weak `ETag`/`304`, CSS `reading-flow` and `::target-text`, and standalone shell parity.
 - **`2.17.0`:** `c: tabs` compatibility with `[!code title:...]`, zero-JS `[!code start:N]` line numbers, `gemini`/`grok` AI handoff links, opt-in zero-tracking `doc_feedback`, complete standalone static component parity, offline A2A JWS checks, and stricter MCP edge validation.
 - **`2.16.0`:** Opt-in zero-JS `code_line_numbers`, `[!code title:...]`, and `[!code word:...]`, expanded standalone parity and shortlink pruning, RFC 9842 compression dictionary headers, A2A JCS/JWS checks, `--ide` schema generation, CSS Carousel, and Chicago CSL citations.

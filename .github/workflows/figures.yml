@@ -54,8 +54,19 @@ jobs:
         with:
           node-version: 24
           cache: npm
+      - name: Cache Playwright Chromium
+        id: playwright-cache
+        if: steps.list.outputs.stale == '1'
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: ${{ runner.os }}-playwright-chromium-${{ hashFiles('package-lock.json') }}
+          restore-keys: |
+            ${{ runner.os }}-playwright-chromium-
       - name: Render them
         if: steps.list.outputs.stale == '1'
+        env:
+          PLAYWRIGHT_CACHE_HIT: ${{ steps.playwright-cache.outputs.cache-hit }}
         run: |
           npm ci
           test/system/site/install-browser.sh chromium

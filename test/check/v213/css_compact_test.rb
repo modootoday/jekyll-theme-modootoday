@@ -18,9 +18,10 @@ class CssCompactTest < Minitest::Test
     "cp/hero.md" => "---\nlayout: doc\ntitle: Hero\nmt_bundle: hero\n---\n\n# Hero\n\nHero text.\n",
   }.freeze
 
-  def build_minimal(dir, css_mode)
-    src = File.join(dir, "src_#{css_mode}")
-    dst = File.join(dir, "dst_#{css_mode}")
+  def build_minimal(dir, css_mode, showcase: false)
+    suffix = showcase ? "#{css_mode}_sc" : css_mode
+    src = File.join(dir, "src_#{suffix}")
+    dst = File.join(dir, "dst_#{suffix}")
     FileUtils.mkdir_p(src)
     FileUtils.cp_r(%w[_layouts _includes _sass assets].map { |d| File.join(ROOT, d) }, src)
     PAGES.each do |rel, body|
@@ -28,10 +29,11 @@ class CssCompactTest < Minitest::Test
       FileUtils.mkdir_p(File.dirname(full))
       File.write(full, body)
     end
+    sc = showcase ? ", showcase: {enabled: true}" : ""
     File.write(File.join(src, "_config.yml"),
                "title: S\nmarkdown: kramdown\npermalink: pretty\n" \
                "sass: {style: compressed, silence_deprecations: [import, global-builtin]}\n" \
-               "modootoday: {css: #{css_mode}, csp: false, link_preview: false}\n")
+               "modootoday: {css: #{css_mode}, csp: false, link_preview: false#{sc}}\n")
     cfg = Jekyll.configuration("source" => src, "destination" => dst, "quiet" => true)
     Jekyll.logger.log_level = :error
     Dir.chdir(src) { Jekyll::Site.new(cfg).process }
@@ -75,6 +77,7 @@ class CssCompactTest < Minitest::Test
       sec_css = File.read(File.join(site, "assets/css/modootoday-sections.css"))
       assert_includes comp_css, ".mt-callout"
       assert_includes comp_css, ".mt-figure"
+      refute_includes comp_css, ".mt-showcase"
       assert_match(/\[role="?tablist"?\]/, sec_css)
       assert_includes sec_css, ".mt-c-faq"
       assert_includes sec_css, ".mt-push"
@@ -84,6 +87,7 @@ class CssCompactTest < Minitest::Test
       assert_includes plain_links, "css/modootoday-components.css"
       assert_includes plain_links, "css/modootoday/content/answer.css"
       refute_includes plain_links, "css/modootoday-sections.css"
+      refute_includes plain_links, "css/modootoday/chrome/showcase.css"
 
       sec_links = css_links(site, "cp/sections")
       assert_includes sec_links, "css/modootoday.css"
@@ -93,6 +97,9 @@ class CssCompactTest < Minitest::Test
 
       assert_includes css_links(site, "cp/blog"), "css/modootoday-blog.css"
       assert_includes css_links(site, "cp/hero"), "css/modootoday-hero.css"
+
+      sc_site = build_minimal(dir, "compact", showcase: true)
+      assert_includes css_links(sc_site, "cp/plain"), "css/modootoday/chrome/showcase.css"
     end
   end
 end

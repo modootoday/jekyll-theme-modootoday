@@ -87,7 +87,12 @@ fn cmd_build(args: &[String]) -> Result<String, (u8, String)> {
         let s = read_stdin()?;
         serde_json::from_str(&s).map_err(|e| (2, err_json("invalid_input", &e.to_string())))?
     };
+    let minify = flags.minify_html;
     apply_flags(&mut cfg, flags);
     let report = build_site(&cfg).map_err(|e| (1, err_json(e.code(), &e.to_string())))?;
+    if minify {
+        jekyll_modootoday_render::minify::minify_site_html(&cfg.destination)
+            .map_err(|e| (1, err_json(e.code(), &e.to_string())))?;
+    }
     serde_json::to_string(&Envelope::ok(report)).map_err(|e| (1, e.to_string()))
 }
