@@ -57,6 +57,8 @@ pub struct CachedPageMeta {
     pub code_line_numbers: bool,
     #[serde(default)]
     pub layout_digest: String,
+    #[serde(default)]
+    pub post: Option<jekyll_modootoday_core::PostSummary>,
 }
 
 #[derive(Debug, Default, Clone, Serialize, Deserialize)]

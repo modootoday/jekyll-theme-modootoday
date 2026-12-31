@@ -6,7 +6,7 @@ source_rev: sha256:f98b997d7dd3
 nav_order: 20
 title: コマンドライン
 description: modootoday-check、modootoday-stubs、modootoday-marketplace のすべてのオプションと各終了コードの意味をまとめます。
-last_modified_at: 2026-12-31T05:18:09+00:00
+last_modified_at: 2026-12-31T14:33:49+00:00
 ---
 # コマンドライン
 
@@ -88,7 +88,8 @@ gem がある場合とない場合の実行方法は[インストール > ビル
 | `--academic=KIND:PATH` | convert `bib:FILE` (BibTeX/CSL-JSON, optional `--csl=apa\|ieee\|chicago`), `ipynb:PATH` (nbformat v4, safe `text/markdown`, `text/latex`, and sanitized static `image/svg+xml` outputs), or `marimo:PATH` (`.py`) into static `md-components v1` files |
 | `--csl=STYLE` | with `--academic=bib:FILE`, format citations using `apa` (APA 7th), `ieee`, or `chicago` (Chicago 17th author-date) preset |
 | `--cms=sveltia` | generate deterministic Sveltia CMS `config.yml` and `index.html` from site contracts (default output: `SRC/admin`) |
-| `--out=DIR` | output directory relative to `SRC` for `--openapi`, `--spec`, `--academic`, `--snapshot-version`, or `--cms` |
+| `--import=KIND:PATH` | migrate `mkdocs:DIR`, `jtd:DIR`, `chirpy:DIR`, or `docusaurus:DIR` docs into `md-components v1` (dry-run by default; requires `--write`) |
+| `--out=DIR` | output directory relative to `SRC` for `--openapi`, `--spec`, `--academic`, `--snapshot-version`, `--cms`, or `--import` |
 | `--write` | write the planned stubs; files whose content is already right are not touched |
 | `--check` | write nothing; exit 1 when a stub is missing, out of date or orphaned |
 | `--no-prune` | keep orphan stubs (by default a twin stub whose page is gone, an alias stub no page wants, or a record page whose record is gone, is deleted) |
@@ -114,6 +115,25 @@ gem がある場合とない場合の実行方法は[インストール > ビル
 | `--fragments` | with `--case=DIR`, also emit `_fragments/` discovery snippets |
 | `--help, -h` | print usage and options (`--help=markdown` prints the README table) |
 | `--version` | print the gem version and the rules version |
+
+### modootoday-init
+
+`modootoday-init [options]`
+
+| Option | Does |
+|---|---|
+| `--starter=NAME` | starter template name from the 14-starter catalog (see `--list`) |
+| `--out=DIR` | target directory to scaffold (dry-run by default; refuses non-empty dirs without `--force`) |
+| `--preset=NAME` | design preset (`studio`, `editorial`, `product`, `terminal`, `stage`) |
+| `--accent=#RRGGBB` | hex brand accent color written to `modootoday.color.accent` |
+| `--lang=CODE` | default site language code (default: starter's first language or `en`) |
+| `--track=STACK` | build track: `github-pages` (default, Track A) or `jekyll4` (Track B with Actions workflow) |
+| `--list` | list all 14 starters and exit 0 |
+| `--write` | write planned files (without `--write`, previews only) |
+| `--force` | allow writing into a non-empty target directory |
+| `--json` | emit structured JSON output |
+| `--help, -h` | print usage and options (`--help=markdown` prints a Markdown table) |
+| `--version` | print the gem version and rules version |
 
 <!-- spec:docs-index:end -->
 

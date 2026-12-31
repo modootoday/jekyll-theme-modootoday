@@ -12,7 +12,7 @@ sections:
     widget: theme-customizer
     props: {lang: ko}
   - how
-last_modified_at: 2026-12-24T08:56:40+00:00
+last_modified_at: 2026-12-31T14:33:49+00:00
 ---
 # 테마 사용자 지정기
 
@@ -24,6 +24,6 @@ last_modified_at: 2026-12-24T08:56:40+00:00
 
 ## 조각 적용 방법
 
-1. `_config.yml` 조각을 사이트 설정 파일에 붙여 넣습니다.
-2. 필요하면 `_sass/modootoday/_site.scss` 조각을 복사해 빌드 시점에 라이트 모드와 다크 모드 토큰 맵을 덮어씁니다.
+1. 헤더·검색 미리보기와 WCAG 2.2 대비 배지를 실시간으로 확인한 뒤 `#hash` 공유 링크(허용 키 전용, 서버 전송 없음)를 복사합니다.
+2. `_config.yml` 조각, `_sass/modootoday/_site.scss` 덮어쓰기 맵, 또는 DTCG `2025.10` 토큰 JSON을 복사합니다.
 3. 배포 전에 `modootoday-check`로 색 대비와 토큰 값을 검증합니다.

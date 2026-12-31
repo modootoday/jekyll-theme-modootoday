@@ -145,5 +145,6 @@ pub(crate) fn work_from_meta(rel: &str, m: &CachedPageMeta, cached: bool) -> Pag
         links: m.links.clone(),
         cached,
         fallback: m.fallback,
+        post: m.post.clone(),
     }
 }

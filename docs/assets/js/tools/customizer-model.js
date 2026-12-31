@@ -27,7 +27,7 @@ const PRESETS = {
   studio: { radius: 0, measure: 40, fontHeading: "sans" },
   terminal: { radius: 0.25, measure: 48, fontHeading: "mono" },
 };
-const NEUTRALS = {
+export const NEUTRALS = {
   neutral: { bg: "#ffffff", fg: "#111827", muted: "#f3f4f6", border: "#d1d5db", dbg: "#0b0d10", dfg: "#f3f4f6", dmuted: "#181c22", dborder: "#2c333d" },
   warm: { bg: "#faf8f5", fg: "#1c1917", muted: "#f2ede6", border: "#d6cec2", dbg: "#12100e", dfg: "#f5f1ec", dmuted: "#1e1a16", dborder: "#383028" },
   cool: { bg: "#f8fafc", fg: "#0f172a", muted: "#eef2f7", border: "#cbd5e1", dbg: "#090e16", dfg: "#e2e8f0", dmuted: "#131c2b", dborder: "#293548" },

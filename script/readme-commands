@@ -9,8 +9,8 @@ require_relative "../lib/modootoday/markdown"
 root = File.expand_path("..", __dir__)
 CLI_DOCS_URL = "https://modootoday.github.io/jekyll-theme-modootoday/reference/cli/"
 MAX_SUMMARY_DESC = 140
-TABLES = { "commands" => "exe/modootoday-check", "stubs" => "exe/modootoday-stubs", "marketplace" => "exe/modootoday-marketplace" }.freeze
-USAGE = { "commands" => "modootoday-check SRC SITE [options]", "stubs" => "modootoday-stubs SRC [options]", "marketplace" => "modootoday-marketplace SRC [options]" }.freeze
+TABLES = { "commands" => "exe/modootoday-check", "stubs" => "exe/modootoday-stubs", "marketplace" => "exe/modootoday-marketplace", "init" => "exe/modootoday-init" }.freeze
+USAGE = { "commands" => "modootoday-check SRC SITE [options]", "stubs" => "modootoday-stubs SRC [options]", "marketplace" => "modootoday-marketplace SRC [options]", "init" => "modootoday-init [options]" }.freeze
 README_HEADERS = { "commands" => "| Option | Checks |", "stubs" => "| Option | Does |" }.freeze
 # Curated 8-row summary tables for README{,.*}.md (adr:modootoday/20261230222002); full tables live in docs/reference/cli*.md.
 README_SUMMARY = {

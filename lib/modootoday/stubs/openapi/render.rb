@@ -3,6 +3,7 @@
 require "json"
 require "yaml"
 require "fileutils"
+require_relative "schema_tree"
 
 module Modootoday
   module Stubs
@@ -78,9 +79,9 @@ module Modootoday
             lines << op[:summary] << "" unless op[:summary].empty?
             lines << op[:description] << "" if !op[:description].empty? && op[:description] != op[:summary]
             append_params(lines, op[:parameters])
-            append_body(lines, op[:request_body])
+            append_body(lines, op[:request_body], raw_doc: raw_doc)
             examples = raw_doc ? Schema.response_examples(raw_doc, op[:path], op[:method]) : {}
-            append_responses(lines, op[:responses], examples)
+            append_responses(lines, op[:responses], examples, raw_doc: raw_doc)
             Samples.append_tabs(lines, spec, op) if samples
           end
           lines.join("\n") + "\n"
@@ -106,16 +107,19 @@ module Modootoday
           lines << ""
         end
 
-        def append_body(lines, body)
+        def append_body(lines, body, raw_doc: nil)
           return unless body
 
           lines << "### Request body" << "" << "Content type: `#{cell(body[:content_type])}`#{body[:required] ? ' (required)' : ''}" << ""
           lines << body[:description] << "" unless body[:description].empty?
-          lines << "```json" << JSON.pretty_generate(body[:schema]) << "```" << "" if body[:schema]
+          if body[:schema]
+            lines << "```json" << JSON.pretty_generate(body[:schema]) << "```" << ""
+            SchemaTree.append_markdown(lines, raw_doc, body[:schema], heading: "Request schema tree") if raw_doc
+          end
           V32.append_streams(lines, body[:streams])
         end
 
-        def append_responses(lines, responses, examples = {})
+        def append_responses(lines, responses, examples = {}, raw_doc: nil)
           return if responses.empty?
 
           lines << "### Responses" << "" << "| Status | Description |" << "| --- | --- |"

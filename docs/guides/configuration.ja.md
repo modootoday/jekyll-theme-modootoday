@@ -12,7 +12,7 @@ sections:
   - head
   - i18n
   - registry
-last_modified_at: 2026-12-30T22:27:14+00:00
+last_modified_at: 2026-12-31T14:33:49+00:00
 ---
 # 設定
 
@@ -95,7 +95,7 @@ modootoday:
 | キー | 既定値 | 役割 |
 |---|---|---|
 | `search` | なし | ヘッダー検索、`headings`、言語別シャード、（**2.10**）`hybrid: true` オフライン BM25F・ベクトル検索設定。[検索](../recipes/search.ja.md)を参照。 |
-| `ai_search` | オフ | **2.5** 任意の BYO Ask-AI ファサード（HTTPS 専用 `endpoint`、初期通信なし）。[AI 検索](../recipes/standards/ai-search-and-playground.ja.md)を参照。 |
+| `ai_search` | オフ | **2.5** 任意の BYO Ask-AI ファサード（HTTPS `endpoint`、初期通信なし）。**2.21** で `palette`、`stream`（SSE/NDJSON）、`allow_origins` を追加しました。[AI 検索](../recipes/standards/ai-search-and-playground.ja.md)を参照。 |
 | `webmcp` | `false` | **1.14** 実験的な WebMCP 検索ツール属性。フィルター・購読・API フォーム（**2.7**）と二重バインディング（**2.13**）対応。 |
 | `twins` | スタブ | ページの Markdown 版の公開方式。`source` は front matter なしの元ファイルを使います。[AI エージェント](agents.ja.md)を参照。 |
 | `llms` | 既定 | **1.8** `llms.txt`、`llms-full.txt`、（**1.14**）セクションシャード設定（`group_by: nav`、`shards:`、`optional:`、`false`）。[llms.txt](agents.ja.md#llmstxt)を参照。 |

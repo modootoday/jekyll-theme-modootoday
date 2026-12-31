@@ -2,8 +2,15 @@
   "schema": 1,
   "modules": {
     "/assets/js/modootoday/ai/ask.js": {
-      "hash": "a589894e54c6",
-      "bytes": 8777
+      "hash": "7729f48c2e47",
+      "bytes": 9287,
+      "deps": [
+        "/assets/js/modootoday/ai/stream.js"
+      ]
+    },
+    "/assets/js/modootoday/ai/stream.js": {
+      "hash": "1aba5b9efdc6",
+      "bytes": 3127
     },
     "/assets/js/modootoday/api/graphql-try.js": {
       "hash": "2b0286c6ee12",
@@ -55,9 +62,20 @@
       "hash": "c286a63cd406",
       "bytes": 1607
     },
+    "/assets/js/modootoday/chrome/palette-ask.js": {
+      "hash": "c7c8a97a6c79",
+      "bytes": 5006,
+      "deps": [
+        "/assets/js/modootoday/ai/ask.js",
+        "/assets/js/modootoday/ai/stream.js"
+      ]
+    },
     "/assets/js/modootoday/chrome/palette.js": {
-      "hash": "8f4c4e93adee",
-      "bytes": 7281
+      "hash": "64a08fa6cce5",
+      "bytes": 7939,
+      "deps": [
+        "/assets/js/modootoday/chrome/palette-ask.js"
+      ]
     },
     "/assets/js/modootoday/chrome/search-keys.js": {
       "hash": "8d798a9ce643",
@@ -153,8 +171,13 @@
       "bytes": 578
     },
     "/assets/js/modootoday/content/openapi-try.js": {
-      "hash": "33465e80f5b4",
-      "bytes": 5189
+      "hash": "6ee5bc30ec08",
+      "bytes": 6231,
+      "deps": [
+        "/assets/js/modootoday/api/http-client.js",
+        "/assets/js/modootoday/api/json-tree.js",
+        "/assets/js/modootoday/api/session-auth.js"
+      ]
     },
     "/assets/js/modootoday/content/scroll-region.js": {
       "hash": "eeecfdde7c8f",

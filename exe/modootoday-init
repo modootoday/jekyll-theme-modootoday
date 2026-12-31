@@ -1,0 +1,7 @@
+#!/usr/bin/env ruby
+# frozen_string_literal: true
+
+# Offline starter scaffolder for jekyll-theme-modootoday.
+# Previews by default; only --write creates files. Parts live in lib/modootoday/init/.
+require_relative "../lib/modootoday/init"
+exit Modootoday::Init::CLI.run(ARGV)

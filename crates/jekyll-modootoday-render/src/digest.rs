@@ -22,6 +22,7 @@ pub(crate) struct PageWork {
     pub links: Vec<String>,
     pub cached: bool,
     pub fallback: bool,
+    pub post: Option<jekyll_modootoday_core::PostSummary>,
 }
 
 pub(crate) struct PendingThemePage {
@@ -30,6 +31,7 @@ pub(crate) struct PendingThemePage {
     pub body_html: String,
     pub headings: Vec<(u8, String, String)>,
     pub doc_feedback: bool,
+    pub layout_meta: Option<jekyll_modootoday_core::PageLayoutMeta>,
 }
 
 pub(crate) struct PageOutcome {

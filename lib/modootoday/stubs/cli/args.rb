@@ -5,7 +5,7 @@ module Modootoday
     module CLI
       # Shared option extraction for modootoday-stubs CLI (adr:modootoday/20261225163503).
       module Args
-        VALUE_PREFIXES = %w[--openapi= --spec= --academic= --csl= --cms= --out= --eject=].freeze
+        VALUE_PREFIXES = %w[--openapi= --spec= --academic= --csl= --cms= --import= --out= --eject=].freeze
 
         module_function
 
@@ -20,6 +20,7 @@ module Modootoday
             acad: val(opts, "--academic="),
             csl: opts.find { |a| a.start_with?("--csl=") },
             cms: val(opts, "--cms="),
+            import: val(opts, "--import="),
             out: val(opts, "--out="),
             eject: val(opts, "--eject=")
           }

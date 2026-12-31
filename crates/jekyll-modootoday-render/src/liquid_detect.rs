@@ -11,8 +11,6 @@ const THEME_LAYOUTS: &[&str] = &[
     "reference",
     "detail",
 ];
-
-/// Aggregate layouts that depend on cross-page state and always go through fallback/generators.
 const AGGREGATE_LAYOUTS: &[&str] = &[
     "llms",
     "llms-full",
@@ -28,8 +26,6 @@ const AGGREGATE_LAYOUTS: &[&str] = &[
     "blog",
     "news",
 ];
-
-/// Front matter keys that trigger layout components requiring full Jekyll rendering.
 const DYNAMIC_FM_KEYS: &[&str] = &[
     "hero",
     "sections",
@@ -43,6 +39,12 @@ const DYNAMIC_FM_KEYS: &[&str] = &[
 
 /// Returns `true` when raw YAML front matter declares keys needing Jekyll fallback rendering.
 pub fn has_dynamic_front_matter(yaml_header: &str) -> bool {
+    has_dynamic_front_matter_for(yaml_header, "", false)
+}
+
+/// Variant of `has_dynamic_front_matter` allowing `hero` on `home` when `theme_shell` is active.
+pub fn has_dynamic_front_matter_for(yaml_header: &str, layout: &str, theme_shell: bool) -> bool {
+    let allow_hero = theme_shell && layout.trim() == "home";
     let mut has_sections = false;
     for line in yaml_header.lines() {
         let t = line.trim();
@@ -53,6 +55,9 @@ pub fn has_dynamic_front_matter(yaml_header: &str) -> bool {
             continue;
         };
         let (k, v) = (key.trim(), val.trim().trim_matches(['"', '\'']));
+        if allow_hero && k == "hero" {
+            continue;
+        }
         if DYNAMIC_FM_KEYS.contains(&k) && !v.eq_ignore_ascii_case("false") {
             if k == "sections" && !has_sections {
                 has_sections = true;
@@ -64,11 +69,15 @@ pub fn has_dynamic_front_matter(yaml_header: &str) -> bool {
     has_sections && !sections_are_native(yaml_header)
 }
 
-/// Returns `true` when a page uses custom Liquid tags/expressions outside code/`{% raw %}`,
-/// an aggregate layout, or a non-theme layout requiring Jekyll fallback rendering.
 pub fn needs_jekyll_fallback(layout: &str, body: &str) -> bool {
+    needs_jekyll_fallback_for(layout, body, false)
+}
+
+pub fn needs_jekyll_fallback_for(layout: &str, body: &str, theme_shell: bool) -> bool {
     let l = layout.trim();
-    if AGGREGATE_LAYOUTS.contains(&l) || !THEME_LAYOUTS.contains(&l) {
+    if !(theme_shell && crate::theme::layouts::parse::is_parity_layout(l))
+        && (AGGREGATE_LAYOUTS.contains(&l) || !THEME_LAYOUTS.contains(&l))
+    {
         return true;
     }
     contains_liquid_outside_code(body)

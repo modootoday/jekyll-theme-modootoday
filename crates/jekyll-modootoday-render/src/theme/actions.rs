@@ -5,13 +5,14 @@ use super::feedback::{render_doc_feedback, url_encode};
 use super::ThemePage;
 use crate::standalone::pages::{canonical_link, core_css_links};
 
-/// Builds preset attributes and head metadata tags (`description`, `canonical`, `alternate`, CSS).
-pub(crate) fn render_head_meta(
+/// Builds head metadata tags plus an optional layout stylesheet (`modootoday-docs-extra.css`, `modootoday-blog.css`).
+pub(crate) fn render_head_meta_ext(
     p: &ThemePage<'_>,
     site_url: &str,
     b_raw: &str,
     b: &str,
     preset: &str,
+    extra_css: Option<&str>,
 ) -> (String, String) {
     let (preset_attr, preset_css) = allowlisted_preset(preset).map_or_else(
         || (String::new(), String::new()),
@@ -36,7 +37,13 @@ pub(crate) fn render_head_meta(
     });
     let canon = canonical_link(site_url, b_raw, p.url);
     let css = core_css_links(b);
-    (preset_attr, format!("{desc}{canon}{alt}{css}{preset_css}"))
+    let lay_css = extra_css.map_or_else(String::new, |s| {
+        format!("<link rel=\"stylesheet\" href=\"{b}/assets/css/{s}\">")
+    });
+    (
+        preset_attr,
+        format!("{desc}{canon}{alt}{css}{lay_css}{preset_css}"),
+    )
 }
 
 /// Builds an absolute URL from `site_url`, normalized `baseurl`, and a path.
@@ -86,6 +93,25 @@ pub(crate) fn push_theme_cfg_digest(buf: &mut Vec<u8>, cfg: &BuildConfig) {
     pv(buf, &cfg.doc_feedback_labels);
     po(buf, cfg.doc_feedback_url.as_deref());
     pv(buf, &cfg.open_in);
+}
+
+/// Renders the default `doc` layout body (sidebar, breadcrumb, actions, article, feedback, pager, TOC).
+pub(crate) fn render_default_body(
+    p: &ThemePage<'_>,
+    cfg: Option<&BuildConfig>,
+    b_raw: &str,
+    b: &str,
+    crumb: &str,
+) -> String {
+    let (act, fb) = render_page_extras(p, cfg, b_raw);
+    let sb = super::chrome::render_sidebar(p.nav, p.url, b);
+    let toc = super::chrome::render_toc(p.headings);
+    let pg = super::chrome::render_pagination(p.nav, p.url, b);
+    format!(
+        "<div class=\"mt-layout\">{sb}<main id=\"mt-content\" class=\"mt-doc-main mt-main\">\
+         {crumb}{act}<article class=\"mt-doc mt-prose\">{}</article>{fb}{pg}</main>{toc}</div>",
+        p.body_html
+    )
 }
 
 /// Renders allowlisted `page_actions.open_in` links matching `_includes/modootoday/doc/page-actions.html`.

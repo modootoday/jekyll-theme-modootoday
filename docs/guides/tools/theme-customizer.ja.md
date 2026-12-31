@@ -12,7 +12,7 @@ sections:
     widget: theme-customizer
     props: {lang: ja}
   - how
-last_modified_at: 2026-12-24T08:56:40+00:00
+last_modified_at: 2026-12-31T14:33:49+00:00
 ---
 # テーマカスタマイザー
 
@@ -24,6 +24,6 @@ last_modified_at: 2026-12-24T08:56:40+00:00
 
 ## スニペットの適用方法
 
-1. `_config.yml` のスニペットをサイト設定ファイルに貼り付けます。
-2. 必要に応じて `_sass/modootoday/_site.scss` のスニペットをコピーし、ビルド時にライト・ダーク両方のトークンマップを上書きします。
+1. ヘッダー・検索プレビューと WCAG 2.2 コントラストバッジを確認し、`#hash` 共有リンク（許可キーのみ、通信なし）をコピーします。
+2. `_config.yml` スニペット、`_sass/modootoday/_site.scss` 上書きマップ、または DTCG `2025.10` トークン JSON をコピーします。
 3. デプロイ前に `modootoday-check` で色のコントラストとトークン値を検証します。

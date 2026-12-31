@@ -8,7 +8,7 @@ sections:
     widget: theme-customizer
     props: {lang: en}
   - how
-last_modified_at: 2026-12-24T08:52:34+00:00
+last_modified_at: 2026-12-31T14:33:49+00:00
 ---
 # Theme customizer
 
@@ -20,6 +20,6 @@ Enable JavaScript to use the live theme customizer controls. Without JavaScript,
 
 ## Apply your snippet
 
-1. Copy the `_config.yml` snippet into your site configuration file.
-2. Optionally copy the `_sass/modootoday/_site.scss` snippet into your site to override light and dark token maps at build time.
+1. Preview header, search, and WCAG 2.2 contrast badge updates live, then copy a `#hash` share URL (allowlisted keys only, zero server calls).
+2. Copy the `_config.yml` snippet, `_sass/modootoday/_site.scss` override map, or DTCG `2025.10` token JSON export.
 3. Run `modootoday-check` to verify color contrast and token values before deploying.

@@ -1,0 +1,18 @@
+# Opt-in pull request documentation drift checklist (adr:modootoday/20261231050004).
+# Read-only by default; grant pull-requests: write only if enabling comment_pr.
+name: Doc drift
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  drift:
+    uses: <%= theme.repo %>/.github/workflows/doc-drift-reusable.yml@main
+    with:
+      src: "."
+      freshness_days: 180
+      comment_pr: false
+      upload_sarif: false
