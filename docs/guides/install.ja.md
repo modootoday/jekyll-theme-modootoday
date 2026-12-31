@@ -17,7 +17,7 @@ sections:
   - check
   - starters
   - next
-last_modified_at: 2026-12-31T00:02:56+00:00
+last_modified_at: 2026-12-31T03:19:22+00:00
 ---
 # インストール
 
