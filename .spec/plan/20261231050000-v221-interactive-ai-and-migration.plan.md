@@ -1,7 +1,7 @@
 ---
 id: plan:modootoday/20261231050000
 title: "v2.21.0 (Draft) — Interactive customizer, OpenAPI v2, Ask AI streaming, doc-drift PR bot, Rust layout parity, and migrator/init CLI"
-status: active
+status: archived
 created: 2026-12-31T05:00:00Z
 updated: 2026-12-31T14:05:00Z
 rel:
