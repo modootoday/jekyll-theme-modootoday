@@ -6,9 +6,24 @@ The content rules have their own version header (`md-components v1`) in [RULES.m
 
 ## [Unreleased]
 
+## [2.21.0] - 2026-12-31
+
+Visual: install pins update to `2.21.0` across docs home and install guides; Theme Customizer page adds header/search preview strip, WCAG 2.2 contrast badge, DTCG `2025.10` export, and `#hash` share controls; command palette renders an opt-in Ask AI tab when `ai_search.palette: true`.
+
+2.21.0 expands interactive authoring, AI discovery, CI automation, native rendering parity, and onboarding while staying non-breaking on `md-components v1`. It upgrades the browser Theme Customizer with DTCG `2025.10` JSON export, allowlisted `#hash` share URLs, and WCAG 2.2 contrast grading, refactors `openapi-try` onto shared `api/` modules with memory-only auth, case-insensitive cURL redaction, JSON tree rendering, and pure-Markdown schema trees, and adds opt-in Ask-AI streaming in the `Cmd/Ctrl+K` command palette (`ai_search.palette`, `stream`, `allow_origins`). It also ships a reusable PR doc-drift workflow and checklist formatter, adds native Rust `--theme-shell` parity for `home`, `hub`, `blog`, and `news` with warm-cache post persistence, introduces a multi-platform `--import=` migrator (`mkdocs`, `jtd`, `chirpy`, `docusaurus`), and adds the offline `modootoday-init` CLI covering all 14 starters.
+
 ### Added
 
-- Customizer v2, openapi-try v2, ask palette, doc-drift, native layouts, migrator, init
+- Add Theme Customizer v2 with DTCG `2025.10` JSON export, allowlisted `#hash` share URLs, WCAG 2.2 contrast badge, and header/search preview strip
+- Add opt-in search palette Ask AI streaming (`ai/stream.js`, lazy `chrome/palette-ask.js`, `ai_search.palette`, `ai_search.stream`, `ai_search.allow_origins`)
+- Add reusable PR doc-drift workflow (`.github/workflows/doc-drift-reusable.yml`), starter template (`doc-drift.yml.erb`), and zero-dependency `script/ci/doc-drift-comment.mjs`
+- Add native Rust `--theme-shell` layout parity for `home`, `hub`, `blog`, and `news` with `CachedPageMeta.post` persistence and Ruby/Rust parity tests
+- Add multi-platform `--import=` migrator (`mkdocs`, `jtd`, `chirpy`, `docusaurus`) in `lib/modootoday/stubs/migrate/` and offline `modootoday-init` CLI for all 14 starters
+
+### Changed
+
+- Refactor `openapi-try` v2 to reuse `api/{http-client,json-tree,session-auth}.js` with memory-only auth, case-insensitive cURL redaction, metrics, and raw-HTML-free `SchemaTree` Markdown output with cycle/depth guards
+- Update EN/KO/JA `upgrade`, `roadmap`, `cli`, `theme-customizer`, and `configuration` documentation and `README` command summaries
 
 ## [2.20.0] - 2026-12-31
 
@@ -1360,7 +1375,8 @@ Internal development milestones, never released. They are all part of 1.0.0.
 - Example: `sass.silence_deprecations: [import]` for Dart Sass; `llms.txt` per language generated instead of hand-written.
 - Raw `<name>.md` copies in `_site` on GitHub Pages: caused by content files without front matter (rendered by `jekyll-optional-front-matter` and also copied). Front matter is now required and checked.
 
-[Unreleased]: https://github.com/modootoday/jekyll-theme-modootoday/compare/v2.20.0...HEAD
+[Unreleased]: https://github.com/modootoday/jekyll-theme-modootoday/compare/v2.21.0...HEAD
+[2.21.0]: https://github.com/modootoday/jekyll-theme-modootoday/releases/tag/v2.21.0
 [2.20.0]: https://github.com/modootoday/jekyll-theme-modootoday/releases/tag/v2.20.0
 [2.19.1]: https://github.com/modootoday/jekyll-theme-modootoday/releases/tag/v2.19.1
 [2.19.0]: https://github.com/modootoday/jekyll-theme-modootoday/releases/tag/v2.19.0
