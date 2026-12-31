@@ -1,9 +1,9 @@
 ---
 id: plan:modootoday/20261231045500
 title: "v2.20.0 — Extreme asset compression, pure-Liquid image-dims, CI Chromium hardening, and starter image_dims parity"
-status: active
+status: archived
 created: 2026-12-31T04:55:00Z
-updated: 2026-12-31T04:55:00Z
+updated: 2026-12-31T06:50:00Z
 rel:
   governs: [_includes/modootoday/assets, _includes/modootoday/markdown/figures/image-dims.html, script/assets, crates/jekyll-modootoday-cli, crates/jekyll-modootoday-render, test/system/site/install-browser.sh, .github/workflows, docs/reference, docs/guides, docs/recipes, example]
   depends_on: [adr:modootoday/20261219133600, adr:modootoday/20261225014501, adr:modootoday/20261231045501]
