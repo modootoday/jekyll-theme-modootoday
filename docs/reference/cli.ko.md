@@ -6,7 +6,7 @@ source_rev: sha256:f98b997d7dd3
 nav_order: 20
 title: 명령줄
 description: modootoday-check, modootoday-stubs, modootoday-marketplace의 모든 옵션과 각 종료 코드의 뜻을 정리합니다.
-last_modified_at: 2026-12-30T23:46:35+00:00
+last_modified_at: 2026-12-31T05:18:09+00:00
 ---
 # 명령줄
 

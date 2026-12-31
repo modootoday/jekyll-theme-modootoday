@@ -6,7 +6,7 @@ translation_of: true
 nav_order: 140
 title: 圧縮辞書と IDE スキーマ
 description: RFC 9842 圧縮辞書ヘッダーを設定し、A2A v1.0 の JCS 署名をオフライン検証して、VS Code の YAML スキーマを非破壊で生成する手順です。
-last_modified_at: 2026-12-29T01:37:02+00:00
+last_modified_at: 2026-12-31T05:18:09+00:00
 ---
 # 圧縮辞書と IDE スキーマ
 
