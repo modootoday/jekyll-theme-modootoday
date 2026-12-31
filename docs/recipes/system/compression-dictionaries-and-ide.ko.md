@@ -6,7 +6,7 @@ translation_of: true
 nav_order: 140
 title: 압축 사전과 IDE 스키마
 description: RFC 9842 압축 사전 헤더를 설정하고, A2A v1.0 JCS 서명을 오프라인 검증하며, VS Code YAML 스키마 매핑을 비파괴적으로 생성하는 방법입니다.
-last_modified_at: 2026-12-29T01:37:02+00:00
+last_modified_at: 2026-12-31T05:18:09+00:00
 ---
 # 압축 사전과 IDE 스키마
 

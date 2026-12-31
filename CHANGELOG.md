@@ -6,6 +6,10 @@ The content rules have their own version header (`md-components v1`) in [RULES.m
 
 ## [Unreleased]
 
+### Added
+
+- Add compression pipeline and CI Playwright hardening
+
 ## [2.19.1] - 2026-12-31
 
 Visual: install pins update to `2.19.1` across docs home and install guides; pages using `blog`, `hub`, `news`, and other `_layouts/default.html` layouts gain build-time image dimensions when `_data/image_dims.yml` is present.
