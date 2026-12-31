@@ -57,11 +57,13 @@ Recent releases are listed newest first below; all earlier releases and breaking
 
 | From | To | What to do |
 |---|---|---|
+| 2.18 | 2.19 | Pin `~> 2.19` (`@v2.19.0`). Direct 1-click top-nav links for groups with `url:`; non-breaking doc and lint updates. |
 | 2.17 | 2.18 | Pin `~> 2.18` (`@v2.18.0`). Non-breaking fixes and additions; no page edits required. |
 | 2.16 | 2.17 | Pin `~> 2.17` (`@v2.17.0`). Non-breaking additions; no page edits required. |
 | 2.15 | 2.16 | Pin `~> 2.16` (`@v2.16.0`). Non-breaking additions; no page edits required. |
 | 2.14 | 2.15 | Pin `~> 2.15` (`@v2.15.0`). Non-breaking additions; no page edits required. |
 
+- **2.19:** Top-nav items with both `url:` and `items:` render as direct 1-click links (clickable headings in the mobile sheet) while URL-less and `url: false` groups keep dropdowns. Adds concise README summary tables, three CSP-safe docs SVG diagrams, restructured EN/KO/JA docs with zero internal ADR leaks, and an automated docs bloat lint.
 - **2.18:** Fixes duplicate `rel` attributes on external links and adds an HTML5 duplicate-attribute check. Adds zero-JS `[!code collapse]` blocks, clean diff/collapse copying, MCP cache hints with weak `ETag`/`304`, progressive CSS `reading-flow` and `::target-text`, and standalone shell parity for `webmcp`, `doc_feedback`, and `open_in`.
 - **2.17:** Adds `c: tabs` support for `[!code title:...]`, zero-JS `[!code start:N]` line numbers, `gemini`/`grok` AI handoff links, opt-in zero-tracking `doc_feedback`, complete standalone static component parity, offline A2A JWS verification, and stricter MCP edge request validation.
 - **2.16:** Adds opt-in zero-JS `code_line_numbers`, `[!code title:...]`, and `[!code word:...]`, expanded standalone parity (`pricing`, `linkcards`, `params`, `gallery`, shortlink pruning), RFC 9842 compression dictionary headers, A2A JCS/JWS checks, `--ide` schema generation, CSS Carousel, and Chicago CSL citations.
