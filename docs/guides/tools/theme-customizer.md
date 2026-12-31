@@ -8,7 +8,7 @@ sections:
     widget: theme-customizer
     props: {lang: en}
   - how
-last_modified_at: 2026-12-31T14:33:49+00:00
+last_modified_at: 2026-12-31T14:37:05+00:00
 ---
 # Theme customizer
 
