@@ -76,9 +76,12 @@ module Modootoday
         end
 
         def flag_raw_jsx(rel, lines, unsupported)
+          tags = %w[<Tabs <TabItem <CodeBlock <Admonition <import]
           lines.each_with_index do |line, i|
-            next unless line.match?(/^\s*<(?:Tabs|TabItem|CodeBlock|Admonition|import\s+)/) ||
-                        line.match?(/^\s*import\s+.*\s+from\s+['"]/)
+            trimmed = line.lstrip
+            is_jsx = tags.any? { |t| trimmed.start_with?(t) && (trimmed.length == t.length || trimmed[t.length] =~ /[\s>\/]/) }
+            is_imp = trimmed.start_with?("import ") && trimmed.include?(" from ")
+            next unless is_jsx || is_imp
 
             unsupported << { file: rel, line: i + 1, reason: "MDX/JSX construct requires manual conversion" }
           end

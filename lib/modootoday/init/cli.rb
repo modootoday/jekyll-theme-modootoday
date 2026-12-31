@@ -99,7 +99,7 @@ module Modootoday
       def help(flag)
         if flag == "--help=markdown"
           puts "| Option | Does |", "|---|---|"
-          OPTIONS.each { |o, d| puts "| `#{o}` | #{d.gsub('|', '\\|')} |" }
+          OPTIONS.each { |o, d| puts "| `#{o}` | #{d.gsub("\\", "\\\\").gsub("|", "\\|")} |" }
         else
           puts USAGE, "", "options:"
           OPTIONS.each { |o, d| puts format("  %-18s %s", o, d.delete("`")) }
