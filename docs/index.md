@@ -32,7 +32,7 @@ Turn standard GitHub Flavored Markdown into a fast docs site. One source file re
 ### remote_theme
 
 ```yaml
-remote_theme: modootoday/jekyll-theme-modootoday@v2.19.0
+remote_theme: modootoday/jekyll-theme-modootoday@v2.19.1
 plugins: [jekyll-remote-theme]
 ```
 

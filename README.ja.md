@@ -33,7 +33,7 @@ Gemfile なしの GitHub Pages（[インストールガイド](https://modootoda
 
 ```yaml
 # _config.yml
-remote_theme: modootoday/jekyll-theme-modootoday@v2.19.0
+remote_theme: modootoday/jekyll-theme-modootoday@v2.19.1
 plugins: [jekyll-remote-theme]
 ```
 
