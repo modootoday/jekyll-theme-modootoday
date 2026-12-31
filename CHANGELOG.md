@@ -6,6 +6,10 @@ The content rules have their own version header (`md-components v1`) in [RULES.m
 
 ## [Unreleased]
 
+### Fixed
+
+- Inject image_dims via links/content across all layouts
+
 ## [2.19.0] - 2026-12-31
 
 Visual: top-nav entries with `url:` and `items:` render as direct 1-click links without dropdown chevrons (docs site and `course` starter); docs home, install, and customize pages display three new static SVG diagrams; docs `configuration` (-34.5% desktop height, -30.5% mobile height), `upgrade`, and `roadmap` are restructured and trimmed; install pins update to `2.19.0` across docs home and install guides.
