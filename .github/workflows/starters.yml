@@ -169,7 +169,17 @@ jobs:
       - run: npm ci
       - name: Demo build
         run: bundle exec rake "starters:demo[${{ matrix.starter }},$RUNNER_TEMP/demo]"
+      - name: Cache Playwright Chromium
+        id: playwright-cache
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: ${{ runner.os }}-playwright-chromium-${{ hashFiles('package-lock.json') }}
+          restore-keys: |
+            ${{ runner.os }}-playwright-chromium-
       - name: Install Chromium
+        env:
+          PLAYWRIGHT_CACHE_HIT: ${{ steps.playwright-cache.outputs.cache-hit }}
         run: test/system/site/install-browser.sh chromium
       - name: Starter audit
         env:

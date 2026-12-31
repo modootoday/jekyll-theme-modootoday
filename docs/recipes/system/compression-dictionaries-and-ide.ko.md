@@ -64,4 +64,15 @@ bundle exec modootoday-stubs . --ide --check
 
 URI는 로컬 `./schemas/*`, 상위 디렉터리에 `.git`이 있을 때의 `../schemas/*`, 그리고 GitHub raw 스키마 URL 순으로 결정하며 루트와 `.vscode/settings.json` 심볼릭 링크를 거부합니다.
 
+## 4. 빌드 후 축소 및 사전 압축 (`2.20.0`)
+
+Track B 배포나 정적 CDN에서 심볼릭 링크와 경로 탈출을 차단하는 무의존성 Node 도구 2종으로 빌드 출력을 줄일 수 있습니다.
+
+```sh
+node script/assets/minify-site.mjs --site _site --json
+node script/assets/precompress.mjs --site _site --json
+```
+
+`minify-site.mjs`는 `<pre>`, `<code>`, `<textarea>`, `<script>`, `<style>`, `<title>`, `<text>`, `<tspan>`을 보존하면서 HTML·SVG·JS를 축소합니다. `precompress.mjs`는 원본보다 작을 때만 결정론적 `.br`(Brotli q11)와 `.gz`(Gzip L9, mtime 0, OS=3) 사이드카를 생성합니다. 네이티브 CLI도 `build --minify-html`과 `serve`의 `.br`/`.gz` 협상(`Vary: Accept-Encoding`)을 지원합니다.
+
 관련 문서: [AI 에이전트 가이드](../../guides/agents.ko.md), [CLI 레퍼런스](../../reference/cli.ko.md), [공개 API](../../reference/api.ko.md).

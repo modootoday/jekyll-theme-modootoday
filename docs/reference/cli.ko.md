@@ -166,10 +166,10 @@ gem이 있을 때와 없을 때 실행하는 법은 [설치 > 빌드 확인](../
 | 명령 | 동작 |
 | --- | --- |
 | `jekyll-modootoday build` | `_config.yml` 기본값(`title`, `lang`, `baseurl`, `preset`, `code_annotations`, `code_line_numbers`, `subscribe`, `tabs_sync`, `webmcp`, `doc_feedback`, `open_in`)을 읽는 전체 스트리밍 빌드 |
-| `build` 에셋·캐시 | `--css-dir=DIR` 사전 컴파일 CSS 복사, `theme_root/assets/` → `src_root/assets/` 증분 복사(사이트 우선), 병렬 청크, `global_digest` 생략 차분 캐시, `--no-diff-cache` |
+| `build` 에셋·캐시 | `--css-dir=DIR` 사전 컴파일 CSS 복사, `--minify-html` HTML 축소, `theme_root/assets/` → `src_root/assets/` 증분 복사(사이트 우선), 병렬 청크, `global_digest` 생략 차분 캐시, `--no-diff-cache` |
 | `build` 검색·출력 | `--flat-urls`, `--shard-depth=0\|1\|2`, `--no-search`, `--no-twins`, `--emit-vectors`, `--site-url=URL`, `--baseurl=PREFIX`, `--emit-feeds\|--no-feeds`, 샤딩 `sitemapindex` |
 | `build --theme-shell` | 선택형 엄격 CSP 셸(`--theme-root=DIR`, `--title=T`, `--lang=L`, `--preset=P`): 사이드바·목차·이동 경로·이전/다음·푸터·다크 모드 전환·대화형 스크립트·`webmcp`·`doc_feedback`·`open_in` 패리티 |
-| `jekyll-modootoday serve` | 루프백 전용(`127.0.0.1`) HTTP 미리보기(`--source=DIR`, `--dest=DIR`, `--port=4000`, `--interval-ms=500`, 빌드 플래그, `--once`), 엄격 CSP, 경로 탈출·심볼릭 링크 차단, `/__mt_reload` SSE 자동 리로드 |
+| `jekyll-modootoday serve` | 루프백 전용(`127.0.0.1`) HTTP 미리보기(`--source=DIR`, `--dest=DIR`, `--port=4000`, `--interval-ms=500`, 빌드 플래그, `--once`), 엄격 CSP, `.br`/`.gz` 협상(`Vary: Accept-Encoding`), 경로 탈출·심볼릭 링크 차단, `/__mt_reload` SSE 자동 리로드 |
 | `jekyll-modootoday watch` | 변경 시 증분 빌드를 실행하는 무의존성 폴링 감시 루프(`--source=DIR`, `--dest=DIR`, `--interval-ms=500`, 빌드 플래그, `--once`) |
 | `jekyll-modootoday batch` | `pulldown-cmark` + 25개 언어 Rouge 하이라이터 + Kramdown 호환 계층으로 Markdown 일괄 변환 |
 | `jekyll-modootoday precompute` | `u32` 인터닝 그래프와 병렬 `scan.rs` 기반 `_data/build_index.json` 스키마 v1 생성 |

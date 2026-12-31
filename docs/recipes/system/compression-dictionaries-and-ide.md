@@ -60,4 +60,15 @@ The command also supports `--json` and `--quiet`. It preserves unrelated VS Code
 
 URI resolution prefers local `./schemas/*`, then `../schemas/*` when the parent directory holds a `.git` repository, and falls back to the theme's GitHub raw schema URLs. Root and `.vscode/settings.json` symlinks are rejected.
 
+## 4. Post-build minification and precompression (`2.20.0`)
+
+For Track B deployments or static CDNs, two zero-dependency Node scripts compact built output while rejecting symlinks and path escapes:
+
+```sh
+node script/assets/minify-site.mjs --site _site --json
+node script/assets/precompress.mjs --site _site --json
+```
+
+`minify-site.mjs` compacts HTML, SVG, and JS while preserving `<pre>`, `<code>`, `<textarea>`, `<script>`, `<style>`, `<title>`, `<text>`, and `<tspan>`. `precompress.mjs` emits deterministic `.br` (Brotli q11) and `.gz` (Gzip L9, zeroed mtime, OS=3) sidecars only when smaller than the source. The native CLI also accepts `build --minify-html` and negotiates `.br`/`.gz` sidecars with `Vary: Accept-Encoding` in `serve`.
+
 See also the [AI agents guide](../../guides/agents.md), [CLI reference](../../reference/cli.md), and [Public API](../../reference/api.md).

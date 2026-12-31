@@ -28,6 +28,9 @@ last_modified_at: 2026-12-30T22:27:14+00:00
 
 ### 최근 릴리스
 
+- **`2.20.0`:** 조건부 `showcase` 스타일시트 분리(`modootoday-components.css` 약 886 B gzip 절감), 무의존성 HTML/SVG/JS 축소기 및 Brotli q11/Gzip L9 사전 압축 생성기, 네이티브 `--minify-html` 빌드 옵션, 루프백 `.br`/`.gz` 협상(`Vary: Accept-Encoding`), 순수 Liquid 4.0.4 `image-dims`, Playwright CI 캐시·재시도 강화.
+- **`2.19.1`:** 레이아웃 전역 `image_dims` 자동 주입 및 스타터 히어로 배너 크기 보강(zero-CLS).
+- **`2.19.0`:** `url:` 보유 상단 그룹 1클릭 직행 링크, 간결한 README 요약 표, CSP 안전 문서 SVG 3종, 경량 EN/KO/JA 문서, 자동 문서 비대화 린트.
 - **`2.18.0`:** 무스크립트 `[!code collapse]` 블록, diff·접기 영역 정리 복사, 외부 링크 중복 `rel` 수정, HTML5 중복 속성 검사, MCP 캐시 힌트와 약한 `ETag`/`304`, CSS `reading-flow`·`::target-text`, 단독 셸 패리티.
 - **`2.17.0`:** `c: tabs` 내 `[!code title:...]` 지원, 무스크립트 `[!code start:N]` 시작 줄 번호, `gemini`·`grok` AI 열기 링크, 선택형 무추적 `doc_feedback`, 단독 정적 컴포넌트 완전 패리티, 오프라인 A2A JWS 검증, 엄격한 MCP 에지 검증.
 - **`2.16.0`:** 선택형 무스크립트 `code_line_numbers`·`[!code title:...]`·`[!code word:...]`, 단독 패리티와 단축 링크 정리, RFC 9842 압축 사전 헤더, A2A JCS/JWS 검증, `--ide` 스키마 생성, CSS 캐러셀, Chicago CSL 인용.

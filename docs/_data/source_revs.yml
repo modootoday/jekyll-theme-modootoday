@@ -21,7 +21,7 @@
 "/guides/tools/theme-customizer/": sha256:f747622182f0
 "/guides/translate-site/": sha256:44b297db3891
 "/guides/translation/": sha256:b9e722e19688
-"/guides/upgrade/": sha256:161a38b5a909
+"/guides/upgrade/": sha256:3ba7d24fc8a2
 "/layouts/": sha256:fa8836cac047
 "/layouts/blog-news/": sha256:50a072721d9f
 "/layouts/blog-news/archive/": sha256:0dd9a86de101
@@ -116,15 +116,15 @@
 "/recipes/standards/sveltia-cms/": sha256:1db09c217325
 "/recipes/system/": sha256:a4092b351184
 "/recipes/system/bot-auth-and-mcp-apps/": sha256:094bee86379e
-"/recipes/system/compression-dictionaries-and-ide/": sha256:861bf55b1d8b
+"/recipes/system/compression-dictionaries-and-ide/": sha256:9d0994227e56
 "/recipes/system/maintenance-workflow/": sha256:f341d117265d
 "/recipes/updates/": sha256:c7843d387e8f
 "/recipes/widgets/": sha256:8b686881705d
 "/reference/": sha256:ad6996ae0c7c
 "/reference/api/": sha256:f17882a31f13
 "/reference/changelog/": sha256:a6ae06fb7d25
-"/reference/cli/": sha256:f98b997d7dd3
-"/reference/roadmap/": sha256:9f0ada5ec73c
+"/reference/cli/": sha256:b02d38b7641d
+"/reference/roadmap/": sha256:c1dc25af4f73
 "/reference/rules/": sha256:141e47eea414
 "/reference/showcase/": sha256:fd1e8c876d6c
 "/tags/": sha256:abbfd196c0da

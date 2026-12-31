@@ -6,7 +6,6 @@
 {%- if page.diagrams -%}{%- assign mt_page_c = mt_page_c | append: "figure|" -%}
 {%- elsif site.modootoday.math.mode == "static" and site.modootoday.math.enabled != false and page.math != false -%}{%- if content contains "language-math" or content contains "\[" -%}{%- assign mt_page_c = mt_page_c | append: "figure|" -%}{%- endif -%}{%- endif -%}
 {%- if mt_components contains "banner" -%}{%- include modootoday/chrome/banner-text.html -%}{%- if mt_bn_on or site.modootoday.back_to_top -%}{%- assign mt_page_c = mt_page_c | append: "banner|" -%}{%- endif -%}{%- endif -%}
-{%- if mt_showcase -%}{%- assign mt_page_c = mt_page_c | append: "showcase|" -%}{%- endif -%}
 {%- if mt_tn_html contains 'data-part="translation"' or mt_tn_html contains 'data-part="version"' -%}{%- assign mt_page_c = mt_page_c | append: "inline|" -%}{%- endif -%}
 {%- assign _mta_fk = "footer-" | append: _lang -%}{%- assign _mta_fd = site.data.nav[_mta_fk] | default: site.data.nav.footer -%}
 {%- unless layout.mt_chrome == false or page.chrome == false -%}
@@ -30,6 +29,8 @@
   {%- if _mta_nhit -%}{%- assign mt_page_c = mt_page_c | append: "doc-nav|" -%}{%- endif -%}
 {%- endif -%}
 {%- endunless -%}
+{%- else -%}
+{%- if mt_showcase -%}{%- assign mt_page_c = mt_page_c | append: "showcase|" -%}{%- endif -%}
 {%- endif -%}
 {%- for _mta_r in mt_asset_rows -%}{%- assign _mta_c = _mta_r | split: "|" -%}
 {%- if _mta_c[1] == include.kind and _mta_c[3] and _mta_c[3] != "" -%}{%- assign _mta_k = "|" | append: _mta_c[0] | append: "|" -%}{%- unless mt_page_c contains _mta_k -%}{%- assign _mta_ps = _mta_c[3] | split: "^" -%}{%- for _mta_p in _mta_ps -%}{%- if content contains _mta_p -%}

@@ -30,15 +30,19 @@
           {%- if _id_plast == "/" -%}{%- assign _id_pdir = _id_purl -%}
           {%- else -%}
             {%- assign _id_pseg = _id_purl | split: "/" -%}
-            {%- assign _id_pdir = _id_pseg | pop | join: "/" | append: "/" -%}
+            {%- assign _id_plen = _id_pseg.size | minus: 1 -%}
+            {%- if _id_plen > 0 -%}{%- assign _id_pdir = _id_pseg | slice: 0, _id_plen | join: "/" | append: "/" -%}
+            {%- else -%}{%- assign _id_pdir = "/" -%}{%- endif -%}
           {%- endif -%}
           {%- assign _id_raw = _id_pdir | append: _id_key | split: "/" -%}
           {%- assign _id_norm = "" -%}
           {%- for _id_seg in _id_raw -%}
             {%- if _id_seg == "" or _id_seg == "." -%}{%- continue -%}
             {%- elsif _id_seg == ".." -%}
-              {%- assign _id_nseg = _id_norm | split: "/" | pop -%}
-              {%- assign _id_norm = _id_nseg | join: "/" -%}
+              {%- assign _id_nseg = _id_norm | split: "/" -%}
+              {%- assign _id_nlen = _id_nseg.size | minus: 1 -%}
+              {%- if _id_nlen > 0 -%}{%- assign _id_norm = _id_nseg | slice: 0, _id_nlen | join: "/" -%}
+              {%- else -%}{%- assign _id_norm = "" -%}{%- endif -%}
             {%- elsif _id_norm == "" -%}{%- assign _id_norm = _id_seg -%}
             {%- else -%}{%- assign _id_norm = _id_norm | append: "/" | append: _id_seg -%}{%- endif -%}
           {%- endfor -%}

@@ -9,6 +9,7 @@ pub mod cache;
 mod digest;
 pub mod emit;
 pub mod liquid_detect;
+pub mod minify;
 pub mod pipeline;
 pub mod shell;
 pub(crate) mod standalone;

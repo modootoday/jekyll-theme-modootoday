@@ -57,11 +57,14 @@ Recent releases are listed newest first below; all earlier releases and breaking
 
 | From | To | What to do |
 |---|---|---|
+| 2.19 | 2.20 | Pin `~> 2.20` (`@v2.20.0`). Non-breaking compression, native minification, and CI hardening; no page edits required. |
 | 2.18 | 2.19 | Pin `~> 2.19` (`@v2.19.0`). Direct 1-click top-nav links for groups with `url:`; non-breaking doc and lint updates. |
 | 2.17 | 2.18 | Pin `~> 2.18` (`@v2.18.0`). Non-breaking fixes and additions; no page edits required. |
 | 2.16 | 2.17 | Pin `~> 2.17` (`@v2.17.0`). Non-breaking additions; no page edits required. |
 | 2.15 | 2.16 | Pin `~> 2.16` (`@v2.16.0`). Non-breaking additions; no page edits required. |
 | 2.14 | 2.15 | Pin `~> 2.15` (`@v2.15.0`). Non-breaking additions; no page edits required. |
+
+- **2.20:** Moves `showcase` CSS out of `modootoday-components.css` into conditional loading (~886 B gzip reclaimed), adds opt-in `script/assets/minify-site.mjs` and `script/assets/precompress.mjs` (Brotli q11 + deterministic Gzip L9), adds native `--minify-html` and loopback `.br`/`.gz` serving (`Vary: Accept-Encoding`), replaces `| pop` in `image-dims.html` with pure Liquid 4.0.4 slicing, and caches Playwright browsers in CI with retries.
 
 - **2.19:** Top-nav items with both `url:` and `items:` render as direct 1-click links (clickable headings in the mobile sheet) while URL-less and `url: false` groups keep dropdowns. Adds concise README summary tables, three CSP-safe docs SVG diagrams, restructured EN/KO/JA docs with zero internal ADR leaks, and an automated docs bloat lint.
 - **2.18:** Fixes duplicate `rel` attributes on external links and adds an HTML5 duplicate-attribute check. Adds zero-JS `[!code collapse]` blocks, clean diff/collapse copying, MCP cache hints with weak `ETag`/`304`, progressive CSS `reading-flow` and `::target-text`, and standalone shell parity for `webmcp`, `doc_feedback`, and `open_in`.

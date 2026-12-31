@@ -1,3 +1,4 @@
+mod encoding;
 mod resp;
 mod util;
 
@@ -20,12 +21,28 @@ pub(crate) fn handle_connection(
     let _ = stream.set_read_timeout(Some(Duration::from_secs(5)));
     let Ok(rs) = stream.try_clone() else { return };
     let mut line = String::new();
-    if BufReader::new(rs.take(8192))
-        .read_line(&mut line)
-        .unwrap_or(0)
-        == 0
-    {
+    let mut reader = BufReader::new(rs.take(8192));
+    if reader.read_line(&mut line).unwrap_or(0) == 0 {
         return;
+    }
+    let mut accept_enc = String::new();
+    for _ in 0..64 {
+        let mut hline = String::new();
+        if reader.read_line(&mut hline).unwrap_or(0) == 0 {
+            break;
+        }
+        let h = hline.trim_end_matches(['\r', '\n']);
+        if h.is_empty() {
+            break;
+        }
+        if let Some((k, v)) = h.split_once(':') {
+            if k.trim().eq_ignore_ascii_case("accept-encoding") {
+                if !accept_enc.is_empty() {
+                    accept_enc.push(',');
+                }
+                accept_enc.push_str(v.trim());
+            }
+        }
     }
     let mut parts = line.split_whitespace();
     let method = parts.next().unwrap_or("");
@@ -87,7 +104,7 @@ pub(crate) fn handle_connection(
         .resolve_existing(&rel)
         .or_else(|e| fallback_html(root, &rel, e))
     {
-        Ok(path) => send_file(&mut stream, "200 OK", method, &path, true),
+        Ok(path) => send_file(&mut stream, "200 OK", method, &path, true, &accept_enc),
         Err(EngineError::UnsafePath(_) | EngineError::SymlinkRejected(_)) => send_resp(
             &mut stream,
             "403 Forbidden",
@@ -96,7 +113,7 @@ pub(crate) fn handle_connection(
             b"forbidden",
         ),
         Err(_) => match root.resolve_existing("404.html") {
-            Ok(p) => send_file(&mut stream, "404 Not Found", method, &p, false),
+            Ok(p) => send_file(&mut stream, "404 Not Found", method, &p, false, &accept_enc),
             Err(_) => send_resp(
                 &mut stream,
                 "404 Not Found",
