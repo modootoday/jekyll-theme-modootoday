@@ -11,6 +11,22 @@ last_modified_at: 2026-12-31T06:53:45+00:00
 Every release, newest first, with the opening words of each change. The full entries, with the reasons and the decisions they cite, are in [CHANGELOG.md](https://github.com/modootoday/jekyll-theme-modootoday/blob/main/CHANGELOG.md); each version links its release on GitHub. To move a site to a newer release, read [Migrate and upgrade](../guides/upgrade.md). Feed readers can follow [this list as Atom](../changelog.xml), one entry per release, or [GitHub's releases feed](https://github.com/modootoday/jekyll-theme-modootoday/releases.atom).
 
 <!-- spec:docs-index:begin -->
+## 2.21
+
+### [2.21.0](https://github.com/modootoday/jekyll-theme-modootoday/releases/tag/v2.21.0) – 2026-12-31
+
+2.21.0 expands interactive authoring, AI discovery, CI automation, native rendering parity, and onboarding while staying non-breaking on `md-components v1`.
+
+- **Added (5)**
+  - Add Theme Customizer v2 with DTCG `2025.10` JSON export, allowlisted `#hash` share URLs …
+  - Add opt-in search palette Ask AI streaming
+  - Add reusable PR doc-drift workflow
+  - Add native Rust `--theme-shell` layout parity for `home`, `hub`, `blog`, and `news` with …
+  - Add multi-platform `--import=` migrator
+- **Changed (2)**
+  - Refactor `openapi-try` v2 to reuse `api/{http-client,json-tree,session-auth}.js` with …
+  - Update EN/KO/JA `upgrade`, `roadmap`, `cli`, `theme-customizer`, and `configuration` …
+
 ## 2.20
 
 ### [2.20.0](https://github.com/modootoday/jekyll-theme-modootoday/releases/tag/v2.20.0) – 2026-12-31
