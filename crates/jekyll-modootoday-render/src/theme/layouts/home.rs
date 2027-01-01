@@ -1,7 +1,51 @@
-use jekyll_modootoday_core::{escape_html, HeroSpec, PageLayoutMeta, PostSummary};
+use jekyll_modootoday_core::{escape_html, HeroAction, HeroSpec, PageLayoutMeta, PostSummary};
 
 use super::super::ThemePage;
+use super::post::{kv_pairs, unq};
 use super::{norm_variant, render_card, safe_href};
+
+pub(crate) fn parse_hero(
+    m: &mut PageLayoutMeta,
+    t: &str,
+    in_a: &mut bool,
+    act: &mut Option<HeroAction>,
+) {
+    let h = m.hero.get_or_insert_with(HeroSpec::default);
+    if let Some(item) = t.strip_prefix("- ").filter(|_| *in_a) {
+        if let Some(prev) = act
+            .take()
+            .filter(|x| !x.label.is_empty() || !x.url.is_empty())
+        {
+            h.actions.push(prev);
+        }
+        let mut a = HeroAction::default();
+        for (k, v) in kv_pairs(item) {
+            if k == "label" {
+                a.label = v;
+            } else if k == "url" {
+                a.url = v;
+            }
+        }
+        *act = Some(a);
+    } else if let Some((k, v)) = t.split_once(':') {
+        match (*in_a, k.trim()) {
+            (true, "label") => {
+                if let Some(a) = act.as_mut() {
+                    a.label = unq(v);
+                }
+            }
+            (true, "url") => {
+                if let Some(a) = act.as_mut() {
+                    a.url = unq(v);
+                }
+            }
+            (_, "title") => (*in_a, h.title) = (false, unq(v)),
+            (_, "text") => (*in_a, h.text) = (false, unq(v)),
+            (_, "actions") => *in_a = true,
+            _ => {}
+        }
+    }
+}
 
 /// Renders the optional `<header class="mt-hero">` block matching `pages/hero.html`.
 fn render_hero(hero: &HeroSpec, base: &str) -> String {

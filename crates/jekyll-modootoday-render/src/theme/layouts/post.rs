@@ -2,6 +2,42 @@ use jekyll_modootoday_core::{HubCard, PageLayoutMeta, PostSummary};
 
 use super::parse::{is_parity_layout, parse_layout_meta};
 
+pub(crate) fn push_if<T>(v: &mut Vec<T>, s: &mut Option<T>, ok: impl FnOnce(&T) -> bool) {
+    if let Some(x) = s.take().filter(ok) {
+        v.push(x);
+    }
+}
+
+#[allow(clippy::too_many_arguments)]
+pub(crate) fn feed_item<T: Default>(
+    cur: &mut (&'static str, usize),
+    t: &str,
+    i: usize,
+    slot: &mut Option<T>,
+    out: &mut Vec<T>,
+    ok: fn(&T) -> bool,
+    app: fn(&mut T, &str, &str) -> &'static str,
+    psub: fn(&mut T, &str, String),
+) {
+    if let Some(item) = t.strip_prefix("- ") {
+        if !cur.0.is_empty() && cur.1 > 0 && i > cur.1 {
+            if let Some(x) = slot.as_mut() {
+                psub(x, cur.0, unq(item));
+            }
+            return;
+        }
+        push_if(out, slot, ok);
+        *cur = ("", i);
+        let mut x = T::default();
+        for (k, v) in kv_pairs(item) {
+            cur.0 = app(&mut x, &k, &v);
+        }
+        *slot = Some(x);
+    } else if let (Some(x), Some((k, v))) = (slot.as_mut(), t.split_once(':')) {
+        cur.0 = app(x, k.trim(), v);
+    }
+}
+
 pub(crate) fn apply_card(c: &mut HubCard, k: &str, v: String) {
     match k {
         "title" => c.title = v,
@@ -14,9 +50,8 @@ pub(crate) fn apply_card(c: &mut HubCard, k: &str, v: String) {
 
 pub(crate) fn unq(s: &str) -> String {
     let t = s.trim();
-    let quoted =
-        (t.starts_with('"') && t.ends_with('"')) || (t.starts_with('\'') && t.ends_with('\''));
-    if t.len() >= 2 && quoted {
+    let q = (t.starts_with('"') && t.ends_with('"')) || (t.starts_with('\'') && t.ends_with('\''));
+    if t.len() >= 2 && q {
         t[1..t.len() - 1].to_owned()
     } else {
         t.to_owned()
@@ -34,17 +69,13 @@ pub(crate) fn list_val(s: &str) -> Vec<String> {
 
 pub(crate) fn kv_pairs(item: &str) -> Vec<(String, String)> {
     let t = item.trim();
-    if let Some(b) = t.strip_prefix('{').and_then(|x| x.strip_suffix('}')) {
-        b.split(',')
-            .filter_map(|p| {
-                p.split_once(':')
-                    .map(|(k, v)| (k.trim().to_owned(), unq(v)))
-            })
-            .collect()
-    } else {
-        t.split_once(':')
-            .map(|(k, v)| vec![(k.trim().to_owned(), unq(v))])
-            .unwrap_or_default()
+    let p = |s: &str| {
+        s.split_once(':')
+            .map(|(k, v)| (k.trim().to_owned(), unq(v)))
+    };
+    match t.strip_prefix('{').and_then(|x| x.strip_suffix('}')) {
+        Some(b) => b.split(',').filter_map(p).collect(),
+        None => p(t).into_iter().collect(),
     }
 }
 

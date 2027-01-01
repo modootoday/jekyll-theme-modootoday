@@ -1,52 +1,51 @@
 pub mod blog;
+pub mod docs_extra;
 pub mod home;
 pub mod hub;
+pub mod listing;
 pub mod news;
 pub mod parse;
 pub mod post;
 
 use jekyll_modootoday_core::{escape_html, PageLayoutMeta, PostSummary};
 
+use self::hub::safe_link;
 use super::ThemePage;
 
 /// Validates a URL against unsafe schemes (`javascript:`, `data:`, `vbscript:`) and control chars.
 pub fn safe_href(raw: &str, base: &str) -> Option<String> {
     let s = raw.trim();
-    if s.is_empty() || s.chars().any(|c| c.is_control() || c == '\\') {
-        return None;
-    }
-    if s.starts_with("//") {
+    if s.is_empty() || s.starts_with("//") || s.chars().any(|c| c.is_control() || c == '\\') {
         return None;
     }
     let lower = s.to_ascii_lowercase();
     if lower.starts_with("http://") || lower.starts_with("https://") {
-        let after = s.split_once("://").map_or("", |(_, r)| r);
-        let auth = after.split(['/', '?', '#']).next().unwrap_or("");
+        let auth = s
+            .split_once("://")
+            .map_or("", |(_, r)| r)
+            .split(['/', '?', '#'])
+            .next()
+            .unwrap_or("");
         return (!auth.is_empty() && !auth.contains('@')).then(|| escape_html(s));
     }
-    if lower.starts_with("mailto:") {
+    if lower.starts_with("mailto:") || s.starts_with('#') || s.starts_with('?') {
         return Some(escape_html(s));
     }
     if let Some(colon) = s.find(':') {
-        let before = &s[..colon];
-        if !before.contains('/') && !before.contains('?') && !before.contains('#') {
+        if !s[..colon].contains(['/', '?', '#']) {
             return None;
         }
     }
-    if s.starts_with('#') || s.starts_with('?') {
-        return Some(escape_html(s));
-    }
-    if s.starts_with('/') {
-        return Some(escape_html(&format!("{base}{s}")));
-    }
-    Some(escape_html(&format!("{base}/{s}")))
+    let sep = if s.starts_with('/') { "" } else { "/" };
+    Some(escape_html(&format!("{base}{sep}{s}")))
 }
 
 /// Returns the optional layout-specific stylesheet relative path (under `/assets/css/`).
 pub fn extra_css_for_layout(layout: &str) -> Option<&'static str> {
     match layout.trim() {
-        "hub" => Some("modootoday-docs-extra.css"),
-        "blog" | "news" => Some("modootoday-blog.css"),
+        "hub" | "changelog" | "roadmap" => Some("modootoday-docs-extra.css"),
+        "blog" | "news" | "archive" => Some("modootoday-blog.css"),
+        "directory" => Some("modootoday-directory.css"),
         _ => None,
     }
 }
@@ -56,22 +55,23 @@ pub fn main_classes(layout: &str) -> &'static str {
     match layout.trim() {
         "home" => "mt-shell-wide mt-home",
         "hub" => "mt-dx mt-dx-hub",
-        "blog" | "news" => "mt-doc-main mt-main",
+        "changelog" => "mt-dx mt-dx-changelog",
+        "roadmap" => "mt-dx mt-dx-roadmap",
+        "directory" => "mt-shell-wide mt-dir-page",
         _ => "mt-doc-main mt-main",
     }
 }
 
 /// Returns an ASCII slug matching Liquid's basic `slugify` filter.
 pub(crate) fn slugify(text: &str) -> String {
-    let mut out = String::new();
-    let mut prev_dash = true;
+    let (mut out, mut dash) = (String::new(), true);
     for ch in text.chars() {
         if ch.is_ascii_alphanumeric() {
             out.push(ch.to_ascii_lowercase());
-            prev_dash = false;
-        } else if !prev_dash {
+            dash = false;
+        } else if !dash {
             out.push('-');
-            prev_dash = true;
+            dash = true;
         }
     }
     out.trim_end_matches('-').to_owned()
@@ -99,22 +99,15 @@ pub(crate) fn render_card(
     } else {
         "mt-post-card"
     };
-    let h = match heading {
-        "h2" => "h2",
-        _ => "h3",
-    };
-    let title = escape_html(&p.title);
-    let link = match safe_href(&p.url, base) {
-        Some(u) => format!("<a href=\"{u}\">{title}</a>"),
-        None => title,
-    };
+    let h = if heading == "h2" { "h2" } else { "h3" };
+    let link = safe_link(&p.title, &p.url, false, base);
     let date = if p.date.is_empty() {
         String::new()
     } else {
         let d = escape_html(&p.date);
         format!("<time class=\"mt-post-date\" datetime=\"{d}\">{d}</time>")
     };
-    let excerpt = if show_excerpt && !p.excerpt.is_empty() {
+    let ex = if show_excerpt && !p.excerpt.is_empty() {
         format!(
             "<p class=\"mt-post-excerpt\">{}</p>",
             escape_html(&p.excerpt)
@@ -122,10 +115,12 @@ pub(crate) fn render_card(
     } else {
         String::new()
     };
-    format!("<article class=\"{cls}\"><{h} class=\"mt-post-title\">{link}</{h}>{date}{excerpt}</article>")
+    format!(
+        "<article class=\"{cls}\"><{h} class=\"mt-post-title\">{link}</{h}>{date}{ex}</article>"
+    )
 }
 
-/// Dispatches inner `<main>` HTML for `home`, `hub`, `blog`, or `news` layouts.
+/// Dispatches inner `<main>` HTML for standalone theme-shell parity layouts.
 pub fn dispatch_layout(
     page: &ThemePage<'_>,
     meta: &PageLayoutMeta,
@@ -138,6 +133,10 @@ pub fn dispatch_layout(
         "hub" => hub::render(page, meta, base),
         "blog" => blog::render(page, meta, posts, base, crumb),
         "news" => news::render(page, meta, posts, base),
+        "directory" => listing::render_directory(page, meta, base),
+        "archive" => listing::render_archive(page, meta, posts, base, crumb),
+        "changelog" => docs_extra::render_changelog(page, meta, base),
+        "roadmap" => docs_extra::render_roadmap(page, meta, base),
         _ => return None,
     };
     let cls = main_classes(&meta.layout);

@@ -3,7 +3,7 @@ use std::net::TcpStream;
 use std::sync::atomic::{AtomicU64, Ordering};
 use std::time::Duration;
 
-pub(crate) const RELOAD_JS: &str = "(function(){var e=new EventSource('/__mt_reload');e.onmessage=function(m){if(m.data==='reload'){location.reload();}};})();\n";
+pub(crate) const RELOAD_JS: &str = "(function(){var e=new EventSource('/__mt_reload');e.onmessage=function(m){if(m.data==='css'){var t=Date.now(),ls=document.querySelectorAll('link[rel=\"stylesheet\"]');for(var i=0;i<ls.length;i++){var l=ls[i],h=l.getAttribute('href');if(h){var u=h.split('#'),q=u[0].split('?'),ps=q[1]?q[1].split('&').filter(function(p){return p.indexOf('mt_hmr=')!==0;}):[];ps.push('mt_hmr='+t);l.setAttribute('href',q[0]+'?'+ps.join('&')+(u.length>1?'#'+u.slice(1).join('#'):''));}}}else if(m.data==='reload'){location.reload();}};})();\n";
 const RELOAD_TAG: &str = "<script src=\"/__mt_reload.js\" defer></script>";
 const HEARTBEAT_TICKS: u32 = 300; // 15s at 50ms sleep
 
@@ -22,7 +22,12 @@ pub(crate) fn serve_sse(mut stream: TcpStream, gen: &AtomicU64) {
         if cur != seen {
             seen = cur;
             ticks = 0;
-            if stream.write_all(b"data: reload\n\n").is_err() || stream.flush().is_err() {
+            let msg: &[u8] = if (cur & 1) == 1 {
+                b"data: css\n\n"
+            } else {
+                b"data: reload\n\n"
+            };
+            if stream.write_all(msg).is_err() || stream.flush().is_err() {
                 break;
             }
             continue;
