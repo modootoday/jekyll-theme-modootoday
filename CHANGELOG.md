@@ -19,6 +19,11 @@ The content rules have their own version header (`md-components v1`) in [RULES.m
 - Shared Migrate::Walker (--check, --copy-assets), init profiles, CodeQL #50 fix, and pinned doc-drift workflow.
 - Register v2.22.0 tools, upgrade notes, and CLI docs
 
+### Security
+
+- Resolve v2.22.0 audit findings
+- Harden edge markdown escaping and migrate linear parsers
+
 ## [2.21.0] - 2026-12-31
 
 Visual: install pins update to `2.21.0` across docs home and install guides; Theme Customizer page adds header/search preview strip, WCAG 2.2 contrast badge, DTCG `2025.10` export, and `#hash` share controls; command palette renders an opt-in Ask AI tab when `ai_search.palette: true`.
