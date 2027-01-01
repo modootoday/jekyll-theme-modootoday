@@ -11,6 +11,10 @@ export function init(root) {
   const byTerms = cfg.match == "terms", compact = cfg.compact != null, max = +cfg.results || 8;
   const useFuzzy = cfg.fuzzy != null || !!cfg.synonyms, useFacets = cfg.facets != null;
   const usePagefind = cfg.engine === "pagefind", useHybrid = cfg.searchHybrid === "1", useHybVec = useHybrid && box.hasAttribute("data-hybrid-vec");
+  let zeroP = null, zeroApi = null, zeroSeq = 0;
+  const loadZero = () => (!cfg.zeroEndpoint ? null : (zeroP ||= import("./search/zero.js").then((m) => (zeroApi = m.createZeroReporter(win, cfg.zeroEndpoint))).catch(() => null)));
+  const cancelZero = () => { zeroSeq += 1; zeroApi?.cancel(); };
+  const onHits = (q, n) => { if (!cfg.zeroEndpoint) { return; } if (n === 0) { const s = ++zeroSeq; loadZero()?.then((z) => { if (s === zeroSeq) { z?.report(q); } }); } else { cancelZero(); } };
   let syns = null, activeFacet = "", pfPromise = null, hybPromise = null, hyb = null;
   if (cfg.synonyms) { try { syns = JSON.parse(cfg.synonyms); } catch { syns = null; } }
   const el = (t, c) => Object.assign(doc.createElement(t), { className: c || "" });
@@ -32,6 +36,7 @@ export function init(root) {
       if (!bar) { bar = el("div", "mt-search-facets"); list.before(bar); }
       mods.facets.renderFacets(doc, bar, mods.facets.collectFacets(allHits), activeFacet, (v) => { activeFacet = v; show(d, q, field, list); });
     }
+    onHits(q, hits.length);
     list.textContent = "";
     hits.forEach((p) => {
       const u = String(p.url || "").replace(/^[\s\x00-\x1f]+/, "");
@@ -52,7 +57,7 @@ export function init(root) {
       if (q.length > 1 || cjk.test(q)) {
         if (usePagefind) { loadPf().then((pf) => (pf ? pf.search(q, max) : [])).then((h) => show([], q, field, list, h)); }
         else { loadData().then((d) => show(d, q, field, list)); }
-      }
+      } else { cancelZero(); }
     };
     field.addEventListener("input", () => { activeFacet = ""; render(field.value); });
     return render;
@@ -62,8 +67,9 @@ export function init(root) {
   box.mtRender = render;
   box.mtQuery = (q) => {
     const nq = normalize((q || "").trim());
-    if (!(nq.length > 1 || cjk.test(nq))) { return Promise.resolve([]); }
-    return usePagefind ? loadPf().then((pf) => (pf ? pf.search(nq, max) : [])) : loadData().then((d) => query(d, nq).hits);
+    if (!(nq.length > 1 || cjk.test(nq))) { cancelZero(); return Promise.resolve([]); }
+    const p = usePagefind ? loadPf().then((pf) => (pf ? pf.search(nq, max) : [])) : loadData().then((d) => query(d, nq).hits);
+    return p.then((h) => { onHits(nq, h.length); return h; });
   };
   if (!usePagefind) { loadData(); }
   const form = root.querySelector(".mt-search-form"), formInput = form && form.querySelector('input[type="search"]');
@@ -106,4 +112,4 @@ export function init(root) {
   if (formInput?.value && !qParam.trim()) { pageRender(formInput.value); }
 }
 
-init(document);
+if (typeof document !== "undefined") { init(document); }
