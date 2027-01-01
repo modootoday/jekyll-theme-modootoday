@@ -1,7 +1,7 @@
 ---
 id: adr:modootoday/20270101010002
 title: End-to-end OpenAPI openapi-try interactive contract (servers, path/query params, headers toggle, cURL redaction)
-status: draft
+status: active
 created: 2027-01-01T01:00:02Z
 updated: 2027-01-01T01:00:02Z
 rel:

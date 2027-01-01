@@ -1,7 +1,7 @@
 ---
 id: adr:modootoday/20270101010005
 title: Edge AI, MCP, and search-zero analytics collector with static report viewer
-status: draft
+status: active
 created: 2027-01-01T01:02:00Z
 updated: 2027-01-01T01:02:00Z
 rel:

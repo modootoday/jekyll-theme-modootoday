@@ -1,7 +1,7 @@
 ---
 id: adr:modootoday/20270101010001
 title: Extract pure Ask-AI client module and enable lazy search-chunks RAG grounding in palette
-status: draft
+status: active
 created: 2027-01-01T01:00:01Z
 updated: 2027-01-01T01:00:01Z
 rel:
