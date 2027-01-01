@@ -6,6 +6,10 @@ The content rules have their own version header (`md-components v1`) in [RULES.m
 
 ## [Unreleased]
 
+### Changed
+
+- Generate domain-split asset registry from src/assets/*.yml
+
 ## [2.23.0] - 2027-01-01
 
 Visual: install pins update to `2.23.0` across docs home and install guides; configuration and upgrade tables add `search.zero_endpoint` and `llms.budget` entries.
