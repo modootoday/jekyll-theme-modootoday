@@ -24,6 +24,7 @@ last_modified_at: 2026-12-31T14:37:05+00:00
 
 ### Recent releases
 
+- **`2.22.0`:** Unified `ai/client.js` and palette RAG, expanded `openapi-try`, shared `Migrate::Walker` (`--check`, `--copy-assets`) with Hugo/Starlight/Obsidian adapters, `init/profiles.rb`, CodeQL `#50` fix, pinned `doc-drift.yml.erb`, cookieless edge analytics (`worker-analytics.mjs`, `<edge-analytics-report>`), `<section-builder>`, Rust `directory`/`archive`/`changelog`/`roadmap` parity, and SSE CSS HMR.
 - **`2.21.0`:** Theme Customizer v2 (DTCG `2025.10`, `#hash` share links, WCAG badge), `openapi-try` v2 (memory-only auth, redacted cURL, JSON tree, pure-Markdown schema trees), Ask-AI palette streaming (`ai_search.palette`, `stream`, `allow_origins`), PR doc-drift workflow, native `--theme-shell` `home`/`hub`/`blog`/`news`, `--import=` migrator (MkDocs, JTD, Chirpy, Docusaurus), and `modootoday-init`.
 - **`2.20.0`:** Conditional `showcase` stylesheet split (reclaiming ~886 B gzip from `modootoday-components.css`), zero-dependency deterministic HTML/SVG/JS minifier and Brotli q11/Gzip L9 sidecar generator, native `--minify-html` build flag, loopback `.br`/`.gz` serving with `Vary: Accept-Encoding`, pure Liquid 4.0.4 `image-dims`, and Playwright CI browser caching with retries.
 - **`2.19.1`:** Universal layout-level `image_dims` injection across `_layouts/` and hero banner dimension fixes for zero-CLS starter pages.

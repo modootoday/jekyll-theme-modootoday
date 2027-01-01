@@ -1,0 +1,6 @@
+---
+layout: twin
+twin_of: section-builder.md
+path: guides/tools/section-builder.md.txt
+permalink: /guides/tools/section-builder/index.md
+---

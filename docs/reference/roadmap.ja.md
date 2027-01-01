@@ -28,6 +28,7 @@ last_modified_at: 2026-12-31T14:37:05+00:00
 
 ### 最近のリリース
 
+- **`2.22.0`:** 共通 Ask-AI クライアント（`ai/client.js`）と遅延パレット RAG、`openapi-try` 拡張（`servers[]`、パス/クエリ引数、Body/Headers 切替）、共通 `Migrate::Walker`（`--check`、`--copy-assets`）および Hugo・Astro Starlight・Obsidian アダプター、`init/profiles.rb`、CodeQL `#50` 修正、`doc-drift.yml.erb` バージョン固定、Cookie レスエッジ AI/MCP/検索ゼロ件分析（`worker-analytics.mjs`、`<edge-analytics-report>`）、静的 `<section-builder>`、Rust `--theme-shell` パリティ（`directory`、`archive`、`changelog`、`roadmap`）、型付き SSE CSS HMR。
 - **`2.21.0`:** テーマカスタマイザー v2（DTCG `2025.10` 出力、`#hash` 共有リンク、WCAG コントラストバッジ、ヘッダー・検索プレビュー）、`openapi-try` v2（メモリ認証、cURL マスク、JSON ツリー、指標、純粋 Markdown スキーマツリー）、任意の検索パレット Ask-AI ストリーミング（`ai_search.palette`、`stream`、`allow_origins`）、再利用可能 PR doc-drift ワークフロー、ネイティブ `--theme-shell` の `home`・`hub`・`blog`・`news` パリティ、複数プラットフォーム `--import=` 移行ツール（MkDocs・Just the Docs・Chirpy・Docusaurus）、オフライン `modootoday-init` CLI。
 - **`2.20.0`:** 条件付き `showcase` スタイルシート分離（`modootoday-components.css` 約 886 B gzip 削減）、依存ゼロの HTML/SVG/JS 縮小および Brotli q11/Gzip L9 事前圧縮ツール、ネイティブ `--minify-html` ビルドフラグ、ループバック `.br`/`.gz` 配信（`Vary: Accept-Encoding`）、純粋 Liquid 4.0.4 `image-dims`、Playwright CI キャッシュ・再試行強化。
 - **`2.19.1`:** レイアウト全体への `image_dims` 自動注入とスターターヒーロー画像の寸法補完（zero-CLS）。

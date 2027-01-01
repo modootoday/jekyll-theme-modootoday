@@ -10,4 +10,6 @@ Static helpers that run locally in your browser without sending data to a server
 
 <!-- spec:docs-index:begin -->
 - [Theme customizer](theme-customizer.md) — Preview presets, accent colors, neutrals, contrast, border radius, and font stacks via CSSOM and copy validated configuration snippets.
+- [Section builder](section-builder.md) — Assemble md-components v1 landing, docs, and product pages visually and copy clean sections YAML and Markdown with zero raw HTML or Liquid.
+- [Edge analytics report viewer](edge-analytics.md) — Inspect cookieless modootoday.edge-analytics.v1 JSON snapshots locally in your browser and export CSV or Markdown reports.
 <!-- spec:docs-index:end -->

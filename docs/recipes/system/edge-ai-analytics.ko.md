@@ -2,10 +2,11 @@
 lang: ko
 permalink: /ko/recipes/system/edge-ai-analytics/
 translation_of: true
+source_rev: sha256:53306a36143d
 nav_order: 150
 title: 에지 AI, MCP, 무결과 검색 분석
-description: 쿠키, IP 로그, 개인정보 없이 에지에서 AI 크롤러·MCP·Markdown 트윈·무결과 검색 지표를 수집합니다.
-last_modified_at: 2027-01-01T01:00:00+00:00
+description: 쿠키, IP 로그, 개인정보 없이 Cloudflare 에지에서 AI 크롤러·MCP·Markdown 버전·무결과 검색 지표를 안전하게 수집하고 집계합니다.
+last_modified_at: 2027-01-01T01:06:35+00:00
 ---
 # 에지 AI, MCP, 무결과 검색 분석
 

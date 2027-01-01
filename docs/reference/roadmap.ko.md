@@ -28,6 +28,7 @@ last_modified_at: 2026-12-31T14:37:05+00:00
 
 ### 최근 릴리스
 
+- **`2.22.0`:** 공용 Ask-AI 클라이언트(`ai/client.js`)와 지연 팔레트 RAG, `openapi-try` 확장(`servers[]`, 경로/쿼리 매개변수, Body/Headers 전환), 공용 `Migrate::Walker`(`--check`, `--copy-assets`) 및 Hugo·Astro Starlight·Obsidian 어댑터, `init/profiles.rb`, CodeQL `#50` 수정, `doc-drift.yml.erb` 버전 고정, 무쿠키 엣지 AI/MCP/검색 무결과 분석(`worker-analytics.mjs`, `<edge-analytics-report>`), 정적 `<section-builder>`, Rust `--theme-shell` 패리티(`directory`, `archive`, `changelog`, `roadmap`), 타입 SSE CSS HMR.
 - **`2.21.0`:** 테마 사용자 지정기 v2(DTCG `2025.10` 내보내기, `#hash` 공유 URL, WCAG 대비 배지, 헤더·검색 미리보기), `openapi-try` v2(휘발성 인증, cURL 마스킹, JSON 트리, 지표, 순수 Markdown 스키마 트리), 선택형 검색 팔레트 Ask-AI 스트리밍(`ai_search.palette`, `stream`, `allow_origins`), 재사용 PR doc-drift 워크플로, 네이티브 `--theme-shell` `home`·`hub`·`blog`·`news` 패리티, 다중 플랫폼 `--import=` 마이그레이터(MkDocs·Just the Docs·Chirpy·Docusaurus), 오프라인 `modootoday-init` CLI.
 - **`2.20.0`:** 조건부 `showcase` 스타일시트 분리(`modootoday-components.css` 약 886 B gzip 절감), 무의존성 HTML/SVG/JS 축소기 및 Brotli q11/Gzip L9 사전 압축 생성기, 네이티브 `--minify-html` 빌드 옵션, 루프백 `.br`/`.gz` 협상(`Vary: Accept-Encoding`), 순수 Liquid 4.0.4 `image-dims`, Playwright CI 캐시·재시도 강화.
 - **`2.19.1`:** 레이아웃 전역 `image_dims` 자동 주입 및 스타터 히어로 배너 크기 보강(zero-CLS).

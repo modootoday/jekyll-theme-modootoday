@@ -17,6 +17,8 @@
       url: /ko/guides/tools/
       items:
         - {title: 테마 사용자 지정기, url: /ko/guides/tools/theme-customizer/}
+        - {title: 섹션 빌더, url: /ko/guides/tools/section-builder/}
+        - {title: 에지 분석 보고서 뷰어, url: /ko/guides/tools/edge-analytics/}
 - title: 컴포넌트
   url: /ko/components/
   items:

@@ -1,0 +1,7 @@
+---
+layout: twin
+twin_of: edge-analytics.ja.md
+lang: ja
+path: guides/tools/edge-analytics.ja.md.txt
+permalink: /ja/guides/tools/edge-analytics/index.md
+---

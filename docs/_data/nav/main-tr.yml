@@ -17,6 +17,8 @@
       url: /guides/tools/
       items:
         - {title: Theme customizer, url: /guides/tools/theme-customizer/}
+        - {title: Section builder, url: /guides/tools/section-builder/}
+        - {title: Edge analytics report viewer, url: /guides/tools/edge-analytics/}
 - title: Bileşenler
   url: /components/
   items:

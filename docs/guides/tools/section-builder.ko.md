@@ -2,6 +2,7 @@
 lang: ko
 permalink: /ko/guides/tools/section-builder/
 translation_of: true
+source_rev: sha256:aa87e92cbd9e
 nav_order: 20
 title: 섹션 빌더
 description: md-components v1 랜딩·문서·제품 페이지를 시각적으로 구성하고 HTML/Liquid 없는 sections YAML과 Markdown을 복사합니다.
@@ -11,6 +12,7 @@ sections:
     widget: section-builder
     props: {lang: ko}
   - how
+last_modified_at: 2027-01-01T01:04:59+00:00
 ---
 # 섹션 빌더
 
@@ -24,4 +26,4 @@ sections:
 
 1. 시작 프리셋(`landing`, `docs`, `product`)을 불러오거나 섹션을 추가·복제·이동·편집합니다.
 2. 구조 미리보기에서 제목, 슬러그, 항목 순서를 확인합니다.
-3. `sections:` YAML 조각, 전체 페이지 Markdown(원시 HTML/Liquid 없음), 또는 검증된 `#hash` 공유 링크(최대 4096자)를 복사합니다.
+3. `sections:` YAML 조각, 전체 페이지 Markdown(원시 HTML/Liquid 없음), 또는 검증된 `#hash` 공유 링크(최대 4096자)를 복사합니다. 프리셋과 색 토큰은 [테마 사용자 지정기](theme-customizer.ko.md)에서 조정할 수 있습니다.

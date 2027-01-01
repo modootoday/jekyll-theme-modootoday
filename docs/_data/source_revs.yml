@@ -18,10 +18,12 @@
 "/guides/performance/": sha256:2fd9790d8297
 "/guides/structured-data/": sha256:bd61babf0d55
 "/guides/tools/": sha256:9a236ac0e750
+"/guides/tools/edge-analytics/": sha256:2962d75275c5
+"/guides/tools/section-builder/": sha256:aa87e92cbd9e
 "/guides/tools/theme-customizer/": sha256:f4cfb8b70323
 "/guides/translate-site/": sha256:44b297db3891
 "/guides/translation/": sha256:b9e722e19688
-"/guides/upgrade/": sha256:cf228cb77af3
+"/guides/upgrade/": sha256:4c57282cb04c
 "/layouts/": sha256:fa8836cac047
 "/layouts/blog-news/": sha256:50a072721d9f
 "/layouts/blog-news/archive/": sha256:0dd9a86de101
@@ -117,6 +119,7 @@
 "/recipes/system/": sha256:a4092b351184
 "/recipes/system/bot-auth-and-mcp-apps/": sha256:094bee86379e
 "/recipes/system/compression-dictionaries-and-ide/": sha256:9d0994227e56
+"/recipes/system/edge-ai-analytics/": sha256:53306a36143d
 "/recipes/system/maintenance-workflow/": sha256:f341d117265d
 "/recipes/updates/": sha256:c7843d387e8f
 "/recipes/widgets/": sha256:8b686881705d
@@ -124,7 +127,7 @@
 "/reference/api/": sha256:f17882a31f13
 "/reference/changelog/": sha256:a6ae06fb7d25
 "/reference/cli/": sha256:b02d38b7641d
-"/reference/roadmap/": sha256:f242a0b3f3f6
+"/reference/roadmap/": sha256:cf4634c0483b
 "/reference/rules/": sha256:141e47eea414
 "/reference/showcase/": sha256:fd1e8c876d6c
 "/tags/": sha256:abbfd196c0da

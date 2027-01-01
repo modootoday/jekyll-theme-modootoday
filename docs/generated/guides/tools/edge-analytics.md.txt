@@ -1,0 +1,6 @@
+---
+layout: twin
+twin_of: edge-analytics.md
+path: guides/tools/edge-analytics.md.txt
+permalink: /guides/tools/edge-analytics/index.md
+---
