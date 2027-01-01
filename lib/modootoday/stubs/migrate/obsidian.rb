@@ -90,9 +90,21 @@ module Modootoday
         end
 
         def rewrite_segment(seg, rel, lineno, unsupported)
-          seg.gsub(/(!?)\[\[([^\]\r\n]+)\]\]/) do |m|
-            $1 == "!" ? convert_embed($2, m, rel, lineno, unsupported) : convert_link($2, m, rel, lineno, unsupported)
+          out, i = +"", 0
+          while (open = seg.index("[[", i)) && (close = seg.index("]]", open + 2))
+            inner = seg[(open + 2)...close]
+            if inner.empty? || inner.include?("]") || inner.include?("\r") || inner.include?("\n")
+              out << seg[i...(open + 2)]
+              i = open + 2
+            else
+              embed = open > i && seg[open - 1] == "!"
+              out << seg[i...(embed ? open - 1 : open)]
+              orig = seg[(embed ? open - 1 : open)...(close + 2)]
+              out << (embed ? convert_embed(inner, orig, rel, lineno, unsupported) : convert_link(inner, orig, rel, lineno, unsupported))
+              i = close + 2
+            end
           end
+          out << seg[i..]
         end
 
         def safe_target?(target)
