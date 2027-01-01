@@ -6,6 +6,12 @@ The content rules have their own version header (`md-components v1`) in [RULES.m
 
 ## [Unreleased]
 
+## [2.22.0] - 2027-01-01
+
+Visual: install pins update to `2.22.0` across docs home and install guides; new docs tools pages add `<section-builder>` and `<edge-analytics-report>` widgets under strict CSP; `openapi-try` renders optional server dropdown, path/query parameter inputs, and response Body/Headers tabs.
+
+2.22.0 consolidates shared Ask-AI and migrator infrastructure, ships Option B analytics/authoring/migration tools, hardens security, and expands native Rust standalone parity while staying non-breaking on `md-components v1`. It unifies Ask-AI into pure `assets/js/modootoday/ai/client.js` with lazy palette RAG (`search-chunks.json`), expands `openapi-try` with `servers[]`, encoded path/query parameters (`%2E` segment hardening), `headersMap`, Body/Headers tabs, and chained abort/timeout handling, and extracts shared `Migrate::Walker` (`--check`, `--copy-assets`) with new Hugo, Astro Starlight, and Obsidian adapters alongside `init/profiles.rb`. It also adds cookieless edge AI/MCP/search-zero analytics (`script/edge/{analytics,worker-analytics}.mjs` and `<edge-analytics-report>`), the static strict-CSP `<section-builder>`, native Rust `--theme-shell` parity for `directory`, `archive`, `changelog`, and `roadmap` with post-metadata `nav_digest` invalidation and typed SSE CSS HMR, and closes CodeQL `#50` plus all PR security/ReDoS audit findings.
+
 ### Added
 
 - Unify Ask-AI client, add palette RAG, and expand openapi-try contract
@@ -1397,7 +1403,8 @@ Internal development milestones, never released. They are all part of 1.0.0.
 - Example: `sass.silence_deprecations: [import]` for Dart Sass; `llms.txt` per language generated instead of hand-written.
 - Raw `<name>.md` copies in `_site` on GitHub Pages: caused by content files without front matter (rendered by `jekyll-optional-front-matter` and also copied). Front matter is now required and checked.
 
-[Unreleased]: https://github.com/modootoday/jekyll-theme-modootoday/compare/v2.21.0...HEAD
+[Unreleased]: https://github.com/modootoday/jekyll-theme-modootoday/compare/v2.22.0...HEAD
+[2.22.0]: https://github.com/modootoday/jekyll-theme-modootoday/releases/tag/v2.22.0
 [2.21.0]: https://github.com/modootoday/jekyll-theme-modootoday/releases/tag/v2.21.0
 [2.20.0]: https://github.com/modootoday/jekyll-theme-modootoday/releases/tag/v2.20.0
 [2.19.1]: https://github.com/modootoday/jekyll-theme-modootoday/releases/tag/v2.19.1

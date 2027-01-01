@@ -36,14 +36,14 @@ last_modified_at: 2026-12-31T15:05:09+00:00
 ### remote_theme
 
 ```yaml
-remote_theme: modootoday/jekyll-theme-modootoday@v2.21.0
+remote_theme: modootoday/jekyll-theme-modootoday@v2.22.0
 plugins: [jekyll-remote-theme]
 ```
 
 ### Gemfile
 
 ```ruby
-gem "jekyll-theme-modootoday", "~> 2.21"
+gem "jekyll-theme-modootoday", "~> 2.22"
 ```
 
 ### _config.yml
