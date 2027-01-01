@@ -6,6 +6,12 @@ The content rules have their own version header (`md-components v1`) in [RULES.m
 
 ## [Unreleased]
 
+## [2.23.1] - 2027-01-01
+
+Visual: install pins update to `2.23.1` across docs home and install guides; no layout or stylesheet changes.
+
+2.23.1 replaces the hand-maintained pipe-delimited asset registry table with declarative YAML sources under `src/assets/` (`sheets.yml`, `sections.yml`, `scripts.yml`, `fixed.yml`) and a stdlib-only projector (`script/assets/registry-build`) that emits domain-split Liquid includes under `_includes/modootoday/assets/registry/`. It pre-computes `mt_context_sheets` and `mt_section_sheets` at build time, isolates `registry/scripts.html` to script rendering so CSS builds never parse JS rows, extracts static ESM imports linearly (eliminating O(n^2) ReDoS), and enforces strict injection, duplication, and symlink checks.
+
 ### Changed
 
 - Generate domain-split asset registry from src/assets/*.yml
@@ -1417,7 +1423,8 @@ Internal development milestones, never released. They are all part of 1.0.0.
 - Example: `sass.silence_deprecations: [import]` for Dart Sass; `llms.txt` per language generated instead of hand-written.
 - Raw `<name>.md` copies in `_site` on GitHub Pages: caused by content files without front matter (rendered by `jekyll-optional-front-matter` and also copied). Front matter is now required and checked.
 
-[Unreleased]: https://github.com/modootoday/jekyll-theme-modootoday/compare/v2.23.0...HEAD
+[Unreleased]: https://github.com/modootoday/jekyll-theme-modootoday/compare/v2.23.1...HEAD
+[2.23.1]: https://github.com/modootoday/jekyll-theme-modootoday/releases/tag/v2.23.1
 [2.23.0]: https://github.com/modootoday/jekyll-theme-modootoday/releases/tag/v2.23.0
 [2.22.0]: https://github.com/modootoday/jekyll-theme-modootoday/releases/tag/v2.22.0
 [2.21.0]: https://github.com/modootoday/jekyll-theme-modootoday/releases/tag/v2.21.0

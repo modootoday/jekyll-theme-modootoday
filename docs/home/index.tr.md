@@ -31,7 +31,7 @@ jekyll-theme-modootoday, standart GitHub Flavored Markdown dosyalarını sade bi
 ### remote_theme
 
 ```yaml
-remote_theme: modootoday/jekyll-theme-modootoday@v2.23.0
+remote_theme: modootoday/jekyll-theme-modootoday@v2.23.1
 plugins: [jekyll-remote-theme]
 ```
 
