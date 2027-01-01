@@ -2,7 +2,7 @@
 nav_order: 150
 title: Edge AI, MCP, and search-zero analytics
 description: Collect cookieless AI crawler, MCP, Markdown-twin, and search-zero metrics at the edge without cookies, IP logs, or personal data.
-last_modified_at: 2027-01-01T01:06:35+00:00
+last_modified_at: 2027-01-01T09:23:50+00:00
 ---
 # Edge AI, MCP, and search-zero analytics
 
@@ -43,6 +43,14 @@ Records a zero-result client search term as `{ "query": "your search term" }`:
 - Control characters, email addresses, `Bearer` strings, credential/query URLs, and common API token patterns (`sk-`, `ghp_`, `AKIA`, JWTs) are stripped before storage.
 - Queries are trimmed, whitespace-collapsed, and truncated to `80` characters.
 - Responses always set `Cache-Control: no-store`, `X-Content-Type-Options: nosniff`, and zero `Set-Cookie` headers.
+
+To wire the theme search UI (header, search page, and command palette) to this endpoint, add:
+
+```yaml
+modootoday:
+  search:
+    zero_endpoint: /_analytics/search-zero
+```
 
 ### `GET /_analytics/report.json`
 

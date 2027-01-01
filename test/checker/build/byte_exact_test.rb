@@ -1,5 +1,5 @@
 # frozen_string_literal: true
-# --byte-exact=DIR (lib/modootoday/check/build/byte_exact.rb): same sha256 in the build, and folders or files Jekyll would not copy.
+# --byte-exact=DIR (lib/modootoday/check/build/output/byte_exact.rb): same sha256 in the build, and folders or files Jekyll would not copy.
 require_relative "../checker_case"
 
 class CheckByteExactTest < CheckerCase

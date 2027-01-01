@@ -5,7 +5,7 @@ require "fileutils"
 require "json"
 require "yaml"
 require_relative "../../markdown"
-require_relative "../page"
+require_relative "../core/page"
 require_relative "../source"
 require_relative "builder"
 

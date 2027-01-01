@@ -1,7 +1,7 @@
 # frozen_string_literal: true
 
 require_relative "../../lib/modootoday/i18n"
-require_relative "../../lib/modootoday/stubs/page"
+require_relative "../../lib/modootoday/stubs/core/page"
 
 module DocsIndex
   # The front matter script/docs-index owns in a translation (guides/install.ko.md, feed.ko.xml): lang: and

@@ -61,10 +61,12 @@ export function buildManifest(root = DEFAULT_ROOT) {
     const deps = extractDeps(raw.toString("utf8"), wp, allSet, errors);
     modules[wp] = { hash: sha12(raw), bytes: raw.byteLength, ...(deps.length ? { deps } : {}) };
   }
-  const regFile = path.join(root, "_includes/modootoday/assets/registry.html");
-  if (fs.existsSync(regFile)) {
-    for (const ref of collectRefs(regFile, REG_JS)) {
-      if (!allSet.has(ref)) { errors.push(`registry.html: missing ESM module ${ref}`); }
+  for (const regRel of ["_includes/modootoday/assets/registry.html", "_includes/modootoday/assets/registry/fixed.html"]) {
+    const regFile = path.join(root, regRel);
+    if (fs.existsSync(regFile)) {
+      for (const ref of collectRefs(regFile, REG_JS)) {
+        if (!allSet.has(ref)) { errors.push(`${path.basename(regRel)}: missing ESM module ${ref}`); }
+      }
     }
   }
   const pcFile = path.join(root, "_includes/modootoday/pwa/precache.html");

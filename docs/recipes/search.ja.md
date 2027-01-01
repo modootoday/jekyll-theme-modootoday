@@ -6,7 +6,7 @@ source_rev: sha256:67c911170282
 nav_order: 25
 title: 検索
 description: ヘッダーの検索を有効にし、インデックスに入れる内容と検索語の照合方法を決め、長いリストや表を読者が入力して絞り込めるようにする方法を説明します。
-last_modified_at: 2026-12-26T08:41:38+00:00
+last_modified_at: 2027-01-01T09:23:50+00:00
 ---
 # 検索
 
@@ -63,6 +63,8 @@ modootoday:
 順位付けは BM25F（`k1=1.2`、`b=0.75`、重み `title: 4`、`headings: 2.5`、`parent: 2`、`tags: 2`、`text: 1`）と任意の Int8 量子化 `search-vec.json`（または `search-<lang>-vec.json`）ベクトルシャードのコサイン類似度を組み合わせます。ベクトルシャードがない場合は、外部依存・`innerHTML`・インラインスタイルなしで BM25F と文字バイグラム重複へフォールバックします。決定論的な Int8 シャードは `modootoday-stubs SRC --search-vectors --write`（Ruby）または `jekyll-modootoday build --emit-vectors`（Rust ネイティブ）でオフライン生成できます。
 
 検索は 2文字から、漢字・かな・ハングルなら 1文字（표、表）から始まります。結果のタイトルと抜粋で一致した語はすべて `mark` になり、プライマリカラーを薄く敷いた背景に下線が付きます（1行の抜粋では下線だけになり、省略記号で切れた語に色が残りません）。見た目は `.mt-search-results mark` で変えられます。Tab で検索ボックスの外に出ると結果は閉じ、Esc は検索語を消します。
+
+Cookie なしでゼロ件検索語を記録するには、`modootoday.search.zero_endpoint` にサイト相対パス（`/_analytics/search-zero`）または認証情報のない `https://` URL を指定します。設定時は `assets/js/modootoday/chrome/search.js` が `assets/js/modootoday/chrome/search/zero.js` を遅延読み込みし、`600ms` デバウンス・重複排除（1ページ最大 32件）・`credentials: "omit"` で `{ "query": "..." }`（最大 80文字）をヘッダー検索・検索ページ・コマンドパレットから送信します。受信側の設定は [エッジ AI・MCP・ゼロ件検索アナリティクス](system/edge-ai-analytics.ja.md) を参照してください。
 
 ## リストや表を絞り込む
 

@@ -6,7 +6,7 @@ source_rev: sha256:53306a36143d
 nav_order: 150
 title: 에지 AI, MCP, 무결과 검색 분석
 description: 쿠키, IP 로그, 개인정보 없이 Cloudflare 에지에서 AI 크롤러·MCP·Markdown 버전·무결과 검색 지표를 안전하게 수집하고 집계합니다.
-last_modified_at: 2027-01-01T01:17:18+00:00
+last_modified_at: 2027-01-01T09:23:50+00:00
 ---
 # 에지 AI, MCP, 무결과 검색 분석
 
@@ -47,6 +47,14 @@ export default {
 - 저장 전에 제어 문자, 이메일 주소, `Bearer` 문자열, 자격 증명/쿼리 문자열 URL, 주요 API 토큰 패턴(`sk-`, `ghp_`, `AKIA`, JWT)을 제거합니다.
 - 검색어는 앞뒤 공백 정리 및 연속 공백 축소 후 `80`자로 자릅니다.
 - 응답에는 항상 `Cache-Control: no-store`, `X-Content-Type-Options: nosniff`만 설정하며 `Set-Cookie`를 보내지 않습니다.
+
+테마 검색 UI(헤더·검색 페이지·명령 팔레트)를 이 엔드포인트에 연결하려면 다음을 추가합니다.
+
+```yaml
+modootoday:
+  search:
+    zero_endpoint: /_analytics/search-zero
+```
 
 ### `GET /_analytics/report.json`
 

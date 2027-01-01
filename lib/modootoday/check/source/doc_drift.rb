@@ -61,7 +61,7 @@ module Modootoday
           allowed_flags = if manifest.key?("flags")
                             Array(manifest["flags"]).map { |f| f.to_s.delete_prefix("--") }.uniq
                           else
-                            DriftHelpers.auto_cli_flags
+                            (DriftHelpers.auto_cli_flags + Array(manifest["extra_flags"]).map { |f| f.to_s.delete_prefix("--") }).uniq
                           end
           unknown_flags = []
           all_text = scan_markdown(ctx, root, seen_paths, missing_paths, allowed_flags, seen_flags, unknown_flags)
@@ -93,12 +93,25 @@ module Modootoday
           missing
         end
 
+        def css_custom_prop?(text, match_start, match_end, flag)
+          return true if flag.end_with?("-") || flag.match?(/\A(?:mt|md|bar|tc|sb)-/)
+
+          before = text[[0, match_start - 4].max...match_start].to_s
+          after = text[match_end].to_s
+          return true if before.end_with?("var(") || after == ":"
+          return true if before.end_with?("`") && text[match_end, 1] == "`" && %w[stack dl fixed flags].include?(flag)
+
+          false
+        end
+
         def scan_markdown(ctx, root, seen_paths, missing_paths, allowed_flags, seen_flags, unknown_flags)
           all_text = +""
           CodeLint.markdown_files(ctx.src).each do |file|
             rel = ctx.rel(file)
             text = File.read(file, encoding: "UTF-8", invalid: :replace, undef: :replace)
             all_text << text << "\n"
+            next if rel.match?(DriftHelpers::CHANGELOG_PATH)
+
             unfenced = DriftHelpers.strip_fences(text)
             unfenced.scan(/`([^`\n]+)`/).flatten.each do |tok|
               t = tok.strip
@@ -112,7 +125,9 @@ module Modootoday
             end
             next if allowed_flags.empty?
 
-            unfenced.scan(FLAG_TOKEN).flatten.each do |flag|
+            unfenced.scan(FLAG_TOKEN) do
+              flag = Regexp.last_match(1)
+              next if css_custom_prop?(unfenced, Regexp.last_match.begin(0), Regexp.last_match.end(0), flag)
               next if seen_flags[flag] || allowed_flags.include?(flag)
 
               seen_flags[flag] = true

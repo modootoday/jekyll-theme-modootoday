@@ -6,7 +6,7 @@ source_rev: sha256:53306a36143d
 nav_order: 150
 title: エッジ AI・MCP・ゼロ件検索アナリティクス
 description: Cookie・IP ログ・個人情報を使わず、Cloudflare エッジで AI クローラー、MCP、Markdown 版、ゼロ件検索の指標を安全に収集・集計します。
-last_modified_at: 2027-01-01T01:17:18+00:00
+last_modified_at: 2027-01-01T09:23:50+00:00
 ---
 # エッジ AI・MCP・ゼロ件検索アナリティクス
 
@@ -47,6 +47,14 @@ export default {
 - 保存前に制御文字、メールアドレス、`Bearer` 文字列、認証情報・クエリ文字列付き URL、主要な API トークン形式（`sk-`, `ghp_`, `AKIA`, JWT）を除去します。
 - クエリはトリム・連続空白の圧縮後に `80` 文字へ切り詰めます。
 - 応答には常に `Cache-Control: no-store` と `X-Content-Type-Options: nosniff` を設定し、`Set-Cookie` は発行しません。
+
+テーマの検索 UI（ヘッダー・検索ページ・コマンドパレット）をこのエンドポイントへ接続するには次を追加します。
+
+```yaml
+modootoday:
+  search:
+    zero_endpoint: /_analytics/search-zero
+```
 
 ### `GET /_analytics/report.json`
 
