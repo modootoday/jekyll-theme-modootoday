@@ -166,6 +166,35 @@ class OpenAPIStubsTest < Minitest::Test
     assert_equal "'a'\"'\"'b'", Modootoday::Stubs::OpenAPI::Samples.sh_quote("a'b")
   end
 
+  def test_try_entry_emits_allowlisted_servers_path_template_and_params
+    spec = {
+      servers: [
+        { url: "https://api.example.com/v1/" },
+        { url: "https://staging.example.com/v1" },
+        { url: "http://insecure.example.com/v1" },
+        { url: "https://user:pass@secret.example.com/v1" },
+        { url: "https://ctrl.example.com/\r\nbad" }
+      ]
+    }
+    op = {
+      method: "GET",
+      path: "/widgets/{id}",
+      parameters: [
+        { name: "id", in: "path", required: true, example: "w-1" },
+        { name: "limit", in: "query", required: false, example: 10 },
+        { name: "X-Trace", in: "header", required: false, example: "ignored" }
+      ],
+      request_body: nil
+    }
+    entry = Modootoday::Stubs::OpenAPI::Samples.try_entry(spec, op)
+    assert_equal %w[https://api.example.com/v1 https://staging.example.com/v1], entry["servers"]
+    assert_equal "/widgets/{id}", entry["path_template"]
+    assert_equal [
+      { "name" => "id", "in" => "path", "required" => true, "example" => "w-1" },
+      { "name" => "limit", "in" => "query", "required" => false, "example" => 10 }
+    ], entry["params"]
+  end
+
   def test_openapi_31_webhooks_and_response_examples
     spec = <<~YAML
       openapi: "3.1.0"

@@ -1,7 +1,6 @@
 // Lazy-loaded Ask AI tab inside Cmd/Ctrl+K command palette (adr:modootoday/20261231050003).
 // Mounted ONLY when data-mt-ask-palette is present on .mt-search; zero HTML sinks, textContent only.
-import { buildAskPayload, validateCitationUrl, validateEndpoint } from "../ai/ask.js";
-import { readAskStream } from "../ai/stream.js";
+import { executeAsk, loadChunks, validateCitationUrl, validateEndpoint } from "../ai/client.js";
 
 function allowedOrigins(raw) {
   if (!raw) { return []; }
@@ -16,8 +15,7 @@ function isAllowedCitation(raw, pageOrigin, origins) {
   if (!safe) { return null; }
   if (!safe.external || !origins.length) { return safe; }
   try {
-    const u = new URL(safe.href);
-    return origins.includes(u.origin) ? safe : null;
+    return origins.includes(new URL(safe.href).origin) ? safe : null;
   } catch { return null; }
 }
 
@@ -46,7 +44,7 @@ export function mountPaletteAsk(doc, panel, box, input) {
   wrap.append(bar, status, answer, cites);
   panel.append(wrap);
 
-  let activeCtrl = null, cancelled = false;
+  let activeCtrl = null, cancelled = false, cachedChunks = null;
   const origins = allowedOrigins(d.askAllowOrigins);
   const renderCites = (items, pageOrigin) => {
     cites.textContent = "";
@@ -67,32 +65,32 @@ export function mountPaletteAsk(doc, panel, box, input) {
     const endpoint = validateEndpoint(d.askEndpoint || "", { sameOrigin: d.askSameOrigin === "true", pageOrigin });
     if (!endpoint || !win?.fetch) { status.textContent = "Blocked endpoint: requires https:// without userinfo."; return; }
     const ctrl = typeof AbortController === "function" ? new AbortController() : null;
-    const timeoutMs = Number(d.askTimeoutMs) > 0 ? Math.min(Number(d.askTimeoutMs), 30000) : 20000;
-    const timer = ctrl && win?.setTimeout ? win.setTimeout(() => ctrl.abort(), timeoutMs) : null;
     activeCtrl = ctrl; cancelled = false;
     askBtn.disabled = true; cancelBtn.hidden = false;
     answer.textContent = ""; cites.textContent = "";
     status.textContent = d.labelAsking || "Asking…";
     try {
-      const accept = d.askStream === "true" ? "text/event-stream, application/x-ndjson, application/json" : "application/json";
-      const res = await win.fetch(endpoint, {
-        method: "POST",
-        headers: { "Content-Type": "application/json", Accept: accept },
-        credentials: "omit",
-        body: JSON.stringify(buildAskPayload(query, [])),
+      if (!cachedChunks && d.askChunksUrl) {
+        const loaded = await loadChunks((u, o) => win.fetch(u, o), d.askChunksUrl, { signal: ctrl?.signal });
+        if (loaded) { cachedChunks = loaded; }
+      }
+      const out = await executeAsk(win, {
+        endpoint, query, chunks: cachedChunks || [], model: d.askModel || "", maxChunks: d.askMaxChunks,
+        stream: d.askStream === "true", timeoutMs: d.askTimeoutMs || 20000, maxBytes: d.askMaxBytes || 131072,
         signal: ctrl?.signal,
-      });
-      if (res.status >= 400) { status.textContent = `Request failed (${res.status}).`; return; }
-      const out = await readAskStream(res, {
-        maxBytes: Number(d.askMaxBytes) > 0 ? Math.min(Number(d.askMaxBytes), 262144) : 131072,
         onDelta: (chunk) => { answer.textContent += chunk; },
         onCitations: (list) => renderCites(list, pageOrigin),
       });
+      if (!out.ok) {
+        if (out.status >= 400) { status.textContent = `Request failed (${out.status}).`; }
+        else if (out.aborted) { status.textContent = cancelled ? "Cancelled." : "Request timed out."; }
+        else { status.textContent = "Request failed."; }
+        return;
+      }
       status.textContent = out.overflow ? "Response exceeded byte limit." : (d.labelReady || "Answer ready.");
     } catch (err) {
       status.textContent = err?.name === "AbortError" ? (cancelled ? "Cancelled." : "Request timed out.") : "Request failed.";
     } finally {
-      if (timer != null) { win.clearTimeout?.(timer); }
       activeCtrl = null; cancelBtn.hidden = true; askBtn.disabled = false;
     }
   };

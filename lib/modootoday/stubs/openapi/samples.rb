@@ -1,6 +1,7 @@
 # frozen_string_literal: true
 
 require "json"
+require "uri"
 
 module Modootoday
   module Stubs
@@ -99,6 +100,16 @@ module Modootoday
           lines << "### HTTPie" << "" << "```sh" << httpie(op[:method], url, body, ctype) << "```" << ""
         end
 
+        def safe_https_server(raw)
+          s = raw.to_s.strip.chomp("/")
+          return nil if s.empty? || s.match?(/[\x00-\x1f\x7f]/)
+          uri = URI.parse(s)
+          return nil unless uri.scheme == "https" && uri.host && !uri.host.empty? && uri.userinfo.nil?
+          s
+        rescue URI::InvalidURIError
+          nil
+        end
+
         def try_entry(spec, op)
           url = endpoint_url(spec, op)
           rb = op[:request_body]
@@ -107,6 +118,17 @@ module Modootoday
             entry["content_type"] = rb[:content_type]
             entry["body"] = sample_body(rb[:schema]) if rb[:schema]
           end
+          servers = Array(spec[:servers]).filter_map { |s| safe_https_server(s[:url]) }.uniq
+          entry["servers"] = servers unless servers.empty?
+          path_t = op[:path].to_s
+          entry["path_template"] = path_t unless path_t.empty? || path_t.match?(/[\x00-\x1f\x7f]/)
+          params = Array(op[:parameters]).select { |p| %w[path query].include?(p[:in]) }.map do |p|
+            item = { "name" => p[:name], "in" => p[:in], "required" => p[:required] == true }
+            ex = p[:example]
+            item["example"] = ex if ex.is_a?(String) || ex.is_a?(Numeric) || ex == true || ex == false
+            item
+          end
+          entry["params"] = params unless params.empty?
           entry
         end
 
