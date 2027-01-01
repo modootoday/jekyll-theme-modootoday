@@ -96,7 +96,8 @@ module Modootoday
             in: p["in"].to_s,
             required: p["required"] == true,
             type: schema.is_a?(Hash) ? schema_type(schema) : "",
-            description: p["description"].to_s.gsub(/\s+/, " ").strip
+            description: p["description"].to_s.gsub(/\s+/, " ").strip,
+            example: p.key?("example") ? p["example"] : (schema.is_a?(Hash) ? schema["example"] : nil)
           }
         end
 

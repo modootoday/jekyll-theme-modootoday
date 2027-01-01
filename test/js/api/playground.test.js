@@ -49,6 +49,18 @@ test("http-client enforces HTTPS, blocks forbidden headers, and shell-escapes cU
   assert.strictEqual(validateApiUrl("http://api.example.com/v1"), null);
   assert.strictEqual(validateApiUrl("https://u:p@api.example.com/v1"), null);
   assert.deepStrictEqual(safeHeaders({ Accept: "application/json", Cookie: "a=b", "Sec-Fetch-Site": "same", Bad: "x\ny" }), { Accept: "application/json" });
+  const { sendApiRequest } = await load("api/http-client.js");
+  const mockWin = {
+    setTimeout, clearTimeout,
+    fetch: async () => ({
+      status: 200, statusText: "OK",
+      headers: { get: (k) => (k === "content-type" ? "application/json" : null), forEach: (cb) => { cb("application/json", "Content-Type"); cb("abc", "X-Trace-Id"); } },
+      text: async () => "{}",
+    }),
+  };
+  const res = await sendApiRequest(mockWin, { method: "GET", url: "https://api.example.com/v1" });
+  assert.deepStrictEqual(res.headers, [["Content-Type", "application/json"], ["X-Trace-Id", "abc"]]);
+  assert.deepStrictEqual(res.headersMap, { "content-type": "application/json", "x-trace-id": "abc" });
   assert.strictEqual(shQuote("a'b"), "'a'\"'\"'b'");
   const curl = formatCurl("POST", "https://api.example.com/v1/it's", { Accept: "application/json" }, '{"k":"v"}');
   assert.match(curl, /curl -X POST 'https:\/\/api\.example\.com\/v1\/it'"'"'s'/);

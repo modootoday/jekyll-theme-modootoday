@@ -95,6 +95,15 @@ export function collectHeaders(headers) {
   return out;
 }
 
+export function headersObject(headers) {
+  const out = {};
+  if (!headers) { return out; }
+  if (typeof headers.forEach === "function") {
+    headers.forEach((v, k) => { out[String(k).toLowerCase()] = String(v); });
+  }
+  return out;
+}
+
 export async function sendApiRequest(win, { method, url, headers = {}, body = "", timeoutMs, maxBytes, signal } = {}) {
   const tm = clampNum(timeoutMs, DEFAULT_TIMEOUT, MAX_TIMEOUT);
   const mb = clampNum(maxBytes, DEFAULT_BYTES, MAX_BYTES);
@@ -109,7 +118,7 @@ export async function sendApiRequest(win, { method, url, headers = {}, body = ""
     const res = await win.fetch(url, opts);
     const capped = await readCapped(res, mb);
     const durationMs = Math.max(0, Math.round(now() - start));
-    return { status: res.status, statusText: res.statusText || "", headers: collectHeaders(res.headers), durationMs, body: capped.text, truncated: capped.truncated, contentType: res.headers?.get?.("content-type") || "" };
+    return { status: res.status, statusText: res.statusText || "", headers: collectHeaders(res.headers), headersMap: headersObject(res.headers), durationMs, body: capped.text, truncated: capped.truncated, contentType: res.headers?.get?.("content-type") || "" };
   } finally {
     if (timer != null) { win.clearTimeout(timer); }
   }

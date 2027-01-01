@@ -122,3 +122,34 @@ test("ask blocks bad endpoints, enforces timeout and response byte cap via role=
   assert.match(w.document.querySelector("#big [data-mt-ask-status]").textContent, /exceeded 16 bytes/);
   assert.match(w.document.querySelector("#slow [data-mt-ask-status]").textContent, /timed out/);
 });
+
+test("ai/client.js loadChunks enforces relative path, traversal, ctrl, and byte cap guards", async () => {
+  const { loadChunks, executeAsk } = await load("ai/client.js");
+  let hits = 0;
+  const okFetch = async () => {
+    hits++;
+    return { ok: true, headers: { get: () => null }, text: async () => '[{"title":"Doc","url":"/doc/","snippet":"hi"}]' };
+  };
+  for (const bad of ["https://evil.example/chunks.json", "//evil.example/c.json", "/a\\b.json", "/a/../secret.json", "/ok\n.json", ""]) {
+    assert.strictEqual(await loadChunks(okFetch, bad), null, bad);
+  }
+  assert.strictEqual(hits, 0, "unsafe chunk URLs must never invoke fetch");
+  const overFetch = async () => ({ ok: true, headers: { get: (k) => (k === "content-length" ? "999999" : null) }, body: { cancel: async () => {} } });
+  assert.strictEqual(await loadChunks(overFetch, "/search-chunks.json", { maxBytes: 524288 }), null);
+  const loaded = await loadChunks(okFetch, "/search-chunks.json");
+  assert.strictEqual(loaded.length, 1);
+  assert.strictEqual(hits, 1);
+
+  const ac = new AbortController();
+  const win = {
+    setTimeout, clearTimeout,
+    fetch: async (_u, opts) => new Promise((_, rej) => opts.signal.addEventListener("abort", () => {
+      const e = new Error("aborted"); e.name = "AbortError"; rej(e);
+    })),
+  };
+  setTimeout(() => ac.abort(), 10);
+  const aborted = await executeAsk(win, { endpoint: "https://ask.example/v1", query: "q", signal: ac.signal, timeoutMs: 500 });
+  assert.strictEqual(aborted.ok, false);
+  assert.strictEqual(aborted.aborted, true);
+  assert.strictEqual(aborted.timedOut, false);
+});
