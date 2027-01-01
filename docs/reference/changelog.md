@@ -13,6 +13,13 @@ Every release, newest first, with the opening words of each change. The full ent
 <!-- spec:docs-index:begin -->
 ## 2.23
 
+### [2.23.1](https://github.com/modootoday/jekyll-theme-modootoday/releases/tag/v2.23.1) – 2027-01-01
+
+2.23.1 replaces the hand-maintained pipe-delimited asset registry table with declarative YAML sources under `src/assets/` (`sheets.yml`, `sections.yml`, `scripts.yml`, `fixed.yml`) and a stdlib-only projector…
+
+- **Changed (1)**
+  - Generate domain-split asset registry from src/assets/*.yml
+
 ### [2.23.0](https://github.com/modootoday/jekyll-theme-modootoday/releases/tag/v2.23.0) – 2027-01-01
 
 2.23.0 focuses on root-cause structural hygiene, cleaner diagnostics, GitHub Actions parity, and an opt-in cookieless zero-result search bridge while staying non-breaking on `md-components v1`.

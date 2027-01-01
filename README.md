@@ -30,7 +30,7 @@ Classic GitHub Pages without a Gemfile ([Install guide](https://modootoday.githu
 
 ```yaml
 # _config.yml
-remote_theme: modootoday/jekyll-theme-modootoday@v2.23.0
+remote_theme: modootoday/jekyll-theme-modootoday@v2.23.1
 plugins: [jekyll-remote-theme]
 ```
 
