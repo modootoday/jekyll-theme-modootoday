@@ -60,9 +60,26 @@ module Modootoday
           return false if s == "false"
           return s.to_i if s.match?(/\A-?\d+\z/)
           return unquote_toml(s) if quoted?(s)
-          return s[1...-1].scan(/"(?:\\.|[^"\\])*"|'[^']*'|[^,\s]+/).map { |t| quoted?(t) ? unquote_toml(t) : t.strip } if s.start_with?("[") && s.end_with?("]")
+          return split_toml_array(s[1...-1]).map { |t| quoted?(t) ? unquote_toml(t) : t.strip } if s.start_with?("[") && s.end_with?("]")
 
           s
+        end
+
+        def split_toml_array(inner)
+          items, buf, q, esc = [], +"", nil, false
+          inner.each_char do |ch|
+            if q
+              buf << ch
+              esc ? (esc = false) : (ch == "\\" && q == '"' ? esc = true : (q = nil if ch == q))
+            elsif ch == ","
+              (t = buf.strip; items << t unless t.empty?); buf.clear
+            else
+              q = ch if ch == '"' || ch == "'"
+              buf << ch
+            end
+          end
+          (t = buf.strip; items << t unless t.empty?)
+          items
         end
 
         def quoted?(s) = s.length >= 2 && ((s[0] == '"' && s[-1] == '"') || (s[0] == "'" && s[-1] == "'"))

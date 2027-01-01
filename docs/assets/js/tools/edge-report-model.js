@@ -102,7 +102,7 @@ export function formatCsv(report) {
   return lines.join("\n");
 }
 
-const mdCell = (v) => String(v ?? "").replace(/[\r\n]+/g, " ").replace(/\|/g, "\\|");
+const mdCell = (v) => String(v ?? "").replace(/[\r\n]+/g, " ").replace(/\\/g, "\\\\").replace(/\|/g, "\\|");
 const mdTable = (title, rows) => rows.length
   ? [`## ${title}`, "", "| Key | Count | Share |", "| --- | ---: | ---: |", ...rows.map((r) => `| ${mdCell(r.key)} | ${r.count} | ${r.pct}% |`), ""]
   : [`## ${title}`, "", "_No data._", ""];
