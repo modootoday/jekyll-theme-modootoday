@@ -1,0 +1,7 @@
+---
+layout: twin
+twin_of: section-builder.ja.md
+lang: ja
+path: guides/tools/section-builder.ja.md.txt
+permalink: /ja/guides/tools/section-builder/index.md
+---

@@ -2,6 +2,7 @@
 lang: ko
 permalink: /ko/guides/tools/edge-analytics/
 translation_of: true
+source_rev: sha256:2962d75275c5
 nav_order: 30
 title: 에지 분석 보고서 뷰어
 description: 쿠키 없는 modootoday.edge-analytics.v1 JSON 스냅샷을 브라우저에서 로컬로 확인하고 CSV 또는 Markdown 보고서로 내보냅니다.
@@ -11,7 +12,7 @@ sections:
     widget: edge-analytics-report
     props: {lang: ko}
   - how
-last_modified_at: 2027-01-01T01:00:00+00:00
+last_modified_at: 2027-01-01T01:06:35+00:00
 ---
 # 에지 분석 보고서 뷰어
 
@@ -19,7 +20,7 @@ last_modified_at: 2027-01-01T01:00:00+00:00
 
 ## 대화형 보고서 뷰어
 
-로컬 스냅샷을 열거나 내장 샘플 데이터를 살펴보고 Markdown/CSV로 내보내려면 JavaScript를 켜 주세요. CSV 내보내기는 수식 주입 접두사(`=`, `+`, `-`, `@`, 탭, 캐리지 리턴)를 무력화합니다. JavaScript 없이도 [에지 AI, MCP, 무결과 검색 분석](../../recipes/system/edge-ai-analytics.md) 레시피를 따라 CLI 도구로 `report.json`을 내려받아 확인할 수 있습니다.
+로컬 스냅샷을 열거나 내장 샘플 데이터를 살펴보고 Markdown/CSV로 내보내려면 JavaScript를 켜 주세요. CSV 내보내기는 수식 주입 접두사(`=`, `+`, `-`, `@`, 탭, 캐리지 리턴)를 무력화합니다. JavaScript 없이도 [에지 AI, MCP, 무결과 검색 분석](../../recipes/system/edge-ai-analytics.ko.md) 레시피를 따라 CLI 도구로 `report.json`을 내려받아 확인할 수 있습니다.
 
 ## 스냅샷 불러오기 및 내보내기
 

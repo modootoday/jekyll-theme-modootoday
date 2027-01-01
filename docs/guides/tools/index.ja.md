@@ -14,4 +14,6 @@ last_modified_at: 2026-12-24T09:03:08+00:00
 
 <!-- spec:docs-index:begin -->
 - [テーマカスタマイザー](theme-customizer.ja.md) — CSSOM でプリセット、アクセント色、ニュートラル、コントラスト、角丸、フォントを確認し、検証済みの _config.yml と Sass スニペットをコピーできます。
+- [セクションビルダー](section-builder.ja.md) — md-components v1 のランディング・文書・製品ページを組み立て、生 HTML や Liquid を含まない sections YAML と Markdown をコピーできます。
+- [エッジアナリティクスレポートビューア](edge-analytics.ja.md) — Cookie 不要の modootoday.edge-analytics.v1 JSON スナップショットをブラウザー内で表示し、CSV / Markdown レポートとして出力できます。
 <!-- spec:docs-index:end -->

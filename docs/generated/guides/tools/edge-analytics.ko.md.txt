@@ -1,0 +1,7 @@
+---
+layout: twin
+twin_of: edge-analytics.ko.md
+lang: ko
+path: guides/tools/edge-analytics.ko.md.txt
+permalink: /ko/guides/tools/edge-analytics/index.md
+---

@@ -2,6 +2,7 @@
 lang: ja
 permalink: /ja/guides/tools/edge-analytics/
 translation_of: true
+source_rev: sha256:2962d75275c5
 nav_order: 30
 title: エッジアナリティクスレポートビューア
 description: Cookie 不要の modootoday.edge-analytics.v1 JSON スナップショットをブラウザー内で表示し、CSV / Markdown レポートとして出力できます。
@@ -11,7 +12,7 @@ sections:
     widget: edge-analytics-report
     props: {lang: ja}
   - how
-last_modified_at: 2027-01-01T01:00:00+00:00
+last_modified_at: 2027-01-01T01:06:35+00:00
 ---
 # エッジアナリティクスレポートビューア
 
@@ -19,7 +20,7 @@ last_modified_at: 2027-01-01T01:00:00+00:00
 
 ## 対話型レポートビューア
 
-ローカルスナップショットの読み込みや組み込みサンプルの確認、Markdown / CSV 出力を使うには JavaScript を有効にしてください。CSV 出力は数式インジェクション接頭辞（`=`、`+`、`-`、`@`、タブ、キャリッジリターン）を無害化します。JavaScript がなくても、[エッジ AI・MCP・ゼロ件検索アナリティクス](../../recipes/system/edge-ai-analytics.md) のレシピに従って CLI で `report.json` を確認できます。
+ローカルスナップショットの読み込みや組み込みサンプルの確認、Markdown / CSV 出力を使うには JavaScript を有効にしてください。CSV 出力は数式インジェクション接頭辞（`=`、`+`、`-`、`@`、タブ、キャリッジリターン）を無害化します。JavaScript がなくても、[エッジ AI・MCP・ゼロ件検索アナリティクス](../../recipes/system/edge-ai-analytics.ja.md) のレシピに従って CLI で `report.json` を確認できます。
 
 ## スナップショットの読み込みと出力
 

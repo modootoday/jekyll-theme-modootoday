@@ -1,0 +1,7 @@
+---
+layout: twin
+twin_of: section-builder.ko.md
+lang: ko
+path: guides/tools/section-builder.ko.md.txt
+permalink: /ko/guides/tools/section-builder/index.md
+---

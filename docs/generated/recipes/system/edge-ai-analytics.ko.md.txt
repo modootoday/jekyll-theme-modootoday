@@ -1,0 +1,7 @@
+---
+layout: twin
+twin_of: edge-ai-analytics.ko.md
+lang: ko
+path: recipes/system/edge-ai-analytics.ko.md.txt
+permalink: /ko/recipes/system/edge-ai-analytics/index.md
+---

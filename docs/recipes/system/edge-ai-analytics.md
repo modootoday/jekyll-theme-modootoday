@@ -2,7 +2,7 @@
 nav_order: 150
 title: Edge AI, MCP, and search-zero analytics
 description: Collect cookieless AI crawler, MCP, Markdown-twin, and search-zero metrics at the edge without cookies, IP logs, or personal data.
-last_modified_at: 2027-01-01T01:00:00+00:00
+last_modified_at: 2027-01-01T01:06:35+00:00
 ---
 # Edge AI, MCP, and search-zero analytics
 

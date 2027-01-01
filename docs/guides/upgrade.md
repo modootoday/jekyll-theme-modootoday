@@ -57,6 +57,7 @@ Recent releases are listed newest first below; all earlier releases and breaking
 
 | From | To | What to do |
 |---|---|---|
+| 2.21 | 2.22 | Pin `~> 2.22` (`@v2.22.0`). Non-breaking: unified Ask-AI client and palette RAG, expanded `openapi-try`, shared migrator walker with Hugo/Starlight/Obsidian adapters, `init` profiles, cookieless edge analytics, Section Builder, Rust layout parity, and CSS HMR SSE. |
 | 2.20 | 2.21 | Pin `~> 2.21` (`@v2.21.0`). Non-breaking customizer, `openapi-try` v2, Ask-AI palette, doc-drift workflow, native layouts, migrator, and `modootoday-init`; no page edits required. |
 | 2.19 | 2.20 | Pin `~> 2.20` (`@v2.20.0`). Non-breaking compression, native minification, and CI hardening; no page edits required. |
 | 2.18 | 2.19 | Pin `~> 2.19` (`@v2.19.0`). Direct 1-click top-nav links for groups with `url:`; non-breaking doc and lint updates. |
@@ -65,6 +66,7 @@ Recent releases are listed newest first below; all earlier releases and breaking
 | 2.15 | 2.16 | Pin `~> 2.16` (`@v2.16.0`). Non-breaking additions; no page edits required. |
 | 2.14 | 2.15 | Pin `~> 2.15` (`@v2.15.0`). Non-breaking additions; no page edits required. |
 
+- **2.22:** Unifies Ask-AI in `ai/client.js` with lazy palette RAG, expands `openapi-try` (`servers[]`, params, Body/Headers), extracts `Migrate::Walker` (`--check`, `--copy-assets`) with Hugo, Starlight, and Obsidian adapters, adds `init/profiles.rb`, fixes CodeQL `#50`, pins `doc-drift.yml.erb`, adds cookieless edge analytics (`worker-analytics.mjs`, `<edge-analytics-report>`), `<section-builder>`, Rust `directory`/`archive`/`changelog`/`roadmap` parity, and CSS HMR SSE.
 - **2.21:** Theme Customizer v2 (DTCG `2025.10`, `#hash` share URL, WCAG contrast badge), `openapi-try` v2 (memory-only auth, redacted cURL, JSON tree, pure-Markdown schema trees), Ask-AI palette streaming (`ai_search.palette`, `stream`, `allow_origins`), PR doc-drift workflow, native `--theme-shell` `home`/`hub`/`blog`/`news`, `--import=` migrator, and `modootoday-init`.
 - **2.20:** Moves `showcase` CSS out of `modootoday-components.css` into conditional loading (~886 B gzip reclaimed), adds opt-in `script/assets/minify-site.mjs` and `script/assets/precompress.mjs` (Brotli q11 + deterministic Gzip L9), adds native `--minify-html` and loopback `.br`/`.gz` serving (`Vary: Accept-Encoding`), replaces `| pop` in `image-dims.html` with pure Liquid 4.0.4 slicing, and caches Playwright browsers in CI with retries.
 

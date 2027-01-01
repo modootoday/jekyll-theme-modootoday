@@ -17,6 +17,8 @@
       url: /ja/guides/tools/
       items:
         - {title: テーマカスタマイザー, url: /ja/guides/tools/theme-customizer/}
+        - {title: セクションビルダー, url: /ja/guides/tools/section-builder/}
+        - {title: エッジアナリティクスレポートビューア, url: /ja/guides/tools/edge-analytics/}
 - title: コンポーネント
   url: /ja/components/
   items:

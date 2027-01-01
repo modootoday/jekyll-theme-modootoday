@@ -8,7 +8,7 @@ sections:
     widget: edge-analytics-report
     props: {lang: en}
   - how
-last_modified_at: 2027-01-01T01:00:00+00:00
+last_modified_at: 2027-01-01T01:06:35+00:00
 ---
 # Edge analytics report viewer
 

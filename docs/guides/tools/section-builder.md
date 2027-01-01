@@ -8,6 +8,7 @@ sections:
     widget: section-builder
     props: {lang: en}
   - how
+last_modified_at: 2027-01-01T01:04:59+00:00
 ---
 # Section builder
 
@@ -21,4 +22,4 @@ Enable JavaScript to use the live section builder controls. Without JavaScript, 
 
 1. Choose a starter preset (`landing`, `docs`, or `product`) or add, duplicate, reorder, and edit individual sections.
 2. Inspect the live structure preview to verify headings, slugs, and item ordering.
-3. Copy the `sections:` YAML snippet, the full page Markdown (zero raw HTML or Liquid), or a validated `#hash` share link (up to 4096 characters).
+3. Copy the `sections:` YAML snippet, the full page Markdown (zero raw HTML or Liquid), or a validated `#hash` share link (up to 4096 characters). Tune presets and color tokens in the [Theme customizer](theme-customizer.md).

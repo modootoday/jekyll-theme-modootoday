@@ -1,0 +1,6 @@
+---
+layout: twin
+twin_of: edge-ai-analytics.md
+path: recipes/system/edge-ai-analytics.md.txt
+permalink: /recipes/system/edge-ai-analytics/index.md
+---
