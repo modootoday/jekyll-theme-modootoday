@@ -89,12 +89,42 @@ fn config_yml_defaults_and_loopback_reload_js_injection() {
     assert!(served_html.starts_with("HTTP/1.1 200 OK"), "{served_html}");
     assert!(served_html.contains("<script src=\"/__mt_reload.js\" defer></script></body>"));
 
-    // Static /__mt_reload.js serves EventSource client under strict CSP.
+    // Static /__mt_reload.js serves EventSource client with CSS HMR + reload fallback.
     let reload_js = http_get("/acme/__mt_reload.js");
     assert!(reload_js.starts_with("HTTP/1.1 200 OK"), "{reload_js}");
     assert!(reload_js.contains("application/javascript"));
     assert!(reload_js.contains("EventSource('/__mt_reload')"));
+    assert!(reload_js.contains("mt_hmr=") && reload_js.contains("location.reload()"));
     assert!(reload_js.contains("script-src 'self'"));
+
+    // SSE stream emits `data: css` for .css/.scss edits and `data: reload` for .md edits.
+    let mut sse = TcpStream::connect(("127.0.0.1", port)).unwrap();
+    sse.set_read_timeout(Some(Duration::from_secs(3))).unwrap();
+    write!(
+        sse,
+        "GET /acme/__mt_reload HTTP/1.1\r\nHost: 127.0.0.1\r\n\r\n"
+    )
+    .unwrap();
+    let mut sr = BufReader::new(sse);
+    let mut hdr = String::new();
+    while sr.read_line(&mut hdr).unwrap_or(0) > 0 && !hdr.ends_with("\r\n\r\n") {}
+    assert!(hdr.starts_with("HTTP/1.1 200 OK") && hdr.contains("text/event-stream"));
+    let read_data = |r: &mut BufReader<TcpStream>| -> String {
+        loop {
+            let mut l = String::new();
+            assert!(r.read_line(&mut l).unwrap() > 0, "SSE closed early");
+            if l.starts_with("data: ") {
+                return l;
+            }
+        }
+    };
+    fs::create_dir_all(src.join("assets/css")).unwrap();
+    fs::write(src.join("assets/css/site.css"), "body{color:red}\n").unwrap();
+    assert_eq!(read_data(&mut sr), "data: css\n");
+    fs::write(src.join("assets/css/theme.SCSS"), "body{margin:0}\n").unwrap();
+    assert_eq!(read_data(&mut sr), "data: css\n");
+    fs::write(src.join("index.md"), "---\ntitle: Updated\n---\n# Hi\n").unwrap();
+    assert_eq!(read_data(&mut sr), "data: reload\n");
 
     let _ = child.kill();
     let _ = child.wait();

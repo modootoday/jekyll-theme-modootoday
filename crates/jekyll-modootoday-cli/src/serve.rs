@@ -22,7 +22,7 @@ use crate::args::{err_json, strip_bool, take_opt};
 use crate::config_read::read_site_defaults;
 use crate::flags::{make_build_cfg, take_build_flags};
 use crate::http::handle_connection;
-use crate::watch::snapshot_paths;
+use crate::watch::{is_css_only_change, snapshot_paths};
 
 /// Runs `jekyll-modootoday serve`: loopback-only HTTP server with snapshot polling and SSE reload.
 pub fn cmd_serve(args: &[String]) -> Result<String, (u8, String)> {
@@ -88,7 +88,7 @@ pub fn cmd_serve(args: &[String]) -> Result<String, (u8, String)> {
     let _ = writeln!(std::io::stdout(), "{json}");
     let _ = std::io::stdout().flush();
 
-    let gen = Arc::new(AtomicU64::new(1));
+    let gen = Arc::new(AtomicU64::new(1 << 1));
     let poll_gen = Arc::clone(&gen);
     let poll_cfg = cfg;
     std::thread::spawn(move || {
@@ -109,9 +109,12 @@ pub fn cmd_serve(args: &[String]) -> Result<String, (u8, String)> {
                 tr_assets.as_deref(),
             );
             if next != prev {
+                let css_only = is_css_only_change(&prev, &next);
                 prev = next;
                 if build_site(&poll_cfg).is_ok() {
-                    poll_gen.fetch_add(1, Ordering::Release);
+                    let cur = poll_gen.load(Ordering::Acquire);
+                    let packed = (((cur >> 1).wrapping_add(1)) << 1) | u64::from(css_only);
+                    poll_gen.store(packed, Ordering::Release);
                 }
             }
         }

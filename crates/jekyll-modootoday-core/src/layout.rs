@@ -52,37 +52,71 @@ pub struct PostSummary {
     pub tags: Vec<String>,
 }
 
+/// Card entry inside `_layouts/directory.html` (`ul.mt-dir-grid`).
+#[derive(Debug, Clone, Default, Serialize, Deserialize, PartialEq, Eq)]
+#[serde(default)]
+pub struct DirectoryItem {
+    pub title: String,
+    pub text: String,
+    pub url: String,
+    pub category: String,
+    pub role: String,
+    pub location: String,
+    pub tier: String,
+    pub date: String,
+    pub tags: Vec<String>,
+    pub new_window: bool,
+}
+
+/// Release entry inside `_layouts/changelog.html` (`section.mt-dx-release`).
+#[derive(Debug, Clone, Default, Serialize, Deserialize, PartialEq, Eq)]
+#[serde(default)]
+pub struct ChangelogRelease {
+    pub version: String,
+    pub date: String,
+    pub url: String,
+    pub new_window: bool,
+    pub added: Vec<String>,
+    pub changed: Vec<String>,
+    pub fixed: Vec<String>,
+    pub removed: Vec<String>,
+    pub security: Vec<String>,
+}
+
+/// Item entry inside `_layouts/roadmap.html` (`now` / `next` / `later`).
+#[derive(Debug, Clone, Default, Serialize, Deserialize, PartialEq, Eq)]
+#[serde(default)]
+pub struct RoadmapItem {
+    pub title: String,
+    pub status: String,
+    pub text: String,
+    pub url: String,
+    pub new_window: bool,
+}
+
 /// Optional page-level layout metadata for standalone shell parity (`ABI_VERSION = 1`).
 #[derive(Debug, Clone, Default, Serialize, Deserialize, PartialEq, Eq)]
+#[serde(default)]
 pub struct PageLayoutMeta {
-    #[serde(default)]
     pub layout: String,
-    #[serde(default)]
     pub variant: String,
-    #[serde(default)]
     pub featured: bool,
-    #[serde(default)]
     pub hero: Option<HeroSpec>,
-    #[serde(default)]
     pub cards: Vec<HubCard>,
-    #[serde(default)]
     pub kicker: String,
-    #[serde(default)]
     pub list_title: String,
-    #[serde(default)]
     pub show_excerpts: bool,
-    #[serde(default)]
     pub per_page: usize,
-    #[serde(default)]
     pub archive_url: String,
-    #[serde(default)]
     pub news_sections: Vec<String>,
-    #[serde(default)]
     pub secondary: Option<usize>,
-    #[serde(default)]
     pub latest: Option<usize>,
-    #[serde(default)]
     pub category: String,
-    #[serde(default)]
     pub tag: String,
+    pub archive_by: String,
+    pub filter: String,
+    pub preset: String,
+    pub directory_items: Vec<DirectoryItem>,
+    pub releases: Vec<ChangelogRelease>,
+    pub roadmap_items: Vec<RoadmapItem>,
 }

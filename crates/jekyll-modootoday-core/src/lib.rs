@@ -19,7 +19,10 @@ pub use envelope::{BuildConfig, BuildReport, BuildStats, Envelope, EnvelopeError
 pub use error::{EngineError, Result};
 pub use hash::sha256_hex;
 pub use intern::StringInterner;
-pub use layout::{HeroAction, HeroSpec, HubCard, PageLayoutMeta, PostSummary};
+pub use layout::{
+    ChangelogRelease, DirectoryItem, HeroAction, HeroSpec, HubCard, PageLayoutMeta, PostSummary,
+    RoadmapItem,
+};
 pub use schema::{
     AuditFinding, AuditReport, BacklinkEntry, BuildIndex, CrumbEntry, MarkdownItem, MarkdownResult,
     RenderedHeading,
