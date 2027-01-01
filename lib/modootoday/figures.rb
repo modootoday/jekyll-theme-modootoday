@@ -9,7 +9,7 @@ module Modootoday
 
     module_function
 
-    def digest(body) = "sha256-#{Digest::SHA256.hexdigest(body.gsub(/\r\n?/, "\n").sub(/\n+\z/, ''))}"
+    def digest(body); s = body.gsub(/\r\n?/, "\n"); s.chop! while s.end_with?("\n"); "sha256-#{Digest::SHA256.hexdigest(s)}"; end
     def fences(text, lang)
       out, cur = [], nil
       text.each_line.with_index(1) do |l, n|

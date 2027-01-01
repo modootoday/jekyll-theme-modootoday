@@ -6,6 +6,7 @@ require "open3"
 require "tmpdir"
 require "yaml"
 require_relative "../../lib/modootoday/init/catalog"
+require_relative "../../lib/modootoday/check"
 
 class InitCLITest < Minitest::Test
   EXE = File.expand_path("../../exe/modootoday-init", __dir__)
@@ -71,6 +72,36 @@ class InitCLITest < Minitest::Test
       assert_equal 2, bad_st.exitstatus
       _, trav_st = Open3.capture2e(RbConfig.ruby, EXE, "--starter=docs", "--out=#{File.join(dir, '../escape')}")
       assert_equal 3, trav_st.exitstatus
+    end
+  end
+
+  def test_scaffolded_docs_and_blog_pass_source_checks
+    %w[docs blog].each do |starter|
+      Dir.mktmpdir do |dir|
+        out = File.join(dir, starter)
+        text, st = Open3.capture2e(RbConfig.ruby, EXE, "--starter=#{starter}", "--out=#{out}", "--write")
+        assert st.success?, "#{starter}: #{text}"
+        assert File.file?(File.join(out, "_data/nav/main.yml")), starter
+        assert File.file?(File.join(out, "search.md")), starter
+        assert File.file?(File.join(out, "404.md")), starter
+
+        nav = YAML.safe_load(File.read(File.join(out, "_data/nav/main.yml")), aliases: false)
+        assert_kind_of Array, nav
+        refute_empty nav
+
+        ctx = Modootoday::Check::Context.new(out, nil, ["--code-lint"])
+        Modootoday::Check::Pages.call(ctx)
+        Modootoday::Check::Layouts.call(ctx)
+        Modootoday::Check::Source::CodeLint.call(ctx)
+        assert_empty ctx.errs, "#{starter} errors: #{ctx.errs.inspect}"
+        assert_empty ctx.warns, "#{starter} warnings: #{ctx.warns.inspect}"
+
+        # Every nav URL resolves to a scaffolded page permalink (or root "/")
+        permalinks = ctx.mds.map { |f| (ctx.fm_of(f) || {})["permalink"] }.compact + ["/"]
+        nav.each do |item|
+          assert_includes permalinks, item["url"], "#{starter}: broken nav link #{item['url']}"
+        end
+      end
     end
   end
 end

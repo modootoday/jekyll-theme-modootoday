@@ -30,7 +30,8 @@ module Modootoday
         end
 
         def emit_text(rep, quiet: false)
-          return if quiet && rep[:unsupported].empty?
+          drift = rep[:mode] == "check" && !rep[:converted].empty?
+          return if quiet && rep[:unsupported].empty? && !drift
 
           rep[:converted].each { |c| puts "#{c[:action]} #{c[:path]}" }
           rep[:skipped].each { |s| puts "skip #{s[:path]} (#{s[:reason]})" }

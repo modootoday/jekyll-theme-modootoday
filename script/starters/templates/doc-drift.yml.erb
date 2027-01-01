@@ -10,7 +10,7 @@ permissions:
 
 jobs:
   drift:
-    uses: <%= theme.repo %>/.github/workflows/doc-drift-reusable.yml@main
+    uses: <%= theme.repo %>/.github/workflows/doc-drift-reusable.yml@v<%= theme.version %>
     with:
       src: "."
       freshness_days: 180

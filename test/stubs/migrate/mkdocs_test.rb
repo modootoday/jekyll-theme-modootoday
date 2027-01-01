@@ -98,4 +98,58 @@ class MigrateMkDocsTest < Minitest::Test
       assert_equal 2, st_bad.exitstatus
     end
   end
+
+  def test_mkdocs_check_mode_and_copy_assets
+    Dir.mktmpdir do |dir|
+      src = File.join(dir, "mk")
+      dst = File.join(dir, "site")
+      FileUtils.mkdir_p(File.join(src, "docs/img"))
+      FileUtils.mkdir_p(dst)
+      File.write(File.join(src, "mkdocs.yml"), "docs_dir: docs\n")
+      File.write(File.join(src, "docs/index.md"), "# Home\n")
+      png_bytes = "\x89PNG\r\n\x1a\n\x00\x00\x00\rIHDR".b
+      File.binwrite(File.join(src, "docs/img/logo.png"), png_bytes)
+      File.symlink(File.join(src, "docs/img/logo.png"), File.join(src, "docs/img/link.png"))
+      File.binwrite(File.join(src, "docs/img/bad.exe"), "MZ".b)
+      File.open(File.join(src, "docs/img/huge.png"), "wb") { |f| f.truncate(10 * 1024 * 1024 + 1) }
+
+      # --check exits 1 on drift and writes nothing
+      chk_out, chk_st = Open3.capture2e(RbConfig.ruby, EXE, dst, "--import=mkdocs:#{src}", "--copy-assets", "--check", "--json")
+      assert_equal 1, chk_st.exitstatus, chk_out
+      chk_rep = JSON.parse(chk_out)
+      assert_equal "check", chk_rep["mode"]
+      refute File.exist?(File.join(dst, "index.md"))
+      refute File.exist?(File.join(dst, "img/logo.png"))
+
+      # --quiet --check still reports drift
+      q_out, q_st = Open3.capture2e(RbConfig.ruby, EXE, dst, "--import=mkdocs:#{src}", "--copy-assets", "--check", "--quiet")
+      assert_equal 1, q_st.exitstatus
+      assert_includes q_out, "create img/logo.png"
+
+      # --write copies allowlisted .png, skips symlink, .exe, and oversized asset
+      w_out, w_st = Open3.capture2e(RbConfig.ruby, EXE, dst, "--import=mkdocs:#{src}", "--copy-assets", "--write", "--json")
+      assert w_st.success?, w_out
+      w_rep = JSON.parse(w_out)
+      assert_equal png_bytes, File.binread(File.join(dst, "img/logo.png"))
+      refute File.exist?(File.join(dst, "img/link.png"))
+      refute File.exist?(File.join(dst, "img/bad.exe"))
+      refute File.exist?(File.join(dst, "img/huge.png"))
+      reasons = w_rep["skipped"].to_h { |s| [s["path"], s["reason"]] }
+      assert_equal "symlink rejected", reasons["img/link.png"]
+      assert_equal "disallowed asset extension", reasons["img/bad.exe"]
+      assert_includes reasons["img/huge.png"], "exceeds"
+
+      # --check exits 0 when destination matches source
+      ok_out, ok_st = Open3.capture2e(RbConfig.ruby, EXE, dst, "--import=mkdocs:#{src}", "--copy-assets", "--check", "--json")
+      assert ok_st.success?, ok_out
+      assert_empty JSON.parse(ok_out)["converted"]
+
+      # Binary drift triggers --check exit 1 without overwriting
+      File.binwrite(File.join(dst, "img/logo.png"), "corrupt".b)
+      d_out, d_st = Open3.capture2e(RbConfig.ruby, EXE, dst, "--import=mkdocs:#{src}", "--copy-assets", "--check", "--json")
+      assert_equal 1, d_st.exitstatus, d_out
+      assert_equal [{ "path" => "img/logo.png", "action" => "update" }], JSON.parse(d_out)["converted"]
+      assert_equal "corrupt".b, File.binread(File.join(dst, "img/logo.png"))
+    end
+  end
 end
