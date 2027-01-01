@@ -11,6 +11,15 @@ last_modified_at: 2027-01-01T03:11:05+00:00
 Every release, newest first, with the opening words of each change. The full entries, with the reasons and the decisions they cite, are in [CHANGELOG.md](https://github.com/modootoday/jekyll-theme-modootoday/blob/main/CHANGELOG.md); each version links its release on GitHub. To move a site to a newer release, read [Migrate and upgrade](../guides/upgrade.md). Feed readers can follow [this list as Atom](../changelog.xml), one entry per release, or [GitHub's releases feed](https://github.com/modootoday/jekyll-theme-modootoday/releases.atom).
 
 <!-- spec:docs-index:begin -->
+## 2.23
+
+### [2.23.0](https://github.com/modootoday/jekyll-theme-modootoday/releases/tag/v2.23.0) – 2027-01-01
+
+2.23.0 focuses on root-cause structural hygiene, cleaner diagnostics, GitHub Actions parity, and an opt-in cookieless zero-result search bridge while staying non-breaking on `md-components v1`.
+
+- **Added (1)**
+  - Split registry fixed rows, de-saturate dirs, fix drift/actions, add search zero_endpoint
+
 ## 2.22
 
 ### [2.22.0](https://github.com/modootoday/jekyll-theme-modootoday/releases/tag/v2.22.0) – 2027-01-01

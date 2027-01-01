@@ -1,7 +1,7 @@
 ---
 id: plan:modootoday/20270101070000
 title: "v2.23.0 — Option A: structural hygiene, clean diagnostics, Actions parity, and search zero-query bridge"
-status: active
+status: archived
 created: 2027-01-01T07:00:00Z
 updated: 2027-01-01T07:00:00Z
 rel:

@@ -6,6 +6,12 @@ The content rules have their own version header (`md-components v1`) in [RULES.m
 
 ## [Unreleased]
 
+## [2.23.0] - 2027-01-01
+
+Visual: install pins update to `2.23.0` across docs home and install guides; configuration and upgrade tables add `search.zero_endpoint` and `llms.budget` entries.
+
+2.23.0 focuses on root-cause structural hygiene, cleaner diagnostics, GitHub Actions parity, and an opt-in cookieless zero-result search bridge while staying non-breaking on `md-components v1`. It extracts unused `_mta_fixed` rows into `_includes/modootoday/assets/registry/fixed.html` (shrinking `registry.html` from 145L to 93L), de-saturates four `12/12` code directories (`stubs/core/`, `check/build/output/`, `check/layouts/pages/`, and `crates/jekyll-modootoday-render/tests/parity/`), and aligns GitHub Actions (`cache@v6`, `upload-artifact@v7`, `download-artifact@v8`) across workflows and starter templates (resolving Dependabot `#192`). It also fixes `--doc-drift` and `--freshness` root detection, trailing directory checks, CSS custom-property filtering, and multi-CLI flag aggregation, introduces declarative `modootoday.llms.budget`, and adds `modootoday.search.zero_endpoint` via lazy `chrome/search/zero.js` covering header search, search pages, and the command palette.
+
 ### Added
 
 - Split registry fixed rows, de-saturate dirs, fix drift/actions, add search zero_endpoint
@@ -1407,7 +1413,8 @@ Internal development milestones, never released. They are all part of 1.0.0.
 - Example: `sass.silence_deprecations: [import]` for Dart Sass; `llms.txt` per language generated instead of hand-written.
 - Raw `<name>.md` copies in `_site` on GitHub Pages: caused by content files without front matter (rendered by `jekyll-optional-front-matter` and also copied). Front matter is now required and checked.
 
-[Unreleased]: https://github.com/modootoday/jekyll-theme-modootoday/compare/v2.22.0...HEAD
+[Unreleased]: https://github.com/modootoday/jekyll-theme-modootoday/compare/v2.23.0...HEAD
+[2.23.0]: https://github.com/modootoday/jekyll-theme-modootoday/releases/tag/v2.23.0
 [2.22.0]: https://github.com/modootoday/jekyll-theme-modootoday/releases/tag/v2.22.0
 [2.21.0]: https://github.com/modootoday/jekyll-theme-modootoday/releases/tag/v2.21.0
 [2.20.0]: https://github.com/modootoday/jekyll-theme-modootoday/releases/tag/v2.20.0
