@@ -66,8 +66,8 @@ modootoday:
   scripts:
     counter: {src: /assets/js/widgets/x-counter.js, css: /assets/css/widgets/x-counter.css, element: x-counter}
     customizer: {src: /assets/js/tools/theme-customizer.js, css: /assets/css/tools/theme-customizer.css, element: theme-customizer}
-    section_builder: {src: /assets/js/tools/section-builder.js, css: /assets/css/tools/section-builder.css, element: section-builder}
-    edge_report: {src: /assets/js/tools/edge-report.js, css: /assets/css/tools/edge-report.css, element: edge-analytics-report}
+    section-builder: {src: /assets/js/tools/section-builder.js, css: /assets/css/tools/section-builder.css, element: section-builder}
+    edge-report: {src: /assets/js/tools/edge-report.js, css: /assets/css/tools/edge-report.css, element: edge-analytics-report}
 defaults:
   - {scope: {path: ""}, values: {layout: doc}}
   - {scope: {type: posts}, values: {layout: post}}
