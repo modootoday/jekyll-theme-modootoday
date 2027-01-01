@@ -1,7 +1,7 @@
 ---
 id: adr:modootoday/20270101010003
 title: Shared Migrate::Walker (--check, --copy-assets), Modootoday::Check-clean init profiles, CodeQL #50 fix, and starter version pin
-status: draft
+status: active
 created: 2027-01-01T01:00:03Z
 updated: 2027-01-01T01:00:03Z
 rel:

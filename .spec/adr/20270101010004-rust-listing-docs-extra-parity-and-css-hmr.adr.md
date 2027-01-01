@@ -1,7 +1,7 @@
 ---
 id: adr:modootoday/20270101010004
 title: Rust standalone shell parity for directory, archive, changelog, roadmap and typed SSE CSS hot-reload
-status: draft
+status: active
 created: 2027-01-01T01:00:04Z
 updated: 2027-01-01T01:00:04Z
 rel:

@@ -1,7 +1,7 @@
 ---
 id: adr:modootoday/20270101010006
 title: Static browser section builder for md-components v1 landing and doc pages
-status: draft
+status: active
 created: 2027-01-01T01:02:01Z
 updated: 2027-01-01T01:02:01Z
 rel:

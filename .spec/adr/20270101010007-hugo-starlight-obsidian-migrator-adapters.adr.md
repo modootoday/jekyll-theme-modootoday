@@ -1,7 +1,7 @@
 ---
 id: adr:modootoday/20270101010007
 title: Hugo, Starlight, and Obsidian migrator adapters on shared Migrate::Walker
-status: draft
+status: active
 created: 2027-01-01T01:02:02Z
 updated: 2027-01-01T01:02:02Z
 rel:
