@@ -2,7 +2,7 @@
 nav_order: 25
 title: Search
 description: Turn on the header search, choose what the index holds and how queries match, and let readers filter a long list or table.
-last_modified_at: 2026-12-26T08:41:38+00:00
+last_modified_at: 2027-01-01T09:23:50+00:00
 ---
 # Search
 
