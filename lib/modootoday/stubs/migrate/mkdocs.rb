@@ -1,7 +1,7 @@
 # frozen_string_literal: true
 
 require "yaml"
-require_relative "report"
+require_relative "walker"
 
 module Modootoday
   module Stubs
@@ -10,7 +10,7 @@ module Modootoday
       module MkDocs
         module_function
 
-        def convert_site(src_dir, out_rel)
+        def convert_site(src_dir, out_rel, copy_assets: false)
           cfg_path = File.join(src_dir, "mkdocs.yml")
           raise DataError, "symlink mkdocs.yml rejected" if File.symlink?(cfg_path)
           raise DataError, "missing mkdocs.yml in #{src_dir}" unless File.file?(cfg_path)
@@ -18,28 +18,19 @@ module Modootoday
           cfg = YAML.safe_load(File.read(cfg_path, encoding: "UTF-8"), permitted_classes: [Date, Time], aliases: false) || {}
           docs_dir = safe_docs_dir(src_dir, cfg["docs_dir"] || "docs")
           nav_meta, nav_yml = build_nav(cfg["nav"])
-          files = []
           skipped = []
           unsupported = []
 
-          Dir.glob("**/*.md", base: docs_dir).sort.each do |rel|
-            full = File.join(docs_dir, rel)
-            if File.symlink?(full)
-              skipped << { path: rel, reason: "symlink rejected" }
-              next
-            end
-            raw = File.read(full, encoding: "UTF-8")
-            fm, body = Report.split_front_matter(raw)
+          files = Walker.walk_markdown(docs_dir, out_rel: out_rel, copy_assets: copy_assets, skipped: skipped, unsupported: unsupported) do |rel, fm, body, unsup|
             fm["layout"] ||= "doc"
             if (meta = nav_meta[rel])
               fm["title"] ||= meta[:title] if meta[:title]
               fm["parent"] ||= meta[:parent] if meta[:parent]
               fm["nav_order"] ||= meta[:order]
             end
-            conv, sections = convert_body(body, rel, unsupported)
+            conv, sections = convert_body(body, rel, unsup)
             fm["sections"] = Array(fm["sections"]) + sections unless sections.empty?
-            dest = File.join(out_rel, rel).delete_prefix("/")
-            files << { path: dest, content: Report.render_md(fm, conv) }
+            [rel, fm, conv]
           end
 
           files << { path: "_data/nav/main.yml", content: YAML.dump(nav_yml) } unless nav_yml.empty?
@@ -48,7 +39,7 @@ module Modootoday
 
         def safe_docs_dir(src_dir, name)
           rel = name.to_s
-          raise DataError, "unsafe docs_dir #{rel.inspect}" if rel.include?("\0") || rel.include?("\\") || rel.start_with?("/") || rel.split("/").include?("..")
+          raise DataError, "unsafe docs_dir #{rel.inspect}" unless Walker.safe_rel?(rel)
 
           candidate = File.expand_path(rel, src_dir)
           raise DataError, "symlink docs_dir rejected" if File.symlink?(candidate)

@@ -1,6 +1,6 @@
 # frozen_string_literal: true
 
-require_relative "report"
+require_relative "walker"
 
 module Modootoday
   module Stubs
@@ -11,28 +11,16 @@ module Modootoday
 
         module_function
 
-        def convert_site(src_dir, out_rel)
-          files = []
+        def convert_site(src_dir, out_rel, copy_assets: false)
           skipped = []
           unsupported = []
-
-          Dir.glob("**/*.md", base: src_dir).sort.each do |rel|
-            full = File.join(src_dir, rel)
-            if File.symlink?(full)
-              skipped << { path: rel, reason: "symlink rejected" }
-              next
-            end
-            raw = File.read(full, encoding: "UTF-8")
-            fm, body = Report.split_front_matter(raw)
+          files = Walker.walk_markdown(src_dir, out_rel: out_rel, copy_assets: copy_assets, skipped: skipped, unsupported: unsupported) do |rel, fm, body, _unsup|
             fm["layout"] = "post" if rel.include?("_posts/") || fm["layout"] == "post"
             fm["featured"] = true if fm.delete("pin") == true
             fm["math"] = true if fm["math"] == true
             fm["mermaid"] = true if fm["mermaid"] == true
-            conv = convert_body(body)
-            dest = File.join(out_rel, rel).delete_prefix("/")
-            files << { path: dest, content: Report.render_md(fm, conv) }
+            [rel, fm, convert_body(body)]
           end
-
           [files, skipped, unsupported]
         end
 

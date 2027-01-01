@@ -10,7 +10,7 @@ require_relative "docusaurus"
 module Modootoday
   module Stubs
     module Migrate
-      # CLI runner for `modootoday-stubs SRC --import=KIND:DIR [--out=DIR] [--write] [--json]`.
+      # CLI runner for `modootoday-stubs SRC --import=KIND:DIR [--out=DIR] [--copy-assets] [--write | --check] [--json]`.
       module Runner
         PLATFORMS = {
           "mkdocs" => MkDocs,
@@ -38,14 +38,14 @@ module Modootoday
           dst_root = File.expand_path(raw_dst)
 
           safe_out = sanitize_out(out_rel || "")
-          files, skipped, unsupported = adapter.convert_site(File.expand_path(raw_from), safe_out)
-          mode = opts.include?("--write") ? "write" : "preview"
+          files, skipped, unsupported = adapter.convert_site(File.expand_path(raw_from), safe_out, copy_assets: opts.include?("--copy-assets"))
+          mode = opts.include?("--write") ? "write" : (opts.include?("--check") ? "check" : "preview")
           actions = files.map { |f| plan_entry(dst_root, f) }.compact
           write_files(dst_root, actions) if mode == "write"
 
           rep = Report.new_report(mode: mode, kind: kind, files: actions, skipped: skipped, unsupported: unsupported)
           opts.include?("--json") ? Report.emit_json(rep) : Report.emit_text(rep, quiet: opts.include?("--quiet"))
-          0
+          mode == "check" && !actions.empty? ? 1 : 0
         rescue DataError => e
           warn("modootoday-stubs: #{e.message}")
           3
@@ -64,7 +64,8 @@ module Modootoday
 
         def sanitize_out(out_rel)
           raw = out_rel.to_s
-          raise DataError, "unsafe --out path #{raw.inspect}" if raw.include?("\0") || raw.include?("\\") || raw.start_with?("/") || raw.split("/").include?("..")
+          return "" if raw.empty?
+          raise DataError, "unsafe --out path #{raw.inspect}" unless Walker.safe_rel?(raw)
 
           raw.chomp("/")
         end
@@ -83,14 +84,16 @@ module Modootoday
 
         def plan_entry(dst_root, f)
           rel = f[:path].to_s
-          raise DataError, "unsafe target path #{rel.inspect}" if rel.include?("\0") || rel.include?("\\") || rel.start_with?("/") || rel.split("/").include?("..")
+          raise DataError, "unsafe target path #{rel.inspect}" unless Walker.safe_rel?(rel)
 
           full = File.join(dst_root, rel)
           check_no_symlink(dst_root, rel)
+          binary = f[:binary] == true
           if !File.file?(full)
-            { path: rel, action: "create", content: f[:content] }
-          elsif File.read(full, encoding: "UTF-8") != f[:content]
-            { path: rel, action: "update", content: f[:content] }
+            { path: rel, action: "create", content: f[:content], binary: binary }
+          else
+            existing = binary ? File.binread(full) : File.read(full, encoding: "UTF-8")
+            { path: rel, action: "update", content: f[:content], binary: binary } if existing != f[:content]
           end
         end
 
@@ -107,7 +110,7 @@ module Modootoday
             check_no_symlink(dst_root, a[:path])
             full = File.join(dst_root, a[:path])
             FileUtils.mkdir_p(File.dirname(full))
-            File.write(full, a[:content], encoding: "UTF-8")
+            a[:binary] ? File.binwrite(full, a[:content]) : File.write(full, a[:content], encoding: "UTF-8")
           end
         end
 

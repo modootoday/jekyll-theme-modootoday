@@ -22,7 +22,8 @@ module Modootoday
             cms: val(opts, "--cms="),
             import: val(opts, "--import="),
             out: val(opts, "--out="),
-            eject: val(opts, "--eject=")
+            eject: val(opts, "--eject="),
+            copy_assets: opts.include?("--copy-assets")
           }
           clean = opts.map do |a|
             if a.start_with?("--records=") then "--records"

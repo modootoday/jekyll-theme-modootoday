@@ -96,6 +96,10 @@ class CheckDiagramsTest < CheckerCase
     body = Modootoday::Figures.fences(File.read(File.join(MD, "d01-diagram-ok.md")), "mermaid").first[:body]
     assert_equal Modootoday::Figures.src_of(svg), Modootoday::Figures.digest(body)
     assert_equal Modootoday::Figures.digest("a\nb"), Modootoday::Figures.digest("a\r\nb\r\n\n")
+    assert_equal Modootoday::Figures.digest("a\nb\nc"), Modootoday::Figures.digest("a\r\nb\rc\r\n\n\r")
+    assert_equal Modootoday::Figures.digest("a\nb"), Modootoday::Figures.digest("a\nb" + "\n" * 50_000)
+    assert_equal Modootoday::Figures.digest(""), Modootoday::Figures.digest("\r\n\r\n\n")
+    assert_equal Modootoday::Figures.digest("a  "), Modootoday::Figures.digest("a  \r\n\n")
     refute_equal Modootoday::Figures.digest("a\nb"), Modootoday::Figures.digest(" a\nb")
     assert_equal [240, 60], Modootoday::Figures.viewbox(svg)
   end

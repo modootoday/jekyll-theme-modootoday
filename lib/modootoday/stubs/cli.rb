@@ -17,7 +17,7 @@ module Modootoday
   module Stubs
     # Command line: options, modes (preview by default, --write, --check) and exit codes.
     module CLI
-      USAGE = "usage: modootoday-stubs SRC [--twins] [--aliases] [--records[=SET,...]] [--pwa] [--last-modified] [--source-revs] [--translation-lag] [--precompute] [--ide] [--federate] [--snapshot-version=VER [--noindex] [--force]] [--eject=NS/ID|list [--force]] [--openapi=SPEC [--samples] [--try-it] [--out=DIR]] [--spec=KIND:PATH [--out=DIR]] [--academic=KIND:PATH [--csl=apa|ieee|chicago] [--out=DIR]] [--cms=sveltia [--out=DIR]] [--import=KIND:DIR [--out=DIR]] [--write | --check] [--no-prune] [--json] [--quiet]"
+      USAGE = "usage: modootoday-stubs SRC [--twins] [--aliases] [--records[=SET,...]] [--pwa] [--last-modified] [--source-revs] [--translation-lag] [--precompute] [--ide] [--federate] [--snapshot-version=VER [--noindex] [--force]] [--eject=NS/ID|list [--force]] [--openapi=SPEC [--samples] [--try-it] [--out=DIR]] [--spec=KIND:PATH [--out=DIR]] [--academic=KIND:PATH [--csl=apa|ieee|chicago] [--out=DIR]] [--cms=sveltia [--out=DIR]] [--import=KIND:DIR [--copy-assets] [--out=DIR]] [--write | --check] [--no-prune] [--json] [--quiet]"
       # Single source for --help and the README "Commands" table (script/readme-commands).
       OPTIONS = [
         ["SRC", "the site source; without `--write` or `--check` nothing is written and the planned creates, updates and deletes are listed"],
@@ -40,7 +40,8 @@ module Modootoday
         ["--academic=KIND:PATH", "convert `bib:FILE` (BibTeX/CSL-JSON, optional `--csl=apa|ieee|chicago`), `ipynb:PATH` (nbformat v4, safe `text/markdown`, `text/latex`, and sanitized static `image/svg+xml` outputs), or `marimo:PATH` (`.py`) into static `md-components v1` files"],
         ["--csl=STYLE", "with `--academic=bib:FILE`, format citations using `apa` (APA 7th), `ieee`, or `chicago` (Chicago 17th author-date) preset"],
         ["--cms=sveltia", "generate deterministic Sveltia CMS `config.yml` and `index.html` from site contracts (default output: `SRC/admin`)"],
-        ["--import=KIND:PATH", "migrate `mkdocs:DIR`, `jtd:DIR`, `chirpy:DIR`, or `docusaurus:DIR` docs into `md-components v1` (dry-run by default; requires `--write`)"],
+        ["--import=KIND:PATH", "migrate `mkdocs:DIR`, `jtd:DIR`, `chirpy:DIR`, or `docusaurus:DIR` docs into `md-components v1` (preview by default; `--check` exits 1 on drift; `--write` writes)"],
+        ["--copy-assets", "with `--import=KIND:PATH`, safely copy allowlisted static assets (`.png`, `.jpg`, `.jpeg`, `.webp`, `.avif`, `.svg`, `.gif`, `.pdf`, max 10 MiB, no symlinks)"],
         ["--out=DIR", "output directory relative to `SRC` for `--openapi`, `--spec`, `--academic`, `--snapshot-version`, `--cms`, or `--import`"],
         ["--write", "write the planned stubs; files whose content is already right are not touched"],
         ["--check", "write nothing; exit 1 when a stub is missing, out of date or orphaned"],
@@ -51,7 +52,7 @@ module Modootoday
         ["--version", "print the gem version and the rules version, such as `modootoday-stubs 1.13.0 (rules md-components v1)`"],
       ].freeze
       KINDS = { "--twins" => :twins, "--aliases" => :aliases, "--records" => :records, "--pwa" => :pwa, "--last-modified" => :last_modified, "--source-revs" => :source_revs }.freeze
-      FLAGS = (KINDS.keys + %w[--write --check --no-prune --prune --json --quiet --samples --try-it --translation-lag --precompute --image-dims --shortlinks --ide --federate --noindex --force --search-vectors --agent-skill]).freeze
+      FLAGS = (KINDS.keys + %w[--write --check --no-prune --prune --json --quiet --samples --try-it --translation-lag --precompute --image-dims --shortlinks --ide --federate --noindex --force --search-vectors --agent-skill --copy-assets]).freeze
 
       module_function
 

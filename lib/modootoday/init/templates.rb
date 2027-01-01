@@ -2,6 +2,7 @@
 
 require "yaml"
 require_relative "../version"
+require_relative "profiles"
 
 module Modootoday
   module Init
@@ -18,6 +19,7 @@ module Modootoday
           ".gitignore" => "_site/\n.sass-cache/\n.jekyll-cache/\n.jekyll-metadata\nvendor/\n"
         }
         files[".github/workflows/pages.yml"] = pages_workflow if track == "jekyll4"
+        files.merge!(Profiles.build(starter: starter, lang: lang))
         files
       end
 
@@ -75,17 +77,10 @@ module Modootoday
                  else "home"
                  end
         title = starter["name"].split("-").map(&:capitalize).join(" ")
-        <<~MD
-          ---
-          layout: #{layout}
-          title: #{title}
-          lang: #{lang}
-          ---
-
-          # #{title}
-
-          #{starter['description']}
-        MD
+        Profiles.page_md(
+          { "layout" => layout, "title" => title, "description" => starter["description"], "lang" => lang },
+          "# #{title}\n\n#{starter['description']}"
+        )
       end
 
       def pages_workflow

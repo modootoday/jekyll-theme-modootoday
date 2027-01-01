@@ -100,4 +100,33 @@ class MigratePlatformsTest < Minitest::Test
       assert_includes txt, "> [!TIP]\n> **Pro tip**\n> Use plain Markdown."
     end
   end
+
+  def test_shared_walker_check_and_copy_assets_on_jtd
+    Dir.mktmpdir do |dir|
+      src = File.join(dir, "jtd")
+      dst = File.join(dir, "site")
+      FileUtils.mkdir_p([File.join(src, "assets"), dst])
+      File.write(File.join(src, "index.md"), "# JTD\n")
+      png = "\x89PNG\r\n\x1a\n".b
+      File.binwrite(File.join(src, "assets/shot.png"), png)
+      File.symlink(File.join(src, "assets/shot.png"), File.join(src, "assets/dup.png"))
+      File.binwrite(File.join(src, "assets/tool.exe"), "MZ".b)
+
+      c_out, c_st = Open3.capture2e(RbConfig.ruby, EXE, dst, "--import=jtd:#{src}", "--copy-assets", "--check", "--json")
+      assert_equal 1, c_st.exitstatus, c_out
+      refute File.exist?(File.join(dst, "index.md"))
+
+      w_out, w_st = Open3.capture2e(RbConfig.ruby, EXE, dst, "--import=jtd:#{src}", "--copy-assets", "--write", "--json")
+      assert w_st.success?, w_out
+      assert_equal png, File.binread(File.join(dst, "assets/shot.png"))
+      refute File.exist?(File.join(dst, "assets/dup.png"))
+      refute File.exist?(File.join(dst, "assets/tool.exe"))
+      skipped = JSON.parse(w_out)["skipped"].map { |s| s["path"] }
+      assert_includes skipped, "assets/dup.png"
+      assert_includes skipped, "assets/tool.exe"
+
+      ok_out, ok_st = Open3.capture2e(RbConfig.ruby, EXE, dst, "--import=jtd:#{src}", "--copy-assets", "--check")
+      assert ok_st.success?, ok_out
+    end
+  end
 end
