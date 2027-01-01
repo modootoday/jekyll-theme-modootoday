@@ -6,6 +6,10 @@ The content rules have their own version header (`md-components v1`) in [RULES.m
 
 ## [Unreleased]
 
+### Added
+
+- Split registry fixed rows, de-saturate dirs, fix drift/actions, add search zero_endpoint
+
 ## [2.22.0] - 2027-01-01
 
 Visual: install pins update to `2.22.0` across docs home and install guides; new docs tools pages add `<section-builder>` and `<edge-analytics-report>` widgets under strict CSP; `openapi-try` renders optional server dropdown, path/query parameter inputs, and response Body/Headers tabs.
