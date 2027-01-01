@@ -15,11 +15,11 @@ Every release, newest first, with the opening words of each change. The full ent
 
 ### [2.22.0](https://github.com/modootoday/jekyll-theme-modootoday/releases/tag/v2.22.0) – 2027-01-01
 
-2.22.0 consolidates shared Ask-AI and migrator infrastructure, ships Option B analytics/authoring/migration tools, hardens security, and expands native Rust standalone parity while staying non-breaking on…
+2.22.0 consolidates shared Ask-AI and migrator infrastructure, ships Option B analytics, authoring, and migration tools, hardens security, and expands native Rust standalone parity while staying non-breaking on…
 
 - **Added (5)**
   - Unify Ask-AI client, add palette RAG, and expand openapi-try contract
-  - Add directory/archive/changelog/roadmap parity and CSS HMR SSE
+  - Add directory, archive, changelog, and roadmap parity and CSS HMR SSE
   - Add cookieless AI/MCP/search-zero analytics worker and report viewer
   - Add static strict-CSP Section Builder for md-components v1
   - Add Hugo, Astro Starlight, and Obsidian adapters

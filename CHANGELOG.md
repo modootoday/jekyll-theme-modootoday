@@ -10,12 +10,12 @@ The content rules have their own version header (`md-components v1`) in [RULES.m
 
 Visual: install pins update to `2.22.0` across docs home and install guides; new docs tools pages add `<section-builder>` and `<edge-analytics-report>` widgets under strict CSP; `openapi-try` renders optional server dropdown, path/query parameter inputs, and response Body/Headers tabs.
 
-2.22.0 consolidates shared Ask-AI and migrator infrastructure, ships Option B analytics/authoring/migration tools, hardens security, and expands native Rust standalone parity while staying non-breaking on `md-components v1`. It unifies Ask-AI into pure `assets/js/modootoday/ai/client.js` with lazy palette RAG (`search-chunks.json`), expands `openapi-try` with `servers[]`, encoded path/query parameters (`%2E` segment hardening), `headersMap`, Body/Headers tabs, and chained abort/timeout handling, and extracts shared `Migrate::Walker` (`--check`, `--copy-assets`) with new Hugo, Astro Starlight, and Obsidian adapters alongside `init/profiles.rb`. It also adds cookieless edge AI/MCP/search-zero analytics (`script/edge/{analytics,worker-analytics}.mjs` and `<edge-analytics-report>`), the static strict-CSP `<section-builder>`, native Rust `--theme-shell` parity for `directory`, `archive`, `changelog`, and `roadmap` with post-metadata `nav_digest` invalidation and typed SSE CSS HMR, and closes CodeQL `#50` plus all PR security/ReDoS audit findings.
+2.22.0 consolidates shared Ask-AI and migrator infrastructure, ships Option B analytics, authoring, and migration tools, hardens security, and expands native Rust standalone parity while staying non-breaking on `md-components v1`. It unifies Ask-AI into pure `ai/client.js` with lazy palette RAG (`search-chunks.json`), expands `openapi-try` with `servers[]`, encoded path/query parameters (`%2E` segment hardening), `headersMap`, Body/Headers tabs, and chained abort/timeout handling, and extracts shared `Migrate::Walker` (`--check`, `--copy-assets`) with new Hugo, Astro Starlight, and Obsidian adapters alongside `init/profiles.rb`. It also adds cookieless edge AI/MCP/search-zero analytics (`analytics.mjs`, `worker-analytics.mjs`, and `<edge-analytics-report>`), the static strict-CSP `<section-builder>`, native Rust `--theme-shell` parity for `directory`, `archive`, `changelog`, and `roadmap` with post-metadata `nav_digest` invalidation and typed SSE CSS HMR, and closes CodeQL `#50` plus all PR security and ReDoS audit findings.
 
 ### Added
 
 - Unify Ask-AI client, add palette RAG, and expand openapi-try contract
-- Add directory/archive/changelog/roadmap parity and CSS HMR SSE
+- Add directory, archive, changelog, and roadmap parity and CSS HMR SSE
 - Add cookieless AI/MCP/search-zero analytics worker and report viewer
 - Add static strict-CSP Section Builder for md-components v1
 - Add Hugo, Astro Starlight, and Obsidian adapters
