@@ -19,6 +19,10 @@ The content rules have their own version header (`md-components v1`) in [RULES.m
 - Shared Migrate::Walker (--check, --copy-assets), init profiles, CodeQL #50 fix, and pinned doc-drift workflow.
 - Register v2.22.0 tools, upgrade notes, and CLI docs
 
+### Fixed
+
+- Use hyphenated script keys and keep registry within 145L
+
 ### Security
 
 - Resolve v2.22.0 audit findings
