@@ -6,6 +6,9 @@ require_relative "mkdocs"
 require_relative "jtd"
 require_relative "chirpy"
 require_relative "docusaurus"
+require_relative "hugo"
+require_relative "starlight"
+require_relative "obsidian"
 
 module Modootoday
   module Stubs
@@ -16,7 +19,10 @@ module Modootoday
           "mkdocs" => MkDocs,
           "jtd" => Jtd,
           "chirpy" => Chirpy,
-          "docusaurus" => Docusaurus
+          "docusaurus" => Docusaurus,
+          "hugo" => Hugo,
+          "starlight" => Starlight,
+          "obsidian" => Obsidian
         }.freeze
 
         module_function

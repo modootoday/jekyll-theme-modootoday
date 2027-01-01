@@ -16,6 +16,7 @@ module Modootoday
           "warning" => "WARNING", "warn" => "WARNING", "caution" => "CAUTION",
           "danger" => "CAUTION", "error" => "CAUTION", "failure" => "CAUTION", "bug" => "CAUTION"
         }.freeze
+        COLON_OPEN_RE = /\A:::(note|tip|info|warning|danger|caution)(?:\[([^\]]*)\]|[ \t]+(\S[^\r\n]*))?[ \t]*\z/i
 
         module_function
 
@@ -86,6 +87,36 @@ module Modootoday
 
             unsupported << { file: rel, line: i + 1, reason: "MDX/JSX construct requires manual conversion" }
           end
+        end
+
+        def norm_slug(slug)
+          s = slug.to_s.strip
+          s = "/#{s}" unless s.start_with?("/")
+          s.end_with?("/") ? s : "#{s}/"
+        end
+
+        def convert_colon_admonitions(body, rel, unsupported)
+          lines = body.lines.map(&:chomp)
+          out = []
+          i = 0
+          while i < lines.size
+            if (m = lines[i].match(COLON_OPEN_RE))
+              title = m[2] || m[3]&.strip
+              block = []
+              i += 1
+              while i < lines.size && lines[i].strip != ":::"
+                block << lines[i]
+                i += 1
+              end
+              i >= lines.size ? unsupported << { file: rel, line: i, reason: "unclosed :::#{m[1]} admonition" } : (i += 1)
+              out.concat(to_alert_lines(m[1], title, block))
+              out << ""
+            else
+              out << lines[i]
+              i += 1
+            end
+          end
+          "#{out.join("\n").rstrip}\n"
         end
       end
     end
