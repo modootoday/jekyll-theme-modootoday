@@ -1,7 +1,7 @@
 ---
 id: plan:modootoday/20270101010000
 title: "v2.22.0 — Structural consolidation, interactive contracts, CLI migrator walker, and Rust parity"
-status: active
+status: archived
 created: 2027-01-01T01:00:00Z
 updated: 2027-01-01T01:00:00Z
 rel:
