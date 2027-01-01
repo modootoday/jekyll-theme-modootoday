@@ -11,6 +11,27 @@ last_modified_at: 2026-12-31T15:05:09+00:00
 Every release, newest first, with the opening words of each change. The full entries, with the reasons and the decisions they cite, are in [CHANGELOG.md](https://github.com/modootoday/jekyll-theme-modootoday/blob/main/CHANGELOG.md); each version links its release on GitHub. To move a site to a newer release, read [Migrate and upgrade](../guides/upgrade.md). Feed readers can follow [this list as Atom](../changelog.xml), one entry per release, or [GitHub's releases feed](https://github.com/modootoday/jekyll-theme-modootoday/releases.atom).
 
 <!-- spec:docs-index:begin -->
+## 2.22
+
+### [2.22.0](https://github.com/modootoday/jekyll-theme-modootoday/releases/tag/v2.22.0) – 2027-01-01
+
+2.22.0 consolidates shared Ask-AI and migrator infrastructure, ships Option B analytics/authoring/migration tools, hardens security, and expands native Rust standalone parity while staying non-breaking on…
+
+- **Added (5)**
+  - Unify Ask-AI client, add palette RAG, and expand openapi-try contract
+  - Add directory/archive/changelog/roadmap parity and CSS HMR SSE
+  - Add cookieless AI/MCP/search-zero analytics worker and report viewer
+  - Add static strict-CSP Section Builder for md-components v1
+  - Add Hugo, Astro Starlight, and Obsidian adapters
+- **Changed (2)**
+  - Shared Migrate::Walker, init profiles, CodeQL #50 fix, and pinned doc-drift workflow
+  - Register v2.22.0 tools, upgrade notes, and CLI docs
+- **Fixed (1)**
+  - Use hyphenated script keys and keep registry within 145L
+- **Security (2)**
+  - Resolve v2.22.0 audit findings
+  - Harden edge markdown escaping and migrate linear parsers
+
 ## 2.21
 
 ### [2.21.0](https://github.com/modootoday/jekyll-theme-modootoday/releases/tag/v2.21.0) – 2026-12-31
