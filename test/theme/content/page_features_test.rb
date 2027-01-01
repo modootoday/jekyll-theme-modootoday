@@ -130,7 +130,8 @@ class PageFeaturesTest < Minitest::Test
   # The core sheet grows only with these two settings on; its registry cap must hold that worst case, near-cap margin
   # included (the budget audit measures the docs build, which turns neither on).
   def test_core_and_zoom_sheets_fit_their_caps_with_every_feature_on
-    caps = File.read(File.join(ROOT, "_includes/modootoday/assets/registry.html")).scan(/^(core|zoom)\|[^|]*\|[^|]*\|[^|]*\|[^|]*\|(\d+)/).to_h
+    require_relative "../../support/asset_registry"
+    caps = AssetRegistry.rows.select { |r| %w[core zoom].include?(r.name) }.to_h { |r| [r.name, r.cap] }
     b = self.class.build("modootoday: {reading_progress: true, content_visibility: true, zoom: true}\n")
     { "core" => b["css-raw"], "zoom" => b["zoom-raw"] }.each do |name, css|
       gz = Zlib.gzip(css).bytesize
