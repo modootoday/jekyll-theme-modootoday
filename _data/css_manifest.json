@@ -19,7 +19,7 @@
       ]
     },
     "/assets/css/modootoday-components.css": {
-      "hash": "c8eb6f9f149c",
+      "hash": "5016e45a5591",
       "bytes": 520,
       "deps": [
         "_sass/modootoday/_settings.scss",

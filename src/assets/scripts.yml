@@ -1,0 +1,186 @@
+---
+- name: tabs
+  kind: module
+  path: "/assets/js/modootoday/structure/tabs.js"
+  cap: 1920
+- name: menu
+  kind: module
+  path: "/assets/js/modootoday/chrome/menu.js"
+  cap: 896
+- name: scroll-region
+  kind: module
+  path: "/assets/js/modootoday/content/scroll-region.js"
+  triggers:
+  - "<pre"
+  - "<table"
+  - mt-figure-scroll
+  cap: 1792
+- name: table-stack
+  kind: module
+  path: "/assets/js/modootoday/data/table-stack.js"
+  triggers:
+  - "<table"
+  cap: 1408
+- name: code-copy
+  kind: module
+  path: "/assets/js/modootoday/content/code-copy.js"
+  triggers:
+  - "<pre"
+  cap: 2048
+- name: theme-toggle
+  kind: module
+  path: "/assets/js/modootoday/chrome/theme-toggle.js"
+  cap: 768
+- name: showcase
+  kind: module
+  path: "/assets/js/modootoday/chrome/showcase.js"
+  cap: 384
+- name: accordion
+  kind: module
+  path: "/assets/js/modootoday/structure/accordion.js"
+  cap: 896
+- name: embed
+  kind: module
+  path: "/assets/js/modootoday/content/embed.js"
+  triggers:
+  - mt-embed-consent
+  cap: 512
+- name: toc-spy
+  kind: module
+  path: "/assets/js/modootoday/structure/toc-spy.js"
+  triggers:
+  - class="mt-toc
+  cap: 1920
+- name: share
+  kind: module
+  path: "/assets/js/modootoday/blog/share.js"
+  cap: 640
+- name: comments
+  kind: module
+  path: "/assets/js/modootoday/blog/comments.js"
+  triggers:
+  - data-mt-comments-load
+  cap: 1280
+- name: social-comments
+  kind: module
+  path: "/assets/js/modootoday/blog/social-comments.js"
+  triggers:
+  - data-mt-social-comments
+  cap: 3712
+- name: search-keys
+  kind: module
+  path: "/assets/js/modootoday/chrome/search-keys.js"
+  cap: 1536
+- name: filter
+  kind: module
+  path: "/assets/js/modootoday/data/filter.js"
+  triggers:
+  - <div class="mt-filter"
+  cap: 1152
+- name: chart
+  kind: module
+  path: "/assets/js/modootoday/data/chart.js"
+  triggers:
+  - class="mt-chart
+  cap: 2816
+- name: pwa
+  kind: module
+  path: "/assets/js/modootoday/pwa/register.js"
+  cap: 1792
+- name: offline
+  kind: module
+  path: "/assets/js/modootoday/pwa/offline.js"
+  triggers:
+  - "<section data-mt-offline"
+  - data-mt-offline-act
+  cap: 2688
+- name: install
+  kind: module
+  path: "/assets/js/modootoday/pwa/install.js"
+  triggers:
+  - class="mt-install
+  cap: 1024
+- name: push
+  kind: module
+  path: "/assets/js/modootoday/pwa/push.js"
+  triggers:
+  - class="mt-push
+  cap: 1792
+- name: print
+  kind: module
+  path: "/assets/js/modootoday/print/print.js"
+  triggers:
+  - type="button" data-mt-print-act
+  cap: 512
+- name: openapi-try
+  kind: module
+  path: "/assets/js/modootoday/content/openapi-try.js"
+  triggers:
+  - data-openapi-try
+  cap: 3968
+- name: code-preview
+  kind: module
+  path: "/assets/js/modootoday/content/code-preview.js"
+  triggers:
+  - data-code-preview
+  cap: 1408
+- name: invoker
+  kind: module
+  path: "/assets/js/modootoday/chrome/invoker.js"
+  triggers:
+  - commandfor=
+  cap: 1024
+- name: ask
+  kind: module
+  path: "/assets/js/modootoday/ai/ask.js"
+  triggers:
+  - data-mt-ask
+  cap: 2048
+- name: api-playground
+  kind: module
+  path: "/assets/js/modootoday/api/playground.js"
+  triggers:
+  - data-api-playground
+  cap: 2560
+- name: graphql-try
+  kind: module
+  path: "/assets/js/modootoday/api/graphql-try.js"
+  triggers:
+  - data-graphql-try
+  cap: 2176
+- name: slides
+  kind: module
+  path: "/assets/js/modootoday/doc/slides.js"
+  triggers:
+  - data-mt-slides
+  cap: 1408
+- name: chart-interactive
+  kind: module
+  path: "/assets/js/modootoday/data/chart-interactive.js"
+  triggers:
+  - data-mt-chart-interactive
+  cap: 2304
+- name: feedback
+  kind: module
+  path: "/assets/js/modootoday/doc/feedback.js"
+  triggers:
+  - data-mt-feedback
+  cap: 1664
+- name: link-preview
+  kind: module
+  path: "/assets/js/modootoday/doc/link-preview.js"
+  triggers:
+  - data-mt-link-preview
+  cap: 2432
+- name: backlinks-graph
+  kind: module
+  path: "/assets/js/modootoday/doc/backlinks-graph.js"
+  triggers:
+  - data-mt-bl-graph
+  cap: 1920
+- name: code-run
+  kind: module
+  path: "/assets/js/modootoday/content/code-run.js"
+  triggers:
+  - data-code-run
+  cap: 2816

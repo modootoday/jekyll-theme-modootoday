@@ -7,7 +7,7 @@ import fs from "node:fs";
 import path from "node:path";
 
 const DEFAULT_ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), "../..");
-const STATIC_IMPORT = /^\s*(?:import|export)\s*(?:[\w$*{}\s,]+from\s*)?["'](\.{1,2}\/[^"']+)["']/gm;
+const STATIC_IMPORT = /^\s*(?:import|export)\b[^"'\r\n]*\bfrom\s+["'](\.{1,2}\/[^"'\r\n]+)["']|^\s*import\s+["'](\.{1,2}\/[^"'\r\n]+)["']/gm;
 const DYNAMIC_IMPORT = /\bimport\s*\(\s*["'](\.{1,2}\/[^"']+)["']\s*\)/g;
 const REG_JS = /\|(\/assets\/js\/modootoday\/[^|\s]+\.js)\|/g;
 const PRECACHE_JS = /"(\/assets\/js\/modootoday\/[^"]+\.js)"/g;
@@ -32,9 +32,10 @@ function extractDeps(src, webPath, allSet, errors) {
     re.lastIndex = 0;
     let m;
     while ((m = re.exec(src))) {
-      const target = path.posix.normalize(path.posix.join(dir, m[1]));
+      const spec = m[1] || m[2];
+      const target = path.posix.normalize(path.posix.join(dir, spec));
       if (!allSet.has(target)) {
-        errors.push(`${webPath}: unresolved module import ${m[1]} -> ${target}`);
+        errors.push(`${webPath}: unresolved module import ${spec} -> ${target}`);
       } else {
         found.add(target);
       }
@@ -61,7 +62,11 @@ export function buildManifest(root = DEFAULT_ROOT) {
     const deps = extractDeps(raw.toString("utf8"), wp, allSet, errors);
     modules[wp] = { hash: sha12(raw), bytes: raw.byteLength, ...(deps.length ? { deps } : {}) };
   }
-  for (const regRel of ["_includes/modootoday/assets/registry.html", "_includes/modootoday/assets/registry/fixed.html"]) {
+  for (const regRel of [
+    "_includes/modootoday/assets/registry/scripts.html",
+    "_includes/modootoday/assets/registry/fixed.html",
+    "_includes/modootoday/assets/registry.html",
+  ]) {
     const regFile = path.join(root, regRel);
     if (fs.existsSync(regFile)) {
       for (const ref of collectRefs(regFile, REG_JS)) {

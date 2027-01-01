@@ -57,6 +57,7 @@ Recent releases are listed newest first below; all earlier releases and breaking
 
 | From | To | What to do |
 |---|---|---|
+| 2.23.0 | 2.23.1 | Pin `~> 2.23.1` (`@v2.23.1`). Non-breaking internal refactor: declarative `src/assets/*.yml` auto-projected to domain-split `registry/{sheets,sections,scripts,fixed}.html` with pre-computed Liquid maps and auto-extracted ESM deps. |
 | 2.22 | 2.23 | Pin `~> 2.23` (`@v2.23.0`). Non-breaking structural hygiene: split `registry/fixed.html`, de-saturated directories, clean `--doc-drift`/`--freshness`/`llms.budget`, Actions v6/v7/v8 parity, and opt-in `search.zero_endpoint`. |
 | 2.21 | 2.22 | Pin `~> 2.22` (`@v2.22.0`). Non-breaking: unified Ask-AI client and palette RAG, expanded `openapi-try`, shared migrator walker with Hugo/Starlight/Obsidian adapters, `init` profiles, cookieless edge analytics, Section Builder, Rust layout parity, and CSS HMR SSE. |
 | 2.20 | 2.21 | Pin `~> 2.21` (`@v2.21.0`). Non-breaking customizer, `openapi-try` v2, Ask-AI palette, doc-drift workflow, native layouts, migrator, and `modootoday-init`; no page edits required. |
@@ -67,6 +68,7 @@ Recent releases are listed newest first below; all earlier releases and breaking
 | 2.15 | 2.16 | Pin `~> 2.16` (`@v2.16.0`). Non-breaking additions; no page edits required. |
 | 2.14 | 2.15 | Pin `~> 2.15` (`@v2.15.0`). Non-breaking additions; no page edits required. |
 
+- **2.23.1:** Moves the hand-maintained pipe table into declarative `src/assets/{sheets,sections,scripts,fixed}.yml`, adds `script/assets/registry-build` (auto-extracting static ESM `deps`), pre-computes `mt_context_sheets` and `mt_section_sheets` at build time, and splits runtime loading so CSS builds never parse JS rows.
 - **2.23:** Splits unused `_mta_fixed` rows into `_includes/modootoday/assets/registry/fixed.html`, de-saturates four `12/12` code directories, fixes `--doc-drift`/`--freshness` root and CSS-variable false positives, adds declarative `modootoday.llms.budget`, aligns GitHub Actions (`cache@v6`, `upload-artifact@v7`, `download-artifact@v8`), and adds opt-in cookieless `modootoday.search.zero_endpoint` (lazy `search/zero.js`).
 - **2.22:** Unifies Ask-AI in `ai/client.js` with lazy palette RAG, expands `openapi-try` (`servers[]`, params, Body/Headers), extracts `Migrate::Walker` (`--check`, `--copy-assets`) with Hugo, Starlight, and Obsidian adapters, adds `init/profiles.rb`, fixes CodeQL `#50`, pins `doc-drift.yml.erb`, adds cookieless edge analytics (`worker-analytics.mjs`, `<edge-analytics-report>`), `<section-builder>`, Rust `directory`/`archive`/`changelog`/`roadmap` parity, and CSS HMR SSE.
 - **2.21:** Theme Customizer v2 (DTCG `2025.10`, `#hash` share URL, WCAG contrast badge), `openapi-try` v2 (memory-only auth, redacted cURL, JSON tree, pure-Markdown schema trees), Ask-AI palette streaming (`ai_search.palette`, `stream`, `allow_origins`), PR doc-drift workflow, native `--theme-shell` `home`/`hub`/`blog`/`news`, `--import=` migrator, and `modootoday-init`.

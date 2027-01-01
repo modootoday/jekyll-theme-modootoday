@@ -5,4 +5,4 @@
 {%- include modootoday/css-config.html registry=true -%}
 $mt-css-layers: {{ mt_css_layers }};
 @import "modootoday/sheet";
-{% for _r in mt_asset_rows %}{% assign _c = _r | split: "|" %}{% if _c[1] == "component" %}{% assign _rn = _c[0] %}{% include modootoday/assets/imports.html row=_rn %}{% endif %}{% endfor %}
+{% for _r in mt_sheet_rows %}{% assign _c = _r | split: "|" %}{% if _c[1] == "component" %}{% assign _rn = _c[0] %}{% include modootoday/assets/imports.html row=_rn %}{% endif %}{% endfor %}
