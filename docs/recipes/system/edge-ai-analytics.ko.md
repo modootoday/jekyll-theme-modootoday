@@ -48,6 +48,14 @@ export default {
 - 검색어는 앞뒤 공백 정리 및 연속 공백 축소 후 `80`자로 자릅니다.
 - 응답에는 항상 `Cache-Control: no-store`, `X-Content-Type-Options: nosniff`만 설정하며 `Set-Cookie`를 보내지 않습니다.
 
+테마 검색 UI(헤더·검색 페이지·명령 팔레트)를 이 엔드포인트에 연결하려면 다음을 추가합니다.
+
+```yaml
+modootoday:
+  search:
+    zero_endpoint: /_analytics/search-zero
+```
+
 ### `GET /_analytics/report.json`
 
 상수 시간 Bearer 토큰 비교로 보호되는 현재 `modootoday.edge-analytics.v1` 스냅샷을 반환합니다.

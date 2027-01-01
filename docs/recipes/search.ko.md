@@ -64,6 +64,8 @@ modootoday:
 
 검색은 두 글자부터, 한자·가나·한글은 한 글자(표, 表)부터 시작합니다. 결과의 제목과 발췌문에서 일치한 단어는 모두 `mark`로 표시되며, 기본 색을 옅게 깐 바탕에 밑줄이 그어집니다(한 줄짜리 발췌문에서는 밑줄만 그어, 말줄임표에 잘린 단어에 색이 남지 않습니다). 모양은 `.mt-search-results mark`로 바꿀 수 있습니다. Tab으로 검색창 밖으로 나가면 결과가 닫히고, Esc는 검색어를 지웁니다.
 
+쿠키 없이 무결과 검색어를 기록하려면 `modootoday.search.zero_endpoint`에 사이트 상대 경로(`/_analytics/search-zero`) 또는 인증 정보가 없는 `https://` URL을 지정하세요. 설정하면 `assets/js/modootoday/chrome/search.js`가 `assets/js/modootoday/chrome/search/zero.js`를 지연 로드해 `600ms` 디바운스, 중복 제거(페이지당 최대 32건), `credentials: "omit"`으로 `{ "query": "..." }`(최대 80자)를 헤더 검색·검색 페이지·명령 팔레트 모두에서 전송합니다. 수신 워커 설정은 [에지 AI, MCP, 무결과 검색 분석](system/edge-ai-analytics.ko.md)을 참고하세요.
+
 ## 목록이나 표 거르기
 
 한 페이지의 긴 목록이나 표는 그 `sections:` 항목에 `filter:`를 추가하거나, `sections:`가 없는 페이지라면 front matter에 추가합니다.

@@ -44,6 +44,14 @@ Records a zero-result client search term as `{ "query": "your search term" }`:
 - Queries are trimmed, whitespace-collapsed, and truncated to `80` characters.
 - Responses always set `Cache-Control: no-store`, `X-Content-Type-Options: nosniff`, and zero `Set-Cookie` headers.
 
+To wire the theme search UI (header, search page, and command palette) to this endpoint, add:
+
+```yaml
+modootoday:
+  search:
+    zero_endpoint: /_analytics/search-zero
+```
+
 ### `GET /_analytics/report.json`
 
 Returns the current `modootoday.edge-analytics.v1` snapshot gated by constant-time Bearer token comparison:

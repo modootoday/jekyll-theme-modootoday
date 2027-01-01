@@ -61,6 +61,7 @@ Markdown 版はスタブファイル・プラグイン・ソースモードの�
 
 | 移行元 | 移行先 | やること |
 |---|---|---|
+| 2.22 | 2.23 | `~> 2.23`（`@v2.23.0`）に固定します。非破壊の構造整理：`registry/fixed.html` 分離、飽和ディレクトリ解消、`--doc-drift`/`--freshness`/`llms.budget` 整備、Actions v6/v7/v8 整合、任意の `search.zero_endpoint`。 |
 | 2.21 | 2.22 | `~> 2.22`（`@v2.22.0`）に固定します。非破壊更新：Ask-AI クライアント統合とパレット RAG、`openapi-try` 拡張、共通移行ウォーカーと Hugo/Starlight/Obsidian アダプター、`init` プロファイル、Cookie レスエッジ分析、Section Builder、Rust レイアウトパリティ、CSS HMR SSE。 |
 | 2.20 | 2.21 | `~> 2.21`（`@v2.21.0`）に固定します。カスタマイザー v2、`openapi-try` v2、Ask-AI パレット、doc-drift ワークフロー、ネイティブレイアウト、移行ツール、`modootoday-init` を非破壊追加します。 |
 | 2.19 | 2.20 | `~> 2.20`（`@v2.20.0`）に固定します。非破壊の圧縮・ネイティブ縮小・CI 強化でページ修正は不要です。 |
@@ -70,6 +71,7 @@ Markdown 版はスタブファイル・プラグイン・ソースモードの�
 | 2.15 | 2.16 | `~> 2.16`（`@v2.16.0`）に固定します。非破壊の追加でページ修正は不要です。 |
 | 2.14 | 2.15 | `~> 2.15`（`@v2.15.0`）に固定します。非破壊の追加でページ修正は不要です。 |
 
+- **2.23:** 未使用の `_mta_fixed` 行を `_includes/modootoday/assets/registry/fixed.html` に分離して飽和ディレクトリ 4 か所を解消し、`--doc-drift`・`--freshness` のルート/CSS 変数誤検知修正、宣言型 `modootoday.llms.budget`、GitHub Actions（`cache@v6`、`upload-artifact@v7`、`download-artifact@v8`）整合、任意の Cookie レス `modootoday.search.zero_endpoint`（遅延 `search/zero.js`）を追加します。
 - **2.22:** 共通 `ai/client.js`・パレット遅延 RAG、`openapi-try` 拡張（`servers[]`、引数、Body/Headers）、共通 `Migrate::Walker`（`--check`、`--copy-assets`）と Hugo・Starlight・Obsidian アダプター、`init/profiles.rb`、CodeQL `#50` 修正、`doc-drift.yml.erb` 固定、Cookie レスエッジ分析（`worker-analytics.mjs`、`<edge-analytics-report>`）、静的 `<section-builder>`、Rust パリティ、CSS HMR SSE を追加します。
 - **2.21:** テーマカスタマイザー v2（DTCG `2025.10` 出力、`#hash` 共有リンク、WCAG コントラストバッジ、ヘッダー・検索プレビュー）、`openapi-try` v2（一時認証、cURL マスク、JSON ツリー、応答指標、生 HTML なしスキーマツリー）、任意の検索パレット Ask-AI ストリーミング（`ai_search.palette`、`stream`、`allow_origins`）、再利用可能 PR doc-drift ワークフロー、ネイティブ `--theme-shell` の `home`・`hub`・`blog`・`news` パリティ、複数プラットフォーム `--import=` 移行ツール（MkDocs・Just the Docs・Chirpy・Docusaurus）、オフライン `modootoday-init` を追加します。
 - **2.20:** `showcase` CSS を `modootoday-components.css` から条件付き読み込みへ分離し約 886 B gzip を確保します。任意の `script/assets/minify-site.mjs`・`script/assets/precompress.mjs`（Brotli q11・決定論的 Gzip L9）、ネイティブ `--minify-html` とループバック `.br`/`.gz` 配信（`Vary: Accept-Encoding`）、純粋 Liquid 4.0.4 `image-dims.html` スライシング、Playwright CI キャッシュ・再試行を追加します。

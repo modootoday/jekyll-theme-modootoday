@@ -64,6 +64,8 @@ modootoday:
 
 検索は 2文字から、漢字・かな・ハングルなら 1文字（표、表）から始まります。結果のタイトルと抜粋で一致した語はすべて `mark` になり、プライマリカラーを薄く敷いた背景に下線が付きます（1行の抜粋では下線だけになり、省略記号で切れた語に色が残りません）。見た目は `.mt-search-results mark` で変えられます。Tab で検索ボックスの外に出ると結果は閉じ、Esc は検索語を消します。
 
+Cookie なしでゼロ件検索語を記録するには、`modootoday.search.zero_endpoint` にサイト相対パス（`/_analytics/search-zero`）または認証情報のない `https://` URL を指定します。設定時は `assets/js/modootoday/chrome/search.js` が `assets/js/modootoday/chrome/search/zero.js` を遅延読み込みし、`600ms` デバウンス・重複排除（1ページ最大 32件）・`credentials: "omit"` で `{ "query": "..." }`（最大 80文字）をヘッダー検索・検索ページ・コマンドパレットから送信します。受信側の設定は [エッジ AI・MCP・ゼロ件検索アナリティクス](system/edge-ai-analytics.ja.md) を参照してください。
+
 ## リストや表を絞り込む
 
 1ページの長いリストや表は、その `sections:` の項目に `filter:` を追加します。`sections:` のないページでは front matter に追加します。

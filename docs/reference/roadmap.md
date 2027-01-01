@@ -24,6 +24,7 @@ last_modified_at: 2027-01-01T01:17:18+00:00
 
 ### Recent releases
 
+- **`2.23.0`:** Split `registry/fixed.html`, de-saturated `stubs/`, `check/build/`, `check/layouts/`, and `render/tests/`, clean `--doc-drift`/`--freshness` with multi-CLI flags and CSS-var filtering, declarative `modootoday.llms.budget`, GitHub Actions `cache@v6`/`upload-artifact@v7`/`download-artifact@v8` parity, and opt-in cookieless `modootoday.search.zero_endpoint` (`search/zero.js`).
 - **`2.22.0`:** Unified `ai/client.js` and palette RAG, expanded `openapi-try`, shared `Migrate::Walker` (`--check`, `--copy-assets`) with Hugo/Starlight/Obsidian adapters, `init/profiles.rb`, CodeQL `#50` fix, pinned `doc-drift.yml.erb`, cookieless edge analytics (`worker-analytics.mjs`, `<edge-analytics-report>`), `<section-builder>`, Rust `directory`/`archive`/`changelog`/`roadmap` parity, and SSE CSS HMR.
 - **`2.21.0`:** Theme Customizer v2 (DTCG `2025.10`, `#hash` share links, WCAG badge), `openapi-try` v2 (memory-only auth, redacted cURL, JSON tree, pure-Markdown schema trees), Ask-AI palette streaming (`ai_search.palette`, `stream`, `allow_origins`), PR doc-drift workflow, native `--theme-shell` `home`/`hub`/`blog`/`news`, `--import=` migrator (MkDocs, JTD, Chirpy, Docusaurus), and `modootoday-init`.
 - **`2.20.0`:** Conditional `showcase` stylesheet split (reclaiming ~886 B gzip from `modootoday-components.css`), zero-dependency deterministic HTML/SVG/JS minifier and Brotli q11/Gzip L9 sidecar generator, native `--minify-html` build flag, loopback `.br`/`.gz` serving with `Vary: Accept-Encoding`, pure Liquid 4.0.4 `image-dims`, and Playwright CI browser caching with retries.
@@ -57,5 +58,5 @@ last_modified_at: 2027-01-01T01:17:18+00:00
 
 The work planned next, in no promised order. New components and options are added without breaking existing sites.
 
-- Future minor releases focus on community feedback, incremental native parity, and additional starter and recipe guides.
+- Future minor releases include API portal enhancements (`webhooks:`, OpenAPI diffing, JSONResume converter) and full Rust `--theme-shell` starter parity with local studio diagnostics.
 - ```` ```diff ```` blocks and progressive `tabs.js` remain the supported contracts until classic GitHub Pages supports fenced line-mark attributes and script-free tabs match WAI-ARIA keyboard behavior.

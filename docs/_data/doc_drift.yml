@@ -26,3 +26,21 @@ symbols:
   - "--agent-skill"
   - "--emit-vectors"
   - "--css-dir"
+extra_flags:
+  # exe/jekyll-modootoday-native
+  - target
+  - no-attest
+  - src
+  # Helper scripts in script/
+  - format
+  - cdp
+  - strict-csp
+  - site
+  - audit
+  - native
+  # Third-party tools referenced in guides/recipes
+  - recurse-submodules
+  - incremental
+  - save-dev
+  - remote-debugging-port
+  - ref

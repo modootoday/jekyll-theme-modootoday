@@ -28,6 +28,7 @@ last_modified_at: 2027-01-01T01:17:18+00:00
 
 ### 최근 릴리스
 
+- **`2.23.0`:** `registry/fixed.html` 분리, `stubs/`·`check/build/`·`check/layouts/`·`render/tests/` 디렉터리 분산, 다중 CLI 플래그·CSS 변수 필터가 적용된 `--doc-drift`/`--freshness`, 선언형 `modootoday.llms.budget`, GitHub Actions(`cache@v6`, `upload-artifact@v7`, `download-artifact@v8`) 정렬, 선택형 무쿠키 `modootoday.search.zero_endpoint`(`search/zero.js`).
 - **`2.22.0`:** 공용 Ask-AI 클라이언트(`ai/client.js`)와 지연 팔레트 RAG, `openapi-try` 확장(`servers[]`, 경로/쿼리 매개변수, Body/Headers 전환), 공용 `Migrate::Walker`(`--check`, `--copy-assets`) 및 Hugo·Astro Starlight·Obsidian 어댑터, `init/profiles.rb`, CodeQL `#50` 수정, `doc-drift.yml.erb` 버전 고정, 무쿠키 엣지 AI/MCP/검색 무결과 분석(`worker-analytics.mjs`, `<edge-analytics-report>`), 정적 `<section-builder>`, Rust `--theme-shell` 패리티(`directory`, `archive`, `changelog`, `roadmap`), 타입 SSE CSS HMR.
 - **`2.21.0`:** 테마 사용자 지정기 v2(DTCG `2025.10` 내보내기, `#hash` 공유 URL, WCAG 대비 배지, 헤더·검색 미리보기), `openapi-try` v2(휘발성 인증, cURL 마스킹, JSON 트리, 지표, 순수 Markdown 스키마 트리), 선택형 검색 팔레트 Ask-AI 스트리밍(`ai_search.palette`, `stream`, `allow_origins`), 재사용 PR doc-drift 워크플로, 네이티브 `--theme-shell` `home`·`hub`·`blog`·`news` 패리티, 다중 플랫폼 `--import=` 마이그레이터(MkDocs·Just the Docs·Chirpy·Docusaurus), 오프라인 `modootoday-init` CLI.
 - **`2.20.0`:** 조건부 `showcase` 스타일시트 분리(`modootoday-components.css` 약 886 B gzip 절감), 무의존성 HTML/SVG/JS 축소기 및 Brotli q11/Gzip L9 사전 압축 생성기, 네이티브 `--minify-html` 빌드 옵션, 루프백 `.br`/`.gz` 협상(`Vary: Accept-Encoding`), 순수 Liquid 4.0.4 `image-dims`, Playwright CI 캐시·재시도 강화.
@@ -61,5 +62,5 @@ last_modified_at: 2027-01-01T01:17:18+00:00
 
 다음에 계획한 작업이며 순서는 약속하지 않습니다. 새 컴포넌트와 옵션은 기존 사이트를 깨뜨리지 않고 추가됩니다.
 
-- 이후 마이너 릴리스에서는 커뮤니티 피드백, 네이티브 패리티 개선, 추가 스타터·레시피 가이드에 집중합니다.
+- 이후 마이너 릴리스에는 API 포털 확장(`webhooks:`, OpenAPI 변경 비교, JSONResume 변환기)과 Rust `--theme-shell` 전체 스타터 패리티 및 로컬 스튜디오 진단을 계획하고 있습니다.
 - 기본 GitHub Pages가 코드 줄 표시 속성을 지원하고 스크립트 없는 탭이 WAI-ARIA 키보드 동작을 만족하기 전까지 ```` ```diff ```` 블록과 점진적 `tabs.js`를 유지합니다.

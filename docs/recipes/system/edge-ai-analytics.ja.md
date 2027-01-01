@@ -48,6 +48,14 @@ export default {
 - クエリはトリム・連続空白の圧縮後に `80` 文字へ切り詰めます。
 - 応答には常に `Cache-Control: no-store` と `X-Content-Type-Options: nosniff` を設定し、`Set-Cookie` は発行しません。
 
+テーマの検索 UI（ヘッダー・検索ページ・コマンドパレット）をこのエンドポイントへ接続するには次を追加します。
+
+```yaml
+modootoday:
+  search:
+    zero_endpoint: /_analytics/search-zero
+```
+
 ### `GET /_analytics/report.json`
 
 定数時間 Bearer トークン比較で保護された現在の `modootoday.edge-analytics.v1` スナップショットを返します。
