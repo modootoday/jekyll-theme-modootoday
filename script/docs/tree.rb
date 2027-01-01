@@ -3,7 +3,7 @@
 require "yaml"
 require "date"
 require_relative "../../lib/modootoday/i18n"
-require_relative "../../lib/modootoday/stubs/page"
+require_relative "../../lib/modootoday/stubs/core/page"
 
 module DocsIndex
   # One docs page: path, language, section and the front matter keys the index reads. key is the path of the

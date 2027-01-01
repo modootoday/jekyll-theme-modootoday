@@ -12,10 +12,15 @@ module Modootoday
 
       module_function
 
-      def parse_budget(argv)
+      def parse_budget(argv, site_cfg = nil)
         opt = argv.find { |a| a == "--llms-budget" || a.start_with?("--llms-budget=") }
         return nil unless opt
-        return DEFAULT_BUDGET if opt == "--llms-budget"
+
+        if opt == "--llms-budget"
+          cfg_b = site_cfg.is_a?(Hash) ? site_cfg.dig("modootoday", "llms") : nil
+          b = cfg_b.is_a?(Hash) ? cfg_b["budget"] : nil
+          return b.is_a?(Integer) && b >= 1 ? b : DEFAULT_BUDGET
+        end
 
         raw = opt.delete_prefix("--llms-budget=")
         raise ArgumentError, "--llms-budget must be a positive integer (got #{raw.inspect})" unless raw.match?(/\A[1-9]\d*\z/)
@@ -58,7 +63,7 @@ module Modootoday
       end
 
       def call(ctx)
-        budget = parse_budget(ctx.argv)
+        budget = parse_budget(ctx.argv, ctx.site_cfg)
         return nil unless budget
         return nil unless ctx.site && Dir.exist?(ctx.site)
 

@@ -10,9 +10,7 @@ module Modootoday
       # Zero network or LLM calls; reports warnings (errors under --strict).
       module Freshness
         DEFAULT_DAYS = 180
-        SKIP_LAYOUTS = %w[redirect twin error].freeze
-        REPO_PREFIXES = %w[lib script _includes _layouts assets crates].freeze
-        PATH_TOKEN = %r{\A(?:#{REPO_PREFIXES.join('|')})/[A-Za-z0-9._/\-#]+\z}
+        SKIP_LAYOUTS = %w[redirect twin error changelog].freeze
 
         module_function
 
@@ -31,13 +29,13 @@ module Modootoday
           days = parse_days(ctx.argv)
           return nil unless days
 
-          repo_root = detect_repo_root(ctx.src)
+          repo_root = Source::DriftHelpers.repo_root(ctx.src)
           stale = 0
           broken = 0
           checked = 0
           ctx.mds.each do |file|
             rel = ctx.rel(file)
-            next if rel.start_with?("versions/")
+            next if rel.start_with?("versions/") || rel.match?(Source::DriftHelpers::CHANGELOG_PATH)
 
             fm = ctx.fm_of(file)
             next unless fm.is_a?(Hash)
@@ -80,18 +78,6 @@ module Modootoday
           nil
         end
 
-        def detect_repo_root(src)
-          cur = File.expand_path(src)
-          loop do
-            return cur if REPO_PREFIXES.any? { |p| Dir.exist?(File.join(cur, p)) }
-
-            parent = File.dirname(cur)
-            return nil if parent == cur
-
-            cur = parent
-          end
-        end
-
         def check_repo_paths(ctx, rel, file, repo_root)
           text = Source::DriftHelpers.strip_fences(File.read(file, encoding: "UTF-8"))
           seen = {}
@@ -99,7 +85,7 @@ module Modootoday
           text.scan(/`([^`\n]+)`/).flatten.each do |tok|
             t = tok.strip
             next if t.include?("<") || t.include?(">") || t.include?("*") || t.include?("...")
-            next unless t.match?(PATH_TOKEN)
+            next unless t.match?(Source::DriftHelpers::PATH_TOKEN)
             next if seen[t]
 
             seen[t] = true

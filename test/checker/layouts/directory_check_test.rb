@@ -1,5 +1,5 @@
 # frozen_string_literal: true
-# modootoday-check: front matter contract of the directory layouts (lib/modootoday/check/layouts/directory.rb).
+# modootoday-check: front matter contract of the directory layouts (lib/modootoday/check/layouts/pages/directory.rb).
 require "minitest/autorun"
 require "tmpdir"
 require "fileutils"

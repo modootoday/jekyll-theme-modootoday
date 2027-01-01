@@ -2,7 +2,7 @@
 
 require "open3"
 require "time"
-require_relative "git_paths"
+require_relative "core/git_paths"
 
 module Modootoday
   module Stubs

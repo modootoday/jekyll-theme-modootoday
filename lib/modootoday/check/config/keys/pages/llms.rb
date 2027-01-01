@@ -6,7 +6,7 @@ module Modootoday
       # modootoday.llms: true/false (plugin toggle) or a map {group_by: nav|false, shards: [...], optional: [{title, url, description?, lang?}]}
       # controlling _layouts/llms.html and _layouts/llms-full.html (adr:modootoday/20261130030201, adr:modootoday/20261219133604).
       module Llms
-        KEYS = %w[group_by shards optional].freeze
+        KEYS = %w[group_by shards optional budget].freeze
         OPT_KEYS = %w[title url description lang].freeze
         GROUP_BY = ["nav", false].freeze
         URL = %r{\A(/|https?://)\S*\z}
@@ -23,6 +23,7 @@ module Modootoday
         def errors(map)
           errs = []
           errs << ".group_by must be nav or false (got #{map['group_by'].inspect})" if map.key?("group_by") && !GROUP_BY.include?(map["group_by"])
+          errs << ".budget must be a positive integer (got #{map['budget'].inspect})" if map.key?("budget") && !(map["budget"].is_a?(Integer) && map["budget"] >= 1)
           errs.concat(link_list(map["shards"], ".shards")) if map.key?("shards")
           errs.concat(link_list(map["optional"], ".optional")) if map.key?("optional")
           errs + (map.keys - KEYS).map { |k| ": unknown key #{k} (#{KEYS.join(', ')})" }

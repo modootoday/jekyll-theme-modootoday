@@ -1,7 +1,7 @@
 # frozen_string_literal: true
 
 require_relative "../../lib/modootoday/i18n"
-require_relative "../../lib/modootoday/stubs/page"
+require_relative "../../lib/modootoday/stubs/core/page"
 
 module DocsIndex
   # Pages moved inside the docs: an English page's `moved_from: [recipes/charts.md]` keeps each old path as a
