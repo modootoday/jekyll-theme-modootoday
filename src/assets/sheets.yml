@@ -1,0 +1,312 @@
+---
+- name: code
+  kind: component
+  path: "/assets/css/modootoday/content/code.css"
+  triggers:
+  - "<pre"
+  - "<code"
+  - "<kbd"
+  parts:
+  - "/base/code"
+  - content/code-copy
+  - content/code
+  cap: 2432
+- name: doc-nav
+  kind: component
+  path: "/assets/css/modootoday/chrome/doc-nav.css"
+  triggers:
+  - class="mt-breadcrumb
+  - class="mt-pagination
+  parts:
+  - "/layout/page-meta"
+  - chrome/breadcrumb
+  - chrome/pagination
+  cap: 1280
+- name: inline
+  kind: component
+  path: "/assets/css/modootoday/content/inline.css"
+  triggers:
+  - mt-callout
+  - mt-badge
+  - mt-kbd
+  parts:
+  - content/callout
+  - content/badge
+  - content/kbd
+  cap: 768
+- name: hero
+  kind: component
+  path: "/assets/css/modootoday/marketing/hero.css"
+  triggers:
+  - class="mt-hero
+  - class="mt-section
+  - mt-actions
+  - mt-has-decor
+  parts:
+  - marketing/hero
+  - marketing/cta
+  cap: 1024
+- name: extras
+  kind: component
+  path: "/assets/css/modootoday/content/extras.css"
+  triggers:
+  - mt-reveal
+  - role="doc-noteref"
+  - class="footnotes"
+  - reversefootnote
+  - mt-progress
+  parts:
+  - content/reveal
+  - content/footnotes
+  - content/progress
+  cap: 640
+- name: figure
+  kind: component
+  path: "/assets/css/modootoday/media/figure.css"
+  triggers:
+  - class="mt-figure
+  - mt-illustration
+  - class="mt-embed
+  parts:
+  - media/figure
+  - media/embed
+  - figure-svg
+  - media/diagram
+  cap: 1536
+- name: banner
+  kind: component
+  path: "/assets/css/modootoday/chrome/banner.css"
+  parts:
+  - chrome/banner
+  cap: 384
+- name: footer
+  kind: component
+  path: "/assets/css/modootoday/chrome/footer.css"
+  parts:
+  - footer
+  cap: 512
+- name: showcase
+  kind: css
+  path: "/assets/css/modootoday/chrome/showcase.css"
+  parts:
+  - chrome/showcase
+  cap: 1024
+- name: doc
+  kind: css
+  path: "/assets/css/modootoday/docs/doc.css"
+  parts:
+  - sidebar
+  - toc
+  - page-actions
+  cap: 1536
+- name: search
+  kind: css
+  path: "/assets/css/modootoday/chrome/search.css"
+  parts:
+  - search
+  cap: 1280
+- name: loading
+  kind: css
+  path: "/assets/css/modootoday/content/loading.css"
+  triggers:
+  - class="mt-spinner
+  - class="mt-skeleton
+  - class="mt-topbar
+  parts:
+  - loading
+  cap: 1024
+- name: lists
+  kind: css
+  path: "/assets/css/modootoday/content/lists.css"
+  triggers:
+  - class="mt-hero mt-hero-checks
+  - class="mt-chips"
+  - class="mt-item-title"
+  parts:
+  - lists
+  cap: 640
+- name: anchor
+  kind: css
+  path: "/assets/css/modootoday/content/anchor.css"
+  triggers:
+  - class="mt-anchor
+  parts:
+  - content/anchor
+  cap: 384
+- name: answer
+  kind: css
+  path: "/assets/css/modootoday/content/answer.css"
+  triggers:
+  - class="mt-summary"
+  - class="mt-sources"
+  parts:
+  - "/content/answer-blocks"
+  cap: 384
+- name: comments
+  kind: css
+  path: "/assets/css/modootoday/content/comments.css"
+  triggers:
+  - class="mt-comments
+  parts:
+  - "/content/comment-facade"
+  cap: 768
+- name: bleed
+  kind: css
+  path: "/assets/css/modootoday/structure/bleed.css"
+  parts:
+  - bleed
+  cap: 512
+- name: terminal
+  kind: css
+  path: "/assets/css/modootoday/chrome/terminal.css"
+  parts:
+  - terminal
+  cap: 384
+- name: visual
+  kind: css
+  path: "/assets/css/modootoday/media/visual.css"
+  triggers:
+  - class="mt-visual-poster
+  - data-mt-script="
+  parts:
+  - visual
+  cap: 256
+- name: filter
+  kind: css
+  path: "/assets/css/modootoday/data/filter.css"
+  triggers:
+  - <div class="mt-filter"
+  parts:
+  - filter
+  cap: 512
+- name: table
+  kind: css
+  path: "/assets/css/modootoday/data/table.css"
+  triggers:
+  - "<table"
+  parts:
+  - "/base/table"
+  - table
+  cap: 1280
+- name: table-stack
+  kind: css
+  path: "/assets/css/modootoday/data/table-stack.css"
+  triggers:
+  - "<table"
+  parts:
+  - table-stack
+  cap: 640
+- name: chart
+  kind: css
+  path: "/assets/css/modootoday/data/chart.css"
+  triggers:
+  - class="mt-chart
+  parts:
+  - data/chart
+  cap: 768
+- name: widget
+  kind: css
+  path: "/assets/css/modootoday/media/widget.css"
+  triggers:
+  - class="mt-widget
+  parts:
+  - media/widget
+  cap: 256
+- name: zoom
+  kind: css
+  path: "/assets/css/modootoday/media/zoom.css"
+  triggers:
+  - class="mt-zoom"
+  parts:
+  - "/media/zoom-popover"
+  cap: 768
+- name: link-preview
+  kind: css
+  path: "/assets/css/modootoday/doc/link-preview.css"
+  triggers:
+  - data-mt-link-preview
+  parts:
+  - "/doc/link-preview-popover"
+  cap: 640
+- name: backlinks-graph
+  kind: css
+  path: "/assets/css/modootoday/doc/backlinks-graph.css"
+  triggers:
+  - data-mt-bl-graph
+  parts:
+  - "/doc/backlinks-graph-svg"
+  cap: 640
+- name: code-run
+  kind: css
+  path: "/assets/css/modootoday/content/code-run.css"
+  triggers:
+  - data-code-run
+  parts:
+  - "/content/code-run-panel"
+  cap: 640
+- name: slides
+  kind: css
+  path: "/assets/css/modootoday/doc/slides.css"
+  triggers:
+  - data-mt-slides
+  parts:
+  - "/doc/slides-deck"
+  cap: 1280
+- name: palette
+  kind: css
+  path: "/assets/css/modootoday/chrome/palette.css"
+  triggers:
+  - data-palette
+  parts:
+  - "/chrome/palette-dialog"
+  cap: 896
+- name: search-facets
+  kind: css
+  path: "/assets/css/modootoday/chrome/search-facets.css"
+  triggers:
+  - data-facets
+  parts:
+  - "/chrome/search-facets-bar"
+  cap: 512
+- name: api-playground
+  kind: css
+  path: "/assets/css/modootoday/api/playground.css"
+  triggers:
+  - data-api-playground
+  - data-openapi-try
+  - data-graphql-try
+  parts:
+  - "/api/playground-ui"
+  cap: 1024
+- name: ask
+  kind: css
+  path: "/assets/css/modootoday/ai/ask.css"
+  triggers:
+  - data-mt-ask
+  parts:
+  - "/ai/ask-panel"
+  cap: 640
+- name: code-preview
+  kind: css
+  path: "/assets/css/modootoday/content/code-preview.css"
+  triggers:
+  - data-code-preview
+  parts:
+  - "/content/code-preview-panel"
+  cap: 512
+- name: feedback-comment
+  kind: css
+  path: "/assets/css/modootoday/content/feedback-comment.css"
+  triggers:
+  - data-mt-feedback
+  parts:
+  - "/content/feedback-comment-box"
+  cap: 512
+- name: chart-interactive
+  kind: css
+  path: "/assets/css/modootoday/data/chart-interactive.css"
+  triggers:
+  - data-mt-chart-interactive
+  parts:
+  - "/data/chart-interactive-ui"
+  cap: 640

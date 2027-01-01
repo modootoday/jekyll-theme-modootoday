@@ -27,6 +27,7 @@ else
 fi
 
 check "components build" ruby script/components/components-build --check
+check "asset registry" ruby script/assets/registry-build --check
 check "schema generate" ruby script/schema/generate.rb --check
 check "css manifest" node script/assets/css-manifest.mjs --check
 check "esm manifest" node script/assets/esm-manifest.mjs --check

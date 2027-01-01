@@ -1,0 +1,15 @@
+#!/usr/bin/env ruby
+# frozen_string_literal: true
+# Projects declarative src/assets/*.yml into domain-split Liquid includes under
+# _includes/modootoday/assets/registry/ (adr:modootoday/20270101150000).
+# Usage: ruby script/assets/registry-build [--write | --check]
+require_relative "registry_build"
+
+mode = case ARGV
+       when [], ["--write"] then :write
+       when ["--check"] then :check
+       else
+         warn "usage: ruby script/assets/registry-build [--write | --check]"
+         exit 2
+       end
+exit Assets::RegistryBuild.run(File.expand_path("../..", __dir__), mode: mode)

@@ -7,7 +7,7 @@ require_relative "../../support/asset_registry"
 class RegistryTest < Minitest::Test
   ROOT = AssetRegistry::ROOT
   KINDS = { false => %w[component css section js module], true => %w[sheet script import] }.freeze
-  IMPORT = /^\s*(?:import|export)\s*(?:[\w$*{}\s,]+from\s*)?["'](\.{1,2}\/[^"']+)["']/
+  IMPORT = /^\s*(?:import|export)\b[^"'\r\n]*\bfrom\s+["'](\.{1,2}\/[^"'\r\n]+)["']|^\s*import\s+["'](\.{1,2}\/[^"'\r\n]+)["']/
 
   def rows = AssetRegistry.rows
 
@@ -44,7 +44,7 @@ class RegistryTest < Minitest::Test
   def test_deps_are_the_static_imports_of_each_script
     rows.select { |r| r.path.end_with?(".js") }.each do |r|
       dir = File.dirname(r.path)
-      imports = File.read(r.source).scan(IMPORT).flatten.map { |i| File.expand_path(i, dir) }
+      imports = File.read(r.source).scan(IMPORT).flatten.compact.map { |i| File.expand_path(i, dir) }
       assert_equal imports.sort, r.deps.sort, "#{r.path}: deps column vs import statements"
       r.deps.each { |d| assert rows.any? { |x| x.path == d }, "#{r.path}: dep #{d} has no row" }
     end

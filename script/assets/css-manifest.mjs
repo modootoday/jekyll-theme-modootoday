@@ -11,10 +11,14 @@ const IMPORT_RE = /^\s*@import\s+["']([^"']+)["']/gm;
 const INCLUDE_ROW_RE = /\{%-?\s*include\s+modootoday\/assets\/imports\.html\s+row=["']([^"']+)["']\s*-?%\}/g;
 
 function loadRegistry(root) {
-  const file = path.join(root, "_includes/modootoday/assets/registry.html");
+  const candidates = [
+    ["_includes/modootoday/assets/registry/sheets.html", "_mta_sheets"],
+    ["_includes/modootoday/assets/registry.html", "_mta_rows"],
+  ];
   const map = new Map();
-  if (!fs.existsSync(file)) { return map; }
-  const m = fs.readFileSync(file, "utf8").match(/capture _mta_rows -%\}\r?\n([\s\S]*?)\{%- endcapture/);
+  const hit = candidates.find(([rel]) => fs.existsSync(path.join(root, rel)));
+  if (!hit) { return map; }
+  const m = fs.readFileSync(path.join(root, hit[0]), "utf8").match(new RegExp(`capture ${hit[1]} -%\\}\\r?\\n([\\s\\S]*?)\\{%- endcapture`));
   if (!m) { return map; }
   for (const line of m[1].split(/\r?\n/)) {
     const [name, kind, , , parts = ""] = line.split("|");

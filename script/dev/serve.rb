@@ -19,6 +19,7 @@ module Modootoday
         ["esm-manifest", ->(root) { ["node", File.join(root, "script/assets/esm-manifest.mjs"), "--check"] }],
         ["css-manifest", ->(root) { ["node", File.join(root, "script/assets/css-manifest.mjs"), "--check"] }],
         ["components-build", ->(root) { ["ruby", File.join(root, "script/components/components-build"), "--check"] }],
+        ["registry-build", ->(root) { ["ruby", File.join(root, "script/assets/registry-build"), "--check"] }],
       ].freeze
 
       module_function
@@ -87,7 +88,7 @@ module Modootoday
       end
 
       def watch_snapshot(root)
-        paths = Dir.glob(File.join(root, "{assets/js/modootoday/**/*.js,assets/css/**/*.scss,_sass/**/*.scss,src/components/**/*}"))
+        paths = Dir.glob(File.join(root, "{assets/js/modootoday/**/*.js,assets/css/**/*.scss,_sass/**/*.scss,src/components/**/*,src/assets/**/*}"))
         paths.select { |f| File.file?(f) }.to_h { |f| [f, File.mtime(f).to_f] }
       end
 

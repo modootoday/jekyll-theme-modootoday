@@ -11,6 +11,7 @@ namespace(:i18n) { desc "Fail when generated i18n includes are stale"; task(:che
 desc "Regenerate components, schemas, asset manifests, i18n, docs indexes, stamps, and changelog"
 task :fix do
   ruby "script/components/components-build", "--write"
+  ruby "script/assets/registry-build", "--write"
   ruby "script/schema/generate.rb", "--write"
   sh "node", "script/assets/css-manifest.mjs", "--write"
   sh "node", "script/assets/esm-manifest.mjs", "--write"

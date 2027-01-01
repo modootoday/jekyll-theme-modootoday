@@ -61,6 +61,7 @@ Markdown 버전은 스텁 파일, 플러그인, 소스 모드 중 하나로 만�
 
 | 이전 | 이후 | 할 일 |
 |---|---|---|
+| 2.23.0 | 2.23.1 | `~> 2.23.1`(`@v2.23.1`)로 고정합니다. 비파괴 내부 리팩터링: 선언형 `src/assets/*.yml`에서 도메인별 `registry/{sheets,sections,scripts,fixed}.html`을 자동 투영하고 Liquid 맵을 사전 계산하며 정적 ESM 의존성을 자동 추출합니다. |
 | 2.22 | 2.23 | `~> 2.23`(`@v2.23.0`)로 고정합니다. 비파괴 구조 정리: `registry/fixed.html` 분리, 포화 디렉터리 해소, `--doc-drift`/`--freshness`/`llms.budget` 정비, Actions v6/v7/v8 정합성, 선택형 `search.zero_endpoint`. |
 | 2.21 | 2.22 | `~> 2.22`(`@v2.22.0`)로 고정합니다. 비파괴 업데이트: Ask-AI 클라이언트 통합·팔레트 RAG, `openapi-try` 확장, 공용 마이그레이터 워커·Hugo/Starlight/Obsidian 어댑터, `init` 프로필, 무쿠키 엣지 분석, Section Builder, Rust 레이아웃 패리티, CSS HMR SSE. |
 | 2.20 | 2.21 | `~> 2.21`(`@v2.21.0`)로 고정합니다. 사용자 지정기 v2, `openapi-try` v2, Ask-AI 팔레트, doc-drift 워크플로, 네이티브 레이아웃, 마이그레이터, `modootoday-init` 추가(비파괴). |
@@ -71,6 +72,7 @@ Markdown 버전은 스텁 파일, 플러그인, 소스 모드 중 하나로 만�
 | 2.15 | 2.16 | `~> 2.16`(`@v2.16.0`)로 고정합니다. 비파괴 추가이며 페이지 수정이 필요 없습니다. |
 | 2.14 | 2.15 | `~> 2.15`(`@v2.15.0`)로 고정합니다. 비파괴 추가이며 페이지 수정이 필요 없습니다. |
 
+- **2.23.1:** 수동 파이프 테이블을 선언형 `src/assets/{sheets,sections,scripts,fixed}.yml`로 옮기고 `script/assets/registry-build`(정적 ESM `deps` 자동 추출)를 추가하며, `mt_context_sheets`와 `mt_section_sheets`를 빌드 시 사전 계산해 CSS 빌드 시 JS 행을 읽지 않도록 분리합니다.
 - **2.23:** 미사용 `_mta_fixed` 행을 `_includes/modootoday/assets/registry/fixed.html`로 분리하고 포화된 코드 디렉터리 4곳을 해소하며, `--doc-drift`·`--freshness` 루트/CSS 변수 오탐 수정, 선언형 `modootoday.llms.budget`, GitHub Actions(`cache@v6`, `upload-artifact@v7`, `download-artifact@v8`) 정렬, 선택형 무쿠키 `modootoday.search.zero_endpoint`(지연 `search/zero.js`)를 추가합니다.
 - **2.22:** 공용 `ai/client.js`·팔레트 지연 RAG, `openapi-try` 확장(`servers[]`, 파라미터, Body/Headers), 공용 `Migrate::Walker`(`--check`, `--copy-assets`)와 Hugo·Starlight·Obsidian 어댑터, `init/profiles.rb`, CodeQL `#50` 수정, `doc-drift.yml.erb` 고정, 무쿠키 엣지 분석(`worker-analytics.mjs`, `<edge-analytics-report>`), 정적 `<section-builder>`, Rust 레이아웃 패리티, CSS HMR SSE를 추가합니다.
 - **2.21:** 테마 사용자 지정기 v2(DTCG `2025.10` 내보내기, `#hash` 공유 링크, WCAG 대비 배지, 헤더·검색 미리보기), `openapi-try` v2(휘발성 인증, cURL 마스킹, JSON 트리, 응답 지표, 순수 Markdown 스키마 트리), 선택형 검색 팔레트 Ask-AI 스트리밍(`ai_search.palette`, `stream`, `allow_origins`), 재사용 PR doc-drift 워크플로, 네이티브 `--theme-shell` `home`·`hub`·`blog`·`news` 패리티, 다중 플랫폼 `--import=` 마이그레이터(MkDocs·Just the Docs·Chirpy·Docusaurus), 오프라인 `modootoday-init`을 추가합니다.
