@@ -20,9 +20,10 @@ pub(crate) fn serve_sse(mut stream: TcpStream, gen: &AtomicU64) {
         std::thread::sleep(Duration::from_millis(50));
         let cur = gen.load(Ordering::Acquire);
         if cur != seen {
+            let single_css = (cur >> 1) == (seen >> 1).wrapping_add(1) && (cur & 1) == 1;
             seen = cur;
             ticks = 0;
-            let msg: &[u8] = if (cur & 1) == 1 {
+            let msg: &[u8] = if single_css {
                 b"data: css\n\n"
             } else {
                 b"data: reload\n\n"

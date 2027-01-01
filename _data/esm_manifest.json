@@ -9,8 +9,8 @@
       ]
     },
     "/assets/js/modootoday/ai/client.js": {
-      "hash": "e5372c3ef541",
-      "bytes": 6575,
+      "hash": "a57614d8b945",
+      "bytes": 6766,
       "deps": [
         "/assets/js/modootoday/ai/stream.js"
       ]
@@ -29,8 +29,8 @@
       ]
     },
     "/assets/js/modootoday/api/http-client.js": {
-      "hash": "a37591409515",
-      "bytes": 4861
+      "hash": "c47cb0346ccc",
+      "bytes": 5092
     },
     "/assets/js/modootoday/api/json-tree.js": {
       "hash": "ad60dcc01ef8",
@@ -177,8 +177,8 @@
       "bytes": 578
     },
     "/assets/js/modootoday/content/openapi-try.js": {
-      "hash": "b06cd269d749",
-      "bytes": 10494,
+      "hash": "879d659da72d",
+      "bytes": 10636,
       "deps": [
         "/assets/js/modootoday/api/http-client.js",
         "/assets/js/modootoday/api/json-tree.js",

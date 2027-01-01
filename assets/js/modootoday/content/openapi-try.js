@@ -75,7 +75,7 @@ function resolveUrl(d, ui, st) {
     if (p.in !== "path") { continue; }
     const val = String(p.input.value || "");
     if (p.required && !val) { return { error: `Missing required path parameter: ${p.name}` }; }
-    if (val) { raw = raw.split(`{${p.name}}`).join(encodeURIComponent(val)); }
+    if (val) { raw = raw.split(`{${p.name}}`).join(val === "." || val === ".." ? val.replace(/\./g, "%2E") : encodeURIComponent(val).replace(/(^|%2F)(\.\.?)(?=%2F|$)/gi, (_, s, q) => `${s}${q.replace(/\./g, "%2E")}`)); }
   }
   const baseValid = validateTarget(raw, ui.opts);
   if (!baseValid) { return { error: BLOCKED }; }

@@ -215,4 +215,17 @@ class MigrateExtraPlatformsTest < Minitest::Test
       assert_equal 4, reasons.count { |r| r.include?("unsafe Obsidian") }, reasons.inspect
     end
   end
+
+  def test_redos_guards_and_obsidian_encoded_targets
+    require_relative "../../../lib/modootoday/stubs/migrate/hugo"
+    require_relative "../../../lib/modootoday/stubs/migrate/obsidian"
+    require_relative "../../../lib/modootoday/stubs/migrate/report"
+    t0 = Process.clock_gettime(Process::CLOCK_MONOTONIC)
+    Modootoday::Stubs::Migrate::Hugo.convert_body("{{< note#{' ' * 4000}x", "a.md", [])
+    Modootoday::Stubs::Migrate::Obsidian.convert_body("> [!note]#{' ' * 8000}\rx", "a.md", [])
+    Modootoday::Stubs::Migrate::Report.convert_colon_admonitions(":::note#{' ' * 4000}\rx", "a.md", [])
+    assert_operator Process.clock_gettime(Process::CLOCK_MONOTONIC) - t0, :<, 0.5
+    refute Modootoday::Stubs::Migrate::Obsidian.safe_target?("%2e%2e/secret")
+    assert_equal "Meeting%20%282026%29%22.md", "#{Modootoday::Stubs::Migrate::Obsidian.encode_path('Meeting (2026)"')}.md"
+  end
 end

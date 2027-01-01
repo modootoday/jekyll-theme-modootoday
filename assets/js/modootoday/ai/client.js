@@ -15,7 +15,7 @@ export function validateEndpoint(raw, { sameOrigin = false, pageOrigin = "" } = 
   if (typeof raw !== "string" || !raw.trim() || hasCtrl(raw)) return null;
   let url; try { url = new URL(raw.trim()); } catch { return null; }
   if (url.protocol !== "https:" || url.username || url.password) return null;
-  if (sameOrigin && pageOrigin && url.origin !== pageOrigin) return null;
+  if (sameOrigin && (!pageOrigin || url.origin !== pageOrigin)) return null;
   return url.href;
 }
 
@@ -73,7 +73,9 @@ export async function loadChunks(fetchFn, rawUrl, { signal, maxBytes = MAX_CHUNK
   if (typeof fetchFn !== "function" || typeof rawUrl !== "string") { return null; }
   const cu = rawUrl.trim();
   if (!cu.startsWith("/") || cu.startsWith("//") || cu.includes("\\") || hasCtrl(cu)) { return null; }
-  if (cu.split("?")[0].split("#")[0].split("/").includes("..")) { return null; }
+  const pathPart = cu.split("?")[0].split("#")[0];
+  let dec; try { dec = decodeURIComponent(pathPart); } catch { return null; }
+  if (!dec.startsWith("/") || dec.startsWith("//") || dec.includes("\\") || hasCtrl(dec) || dec.split("/").includes("..")) { return null; }
   const res = await fetchFn(cu, { credentials: "omit", signal });
   if (!res?.ok) { return null; }
   const cap = clamp(maxBytes, MAX_CHUNKS_BYTES, MAX_CHUNKS_BYTES);

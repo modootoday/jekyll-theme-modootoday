@@ -32,8 +32,8 @@ Verified baseline (`main` `44ccea14`, `v2.21.0`):
    - Emit escaped JSON attributes only when populated: `data-servers`, `data-path-template`, and `data-params`.
    - Maintain strict CSP: zero inline scripts, styles, or event handlers; zero network requests until user click.
 3. **Response header object contract (`assets/js/modootoday/api/http-client.js`, `<= 140L`):**
-   - Normalize `sendApiRequest` return `headers` to a plain lowercase-key object (`{ [lowerName]: value }`) as a consistent key/value map while preserving `status`, `statusText`, `durationMs`, `body`, `truncated`, and `contentType`.
-   - Consumers tolerate legacy/mocked shapes safely without throwing.
+   - Preserve existing `headers` as `[key, value]` pairs for backward compatibility with `api/playground.js`, and add `headersMap` as a plain lowercase-key object (`{ [lowerName]: value }`) alongside `status`, `statusText`, `durationMs`, `body`, `truncated`, and `contentType`.
+   - Always enforce `timeoutMs` by chaining any caller-supplied `AbortController.signal` into the internal timeout controller, and ensure consumers tolerate legacy/mocked shapes safely.
 4. **Interactive DOM-only controls (`assets/js/modootoday/content/openapi-try.js`, `<= 150L`):**
    - **Server dropdown:** when `data-servers` contains `>= 2` allowlisted HTTPS entries, render a `<select>` (`data-openapi-server`) using DOM APIs only; fallback to `data-url` otherwise.
    - **Path & query inputs:** render labeled inputs for `params` (`in: "path" | "query"`), substituting `{name}` in `path_template` via `encodeURIComponent` and appending non-empty query parameters via `URL.searchParams`.

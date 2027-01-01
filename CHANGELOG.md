@@ -17,6 +17,7 @@ The content rules have their own version header (`md-components v1`) in [RULES.m
 ### Changed
 
 - Shared Migrate::Walker (--check, --copy-assets), init profiles, CodeQL #50 fix, and pinned doc-drift workflow.
+- Register v2.22.0 tools, upgrade notes, and CLI docs
 
 ## [2.21.0] - 2026-12-31
 

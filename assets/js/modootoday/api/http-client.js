@@ -22,7 +22,7 @@ export function validateApiUrl(raw, { sameOrigin = false, pageOrigin = "" } = {}
   let url;
   try { url = new URL(raw.trim()); } catch { return null; }
   if (url.protocol !== "https:" || url.username || url.password) { return null; }
-  if (sameOrigin && pageOrigin && url.origin !== pageOrigin) { return null; }
+  if (sameOrigin && (!pageOrigin || url.origin !== pageOrigin)) { return null; }
   return url.href;
 }
 
@@ -107,9 +107,11 @@ export function headersObject(headers) {
 export async function sendApiRequest(win, { method, url, headers = {}, body = "", timeoutMs, maxBytes, signal } = {}) {
   const tm = clampNum(timeoutMs, DEFAULT_TIMEOUT, MAX_TIMEOUT);
   const mb = clampNum(maxBytes, DEFAULT_BYTES, MAX_BYTES);
-  const ctrl = !signal && typeof AbortController === "function" ? new AbortController() : null;
+  const ctrl = typeof AbortController === "function" ? new AbortController() : null;
+  const onExtAbort = () => ctrl?.abort();
+  if (ctrl && signal) { signal.aborted ? ctrl.abort() : signal.addEventListener("abort", onExtAbort, { once: true }); }
   const timer = ctrl ? win.setTimeout(() => ctrl.abort(), tm) : null;
-  const activeSig = signal || ctrl?.signal;
+  const activeSig = ctrl?.signal || signal;
   const now = () => (win.performance?.now ? win.performance.now() : Date.now());
   const start = now();
   try {
@@ -121,5 +123,6 @@ export async function sendApiRequest(win, { method, url, headers = {}, body = ""
     return { status: res.status, statusText: res.statusText || "", headers: collectHeaders(res.headers), headersMap: headersObject(res.headers), durationMs, body: capped.text, truncated: capped.truncated, contentType: res.headers?.get?.("content-type") || "" };
   } finally {
     if (timer != null) { win.clearTimeout(timer); }
+    if (ctrl && signal) { signal.removeEventListener("abort", onExtAbort); }
   }
 }

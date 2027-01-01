@@ -8,7 +8,7 @@ module Modootoday
       # Converts Obsidian vaults (callouts, wikilinks/embeds outside code fences, flags dataview/canvas).
       module Obsidian
         CALLOUT_TYPES = %w[note tip info warning caution danger important todo example quote abstract].freeze
-        CALLOUT_RE = /\A>\s*\[!(#{CALLOUT_TYPES.join('|')})\][+-]?(?:[ \t]+([^\r\n]+))?\s*\z/i
+        CALLOUT_RE = /\A>[ \t]*\[!(#{CALLOUT_TYPES.join('|')})\][+-]?([ \t][^\r\n]*)?\z/i
         FENCE_OPEN_RE = /\A {0,3}(`{3,}|~{3,})[ \t]*(\S*)/
         UNSUPPORTED_FENCES = %w[dataview dataviewjs canvas].freeze
         SCHEME_RE = /\A[a-z][a-z0-9+.-]*:/i
@@ -97,10 +97,12 @@ module Modootoday
 
         def safe_target?(target)
           t = target.to_s.strip
-          !t.empty? && !t.match?(/[\x00-\x1f\x7f]/) && !t.include?("\\") && !t.start_with?("/") && !t.match?(SCHEME_RE) && !t.split("/").include?("..")
+          return false if t.empty? || t.match?(/[\x00-\x1f\x7f]/) || t.include?("\\") || t.start_with?("/") || t.match?(SCHEME_RE)
+          dec = t.gsub(/%([0-9a-fA-F]{2})/) { [$1.to_i(16)].pack("C") }
+          !dec.match?(/[\x00-\x1f\x7f]/) && !dec.include?("\\") && !dec.start_with?("/") && !dec.split("/").include?("..") && !t.split("/").include?("..")
         end
 
-        def encode_path(path) = path.strip.gsub(" ", "%20")
+        def encode_path(path) = path.strip.gsub(" ", "%20").gsub("(", "%28").gsub(")", "%29").gsub('"', "%22")
         def slug_anchor(heading) = heading.to_s.strip.downcase.gsub(/[^a-z0-9\s-]/, "").gsub(/\s+/, "-")
 
         def convert_embed(inner, orig, rel, lineno, unsupported)

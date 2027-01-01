@@ -101,6 +101,7 @@ pub fn cmd_serve(args: &[String]) -> Result<String, (u8, String)> {
             Some(Path::new(&poll_cfg.destination)),
             tr_assets.as_deref(),
         );
+        let mut dirty_full = false;
         loop {
             std::thread::sleep(Duration::from_millis(interval_ms));
             let next = snapshot_paths(
@@ -109,12 +110,15 @@ pub fn cmd_serve(args: &[String]) -> Result<String, (u8, String)> {
                 tr_assets.as_deref(),
             );
             if next != prev {
-                let css_only = is_css_only_change(&prev, &next);
+                let css_only = is_css_only_change(&prev, &next) && !dirty_full;
                 prev = next;
                 if build_site(&poll_cfg).is_ok() {
+                    dirty_full = false;
                     let cur = poll_gen.load(Ordering::Acquire);
                     let packed = (((cur >> 1).wrapping_add(1)) << 1) | u64::from(css_only);
                     poll_gen.store(packed, Ordering::Release);
+                } else if !css_only {
+                    dirty_full = true;
                 }
             }
         }

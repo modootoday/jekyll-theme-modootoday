@@ -12,7 +12,7 @@ sections:
     widget: edge-analytics-report
     props: {lang: ko}
   - how
-last_modified_at: 2027-01-01T01:06:35+00:00
+last_modified_at: 2027-01-01T01:17:18+00:00
 ---
 # 에지 분석 보고서 뷰어
 
