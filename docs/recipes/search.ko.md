@@ -6,7 +6,7 @@ source_rev: sha256:67c911170282
 nav_order: 25
 title: 검색
 description: 헤더 검색을 켜고, 색인에 담을 내용과 검색어를 맞추는 방식을 정하며, 독자가 긴 목록이나 표를 입력해서 거를 수 있게 하는 방법을 설명합니다.
-last_modified_at: 2026-12-26T08:41:38+00:00
+last_modified_at: 2027-01-01T09:23:50+00:00
 ---
 # 검색
 
@@ -63,6 +63,8 @@ modootoday:
 순위는 BM25F(`k1=1.2`, `b=0.75`, 가중치 `title: 4`, `headings: 2.5`, `parent: 2`, `tags: 2`, `text: 1`)와 선택형 Int8 양자화 `search-vec.json`(또는 `search-<lang>-vec.json`) 벡터 샤드의 코사인 유사도를 결합합니다. 벡터 샤드가 없으면 외부 의존성, `innerHTML`, 인라인 스타일 없이 BM25F와 문자 바이그램 중첩으로 폴백합니다. 결정론적 Int8 샤드는 `modootoday-stubs SRC --search-vectors --write`(Ruby) 또는 `jekyll-modootoday build --emit-vectors`(Rust 네이티브)로 오프라인에서 생성할 수 있습니다.
 
 검색은 두 글자부터, 한자·가나·한글은 한 글자(표, 表)부터 시작합니다. 결과의 제목과 발췌문에서 일치한 단어는 모두 `mark`로 표시되며, 기본 색을 옅게 깐 바탕에 밑줄이 그어집니다(한 줄짜리 발췌문에서는 밑줄만 그어, 말줄임표에 잘린 단어에 색이 남지 않습니다). 모양은 `.mt-search-results mark`로 바꿀 수 있습니다. Tab으로 검색창 밖으로 나가면 결과가 닫히고, Esc는 검색어를 지웁니다.
+
+쿠키 없이 무결과 검색어를 기록하려면 `modootoday.search.zero_endpoint`에 사이트 상대 경로(`/_analytics/search-zero`) 또는 인증 정보가 없는 `https://` URL을 지정하세요. 설정하면 `assets/js/modootoday/chrome/search.js`가 `assets/js/modootoday/chrome/search/zero.js`를 지연 로드해 `600ms` 디바운스, 중복 제거(페이지당 최대 32건), `credentials: "omit"`으로 `{ "query": "..." }`(최대 80자)를 헤더 검색·검색 페이지·명령 팔레트 모두에서 전송합니다. 수신 워커 설정은 [에지 AI, MCP, 무결과 검색 분석](system/edge-ai-analytics.ko.md)을 참고하세요.
 
 ## 목록이나 표 거르기
 

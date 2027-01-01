@@ -25,6 +25,7 @@ modootoday:
   twins: source
   llms:
     group_by: nav
+    budget: 200000
     optional:
       - title: Full Markdown (all pages)
         url: /llms-full.txt

@@ -63,7 +63,7 @@ jobs:
         uses: actions/configure-pages@v6
 <% if Gem::Version.new(theme.version) >= Gem::Version.new("1.18.0") -%>
       - name: Cache .jekyll-cache
-        uses: actions/cache@v5
+        uses: actions/cache@v6
         with: { path: .jekyll-cache, key: "jekyll-cache-${{ runner.os }}-${{ hashFiles('Gemfile.lock', '_config.yml', '_config.demo.yml') }}" }
 <% end -%>
 <% end -%>

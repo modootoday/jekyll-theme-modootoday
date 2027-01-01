@@ -142,7 +142,10 @@ class CodeStartAndTabsTest < Minitest::Test
 
     reg_path = File.join(ROOT, "_includes/modootoday/assets/registry.html")
     reg_lines = File.readlines(reg_path).length
-    assert_operator reg_lines, :<=, 145, "expected registry.html <= 145L, got #{reg_lines}"
+    assert_operator reg_lines, :<=, 105, "expected registry.html <= 105L, got #{reg_lines}"
+    fixed_path = File.join(ROOT, "_includes/modootoday/assets/registry/fixed.html")
+    fixed_lines = File.readlines(fixed_path).length
+    assert_operator fixed_lines, :<=, 100, "expected registry/fixed.html <= 100L, got #{fixed_lines}"
     refute_empty AssetRegistry.rows("_mta_rows")
     refute_empty AssetRegistry.rows("_mta_fixed")
 

@@ -2,7 +2,7 @@
 nav_order: 25
 title: Search
 description: Turn on the header search, choose what the index holds and how queries match, and let readers filter a long list or table.
-last_modified_at: 2026-12-26T08:41:38+00:00
+last_modified_at: 2027-01-01T09:23:50+00:00
 ---
 # Search
 
@@ -59,6 +59,8 @@ modootoday:
 Ranking combines BM25F (`k1=1.2`, `b=0.75`, weights `title: 4`, `headings: 2.5`, `parent: 2`, `tags: 2`, `text: 1`) with cosine similarity over an optional Int8-quantized `search-vec.json` (or `search-<lang>-vec.json`) vector shard. When no vector shard is shipped, it falls back cleanly to BM25F plus character bigram overlap with zero external dependencies, zero `innerHTML`, and zero inline styles. Generate deterministic Int8 shards offline with `modootoday-stubs SRC --search-vectors --write` (Ruby) or `jekyll-modootoday build --emit-vectors` (Rust native).
 
 A query starts at two characters, or at one Han, kana or Hangul character (표, 表). In the results, every matched word in the title and the snippet is a `mark`, underlined on a light tint of the primary color (in the one-line snippet, underlined only, so a match cut by the ellipsis leaves no tint); restyle it with `.mt-search-results mark`. The results close when Tab moves focus out of the search box, and Esc clears the query.
+
+To log zero-result queries without cookies, set `modootoday.search.zero_endpoint` to a site-relative path (such as `/_analytics/search-zero`) or an `https://` URL without credentials. When configured, `assets/js/modootoday/chrome/search.js` lazily loads `assets/js/modootoday/chrome/search/zero.js`, debounces (`600ms`), deduplicates (max 32 per page load), and sends `{ "query": "..." }` (capped at 80 chars) with `credentials: "omit"` for header search, the search page, and the command palette. See [Edge AI, MCP, and search-zero analytics](system/edge-ai-analytics.md) for the matching Worker endpoint.
 
 ## Filter a list or table
 

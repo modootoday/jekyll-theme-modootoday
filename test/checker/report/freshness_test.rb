@@ -39,6 +39,16 @@ class FreshnessReportTest < Minitest::Test
       refute ctx.warns.any? { |w| w.include?("lib/real.rb") || w.include?("lib/<name>.rb") || w.include?("lib/*.rb") || w.include?("in_fence.rb") }
       refute ctx.warns.any? { |w| w.include?("fresh.md") || w.include?("archived.md") || w.include?("redirect.md") || w.include?("snap.md") }
 
+      FileUtils.mkdir_p(File.join(src, "assets/images"))
+      FileUtils.mkdir_p(File.join(root, ".git"))
+      FileUtils.mkdir_p(File.join(root, "assets/css"))
+      File.write(File.join(src, "dir_ref.md"), "---\ntitle: Dir\nlast_modified_at: 2026-12-01\n---\nDir `assets/css/`.\n")
+      FileUtils.mkdir_p(File.join(src, "reference"))
+      File.write(File.join(src, "reference/changelog.md"), "---\ntitle: Log\nlast_modified_at: 2026-12-01\n---\nOld `assets/js/removed.js`.\n")
+      ctx2 = Modootoday::Check::Context.new(src, site, [src, site, "--freshness=180"])
+      Modootoday::Check::Report::Freshness.call(ctx2, today: Date.iso8601("2026-12-25"))
+      refute ctx2.warns.any? { |w| w.include?("assets/css/") || w.include?("changelog.md") }
+
       out, code = Modootoday::Check::Report::Summary.render(ctx, "json")
       assert_equal 0, code
       data = JSON.parse(out)

@@ -6,7 +6,7 @@ source_rev: sha256:9f0ada5ec73c
 nav_order: 50
 title: ロードマップ
 description: テーマがいまサポートしている機能、動作する環境とバージョン、次に計画している作業のテーマをまとめます。進み具合はリポジトリの Issue で追えます。
-last_modified_at: 2027-01-01T01:17:18+00:00
+last_modified_at: 2027-01-01T09:23:50+00:00
 ---
 # ロードマップ
 
@@ -28,6 +28,7 @@ last_modified_at: 2027-01-01T01:17:18+00:00
 
 ### 最近のリリース
 
+- **`2.23.0`:** `registry/fixed.html` 分離、`stubs/`・`check/build/`・`check/layouts/`・`render/tests/` ディレクトリ整理、複数 CLI フラグ・CSS 変数除外を備えた `--doc-drift`/`--freshness`、宣言型 `modootoday.llms.budget`、GitHub Actions（`cache@v6`、`upload-artifact@v7`、`download-artifact@v8`）整合、任意の Cookie レス `modootoday.search.zero_endpoint`（`search/zero.js`）。
 - **`2.22.0`:** 共通 Ask-AI クライアント（`ai/client.js`）と遅延パレット RAG、`openapi-try` 拡張（`servers[]`、パス/クエリ引数、Body/Headers 切替）、共通 `Migrate::Walker`（`--check`、`--copy-assets`）および Hugo・Astro Starlight・Obsidian アダプター、`init/profiles.rb`、CodeQL `#50` 修正、`doc-drift.yml.erb` バージョン固定、Cookie レスエッジ AI/MCP/検索ゼロ件分析（`worker-analytics.mjs`、`<edge-analytics-report>`）、静的 `<section-builder>`、Rust `--theme-shell` パリティ（`directory`、`archive`、`changelog`、`roadmap`）、型付き SSE CSS HMR。
 - **`2.21.0`:** テーマカスタマイザー v2（DTCG `2025.10` 出力、`#hash` 共有リンク、WCAG コントラストバッジ、ヘッダー・検索プレビュー）、`openapi-try` v2（メモリ認証、cURL マスク、JSON ツリー、指標、純粋 Markdown スキーマツリー）、任意の検索パレット Ask-AI ストリーミング（`ai_search.palette`、`stream`、`allow_origins`）、再利用可能 PR doc-drift ワークフロー、ネイティブ `--theme-shell` の `home`・`hub`・`blog`・`news` パリティ、複数プラットフォーム `--import=` 移行ツール（MkDocs・Just the Docs・Chirpy・Docusaurus）、オフライン `modootoday-init` CLI。
 - **`2.20.0`:** 条件付き `showcase` スタイルシート分離（`modootoday-components.css` 約 886 B gzip 削減）、依存ゼロの HTML/SVG/JS 縮小および Brotli q11/Gzip L9 事前圧縮ツール、ネイティブ `--minify-html` ビルドフラグ、ループバック `.br`/`.gz` 配信（`Vary: Accept-Encoding`）、純粋 Liquid 4.0.4 `image-dims`、Playwright CI キャッシュ・再試行強化。
@@ -61,5 +62,5 @@ last_modified_at: 2027-01-01T01:17:18+00:00
 
 次に予定している作業で、順序は約束しません。新しいコンポーネントとオプションは、既存のサイトを壊さずに追加します。
 
-- 今後のマイナーリリースでは、コミュニティからのフィードバック、ネイティブパリティの強化、追加のスターター・レシピガイドに取り組みます。
+- 今後のマイナーリリースでは API ポータル拡張（`webhooks:`、OpenAPI 差分比較、JSONResume 変換）および Rust `--theme-shell` スターター完全パリティ・ローカルスタジオ診断を予定しています。
 - クラシックな GitHub Pages が行マーク属性に対応し、スクリプトなしのタブが WAI-ARIA キーボード操作を満たすまで、```` ```diff ```` ブロックと段階的な `tabs.js` を維持します。

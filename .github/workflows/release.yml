@@ -90,7 +90,7 @@ jobs:
           BUNDLE_DST: ${{ steps.cli.outputs.bundle }}
         run: cp "$BUNDLE_SRC" "$BUNDLE_DST"
       - name: Upload CLI release artifacts
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: release-cli
           path: ${{ runner.temp }}/release-cli/*
@@ -100,7 +100,7 @@ jobs:
           mkdir -p "$RUNNER_TEMP/release-css"
           bundle exec ruby script/assets/css-bundle.rb --out="$RUNNER_TEMP/release-css"
       - name: Upload default CSS bundle
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: release-css
           path: ${{ runner.temp }}/release-css
@@ -135,7 +135,7 @@ jobs:
         with:
           workspaces: crates
       - name: Download default CSS bundle
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
         with:
           name: release-css
           path: ${{ runner.temp }}/release-css
@@ -176,7 +176,7 @@ jobs:
           BUNDLE_DST: ${{ steps.pack.outputs.bundle }}
         run: cp "$BUNDLE_SRC" "$BUNDLE_DST"
       - name: Upload native release artifacts
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: release-native-${{ matrix.target }}
           path: ${{ runner.temp }}/release-native/*
@@ -196,7 +196,7 @@ jobs:
         with:
           ruby-version: "3.3"
       - name: Download release artifacts
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
         with:
           path: ${{ runner.temp }}/release-assets
           merge-multiple: true

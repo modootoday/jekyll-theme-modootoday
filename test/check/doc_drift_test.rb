@@ -119,4 +119,45 @@ class DocDriftTest < Minitest::Test
       assert_includes err, "--doc-drift manifest not found"
     end
   end
+
+  def test_drift_helpers_repo_root_trailing_slash_css_vars_and_multi_cli_flags
+    Dir.mktmpdir do |d|
+      src = File.join(d, "docs")
+      FileUtils.mkdir_p([File.join(d, ".git"), File.join(d, "assets/css"), File.join(src, "assets/images")])
+      assert_equal File.expand_path(d), Modootoday::Check::Source::DriftHelpers.repo_root(src)
+      refute_nil Modootoday::Check::Source::DriftHelpers.safe_repo_path(d, "assets/css/")
+      File.write(File.join(d, "assets/css/a.css"), "a{}\n")
+      assert_nil Modootoday::Check::Source::DriftHelpers.safe_repo_path(d, "assets/css/a.css/")
+      assert_nil Modootoday::Check::Source::DriftHelpers.safe_repo_path(d, "assets/../.git")
+      assert_nil Modootoday::Check::Source::DriftHelpers.safe_repo_path(d, "/")
+      flags = Modootoday::Check::Source::DriftHelpers.auto_cli_flags
+      assert_includes flags, "doc-drift"
+      assert_includes flags, "openapi"
+      assert_includes flags, "starter"
+      assert_includes flags, "theme-shell"
+
+      site = File.join(d, "_site")
+      FileUtils.mkdir_p([site, File.join(src, "_data")])
+      File.write(File.join(src, "_config.yml"), "title: T\n")
+      File.write(File.join(src, "_data/doc_drift.yml"), "extra_flags:\n  - custom-script-flag\n")
+      File.write(File.join(src, "index.md"), <<~MD)
+        ---
+        title: Home
+        ---
+        CSS: `var(--bar-pct)`, `--mt-color`, `--custom-var: 1px`, `--mt-p-`.
+        CLI: `--openapi`, `--starter`, `--theme-shell`, `--custom-script-flag`.
+        Dir: `assets/css/`.
+      MD
+      File.write(File.join(src, "changelog.md"), "Removed `assets/js/old-gone.js` and `--removed-flag`.\n")
+      ctx = Modootoday::Check::Context.new(src, site, [src, site, "--doc-drift"])
+      Modootoday::Check::Source::DocDrift.call(ctx)
+      assert_empty ctx.warns, ctx.warns.join("\n")
+
+      File.write(File.join(src, "bad_flag.md"), "Pass (--bogus-paren) or --bogus-comma, ok.\n")
+      ctx_bad = Modootoday::Check::Context.new(src, site, [src, site, "--doc-drift"])
+      Modootoday::Check::Source::DocDrift.call(ctx_bad)
+      assert ctx_bad.warns.any? { |w| w.include?("--bogus-paren") }, ctx_bad.warns.join("\n")
+      assert ctx_bad.warns.any? { |w| w.include?("--bogus-comma") }, ctx_bad.warns.join("\n")
+    end
+  end
 end

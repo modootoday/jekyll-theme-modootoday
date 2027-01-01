@@ -5,6 +5,7 @@ import fs from "node:fs";
 import { fileURLToPath } from "node:url";
 
 export const REGISTRY = fileURLToPath(new URL("../../../../_includes/modootoday/assets/registry.html", import.meta.url));
+export const FIXED_REGISTRY = fileURLToPath(new URL("../../../../_includes/modootoday/assets/registry/fixed.html", import.meta.url));
 
 const CAPTURES = ["_mta_rows", "_mta_fixed"];
 
@@ -34,4 +35,10 @@ export function parseRegistry(text) {
   });
 }
 
-export const readRegistry = (file = REGISTRY) => parseRegistry(fs.readFileSync(file, "utf8"));
+export const readRegistry = (file = REGISTRY) => {
+  const rows = parseRegistry(fs.readFileSync(file, "utf8"));
+  if (file === REGISTRY && fs.existsSync(FIXED_REGISTRY)) {
+    return rows.concat(parseRegistry(fs.readFileSync(FIXED_REGISTRY, "utf8")));
+  }
+  return rows;
+};

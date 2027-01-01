@@ -3,7 +3,7 @@
 require_relative "page_lang"
 require_relative "source_rev"
 require_relative "../markdown"
-require_relative "../stubs/page"
+require_relative "../stubs/core/page"
 
 module Modootoday
   module Stubs

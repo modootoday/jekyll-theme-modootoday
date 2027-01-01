@@ -14,6 +14,8 @@ class LlmsBudgetTest < Minitest::Test
   def test_parse_budget_defaults_and_validation
     assert_nil Modootoday::Check::LlmsBudget.parse_budget([])
     assert_equal 100_000, Modootoday::Check::LlmsBudget.parse_budget(["--llms-budget"])
+    assert_equal 200_000, Modootoday::Check::LlmsBudget.parse_budget(["--llms-budget"], { "modootoday" => { "llms" => { "budget" => 200_000 } } })
+    assert_equal 500, Modootoday::Check::LlmsBudget.parse_budget(["--llms-budget=500"], { "modootoday" => { "llms" => { "budget" => 200_000 } } })
     assert_equal 500, Modootoday::Check::LlmsBudget.parse_budget(["--llms-budget=500"])
     assert_raises(ArgumentError) { Modootoday::Check::LlmsBudget.parse_budget(["--llms-budget=0"]) }
     assert_raises(ArgumentError) { Modootoday::Check::LlmsBudget.parse_budget(["--llms-budget=-1"]) }

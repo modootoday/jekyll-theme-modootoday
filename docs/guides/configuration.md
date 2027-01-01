@@ -8,7 +8,7 @@ sections:
   - head
   - i18n
   - registry
-last_modified_at: 2026-12-31T14:37:05+00:00
+last_modified_at: 2027-01-01T09:23:50+00:00
 ---
 # Configuration
 
@@ -90,11 +90,11 @@ A description starting with a bold release number marks a key, or a newer form o
 
 | Key | Default | What it does |
 |---|---|---|
-| `search` | none | Header search indexing, `headings`, language shards, and (**2.10**) `hybrid: true` offline BM25F + optional vector ranking. See [Search](../recipes/search.md). |
+| `search` | none | Header search indexing, `headings`, language shards, `hybrid: true` offline BM25F + optional vector ranking, and (**2.23**) opt-in cookieless `zero_endpoint`. See [Search](../recipes/search.md). |
 | `ai_search` | off | **2.5** Opt-in BYO Ask-AI facade (`endpoint` HTTPS only, `max_chunks`, `model`). **2.21** adds `palette`, `stream` (SSE/NDJSON), and `allow_origins` citation allowlist. Zero load-time requests. See [AI search](../recipes/standards/ai-search-and-playground.md). |
 | `webmcp` | `false` | **1.14** Experimental opt-in WebMCP tool annotations for search, (**2.7**) filter/subscribe/API forms, and (**2.13**) dual-binding registration. |
 | `twins` | stubs | How each page's Markdown copy is published; `source` serves front-matter-free source files. See [AI agents](agents.md). |
-| `llms` | default | **1.8** Controls `llms.txt`, `llms-full.txt`, and (**1.14**) section shards (`group_by: nav`, `shards:`, `optional:`, or `false`). See [llms.txt](agents.md#llmstxt). |
+| `llms` | default | **1.8** Controls `llms.txt`, `llms-full.txt`, section shards (`group_by: nav`, `shards:`, `optional:`, or `false`), and (**2.23**) default `--llms-budget` token cap (`budget:`). See [llms.txt](agents.md#llmstxt). |
 | `aliases` | none | Agent-friendly extra URLs: `md: true` serves `/<page>.md`; `html: true` redirects `/<page>.html`. See [URL aliases](agents.md#url-aliases). |
 | `marketplace` | none | **1.14** Static Agent Marketplace generator settings (`source`, `input`, `base`, `pages`, `site_url`, `version`, `license`, `lock`). See [Marketplace](agents.md#static-agent-marketplace). |
 | `robots` | none | **1.14** Site-wide snippet defaults such as `{image_preview: large}`. Overridden per page by `robots:`. See [Snippet controls](#snippet-controls). |

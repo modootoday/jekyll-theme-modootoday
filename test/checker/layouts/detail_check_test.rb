@@ -1,5 +1,5 @@
 # frozen_string_literal: true
-# modootoday-check: the event tickets: contract of the detail layouts (lib/modootoday/check/layouts/detail.rb), the
+# modootoday-check: the event tickets: contract of the detail layouts (lib/modootoday/check/layouts/pages/detail.rb), the
 # address, event_status and performers keys, the job country hint and the episode feed keys.
 require "minitest/autorun"
 require "tmpdir"

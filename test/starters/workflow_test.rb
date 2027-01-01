@@ -143,7 +143,7 @@ class StarterWorkflowTest < Minitest::Test
 
       wf_b = File.read(File.join(Starters::Render.new(TINY, THEME.at("1.18.0")).one(starter, "jekyll4", "#{d}/b"), ".github/workflows/pages.yml"))
       cache_step = YAML.safe_load(wf_b).dig("jobs", "build", "steps").find { |s| s["name"] == "Cache .jekyll-cache" }
-      assert_equal "actions/cache@v5", cache_step["uses"]
+      assert_equal "actions/cache@v6", cache_step["uses"]
       assert_equal ".jekyll-cache", cache_step.dig("with", "path")
       refute cache_step["with"].key?("restore-keys"), "strict key only"
       refute_includes wf_b, "--incremental"

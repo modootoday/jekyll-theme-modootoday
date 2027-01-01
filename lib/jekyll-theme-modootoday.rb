@@ -9,7 +9,7 @@
 #   llms.txt / llms-full.txt at / and at /<lang>/ for each language with pages (layouts llms / llms-full)
 # so output is identical to the stub-based (GitHub Pages) setup. Existing pages/stubs always win.
 require "jekyll"
-require_relative "modootoday/stubs/page"
+require_relative "modootoday/stubs/core/page"
 require_relative "jekyll_theme_modootoday/build/index_generator"
 require_relative "jekyll_theme_modootoday/build/markdown_bridge"
 

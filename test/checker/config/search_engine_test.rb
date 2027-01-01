@@ -30,4 +30,20 @@ class SearchEngineConfigTest < Minitest::Test
     ctx = validate({ "engine" => "lunr" })
     assert_includes ctx.errs.join("\n"), "search.engine must be builtin or pagefind"
   end
+
+  def test_zero_endpoint_validation
+    %w[/api/zero /api/zero?v=1 https://analytics.example.com/zero].each do |ok|
+      assert_empty validate({ "zero_endpoint" => ok }).errs, "expected #{ok} to be valid"
+    end
+    [
+      "", "http://analytics.example.com/zero", "javascript:alert(1)",
+      "//evil.example/zero", "/api/../secret", "/api/a\\b",
+      "/api/%2e%2e/secret", "/api/%5cevil", "/api/\u00a0zero",
+      "https://@example.com/zero", "https://:@example.com/zero",
+      "https://user:pass@example.com/zero", "https://example.com/zero\nX: 1", "/api/has space", 123
+    ].each do |bad|
+      errs = validate({ "zero_endpoint" => bad }).errs.join("\n")
+      assert_includes errs, "search.zero_endpoint", "expected rejection for #{bad.inspect}"
+    end
+  end
 end
