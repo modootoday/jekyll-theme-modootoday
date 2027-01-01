@@ -11,11 +11,11 @@ function parseAllowlist(raw) {
   return raw.split(",").map((s) => s.trim()).filter(Boolean);
 }
 
-function corsHeaders(origin, allowedRaw) {
+function corsHeaders(origin, allowedRaw, requestOrigin = "") {
   const base = { "Cache-Control": "no-store", "X-Content-Type-Options": "nosniff" };
   if (!origin) { return { headers: base, denied: false }; }
   const allowed = parseAllowlist(allowedRaw);
-  if (!allowed.length) { return { headers: { ...base, Vary: "Origin" }, denied: false }; }
+  if (!allowed.length) { return { headers: { ...base, Vary: "Origin" }, denied: Boolean(requestOrigin && origin !== requestOrigin) }; }
   if (!allowed.includes(origin)) { return { headers: { ...base, Vary: "Origin" }, denied: true }; }
   return { headers: { ...base, Vary: "Origin", "Access-Control-Allow-Origin": origin, "Access-Control-Allow-Methods": "POST, GET, HEAD, OPTIONS", "Access-Control-Allow-Headers": "Content-Type, Authorization" }, denied: false };
 }
@@ -71,9 +71,9 @@ async function persistEvent(env, kvKey, event) {
   } catch { /* never break upstream delivery on sink errors */ }
 }
 
-async function handleSearchZero(request, env, kvKey, allowedOrigin) {
+async function handleSearchZero(request, env, kvKey, allowedOrigin, requestOrigin) {
   const origin = request.headers.get("origin");
-  const { headers, denied } = corsHeaders(origin, allowedOrigin);
+  const { headers, denied } = corsHeaders(origin, allowedOrigin, requestOrigin);
   if (request.method === "OPTIONS") { return new Response(null, { status: denied ? 403 : 204, headers }); }
   if (denied) { return jsonResp(403, { error: "origin_not_allowed" }, headers); }
   if (request.method !== "POST") { return jsonResp(405, { error: "method_not_allowed" }, { ...headers, Allow: "POST, OPTIONS" }); }
@@ -88,9 +88,9 @@ async function handleSearchZero(request, env, kvKey, allowedOrigin) {
   return jsonResp(202, { ok: true, recorded: true }, headers);
 }
 
-async function handleReport(request, env, kvKey, allowedOrigin, reportToken) {
+async function handleReport(request, env, kvKey, allowedOrigin, reportToken, requestOrigin) {
   const origin = request.headers.get("origin");
-  const { headers, denied } = corsHeaders(origin, allowedOrigin);
+  const { headers, denied } = corsHeaders(origin, allowedOrigin, requestOrigin);
   if (request.method === "OPTIONS") { return new Response(null, { status: denied ? 403 : 204, headers }); }
   if (denied) { return jsonResp(403, { error: "origin_not_allowed" }, headers); }
   if (request.method !== "GET" && request.method !== "HEAD") {
@@ -111,8 +111,8 @@ export function wrapFetch(upstream, opts = {}) {
     const kvKey = env?.ANALYTICS_KEY || opts.kvKey || DEFAULT_KV_KEY;
     const allowedOrigin = env?.ALLOWED_ORIGIN ?? opts.allowedOrigin ?? "";
     const reportToken = env?.REPORT_TOKEN ?? opts.reportToken ?? "";
-    if (url.pathname === ANALYTICS_PATH) { return handleSearchZero(request, env, kvKey, allowedOrigin); }
-    if (url.pathname === REPORT_PATH) { return handleReport(request, env, kvKey, allowedOrigin, reportToken); }
+    if (url.pathname === ANALYTICS_PATH) { return handleSearchZero(request, env, kvKey, allowedOrigin, url.origin); }
+    if (url.pathname === REPORT_PATH) { return handleReport(request, env, kvKey, allowedOrigin, reportToken, url.origin); }
     const response = await callUpstream(request, env, ctx);
     if (env?.ANALYTICS_KV || env?.ANALYTICS || opts.onEvent) {
       const event = { pathname: url.pathname, accept: request.headers.get("accept") || "", userAgent: request.headers.get("user-agent") || "", status: response.status };

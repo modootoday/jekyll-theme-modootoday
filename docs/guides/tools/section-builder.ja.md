@@ -12,7 +12,7 @@ sections:
     widget: section-builder
     props: {lang: ja}
   - how
-last_modified_at: 2027-01-01T01:04:59+00:00
+last_modified_at: 2027-01-01T01:17:18+00:00
 ---
 # セクションビルダー
 

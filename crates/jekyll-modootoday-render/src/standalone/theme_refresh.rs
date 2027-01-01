@@ -12,18 +12,25 @@ use crate::standalone::pages::write_vectors;
 use crate::worker::process_page;
 
 pub(crate) fn compute_nav_digest(works: &[PageWork]) -> String {
-    let mut pairs: Vec<(&str, &str)> = works
-        .iter()
-        .filter(|w| !w.fallback)
-        .map(|w| (w.url.as_str(), w.title.as_str()))
-        .collect();
-    pairs.sort_unstable();
-    let mut buf = Vec::with_capacity(pairs.len().saturating_mul(32));
-    for (u, t) in pairs {
-        buf.extend_from_slice(&(u.len() as u32).to_le_bytes());
-        buf.extend_from_slice(u.as_bytes());
-        buf.extend_from_slice(&(t.len() as u32).to_le_bytes());
-        buf.extend_from_slice(t.as_bytes());
+    let mut rows: Vec<_> = works.iter().filter(|w| !w.fallback).collect();
+    rows.sort_unstable_by(|a, b| a.url.cmp(&b.url).then(a.title.cmp(&b.title)));
+    let mut buf = Vec::with_capacity(rows.len().saturating_mul(32));
+    let push = |b: &mut Vec<u8>, s: &str| {
+        b.extend_from_slice(&(s.len() as u32).to_le_bytes());
+        b.extend_from_slice(s.as_bytes());
+    };
+    for w in rows {
+        push(&mut buf, &w.url);
+        push(&mut buf, &w.title);
+        if let Some(p) = &w.post {
+            push(&mut buf, &p.date);
+            push(&mut buf, &p.excerpt);
+            buf.push(u8::from(p.featured));
+            buf.extend_from_slice(&(p.categories.len() as u32).to_le_bytes());
+            p.categories.iter().for_each(|s| push(&mut buf, s));
+            buf.extend_from_slice(&(p.tags.len() as u32).to_le_bytes());
+            p.tags.iter().for_each(|s| push(&mut buf, s));
+        }
     }
     sha256_hex(&buf)
 }
@@ -100,48 +107,28 @@ pub(crate) fn emit_outputs(
     cfg: &BuildConfig,
     works: &[PageWork],
 ) -> Result<(usize, usize)> {
-    let ((idx_r, (srch_r, vec_r)), ((sm_r, llms_r), feed_r)) = rayon::join(
-        || {
-            rayon::join(
-                || write_index(dst, cfg, works),
-                || {
-                    rayon::join(
-                        || {
-                            if cfg.emit_search {
-                                write_search(dst, cfg, works)
-                            } else {
-                                Ok(())
-                            }
-                        },
-                        || {
-                            if cfg.emit_vectors {
-                                write_vectors(dst, cfg, works)
-                            } else {
-                                Ok(())
-                            }
-                        },
-                    )
-                },
-            )
-        },
-        || {
-            rayon::join(
-                || {
-                    rayon::join(
-                        || write_sitemaps(dst, cfg, works),
-                        || write_llms(dst, cfg, works),
-                    )
-                },
-                || {
-                    if cfg.emit_feeds {
-                        write_feeds(dst, cfg, works)
-                    } else {
-                        Ok(())
-                    }
-                },
-            )
-        },
-    );
+    let opt = |on: bool, f: fn(&SafeRoot, &BuildConfig, &[PageWork]) -> Result<()>| {
+        if on {
+            f(dst, cfg, works)
+        } else {
+            Ok(())
+        }
+    };
+    let s_v = || {
+        rayon::join(
+            || opt(cfg.emit_search, write_search),
+            || opt(cfg.emit_vectors, write_vectors),
+        )
+    };
+    let left = || rayon::join(|| write_index(dst, cfg, works), s_v);
+    let sm_ll = || {
+        rayon::join(
+            || write_sitemaps(dst, cfg, works),
+            || write_llms(dst, cfg, works),
+        )
+    };
+    let right = || rayon::join(sm_ll, || opt(cfg.emit_feeds, write_feeds));
+    let ((idx_r, (srch_r, vec_r)), ((sm_r, llms_r), feed_r)) = rayon::join(left, right);
     idx_r?;
     srch_r?;
     vec_r?;

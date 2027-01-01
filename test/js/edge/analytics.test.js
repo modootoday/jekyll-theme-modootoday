@@ -227,14 +227,29 @@ test("<edge-analytics-report> updates via CSSOM --bar-pct with zero inline style
   }
 });
 
+test("ReDoS immunity, no-cors origin guard, and bearer length cap hold", async () => {
+  const { sanitizeZeroQuery, classifyAgent, verifyBearerToken } = await loadAnalytics();
+  const { wrapFetch } = await loadWorker();
+  const t0 = Date.now();
+  sanitizeZeroQuery("a".repeat(40000));
+  sanitizeZeroQuery("a@" + "a.".repeat(20000));
+  sanitizeZeroQuery("a+".repeat(20000));
+  classifyAgent("Mozilla/5.0 ".repeat(5000));
+  assert.ok(Date.now() - t0 < 500, "regex classification/scrubbing must stay linear");
+  const w = wrapFetch(() => new Response("ok"));
+  const cross = await w(new Request("https://docs.example/_analytics/search-zero", { method: "POST", headers: { Origin: "https://evil.example", "Content-Type": "application/json" }, body: '{"query":"spam"}' }), {});
+  assert.equal(cross.status, 403);
+  assert.equal(verifyBearerToken("Bearer " + "x".repeat(2000), "secret"), false);
+});
+
 test("static security scan forbids unsafe DOM sinks, storage, eval, inline style, and internal ADR IDs in docs", () => {
   for (const rel of ["script/edge/analytics.mjs", "script/edge/worker-analytics.mjs", "docs/assets/js/tools/edge-report-model.js", "docs/assets/js/tools/edge-report.js", "docs/assets/css/tools/edge-report.css"]) {
     const src = fs.readFileSync(path.join(ROOT, rel), "utf8");
     assert.ok(!/\b(innerHTML|outerHTML|insertAdjacentHTML|document\.write|localStorage|sessionStorage|eval\s*\(|new\s+Function|cssText|Set-Cookie|Access-Control-Allow-Credentials)\b/.test(src), rel);
-    assert.ok(!/style\s*=/.test(src) && !src.includes("/home/"), rel);
+    assert.ok(!/style\s*=/.test(src) && !/\/home\//.test(src), rel);
   }
   for (const rel of ["docs/recipes/system/edge-ai-analytics.md", "docs/recipes/system/edge-ai-analytics.ko.md", "docs/recipes/system/edge-ai-analytics.ja.md", "docs/guides/tools/edge-analytics.md", "docs/guides/tools/edge-analytics.ko.md", "docs/guides/tools/edge-analytics.ja.md"]) {
     const src = fs.readFileSync(path.join(ROOT, rel), "utf8");
-    assert.ok(!/adr:modootoday\//.test(src) && !src.includes("/home/"), rel);
+    assert.ok(!/adr:modootoday\//.test(src) && !/\/home\//.test(src), rel);
   }
 });

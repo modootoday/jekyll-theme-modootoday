@@ -32,12 +32,14 @@ const YAML_BOOL = /^(?:true|false|null|yes|no|on|off|~|[-+]?\d+(?:\.\d+)?)$/i;
 const hasCtrl = (s) => /[\x00-\x1f\x7f]/.test(s);
 
 export function stripUnsafe(raw, maxLen = 160) {
-  const s = String(raw ?? "").replace(/[\x00-\x08\x0b\x0c\x0e-\x1f\x7f]/g, "").replace(/\{\{|\}\}|\{%|%\}/g, "");
+  let s = String(raw ?? "").replace(/[\x00-\x08\x0b\x0c\x0e-\x1f\x7f]/g, "");
   let out = "", inTag = false;
   for (let i = 0; i < s.length; i++) {
     const ch = s[i];
     if (ch === "<") { inTag = true; } else if (ch === ">") { inTag = false; } else if (!inTag) { out += ch; }
   }
+  let prev;
+  do { prev = out; out = out.replace(/\{\{|\}\}|\{%|%\}/g, ""); } while (out !== prev);
   return out.replace(/\r?\n/g, " ").replace(/ {2,}/g, " ").trim().slice(0, maxLen);
 }
 
@@ -131,7 +133,8 @@ function renderSectionBody(sec) {
   else if (sec.c === "faq") { sec.items.forEach((it) => out.push(`### ${stripUnsafe(it, 140)}`, "", "Answer goes here.", "")); }
   else if (sec.c === "callout") {
     const kind = sec.variant === "tip" ? "TIP" : (sec.variant === "warning" ? "WARNING" : "NOTE");
-    out.push(`> [!${kind}]`, ...sec.items.map((it) => `> ${stripUnsafe(it, 140)}`));
+    const body = sec.items.length ? sec.items : CATALOG.callout.items;
+    out.push(`> [!${kind}]`, ...body.map((it) => `> ${stripUnsafe(it, 140)}`));
   } else { sec.items.forEach((it) => out.push(`- ${stripUnsafe(it, 140)}`)); }
   return out.join("\n").trimEnd();
 }

@@ -124,13 +124,14 @@ test("ask blocks bad endpoints, enforces timeout and response byte cap via role=
 });
 
 test("ai/client.js loadChunks enforces relative path, traversal, ctrl, and byte cap guards", async () => {
-  const { loadChunks, executeAsk } = await load("ai/client.js");
+  const { loadChunks, executeAsk, validateEndpoint } = await load("ai/client.js");
+  assert.strictEqual(validateEndpoint("https://evil.example/api", { sameOrigin: true, pageOrigin: "" }), null);
   let hits = 0;
   const okFetch = async () => {
     hits++;
     return { ok: true, headers: { get: () => null }, text: async () => '[{"title":"Doc","url":"/doc/","snippet":"hi"}]' };
   };
-  for (const bad of ["https://evil.example/chunks.json", "//evil.example/c.json", "/a\\b.json", "/a/../secret.json", "/ok\n.json", ""]) {
+  for (const bad of ["https://evil.example/chunks.json", "//evil.example/c.json", "/a\\b.json", "/a/../secret.json", "/docs/%2e%2e/secret.json", "/ok\n.json", ""]) {
     assert.strictEqual(await loadChunks(okFetch, bad), null, bad);
   }
   assert.strictEqual(hits, 0, "unsafe chunk URLs must never invoke fetch");

@@ -7,9 +7,9 @@ export const MAX_ZERO_TERMS = 100;
 const UNSAFE_KEYS = new Set(["__proto__", "constructor", "prototype"]);
 const PERIOD_RE = /^\d{4}-\d{2}(?:-\d{2})?$/;
 const CTRL_RE = /[\x00-\x1f\x7f-\x9f]/g;
-const EMAIL_RE = /[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/g;
+const EMAIL_RE = /(?:^|(?<=[^A-Za-z0-9._%+-]))[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)+/g;
 const BEARER_RE = /\bBearer\s+\S+/gi;
-const URL_CREDS_OR_QS_RE = /\b[a-z][a-z0-9+.-]*:\/\/(?:[^\s/?#]*@[^\s]+|[^\s?#]*\?[^\s]+)/gi;
+const URL_CREDS_OR_QS_RE = /\b[a-z][a-z0-9+.-]{0,15}:\/\/(?:[^\s/?#@]*@[^\s]+|[^\s?#]*\?[^\s]+)/gi;
 const TOKEN_RE = /\b(?:sk|pk|rk)-[A-Za-z0-9_-]{4,}\b|\b(?:gh[pousr]|github_pat|glpat)_[A-Za-z0-9_-]{4,}\b|\bxox[baprs]-[A-Za-z0-9-]{4,}\b|\b(?:AKIA|ASIA)[0-9A-Z]{8,}\b|\bAIza[0-9A-Za-z_-]{10,}\b|\beyJ[A-Za-z0-9_-]{4,}\.[A-Za-z0-9_-]{4,}\.[A-Za-z0-9_-]*/gi;
 const AGENT_RULES = [
   ["mcp-client", /modelcontextprotocol|mcp-client|claude-desktop|cursor\/|windsurf|\bcline\b|\bmcp\b/i],
@@ -17,16 +17,17 @@ const AGENT_RULES = [
   ["ai-crawler", /gptbot|oai-searchbot|anthropic-ai|claudebot|claude-searchbot|perplexitybot|ccbot|bytespider|applebot-extended|google-extended|meta-externalagent|diffbot|amazonbot|cohere-ai/i],
   ["search-bot", /googlebot|bingbot|duckduckbot|yandexbot|baiduspider|slurp|applebot/i],
   ["cli-agent", /^curl\/|^wget\/|python-requests|python-httpx|go-http-client|^node\/|\bundici\b|httpie/i],
-  ["browser", /mozilla\/5\.0.*(?:chrome|safari|firefox|edg)\//i],
 ];
-export const AGENT_KINDS = new Set([...AGENT_RULES.map(([k]) => k), "other"]);
+export const AGENT_KINDS = new Set([...AGENT_RULES.map(([k]) => k), "browser", "other"]);
 export const SURFACES = new Set(["mcp", "llms", "md-twin", "skill", "search-zero", "api-catalog", "agent-card", "other"]);
 export const STATUS_BUCKETS = new Set(["2xx", "3xx", "4xx", "5xx", "other"]);
 
 export function classifyAgent(userAgent) {
-  if (typeof userAgent !== "string" || !userAgent.trim()) { return "other"; }
-  for (const [kind, re] of AGENT_RULES) { if (re.test(userAgent)) { return kind; } }
-  return "other";
+  if (typeof userAgent !== "string") { return "other"; }
+  const ua = userAgent.slice(0, 512).trim();
+  if (!ua) { return "other"; }
+  for (const [kind, re] of AGENT_RULES) { if (re.test(ua)) { return kind; } }
+  return /mozilla\/5\.0/i.test(ua) && /(?:chrome|safari|firefox|edg)\//i.test(ua) ? "browser" : "other";
 }
 
 export function classifySurface(pathname, acceptHeader = "") {
@@ -51,19 +52,19 @@ function statusBucket(status) {
 }
 export function sanitizeZeroQuery(raw) {
   if (typeof raw !== "string") { return ""; }
-  const cleaned = raw.replace(CTRL_RE, " ").replace(BEARER_RE, " ").replace(URL_CREDS_OR_QS_RE, " ")
+  const cleaned = raw.slice(0, 512).replace(CTRL_RE, " ").replace(BEARER_RE, " ").replace(URL_CREDS_OR_QS_RE, " ")
     .replace(EMAIL_RE, " ").replace(TOKEN_RE, " ").replace(/\s+/g, " ").trim();
   return cleaned.length <= MAX_ZERO_QUERY_LEN ? cleaned : cleaned.slice(0, MAX_ZERO_QUERY_LEN).trim();
 }
 export function constantTimeEqual(a, b) {
   if (typeof a !== "string" || typeof b !== "string") { return false; }
-  const enc = new TextEncoder(), bufA = enc.encode(a), bufB = enc.encode(b), len = Math.max(bufA.length, bufB.length);
+  const enc = new TextEncoder(), bufA = enc.encode(a), bufB = enc.encode(b);
   let diff = bufA.length ^ bufB.length;
-  for (let i = 0; i < len; i += 1) { diff |= (bufA[i] || 0) ^ (bufB[i] || 0); }
+  for (let i = 0; i < bufB.length; i += 1) { diff |= (i < bufA.length ? bufA[i] : 0) ^ bufB[i]; }
   return diff === 0;
 }
 export function verifyBearerToken(authHeader, expectedToken) {
-  if (typeof expectedToken !== "string" || !expectedToken || typeof authHeader !== "string") { return false; }
+  if (typeof expectedToken !== "string" || !expectedToken || typeof authHeader !== "string" || authHeader.length > 1024) { return false; }
   const m = /^Bearer\s+(\S.*)$/i.exec(authHeader.trim());
   return m ? constantTimeEqual(m[1].trim(), expectedToken) : false;
 }

@@ -9,7 +9,7 @@ sections:
   - from-jekyll-seo-tag
   - upgrading
   - {name: release-history, c: details}
-last_modified_at: 2026-12-31T14:37:05+00:00
+last_modified_at: 2027-01-01T01:17:18+00:00
 ---
 # Migrate and upgrade
 

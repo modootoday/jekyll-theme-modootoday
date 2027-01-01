@@ -2,8 +2,7 @@ use std::fs;
 use std::time::{SystemTime, UNIX_EPOCH};
 
 use jekyll_modootoday_core::{
-    BuildConfig, ChangelogRelease, DirectoryItem, PageLayoutMeta, PostSummary, RoadmapItem,
-    ABI_VERSION,
+    BuildConfig, DirectoryItem, PageLayoutMeta, PostSummary, RoadmapItem, ABI_VERSION,
 };
 use jekyll_modootoday_render::build_site;
 use jekyll_modootoday_render::liquid_detect::needs_jekyll_fallback_for;
@@ -20,28 +19,20 @@ fn tmp_dir(label: &str) -> std::path::PathBuf {
     fs::create_dir_all(&p).unwrap();
     p
 }
-
 fn cfg(src: &str, dst: &str, diff_cache: bool) -> BuildConfig {
-    serde_json::from_value(serde_json::json!({
-        "source": src,
-        "destination": dst,
-        "title": "Acme",
-        "theme_shell": true,
-        "diff_cache": diff_cache,
-        "emit_search": false,
-    }))
-    .unwrap()
+    let v = serde_json::json!({"source": src, "destination": dst, "title": "Acme", "theme_shell": true, "diff_cache": diff_cache, "emit_search": false});
+    serde_json::from_value(v).unwrap()
 }
-
-fn page<'a>(title: &'a str, desc: &'a str, body: &'a str, nav: &'a SiteNav) -> ThemePage<'a> {
+fn page<'a>(t: &'a str, d: &'a str, body: &'a str, nav: &'a SiteNav) -> ThemePage<'a> {
+    let headings = &[];
     ThemePage {
         url: "/p/",
-        title,
-        description: desc,
+        title: t,
+        description: d,
         lang: "en",
         body_html: body,
         twin_rel: None,
-        headings: &[],
+        headings,
         nav,
         doc_feedback: false,
     }
@@ -87,46 +78,35 @@ fn directory_layout_hooks_xss_rejection_and_empty_state() {
     );
     let nav = SiteNav::default();
     let c = cfg(".", ".", false);
+    let mut directory_items = vec![DirectoryItem {
+        title: "Safe <App>".into(),
+        text: "Connects fast".into(),
+        url: "/apps/safe/".into(),
+        category: "Sync".into(),
+        tags: vec!["oauth".into()],
+        new_window: true,
+        ..Default::default()
+    }];
+    directory_items.extend(
+        [
+            ("JsEvil", "javascript:alert(1)"),
+            ("DataEvil", "data:text/html,boom"),
+            ("VbsEvil", "vbscript:msgbox(1)"),
+            ("UserInfoEvil", "https://user:pass@evil.example/"),
+            ("CtrlEvil", "/bad\npath"),
+        ]
+        .into_iter()
+        .map(|(t, u)| DirectoryItem {
+            title: t.into(),
+            url: u.into(),
+            ..Default::default()
+        }),
+    );
     let meta = PageLayoutMeta {
         layout: "directory".into(),
         preset: "integrations".into(),
         filter: "category".into(),
-        directory_items: vec![
-            DirectoryItem {
-                title: "Safe <App>".into(),
-                text: "Connects fast".into(),
-                url: "/apps/safe/".into(),
-                category: "Sync".into(),
-                tags: vec!["oauth".into()],
-                new_window: true,
-                ..Default::default()
-            },
-            DirectoryItem {
-                title: "JsEvil".into(),
-                url: "javascript:alert(1)".into(),
-                ..Default::default()
-            },
-            DirectoryItem {
-                title: "DataEvil".into(),
-                url: "data:text/html,boom".into(),
-                ..Default::default()
-            },
-            DirectoryItem {
-                title: "VbsEvil".into(),
-                url: "vbscript:msgbox(1)".into(),
-                ..Default::default()
-            },
-            DirectoryItem {
-                title: "UserInfoEvil".into(),
-                url: "https://user:pass@evil.example/".into(),
-                ..Default::default()
-            },
-            DirectoryItem {
-                title: "CtrlEvil".into(),
-                url: "/bad\npath".into(),
-                ..Default::default()
-            },
-        ],
+        directory_items,
         ..Default::default()
     };
     let html = render_layout_page(&page("Apps", "", "", &nav), &meta, &[], &c, "/sub");
@@ -169,20 +149,21 @@ fn archive_layout_groups_deterministically_and_handles_empty() {
     assert!(thtml.contains("mt-archive-count\">2<"));
     assert_strict_csp(&thtml);
 
-    let by_cat = PageLayoutMeta {
+    let mk = |b: &str| PageLayoutMeta {
         layout: "archive".into(),
-        archive_by: "categories".into(),
+        archive_by: b.into(),
         ..Default::default()
     };
-    let chtml = render_layout_page(&page("Cats", "", "", &nav), &by_cat, &posts, &c, "");
+    let chtml = render_layout_page(
+        &page("Cats", "", "", &nav),
+        &mk("categories"),
+        &posts,
+        &c,
+        "",
+    );
     assert!(chtml.contains("data-by=\"categories\""));
     assert!(chtml.find("id=\"categories-guide\"") < chtml.find("id=\"categories-release\""));
-
-    let by_yr = PageLayoutMeta {
-        layout: "archive".into(),
-        archive_by: "years".into(),
-        ..Default::default()
-    };
+    let by_yr = mk("years");
     let yhtml = render_layout_page(&page("Years", "", "", &nav), &by_yr, &posts, &c, "");
     assert!(yhtml.contains("data-by=\"years\""));
     assert!(yhtml.find("id=\"year-2026\"") < yhtml.find("id=\"year-2025\""));
@@ -217,14 +198,18 @@ fn changelog_and_roadmap_layouts_and_parser() {
         &c,
         "",
     );
-    assert!(cl_html.contains("mt-dx mt-dx-changelog"));
-    assert!(cl_html.contains("header class=\"mt-dx-head\""));
-    assert!(cl_html.contains("section class=\"mt-dx-release\""));
-    assert!(cl_html.contains("<time datetime=\"2027-01-01\">2027-01-01</time>"));
+    for s in [
+        "mt-dx mt-dx-changelog",
+        "header class=\"mt-dx-head\"",
+        "section class=\"mt-dx-release\"",
+        "<time datetime=\"2027-01-01\">2027-01-01</time>",
+        "Safe &lt;URL&gt;",
+    ] {
+        assert!(cl_html.contains(s), "{s}");
+    }
     for k in ["added", "changed", "fixed", "removed", "security"] {
         assert!(cl_html.contains(&format!("mt-dx-cat-{k}")), "missing {k}");
     }
-    assert!(cl_html.contains("Safe &lt;URL&gt;"));
     assert!(!cl_html.contains("javascript:"));
     assert_strict_csp(&cl_html);
 
@@ -253,26 +238,28 @@ fn changelog_and_roadmap_layouts_and_parser() {
         ..Default::default()
     };
     let rm_html = render_layout_page(&page("Roadmap", "Plan", "", &nav), &rm_meta, &[], &c, "");
-    assert!(rm_html.contains("mt-dx mt-dx-roadmap"));
-    assert!(rm_html.contains("mt-dx-col-now") && rm_html.contains("mt-dx-col-next"));
-    assert!(rm_html.contains("mt-dx-col-later"));
-    assert!(rm_html.contains("<span class=\"mt-dx-count\">1</span>"));
-    assert!(rm_html.contains("<span class=\"mt-dx-count\">0</span>"));
+    for s in [
+        "mt-dx mt-dx-roadmap",
+        "mt-dx-col-now",
+        "mt-dx-col-next",
+        "mt-dx-col-later",
+        "<span class=\"mt-dx-count\">1</span>",
+        "<span class=\"mt-dx-count\">0</span>",
+    ] {
+        assert!(rm_html.contains(s), "{s}");
+    }
     assert!(!rm_html.contains("SkipItem") && !rm_html.contains("u:p@evil.example"));
     assert_strict_csp(&rm_html);
-
-    let _ = ChangelogRelease::default();
     for lay in ["directory", "archive", "changelog", "roadmap"] {
-        assert!(!needs_jekyll_fallback_for(lay, "Plain body", true));
+        assert!(!needs_jekyll_fallback_for(lay, "Plain", true));
         assert!(needs_jekyll_fallback_for(lay, "{{ site.title }}", true));
-        assert!(needs_jekyll_fallback_for(lay, "Plain body", false));
+        assert!(needs_jekyll_fallback_for(lay, "Plain", false));
     }
 }
 
 #[test]
 fn warm_cache_preserves_post_metadata_across_incremental_rebuild() {
-    let src = tmp_dir("cache-src");
-    let dst = tmp_dir("cache-dst");
+    let (src, dst) = (tmp_dir("cache-src"), tmp_dir("cache-dst"));
     fs::create_dir_all(src.join("_posts")).unwrap();
     fs::write(
         src.join("_posts/2026-12-01-alpha.md"),
@@ -290,11 +277,17 @@ fn warm_cache_preserves_post_metadata_across_incremental_rebuild() {
     let a1 = fs::read_to_string(dst.join("archive/index.html")).unwrap();
     assert!(a1.contains("Cached Post") && a1.contains("id=\"tags-warm\""));
 
-    // Add a new unrelated page so global nav refreshes while the post stays cache-hit.
-    fs::write(src.join("about.md"), "---\ntitle: About\n---\nAbout.\n").unwrap();
+    // Edit only tags on warm cache (no new page) and verify archive taxonomy refreshes.
+    let post = src.join("_posts/2026-12-01-alpha.md");
+    fs::write(
+        &post,
+        "---\nlayout: post\ntitle: Cached Post\ndate: 2026-12-01\ntags: [fresh]\n---\nBody.\n",
+    )
+    .unwrap();
     let r2 = build_site(&c).unwrap();
     assert!(r2.stats.cached_pages >= 1, "expected warm cache hit");
     let a2 = fs::read_to_string(dst.join("archive/index.html")).unwrap();
-    assert!(a2.contains("Cached Post") && a2.contains("id=\"tags-warm\""));
-    let _ = (fs::remove_dir_all(src), fs::remove_dir_all(dst));
+    assert!(a2.contains("Cached Post") && a2.contains("id=\"tags-fresh\""));
+    assert!(!a2.contains("id=\"tags-warm\""));
+    let _ = (fs::remove_dir_all(&src), fs::remove_dir_all(&dst));
 }

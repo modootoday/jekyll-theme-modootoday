@@ -16,7 +16,7 @@ module Modootoday
           "warning" => "WARNING", "warn" => "WARNING", "caution" => "CAUTION",
           "danger" => "CAUTION", "error" => "CAUTION", "failure" => "CAUTION", "bug" => "CAUTION"
         }.freeze
-        COLON_OPEN_RE = /\A:::(note|tip|info|warning|danger|caution)(?:\[([^\]]*)\]|[ \t]+(\S[^\r\n]*))?[ \t]*\z/i
+        COLON_OPEN_RE = /\A:::(note|tip|info|warning|danger|caution)(?:\[([^\]]*)\][ \t]*|[ \t]+(\S[^\r\n]*)|[ \t]*)\z/i
 
         module_function
 

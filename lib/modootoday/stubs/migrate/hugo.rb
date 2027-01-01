@@ -8,7 +8,7 @@ module Modootoday
       # Converts Hugo Markdown (YAML --- or flat TOML +++ front matter, common shortcodes).
       module Hugo
         ALERT_NAMES = %w[notice callout hint note tip warning caution].freeze
-        SC_OPEN_RE = /\A\{\{<[ \t]*([a-zA-Z0-9_-]+)(?:[ \t]+([^>]*))?[ \t]*>\}\}[ \t]*\z/
+        SC_OPEN_RE = /\A\{\{<[ \t]*([a-zA-Z0-9_-]+)([^>\r\n]*)>\}\}[ \t]*\z/
         SC_CLOSE_RE = /\A\{\{<[ \t]*\/[ \t]*([a-zA-Z0-9_-]+)[ \t]*>\}\}[ \t]*\z/
         FENCE_RE = /\A {0,3}(`{3,}|~{3,})/
 
@@ -101,9 +101,9 @@ module Modootoday
             if (fm = line.match(FENCE_RE))
               fence = fence.nil? ? fm[1] : (fm[1][0] == fence[0] && fm[1].size >= fence.size && line.strip.chars.all?(fence[0]) ? nil : fence)
               out << line
-            elsif fence.nil? && (m = line.match(SC_OPEN_RE)) && ALERT_NAMES.include?(m[1].downcase)
+            elsif fence.nil? && (m = line.match(SC_OPEN_RE)) && (m[2].empty? || m[2].start_with?(" ", "\t")) && ALERT_NAMES.include?(m[1].downcase)
               name, open_line, block = m[1].downcase, i + 1, []
-              type, title = parse_alert_args(name, m[2].to_s)
+              type, title = parse_alert_args(name, m[2].strip)
               i += 1
               while i < lines.size && !((cm = lines[i].match(SC_CLOSE_RE)) && cm[1].downcase == name)
                 block << lines[i]

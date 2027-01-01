@@ -118,6 +118,14 @@ test("<section-builder> supports add, reorder, duplicate, remove, and preset swi
   assert.match(host.querySelector(".sb-out code").textContent, /c: pricing/);
 });
 
+test("stripUnsafe blocks HTML-split and reassembly Liquid bypasses; empty callout falls back", () => {
+  for (const evil of ["{<x>{ site.secret }<x>}", "{<x>% include evil.html %<x>}", "{}}{}} site.secret {{}{{}"]) {
+    const out = buildPageMarkdown({ title: evil, description: evil, preset: "docs", sections: [{ c: "callout", name: "c1", title: evil, variant: "info", items: [] }] });
+    assert.ok(!out.includes("{{") && !out.includes("}}") && !out.includes("{%") && !out.includes("%}"), `Liquid leaked in ${out}`);
+    assert.match(out, /> \[!NOTE\]\n> /);
+  }
+});
+
 test("static security scan finds zero forbidden sinks or host paths", () => {
   const files = [
     "../../../docs/assets/js/tools/section-builder-model.js",
