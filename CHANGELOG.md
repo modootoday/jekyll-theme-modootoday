@@ -6,6 +6,10 @@ The content rules have their own version header (`md-components v1`) in [RULES.m
 
 ## [Unreleased]
 
+### Added
+
+- Added multi-language OpenAPI SDK snippets with auth/header placeholders, Python literals, and Ruby QUERY; extracted openapi-controls.js (memory-only apikey-query auth, editable write bodies, copy response, redacted cURL); upgraded OpenAPI 3.1/3.2 webhooks rendering; added --openapi-diff=OLD:NEW breaking-change CLI; added stdlib --resume=FILE JSONResume v1.0.0 converter.
+
 ## [2.23.1] - 2027-01-01
 
 Visual: install pins update to `2.23.1` across docs home and install guides; no layout or stylesheet changes.
