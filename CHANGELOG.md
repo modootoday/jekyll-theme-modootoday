@@ -6,6 +6,12 @@ The content rules have their own version header (`md-components v1`) in [RULES.m
 
 ## [Unreleased]
 
+## [2.24.0] - 2027-01-02
+
+Visual: install pins update to `2.24.0` across docs home and install guides; docs pages for API specs, academic publishing, CLI, upgrade, and roadmap reflect the new OpenAPI and JSONResume options.
+
+2.24.0 expands the zero-plugin API portal and CV tooling while staying non-breaking on `md-components v1`. It upgrades multi-language OpenAPI SDK snippets with auth and header placeholders, valid Python literals (including `NaN` and `Inf`), `QUERY` support across Python and Ruby, and JSON `false` request bodies, and extracts `openapi-controls.js` to keep `openapi-try.js` well under its gzip budget while adding memory-only `apikey-query` auth, editable write bodies, response copy, and redacted cURL previews. It also brings full OpenAPI 3.1/3.2 `webhooks:` rendering (including webhooks-only specs and Kramdown heading anchors), adds the deterministic `--openapi-diff=OLD:NEW` breaking-change CLI with contravariant request, covariant response, and webhook-as-response checks, and ships the stdlib-only `--resume=FILE` JSONResume v1.0.0 converter for `layout: resume`.
+
 ### Added
 
 - Added multi-language OpenAPI SDK snippets with auth/header placeholders, Python literals, and Ruby QUERY; extracted openapi-controls.js (memory-only apikey-query auth, editable write bodies, copy response, redacted cURL); upgraded OpenAPI 3.1/3.2 webhooks rendering; added --openapi-diff=OLD:NEW breaking-change CLI; added stdlib --resume=FILE JSONResume v1.0.0 converter.
@@ -1427,7 +1433,8 @@ Internal development milestones, never released. They are all part of 1.0.0.
 - Example: `sass.silence_deprecations: [import]` for Dart Sass; `llms.txt` per language generated instead of hand-written.
 - Raw `<name>.md` copies in `_site` on GitHub Pages: caused by content files without front matter (rendered by `jekyll-optional-front-matter` and also copied). Front matter is now required and checked.
 
-[Unreleased]: https://github.com/modootoday/jekyll-theme-modootoday/compare/v2.23.1...HEAD
+[Unreleased]: https://github.com/modootoday/jekyll-theme-modootoday/compare/v2.24.0...HEAD
+[2.24.0]: https://github.com/modootoday/jekyll-theme-modootoday/releases/tag/v2.24.0
 [2.23.1]: https://github.com/modootoday/jekyll-theme-modootoday/releases/tag/v2.23.1
 [2.23.0]: https://github.com/modootoday/jekyll-theme-modootoday/releases/tag/v2.23.0
 [2.22.0]: https://github.com/modootoday/jekyll-theme-modootoday/releases/tag/v2.22.0
