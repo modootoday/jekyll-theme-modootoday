@@ -11,6 +11,15 @@ last_modified_at: 2027-01-01T15:59:21+00:00
 Every release, newest first, with the opening words of each change. The full entries, with the reasons and the decisions they cite, are in [CHANGELOG.md](https://github.com/modootoday/jekyll-theme-modootoday/blob/main/CHANGELOG.md); each version links its release on GitHub. To move a site to a newer release, read [Migrate and upgrade](../guides/upgrade.md). Feed readers can follow [this list as Atom](../changelog.xml), one entry per release, or [GitHub's releases feed](https://github.com/modootoday/jekyll-theme-modootoday/releases.atom).
 
 <!-- spec:docs-index:begin -->
+## 2.24
+
+### [2.24.0](https://github.com/modootoday/jekyll-theme-modootoday/releases/tag/v2.24.0) – 2027-01-02
+
+2.24.0 expands the zero-plugin API portal and CV tooling while staying non-breaking on `md-components v1`.
+
+- **Added (1)**
+  - Added multi-language OpenAPI SDK snippets with auth/header placeholders, Python literals …
+
 ## 2.23
 
 ### [2.23.1](https://github.com/modootoday/jekyll-theme-modootoday/releases/tag/v2.23.1) – 2027-01-01
