@@ -6,7 +6,7 @@ translation_of: true
 nav_order: 70
 title: 다중 프로토콜 API 명세
 description: 표준 라이브러리 Ruby만으로 OpenAPI 3.1 웹훅과 스키마, GraphQL SDL, AsyncAPI 문서에서 정적 md-components v1 참조 페이지를 생성하는 방법입니다.
-last_modified_at: 2026-12-24T13:59:07+00:00
+last_modified_at: 2027-01-02T03:19:45+00:00
 ---
 # 다중 프로토콜 API 명세
 

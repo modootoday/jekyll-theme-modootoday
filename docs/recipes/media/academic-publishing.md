@@ -2,7 +2,7 @@
 nav_order: 30
 title: Academic publishing
 description: Convert BibTeX or CSL-JSON bibliographies and Jupyter notebooks into static md-components v1 pages compatible with print paper mode and static MathML.
-last_modified_at: 2026-12-24T13:59:07+00:00
+last_modified_at: 2027-01-02T03:19:45+00:00
 ---
 # Academic publishing
 

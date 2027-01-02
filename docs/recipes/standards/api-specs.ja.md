@@ -6,7 +6,7 @@ translation_of: true
 nav_order: 70
 title: マルチプロトコル API 仕様
 description: 標準ライブラリ Ruby のみで OpenAPI 3.1 の Webhook とスキーマ、GraphQL SDL、AsyncAPI から静的参照ページを生成する手順です。
-last_modified_at: 2026-12-24T13:59:07+00:00
+last_modified_at: 2027-01-02T03:19:45+00:00
 ---
 # マルチプロトコル API 仕様
 
