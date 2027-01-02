@@ -6,6 +6,15 @@ The content rules have their own version header (`md-components v1`) in [RULES.m
 
 ## [Unreleased]
 
+### Added
+
+- Add full starter layout parity and serve --studio
+
+### Changed
+
+- Document starter layout parity and serve --studio
+- Refresh last_modified_at and source_revs
+
 ## [2.24.0] - 2027-01-02
 
 Visual: install pins update to `2.24.0` across docs home and install guides; docs pages for API specs, academic publishing, CLI, upgrade, and roadmap reflect the new OpenAPI and JSONResume options.
