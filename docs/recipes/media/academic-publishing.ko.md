@@ -6,7 +6,7 @@ translation_of: true
 nav_order: 30
 title: 학술 출판과 노트북
 description: BibTeX 또는 CSL-JSON 참고 문헌과 Jupyter 노트북을 print paper 모드 및 정적 MathML과 호환되는 md-components v1 정적 페이지로 변환합니다.
-last_modified_at: 2026-12-24T13:59:07+00:00
+last_modified_at: 2027-01-02T03:19:45+00:00
 ---
 # 학술 출판과 노트북
 

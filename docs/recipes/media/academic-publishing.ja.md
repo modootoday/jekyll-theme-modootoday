@@ -6,7 +6,7 @@ translation_of: true
 nav_order: 30
 title: 学術出版とノートブック
 description: BibTeX・CSL-JSON の参考文献と Jupyter ノートブックを print paper モードや静的 MathML 互換の静的ページへ変換する手順です。
-last_modified_at: 2026-12-24T13:59:07+00:00
+last_modified_at: 2027-01-02T03:19:45+00:00
 ---
 # 学術出版とノートブック
 

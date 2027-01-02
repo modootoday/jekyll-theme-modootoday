@@ -2,7 +2,7 @@
 nav_order: 70
 title: Multi-protocol API specs
 description: Generate static md-components v1 reference docs for OpenAPI 3.1 webhooks and schemas, GraphQL SDL, and AsyncAPI documents using stdlib-only Ruby.
-last_modified_at: 2026-12-24T13:59:07+00:00
+last_modified_at: 2027-01-02T03:19:45+00:00
 ---
 # Multi-protocol API specs
 
