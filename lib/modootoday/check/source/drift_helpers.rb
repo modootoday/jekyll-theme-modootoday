@@ -11,8 +11,8 @@ module Modootoday
         NATIVE_CLI_FLAGS = %w[
           abi-version baseurl config css-dir dest emit-feeds emit-vectors flat-urls freshness
           help host interval-ms lang llms-budget minify-html no-diff-cache no-feeds no-search
-          no-twins once out port preset report shard-depth site-url source theme-root theme-shell
-          title version
+          no-twins once out port preset report shard-depth site-url source studio theme-root
+          theme-shell title version
         ].freeze
 
         module_function
