@@ -116,12 +116,15 @@ fn render_shell(
     } else {
         site_title
     });
-    let extra = lm.and_then(|m| layouts::extra_css_for_layout(&m.layout));
+    let extra = lm.map_or(&[][..], |m| layouts::extra_css_for_layout(&m.layout));
     let (pa, head) = render_head_meta_ext(p, site_url, &b_raw, &b, preset, extra);
     let crumb = render_breadcrumb(p.nav, p.url, p.title, &b);
     let body = lm
-        .and_then(|m| layouts::dispatch_layout(p, m, posts, &b, &crumb))
-        .unwrap_or_else(|| render_default_body(p, cfg, &b_raw, &b, &crumb));
+        .and_then(|m| layouts::dispatch_layout(p, m, posts, &b_raw, &crumb))
+        .unwrap_or_else(|| {
+            let hero = lm.and_then(|m| m.hero.as_ref());
+            render_default_body(p, cfg, &b_raw, &b, &crumb, hero)
+        });
     format!(
         "<!doctype html><html lang=\"{l}\"{dir}{pa}><head><meta charset=\"utf-8\">\
          <meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><title>{t}</title>\

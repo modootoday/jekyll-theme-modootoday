@@ -4,6 +4,65 @@ use super::super::ThemePage;
 use super::post::{list_val, unq};
 use super::safe_href;
 
+/// Returns `(preset, default_filter)` for directory alias layouts.
+pub(crate) fn directory_alias_defaults(layout: &str) -> Option<(&'static str, &'static str)> {
+    match layout.trim() {
+        "events" => Some(("events", "")),
+        "integrations" => Some(("integrations", "category")),
+        "jobs" => Some(("jobs", "department")),
+        "portfolio" => Some(("portfolio", "tags")),
+        "sponsors" => Some(("sponsors", "tier")),
+        "team" => Some(("team", "group")),
+        _ => None,
+    }
+}
+
+pub(crate) fn is_dir_layout(layout: &str) -> bool {
+    layout == "directory" || directory_alias_defaults(layout).is_some()
+}
+
+pub(crate) fn parse_top(m: &mut PageLayoutMeta, k: &str, rv: &str) -> &'static str {
+    if super::marketing::is_marketing_layout(&m.layout) {
+        if let Some(s) = super::marketing::parse::parse_top(m, k, rv) {
+            return s;
+        }
+    }
+    if super::detail::is_detail_layout(&m.layout) {
+        if let Some(s) = super::detail::parse::parse_top(m, k, rv) {
+            return s;
+        }
+    }
+    let v = unq(rv);
+    match k {
+        "variant" => m.variant = v,
+        "featured" => m.featured = v.eq_ignore_ascii_case("true"),
+        "kicker" => m.kicker = v,
+        "list_title" => m.list_title = v,
+        "show_excerpts" => m.show_excerpts = v.eq_ignore_ascii_case("true"),
+        "per_page" => m.per_page = v.parse().unwrap_or(0),
+        "archive_url" => m.archive_url = v,
+        "secondary" => m.secondary = v.parse().ok(),
+        "latest" => m.latest = v.parse().ok(),
+        "category" => m.category = v,
+        "tag" => m.tag = v,
+        "archive" => m.archive_by = v,
+        "filter" => m.filter = v,
+        "preset" => m.preset = v,
+        "hero" => return "hero",
+        "cards" => return "cards",
+        "items" => return "items",
+        "releases" => return "releases",
+        "news_sections" => {
+            if !rv.trim().is_empty() {
+                m.news_sections = list_val(rv);
+            }
+            return "news_sections";
+        }
+        _ => {}
+    }
+    ""
+}
+
 pub(crate) fn apply_dir_item(it: &mut DirectoryItem, k: &str, raw_v: &str) -> &'static str {
     let v = unq(raw_v);
     match k {

@@ -1,7 +1,42 @@
-use jekyll_modootoday_core::{PageLayoutMeta, PostSummary};
+use jekyll_modootoday_core::{escape_html, PageLayoutMeta, PostSummary};
 
 use super::super::ThemePage;
-use super::{norm_variant, render_card, safe_href};
+use super::hub::safe_link;
+use super::{norm_variant, safe_href};
+
+/// Renders a single post card matching `_includes/modootoday/blog/card.html` hooks.
+pub(crate) fn render_card(
+    p: &PostSummary,
+    base: &str,
+    heading: &str,
+    featured: bool,
+    show_excerpt: bool,
+) -> String {
+    let cls = if featured {
+        "mt-post-card mt-post-featured"
+    } else {
+        "mt-post-card"
+    };
+    let h = if heading == "h2" { "h2" } else { "h3" };
+    let link = safe_link(&p.title, &p.url, false, base);
+    let date = if p.date.is_empty() {
+        String::new()
+    } else {
+        let d = escape_html(&p.date);
+        format!("<time class=\"mt-post-date\" datetime=\"{d}\">{d}</time>")
+    };
+    let ex = if show_excerpt && !p.excerpt.is_empty() {
+        format!(
+            "<p class=\"mt-post-excerpt\">{}</p>",
+            escape_html(&p.excerpt)
+        )
+    } else {
+        String::new()
+    };
+    format!(
+        "<article class=\"{cls}\"><{h} class=\"mt-post-title\">{link}</{h}>{date}{ex}</article>"
+    )
+}
 
 /// Filters posts by optional `category` and `tag` front matter values.
 fn filter_posts<'a>(posts: &'a [PostSummary], cat: &str, tag: &str) -> Vec<&'a PostSummary> {

@@ -1,5 +1,7 @@
 use serde::{Deserialize, Serialize};
 
+use crate::layout_ext::{DetailMeta, HeroImage, MarketingMeta};
+
 /// Action link inside a `home` layout hero header.
 #[derive(Debug, Clone, Default, Serialize, Deserialize, PartialEq, Eq)]
 pub struct HeroAction {
@@ -18,6 +20,8 @@ pub struct HeroSpec {
     pub text: String,
     #[serde(default)]
     pub actions: Vec<HeroAction>,
+    #[serde(default)]
+    pub image: Option<HeroImage>,
 }
 
 /// Card entry inside `_layouts/hub.html` (`ul.mt-dx-cards`).
@@ -119,4 +123,6 @@ pub struct PageLayoutMeta {
     pub directory_items: Vec<DirectoryItem>,
     pub releases: Vec<ChangelogRelease>,
     pub roadmap_items: Vec<RoadmapItem>,
+    pub marketing: MarketingMeta,
+    pub detail: DetailMeta,
 }

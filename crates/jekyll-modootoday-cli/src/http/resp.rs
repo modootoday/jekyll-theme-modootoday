@@ -1,5 +1,5 @@
 use std::fs;
-use std::io::Write;
+use std::io::{BufRead, Write};
 use std::net::TcpStream;
 
 use jekyll_modootoday_core::{EngineError, SafeRoot};
@@ -9,6 +9,40 @@ use super::util::{inject_reload_script, mime_type};
 
 const CSP: &str = "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'self'";
 const MAX_SERVE_BYTES: u64 = 16 * 1024 * 1024;
+
+pub(crate) fn read_req_headers(reader: &mut impl BufRead) -> (String, String, Option<String>) {
+    let (mut enc, mut host, mut origin) = (String::new(), None::<String>, None::<String>);
+    for _ in 0..64 {
+        let mut hline = String::new();
+        if reader.read_line(&mut hline).unwrap_or(0) == 0 {
+            break;
+        }
+        let h = hline.trim_end_matches(['\r', '\n']);
+        if h.is_empty() {
+            break;
+        }
+        if let Some((k, v)) = h.split_once(':') {
+            let kn = k.trim();
+            if kn.eq_ignore_ascii_case("accept-encoding") {
+                if !enc.is_empty() {
+                    enc.push(',');
+                }
+                enc.push_str(v.trim());
+            } else if kn.eq_ignore_ascii_case("host") {
+                host = Some(match host {
+                    None => v.trim().to_owned(),
+                    Some(_) => "\x01DUP".to_owned(),
+                });
+            } else if kn.eq_ignore_ascii_case("origin") {
+                origin = Some(match origin {
+                    None => v.trim().to_owned(),
+                    Some(_) => "\x01DUP".to_owned(),
+                });
+            }
+        }
+    }
+    (enc, host.unwrap_or_default(), origin)
+}
 
 pub(crate) fn send_file(
     stream: &mut TcpStream,

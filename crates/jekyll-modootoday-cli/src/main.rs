@@ -11,6 +11,7 @@ mod config_read;
 mod flags;
 mod http;
 mod serve;
+mod serve_watch;
 mod watch;
 
 use std::io::Write;

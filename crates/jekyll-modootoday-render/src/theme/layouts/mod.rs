@@ -1,15 +1,19 @@
 pub mod blog;
+pub mod detail;
 pub mod docs_extra;
+pub mod hero;
 pub mod home;
 pub mod hub;
 pub mod listing;
+pub mod marketing;
 pub mod news;
 pub mod parse;
 pub mod post;
 
 use jekyll_modootoday_core::{escape_html, PageLayoutMeta, PostSummary};
 
-use self::hub::safe_link;
+pub(crate) use self::blog::render_card;
+use self::hub::is_dir_layout;
 use super::ThemePage;
 
 /// Validates a URL against unsafe schemes (`javascript:`, `data:`, `vbscript:`) and control chars.
@@ -40,13 +44,28 @@ pub fn safe_href(raw: &str, base: &str) -> Option<String> {
     Some(escape_html(&format!("{base}{sep}{s}")))
 }
 
-/// Returns the optional layout-specific stylesheet relative path (under `/assets/css/`).
-pub fn extra_css_for_layout(layout: &str) -> Option<&'static str> {
+/// Validates media/form resource URLs: `http://`, `https://`, or relative only (no `mailto:`, `#`, `?`).
+pub(crate) fn safe_resource_href(raw: &str, base: &str) -> Option<String> {
+    let s = raw.trim();
+    if s.is_empty() || s.starts_with(['#', '?']) || s.to_ascii_lowercase().starts_with("mailto:") {
+        return None;
+    }
+    safe_href(s, base)
+}
+
+/// Returns optional layout-specific stylesheet relative paths (under `/assets/css/`).
+pub fn extra_css_for_layout(layout: &str) -> &'static [&'static str] {
     match layout.trim() {
-        "hub" | "changelog" | "roadmap" => Some("modootoday-docs-extra.css"),
-        "blog" | "news" | "archive" => Some("modootoday-blog.css"),
-        "directory" => Some("modootoday-directory.css"),
-        _ => None,
+        "hub" | "changelog" | "roadmap" => &["modootoday-docs-extra.css"],
+        "blog" | "news" | "archive" => &["modootoday-blog.css"],
+        l if is_dir_layout(l) => &["modootoday-directory.css"],
+        "pricing" => &[
+            "modootoday-marketing.css",
+            "modootoday/showcase/pricing.css",
+        ],
+        l if marketing::is_marketing_layout(l) => &["modootoday-marketing.css"],
+        l if detail::is_detail_layout(l) => &["modootoday-detail.css"],
+        _ => &[],
     }
 }
 
@@ -57,7 +76,13 @@ pub fn main_classes(layout: &str) -> &'static str {
         "hub" => "mt-dx mt-dx-hub",
         "changelog" => "mt-dx mt-dx-changelog",
         "roadmap" => "mt-dx mt-dx-roadmap",
-        "directory" => "mt-shell-wide mt-dir-page",
+        l if is_dir_layout(l) => "mt-shell-wide mt-dir-page",
+        "brand" => "mt-mk mt-mk-brand",
+        "contact" => "mt-mk mt-mk-contact",
+        "download" => "mt-mk mt-mk-download",
+        "feature" => "mt-mk mt-mk-feature",
+        "links" => "mt-mk mt-mk-links",
+        "pricing" => "mt-mk mt-mk-pricing",
         _ => "mt-doc-main mt-main",
     }
 }
@@ -86,40 +111,6 @@ pub(crate) fn norm_variant(v: &str) -> &'static str {
     }
 }
 
-/// Renders a single post card matching `_includes/modootoday/blog/card.html` hooks.
-pub(crate) fn render_card(
-    p: &PostSummary,
-    base: &str,
-    heading: &str,
-    featured: bool,
-    show_excerpt: bool,
-) -> String {
-    let cls = if featured {
-        "mt-post-card mt-post-featured"
-    } else {
-        "mt-post-card"
-    };
-    let h = if heading == "h2" { "h2" } else { "h3" };
-    let link = safe_link(&p.title, &p.url, false, base);
-    let date = if p.date.is_empty() {
-        String::new()
-    } else {
-        let d = escape_html(&p.date);
-        format!("<time class=\"mt-post-date\" datetime=\"{d}\">{d}</time>")
-    };
-    let ex = if show_excerpt && !p.excerpt.is_empty() {
-        format!(
-            "<p class=\"mt-post-excerpt\">{}</p>",
-            escape_html(&p.excerpt)
-        )
-    } else {
-        String::new()
-    };
-    format!(
-        "<article class=\"{cls}\"><{h} class=\"mt-post-title\">{link}</{h}>{date}{ex}</article>"
-    )
-}
-
 /// Dispatches inner `<main>` HTML for standalone theme-shell parity layouts.
 pub fn dispatch_layout(
     page: &ThemePage<'_>,
@@ -133,14 +124,25 @@ pub fn dispatch_layout(
         "hub" => hub::render(page, meta, base),
         "blog" => blog::render(page, meta, posts, base, crumb),
         "news" => news::render(page, meta, posts, base),
-        "directory" => listing::render_directory(page, meta, base),
+        "directory" | "events" | "integrations" | "jobs" | "portfolio" | "sponsors" | "team" => {
+            listing::render_directory(page, meta, base)
+        }
         "archive" => listing::render_archive(page, meta, posts, base, crumb),
         "changelog" => docs_extra::render_changelog(page, meta, base),
         "roadmap" => docs_extra::render_roadmap(page, meta, base),
+        l if marketing::is_marketing_layout(l) => marketing::render(page, meta, base),
+        l if detail::is_detail_layout(l) => detail::render(page, meta, base),
         _ => return None,
+    };
+    let hh = if meta.layout.trim() == "home" {
+        String::new()
+    } else {
+        meta.hero
+            .as_ref()
+            .map_or_else(String::new, |h| hero::render_hero(h, base))
     };
     let cls = main_classes(&meta.layout);
     Some(format!(
-        "<div class=\"mt-layout\"><main id=\"mt-content\" class=\"{cls}\">{inner}</main></div>"
+        "<div class=\"mt-layout\"><main id=\"mt-content\" class=\"{cls}\">{hh}{inner}</main></div>"
     ))
 }
