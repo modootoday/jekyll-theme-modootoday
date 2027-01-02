@@ -1,21 +1,23 @@
 ---
 id: plan:modootoday/20270101070002
-title: "v2.25.0 — Option C (Staged Draft): Rust full starter parity and local studio DX"
-status: draft
+title: "v2.25.0 — Rust full starter parity and local studio DX"
+status: archived
 created: 2027-01-01T07:00:02Z
-updated: 2027-01-01T07:00:02Z
+updated: 2027-01-02T06:11:00Z
 rel:
-  governs: [crates/jekyll-modootoday-render, crates/jekyll-modootoday-cli, _layouts, schemas]
-  depends_on: [plan:modootoday/20270101070000]
+  governs: [crates/jekyll-modootoday-core, crates/jekyll-modootoday-render, crates/jekyll-modootoday-cli]
+  depends_on: [plan:modootoday/20270101070000, adr:modootoday/20270102055000]
 ---
 
-# v2.25.0 Plan (Draft) — Rust Full Starter Parity & Studio DX
+# v2.25.0 Plan — Rust Full Starter Parity & Studio DX
 
-Staged for a future release after `v2.23.0`. Not implemented or archived in `v2.23.0`.
+Active plan for `v2.25.0` (SemVer MINOR). Governed by `adr:modootoday/20270102055000`.
 
-## Proposed Scope
+## Scope
 
-1. **Rust `--theme-shell` marketing 6 parity:** Achieve byte/structural parity for `showcase`, `brand-strip`, `pricing`, `cta`, `hero`, and `gallery` layouts/sections.
-2. **Rust `--theme-shell` detail 5 parity:** Achieve parity for `software`, `article`, `changelog`, `faq`, and `status` detail layouts.
-3. **Directory aliases 6 & global `hero:` parity:** Support all six directory alias variants and global `hero:` front matter rendering in `jekyll-modootoday-render` without regressing `ABI_VERSION = 1`.
-4. **Loopback-only `serve --studio` / VS Code `md-components v1` diagnostics:** Add an opt-in, localhost-only live diagnostics/preview bridge in `jekyll-modootoday-cli` (no external network bindings, strict origin/CSRF checks) surfacing `md-components v1` schema and drift diagnostics in editors.
+1. **Additive `ABI_VERSION = 1` core types (`crates/jekyll-modootoday-core/src/layout_ext.rs`):** Add `HeroImage`, `BrandColor`, `DownloadItem`, `ContactEntry`, `ContactForm`, `FeatureItem`, `PricingPlan`, `MarketingMeta`, `DetailLink`, and `DetailMeta` with `#[serde(default)]`.
+2. **Rust `--theme-shell` marketing 6 parity:** Support actual theme layouts `brand`, `contact`, `download`, `feature`, `links`, and `pricing` (`modootoday-marketing.css`, plus `modootoday/showcase/pricing.css` for `pricing`).
+3. **Rust `--theme-shell` detail base + 5 kinds parity:** Support `detail`, `project`, `case-study`, `job`, `event`, and `episode` (`modootoday-detail.css`).
+4. **Directory aliases 6 & global `hero:` parity:** Support `events`, `integrations`, `jobs`, `portfolio`, `sponsors`, and `team` (`modootoday-directory.css`), plus native `hero:` (with `hero.image`) across all layouts when `theme_shell` is active.
+5. **Loopback-only `serve --studio` diagnostics bridge:** Opt-in `--studio` mode on `jekyll-modootoday serve` exposing `/__mt_studio/*` (JSON, SARIF, SSE, strict-CSP dashboard) with loopback `Host`/`Origin` CSRF/DNS-rebinding defenses and `md-components v1` source lints.
+6. **Tests, EN/KO/JA docs, independent `router-verifier` audit, and `v2.25.0` release.**

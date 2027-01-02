@@ -79,13 +79,9 @@ pub(crate) fn kv_pairs(item: &str) -> Vec<(String, String)> {
     }
 }
 
-/// Optional layout metadata extracted only when `theme_shell` uses a parity layout.
-pub(crate) fn maybe_layout_meta(
-    yaml: &str,
-    layout: &str,
-    theme_shell: bool,
-) -> Option<PageLayoutMeta> {
-    (theme_shell && is_parity_layout(layout)).then(|| parse_layout_meta(yaml, layout))
+pub(crate) fn maybe_layout_meta(yaml: &str, layout: &str, on: bool) -> Option<PageLayoutMeta> {
+    (on && (is_parity_layout(layout) || crate::liquid_detect::hero_is_native(yaml)))
+        .then(|| parse_layout_meta(yaml, layout))
 }
 
 /// Extracts a `PostSummary` for pages under `_posts/` or with `layout: post`.

@@ -1,5 +1,10 @@
 mod encoding;
 mod resp;
+pub(crate) mod studio;
+pub(crate) mod studio_diag;
+mod studio_lint;
+mod studio_lint_rules;
+mod studio_sse;
 mod util;
 
 use std::io::{BufRead, BufReader, Read};
@@ -9,7 +14,9 @@ use std::time::Duration;
 
 use jekyll_modootoday_core::{EngineError, SafeRoot};
 
-use self::resp::{fallback_html, send_file, send_resp};
+use self::resp::{fallback_html, read_req_headers, send_file, send_resp};
+use self::studio::handle_studio;
+use self::studio_diag::StudioState;
 use self::util::{percent_decode, resolve_rel, serve_sse, strip_baseurl, RELOAD_JS};
 
 pub(crate) fn handle_connection(
@@ -17,6 +24,7 @@ pub(crate) fn handle_connection(
     root: &SafeRoot,
     baseurl: &str,
     gen: &AtomicU64,
+    studio: Option<&StudioState>,
 ) {
     let _ = stream.set_read_timeout(Some(Duration::from_secs(5)));
     let Ok(rs) = stream.try_clone() else { return };
@@ -25,25 +33,7 @@ pub(crate) fn handle_connection(
     if reader.read_line(&mut line).unwrap_or(0) == 0 {
         return;
     }
-    let mut accept_enc = String::new();
-    for _ in 0..64 {
-        let mut hline = String::new();
-        if reader.read_line(&mut hline).unwrap_or(0) == 0 {
-            break;
-        }
-        let h = hline.trim_end_matches(['\r', '\n']);
-        if h.is_empty() {
-            break;
-        }
-        if let Some((k, v)) = h.split_once(':') {
-            if k.trim().eq_ignore_ascii_case("accept-encoding") {
-                if !accept_enc.is_empty() {
-                    accept_enc.push(',');
-                }
-                accept_enc.push_str(v.trim());
-            }
-        }
-    }
+    let (accept_enc, host_hdr, origin_hdr) = read_req_headers(&mut reader);
     let mut parts = line.split_whitespace();
     let method = parts.next().unwrap_or("");
     let raw_target = parts.next().unwrap_or("/");
@@ -64,6 +54,25 @@ pub(crate) fn handle_connection(
         .next()
         .unwrap_or(raw_target);
     let stripped = strip_baseurl(path_only, baseurl);
+    if stripped == "/__mt_studio" || stripped.starts_with("/__mt_studio/") {
+        return match studio {
+            Some(state) => handle_studio(
+                &mut stream,
+                method,
+                stripped,
+                &host_hdr,
+                origin_hdr.as_deref(),
+                state,
+            ),
+            None => send_resp(
+                &mut stream,
+                "404 Not Found",
+                "text/plain; charset=utf-8",
+                method,
+                b"not found",
+            ),
+        };
+    }
     if stripped == "/__mt_reload" {
         return serve_sse(stream, gen);
     }

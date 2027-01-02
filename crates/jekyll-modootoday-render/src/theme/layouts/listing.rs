@@ -3,23 +3,23 @@ use std::collections::BTreeMap;
 use jekyll_modootoday_core::{escape_html, PageLayoutMeta, PostSummary};
 
 use super::super::ThemePage;
-use super::hub::safe_link;
+use super::hub::{directory_alias_defaults, safe_link};
 use super::slugify;
-
-fn p_opt(cls: &str, val: &str) -> String {
-    let t = val.trim();
-    if t.is_empty() {
-        String::new()
-    } else {
-        format!("<p class=\"{cls}\">{}</p>", escape_html(t))
-    }
-}
 
 /// Renders `_layouts/directory.html` parity markup (`mt-dir`, card grid, preset/filter hooks).
 pub fn render_directory(page: &ThemePage<'_>, meta: &PageLayoutMeta, base: &str) -> String {
-    let ps = slugify(&meta.preset);
+    let (ap, af) = directory_alias_defaults(&meta.layout).unwrap_or(("", ""));
+    let ps = slugify(if meta.preset.trim().is_empty() {
+        ap
+    } else {
+        &meta.preset
+    });
     let pre = if ps.is_empty() { "cards" } else { &ps };
-    let flt = meta.filter.trim();
+    let flt = if meta.filter.trim().is_empty() {
+        af
+    } else {
+        meta.filter.trim()
+    };
     let fa = if flt.is_empty() {
         String::new()
     } else {
@@ -48,6 +48,14 @@ pub fn render_directory(page: &ThemePage<'_>, meta: &PageLayoutMeta, base: &str)
                 .into_iter()
                 .find(|s| !s.trim().is_empty())
                 .unwrap_or(&it.role),
+        };
+        let p_opt = |c, v: &str| {
+            let t = v.trim();
+            if t.is_empty() {
+                String::new()
+            } else {
+                format!("<p class=\"{c}\">{}</p>", escape_html(t))
+            }
         };
         let (hd, mh, th) = (
             safe_link(&it.title, &it.url, it.new_window, base),

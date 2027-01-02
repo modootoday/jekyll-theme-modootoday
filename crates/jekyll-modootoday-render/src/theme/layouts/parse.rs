@@ -2,57 +2,13 @@ use jekyll_modootoday_core::{
     ChangelogRelease, DirectoryItem, HeroAction, HubCard, PageLayoutMeta, RoadmapItem,
 };
 
+use super::detail::parse as dt_parse;
 use super::docs_extra::{apply_release, apply_roadmap, push_release_item};
-use super::home::parse_hero;
-use super::hub::apply_dir_item;
-use super::post::{apply_card, feed_item, list_val, push_if, unq};
-
-pub const LAYOUT_NAMES: &[&str] = &[
-    "home",
-    "hub",
-    "blog",
-    "news",
-    "directory",
-    "archive",
-    "changelog",
-    "roadmap",
-];
-
-pub fn is_parity_layout(layout: &str) -> bool {
-    LAYOUT_NAMES.contains(&layout.trim())
-}
-
-fn parse_top(m: &mut PageLayoutMeta, k: &str, rv: &str) -> &'static str {
-    let v = unq(rv);
-    match k {
-        "variant" => m.variant = v,
-        "featured" => m.featured = v.eq_ignore_ascii_case("true"),
-        "kicker" => m.kicker = v,
-        "list_title" => m.list_title = v,
-        "show_excerpts" => m.show_excerpts = v.eq_ignore_ascii_case("true"),
-        "per_page" => m.per_page = v.parse().unwrap_or(0),
-        "archive_url" => m.archive_url = v,
-        "secondary" => m.secondary = v.parse().ok(),
-        "latest" => m.latest = v.parse().ok(),
-        "category" => m.category = v,
-        "tag" => m.tag = v,
-        "archive" => m.archive_by = v,
-        "filter" => m.filter = v,
-        "preset" => m.preset = v,
-        "hero" => return "hero",
-        "cards" => return "cards",
-        "items" => return "items",
-        "releases" => return "releases",
-        "news_sections" => {
-            if !rv.trim().is_empty() {
-                m.news_sections = list_val(rv);
-            }
-            return "news_sections";
-        }
-        _ => {}
-    }
-    ""
-}
+use super::hero::parse_hero;
+pub use super::home::is_parity_layout;
+use super::hub::{apply_dir_item, directory_alias_defaults, is_dir_layout, parse_top};
+use super::marketing::parse as mk_parse;
+use super::post::{apply_card, feed_item, push_if, unq};
 
 fn c_app(c: &mut HubCard, k: &str, v: &str) -> &'static str {
     apply_card(c, k, unq(v));
@@ -69,12 +25,14 @@ pub fn parse_layout_meta(yaml: &str, layout: &str) -> PageLayoutMeta {
         layout: layout.trim().into(),
         ..Default::default()
     };
+    if let Some((preset, filter)) = directory_alias_defaults(&m.layout) {
+        (m.preset, m.filter) = (preset.into(), filter.into());
+    }
     let (mut sec, mut in_a, mut cur) = ("", false, ("", 0usize));
-    let mut act: Option<HeroAction> = None;
-    let mut card: Option<HubCard> = None;
-    let mut dir: Option<DirectoryItem> = None;
-    let mut rm: Option<RoadmapItem> = None;
+    let (mut act, mut card): (Option<HeroAction>, Option<HubCard>) = (None, None);
+    let (mut dir, mut rm): (Option<DirectoryItem>, Option<RoadmapItem>) = (None, None);
     let mut rel: Option<ChangelogRelease> = None;
+    let (mut mk_st, mut dt_st) = (mk_parse::MkState::default(), dt_parse::DtState::default());
     macro_rules! flush {
         () => {{
             if let Some(h) = m.hero.as_mut() {
@@ -86,6 +44,8 @@ pub fn parse_layout_meta(yaml: &str, layout: &str) -> PageLayoutMeta {
             push_if(&mut m.directory_items, &mut dir, |x| !x.title.is_empty());
             push_if(&mut m.roadmap_items, &mut rm, |x| !x.title.is_empty());
             push_if(&mut m.releases, &mut rel, |x| !x.version.is_empty());
+            mk_st.flush(&mut m);
+            dt_st.flush(&mut m);
         }};
     }
     for raw in yaml.lines() {
@@ -93,7 +53,7 @@ pub fn parse_layout_meta(yaml: &str, layout: &str) -> PageLayoutMeta {
         if t.is_empty() || t.starts_with('#') {
             continue;
         }
-        if !raw.starts_with(' ') {
+        if !raw.starts_with([' ', '\t']) {
             flush!();
             (in_a, cur) = (false, ("", 0));
             sec = t
@@ -102,45 +62,60 @@ pub fn parse_layout_meta(yaml: &str, layout: &str) -> PageLayoutMeta {
             continue;
         }
         let i = raw.len() - raw.trim_start().len();
-        macro_rules! fd {
-            ($sl:expr, $out:expr, $ok:expr, $ap:expr, $sb:expr) => {
-                feed_item(&mut cur, t, i, $sl, $out, $ok, $ap, $sb)
-            };
+        if sec.starts_with("mk_") {
+            mk_parse::feed(sec, t, i, &mut m, &mut mk_st);
+            continue;
         }
-        match (sec, m.layout.as_str()) {
-            ("hero", _) => parse_hero(&mut m, t, &mut in_a, &mut act),
-            ("cards", _) => fd!(
+        if sec.starts_with("dt_") {
+            dt_parse::feed(sec, t, &mut m, &mut dt_st);
+            continue;
+        }
+        match sec {
+            "hero" => parse_hero(&mut m, t, &mut in_a, &mut act),
+            "cards" => feed_item(
+                &mut cur,
+                t,
+                i,
                 &mut card,
                 &mut m.cards,
                 |x| !x.title.is_empty(),
                 c_app,
-                noop
+                noop,
             ),
-            ("news_sections", _) => {
+            "news_sections" => {
                 if let Some(x) = t.strip_prefix("- ") {
                     m.news_sections.push(unq(x));
                 }
             }
-            ("items", "directory") => fd!(
+            "items" if is_dir_layout(&m.layout) => feed_item(
+                &mut cur,
+                t,
+                i,
                 &mut dir,
                 &mut m.directory_items,
                 |x| !x.title.is_empty(),
                 apply_dir_item,
-                d_sub
+                d_sub,
             ),
-            ("items", "roadmap") => fd!(
+            "items" if m.layout == "roadmap" => feed_item(
+                &mut cur,
+                t,
+                i,
                 &mut rm,
                 &mut m.roadmap_items,
                 |x| !x.title.is_empty(),
                 apply_roadmap,
-                noop
+                noop,
             ),
-            ("releases", _) => fd!(
+            "releases" => feed_item(
+                &mut cur,
+                t,
+                i,
                 &mut rel,
                 &mut m.releases,
                 |x| !x.version.is_empty(),
                 apply_release,
-                push_release_item
+                push_release_item,
             ),
             _ => {}
         }

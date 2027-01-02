@@ -83,6 +83,7 @@ fn home_and_hub_layouts_emit_expected_hooks_and_escape_html() {
         hero: Some(HeroSpec {
             title: "Ship <Fast>".to_owned(),
             text: "Plain Markdown".to_owned(),
+            image: None,
             actions: vec![
                 HeroAction {
                     label: "Start".to_owned(),
@@ -210,13 +211,10 @@ fn blog_variants_empty_state_and_news_sections() {
     assert!(n_html.contains("data-part=\"secondary\""));
     assert!(n_html.contains("data-part=\"latest\""));
     assert!(n_html.contains("data-category=\"policy\""));
-    assert_eq!(
-        extra_css_for_layout("hub"),
-        Some("modootoday-docs-extra.css")
-    );
-    assert_eq!(extra_css_for_layout("blog"), Some("modootoday-blog.css"));
-    assert_eq!(extra_css_for_layout("news"), Some("modootoday-blog.css"));
-    assert_eq!(extra_css_for_layout("doc"), None);
+    assert_eq!(extra_css_for_layout("hub"), &["modootoday-docs-extra.css"]);
+    assert_eq!(extra_css_for_layout("blog"), &["modootoday-blog.css"]);
+    assert_eq!(extra_css_for_layout("news"), &["modootoday-blog.css"]);
+    assert_eq!(extra_css_for_layout("doc"), &[] as &[&str]);
 }
 
 #[test]

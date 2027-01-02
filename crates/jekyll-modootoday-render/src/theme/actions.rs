@@ -1,18 +1,18 @@
-use jekyll_modootoday_core::{escape_html, BuildConfig};
+use jekyll_modootoday_core::{escape_html, BuildConfig, HeroSpec};
 
 use super::chrome::allowlisted_preset;
 use super::feedback::{render_doc_feedback, url_encode};
 use super::ThemePage;
 use crate::standalone::pages::{canonical_link, core_css_links};
 
-/// Builds head metadata tags plus an optional layout stylesheet (`modootoday-docs-extra.css`, `modootoday-blog.css`).
+/// Builds head metadata tags plus optional layout stylesheets (`modootoday-docs-extra.css`, etc.).
 pub(crate) fn render_head_meta_ext(
     p: &ThemePage<'_>,
     site_url: &str,
     b_raw: &str,
     b: &str,
     preset: &str,
-    extra_css: Option<&str>,
+    extra_css: &[&str],
 ) -> (String, String) {
     let (preset_attr, preset_css) = allowlisted_preset(preset).map_or_else(
         || (String::new(), String::new()),
@@ -37,9 +37,10 @@ pub(crate) fn render_head_meta_ext(
     });
     let canon = canonical_link(site_url, b_raw, p.url);
     let css = core_css_links(b);
-    let lay_css = extra_css.map_or_else(String::new, |s| {
-        format!("<link rel=\"stylesheet\" href=\"{b}/assets/css/{s}\">")
-    });
+    let lay_css: String = extra_css
+        .iter()
+        .map(|s| format!("<link rel=\"stylesheet\" href=\"{b}/assets/css/{s}\">"))
+        .collect();
     (
         preset_attr,
         format!("{desc}{canon}{alt}{css}{lay_css}{preset_css}"),
@@ -95,21 +96,23 @@ pub(crate) fn push_theme_cfg_digest(buf: &mut Vec<u8>, cfg: &BuildConfig) {
     pv(buf, &cfg.open_in);
 }
 
-/// Renders the default `doc` layout body (sidebar, breadcrumb, actions, article, feedback, pager, TOC).
+/// Renders the default `doc` layout body with optional global hero above the article.
 pub(crate) fn render_default_body(
     p: &ThemePage<'_>,
     cfg: Option<&BuildConfig>,
     b_raw: &str,
     b: &str,
     crumb: &str,
+    hero: Option<&HeroSpec>,
 ) -> String {
     let (act, fb) = render_page_extras(p, cfg, b_raw);
     let sb = super::chrome::render_sidebar(p.nav, p.url, b);
     let toc = super::chrome::render_toc(p.headings);
     let pg = super::chrome::render_pagination(p.nav, p.url, b);
+    let hh = hero.map_or_else(String::new, |h| super::layouts::hero::render_hero(h, b_raw));
     format!(
         "<div class=\"mt-layout\">{sb}<main id=\"mt-content\" class=\"mt-doc-main mt-main\">\
-         {crumb}{act}<article class=\"mt-doc mt-prose\">{}</article>{fb}{pg}</main>{toc}</div>",
+         {crumb}{act}{hh}<article class=\"mt-doc mt-prose\">{}</article>{fb}{pg}</main>{toc}</div>",
         p.body_html
     )
 }

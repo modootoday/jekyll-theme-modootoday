@@ -8,6 +8,7 @@ pub mod error;
 pub mod hash;
 pub mod intern;
 pub mod layout;
+pub mod layout_ext;
 pub mod schema;
 pub mod security;
 pub mod text;
@@ -22,6 +23,10 @@ pub use intern::StringInterner;
 pub use layout::{
     ChangelogRelease, DirectoryItem, HeroAction, HeroSpec, HubCard, PageLayoutMeta, PostSummary,
     RoadmapItem,
+};
+pub use layout_ext::{
+    BrandColor, ContactEntry, ContactForm, DetailLink, DetailMeta, DownloadItem, FeatureItem,
+    HeroImage, MarketingMeta, PricingPlan,
 };
 pub use schema::{
     AuditFinding, AuditReport, BacklinkEntry, BuildIndex, CrumbEntry, MarkdownItem, MarkdownResult,

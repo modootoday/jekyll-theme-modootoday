@@ -42,9 +42,11 @@ pub fn has_dynamic_front_matter(yaml_header: &str) -> bool {
     has_dynamic_front_matter_for(yaml_header, "", false)
 }
 
-/// Variant of `has_dynamic_front_matter` allowing `hero` on `home` when `theme_shell` is active.
-pub fn has_dynamic_front_matter_for(yaml_header: &str, layout: &str, theme_shell: bool) -> bool {
-    let allow_hero = theme_shell && layout.trim() == "home";
+pub use crate::theme::layouts::home::hero_is_native;
+
+/// Variant of `has_dynamic_front_matter` allowing native `hero:` on all layouts when `theme_shell` is active.
+pub fn has_dynamic_front_matter_for(yaml_header: &str, _layout: &str, theme_shell: bool) -> bool {
+    let allow_hero = theme_shell && hero_is_native(yaml_header);
     let mut has_sections = false;
     for line in yaml_header.lines() {
         let t = line.trim();
@@ -120,8 +122,7 @@ fn scan_line_liquid(line: &str, in_raw: &mut bool) -> bool {
         }
         if inline_ticks == 0 && i + 1 < bytes.len() && bytes[i] == b'{' {
             let rest = &line[i..];
-            let raw_tag = find_raw_tag(rest, if *in_raw { "endraw" } else { "raw" });
-            if let Some(end) = raw_tag {
+            if let Some(end) = find_raw_tag(rest, if *in_raw { "endraw" } else { "raw" }) {
                 *in_raw = !*in_raw;
                 i += end;
                 continue;

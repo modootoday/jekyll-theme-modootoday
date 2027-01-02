@@ -74,7 +74,7 @@ fn directory_layout_hooks_xss_rejection_and_empty_state() {
     assert_eq!(ABI_VERSION, 1);
     assert_eq!(
         extra_css_for_layout("directory"),
-        Some("modootoday-directory.css")
+        &["modootoday-directory.css"]
     );
     let nav = SiteNav::default();
     let c = cfg(".", ".", false);
@@ -132,7 +132,7 @@ fn directory_layout_hooks_xss_rejection_and_empty_state() {
 
 #[test]
 fn archive_layout_groups_deterministically_and_handles_empty() {
-    assert_eq!(extra_css_for_layout("archive"), Some("modootoday-blog.css"));
+    assert_eq!(extra_css_for_layout("archive"), &["modootoday-blog.css"]);
     let nav = SiteNav::default();
     let c = cfg(".", ".", false);
     let posts = sample_posts();
@@ -177,11 +177,11 @@ fn archive_layout_groups_deterministically_and_handles_empty() {
 fn changelog_and_roadmap_layouts_and_parser() {
     assert_eq!(
         extra_css_for_layout("changelog"),
-        Some("modootoday-docs-extra.css")
+        &["modootoday-docs-extra.css"]
     );
     assert_eq!(
         extra_css_for_layout("roadmap"),
-        Some("modootoday-docs-extra.css")
+        &["modootoday-docs-extra.css"]
     );
     let nav = SiteNav::default();
     let c = cfg(".", ".", false);

@@ -1,75 +1,88 @@
-use jekyll_modootoday_core::{escape_html, HeroAction, HeroSpec, PageLayoutMeta, PostSummary};
+use jekyll_modootoday_core::{escape_html, PageLayoutMeta, PostSummary};
 
 use super::super::ThemePage;
-use super::post::{kv_pairs, unq};
-use super::{norm_variant, render_card, safe_href};
+use super::hero::render_hero;
+use super::{norm_variant, render_card};
 
-pub(crate) fn parse_hero(
-    m: &mut PageLayoutMeta,
-    t: &str,
-    in_a: &mut bool,
-    act: &mut Option<HeroAction>,
-) {
-    let h = m.hero.get_or_insert_with(HeroSpec::default);
-    if let Some(item) = t.strip_prefix("- ").filter(|_| *in_a) {
-        if let Some(prev) = act
-            .take()
-            .filter(|x| !x.label.is_empty() || !x.url.is_empty())
-        {
-            h.actions.push(prev);
+fn has_dyn_hero_key(line: &str) -> bool {
+    let mut s = line;
+    while let Some(pos) = s.find(':') {
+        let key = s[..pos]
+            .rsplit(|c: char| c.is_whitespace() || matches!(c, '{' | '}' | ',' | '[' | ']'))
+            .next()
+            .unwrap_or("")
+            .trim_matches(['"', '\'', '-']);
+        if matches!(key, "visual" | "c" | "script" | "bleed" | "chrome") {
+            return true;
         }
-        let mut a = HeroAction::default();
-        for (k, v) in kv_pairs(item) {
-            if k == "label" {
-                a.label = v;
-            } else if k == "url" {
-                a.url = v;
-            }
-        }
-        *act = Some(a);
-    } else if let Some((k, v)) = t.split_once(':') {
-        match (*in_a, k.trim()) {
-            (true, "label") => {
-                if let Some(a) = act.as_mut() {
-                    a.label = unq(v);
-                }
-            }
-            (true, "url") => {
-                if let Some(a) = act.as_mut() {
-                    a.url = unq(v);
-                }
-            }
-            (_, "title") => (*in_a, h.title) = (false, unq(v)),
-            (_, "text") => (*in_a, h.text) = (false, unq(v)),
-            (_, "actions") => *in_a = true,
-            _ => {}
-        }
+        s = &s[pos + 1..];
     }
+    false
 }
 
-/// Renders the optional `<header class="mt-hero">` block matching `pages/hero.html`.
-fn render_hero(hero: &HeroSpec, base: &str) -> String {
-    if hero.title.trim().is_empty() {
-        return String::new();
-    }
-    let title = escape_html(&hero.title);
-    let text = if hero.text.trim().is_empty() {
-        String::new()
-    } else {
-        format!("<p class=\"mt-hero-text\">{}</p>", escape_html(&hero.text))
-    };
-    let mut actions = String::new();
-    for a in &hero.actions {
-        if let Some(href) = safe_href(&a.url, base) {
-            actions.push_str(&format!("<a href=\"{href}\">{}</a>", escape_html(&a.label)));
+/// Returns `true` when top-level `hero:` uses only native fields and is not scalar `false`.
+pub fn hero_is_native(yaml_header: &str) -> bool {
+    let (mut found, mut in_hero) = (false, false);
+    for line in yaml_header.lines() {
+        let t = line.trim();
+        if t.is_empty() || t.starts_with('#') {
+            continue;
+        }
+        if !line.starts_with([' ', '\t']) {
+            if let Some((k, v)) = t.split_once(':') {
+                if k.trim() == "hero" {
+                    let val = v.trim().trim_matches(['"', '\'']);
+                    if val.eq_ignore_ascii_case("false") || has_dyn_hero_key(v) {
+                        return false;
+                    }
+                    found = true;
+                    in_hero = true;
+                } else {
+                    in_hero = false;
+                }
+            } else {
+                in_hero = false;
+            }
+            continue;
+        }
+        if in_hero && has_dyn_hero_key(t) {
+            return false;
         }
     }
-    let act_html = if actions.is_empty() {
-        String::new()
-    } else {
-        format!("<p class=\"mt-actions\">{actions}</p>")
-    };
-    format!("<header class=\"mt-hero\"><h1 class=\"mt-hero-title\">{title}</h1>{text}{act_html}</header>")
+    found
+}
+
+/// Returns `true` when `layout` is natively rendered by the standalone theme-shell pipeline.
+pub fn is_parity_layout(layout: &str) -> bool {
+    matches!(
+        layout.trim(),
+        "home"
+            | "hub"
+            | "blog"
+            | "news"
+            | "directory"
+            | "archive"
+            | "changelog"
+            | "roadmap"
+            | "events"
+            | "integrations"
+            | "jobs"
+            | "portfolio"
+            | "sponsors"
+            | "team"
+            | "brand"
+            | "contact"
+            | "download"
+            | "feature"
+            | "links"
+            | "pricing"
+            | "detail"
+            | "project"
+            | "case-study"
+            | "job"
+            | "event"
+            | "episode"
+    )
 }
 
 /// Renders `_layouts/home.html` parity markup (hero, body, optional post list).
