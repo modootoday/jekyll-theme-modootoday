@@ -182,7 +182,8 @@ class OpenAPIStubsTest < Minitest::Test
       parameters: [
         { name: "id", in: "path", required: true, example: "w-1" },
         { name: "limit", in: "query", required: false, example: 10 },
-        { name: "X-Trace", in: "header", required: false, example: "ignored" }
+        { name: "X-Trace", in: "header", required: false, example: "trace-1" },
+        { name: "Cookie", in: "header", required: false, example: "ignored" }
       ],
       request_body: nil
     }
@@ -191,7 +192,8 @@ class OpenAPIStubsTest < Minitest::Test
     assert_equal "/widgets/{id}", entry["path_template"]
     assert_equal [
       { "name" => "id", "in" => "path", "required" => true, "example" => "w-1" },
-      { "name" => "limit", "in" => "query", "required" => false, "example" => 10 }
+      { "name" => "limit", "in" => "query", "required" => false, "example" => 10 },
+      { "name" => "X-Trace", "in" => "header", "required" => false, "example" => "trace-1" }
     ], entry["params"]
   end
 
@@ -242,7 +244,7 @@ class OpenAPIStubsTest < Minitest::Test
       idx = File.read(File.join(d, "api-reference/index.md"))
       grp = File.read(File.join(d, "api-reference/orders.md"))
       wh = File.read(File.join(d, "api-reference/webhooks.md"))
-      assert_includes idx, "[orderCreated](webhooks/)"
+      assert_includes idx, "[orderCreated](webhooks/#post-ordercreated)"
       assert_includes grp, "#### Example 200 (example)"
       assert_includes grp, '"ord_1"'
       assert_includes wh, "## POST orderCreated"

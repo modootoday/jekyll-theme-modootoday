@@ -2,12 +2,13 @@
 
 require "json"
 require "uri"
+require_relative "snippets"
 
 module Modootoday
   module Stubs
     module OpenAPI
-      # Generates deterministic md-components v1 c: tabs request samples (cURL, JavaScript, Python)
-      # and opt-in openapi_try front matter payloads (adr:modootoday/20261224084502).
+      # Generates deterministic md-components v1 c: tabs request samples (cURL, JavaScript, Python,
+      # Go, Ruby, HTTPie) and opt-in openapi_try front matter payloads (adr:modootoday/20261224084502).
       module Samples
         module_function
 
@@ -27,77 +28,34 @@ module Modootoday
           end
         end
 
-        def sh_quote(str) = "'#{str.to_s.gsub("'", %q('"'"'))}'"
+        def body_payload(rb)
+          return nil unless rb
+          return rb[:example] if rb.key?(:example)
 
-        def py_str(str) = JSON.generate(str.to_s)
-
-        def curl(method, url, body, ctype)
-          lines = ["curl -X #{method} #{sh_quote(url)}"]
-          if body
-            lines << "  -H #{sh_quote("Content-Type: #{ctype}")}"
-            lines << "  -d #{sh_quote(JSON.generate(body))}"
-          end
-          lines.join(" \\\n")
+          rb[:schema] ? sample_body(rb[:schema]) : nil
         end
 
-        def javascript(method, url, body, ctype)
-          opts = { method: method }
-          if body
-            opts[:headers] = { "Content-Type" => ctype }
-            opts[:body] = JSON.generate(body)
-          end
-          "const res = await fetch(#{JSON.generate(url)}, #{JSON.pretty_generate(opts)});\nconst data = await res.json();"
-        end
-
-        def python(method, url, body, ctype)
-          args = [py_str(url)]
-          args << "headers={\"Content-Type\": #{py_str(ctype)}}" if body
-          args << "json=#{JSON.generate(body)}" if body
-          "import requests\n\nres = requests.#{method.downcase}(#{args.join(', ')})\nprint(res.json())"
-        end
-
-        def go(method, url, body, ctype)
-          payload = body ? "bytes.NewBufferString(#{JSON.generate(JSON.generate(body))})" : "nil"
-          imports = body ? ["\t\"bytes\"", "\t\"net/http\""] : ["\t\"net/http\""]
-          lines = ["package main", "", "import (", *imports, ")", "", "func main() {"]
-          lines << "\treq, _ := http.NewRequest(#{JSON.generate(method)}, #{JSON.generate(url)}, #{payload})"
-          lines << "\treq.Header.Set(\"Content-Type\", #{JSON.generate(ctype)})" if body
-          lines << "\tresp, _ := http.DefaultClient.Do(req)" << "\tif resp != nil { defer resp.Body.Close() }" << "}"
-          lines.join("\n")
-        end
-
-        def ruby(method, url, body, ctype)
-          cls = method.capitalize
-          lines = ["require \"net/http\"", "require \"uri\"", "", "uri = URI(#{JSON.generate(url)})", "req = Net::HTTP::#{cls}.new(uri)"]
-          if body
-            lines << "req[\"Content-Type\"] = #{JSON.generate(ctype)}"
-            lines << "req.body = #{JSON.generate(JSON.generate(body))}"
-          end
-          lines << "res = Net::HTTP.start(uri.hostname, uri.port, use_ssl: uri.scheme == \"https\") { |h| h.request(req) }"
-          lines << "puts res.body"
-          lines.join("\n")
-        end
-
-        def httpie(method, url, body, ctype)
-          parts = ["http #{method} #{sh_quote(url)}"]
-          if body
-            parts << "  #{sh_quote("Content-Type:#{ctype}")}"
-            parts << "  --raw #{sh_quote(JSON.generate(body))}"
-          end
-          parts.join(" \\\n")
-        end
+        def sh_quote(str) = Snippets.sh_quote(str)
+        def py_str(str) = Snippets.py_str(str)
+        def curl(method, url, body, ctype, headers = nil) = Snippets.curl(method, url, body, ctype, headers)
+        def javascript(method, url, body, ctype, headers = nil) = Snippets.javascript(method, url, body, ctype, headers)
+        def python(method, url, body, ctype, headers = nil) = Snippets.python(method, url, body, ctype, headers)
+        def go(method, url, body, ctype, headers = nil) = Snippets.go(method, url, body, ctype, headers)
+        def ruby(method, url, body, ctype, headers = nil) = Snippets.ruby(method, url, body, ctype, headers)
+        def httpie(method, url, body, ctype, headers = nil) = Snippets.httpie(method, url, body, ctype, headers)
 
         def append_tabs(lines, spec, op)
-          url = endpoint_url(spec, op)
+          url = Snippets.url_for(spec, op)
           rb = op[:request_body]
           ctype = rb ? rb[:content_type] : "application/json"
-          body = rb && rb[:schema] ? sample_body(rb[:schema]) : nil
-          lines << "### cURL" << "" << "```sh" << curl(op[:method], url, body, ctype) << "```" << ""
-          lines << "### JavaScript" << "" << "```js" << javascript(op[:method], url, body, ctype) << "```" << ""
-          lines << "### Python" << "" << "```python" << python(op[:method], url, body, ctype) << "```" << ""
-          lines << "### Go" << "" << "```go" << go(op[:method], url, body, ctype) << "```" << ""
-          lines << "### Ruby" << "" << "```ruby" << ruby(op[:method], url, body, ctype) << "```" << ""
-          lines << "### HTTPie" << "" << "```sh" << httpie(op[:method], url, body, ctype) << "```" << ""
+          body = body_payload(rb)
+          hdrs = Snippets.headers_for(spec, op, ctype, !body.nil?)
+          lines << "### cURL" << "" << "```sh" << curl(op[:method], url, body, ctype, hdrs) << "```" << ""
+          lines << "### JavaScript" << "" << "```js" << javascript(op[:method], url, body, ctype, hdrs) << "```" << ""
+          lines << "### Python" << "" << "```python" << python(op[:method], url, body, ctype, hdrs) << "```" << ""
+          lines << "### Go" << "" << "```go" << go(op[:method], url, body, ctype, hdrs) << "```" << ""
+          lines << "### Ruby" << "" << "```ruby" << ruby(op[:method], url, body, ctype, hdrs) << "```" << ""
+          lines << "### HTTPie" << "" << "```sh" << httpie(op[:method], url, body, ctype, hdrs) << "```" << ""
         end
 
         def safe_https_server(raw)
@@ -113,22 +71,32 @@ module Modootoday
         def try_entry(spec, op)
           url = endpoint_url(spec, op)
           rb = op[:request_body]
+          body = body_payload(rb)
           entry = { "method" => op[:method], "url" => url }
+          entry["summary"] = op[:summary] unless op[:summary].to_s.empty?
           if rb
             entry["content_type"] = rb[:content_type]
-            entry["body"] = sample_body(rb[:schema]) if rb[:schema]
+            entry["body"] = body unless body.nil?
           end
           servers = Array(spec[:servers]).filter_map { |s| safe_https_server(s[:url]) }.uniq
           entry["servers"] = servers unless servers.empty?
           path_t = op[:path].to_s
           entry["path_template"] = path_t unless path_t.empty? || path_t.match?(/[\x00-\x1f\x7f]/)
-          params = Array(op[:parameters]).select { |p| %w[path query].include?(p[:in]) }.map do |p|
-            item = { "name" => p[:name], "in" => p[:in], "required" => p[:required] == true }
+          params = Array(op[:parameters]).filter_map do |p|
+            loc = p[:in]
+            next unless %w[path query header].include?(loc)
+            next if loc == "header" && !Snippets.safe_header_name?(p[:name])
+
+            item = { "name" => p[:name], "in" => loc, "required" => p[:required] == true }
             ex = p[:example]
             item["example"] = ex if ex.is_a?(String) || ex.is_a?(Numeric) || ex == true || ex == false
             item
           end
           entry["params"] = params unless params.empty?
+          auth = Snippets.primary_auth(spec, op)
+          if auth
+            entry["auth"] = auth[:type] == "bearer" ? { "type" => "bearer" } : { "type" => auth[:type], "name" => auth[:name] }
+          end
           entry
         end
 

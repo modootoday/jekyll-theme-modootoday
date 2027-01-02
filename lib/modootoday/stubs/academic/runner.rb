@@ -3,16 +3,18 @@
 require "json"
 require_relative "csl"
 require_relative "marimo"
+require_relative "resume"
 
 module Modootoday
   module Stubs
     module Academic
-      # CLI dispatch for --academic=bib:FILE|ipynb:PATH|marimo:PATH (adr:modootoday/20261224135003).
+      # CLI dispatch for --academic=bib:FILE|ipynb:PATH|marimo:PATH|resume:FILE (adr:modootoday/20270102013000).
       module Runner
         MODS = {
           "bib" => [Bibtex, "publications"],
           "ipynb" => [Notebook, "notebooks"],
-          "marimo" => [Marimo, "notebooks"]
+          "marimo" => [Marimo, "notebooks"],
+          "resume" => [Resume, "resume"]
         }.freeze
 
         module_function
@@ -21,7 +23,7 @@ module Modootoday
           kind, input_path = arg.to_s.split(":", 2)
           entry = MODS[kind]
           unless entry && input_path && !input_path.empty?
-            warn "modootoday-stubs: unsupported --academic=#{arg.inspect} (expected bib:FILE, ipynb:PATH, or marimo:PATH)"
+            warn "modootoday-stubs: unsupported --academic=#{arg.inspect} (expected bib:FILE, ipynb:PATH, marimo:PATH, or resume:FILE)"
             return 2
           end
 

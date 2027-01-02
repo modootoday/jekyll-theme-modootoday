@@ -1,7 +1,7 @@
 ---
 lang: ja
 permalink: /ja/recipes/standards/api-specs/
-source_rev: sha256:6de1d41593e2
+source_rev: sha256:71adca82e106
 translation_of: true
 nav_order: 70
 title: マルチプロトコル API 仕様
@@ -12,15 +12,28 @@ last_modified_at: 2026-12-24T13:59:07+00:00
 
 `modootoday-stubs` は OpenAPI 3.1、GraphQL SDL、AsyncAPI の定義を、Track A（クラシックな GitHub Pages）と Track B（GitHub Pages Actions）のどちらでもプラグインなしで使える決定論的な `md-components v1` Markdown ページへ変換します。
 
-## 1. OpenAPI 3.1 の拡張
+## 1. OpenAPI 3.1/3.2 の拡張
 
 OpenAPI 生成（`modootoday-stubs . --openapi=SPEC`）は次に対応します。
 
 - **ローカル `$ref` 展開**: 循環検出と深さ・ノード数上限のもとで `#/components/...` ポインターを展開します（外部 HTTP やファイルの `$ref` は取得しません）。
-- **Webhook**: `paths:` と並んで `webhooks:` の操作を出力します。
+- **Webhook**: OpenAPI 3.2 `QUERY` を含む `webhooks:` 操作、パラメーター表、ペイロードスキーマツリー、明示または生成サンプルペイロード、ストリーミング `itemSchema` を出力します。Webhook 専用仕様では空の `## Endpoints` 表を省略します。
 - **レスポンス例**: `example` / `examples` を JSON コードブロックとして出力します。
+- **SDK スニペットと `openapi_try`**: `--samples` は URL・クエリ・ヘッダー・認証プレースホルダー、Python リテラル（`True`/`False`/`None`）、Ruby `QUERY` 用 `Net::HTTPGenericRequest`、実例ボディを生成します。`--try-it` は秘密情報なしの認証定義、`summary`、安全なヘッダー引数を追加し、編集可能な送信ボディ、応答コピー、cURL マスクを提供します。
 
-## 2. GraphQL SDL と AsyncAPI
+## 2. OpenAPI 破壊的変更の差分比較
+
+2 つの OpenAPI 3.x/3.2 仕様を CI で決定論的に比較できます。
+
+```sh
+modootoday-stubs . --openapi-diff=v1.yml:v2.yml
+modootoday-stubs . --openapi-diff=v1.yml:v2.yml --json --check
+modootoday-stubs . --openapi-diff=v1.yml:v2.yml --out=api-diff --write
+```
+
+リクエストは反変、レスポンス（および Webhook ペイロード）は共変ルールで比較し、削除されたエンドポイント、必須引数追加、型・format・enum・nullable の非互換変更、新たに必須となった認証を検出します。`--check` は破壊的変更やファイル差分がある場合に `1` で終了します。
+
+## 3. GraphQL SDL と AsyncAPI
 
 まずプレビューで確認し、書き込みや CI での差分チェックを行います。
 

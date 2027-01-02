@@ -2,7 +2,7 @@
 lang: ja
 permalink: /ja/reference/roadmap/
 translation_of: true
-source_rev: sha256:9f0ada5ec73c
+source_rev: sha256:1de3c8104cdc
 nav_order: 50
 title: ロードマップ
 description: テーマがいまサポートしている機能、動作する環境とバージョン、次に計画している作業のテーマをまとめます。進み具合はリポジトリの Issue で追えます。
@@ -28,6 +28,8 @@ last_modified_at: 2027-01-01T09:29:28+00:00
 
 ### 最近のリリース
 
+- **`2.24.0`:** 多言語 OpenAPI SDK スニペット強化（認証・ヘッダープレースホルダー、Python リテラル、Ruby `QUERY`）、`openapi-controls.js` 分離（メモリ認証 `apikey-query`、編集可能ボディ、応答コピー、cURL マスク）、OpenAPI 3.1/3.2 `webhooks:` 完全描画、`--openapi-diff=OLD:NEW` 破壊的変更比較 CLI、標準ライブラリ `--resume=FILE` JSONResume v1.0.0 変換。
+- **`2.23.1`:** 宣言型 `src/assets/*.yml` を領域別 `registry/{sheets,sections,scripts,fixed}.html` へ投影し、Liquid マップ事前計算と静的 ESM 依存自動抽出を適用。
 - **`2.23.0`:** `registry/fixed.html` 分離、`stubs/`・`check/build/`・`check/layouts/`・`render/tests/` ディレクトリ整理、複数 CLI フラグ・CSS 変数除外を備えた `--doc-drift`/`--freshness`、宣言型 `modootoday.llms.budget`、GitHub Actions（`cache@v6`、`upload-artifact@v7`、`download-artifact@v8`）整合、任意の Cookie レス `modootoday.search.zero_endpoint`（`search/zero.js`）。
 - **`2.22.0`:** 共通 Ask-AI クライアント（`ai/client.js`）と遅延パレット RAG、`openapi-try` 拡張（`servers[]`、パス/クエリ引数、Body/Headers 切替）、共通 `Migrate::Walker`（`--check`、`--copy-assets`）および Hugo・Astro Starlight・Obsidian アダプター、`init/profiles.rb`、CodeQL `#50` 修正、`doc-drift.yml.erb` バージョン固定、Cookie レスエッジ AI/MCP/検索ゼロ件分析（`worker-analytics.mjs`、`<edge-analytics-report>`）、静的 `<section-builder>`、Rust `--theme-shell` パリティ（`directory`、`archive`、`changelog`、`roadmap`）、型付き SSE CSS HMR。
 - **`2.21.0`:** テーマカスタマイザー v2（DTCG `2025.10` 出力、`#hash` 共有リンク、WCAG コントラストバッジ、ヘッダー・検索プレビュー）、`openapi-try` v2（メモリ認証、cURL マスク、JSON ツリー、指標、純粋 Markdown スキーマツリー）、任意の検索パレット Ask-AI ストリーミング（`ai_search.palette`、`stream`、`allow_origins`）、再利用可能 PR doc-drift ワークフロー、ネイティブ `--theme-shell` の `home`・`hub`・`blog`・`news` パリティ、複数プラットフォーム `--import=` 移行ツール（MkDocs・Just the Docs・Chirpy・Docusaurus）、オフライン `modootoday-init` CLI。

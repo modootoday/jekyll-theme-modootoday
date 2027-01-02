@@ -1,7 +1,7 @@
 ---
 lang: ja
 permalink: /ja/recipes/media/academic-publishing/
-source_rev: sha256:49db4f5710b5
+source_rev: sha256:e9d92b5ae2cf
 translation_of: true
 nav_order: 30
 title: 学術出版とノートブック
@@ -40,5 +40,17 @@ modootoday-stubs . --academic=ipynb:notebooks/demo.ipynb --out=docs/notebooks --
 - `stream` と `text/plain` 出力は ANSI エスケープを除去し、バイト上限をかけた `text` コードブロックになります。
 - 生の `text/html`、`application/javascript`、`<script>` 出力は完全に除去されます。
 - 埋め込みの `image/png`・`image/jpeg` 出力は、サイズ上限と `--out` パス制限を満たす場合のみローカルファイルに保存されます。
+
+## 3. JSONResume 変換
+
+標準 JSONResume v1.0.0 ファイルを、サニタイズ済みの `layout: resume` Markdown ページへ変換します（外部 gem 不要、シンボリックリンク拒否、2 MiB 上限）。
+
+```sh
+modootoday-stubs . --resume=resume.json
+modootoday-stubs . --resume=resume.json --out=cv --write
+modootoday-stubs . --academic=resume:resume.json --check
+```
+
+`basics`・`work`・`education`・`skills` は `resume` の front matter（`display_name`、`experience`、`education`、`skills`、`links`）へ対応付けられ、`projects`・`publications`・`awards`・`certificates`・`volunteer`・`languages`・`interests`・`references` は生 HTML・制御文字・Liquid 区切りを除去した安全な Markdown として出力されます。
 
 詳細は [数式と図](../figures/math-diagrams.ja.md)と [印刷と PDF の移行](../print-migration.ja.md) を参照してください。
