@@ -75,4 +75,19 @@ node script/assets/precompress.mjs --site _site --json
 
 `minify-site.mjs`는 `<pre>`, `<code>`, `<textarea>`, `<script>`, `<style>`, `<title>`, `<text>`, `<tspan>`을 보존하면서 HTML·SVG·JS를 축소합니다. `precompress.mjs`는 원본보다 작을 때만 결정론적 `.br`(Brotli q11)와 `.gz`(Gzip L9, mtime 0, OS=3) 사이드카를 생성합니다. 네이티브 CLI도 `build --minify-html`과 `serve`의 `.br`/`.gz` 협상(`Vary: Accept-Encoding`)을 지원합니다.
 
+## 5. 로컬 스튜디오 진단(`serve --studio`, `2.25.0`)
+
+네이티브 루프백 서버에 `--studio`를 추가하면 미리보기와 함께 실시간 진단·SARIF 2.1.0 엔드포인트를 열 수 있습니다.
+
+```sh
+jekyll-modootoday serve --source . --dest _site --host 127.0.0.1 --port 4000 --studio
+```
+
+엔드포인트는 루프백(`127.0.0.1`·`::1`)에만 바인딩되고, 비루프백 `Host`·`Origin` 헤더를 `403`으로 차단하며, `GET`/`HEAD`만 허용합니다. `--studio`가 없으면 `/__mt_studio/*`는 `404`를 반환합니다.
+
+- `/__mt_studio/` — 엄격한 CSP 기반 실시간 진단 화면(인라인 스크립트·스타일 없음)
+- `/__mt_studio/diagnostics.json` — 사이트 감사 결과와 1부터 시작하는 줄 번호가 포함된 `md-components v1` 소스 진단
+- `/__mt_studio/diagnostics.sarif` — 편집기 연동용 SARIF 2.1.0 보고서
+- `/__mt_studio/events` — 재빌드마다 갱신되는 SSE 스트림
+
 관련 문서: [AI 에이전트 가이드](../../guides/agents.ko.md), [CLI 레퍼런스](../../reference/cli.ko.md), [공개 API](../../reference/api.ko.md).

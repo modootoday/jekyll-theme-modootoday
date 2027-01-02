@@ -75,4 +75,19 @@ node script/assets/precompress.mjs --site _site --json
 
 `minify-site.mjs` は `<pre>`・`<code>`・`<textarea>`・`<script>`・`<style>`・`<title>`・`<text>`・`<tspan>` を保護しつつ HTML・SVG・JS を縮小します。`precompress.mjs` は元ファイルより小さい場合のみ決定論的な `.br`（Brotli q11）と `.gz`（Gzip L9、mtime 0、OS=3）サイドカーを生成します。ネイティブ CLI も `build --minify-html` と `serve` の `.br`/`.gz` 配信（`Vary: Accept-Encoding`）に対応します。
 
+## 5. ローカルスタジオ診断（`serve --studio`、`2.25.0`）
+
+ネイティブループバックサーバーに `--studio` を指定すると、プレビューと並んでリアルタイム診断・SARIF 2.1.0 エンドポイントを利用できます。
+
+```sh
+jekyll-modootoday serve --source . --dest _site --host 127.0.0.1 --port 4000 --studio
+```
+
+エンドポイントはループバック（`127.0.0.1`・`::1`）のみにバインドし、非ループバックの `Host`・`Origin` ヘッダーを `403` で拒否し、`GET`/`HEAD` のみを許可します。`--studio` 未指定時は `/__mt_studio/*` が `404` を返します。
+
+- `/__mt_studio/` — 厳格な CSP を適用した診断ダッシュボード（インライン JS/CSS なし）
+- `/__mt_studio/diagnostics.json` — サイト監査結果と 1 始まりの行番号付き `md-components v1` ソース診断
+- `/__mt_studio/diagnostics.sarif` — エディター連携用の SARIF 2.1.0 レポート
+- `/__mt_studio/events` — 再ビルドごとに更新される SSE ストリーム
+
 関連ページ: [AI エージェントガイド](../../guides/agents.ja.md)、[CLI リファレンス](../../reference/cli.ja.md)、[公開 API](../../reference/api.ja.md)。
