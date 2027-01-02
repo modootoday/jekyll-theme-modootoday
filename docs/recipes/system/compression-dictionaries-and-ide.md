@@ -2,7 +2,7 @@
 nav_order: 140
 title: Compression dictionaries and IDE schemas
 description: Emit RFC 9842 Use-As-Dictionary headers, verify A2A JCS signatures offline, and configure VS Code YAML schemas.
-last_modified_at: 2026-12-31T05:18:09+00:00
+last_modified_at: 2027-01-02T06:11:34+00:00
 ---
 # Compression dictionaries and IDE schemas
 
