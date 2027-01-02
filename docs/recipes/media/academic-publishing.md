@@ -37,4 +37,16 @@ modootoday-stubs . --academic=ipynb:notebooks/demo.ipynb --out=docs/notebooks --
 - Raw `text/html`, `application/javascript`, and `<script>` outputs are dropped completely.
 - Embedded `image/png` or `image/jpeg` outputs are saved locally only within size caps and `--out` containment.
 
+## 3. JSONResume converter
+
+Convert a standard JSONResume v1.0.0 file into a sanitized `layout: resume` Markdown page (zero external gems, symlink rejection, 2 MiB input cap):
+
+```sh
+modootoday-stubs . --resume=resume.json
+modootoday-stubs . --resume=resume.json --out=cv --write
+modootoday-stubs . --academic=resume:resume.json --check
+```
+
+`basics`, `work`, `education`, and `skills` map to `resume` front matter (`display_name`, `experience`, `education`, `skills`, `links`), while `projects`, `publications`, `awards`, `certificates`, `volunteer`, `languages`, `interests`, and `references` render as safe Markdown with raw HTML tags, control chars, and Liquid delimiters stripped.
+
 See [Math and diagrams](../figures/math-diagrams.md) and [Print and PDF migration](../print-migration.md).

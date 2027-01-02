@@ -8,15 +8,28 @@ last_modified_at: 2026-12-24T13:59:07+00:00
 
 `modootoday-stubs` converts OpenAPI 3.1, GraphQL SDL, and AsyncAPI definitions into deterministic, plugin-free `md-components v1` Markdown pages ready for both Track A (classic GitHub Pages) and Track B (GitHub Pages Actions).
 
-## 1. OpenAPI 3.1 enhancements
+## 1. OpenAPI 3.1/3.2 enhancements
 
 OpenAPI generation (`modootoday-stubs . --openapi=SPEC`) supports:
 
 - **Local `$ref` expansion**: resolves `#/components/...` pointers with cycle detection and bounded depth/node limits (external HTTP or file `$ref` URLs are never fetched).
-- **Webhooks**: renders `webhooks:` operations alongside `paths:`.
+- **Webhooks**: renders `webhooks:` operations (including OpenAPI 3.2 `QUERY`), parameters, payload schema trees, explicit or generated sample payloads, and streaming `itemSchema` entries. Webhooks-only specs omit the empty `## Endpoints` table.
 - **Response examples**: outputs `example` / `examples` entries as fenced JSON blocks.
+- **SDK snippets & `openapi_try`**: `--samples` synthesizes URL/query/header/auth placeholders, native Python literals (`True`/`False`/`None`), Ruby `Net::HTTPGenericRequest` for `QUERY`, and realistic request bodies. `--try-it` adds safe header params, `summary`, and auth descriptors (zero secrets) rendered via DOM-only controls with editable write bodies, copy response, and redacted cURL previews.
 
-## 2. GraphQL SDL and AsyncAPI
+## 2. OpenAPI breaking-change diff
+
+Compare two OpenAPI 3.x/3.2 specs deterministically in CI:
+
+```sh
+modootoday-stubs . --openapi-diff=v1.yml:v2.yml
+modootoday-stubs . --openapi-diff=v1.yml:v2.yml --json --check
+modootoday-stubs . --openapi-diff=v1.yml:v2.yml --out=api-diff --write
+```
+
+Contravariant request rules and covariant response rules (with webhook payloads treated as responses) flag removed operations, new required parameters, incompatible type/format/enum/nullable changes, and newly required auth. `--check` exits `1` when breaking changes or file drift are found.
+
+## 3. GraphQL SDL and AsyncAPI
 
 Preview first, then write or check for drift in CI:
 

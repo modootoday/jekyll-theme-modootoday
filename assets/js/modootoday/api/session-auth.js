@@ -1,6 +1,7 @@
 // Session-only Bearer / API-Key auth holder (adr:modootoday/20261225014504). Memory by default; optional sessionStorage.
 const BLOCKED_HDR = /^(?:host|cookie|origin|referer|content-length|proxy-|sec-)/i;
 const DEFAULT_KEY = "mt-api-session-auth";
+const VALID_TYPES = new Set(["bearer", "apikey", "apikey-query"]);
 
 function hasBadChars(str, forbidColon = false) {
   for (let i = 0; i < str.length; i++) {
@@ -37,7 +38,7 @@ export function createSessionAuth(win, scopeKey = DEFAULT_KEY) {
     wipeStore();
   };
   const set = (next = {}) => {
-    const type = next.type === "bearer" || next.type === "apikey" ? next.type : "none";
+    const type = VALID_TYPES.has(next.type) ? next.type : "none";
     const persistSession = Boolean(next.persistSession) && type !== "none";
     const headerName = String(next.headerName || "X-API-Key").trim() || "X-API-Key";
     const value = type === "none" ? "" : String(next.value || "");
@@ -57,7 +58,7 @@ export function createSessionAuth(win, scopeKey = DEFAULT_KEY) {
       const raw = s.getItem(scopeKey);
       if (raw) {
         const parsed = JSON.parse(raw);
-        if (parsed && (parsed.type === "bearer" || parsed.type === "apikey") && typeof parsed.value === "string") {
+        if (parsed && VALID_TYPES.has(parsed.type) && typeof parsed.value === "string") {
           state = { type: parsed.type, headerName: String(parsed.headerName || "X-API-Key"), value: parsed.value, persistSession: true };
         }
       }

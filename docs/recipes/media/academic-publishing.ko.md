@@ -1,7 +1,7 @@
 ---
 lang: ko
 permalink: /ko/recipes/media/academic-publishing/
-source_rev: sha256:49db4f5710b5
+source_rev: sha256:e9d92b5ae2cf
 translation_of: true
 nav_order: 30
 title: 학술 출판과 노트북
@@ -40,5 +40,17 @@ modootoday-stubs . --academic=ipynb:notebooks/demo.ipynb --out=docs/notebooks --
 - `stream`과 `text/plain` 출력은 ANSI 제어 문자가 제거되고 바이트 상한이 적용된 `text` 코드 블록으로 변환됩니다.
 - 원시 `text/html`, `application/javascript`, `<script>` 출력은 완전히 제거됩니다.
 - 포함된 `image/png`·`image/jpeg` 출력은 크기 상한과 `--out` 경로 격리 조건을 만족할 때만 로컬 파일로 저장됩니다.
+
+## 3. JSONResume 변환기
+
+표준 JSONResume v1.0.0 파일을 정제된 `layout: resume` Markdown 페이지로 변환합니다(외부 gem 없음, 심볼릭 링크 거부, 입력 2 MiB 상한).
+
+```sh
+modootoday-stubs . --resume=resume.json
+modootoday-stubs . --resume=resume.json --out=cv --write
+modootoday-stubs . --academic=resume:resume.json --check
+```
+
+`basics`, `work`, `education`, `skills`는 `resume` 레이아웃 front matter(`display_name`, `experience`, `education`, `skills`, `links`)로 매핑되며, `projects`, `publications`, `awards`, `certificates`, `volunteer`, `languages`, `interests`, `references`는 원시 HTML 태그·제어 문자·Liquid 구분자를 제거한 안전한 Markdown 섹션으로 렌더링됩니다.
 
 자세한 내용은 [수식과 다이어그램](../figures/math-diagrams.ko.md)과 [인쇄 및 PDF 마이그레이션](../print-migration.ko.md)을 참고하세요.

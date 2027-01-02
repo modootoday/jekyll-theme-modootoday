@@ -1,5 +1,5 @@
 // HTTPS-only fetch helper with header allowlist, streaming byte cap, timing, and shell-safe cURL (adr:modootoday/20261225014504).
-export const ALLOWED_METHODS = new Set(["GET", "HEAD", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"]);
+export const ALLOWED_METHODS = new Set(["GET", "HEAD", "POST", "PUT", "PATCH", "DELETE", "OPTIONS", "QUERY"]);
 const BLOCKED_HDR = /^(?:host|cookie|origin|referer|content-length|proxy-|sec-)/i;
 const DEFAULT_TIMEOUT = 10000, MAX_TIMEOUT = 30000;
 const DEFAULT_BYTES = 65536, MAX_BYTES = 262144;

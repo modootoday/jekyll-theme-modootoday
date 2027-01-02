@@ -57,6 +57,7 @@ Recent releases are listed newest first below; all earlier releases and breaking
 
 | From | To | What to do |
 |---|---|---|
+| 2.23 | 2.24 | Pin `~> 2.24` (`@v2.24.0`). Non-breaking API portal and CV tooling: richer SDK snippets, `openapi-controls.js`, full OpenAPI 3.1/3.2 `webhooks:`, `--openapi-diff=OLD:NEW`, and `--resume=FILE`. |
 | 2.23.0 | 2.23.1 | Pin `~> 2.23.1` (`@v2.23.1`). Non-breaking internal refactor: declarative `src/assets/*.yml` auto-projected to domain-split `registry/{sheets,sections,scripts,fixed}.html` with pre-computed Liquid maps and auto-extracted ESM deps. |
 | 2.22 | 2.23 | Pin `~> 2.23` (`@v2.23.0`). Non-breaking structural hygiene: split `registry/fixed.html`, de-saturated directories, clean `--doc-drift`/`--freshness`/`llms.budget`, Actions v6/v7/v8 parity, and opt-in `search.zero_endpoint`. |
 | 2.21 | 2.22 | Pin `~> 2.22` (`@v2.22.0`). Non-breaking: unified Ask-AI client and palette RAG, expanded `openapi-try`, shared migrator walker with Hugo/Starlight/Obsidian adapters, `init` profiles, cookieless edge analytics, Section Builder, Rust layout parity, and CSS HMR SSE. |

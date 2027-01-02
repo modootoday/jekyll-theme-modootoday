@@ -129,3 +129,37 @@ test("openapi-try omits server dropdown for single server and distinguishes canc
   assert.match(w.document.querySelector("#s pre").textContent, /cancelled/i);
   assert.match(w.document.querySelector("#t pre").textContent, /timed out/i);
 });
+
+test("openapi-try auto-mounts auth bar, redacts apikey-query in cURL, sends header params and edited body", async () => {
+  const params = JSON.stringify([
+    { name: "X-Trace", in: "header", required: false, example: "tr-1" },
+    { name: "Cookie", in: "header", required: false, example: "bad=1" },
+  ]);
+  const auth = JSON.stringify({ type: "apikey-query", name: "api_key" });
+  const html = `<!doctype html><html><body><div data-openapi-try data-method="POST" data-url="https://api.example.com/v1/items" ` +
+    `data-summary="Create item" data-body='{"name":"old"}' data-params='${params}' data-auth='${auth}'>` +
+    `<button type="button" data-openapi-run>Run</button><pre data-openapi-curl></pre><pre data-openapi-out></pre></div></body></html>`;
+  const w = new JSDOM(html, { url: "https://docs.example/" }).window;
+  const seen = [];
+  w.fetch = async (url, opts) => {
+    seen.push({ url, opts });
+    return { status: 201, statusText: "Created", headers: { get: () => "application/json", forEach: (cb) => cb("application/json", "content-type") }, text: async () => '{"id":1}' };
+  };
+  await run("content/openapi-try.js", w);
+  assert.match(w.document.querySelector("[data-openapi-summary]").textContent, /POST — Create item/);
+  assert.strictEqual(w.document.querySelector('[data-openapi-param-name="Cookie"]'), null);
+  const valIn = w.document.querySelector("[data-openapi-auth-value]");
+  valIn.value = "topsecret";
+  valIn.dispatchEvent(new w.Event("input"));
+  w.document.querySelector("[data-openapi-body]").value = '{"name":"edited"}';
+  w.document.querySelector("[data-openapi-run]").click();
+  await new Promise((r) => setTimeout(r, 30));
+  assert.strictEqual(seen.length, 1);
+  assert.strictEqual(seen[0].url, "https://api.example.com/v1/items?api_key=topsecret");
+  assert.strictEqual(seen[0].opts.headers["X-Trace"], "tr-1");
+  assert.strictEqual(seen[0].opts.body, '{"name":"edited"}');
+  const curlTxt = w.document.querySelector("[data-openapi-curl]").textContent;
+  assert.ok(!curlTxt.includes("topsecret"), "cURL preview must redact query API key");
+  assert.match(curlTxt, /api_key=%3Credacted%3E|api_key=<redacted>/);
+  assert.strictEqual(w.document.querySelector("[data-openapi-copy]").hidden, false);
+});

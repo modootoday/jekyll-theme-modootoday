@@ -2,7 +2,7 @@
 lang: ko
 permalink: /ko/guides/upgrade/
 translation_of: true
-source_rev: sha256:161a38b5a909
+source_rev: sha256:d61bea12cd55
 nav_order: 30
 title: 마이그레이션과 업그레이드
 description: 다른 Jekyll 테마에서 사이트를 옮기는 방법, 기존 프로젝트에 테마를 도입하는 방법, 버전 사이에서 업그레이드할 때 바꿀 점을 단계별로 설명합니다.
@@ -61,6 +61,7 @@ Markdown 버전은 스텁 파일, 플러그인, 소스 모드 중 하나로 만�
 
 | 이전 | 이후 | 할 일 |
 |---|---|---|
+| 2.23 | 2.24 | `~> 2.24`(`@v2.24.0`)로 고정합니다. 비파괴 API 포털·CV 확장: SDK 스니펫 고도화, `openapi-controls.js`, OpenAPI 3.1/3.2 `webhooks:` 전체 렌더링, `--openapi-diff=OLD:NEW`, `--resume=FILE`. |
 | 2.23.0 | 2.23.1 | `~> 2.23.1`(`@v2.23.1`)로 고정합니다. 비파괴 내부 리팩터링: 선언형 `src/assets/*.yml`에서 도메인별 `registry/{sheets,sections,scripts,fixed}.html`을 자동 투영하고 Liquid 맵을 사전 계산하며 정적 ESM 의존성을 자동 추출합니다. |
 | 2.22 | 2.23 | `~> 2.23`(`@v2.23.0`)로 고정합니다. 비파괴 구조 정리: `registry/fixed.html` 분리, 포화 디렉터리 해소, `--doc-drift`/`--freshness`/`llms.budget` 정비, Actions v6/v7/v8 정합성, 선택형 `search.zero_endpoint`. |
 | 2.21 | 2.22 | `~> 2.22`(`@v2.22.0`)로 고정합니다. 비파괴 업데이트: Ask-AI 클라이언트 통합·팔레트 RAG, `openapi-try` 확장, 공용 마이그레이터 워커·Hugo/Starlight/Obsidian 어댑터, `init` 프로필, 무쿠키 엣지 분석, Section Builder, Rust 레이아웃 패리티, CSS HMR SSE. |

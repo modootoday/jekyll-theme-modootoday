@@ -2,7 +2,7 @@
 lang: ja
 permalink: /ja/guides/upgrade/
 translation_of: true
-source_rev: sha256:161a38b5a909
+source_rev: sha256:d61bea12cd55
 nav_order: 30
 title: 移行とアップグレード
 description: 別の Jekyll テーマからサイトを移す方法、既存のプロジェクトにテーマを導入する方法、バージョン間でアップグレードするときに変える点を順に説明します。
@@ -61,6 +61,7 @@ Markdown 版はスタブファイル・プラグイン・ソースモードの�
 
 | 移行元 | 移行先 | やること |
 |---|---|---|
+| 2.23 | 2.24 | `~> 2.24`（`@v2.24.0`）に固定します。非破壊の API ポータル・CV 拡張：SDK スニペット強化、`openapi-controls.js`、OpenAPI 3.1/3.2 `webhooks:` 完全描画、`--openapi-diff=OLD:NEW`、`--resume=FILE`。 |
 | 2.23.0 | 2.23.1 | `~> 2.23.1`（`@v2.23.1`）に固定します。非破壊の内部リファクタリング：宣言型 `src/assets/*.yml` から領域別 `registry/{sheets,sections,scripts,fixed}.html` を自動生成し、Liquid マップを事前計算・ESM 依存を自動抽出します。 |
 | 2.22 | 2.23 | `~> 2.23`（`@v2.23.0`）に固定します。非破壊の構造整理：`registry/fixed.html` 分離、飽和ディレクトリ解消、`--doc-drift`/`--freshness`/`llms.budget` 整備、Actions v6/v7/v8 整合、任意の `search.zero_endpoint`。 |
 | 2.21 | 2.22 | `~> 2.22`（`@v2.22.0`）に固定します。非破壊更新：Ask-AI クライアント統合とパレット RAG、`openapi-try` 拡張、共通移行ウォーカーと Hugo/Starlight/Obsidian アダプター、`init` プロファイル、Cookie レスエッジ分析、Section Builder、Rust レイアウトパリティ、CSS HMR SSE。 |

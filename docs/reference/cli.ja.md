@@ -2,7 +2,7 @@
 lang: ja
 permalink: /ja/reference/cli/
 translation_of: true
-source_rev: sha256:f98b997d7dd3
+source_rev: sha256:b02d38b7641d
 nav_order: 20
 title: コマンドライン
 description: modootoday-check、modootoday-stubs、modootoday-marketplace のすべてのオプションと各終了コードの意味をまとめます。
@@ -81,18 +81,20 @@ gem がある場合とない場合の実行方法は[インストール > ビル
 | `--federate` | sync local multi-repo docs listed in `_data/federation.yml` with link rewrites and `source_rev` manifest tracking |
 | `--snapshot-version=VER` | snapshot current Markdown docs under a version prefix (`--noindex`, `--force`, `--out=DIR`) |
 | `--eject=NS/ID|list` | copy projected `_includes/`, `_sass/`, and optional `assets/` files for a colocated component into `SRC` (or list all components) |
-| `--openapi=SPEC` | generate deterministic `md-components v1` API reference pages from an OpenAPI 3.x JSON or YAML spec (default output: `SRC/api-reference`) |
-| `--samples` | with `--openapi=SPEC`, emit multi-language `c: tabs` request samples (`cURL`, `JavaScript`, `Python`, `Go`, `Ruby`, `HTTPie`) |
-| `--try-it` | with `--openapi=SPEC`, emit `openapi_try:` front matter payloads for the opt-in `openapi-try` click-to-run facade |
+| `--openapi=SPEC` | generate deterministic `md-components v1` API reference pages from an OpenAPI 3.x/3.2 JSON or YAML spec (default output: `SRC/api-reference`) |
+| `--samples` | with `--openapi=SPEC`, emit multi-language `c: tabs` request samples (`cURL`, `JavaScript`, `Python`, `Go`, `Ruby`, `HTTPie`) with auth/header placeholders |
+| `--try-it` | with `--openapi=SPEC`, emit `openapi_try:` front matter payloads (params, servers, summary, auth descriptor) for the opt-in `openapi-try` click-to-run facade |
+| `--openapi-diff=OLD:NEW` | compare two OpenAPI 3.x/3.2 specs for breaking and non-breaking changes (deterministic Markdown or `--json`; `--check` exits 1 on breaking changes or drift) |
 | `--spec=KIND:PATH` | generate deterministic `md-components v1` reference pages from `graphql:PATH` (SDL) or `asyncapi:PATH` (2.x/3.x JSON/YAML) |
-| `--academic=KIND:PATH` | convert `bib:FILE` (BibTeX/CSL-JSON, optional `--csl=apa\|ieee\|chicago`), `ipynb:PATH` (nbformat v4, safe `text/markdown`, `text/latex`, and sanitized static `image/svg+xml` outputs), or `marimo:PATH` (`.py`) into static `md-components v1` files |
+| `--academic=KIND:PATH` | convert `bib:FILE` (BibTeX/CSL-JSON, optional `--csl=apa\|ieee\|chicago`), `ipynb:PATH` (nbformat v4), `marimo:PATH` (`.py`), or `resume:FILE` (JSONResume) into static `md-components v1` files |
+| `--resume=FILE` | convert a JSONResume v1.0.0 JSON file into a sanitized `layout: resume` Markdown page (default output: `SRC/resume/index.md`) |
 | `--csl=STYLE` | with `--academic=bib:FILE`, format citations using `apa` (APA 7th), `ieee`, or `chicago` (Chicago 17th author-date) preset |
 | `--cms=sveltia` | generate deterministic Sveltia CMS `config.yml` and `index.html` from site contracts (default output: `SRC/admin`) |
-| `--import=KIND:PATH` | migrate `mkdocs:DIR`, `jtd:DIR`, `chirpy:DIR`, `docusaurus:DIR`, `hugo:DIR`, `starlight:DIR`, or `obsidian:DIR` docs into `md-components v1` (preview by default; `--check` exits 1 on drift; `--write` writes) |
+| `--import=KIND:DIR` | migrate `mkdocs:DIR`, `jtd:DIR`, `chirpy:DIR`, `docusaurus:DIR`, `hugo:DIR`, `starlight:DIR`, or `obsidian:DIR` docs into `md-components v1` (preview by default; `--check` exits 1 on drift; `--write` writes) |
 | `--copy-assets` | with `--import=KIND:PATH`, safely copy allowlisted static assets (`.png`, `.jpg`, `.jpeg`, `.webp`, `.avif`, `.svg`, `.gif`, `.pdf`, max 10 MiB, no symlinks) |
-| `--out=DIR` | output directory relative to `SRC` for `--openapi`, `--spec`, `--academic`, `--snapshot-version`, `--cms`, or `--import` |
+| `--out=DIR` | output directory relative to `SRC` for `--openapi`, `--openapi-diff`, `--spec`, `--academic`, `--resume`, `--snapshot-version`, `--cms`, or `--import` |
 | `--write` | write the planned stubs; files whose content is already right are not touched |
-| `--check` | write nothing; exit 1 when a stub is missing, out of date or orphaned |
+| `--check` | write nothing; exit 1 when a stub is missing, out of date, orphaned, or `--openapi-diff` finds breaking changes |
 | `--no-prune` | keep orphan stubs (by default a twin stub whose page is gone, an alias stub no page wants, or a record page whose record is gone, is deleted) |
 | `--json` | print the plan as JSON (`mode`, `kinds`, `changes` with `path`, `action`, `reason`) |
 | `--quiet` | print only drift found by `--check` and errors |

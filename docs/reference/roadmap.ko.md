@@ -2,7 +2,7 @@
 lang: ko
 permalink: /ko/reference/roadmap/
 translation_of: true
-source_rev: sha256:9f0ada5ec73c
+source_rev: sha256:1de3c8104cdc
 nav_order: 50
 title: 로드맵
 description: 테마가 지금 지원하는 것, 동작하는 환경과 버전, 다음에 계획한 작업의 주제를 정리합니다. 작업 진행은 저장소의 이슈에서 따라갈 수 있습니다.
@@ -28,6 +28,8 @@ last_modified_at: 2027-01-01T09:29:28+00:00
 
 ### 최근 릴리스
 
+- **`2.24.0`:** 다국어 OpenAPI SDK 스니펫 고도화(인증·헤더 플레이스홀더, Python 리터럴, Ruby `QUERY`), `openapi-controls.js` 분리(휘발성 `apikey-query` 인증, 편집 가능 본문, 응답 복사, cURL 마스킹), OpenAPI 3.1/3.2 `webhooks:` 전체 렌더링, `--openapi-diff=OLD:NEW` 호환성 비교 CLI, 표준 라이브러리 `--resume=FILE` JSONResume v1.0.0 변환기.
+- **`2.23.1`:** 선언형 `src/assets/*.yml`을 도메인별 `registry/{sheets,sections,scripts,fixed}.html`로 투영하고 Liquid 맵 사전 계산과 정적 ESM 의존성 자동 추출 적용.
 - **`2.23.0`:** `registry/fixed.html` 분리, `stubs/`·`check/build/`·`check/layouts/`·`render/tests/` 디렉터리 분산, 다중 CLI 플래그·CSS 변수 필터가 적용된 `--doc-drift`/`--freshness`, 선언형 `modootoday.llms.budget`, GitHub Actions(`cache@v6`, `upload-artifact@v7`, `download-artifact@v8`) 정렬, 선택형 무쿠키 `modootoday.search.zero_endpoint`(`search/zero.js`).
 - **`2.22.0`:** 공용 Ask-AI 클라이언트(`ai/client.js`)와 지연 팔레트 RAG, `openapi-try` 확장(`servers[]`, 경로/쿼리 매개변수, Body/Headers 전환), 공용 `Migrate::Walker`(`--check`, `--copy-assets`) 및 Hugo·Astro Starlight·Obsidian 어댑터, `init/profiles.rb`, CodeQL `#50` 수정, `doc-drift.yml.erb` 버전 고정, 무쿠키 엣지 AI/MCP/검색 무결과 분석(`worker-analytics.mjs`, `<edge-analytics-report>`), 정적 `<section-builder>`, Rust `--theme-shell` 패리티(`directory`, `archive`, `changelog`, `roadmap`), 타입 SSE CSS HMR.
 - **`2.21.0`:** 테마 사용자 지정기 v2(DTCG `2025.10` 내보내기, `#hash` 공유 URL, WCAG 대비 배지, 헤더·검색 미리보기), `openapi-try` v2(휘발성 인증, cURL 마스킹, JSON 트리, 지표, 순수 Markdown 스키마 트리), 선택형 검색 팔레트 Ask-AI 스트리밍(`ai_search.palette`, `stream`, `allow_origins`), 재사용 PR doc-drift 워크플로, 네이티브 `--theme-shell` `home`·`hub`·`blog`·`news` 패리티, 다중 플랫폼 `--import=` 마이그레이터(MkDocs·Just the Docs·Chirpy·Docusaurus), 오프라인 `modootoday-init` CLI.

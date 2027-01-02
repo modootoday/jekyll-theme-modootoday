@@ -3,16 +3,18 @@
 require "date"
 require "json"
 require "yaml"
+require_relative "v32"
 
 module Modootoday
   module Stubs
     module OpenAPI
-      # OpenAPI 3.1 schema expansion, webhooks, and response examples (adr:modootoday/20261224135002).
+      # OpenAPI 3.1/3.2 schema expansion, webhooks, and response examples (adr:modootoday/20270102013000).
       # Local JSON Pointer #/ refs only with strict cycle, depth, and node-count guards.
       module Schema
         MAX_DEPTH = 12
         MAX_NODES = 200
-        METHODS = %w[get post put patch delete head options trace].freeze
+        MAX_BYTES = 10 * 1024 * 1024
+        METHODS = V32::METHODS
 
         module_function
 
@@ -20,10 +22,11 @@ module Modootoday
           raise DataError, "openapi spec not found: #{path}" unless File.exist?(path) || File.symlink?(path)
           raise DataError, "refusing symlink openapi spec: #{path}" if File.lstat(path).symlink?
           raise DataError, "openapi spec not found: #{path}" unless File.file?(path)
+          raise DataError, "openapi spec exceeds 10 MiB limit: #{path}" if File.size(path) > MAX_BYTES
 
           raw = File.read(path, encoding: "UTF-8")
           path.end_with?(".json") ? JSON.parse(raw) : YAML.safe_load(raw, permitted_classes: [Date, Time], aliases: false)
-        rescue JSON::ParserError, Psych::Exception => e
+        rescue JSON::ParserError, Psych::Exception, Encoding::InvalidByteSequenceError => e
           raise DataError, "invalid openapi spec #{path}: #{e.message.lines.first&.strip}"
         end
 
@@ -78,11 +81,16 @@ module Modootoday
             item = resolve(doc, hooks[name])
             next [] unless item.is_a?(Hash)
 
+            shared = Array(item["parameters"]).map { |p| resolve(doc, p) }.select { |p| p.is_a?(Hash) }
             METHODS.filter_map do |m|
               op = resolve(doc, item[m])
               next unless op.is_a?(Hash)
 
-              { name: name.to_s, method: m.upcase, summary: op["summary"].to_s.strip, description: op["description"].to_s.strip,
+              params = shared + Array(op["parameters"]).map { |p| resolve(doc, p) }.select { |p| p.is_a?(Hash) }
+              { name: name.to_s, method: m.upcase, operation_id: op["operationId"].to_s,
+                tags: Array(op["tags"]).map(&:to_s).reject(&:empty?), deprecated: op["deprecated"] == true,
+                summary: op["summary"].to_s.strip, description: op["description"].to_s.strip,
+                parameters: params.map { |p| Parser.format_param(doc, p) },
                 request_body: extract_body(doc, op["requestBody"]), responses: extract_responses(doc, op["responses"]) }
             end
           end
@@ -102,8 +110,12 @@ module Modootoday
           return nil unless ctype
 
           media = resolve(doc, body["content"][ctype])
-          { content_type: ctype, required: body["required"] == true, description: body["description"].to_s.strip,
-            schema: media.is_a?(Hash) && media["schema"] ? expand(doc, media["schema"]) : nil }
+          raw_schema = media.is_a?(Hash) ? media["schema"] : nil
+          out = { content_type: ctype, required: body["required"] == true, description: body["description"].to_s.strip,
+                  raw_schema: raw_schema.is_a?(Hash) ? raw_schema : nil,
+                  schema: raw_schema ? expand(doc, raw_schema) : nil,
+                  examples: extract_examples(doc, body) }
+          V32.attach_streams(out, doc, body["content"])
         end
 
         def extract_responses(doc, raw)
@@ -111,7 +123,8 @@ module Modootoday
 
           raw.keys.map(&:to_s).sort.map do |code|
             r = resolve(doc, raw[code] || raw[code.to_i])
-            { code: code, description: r.is_a?(Hash) ? r["description"].to_s.gsub(/\s+/, " ").strip : "", examples: extract_examples(doc, r) }
+            entry = { code: code, description: r.is_a?(Hash) ? r["description"].to_s.gsub(/\s+/, " ").strip : "", examples: extract_examples(doc, r) }
+            V32.attach_streams(entry, doc, r.is_a?(Hash) ? r["content"] : nil)
           end
         end
 

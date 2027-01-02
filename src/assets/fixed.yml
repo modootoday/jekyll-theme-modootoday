@@ -199,6 +199,10 @@
   kind: import
   path: "/assets/js/modootoday/api/http-client.js"
   cap: 2176
+- name: openapi-controls
+  kind: import
+  path: "/assets/js/modootoday/api/openapi-controls.js"
+  cap: 3584
 - name: backlinks-global
   kind: import
   path: "/assets/js/modootoday/doc/backlinks-global.js"

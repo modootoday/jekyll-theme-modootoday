@@ -21,7 +21,9 @@
 {%- assign _ot_srv = "" -%}{%- if _ot.servers and _ot.servers.size > 0 -%}{%- assign _ot_srv = _ot.servers | jsonify -%}{%- endif -%}
 {%- assign _ot_pt = _ot.path_template | default: "" | append: "" | strip -%}
 {%- assign _ot_par = "" -%}{%- if _ot.params and _ot.params.size > 0 -%}{%- assign _ot_par = _ot.params | jsonify -%}{%- endif -%}
-<div class="mt-openapi-try" data-openapi-try data-method="{{ _ot_m | escape }}" data-url="{{ _ot_u | escape }}"{% if _ot_hdr != "" %} data-headers="{{ _ot_hdr | escape }}"{% endif %}{% if _ot_body != "" %} data-body="{{ _ot_body | escape }}"{% endif %}{% if _ot.same_origin == true %} data-same-origin{% endif %}{% if _ot_srv != "" %} data-servers="{{ _ot_srv | escape }}"{% endif %}{% if _ot_pt != "" %} data-path-template="{{ _ot_pt | escape }}"{% endif %}{% if _ot_par != "" %} data-params="{{ _ot_par | escape }}"{% endif %}></div>
+{%- assign _ot_auth = "" -%}{%- if _ot.auth -%}{%- assign _ot_auth = _ot.auth | jsonify -%}{%- endif -%}
+{%- assign _ot_sum = _ot.summary | default: "" | append: "" | strip -%}
+<div class="mt-openapi-try" data-openapi-try data-method="{{ _ot_m | escape }}" data-url="{{ _ot_u | escape }}"{% if _ot_hdr != "" %} data-headers="{{ _ot_hdr | escape }}"{% endif %}{% if _ot_body != "" %} data-body="{{ _ot_body | escape }}"{% endif %}{% if _ot.same_origin == true %} data-same-origin{% endif %}{% if _ot_srv != "" %} data-servers="{{ _ot_srv | escape }}"{% endif %}{% if _ot_pt != "" %} data-path-template="{{ _ot_pt | escape }}"{% endif %}{% if _ot_par != "" %} data-params="{{ _ot_par | escape }}"{% endif %}{% if _ot_auth != "" %} data-auth="{{ _ot_auth | escape }}"{% endif %}{% if _ot_sum != "" %} data-summary="{{ _ot_sum | escape }}"{% endif %}></div>
 {%- endif -%}
 {%- endfor -%}
 {%- endif -%}
