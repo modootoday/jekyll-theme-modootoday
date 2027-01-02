@@ -23,14 +23,14 @@ Gem (`_config.yml`: `theme: jekyll-theme-modootoday`):
 
 ```ruby
 # Gemfile
-gem "jekyll-theme-modootoday", "~> 2.24"
+gem "jekyll-theme-modootoday", "~> 2.25"
 ```
 
 Classic GitHub Pages without a Gemfile ([Install guide](https://modootoday.github.io/jekyll-theme-modootoday/guides/install/)):
 
 ```yaml
 # _config.yml
-remote_theme: modootoday/jekyll-theme-modootoday@v2.24.0
+remote_theme: modootoday/jekyll-theme-modootoday@v2.25.0
 plugins: [jekyll-remote-theme]
 ```
 
@@ -38,7 +38,7 @@ plugins: [jekyll-remote-theme]
 
 ```sh
 mkdir my-docs && cd my-docs
-printf 'source "https://rubygems.org"\ngem "jekyll", "~> 4.4"\ngem "jekyll-theme-modootoday", "~> 2.24"\n' > Gemfile
+printf 'source "https://rubygems.org"\ngem "jekyll", "~> 4.4"\ngem "jekyll-theme-modootoday", "~> 2.25"\n' > Gemfile
 printf 'theme: jekyll-theme-modootoday\nmarkdown: kramdown\nkramdown: {input: GFM}\nsass: {style: compressed, silence_deprecations: [import, global-builtin]}\n' > _config.yml
 printf -- '---\nlayout: doc\ntitle: Home\n---\n# Hello\n\n> [!TIP]\n> Plain Markdown, styled.\n' > index.md
 bundle install && bundle exec jekyll build

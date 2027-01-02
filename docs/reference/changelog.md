@@ -11,6 +11,17 @@ last_modified_at: 2027-01-02T03:59:07+00:00
 Every release, newest first, with the opening words of each change. The full entries, with the reasons and the decisions they cite, are in [CHANGELOG.md](https://github.com/modootoday/jekyll-theme-modootoday/blob/main/CHANGELOG.md); each version links its release on GitHub. To move a site to a newer release, read [Migrate and upgrade](../guides/upgrade.md). Feed readers can follow [this list as Atom](../changelog.xml), one entry per release, or [GitHub's releases feed](https://github.com/modootoday/jekyll-theme-modootoday/releases.atom).
 
 <!-- spec:docs-index:begin -->
+## 2.25
+
+### [2.25.0](https://github.com/modootoday/jekyll-theme-modootoday/releases/tag/v2.25.0) – 2027-01-02
+
+2.25.0 brings full starter layout parity to the native Rust `--theme-shell` pipeline and adds opt-in loopback-only live diagnostics while staying wire-compatible on `ABI_VERSION = 1` with zero new Cargo dependencies.
+
+- **Added (1)**
+  - Added additive `ABI_VERSION = 1` layout extension types
+- **Changed (1)**
+  - Updated EN/KO/JA docs, refreshed stamps and `source_revs.yml`, and registered `--studio` …
+
 ## 2.24
 
 ### [2.24.0](https://github.com/modootoday/jekyll-theme-modootoday/releases/tag/v2.24.0) – 2027-01-02
