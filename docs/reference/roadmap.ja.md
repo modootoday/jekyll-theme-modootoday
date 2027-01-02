@@ -6,7 +6,7 @@ source_rev: sha256:1de3c8104cdc
 nav_order: 50
 title: ロードマップ
 description: テーマがいまサポートしている機能、動作する環境とバージョン、次に計画している作業のテーマをまとめます。進み具合はリポジトリの Issue で追えます。
-last_modified_at: 2027-01-02T03:19:45+00:00
+last_modified_at: 2027-01-02T06:11:34+00:00
 ---
 # ロードマップ
 

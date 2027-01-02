@@ -23,7 +23,7 @@
 "/guides/tools/theme-customizer/": sha256:f4cfb8b70323
 "/guides/translate-site/": sha256:44b297db3891
 "/guides/translation/": sha256:b9e722e19688
-"/guides/upgrade/": sha256:d61bea12cd55
+"/guides/upgrade/": sha256:647c50326477
 "/layouts/": sha256:fa8836cac047
 "/layouts/blog-news/": sha256:50a072721d9f
 "/layouts/blog-news/archive/": sha256:0dd9a86de101
@@ -118,7 +118,7 @@
 "/recipes/standards/sveltia-cms/": sha256:1db09c217325
 "/recipes/system/": sha256:a4092b351184
 "/recipes/system/bot-auth-and-mcp-apps/": sha256:094bee86379e
-"/recipes/system/compression-dictionaries-and-ide/": sha256:9d0994227e56
+"/recipes/system/compression-dictionaries-and-ide/": sha256:2315a8983534
 "/recipes/system/edge-ai-analytics/": sha256:9d451e3eead8
 "/recipes/system/maintenance-workflow/": sha256:f341d117265d
 "/recipes/updates/": sha256:c7843d387e8f
@@ -127,7 +127,7 @@
 "/reference/api/": sha256:f17882a31f13
 "/reference/changelog/": sha256:a6ae06fb7d25
 "/reference/cli/": sha256:b02d38b7641d
-"/reference/roadmap/": sha256:1de3c8104cdc
+"/reference/roadmap/": sha256:19b813a7ccc7
 "/reference/rules/": sha256:141e47eea414
 "/reference/showcase/": sha256:fd1e8c876d6c
 "/tags/": sha256:abbfd196c0da
