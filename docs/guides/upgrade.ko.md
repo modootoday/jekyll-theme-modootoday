@@ -61,6 +61,7 @@ Markdown 버전은 스텁 파일, 플러그인, 소스 모드 중 하나로 만�
 
 | 이전 | 이후 | 할 일 |
 |---|---|---|
+| 2.24 | 2.25 | `~> 2.25`(`@v2.25.0`)로 고정합니다. 비파괴 Rust `--theme-shell` 스타터 패리티(마케팅 6종·상세 6종·디렉터리 별칭 6종·전역 `hero:`/`hero.image`)와 선택형 루프백 `serve --studio`. |
 | 2.23 | 2.24 | `~> 2.24`(`@v2.24.0`)로 고정합니다. 비파괴 API 포털·CV 확장: SDK 스니펫 고도화, `openapi-controls.js`, OpenAPI 3.1/3.2 `webhooks:` 전체 렌더링, `--openapi-diff=OLD:NEW`, `--resume=FILE`. |
 | 2.23.0 | 2.23.1 | `~> 2.23.1`(`@v2.23.1`)로 고정합니다. 비파괴 내부 리팩터링: 선언형 `src/assets/*.yml`에서 도메인별 `registry/{sheets,sections,scripts,fixed}.html`을 자동 투영하고 Liquid 맵을 사전 계산하며 정적 ESM 의존성을 자동 추출합니다. |
 | 2.22 | 2.23 | `~> 2.23`(`@v2.23.0`)로 고정합니다. 비파괴 구조 정리: `registry/fixed.html` 분리, 포화 디렉터리 해소, `--doc-drift`/`--freshness`/`llms.budget` 정비, Actions v6/v7/v8 정합성, 선택형 `search.zero_endpoint`. |
@@ -73,6 +74,7 @@ Markdown 버전은 스텁 파일, 플러그인, 소스 모드 중 하나로 만�
 | 2.15 | 2.16 | `~> 2.16`(`@v2.16.0`)로 고정합니다. 비파괴 추가이며 페이지 수정이 필요 없습니다. |
 | 2.14 | 2.15 | `~> 2.15`(`@v2.15.0`)로 고정합니다. 비파괴 추가이며 페이지 수정이 필요 없습니다. |
 
+- **2.25:** 네이티브 Rust `--theme-shell` 패리티를 마케팅 6종(`brand`, `contact`, `download`, `feature`, `links`, `pricing`), 기본 `detail` 및 5종(`project`, `case-study`, `job`, `event`, `episode`), 디렉터리 별칭 6종(`events`, `integrations`, `jobs`, `portfolio`, `sponsors`, `team`), 전역 `hero:`(`hero.image` 포함)로 확장하고, 선택형 루프백 전용 `jekyll-modootoday serve --studio` 실시간 JSON/SARIF/SSE 진단을 추가합니다.
 - **2.23.1:** 수동 파이프 테이블을 선언형 `src/assets/{sheets,sections,scripts,fixed}.yml`로 옮기고 `script/assets/registry-build`(정적 ESM `deps` 자동 추출)를 추가하며, `mt_context_sheets`와 `mt_section_sheets`를 빌드 시 사전 계산해 CSS 빌드 시 JS 행을 읽지 않도록 분리합니다.
 - **2.23:** 미사용 `_mta_fixed` 행을 `_includes/modootoday/assets/registry/fixed.html`로 분리하고 포화된 코드 디렉터리 4곳을 해소하며, `--doc-drift`·`--freshness` 루트/CSS 변수 오탐 수정, 선언형 `modootoday.llms.budget`, GitHub Actions(`cache@v6`, `upload-artifact@v7`, `download-artifact@v8`) 정렬, 선택형 무쿠키 `modootoday.search.zero_endpoint`(지연 `search/zero.js`)를 추가합니다.
 - **2.22:** 공용 `ai/client.js`·팔레트 지연 RAG, `openapi-try` 확장(`servers[]`, 파라미터, Body/Headers), 공용 `Migrate::Walker`(`--check`, `--copy-assets`)와 Hugo·Starlight·Obsidian 어댑터, `init/profiles.rb`, CodeQL `#50` 수정, `doc-drift.yml.erb` 고정, 무쿠키 엣지 분석(`worker-analytics.mjs`, `<edge-analytics-report>`), 정적 `<section-builder>`, Rust 레이아웃 패리티, CSS HMR SSE를 추가합니다.

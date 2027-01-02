@@ -24,6 +24,7 @@ last_modified_at: 2027-01-02T03:19:45+00:00
 
 ### Recent releases
 
+- **`2.25.0`:** Full native Rust `--theme-shell` starter parity (marketing 6, base `detail` + 5 detail kinds, directory aliases 6, global `hero:` with `hero.image`) and opt-in loopback-only `serve --studio` live JSON/SARIF/SSE diagnostics.
 - **`2.24.0`:** Richer multi-language OpenAPI SDK snippets (auth/header placeholders, Python literals, Ruby `QUERY`), extracted `openapi-controls.js` (memory-only `apikey-query` auth, editable body, copy response, redacted cURL), full OpenAPI 3.1/3.2 `webhooks:` rendering, `--openapi-diff=OLD:NEW` breaking-change CLI, and stdlib `--resume=FILE` JSONResume v1.0.0 converter.
 - **`2.23.1`:** Declarative `src/assets/*.yml` projected to domain-split `registry/{sheets,sections,scripts,fixed}.html` with pre-computed Liquid maps and auto-extracted static ESM deps.
 - **`2.23.0`:** Split `registry/fixed.html`, de-saturated `stubs/`, `check/build/`, `check/layouts/`, and `render/tests/`, clean `--doc-drift`/`--freshness` with multi-CLI flags and CSS-var filtering, declarative `modootoday.llms.budget`, GitHub Actions `cache@v6`/`upload-artifact@v7`/`download-artifact@v8` parity, and opt-in cookieless `modootoday.search.zero_endpoint` (`search/zero.js`).
@@ -60,5 +61,5 @@ last_modified_at: 2027-01-02T03:19:45+00:00
 
 The work planned next, in no promised order. New components and options are added without breaking existing sites.
 
-- Future minor releases include API portal enhancements (`webhooks:`, OpenAPI diffing, JSONResume converter) and full Rust `--theme-shell` starter parity with local studio diagnostics.
+- Future minor releases will expand visual regression baselines, editor schema hints, and automated accessibility checks across starter presets.
 - ```` ```diff ```` blocks and progressive `tabs.js` remain the supported contracts until classic GitHub Pages supports fenced line-mark attributes and script-free tabs match WAI-ARIA keyboard behavior.

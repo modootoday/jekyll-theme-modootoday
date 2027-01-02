@@ -61,6 +61,7 @@ Markdown 版はスタブファイル・プラグイン・ソースモードの�
 
 | 移行元 | 移行先 | やること |
 |---|---|---|
+| 2.24 | 2.25 | `~> 2.25`（`@v2.25.0`）に固定します。非破壊の Rust `--theme-shell` スターターパリティ（マーケティング 6・詳細 6・ディレクトリ別名 6・グローバル `hero:`/`hero.image`）と任意のループバック `serve --studio`。 |
 | 2.23 | 2.24 | `~> 2.24`（`@v2.24.0`）に固定します。非破壊の API ポータル・CV 拡張：SDK スニペット強化、`openapi-controls.js`、OpenAPI 3.1/3.2 `webhooks:` 完全描画、`--openapi-diff=OLD:NEW`、`--resume=FILE`。 |
 | 2.23.0 | 2.23.1 | `~> 2.23.1`（`@v2.23.1`）に固定します。非破壊の内部リファクタリング：宣言型 `src/assets/*.yml` から領域別 `registry/{sheets,sections,scripts,fixed}.html` を自動生成し、Liquid マップを事前計算・ESM 依存を自動抽出します。 |
 | 2.22 | 2.23 | `~> 2.23`（`@v2.23.0`）に固定します。非破壊の構造整理：`registry/fixed.html` 分離、飽和ディレクトリ解消、`--doc-drift`/`--freshness`/`llms.budget` 整備、Actions v6/v7/v8 整合、任意の `search.zero_endpoint`。 |
@@ -73,6 +74,7 @@ Markdown 版はスタブファイル・プラグイン・ソースモードの�
 | 2.15 | 2.16 | `~> 2.16`（`@v2.16.0`）に固定します。非破壊の追加でページ修正は不要です。 |
 | 2.14 | 2.15 | `~> 2.15`（`@v2.15.0`）に固定します。非破壊の追加でページ修正は不要です。 |
 
+- **2.25:** ネイティブ Rust `--theme-shell` パリティをマーケティング 6 種（`brand`、`contact`、`download`、`feature`、`links`、`pricing`）、基本 `detail` と 5 種（`project`、`case-study`、`job`、`event`、`episode`）、ディレクトリ別名 6 種（`events`、`integrations`、`jobs`、`portfolio`、`sponsors`、`team`）、グローバル `hero:`（`hero.image` 含む）へ拡張し、任意のループバック専用 `jekyll-modootoday serve --studio` ライブ JSON/SARIF/SSE 診断を追加します。
 - **2.23.1:** 手動のパイプ区切り表を宣言型 `src/assets/{sheets,sections,scripts,fixed}.yml` に移し、`script/assets/registry-build`（静的 ESM `deps` 自動抽出）を追加します。`mt_context_sheets` と `mt_section_sheets` をビルド時に事前計算し、CSS ビルドが JS 行を走査しない構成に分離します。
 - **2.23:** 未使用の `_mta_fixed` 行を `_includes/modootoday/assets/registry/fixed.html` に分離して飽和ディレクトリ 4 か所を解消し、`--doc-drift`・`--freshness` のルート/CSS 変数誤検知修正、宣言型 `modootoday.llms.budget`、GitHub Actions（`cache@v6`、`upload-artifact@v7`、`download-artifact@v8`）整合、任意の Cookie レス `modootoday.search.zero_endpoint`（遅延 `search/zero.js`）を追加します。
 - **2.22:** 共通 `ai/client.js`・パレット遅延 RAG、`openapi-try` 拡張（`servers[]`、引数、Body/Headers）、共通 `Migrate::Walker`（`--check`、`--copy-assets`）と Hugo・Starlight・Obsidian アダプター、`init/profiles.rb`、CodeQL `#50` 修正、`doc-drift.yml.erb` 固定、Cookie レスエッジ分析（`worker-analytics.mjs`、`<edge-analytics-report>`）、静的 `<section-builder>`、Rust パリティ、CSS HMR SSE を追加します。

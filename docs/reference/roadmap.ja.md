@@ -28,6 +28,7 @@ last_modified_at: 2027-01-02T03:19:45+00:00
 
 ### 最近のリリース
 
+- **`2.25.0`:** ネイティブ Rust `--theme-shell` スターター完全パリティ（マーケティング 6・基本 `detail` と 5 種・ディレクトリ別名 6・グローバル `hero:`/`hero.image`）と任意のループバック専用 `serve --studio` ライブ JSON/SARIF/SSE 診断。
 - **`2.24.0`:** 多言語 OpenAPI SDK スニペット強化（認証・ヘッダープレースホルダー、Python リテラル、Ruby `QUERY`）、`openapi-controls.js` 分離（メモリ認証 `apikey-query`、編集可能ボディ、応答コピー、cURL マスク）、OpenAPI 3.1/3.2 `webhooks:` 完全描画、`--openapi-diff=OLD:NEW` 破壊的変更比較 CLI、標準ライブラリ `--resume=FILE` JSONResume v1.0.0 変換。
 - **`2.23.1`:** 宣言型 `src/assets/*.yml` を領域別 `registry/{sheets,sections,scripts,fixed}.html` へ投影し、Liquid マップ事前計算と静的 ESM 依存自動抽出を適用。
 - **`2.23.0`:** `registry/fixed.html` 分離、`stubs/`・`check/build/`・`check/layouts/`・`render/tests/` ディレクトリ整理、複数 CLI フラグ・CSS 変数除外を備えた `--doc-drift`/`--freshness`、宣言型 `modootoday.llms.budget`、GitHub Actions（`cache@v6`、`upload-artifact@v7`、`download-artifact@v8`）整合、任意の Cookie レス `modootoday.search.zero_endpoint`（`search/zero.js`）。
@@ -64,5 +65,5 @@ last_modified_at: 2027-01-02T03:19:45+00:00
 
 次に予定している作業で、順序は約束しません。新しいコンポーネントとオプションは、既存のサイトを壊さずに追加します。
 
-- 今後のマイナーリリースでは API ポータル拡張（`webhooks:`、OpenAPI 差分比較、JSONResume 変換）および Rust `--theme-shell` スターター完全パリティ・ローカルスタジオ診断を予定しています。
+- 今後のマイナーリリースではスタータープリセット全体の視覚回帰ベースライン、エディタースキーマヒント、自動アクセシビリティ検査を拡充する予定です。
 - クラシックな GitHub Pages が行マーク属性に対応し、スクリプトなしのタブが WAI-ARIA キーボード操作を満たすまで、```` ```diff ```` ブロックと段階的な `tabs.js` を維持します。

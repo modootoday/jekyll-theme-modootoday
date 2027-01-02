@@ -71,4 +71,19 @@ node script/assets/precompress.mjs --site _site --json
 
 `minify-site.mjs` compacts HTML, SVG, and JS while preserving `<pre>`, `<code>`, `<textarea>`, `<script>`, `<style>`, `<title>`, `<text>`, and `<tspan>`. `precompress.mjs` emits deterministic `.br` (Brotli q11) and `.gz` (Gzip L9, zeroed mtime, OS=3) sidecars only when smaller than the source. The native CLI also accepts `build --minify-html` and negotiates `.br`/`.gz` sidecars with `Vary: Accept-Encoding` in `serve`.
 
+## 5. Local studio diagnostics (`serve --studio`, `2.25.0`)
+
+Pass `--studio` to the native loopback server to expose live diagnostics and SARIF 2.1.0 output alongside the site preview:
+
+```sh
+jekyll-modootoday serve --source . --dest _site --host 127.0.0.1 --port 4000 --studio
+```
+
+Endpoints stay bound strictly to loopback (`127.0.0.1` or `::1`), reject non-loopback `Host` or `Origin` headers with `403`, restrict methods to `GET`/`HEAD`, and return `404` when `--studio` is omitted:
+
+- `/__mt_studio/` — strict-CSP diagnostics dashboard (DOM-only updates, no inline scripts or styles)
+- `/__mt_studio/diagnostics.json` — live site audit findings and `md-components v1` source lints with 1-based line numbers
+- `/__mt_studio/diagnostics.sarif` — SARIF 2.1.0 report for editor integrations
+- `/__mt_studio/events` — Server-Sent Events stream emitted on every rebuild
+
 See also the [AI agents guide](../../guides/agents.md), [CLI reference](../../reference/cli.md), and [Public API](../../reference/api.md).
