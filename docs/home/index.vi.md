@@ -31,14 +31,14 @@ jekyll-theme-modootoday biến GitHub Flavored Markdown chuẩn thành một tra
 ### remote_theme
 
 ```yaml
-remote_theme: modootoday/jekyll-theme-modootoday@v2.24.0
+remote_theme: modootoday/jekyll-theme-modootoday@v2.25.0
 plugins: [jekyll-remote-theme]
 ```
 
 ### Gemfile
 
 ```ruby
-gem "jekyll-theme-modootoday", "~> 2.24"
+gem "jekyll-theme-modootoday", "~> 2.25"
 ```
 
 ### _config.yml

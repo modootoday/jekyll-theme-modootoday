@@ -6,14 +6,19 @@ The content rules have their own version header (`md-components v1`) in [RULES.m
 
 ## [Unreleased]
 
+## [2.25.0] - 2027-01-02
+
+Visual: install pins update to `2.25.0` across docs home and install guides; docs pages for compression/IDE schemas, upgrade, and roadmap reflect Rust starter layout parity and `serve --studio`.
+
+2.25.0 brings full starter layout parity to the native Rust `--theme-shell` pipeline and adds opt-in loopback-only live diagnostics while staying wire-compatible on `ABI_VERSION = 1` with zero new Cargo dependencies. It extends native rendering to all 6 marketing layouts (`brand`, `contact`, `download`, `feature`, `links`, `pricing`), base `detail` plus 5 detail kinds (`project`, `case-study`, `job`, `event`, `episode`), 6 directory aliases (`events`, `integrations`, `jobs`, `portfolio`, `sponsors`, `team`), and global `hero:` front matter (with `hero.image`, sanitized `srcset`, YAML flow-mapping checks, and rendering across non-`home` parity layouts). It also adds `jekyll-modootoday serve --studio`, exposing strict-CSP `/__mt_studio/*` dashboard, JSON, SARIF 2.1.0, and SSE endpoints bound strictly to loopback with separate Studio generation tracking, duplicate `Host`/`Origin` rejection, and deterministic `md-components v1` source lints.
+
 ### Added
 
-- Add full starter layout parity and serve --studio
+- Added additive `ABI_VERSION = 1` layout extension types (`layout_ext.rs`), full Rust `--theme-shell` parity for marketing 6, detail 6, directory aliases 6, and global `hero:` (with `hero.image`), and opt-in loopback-only `serve --studio` live JSON/SARIF/SSE diagnostics.
 
 ### Changed
 
-- Document starter layout parity and serve --studio
-- Refresh last_modified_at and source_revs
+- Updated EN/KO/JA docs (`upgrade`, `compression-dictionaries-and-ide`, `roadmap`), refreshed stamps and `source_revs.yml`, and registered `--studio` in `DriftHelpers::NATIVE_CLI_FLAGS`.
 
 ## [2.24.0] - 2027-01-02
 
@@ -1442,7 +1447,8 @@ Internal development milestones, never released. They are all part of 1.0.0.
 - Example: `sass.silence_deprecations: [import]` for Dart Sass; `llms.txt` per language generated instead of hand-written.
 - Raw `<name>.md` copies in `_site` on GitHub Pages: caused by content files without front matter (rendered by `jekyll-optional-front-matter` and also copied). Front matter is now required and checked.
 
-[Unreleased]: https://github.com/modootoday/jekyll-theme-modootoday/compare/v2.24.0...HEAD
+[Unreleased]: https://github.com/modootoday/jekyll-theme-modootoday/compare/v2.25.0...HEAD
+[2.25.0]: https://github.com/modootoday/jekyll-theme-modootoday/releases/tag/v2.25.0
 [2.24.0]: https://github.com/modootoday/jekyll-theme-modootoday/releases/tag/v2.24.0
 [2.23.1]: https://github.com/modootoday/jekyll-theme-modootoday/releases/tag/v2.23.1
 [2.23.0]: https://github.com/modootoday/jekyll-theme-modootoday/releases/tag/v2.23.0
